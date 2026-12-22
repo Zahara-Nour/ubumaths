@@ -1,0 +1,223 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "5-096"
+	},
+	"title": "Méthode : lire un graphique cartésien",
+	"description": "Choisir sans lire le chemin de lecture d'un graphique : ordonnée d'une abscisse, abscisses d'une ordonnée, placer le point d'une colonne",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour lire sur une courbe la valeur qui correspond à l'abscisse ${{a}}$, on…\n\n```choix\n- part de ${{a}}$ sur l'axe horizontal, monte jusqu'à la courbe, puis lit l'ordonnée sur l'axe vertical\n- part de ${{a}}$ sur l'axe vertical, va jusqu'à la courbe, puis lit la valeur sur l'axe horizontal\n- lit l'ordonnée du point le plus haut de la courbe\n- compte ${{a}}$ carreaux vers le haut à partir de l'origine\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'abscisse ${{a}}$ est sur l'axe horizontal : on part de là, on monte à la verticale jusqu'à la courbe, puis on lit l'ordonnée à l'horizontale."
+				]
+			},
+			"hint": "Sur quel axe se trouve l'abscisse ${{a}}$ ?"
+		},
+		{
+			"statement": "Pour trouver les abscisses des points d'une courbe dont l'ordonnée est ${{b}}$, on…\n\n```choix\n- part de ${{b}}$ sur l'axe vertical, va à l'horizontale jusqu'à la courbe, puis descend lire l'abscisse\n- part de ${{b}}$ sur l'axe horizontal, monte jusqu'à la courbe, puis lit l'ordonnée\n- lit l'abscisse du point le plus haut de la courbe\n- lit l'ordonnée du point d'abscisse ${{b}}$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'ordonnée ${{b}}$ est sur l'axe vertical : on part de là, à l'horizontale ; à chaque point de la courbe rencontré, on descend lire l'abscisse. Il peut y en avoir plusieurs."
+				]
+			},
+			"hint": "Sur quel axe se trouve l'ordonnée ${{b}}$ ?"
+		},
+		{
+			"statement": "Une colonne d'un tableau de valeurs donne : temps ${{a}}$ min, hauteur ${{b}}$ cm. Le temps est en abscisse. Pour placer ce point, on…\n\n```choix\n- se place à ${{a}}$ sur l'axe horizontal, puis on monte jusqu'à la hauteur ${{b}}$\n- se place à ${{b}}$ sur l'axe horizontal, puis on monte jusqu'à la hauteur ${{a}}$\n- place un point à ${{a}}$ sur l'axe horizontal et un autre à ${{b}}$ sur l'axe vertical\n- place le point à ${{eval:a+b}}$ sur l'axe horizontal\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "8..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point a pour coordonnées $({{a}} ; {{b}})$ : l'abscisse ${{a}}$ d'abord, sur l'axe horizontal, puis l'ordonnée ${{b}}$, à la verticale."
+				]
+			},
+			"hint": "Quelles sont les coordonnées du point ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Horizontal, monter, lire à gauche",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : axe vertical",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : point le plus haut",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : carreaux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Vertical, horizontale, descendre",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : axe horizontal",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : point le plus haut",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordonnée",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "(a ; b)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : (b ; a)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux points",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a + b",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "10"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

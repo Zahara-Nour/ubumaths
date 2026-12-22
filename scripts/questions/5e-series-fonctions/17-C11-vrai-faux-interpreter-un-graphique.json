@@ -1,0 +1,193 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "5-143"
+	},
+	"title": "Cours : vrai ou faux sur l'interprétation d'un graphique",
+	"description": "Vrai ou faux : la courbe monte, la grandeur augmente ; dépasser 10 = au-dessus de la droite d'ordonnée 10 ; le point le plus haut n'est pas forcément le plus à droite",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le graphique donne la température d'une salle selon le temps écoulé.\n\n```courbe\nx: -1 ; 7\ny: -1 ; 16\ngrille: 1 ; 1\naxes: x = Temps (h) ; y = Température (°C)\ndonnées: (0 ; {{y0}}) ; (1 ; {{y1}}) ; (2 ; {{y2}}) ; (3 ; {{y3}}) ; (4 ; {{y4}}) ; (5 ; {{y5}}) ; (6 ; {{y6}})\ntaille: moyenne\ndescription: Courbe des températures : elle monte de 0 h à 3 h, puis redescend jusqu'à 6 h.\n```\n\nEntre $0$ h et $3$ h, la température augmente.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "y0",
+					"expression": "2..4"
+				},
+				{
+					"name": "d1",
+					"expression": "1..3"
+				},
+				{
+					"name": "d2",
+					"expression": "1..3"
+				},
+				{
+					"name": "d3",
+					"expression": "1..3"
+				},
+				{
+					"name": "d4",
+					"expression": "1..2"
+				},
+				{
+					"name": "d5",
+					"expression": "1..2"
+				},
+				{
+					"name": "d6",
+					"expression": "1..2"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:y0+d1"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:y1+d2"
+				},
+				{
+					"name": "y3",
+					"expression": "eval:y2+d3"
+				},
+				{
+					"name": "y4",
+					"expression": "eval:y3-d4"
+				},
+				{
+					"name": "y5",
+					"expression": "eval:y4-d5"
+				},
+				{
+					"name": "y6",
+					"expression": "eval:y5-d6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. De $0$ h à $3$ h, la courbe monte de gauche à droite : la température passe de ${{y0}}$ °C à ${{y3}}$ °C, elle augmente.",
+					"Après $3$ h, la courbe descend : la température diminue."
+				]
+			},
+			"hint": "Entre $0$ h et $3$ h, la courbe monte-t-elle ou descend-elle ?"
+		},
+		{
+			"statement": "Pour savoir quand une grandeur dépasse $10$, on regarde les points de sa courbe situés au-dessus de la droite horizontale d'ordonnée $10$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Au-dessus de cette droite, les ordonnées sont plus grandes que $10$ : la grandeur dépasse $10$. On lit alors les abscisses de ces points."
+				]
+			},
+			"hint": "Que valent les ordonnées des points au-dessus de cette droite ?"
+		},
+		{
+			"statement": "Sur un graphique, le point le plus haut de la courbe est toujours celui qui a la plus grande abscisse.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le point le plus haut a la plus grande **ordonnée** ; il peut être au milieu de la courbe, si la grandeur monte puis redescend.",
+					"Le point de plus grande abscisse est le plus à droite, pas forcément le plus haut."
+				]
+			},
+			"hint": "« Le plus haut », c'est sur quel axe ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"y0": "3",
+				"d1": "2",
+				"d2": "2",
+				"d3": "1",
+				"d4": "1",
+				"d5": "2",
+				"d6": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"y0": "3",
+				"d1": "2",
+				"d2": "2",
+				"d3": "1",
+				"d4": "1",
+				"d5": "2",
+				"d6": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
