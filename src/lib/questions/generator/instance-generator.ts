@@ -1281,7 +1281,11 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 						]
 					};
 				}
-				constructionCases.set(index, { source, checks: header.spec.checks });
+				constructionCases.set(index, {
+					source,
+					checks: header.spec.checks,
+					...(header.spec.epure && { epure: true as const })
+				});
 			}
 			// Cases des blocs ```figure-de-travail : l'élève trace pour vérifier, jamais
 			// notées (retirées avant toute notation, cf. `gradedPart`) ; « ordre

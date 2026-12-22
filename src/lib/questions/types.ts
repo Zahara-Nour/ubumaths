@@ -938,6 +938,8 @@ export interface InstanceBlank extends CalculusBlankFields {
 		 * (`questions/graded-part.ts`), son tracé gardé dans la réponse
 		 */
 		work?: true;
+		/** Épure (`gestes:`, chantier `epures-achras`) : un défi, écarté des jeux de classe */
+		epure?: true;
 	};
 	/**
 	 * Case « choix » portée par un bloc ```choix (`type: 'choice'`). `expectedAnswer`

@@ -1220,7 +1220,8 @@ export function judgeTriangle(
 	const construction = constructionOf(
 		objects,
 		basePointsOf(points, figure.segments),
-		figure.traits
+		figure.traits,
+		{ noSquare: figure.epure !== undefined }
 	);
 	const at = (name: string) => (name === nameA ? a : b);
 	const marks = objects.filter(

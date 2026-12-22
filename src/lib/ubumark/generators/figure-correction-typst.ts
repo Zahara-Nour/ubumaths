@@ -36,6 +36,7 @@ import {
 	solutionTriangle,
 	solutionTriangleMeasures
 } from '#lib/questions/construction/drawing.ts';
+import { traitOf } from '#lib/questions/construction/instruments.ts';
 import type { DrawnLine, DrawnRay } from '#lib/questions/construction/answer.ts';
 import { formatLength } from '#lib/questions/construction/segment-length.ts';
 import type { AngleCorrection } from '#lib/questions/construction/angle.ts';
@@ -237,14 +238,20 @@ export function figureCorrectionTypst(
 	);
 	const pave = construction.checks.some((c) => c.kind === 'pave');
 	for (const step of steps) {
-		const { checks, points, shapes, expected } = step;
+		const { checks, points, shapes, expected, epure } = step;
 		// Traits de construction d'abord, la réponse par-dessus
-		for (const solution of solutionThroughLines(checks, points, shapes)) {
+		// Épure (chantier `epures-achras`) : ceux de l'auteur, à la place de la construction ordinaire
+		for (const trait of epure ?? []) {
+			if (trait.kind === 'droite' || trait.kind === 'segment') straight(trait, TRACE);
+			const drawn = traitOf(trait);
+			if (drawn?.kind === 'circle') circle(drawn.center, drawn.radius, TRACE);
+		}
+		for (const solution of epure ? [] : solutionThroughLines(checks, points, shapes)) {
 			for (const guide of solution.guides) straight(guide, TRACE);
 			for (const corner of solution.rightAngles) rightCorner(corner);
 		}
 		for (const solution of solutionCircles(checks, expected, points, shapes)) {
-			for (const mediatrice of solution.mediatrices) straight(mediatrice, TRACE);
+			for (const mediatrice of epure ? [] : solution.mediatrices) straight(mediatrice, TRACE);
 			circle(solution.center, solution.radius, ANSWER);
 			out.push(
 				`  circle(${p(solution.center)}, radius: ${num(px(PX.centerDot))}, fill: ${GREEN}, stroke: none)`
@@ -252,14 +259,14 @@ export function figureCorrectionTypst(
 		}
 		const triangle = solutionTriangle(checks, points, shapes, []);
 		if (triangle) {
-			for (const report of triangle.arcs) circle(report.center, report.radius, TRACE);
+			for (const report of epure ? [] : triangle.arcs) circle(report.center, report.radius, TRACE);
 			for (const guide of triangle.guides) straight(guide, TRACE);
 			for (const mark of triangle.marks) lengthTicks(mark);
 			for (const angle of triangle.angles) angleArc(angle, true);
 			for (const corner of triangle.rightAngles) rightCorner(corner);
 		}
 		for (const solution of solutionBissectrices(checks, points)) {
-			for (const report of solution.arcs) circle(report.center, report.radius, TRACE);
+			for (const report of epure ? [] : solution.arcs) circle(report.center, report.radius, TRACE);
 			for (const [from, to] of [
 				[solution.from, solution.middle],
 				[solution.middle, solution.to]

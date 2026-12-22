@@ -21,7 +21,7 @@ import type { DrawnObject } from './answer';
 import type { Position } from './judge';
 import { paveBackLabels } from './pave';
 import type { ExpectedPoints, PointSolution } from './point';
-import { constructionExpected, constructionPositions } from './positions';
+import { constructionExpected, constructionPositions, constructionShapes } from './positions';
 import { solutionPoints } from './drawing';
 import type { FigureShapes } from './symmetry';
 
@@ -31,6 +31,8 @@ export interface CorrectionStep {
 	points: ReadonlyMap<string, Position>;
 	shapes: FigureShapes;
 	expected: ExpectedPoints | undefined;
+	/** Épure : les traits de l'auteur, dessinés à la place de la construction ordinaire */
+	epure?: readonly DrawnObject[];
 }
 
 /** La figure de la correction : ce qu'en lit chaque appelant */
@@ -70,6 +72,22 @@ export function expectedOf(source: string): ExpectedPoints | undefined {
 	}
 }
 
+/** Épure (chantier `epures-achras`) : la solution de l'auteur ; null sinon, ou si elle ne se calcule pas */
+function epureSolutionOf(figure: CorrectionFigure): readonly DrawnObject[] | null {
+	if (!figure.construction.epure) return null;
+	try {
+		const epure = constructionShapes(figure.source).epure;
+		if (!epure || epure.error) return null;
+		// Triangle : C peut être de l'autre côté de (AB) que celui de l'auteur ; ses côtés sont
+		// la réponse, dessinée à part (sinon deux triangles) ; les cercles valent des deux côtés
+		return figure.construction.checks.some((c) => c.kind === 'triangle')
+			? epure.solution.filter((o) => o.kind !== 'segment')
+			: epure.solution;
+	} catch {
+		return null;
+	}
+}
+
 /**
  * Les étapes de la correction ; `allPoints`, `shapes` : ceux de la scène de l'appelant
  * (figure entière)
@@ -88,12 +106,14 @@ export function correctionSteps(
 			expected: step.expected
 		}));
 	}
+	const epure = epureSolutionOf(figure);
 	return [
 		{
 			checks: figure.construction.checks,
 			points: allPoints,
 			shapes,
-			expected: expectedOf(figure.source)
+			expected: expectedOf(figure.source),
+			...(epure && { epure })
 		}
 	];
 }

@@ -81,6 +81,7 @@
 		snapInstrument,
 		isStraight,
 		straightAt,
+		traitOf,
 		traitsOfObjects,
 		type SnapTargets,
 		type StraightTrait,
@@ -1544,6 +1545,39 @@
 		{/if}
 		<!-- Figure composée (outil n° 45) : la correction de chaque étape, avec ses points -->
 		{#each stepsOf(scene, allPoints) as step, k (k)}
+			{#if corrected && step.epure}
+				<!-- Épure (chantier `epures-achras`) : les traits de l'auteur, en fin, à la place de la
+				     construction ordinaire (équerre, arcs) ; la réponse en trait plein par-dessus -->
+				<g data-testid="bonne-epure" class="bon-cercle">
+					{#each step.epure as trait, i (i)}
+						{#if trait.kind === 'cercle' || trait.kind === 'report'}
+							{@const c = traitOf(trait)}
+							{#if c?.kind === 'circle'}
+								{@const center = transformer.mathToSvg(c.center.x, c.center.y)}
+								<circle
+									data-testid="bonne-epure-cercle"
+									class="bon-triangle-arc"
+									cx={center.x}
+									cy={center.y}
+									r={c.radius * transformer.scaleX}
+								/>
+							{/if}
+						{:else if trait.kind === 'droite' || trait.kind === 'segment'}
+							{@const s = toScreen(trait, scene, width, height)}
+							{#if s}
+								<line
+									data-testid="bonne-epure-trait"
+									class="bon-cercle-mediatrice"
+									x1={s.x1}
+									y1={s.y1}
+									x2={s.x2}
+									y2={s.y2}
+								/>
+							{/if}
+						{/if}
+					{/each}
+				</g>
+			{/if}
 			{#if corrected}
 				<!-- Segment de longueur donnée (ou cercle de rayon donné en cm) : la règle posée en A (ou en O) -->
 				{#each solutionRulers(step.checks, step.points, step.shapes, objects) as goodRuler, i (i)}
@@ -1598,7 +1632,7 @@
 			{#if corrected}
 				<!-- Perpendiculaire ou parallèle par un point (outil n° 40) : l'angle droit codé au pied ;
 			     pour la parallèle, la perpendiculaire par le point en trait fin -->
-				{#each solutionThroughLines(step.checks, step.points, step.shapes) as solution, i (i)}
+				{#each step.epure ? [] : solutionThroughLines(step.checks, step.points, step.shapes) as solution, i (i)}
 					<g data-testid="bonne-droite-equerre" class="bon-point">
 						{#each solution.guides as guide, j (j)}
 							{@const s = toScreen(guide, scene, width, height)}
@@ -1684,7 +1718,7 @@
 						solution.center.y
 					)}
 					<g data-testid="bon-cercle" class="bon-cercle">
-						{#each solution.mediatrices as line, i (i)}
+						{#each step.epure ? [] : solution.mediatrices as line, i (i)}
 							{@const s = toScreen(line, scene, width, height)}
 							{#if s}
 								<line
@@ -1713,7 +1747,7 @@
 				{@const triangle = solutionTriangle(step.checks, step.points, step.shapes, lines)}
 				{#if triangle}
 					<g data-testid="bon-triangle" class="bon-cercle">
-						{#each triangle.arcs as arc, i (i)}
+						{#each step.epure ? [] : triangle.arcs as arc, i (i)}
 							{@const center = transformer.mathToSvg(arc.center.x, arc.center.y)}
 							{@const edge = transformer.mathToSvg(arc.center.x + arc.radius, arc.center.y)}
 							<circle
@@ -1768,7 +1802,7 @@
 			     les deux demi-angles codés du même signe -->
 				{#each solutionBissectrices(step.checks, step.points) as solution, i (i)}
 					<g data-testid="bonne-bissectrice" class="bon-point">
-						{#each solution.arcs as arc, j (j)}
+						{#each step.epure ? [] : solution.arcs as arc, j (j)}
 							{@const center = transformer.mathToSvg(arc.center.x, arc.center.y)}
 							{@const edge = transformer.mathToSvg(arc.center.x + arc.radius, arc.center.y)}
 							<circle

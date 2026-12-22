@@ -37,6 +37,21 @@ export const figureACompleterEntry: BlockCatalogEntry = {
 						'Les outils proposés à l’élève : droite (la règle) pour droite_par, demidroite pour demidroite [CD), segment pour carre, rectangle, symetrique et translation, point pour point ; un seul outil pour droite_par, carre, rectangle ; droite m = … reçoit la règle, l’équerre et le compas, avec ou sans quadrillage, et le report sur papier uni ; cercle c = cercle_circonscrit(…) la règle, l’équerre, le compas et le report, sans quadrillage ; cercle c = cercle(O, passant=A) le compas, avec ou sans quadrillage ; cercle c = cercle(O, rayon=distance(D, E)) le compas et le report, sans quadrillage ; segment AB = 6 cm la règle graduée (regle) et le segment, sans quadrillage, la règle graduée ne servant qu’à lui, au cercle de rayon donné en cm (cercle(O, rayon=4 cm) : règle graduée et compas) au triangle coté en cm (CAB = 90 ; AC = 4 cm : segment, équerre, règle graduée ; AC = 4 cm ; BC = 5 cm : segment, compas, règle graduée ; CAB = 50 ; AC = 4 cm : segment, rapporteur, règle graduée, compas) au carré ou rectangle coté (carre A ; B ; C ; D : segment, équerre, règle graduée), au rectangle sans équerre (AB = 4 cm ; AC = 6 cm : segment, compas, règle graduée), au losange (losange A ; B ; C ; D : AB = 5 cm ; AC = 8 cm : segment, compas, règle graduée ; DAB = 60 : segment, rapporteur, compas, règle graduée) et au segment à mesurer (mesure AB : la règle graduée seule). Avec un quadrillage (grille:) et le segment ou le point, chaque toucher va au nœud le plus proche. Sans quadrillage, point et symetrique reçoivent une palette d’instruments (droite, equerre, compas, et point ou segment ; le rapporteur en plus pour un point image par une rotation, la règle graduée pour un point image par une homothétie ; le report, déjà dans la palette, sert au point image par une translation) : l’équerre trace la perpendiculaire à une droite par un point, le compas un cercle par son centre et un point ; chaque toucher s’aimante sur un point, une intersection de deux traits ou un trait. Écrire outils: pour restreindre la palette.'
 				},
 				{
+					key: 'gestes',
+					values: 'un nombre entier de 1 à 20',
+					defaultValue: 'aucun budget',
+					description:
+						'Fait de la figure une épure : une construction à la règle et au compas seuls, sur papier uni, en un nombre de gestes visé. Un geste est un trait encore là à la fin (droite, segment, cercle, report) ; un trait effacé ou un point placé ne compte pas. Une construction juste mais plus longue reste juste, avec le message « Construite en 5 gestes, on peut en 4. » ; le nombre visé n’est pas montré avant de valider. Une seule vérification, parmi droite m = …, point M = …, cercle c = … et triangle ABC : … ; la perpendiculaire et la parallèle s’y construisent sans équerre. Les points cachés (visible=faux) ne servent pas de départ. Demande la solution (tracer:). Une épure n’est jamais tirée dans un jeu de classe.'
+				},
+				{
+					key: 'tracer',
+					values:
+						'c = cercle(A, passant=B) · c = cercle(O, rayon=distance(A, B)) · d = droite(P, Q) · s = segment(P, Q) · P = intersection(c, d, 1)',
+					defaultValue: null,
+					description:
+						'La solution de l’épure, une ligne par trait, dans l’ordre : autant de traits que gestes:. Une ligne P = intersection(…) nomme un croisement (1 ou 2 quand il y en a deux) et ne compte pas ; il doit être dans la fenêtre. La solution est jugée comme celle d’un élève à chaque tirage : une solution fausse ou infaisable refuse le modèle. Elle sert de corrigé.'
+				},
+				{
 					key: 'fenetre, taille…',
 					values: 'comme pour le bloc figure',
 					defaultValue: 'comme pour le bloc figure',
@@ -61,6 +76,25 @@ export const figureACompleterEntry: BlockCatalogEntry = {
 			),
 			explanation:
 				'Le point C ne doit pas être pris : sans lui, l’élève ne pourrait pas se tromper (le doigt est aimanté sur les points).'
+		},
+		{
+			title: 'Épure : la médiatrice en 3 gestes, à la règle et au compas',
+			source: fence(
+				'figure-a-completer',
+				'fenetre: 0 ; 10 ; 0 ; 8',
+				'verifier: droite m = mediatrice(A, B)',
+				'gestes: 3',
+				'tracer: c = cercle(A, passant=B)',
+				'tracer: d = cercle(B, passant=A)',
+				'tracer: P = intersection(c, d, 1)',
+				'tracer: Q = intersection(c, d, 2)',
+				'tracer: m = droite(P, Q)',
+				'---',
+				'A = point(3, 3)',
+				'B = point(7, 4)'
+			),
+			explanation:
+				'gestes: 3 : deux cercles et une droite. Les lignes tracer: donnent la solution de l’auteur : elle est jugée à l’écriture et sert de corrigé. Un élève qui laisse un trait de plus a juste, et lit « Construite en 4 gestes, on peut en 3. »'
 		},
 		{
 			title: 'Droite, segment, demi-droite et point sous condition',

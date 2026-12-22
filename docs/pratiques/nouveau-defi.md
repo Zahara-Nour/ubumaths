@@ -76,9 +76,6 @@ campagne, un défi du jour et un classement de l'école, où elle rapporte des g
 
 - **Un seul défi est passé par toute la chaîne** : la marche à suivre vient d'un seul essai,
   et les Épures comme les Péages poseront des questions qu'elle ne couvre pas encore.
-- **Les Épures d'Achras échappent à la liste des défis des jeux de classe** : leur figure à
-  compléter n'est pas un bloc à construire, et le tirage ne la reconnaît pas (vérifié : rien
-  ne la vise dans `src/lib/server/class-game/questions.ts`).
 - **L'avancement de la campagne reste dans le navigateur** : un élève averti peut viser le
   dernier registre sans jouer les autres. Le gain est borné (1 par jour, 6 par semaine), et
   David a accepté cette limite ; il faudra la lui reposer si un défi rapporte plus.
@@ -175,10 +172,10 @@ Démarche commune : [couvrir-un-niveau.md](couvrir-un-niveau.md). Ce qui est pro
 - **Descente** : rien à coder. Son combat prend une **liste blanche** de blocs
   (`ALLOWED_FENCES`, `src/lib/descente/combat-templates.ts`) : tout bloc nouveau en est exclu
   d'office. À vérifier seulement (une ligne au journal).
-- ⚠️ **Épures d'Achras** : une construction de la figure à compléter (bloc
-  ` ```figure-a-completer `, case `figure`) n'a pas de `construire`, donc `CHALLENGE_KINDS` ne la
-  voit pas. Relever comment le tirage des jeux de classe la traite avant de proposer quoi que ce
-  soit.
+- **Épures d'Achras** : une épure est une figure à compléter à budget (`gestes:`), sans
+  `construire`, donc absente de `CHALLENGE_KINDS`. `challengeKindsOf` l'écarte par sa case
+  (`construction.epure`, posé par le générateur) ; une figure à compléter **sans** budget reste
+  dans les jeux de classe (David, 2026-12-22).
 
 ## Étape 4 : la récréation
 

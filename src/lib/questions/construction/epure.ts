@@ -1,0 +1,78 @@
+/**
+ * Épure : figure à compléter à budget de gestes (chantier `epures-achras`, étape 1)
+ * ================================================================================
+ *
+ * `gestes: 3` dans un bloc ```figure-a-completer, et la solution de l'auteur, un trait
+ * par ligne (`tracer: c = cercle(A, passant=B)`). Règle et compas seuls, papier uni.
+ *
+ * - Un geste = un trait encore là à la fin (droite, segment, cercle, report) ; un trait
+ *   effacé ou un point placé ne compte pas (Q3 de David, 2026-12-22).
+ * - Juste mais trop long reste JUSTE, avec un message (Q4).
+ * - Les points cachés de la figure ne servent pas de départ (D3) : `startingPoints`.
+ * - La solution passe au juge à l'écriture (Q8) : preuve que la construction se fait
+ *   dans la fenêtre, budget, et corrigé.
+ *
+ * Pur : la solution est calculée par `positions-setup.ts` (langage des figures).
+ *
+ * @module questions/construction/epure
+ */
+
+import type { DrawnObject } from './answer';
+import type { Position } from './judge';
+import type { FigureWindow } from '#lib/ubumark/types/figure.ts';
+import { isInFrame } from './instruments';
+
+/** L'épure d'un bloc, sa solution calculée sur la figure */
+export interface ResolvedEpure {
+	readonly budget: number;
+	/** Les traits de l'auteur, comme si l'élève les avait tracés */
+	readonly solution: readonly DrawnObject[];
+	/** Les croisements que l'auteur a nommés : l'élève doit pouvoir les toucher */
+	readonly crossings: readonly { name: string; at: Position }[];
+	/** Pourquoi la solution ne se calcule pas ; null si elle se calcule */
+	readonly error: string | null;
+}
+
+/** Erreur de l'AUTEUR, levée sous le nom de la classe du juge par l'appelant */
+export class EpureAuthorError extends Error {}
+
+const GESTURE_KINDS: ReadonlySet<DrawnObject['kind']> = new Set<DrawnObject['kind']>([
+	'droite',
+	'segment',
+	'demidroite',
+	'cercle',
+	'report'
+]);
+
+/** Nombre de gestes d'une construction : ses traits, pas ses points */
+export function countGestures(objects: readonly DrawnObject[]): number {
+	return objects.filter((o) => GESTURE_KINDS.has(o.kind)).length;
+}
+
+export function tooManyGesturesFeedback(count: number, budget: number): string {
+	return `Construite en ${count} gestes, on peut en ${budget}.`;
+}
+
+/** Points de départ d'une épure : seulement ceux que l'élève voit */
+export function startingPoints(
+	points: ReadonlyMap<string, Position>,
+	visible: ReadonlySet<string>
+): ReadonlyMap<string, Position> {
+	return new Map([...points].filter(([name]) => visible.has(name)));
+}
+
+/**
+ * La solution de l'auteur se calcule-t-elle, et tous ses croisements sont-ils dans la
+ * fenêtre (l'élève ne peut pas toucher un point hors de la figure) ? Qu'elle soit
+ * juste se vérifie au juge (`assertConstructionChecks`).
+ */
+export function assertEpure(epure: ResolvedEpure, window: FigureWindow | null): void {
+	if (epure.error) throw new EpureAuthorError(`tracer: ${epure.error}`);
+	if (!window) return;
+	const outside = epure.crossings.find(({ at }) => !isInFrame(at, window));
+	if (outside) {
+		throw new EpureAuthorError(
+			`tracer: ${outside.name} est hors de la fenêtre (l’élève ne peut pas s’en servir) : agrandir la fenêtre ou déplacer les points`
+		);
+	}
+}
