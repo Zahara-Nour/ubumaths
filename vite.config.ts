@@ -13,6 +13,7 @@ import { docsIndex } from './scripts/docs-index/plugin.ts';
 import { retoursDev } from './scripts/retours/plugin.ts';
 import { supabaseRelay } from './scripts/relais/plugin.ts';
 import { typstAssets } from './scripts/typst-assets/plugin.ts';
+import { creerSequenceur } from './scripts/lib/shards-equilibres.ts';
 
 // Read version from package.json at build time
 const pkg = JSON.parse(readFileSync('./package.json', 'utf-8'));
@@ -72,7 +73,7 @@ export default defineConfig(async ({ mode, isSsrBuild }): Promise<ViteUserConfig
 	// Découpage des shards (`--shard` de la CI), chargé sous vitest seulement, pour la
 	// même raison.
 	const sequencer = process.env.VITEST
-		? (await import('./scripts/lib/shards-equilibres.ts')).SequenceurEquilibre
+		? creerSequenceur((await import('vitest/node')).BaseSequencer)
 		: undefined;
 
 	return {

@@ -17,7 +17,7 @@
 
 import { createHash } from 'node:crypto';
 import { relative } from 'node:path';
-import { BaseSequencer, type TestSpecification } from 'vitest/node';
+import type { BaseSequencer, TestSpecification } from 'vitest/node';
 
 /**
  * Durée en secondes sur un runner de la CI, relevée dans les logs de la v0.168.0 (2026-12-22),
@@ -84,13 +84,22 @@ export function fichiersDuShard(
 	return [...choisis, ...legers.slice(debut, fin).map(({ f }) => f)];
 }
 
-/** Le séquenceur de vitest, avec ce découpage à la place du sien. */
-export class SequenceurEquilibre extends BaseSequencer {
-	override async shard(specs: TestSpecification[]): Promise<TestSpecification[]> {
-		const { root, shard } = this.ctx.config;
-		if (!shard) return specs;
-		const chemin = (spec: TestSpecification) => relative(root, spec.moduleId).replaceAll('\\', '/');
-		const gardes = new Set(fichiersDuShard(specs.map(chemin), shard.index, shard.count));
-		return specs.filter((spec) => gardes.has(chemin(spec)));
-	}
+/**
+ * Le séquenceur de vitest, avec ce découpage à la place du sien. La classe de base est passée
+ * par l'appelant (`vite.config.ts`, sous vitest seulement) : importée ici, `vitest/node` serait
+ * chargé aussi par `pnpm dev` et par le build, Vite regroupant la config en un seul fichier.
+ * `--sequence.shuffle` ne mélange plus l'ordre des FICHIERS (vitest ne prend son séquenceur
+ * aléatoire que si aucun n'est posé) ; les tests d'un fichier restent mélangés.
+ */
+export function creerSequenceur(Base: typeof BaseSequencer): typeof BaseSequencer {
+	return class SequenceurEquilibre extends Base {
+		override async shard(specs: TestSpecification[]): Promise<TestSpecification[]> {
+			const { root, shard } = this.ctx.config;
+			if (!shard) return specs;
+			const chemin = (spec: TestSpecification) =>
+				relative(root, spec.moduleId).replaceAll('\\', '/');
+			const gardes = new Set(fichiersDuShard(specs.map(chemin), shard.index, shard.count));
+			return specs.filter((spec) => gardes.has(chemin(spec)));
+		}
+	};
 }
