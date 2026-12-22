@@ -27,6 +27,11 @@ describe('parseExerciseFilters', () => {
 		expect(parse('')).toEqual(EMPTY_EXERCISE_FILTERS);
 	});
 
+	it('retire le caractère nul, que la base refuse', () => {
+		const state = parse(`search=%00a&tags=b%00,%00&source=${ID1}&centre=As%00ie`);
+		expect(state).toMatchObject({ search: 'a', tags: ['b'], centre: 'Asie' });
+	});
+
 	it('lit chaque filtre', () => {
 		expect(
 			parse(

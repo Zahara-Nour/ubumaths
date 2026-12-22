@@ -2,11 +2,13 @@
 
 ## Reprendre ici
 
-- **État** : PR 5a (filtres de la bibliothèque) mergée le 2026-12-22 (#4429). Migration `20261221221812_recherche_exercices_filtres.sql` (additive) **pas encore en prod**. Détail : § « PR 5 — Réalisé ».
-- **Prochaine action** : `db:migrate` dès que la prod n'attend plus que notre migration (sinon la passer avec celle de l'autre session), puis PR 5b (le panneau dans le sélecteur de fiche, filtres dans l'adresse de la fiche) dans un nouveau worktree depuis `origin/main`.
-- **En attente de David** : (1) `db:migrate` : devant la nôtre attend `20261221215958_questions_4_series_ratios_rangement_tags.sql` (session séries 4e, avec des `delete`) ; je ne la pousse pas. (2) Les élèves lisent `solution_md` des exercices qui leur sont donnés ou publics, en direct par l'API (antérieur, relevé par l'audit) : voulu ou à cacher ? (3) `deploy:prod` à sa demande, de préférence après la 5b.
-- **Pièges** : jusqu'à la 5b, le sélecteur de fiche qui envoie `grades=5,6` ne filtre que sur le premier niveau ; ne pas déployer sans la migration (la bibliothèque appelle `search_exercises`). `categories.ts` et `themes.ts` sans import. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Zod de réponse : déclarer toute clé neuve. Corps de commit : lignes ≤ 100 caractères.
-- **Worktree** : aucun (celui de la 5a retiré au merge).
+- **État** : PR 5b (#4431, filtres de la bibliothèque dans le sélecteur de fiche) mergée dès que sa CI est verte.
+  Migration `20261221221812` (5a) **en prod** (vérifié le 2026-12-22). Détail : § « PR 5 — Réalisé ».
+- **Prochaine action** (ordre validé par David le 2026-12-22) : (1) `deploy:prod` quand David le demande ; (2) chantier
+  à part « corrections des fiches » (§ du même nom), phase 0 d'abord ; (3) PR 6 (« Pas encore donné à [classe] »).
+- **En attente de David** : `deploy:prod`, à sa demande explicite.
+- **Pièges** : `categories.ts` et `themes.ts` sans import. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Zod de réponse : déclarer toute clé neuve. Corps de commit : lignes ≤ 100 caractères.
+- **Worktree** : `ubumaths-wt-annales-bac-selecteur` (retiré au merge).
 
 ## But
 
@@ -657,3 +659,30 @@ l'adresse de la fiche, Niveau, Correction, recherche dans l'énoncé).
   les filtres appliqués ; noté : le sélecteur perd le multi-niveaux jusqu'à 5b. `security-auditor` — aucun
   bloquant, `db:migrate` permis ; corrigés : test élève + admin, bornes en SQL, page ≤ 1000 ; relevé hors PR : lecture
   directe de `solution_md` par l'élève (question à David).
+
+### Réalisé (2026-12-22, PR 5b)
+
+Worktree `ubumaths-wt-annales-bac-selecteur`, branche `feat/annales-bac-selecteur`.
+
+- `ExerciseSelector.svelte` : le panneau de la bibliothèque (replié derrière l'entonnoir, recherche toujours
+  visible), filtres dans l'adresse de la fiche, `?version=` gardé ; une réponse en retard est ignorée ; textes accentués.
+- Le champ « Tags » du sélecteur disparaît : le panneau validé n'en a pas. David (2026-12-22) : ne pas le remettre ; s'il
+  manque à l'usage, une liste à choisir, ici et dans la bibliothèque.
+- `GET /api/exercises` : Zod de la pagination seule, un filtre invalide est ignoré. Trouvé à l'écran : un exercice
+  **sans correction** faisait échouer toute la liste (500) ; `solution_md` devient facultatif dans la réponse
+  (prod, 2026-12-22 : 0 variante sur 536 dans ce cas, mais les annales importées en auront).
+- Vu à l'écran : `e2e/verifs/selecteur-exercices-filtres.spec.ts` (ordinateur et Android).
+- Revues : `code-reviewer`, rien de bloquant ; corrigés : « page suivante » prenait les filtres en cours de saisie,
+  recherche encore lancée après la fermeture. `security-auditor`, rien de bloquant, aucun accès de plus ; corrigé
+  (antérieur) : un caractère nul dans l'adresse aurait donné un 500 (`filters.ts`).
+
+## Corrections des fiches (décision de David, 2026-12-22)
+
+À faire **avant l'import des annales**, dans un chantier à part (droits d'accès : phase 0, `security-auditor`).
+
+- **Constat** : la policy `Students can view assigned exercises` (`student_has_exercise_access`) ouvre l'exercice d'une
+  fiche distribuée, et `exercise_versions` suit : `solution_md` se lit par l'API **avant** la libération de la
+  correction (`correction-visibility.ts`), devoirs et évaluations compris. Prod : 483 exercices sur 487 sont dans une fiche.
+- **Décidé** : cacher la correction aux élèves pour les exercices donnés **par une fiche** ; la base ne la donne plus, le
+  serveur l'envoie une fois libérée. Exercice public ou donné seul : inchangé (sa page montre déjà la solution).
+- **Exception connue** : 11 exercices publics sont aussi dans des fiches, leur correction reste lisible par tous.

@@ -36,6 +36,8 @@
 		onclear: () => void;
 		/** Case « seulement rangés sur aucune notion » (bibliothèque du prof) */
 		showUnranked?: boolean;
+		/** Champ « Recherche » (le sélecteur d'une fiche a le sien, toujours visible) */
+		showSearch?: boolean;
 		/** Préfixe des identifiants (deux panneaux sur une page) */
 		idPrefix?: string;
 	}
@@ -46,6 +48,7 @@
 		onapply,
 		onclear,
 		showUnranked = false,
+		showSearch = true,
 		idPrefix = 'filters'
 	}: Props = $props();
 
@@ -147,15 +150,17 @@
 	}}
 >
 	<div class="grid gap-4 md:grid-cols-4">
-		<div class="space-y-2 md:col-span-2">
-			<Label for="{idPrefix}-search">Recherche</Label>
-			<Input
-				id="{idPrefix}-search"
-				type="search"
-				placeholder="Titre, source ou énoncé…"
-				bind:value={value.search}
-			/>
-		</div>
+		{#if showSearch}
+			<div class="space-y-2 md:col-span-2">
+				<Label for="{idPrefix}-search">Recherche</Label>
+				<Input
+					id="{idPrefix}-search"
+					type="search"
+					placeholder="Titre, source ou énoncé…"
+					bind:value={value.search}
+				/>
+			</div>
+		{/if}
 
 		<div class="space-y-2">
 			<Label>Catégorie</Label>

@@ -6,8 +6,9 @@
 	Features search, filters, pagination, and exercise preview.
 
 	Features:
-	- Search exercises by title (debounced)
-	- Filter by difficulty, grade levels, and tags
+	- Search exercises by title, source or statement (debounced)
+	- Same filters as the teacher's library (ExerciseFiltersPanel, ADR 0058),
+	  kept in the address of the worksheet page
 	- Display results in a list with compact preview
 	- Select multiple exercises
 	- Full exercise preview in modal
@@ -28,20 +29,22 @@
 	<ExerciseSelector
 	  onSelect={handleSelect}
 	  selectedIds={selectedIds}
+	  filterOptions={data.filterOptions}
 	  limit={10}
 	/>
 	```
 -->
 <script lang="ts">
 	import { lore } from '#lib/config/lore.ts';
+	import { replaceState } from '$app/navigation';
+	import { page as currentPage } from '$app/state';
 	import { SvelteMap } from 'svelte/reactivity';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
-	import { Label } from '#lib/components/ui/label/index.ts';
-	import MySelect from '#lib/components/MySelect.svelte';
 	import * as Dialog from '#lib/components/ui/dialog/index.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
+	import ExerciseFiltersPanel from '#lib/components/exercises/ExerciseFiltersPanel.svelte';
 	import { Separator } from '#lib/components/ui/separator/index.ts';
 	import { Checkbox } from '#lib/components/ui/checkbox/index.ts';
 	import {
@@ -58,12 +61,15 @@
 	import { formatGradeShort } from '#lib/utils/grades.ts';
 	import { displayedGrades } from '#lib/exercises/level.ts';
 	import type { Exercise } from '#lib/exercises/types.ts';
+	import { getExerciseContentSafe, exerciseCategoryLabel } from '#lib/exercises/types.ts';
 	import {
-		getExerciseContentSafe,
-		EXERCISE_CATEGORIES,
-		exerciseCategoryLabel
-	} from '#lib/exercises/types.ts';
-	import type { ExerciseCategory } from '#lib/exercises/types.ts';
+		EMPTY_EXERCISE_FILTERS,
+		hasActiveExerciseFilters,
+		parseExerciseFilters,
+		writeExerciseFilters,
+		type ExerciseFilterOptions,
+		type ExerciseFilterState
+	} from '#lib/exercises/filters.ts';
 	import ExercisePreview from './ExercisePreview.svelte';
 
 	// Types
@@ -81,12 +87,20 @@
 	// Props
 	interface Props {
 		onSelect: (exercises: Exercise[]) => void;
+		/** Listes du panneau de filtres (`loadExerciseFilterOptions`) */
+		filterOptions: ExerciseFilterOptions;
 		selectedIds?: string[];
 		limit?: number;
 		open?: boolean;
 	}
 
-	let { onSelect, selectedIds = [], limit, open = $bindable(false) }: Props = $props();
+	let {
+		onSelect,
+		filterOptions,
+		selectedIds = [],
+		limit,
+		open = $bindable(false)
+	}: Props = $props();
 
 	// State
 	let exercises = $state<ExerciseListItem[]>([]);
@@ -94,11 +108,10 @@
 	let isLoading = $state(false);
 	let loadError = $state<string | null>(null);
 
-	// Filter state
-	let searchQuery = $state('');
-	let selectedCategory = $state<ExerciseCategory | ''>('');
-	let selectedGrades = $state<string>('');
-	let selectedTags = $state<string>('');
+	// Filtres (ADR 0058 point 9) : lus de l'adresse à l'ouverture, réécrits dans l'adresse.
+	let filters = $state<ExerciseFilterState>(structuredClone(EMPTY_EXERCISE_FILTERS));
+	/** Filtres de la liste affichée (pas ceux en cours de saisie) */
+	let appliedFilters = $state<ExerciseFilterState>(structuredClone(EMPTY_EXERCISE_FILTERS));
 	let showFilters = $state(false);
 
 	// Selection state - using SvelteMap for reactivity
@@ -111,20 +124,42 @@
 	// Debounce timer
 	let searchTimer: ReturnType<typeof setTimeout>;
 
-	// Filter options
-	const categoryOptions = [{ value: '', label: 'Toutes' }, ...EXERCISE_CATEGORIES];
+	/** Numéro de la dernière recherche lancée : une réponse en retard est ignorée. */
+	let lastRequest = 0;
 
 	// Derived values
 	let selectionCount = $derived(selectedExercises.size);
 	let canSelectMore = $derived(limit === undefined || selectionCount < limit);
-	let hasActiveFilters = $derived(
-		selectedCategory !== '' || selectedGrades !== '' || selectedTags !== ''
-	);
+	let hasActiveFilters = $derived(hasActiveExerciseFilters(appliedFilters));
+
+	/**
+	 * Filtres de l'adresse de la fiche. L'adresse réelle, pas `page.url` : `replaceState`
+	 * ne met pas `page.url` à jour. Tags et « non rangées » n'ont pas de champ ici :
+	 * ignorés, sinon ils restreindraient la liste sans se voir.
+	 */
+	function filtersFromAddress(): ExerciseFilterState {
+		const parsed = parseExerciseFilters(new URL(window.location.href).searchParams);
+		return { ...parsed, tags: [], unranked: false };
+	}
+
+	/** Écrit les filtres dans l'adresse ; ses autres paramètres (`version`…) restent. */
+	function saveFiltersInAddress(): void {
+		const url = new URL(window.location.href);
+		writeExerciseFilters(url.searchParams, filters);
+		if (url.href === window.location.href) return;
+		replaceState(url, currentPage.state).catch((err: unknown) => {
+			console.error('Filtres non gardés dans l’adresse :', err);
+		});
+	}
 
 	/**
 	 * Fetch exercises from API
 	 */
-	async function fetchExercises(page = 1): Promise<void> {
+	async function fetchExercises(
+		page = 1,
+		requested: ExerciseFilterState = $state.snapshot(filters)
+	): Promise<void> {
+		const request = ++lastRequest;
 		isLoading = true;
 		loadError = null;
 
@@ -133,18 +168,7 @@
 			params.set('page', page.toString());
 			params.set('limit', '20');
 
-			if (searchQuery.trim()) {
-				params.set('search', searchQuery.trim());
-			}
-			if (selectedCategory) {
-				params.set('category', selectedCategory);
-			}
-			if (selectedGrades) {
-				params.set('grades', selectedGrades);
-			}
-			if (selectedTags) {
-				params.set('tags', selectedTags);
-			}
+			writeExerciseFilters(params, requested);
 
 			const response = await fetch(`/api/exercises?${params.toString()}`);
 			if (!response.ok) {
@@ -152,43 +176,47 @@
 			}
 
 			const data = await response.json();
+			if (request !== lastRequest) return;
 			exercises = data.exercises;
 			pagination = data.pagination;
+			appliedFilters = requested;
 		} catch (err) {
+			if (request !== lastRequest) return;
 			console.error('Error fetching exercises:', err);
 			loadError = `Impossible de charger les ${lore.learning.exercise}s`;
 		} finally {
-			isLoading = false;
+			if (request === lastRequest) isLoading = false;
 		}
+	}
+
+	/** Garde les filtres dans l'adresse et relance la recherche */
+	function search(): void {
+		clearTimeout(searchTimer);
+		saveFiltersInAddress();
+		fetchExercises(1);
 	}
 
 	/**
 	 * Handle search input with debounce
 	 */
 	function handleSearchInput(value: string): void {
-		searchQuery = value;
+		filters.search = value;
 		clearTimeout(searchTimer);
-		searchTimer = setTimeout(() => {
-			fetchExercises(1);
-		}, 400);
+		searchTimer = setTimeout(search, 400);
 	}
 
-	/**
-	 * Apply filters immediately
-	 */
+	/** Bouton du panneau : le panneau se replie pour montrer la liste */
 	function applyFilters(): void {
-		fetchExercises(1);
+		showFilters = false;
+		search();
 	}
 
 	/**
 	 * Clear all filters
 	 */
 	function clearFilters(): void {
-		searchQuery = '';
-		selectedCategory = '';
-		selectedGrades = '';
-		selectedTags = '';
-		fetchExercises(1);
+		filters = structuredClone(EMPTY_EXERCISE_FILTERS);
+		search();
 	}
 
 	/**
@@ -241,6 +269,7 @@
 		onSelect(selected);
 		// Clear selection after confirming
 		selectedExercises.clear();
+		clearTimeout(searchTimer);
 		open = false;
 	}
 
@@ -249,6 +278,7 @@
 	 */
 	function cancelSelection(): void {
 		selectedExercises.clear();
+		clearTimeout(searchTimer);
 		open = false;
 	}
 
@@ -259,11 +289,12 @@
 		if (isOpen) {
 			// Reset state when opening
 			selectedExercises.clear();
-			searchQuery = '';
-			selectedCategory = '';
-			selectedGrades = '';
-			selectedTags = '';
+			showFilters = false;
+			filters = filtersFromAddress();
 			fetchExercises(1);
+		} else {
+			// Recherche tapée juste avant de fermer : ni requête ni adresse après coup
+			clearTimeout(searchTimer);
 		}
 		open = isOpen;
 	}
@@ -273,7 +304,8 @@
 	 */
 	function goToPage(page: number): void {
 		if (page >= 1 && page <= pagination.totalPages) {
-			fetchExercises(page);
+			// Les filtres de la liste affichée, pas ceux en cours de saisie dans le panneau
+			fetchExercises(page, $state.snapshot(appliedFilters));
 		}
 	}
 
@@ -302,21 +334,22 @@
 		{/snippet}
 	</Dialog.Trigger>
 
-	<Dialog.Content class="max-h-[90vh] max-w-4xl overflow-hidden">
+	<Dialog.Content class="flex max-h-[90vh] flex-col sm:max-w-4xl">
 		<Dialog.Header>
-			<Dialog.Title>Selectionner des {lore.learning.exercise}s</Dialog.Title>
+			<Dialog.Title>Sélectionner des {lore.learning.exercise}s</Dialog.Title>
 			<Dialog.Description>
 				{#if limit}
-					{selectionCount} / {limit} {lore.learning.exercise}(s) selectionne(s)
+					{selectionCount} / {limit} {lore.learning.exercise}(s) sélectionnée(s)
 				{:else if selectionCount > 0}
-					{selectionCount} {lore.learning.exercise}(s) selectionne(s)
+					{selectionCount} {lore.learning.exercise}(s) sélectionnée(s)
 				{:else}
-					Recherchez et selectionnez les {lore.learning.exercise}s a ajouter
+					Recherchez et sélectionnez les {lore.learning.exercise}s à ajouter
 				{/if}
 			</Dialog.Description>
 		</Dialog.Header>
 
-		<div class="flex flex-col gap-4 overflow-hidden">
+		<!-- Une seule zone défile : filtres dépliés et liste (marge : contour du champ non rogné) -->
+		<div class="-m-1 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-1">
 			<!-- Search and filters -->
 			<div class="space-y-3">
 				<div class="flex gap-2">
@@ -326,9 +359,10 @@
 							class="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground"
 						/>
 						<Input
-							type="text"
-							placeholder="Rechercher par titre..."
-							value={searchQuery}
+							type="search"
+							aria-label="Rechercher une {lore.learning.exercise}"
+							placeholder="Titre, source ou énoncé…"
+							value={filters.search}
 							oninput={(e) => handleSearchInput(e.currentTarget.value)}
 							class="pl-10"
 						/>
@@ -340,7 +374,8 @@
 						size="icon"
 						onclick={() => (showFilters = !showFilters)}
 						class="relative"
-						aria-label="Afficher les filtres"
+						aria-label={showFilters ? 'Masquer les filtres' : 'Afficher les filtres'}
+						aria-expanded={showFilters}
 					>
 						<Filter class="h-4 w-4" />
 						{#if hasActiveFilters}
@@ -353,39 +388,14 @@
 				{#if showFilters}
 					<Card.Root>
 						<Card.Content class="pt-4">
-							<div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-								<div class="space-y-2">
-									<Label>Categorie</Label>
-									<MySelect type="single" bind:value={selectedCategory} items={categoryOptions} />
-								</div>
-
-								<div class="space-y-2">
-									<Label>Niveaux (ex: 6,5,4)</Label>
-									<Input
-										type="text"
-										placeholder="6,5,4,3"
-										bind:value={selectedGrades}
-										onblur={applyFilters}
-									/>
-								</div>
-
-								<div class="space-y-2">
-									<Label>Tags (ex: algebre,equations)</Label>
-									<Input
-										type="text"
-										placeholder="algebre,equations"
-										bind:value={selectedTags}
-										onblur={applyFilters}
-									/>
-								</div>
-							</div>
-
-							<div class="mt-4 flex justify-between">
-								<Button variant="ghost" size="sm" onclick={clearFilters}>
-									Effacer les filtres
-								</Button>
-								<Button size="sm" onclick={applyFilters}>Appliquer</Button>
-							</div>
+							<ExerciseFiltersPanel
+								bind:value={filters}
+								options={filterOptions}
+								onapply={applyFilters}
+								onclear={clearFilters}
+								showSearch={false}
+								idPrefix="selector-filters"
+							/>
 						</Card.Content>
 					</Card.Root>
 				{/if}
@@ -394,7 +404,7 @@
 			<Separator />
 
 			<!-- Exercise list -->
-			<div class="max-h-[400px] min-h-[300px] overflow-y-auto">
+			<div class="min-h-[300px]">
 				{#if isLoading}
 					<div class="flex items-center justify-center py-12">
 						<Loader2 class="h-8 w-8 animate-spin text-muted-foreground" />
@@ -402,16 +412,18 @@
 				{:else if loadError}
 					<div class="py-8 text-center">
 						<p class="text-destructive">{loadError}</p>
-						<Button variant="outline" size="sm" onclick={() => fetchExercises(1)} class="mt-4">
-							Reessayer
-						</Button>
+						<Button variant="outline" size="sm" onclick={search} class="mt-4">Réessayer</Button>
 					</div>
 				{:else if exercises.length === 0}
 					<div class="py-12 text-center text-muted-foreground">
 						<FileText class="mx-auto h-12 w-12 opacity-50" />
-						<p class="mt-2">Aucune {lore.learning.exercise} trouve</p>
-						{#if hasActiveFilters || searchQuery}
-							<Button variant="link" size="sm" onclick={clearFilters}>Effacer les filtres</Button>
+						{#if hasActiveFilters || appliedFilters.search.trim()}
+							<p class="mt-2">Aucune {lore.learning.exercise} ne correspond à ces filtres.</p>
+							<Button variant="outline" size="sm" class="mt-3" onclick={clearFilters}>
+								Retirer les filtres
+							</Button>
+						{:else}
+							<p class="mt-2">Aucune {lore.learning.exercise} trouvée</p>
 						{/if}
 					</div>
 				{:else}
@@ -435,7 +447,7 @@
 										checked={selected}
 										onCheckedChange={() => toggleExercise(exercise)}
 										{disabled}
-										aria-label="Selectionner {exercise.title || lore.learning.exercise}"
+										aria-label="Sélectionner {exercise.title || lore.learning.exercise}"
 									/>
 								</div>
 
@@ -459,7 +471,7 @@
 											size="icon"
 											class="h-8 w-8 shrink-0"
 											onclick={() => openPreview(exercise)}
-											aria-label="Apercu de la {lore.learning.exercise}"
+											aria-label="Aperçu de la {lore.learning.exercise}"
 										>
 											<Eye class="h-4 w-4" />
 										</Button>
@@ -472,7 +484,7 @@
 										</Badge>
 
 										{#if exercise.variables && exercise.variables.length > 0}
-											<Badge variant="outline">Parametrable</Badge>
+											<Badge variant="outline">Paramétrable</Badge>
 										{/if}
 
 										{#if shownGrades.length > 0}
@@ -489,7 +501,7 @@
 										{/if}
 
 										{#if alreadyAdded}
-											<Badge variant="secondary">Deja ajoute</Badge>
+											<Badge variant="secondary">Déjà ajoutée</Badge>
 										{/if}
 									</div>
 								</div>
@@ -512,7 +524,7 @@
 							size="icon"
 							disabled={pagination.page <= 1}
 							onclick={() => goToPage(pagination.page - 1)}
-							aria-label="Page precedente"
+							aria-label="Page précédente"
 						>
 							<ChevronLeft class="h-4 w-4" />
 						</Button>
@@ -545,7 +557,7 @@
 	<Dialog.Content class="max-h-[90vh] max-w-3xl overflow-hidden">
 		<Dialog.Header>
 			<div class="flex items-center justify-between">
-				<Dialog.Title>Apercu de la {lore.learning.exercise}</Dialog.Title>
+				<Dialog.Title>Aperçu de la {lore.learning.exercise}</Dialog.Title>
 				<Button variant="ghost" size="icon" onclick={closePreview} class="h-8 w-8">
 					<X class="h-4 w-4" />
 				</Button>
@@ -568,7 +580,7 @@
 					}}
 					disabled={!selected && !canSelectMore}
 				>
-					{selected ? 'Retire de la selection' : 'Ajouter a la selection'}
+					{selected ? 'Retirer de la sélection' : 'Ajouter à la sélection'}
 				</Button>
 			{/if}
 			<Button variant="outline" onclick={closePreview}>Fermer</Button>

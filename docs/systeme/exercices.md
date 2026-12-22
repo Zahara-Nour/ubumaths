@@ -110,6 +110,7 @@ qu'il faut encore relier au programme) ; **Catégorie**, **Format** ; **Source**
 puis l'année et le centre du sujet, ou « Sans source ») ; **Correction** (« Sans correction » : la
 liste des exercices dont un niveau de guidage n'a pas de solution). L'adresse de la page garde les
 filtres : la recharger ou l'envoyer redonne la même liste. Sans résultat, « Retirer les filtres ».
+Les mêmes filtres servent dans une fiche, au bouton « Ajouter des Corvées » (l'entonnoir les déplie).
 
 **Le prof — la page d'un exercice** (icône « Modifier » de la liste) :
 
@@ -477,8 +478,14 @@ le filtre Niveau aussi (ce dernier en base, même règle). Le schéma de répons
   page supprimé, adresse périmée) relit le total sur la première page : la pagination reste.
 - `src/lib/server/exercise-filter-options.ts` — les listes du panneau : arbre, thèmes non archivés
   par groupe, types de source, sujets d'examen (type, année, centre).
-- `ExerciseFiltersPanel.svelte`, `NodeFilterField.svelte` — le panneau, prévu pour la bibliothèque
-  et le sélecteur de fiche (ce dernier l'adopte en PR 5b).
+- `ExerciseFiltersPanel.svelte`, `NodeFilterField.svelte` — le panneau, commun à la bibliothèque et
+  au sélecteur de fiche (`ExerciseSelector.svelte`, qui a son propre champ de recherche,
+  `showSearch={false}`, et ne montre pas « non rangées »).
+- Sélecteur : filtres dans l'adresse **de la fiche** (à côté de `?version=`), relus à chaque
+  ouverture dans `window.location` (`replaceState` ne met pas `page.url` à jour) ; `tags` et
+  `non_rangees` y sont ignorés, faute de champ pour les montrer. `GET /api/exercises` ne valide en Zod
+  que la pagination (400) ; `solution_md` est facultatif dans sa réponse, sinon un exercice sans
+  correction ferait échouer toute la liste.
 
 Règles : ET entre filtres ; Notion avec descendance, ET entre nœuds ; Thèmes OU dans un groupe, ET
 entre groupes ; Niveau = possible au niveau choisi (lui ou un niveau d'avant, `grade_ancestors`),
@@ -486,7 +493,8 @@ exact en tête, « nouveau » = exact, `none` = aucun niveau affiché ; Source =
 l'exercice, `none` = ni type, ni sujet, ni texte ; Correction `without` = une variante sans
 `solution_md` (ni la sienne ni celle de `shared`) ; recherche = titre, source et `statement_md` de
 la dernière version. Tests : `tests/integration/exercices-filtres.test.ts`,
-`src/lib/exercises/__tests__/filters.test.ts`. _Vérifié le 2026-12-21._
+`src/lib/exercises/__tests__/filters.test.ts`, `ExerciseSelector-filtres.svelte.test.ts`,
+`e2e/verifs/selecteur-exercices-filtres.spec.ts`. _Vérifié le 2026-12-22._
 
 **Page publique** `(public)/exercice/[slug]` : cherche par jeton (`?token=`), puis par slug, puis
 par identifiant si le paramètre est un UUID. Le jeton prime : valide mais pour un autre exercice

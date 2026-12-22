@@ -347,8 +347,9 @@ est en consultation seule, `read_only` — [composants-ui.md § BackLink](../pra
 
 `ExerciseSelector.svelte` (choisir les exercices d'une fiche, `GET /api/exercises`) et son aperçu
 `ExercisePreview.svelte` montrent le **niveau calculé** de chaque exercice, à défaut ses niveaux
-cochés (`displayedGrades`, ADR 0058 ; détail dans [exercices.md](exercices.md)). Le filtre Niveau
-du sélecteur lit encore les niveaux cochés.
+cochés (`displayedGrades`, ADR 0058 ; détail dans [exercices.md](exercices.md)). Ses
+filtres sont ceux de la bibliothèque (`ExerciseFiltersPanel`), gardés dans l'adresse de la fiche ;
+leurs listes viennent du chargement de la page (`filterOptions`), dont l'arbre sert aussi aux notions.
 
 _Vérifié le 2026-12-21._
 

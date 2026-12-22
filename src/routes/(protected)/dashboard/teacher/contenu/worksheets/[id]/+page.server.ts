@@ -3,7 +3,7 @@ import { redirect, error } from '@sveltejs/kit';
 import { z } from 'zod';
 import { fetchWorksheetCitations } from '#lib/server/worksheets/citations.ts';
 import { listWorksheetStyles } from '#lib/server/worksheets/worksheet-styles.ts';
-import { loadActiveNodes } from '#lib/server/classification-nodes.ts';
+import { loadExerciseFilterOptions } from '#lib/server/exercise-filter-options.ts';
 import { loadWorksheetVersionChoices } from '#lib/server/exercise-versions.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import { VERSION_PARAM, requestedVersionNumber } from '#lib/exercises/edited-version.ts';
@@ -89,10 +89,11 @@ export const load: PageServerLoad = async ({ locals, params, fetch, url }) => {
 
 	// Les styles de l'AUTEUR de la fiche : l'admin qui ouvre la fiche du prof
 	// voit le style qu'elle porte, comme le PDF.
-	const [styles, nodes] = await Promise.all([
+	const [styles, filterOptions] = await Promise.all([
 		listWorksheetStyles(locals.supabase, data.worksheet.created_by),
-		// L'arbre des notions, pour les notions de la fiche (ADR 0041)
-		loadActiveNodes(locals.supabase)
+		// Listes des filtres du sélecteur d'exercices (ADR 0058) ; leur arbre des notions
+		// sert aussi aux notions de la fiche (ADR 0041)
+		loadExerciseFilterOptions(locals.supabase)
 	]);
 
 	return {
@@ -111,7 +112,8 @@ export const load: PageServerLoad = async ({ locals, params, fetch, url }) => {
 		tracks,
 		// Le menu « Style » : ceux de Chiphre, puis ceux du prof (lot 3b)
 		styles,
-		nodes,
+		nodes: filterOptions.nodes,
+		filterOptions,
 		user
 	};
 };
