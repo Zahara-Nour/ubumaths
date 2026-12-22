@@ -396,6 +396,12 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : le repère du plan",
+					"templateId": "25e4403a-0904-4b37-a830-fcd2c13070ec",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Lire les coordonnées d'un point",
 					"templateId": "d4f38d30-3575-472f-827c-cc2d8ad6c651",
 					"quantity": 2,
