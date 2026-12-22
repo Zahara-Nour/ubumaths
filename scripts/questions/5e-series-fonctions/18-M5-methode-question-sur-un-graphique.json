@@ -1,0 +1,202 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "5-143"
+	},
+	"title": "Méthode : répondre à une question sur un graphique",
+	"description": "Choisir sans lire quelle partie d'un graphique regarder : dépasser k, le moment du maximum, augmenter entre deux abscisses",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur le graphique d'une grandeur, pour savoir à partir de quand elle dépasse ${{k}}$, on regarde…\n\n```choix\n- la partie de la courbe au-dessus de la droite horizontale d'ordonnée ${{k}}$, et ses abscisses\n- le point de la courbe d'abscisse ${{k}}$\n- la partie de la courbe à droite de la droite verticale d'abscisse ${{k}}$\n- le point le plus haut de la courbe\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "5..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{k}}$ est une valeur de la grandeur, donc une ordonnée : on trace la droite horizontale d'ordonnée ${{k}}$, et la partie de la courbe au-dessus montre quand la grandeur dépasse ${{k}}$."
+				]
+			},
+			"hint": "${{k}}$ est-il une valeur de la grandeur ou une valeur de départ ?"
+		},
+		{
+			"statement": "Sur le graphique d'une grandeur, pour savoir **quand** elle est la plus grande, on regarde…\n\n```choix\n- le point le plus haut de la courbe, et on lit son abscisse\n- le point le plus haut de la courbe, et on lit son ordonnée\n- le point le plus à droite de la courbe\n- le point où la courbe coupe l'axe vertical\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La plus grande valeur est l'ordonnée du point le plus haut ; « quand » demande l'instant, qui se lit en abscisse."
+				]
+			},
+			"hint": "« Quand » : sur quel axe lit-on la réponse ?"
+		},
+		{
+			"statement": "Sur le graphique d'une grandeur, pour savoir si elle augmente entre les abscisses ${{a}}$ et ${{eval:a+2}}$, on regarde…\n\n```choix\n- si la courbe monte de gauche à droite entre les abscisses ${{a}}$ et ${{eval:a+2}}$\n- si la courbe est au-dessus de l'axe horizontal entre ${{a}}$ et ${{eval:a+2}}$\n- si ${{eval:a+2}}$ est plus grand que ${{a}}$\n- si l'ordonnée du point d'abscisse ${{eval:a+2}}$ est plus grande que ${{eval:a+2}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une grandeur augmente quand sa courbe monte de gauche à droite : on suit la courbe de l'abscisse ${{a}}$ à l'abscisse ${{eval:a+2}}$."
+				]
+			},
+			"hint": "À quoi ressemble la courbe d'une grandeur qui augmente ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Droite horizontale",
+			"variationIndex": 0,
+			"variables": {
+				"k": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : abscisse k",
+			"variationIndex": 0,
+			"variables": {
+				"k": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : droite verticale",
+			"variationIndex": 0,
+			"variables": {
+				"k": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : point le plus haut",
+			"variationIndex": 0,
+			"variables": {
+				"k": "10"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Plus haut, abscisse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : plus haut, ordonnée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : plus à droite",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : axe vertical",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "La courbe monte",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : au-dessus de l'axe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : b > a",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordonnée > abscisse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

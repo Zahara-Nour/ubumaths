@@ -1,0 +1,225 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "5-098"
+	},
+	"title": "Méthode : quelle forme pour la formule d'une dépendance ?",
+	"description": "Choisir sans calculer la forme de la formule d'une dépendance : prix par objet, prix fixe plus prix par objet, vitesse constante",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Chaque place de concert coûte ${{a}}$ €. On veut écrire le prix $p$, en euros, en fonction du nombre $n$ de places. La formule est…\n\n```choix\n- $p = {{a}}n$\n- $p = {{a}} + n$\n- $p = n + {{a}}n$\n- $n = {{a}}p$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le prix se répète pour chaque place : on multiplie ${{a}}$ par le nombre de places, $p = {{a}}n$.",
+					"$n = {{a}}p$ exprime $n$ en fonction de $p$, et donne un faux résultat."
+				]
+			},
+			"hint": "Qu'est-ce qui se répète pour chaque place ?"
+		},
+		{
+			"statement": "Un club demande ${{b}}$ € d'adhésion, puis ${{a}}$ € par séance. On veut écrire le prix $p$, en euros, en fonction du nombre $n$ de séances. La formule est…\n\n```choix\n- $p = {{b}} + {{a}}n$\n- $p = ({{b}} + {{a}})n$\n- $p = {{b}}n + {{a}}$\n- $p = {{b}} + {{a}} + n$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "10..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'adhésion se paie une fois : on l'ajoute. La séance se répète : ${{a}}n$. Donc $p = {{b}} + {{a}}n$.",
+					"$({{b}} + {{a}})n$ ferait payer l'adhésion à chaque séance ; ${{b}}n + {{a}}$ échange les deux prix."
+				]
+			},
+			"hint": "Qu'est-ce qui se paie une seule fois ?"
+		},
+		{
+			"statement": "Un train roule toujours à ${{v}}$ km/h. On veut écrire la distance $d$ parcourue, en km, en fonction de la durée $t$, en heures. La formule est…\n\n```choix\n- $d = {{v}}t$\n- $d = {{v}} + t$\n- $t = {{v}}d$\n- $d = t \\div {{v}}$\n```",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "60..120"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque heure, le train parcourt ${{v}}$ km : en $t$ heures, $d = {{v}} \\times t = {{v}}t$."
+				]
+			},
+			"hint": "Combien de kilomètres en $2$ heures ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "p = an",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a + n",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n + an",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n = ap",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "p = b + an",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "15"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : (b + a)n",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "15"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : bn + a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "15"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : b + a + n",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "15"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "d = vt",
+			"variationIndex": 2,
+			"variables": {
+				"v": "80"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : v + t",
+			"variationIndex": 2,
+			"variables": {
+				"v": "80"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : t = vd",
+			"variationIndex": 2,
+			"variables": {
+				"v": "80"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : t ÷ v",
+			"variationIndex": 2,
+			"variables": {
+				"v": "80"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,153 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "5-097"
+	},
+	"title": "Cours : vrai ou faux sur la production d'un tableau de valeurs",
+	"description": "Vrai ou faux : la valeur sous k pour p = an + b ; on choisit les valeurs de départ ; c × c n'est pas 2c",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On produit le tableau de valeurs de la formule $p = {{a}}n + {{b}}$. Sous $n = {{k}}$, on écrit ${{eval:a*k+b}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $p = {{a}} \\times {{k}} + {{b}} = {{eval:a*k}} + {{b}} = {{eval:a*k+b}}$ : la multiplication d'abord."
+				]
+			},
+			"hint": "Remplace $n$ par ${{k}}$ et calcule, la multiplication d'abord."
+		},
+		{
+			"statement": "Pour produire un tableau de valeurs, on peut choisir soi-même les valeurs de la première ligne.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Les valeurs de départ se choisissent (souvent des nombres simples : $0$, $1$, $2$, $10$…) ; la seconde ligne, elle, se calcule."
+				]
+			},
+			"hint": "Qui décide des valeurs de départ ?"
+		},
+		{
+			"statement": "On produit le tableau de valeurs de la formule $A = c \\times c$. Sous $c = {{c}}$, on écrit ${{eval:2*c}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $c \\times c$ veut dire ${{c}} \\times {{c}} = {{eval:c*c}}$.",
+					"${{eval:2*c}}$, c'est ${{c}} + {{c}}$ ou $2 \\times {{c}}$ : un autre calcul."
+				]
+			},
+			"hint": "Que vaut ${{c}} \\times {{c}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"k": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"k": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

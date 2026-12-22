@@ -1,0 +1,304 @@
+{
+	"id": "b9e88a6e-40ea-43fa-b763-ad0c12c16d5f",
+	"title": "Entrées et sorties d'un programme",
+	"description": "Reconnaître l'entrée et la sortie d'un programme Scratch, et calculer les sorties d'un programme à deux entrées.",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 90,
+	"status": "published",
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Voici un programme.\n\n```scratch\nquand le drapeau vert pressé\ndemander [Choisis un nombre.] et attendre\nmettre [résultat v] à ((réponse) * ({{a}}))\nmettre [résultat v] à ((résultat) + ({{b}}))\ndire (résultat)\n```\n\nQuelle est l'**entrée** de ce programme ?\n\n````choix\n- le nombre tapé au clavier, en réponse à la question\n- le nombre que dit le lutin à la fin\n- le nombre ${{a}}$, écrit dans le programme\n````",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une **entrée** est une donnée que le programme reçoit pendant qu'il tourne (ici, ce qu'on tape au clavier) ; une **sortie** est ce qu'il communique à la fin (ici, ce que dit le lutin).",
+					"Le bloc « demander » attend que l'utilisateur tape un nombre : c'est l'entrée.",
+					"Le nombre ${{a}}$ est écrit dans le programme : il est le même à chaque exécution, ce n'est pas une entrée.",
+					"L'entrée est **le nombre tapé au clavier**."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Voici un programme.\n\n```scratch\nquand le drapeau vert pressé\ndemander [Choisis un nombre.] et attendre\nmettre [résultat v] à ((réponse) * ({{a}}))\nmettre [résultat v] à ((résultat) + ({{b}}))\ndire (résultat)\n```\n\nQuelle est la **sortie** de ce programme ?\n\n````choix\n- le nombre que dit le lutin à la fin\n- le nombre tapé au clavier, en réponse à la question\n- le nombre ${{b}}$, écrit dans le programme\n````",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une **entrée** est une donnée que le programme reçoit pendant qu'il tourne (ici, ce qu'on tape au clavier) ; une **sortie** est ce qu'il communique à la fin (ici, ce que dit le lutin).",
+					"Le bloc « dire » montre le contenu de la variable « résultat » : c'est la sortie.",
+					"La sortie est **le nombre que dit le lutin**."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*(p+q)}}",
+					"expectedErrors": [
+						{
+							"label": "× 2 oublié",
+							"answer": "{{eval:p+q}}",
+							"message": "Tu as seulement ajouté les deux nombres : le programme multiplie ensuite la somme par 2."
+						},
+						{
+							"label": "Sorties échangées",
+							"answer": "{{if:p*q!=2*(p+q)|{{eval:p*q}}|{{eval:p+q}}}}",
+							"message": "C'est la seconde sortie : le lutin dit d'abord 2 × (longueur + largeur)."
+						},
+						{
+							"label": "Priorités",
+							"answer": "{{eval:2*p+q}}",
+							"message": "Tu as multiplié seulement la longueur par 2 : les parenthèses font calculer la somme d'abord."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:p*q}}",
+					"expectedErrors": [
+						{
+							"label": "Somme",
+							"answer": "{{eval:p+q}}",
+							"message": "Tu as ajouté les deux nombres : la seconde sortie est leur produit."
+						},
+						{
+							"label": "Sorties échangées",
+							"answer": "{{if:p*q!=2*(p+q)|{{eval:2*(p+q)}}|{{eval:p+q}}}}",
+							"message": "C'est la première sortie : le lutin dit ensuite longueur × largeur."
+						},
+						{
+							"label": "Double",
+							"answer": "{{eval:2*p*q}}",
+							"message": "Tu as multiplié par 2 : la seconde sortie est seulement longueur × largeur."
+						}
+					]
+				}
+			],
+			"statement": "Voici un programme qui travaille sur un rectangle.\n\n```scratch\nquand le drapeau vert pressé\ndemander [Longueur ?] et attendre\nmettre [longueur v] à (réponse)\ndemander [Largeur ?] et attendre\nmettre [largeur v] à (réponse)\ndire ((2) * ((longueur) + (largeur))) pendant (2) secondes\ndire ((longueur) * (largeur))\n```\n\nCe programme a deux entrées et deux sorties. On tape ${{p}}$, puis ${{q}}$. Quelles sont ses deux sorties, dans l'ordre ?\n\nPremière sortie : $?$\n\nSeconde sortie : $?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3..12"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["p>q"],
+			"correction": {
+				"steps": [
+					"Les deux **entrées** sont les nombres tapés : *longueur* $= {{p}}$ et *largeur* $= {{q}}$.",
+					"Première sortie : $2 \\times ({{p}} + {{q}}) = \\textcolor{{{color:primary.0}}}{{{eval:2*(p+q)}}}$ (le périmètre).",
+					"Seconde sortie : ${{p}} \\times {{q}} = \\textcolor{{{color:primary.1}}}{{{eval:p*q}}}$ (l'aire)."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "Entrée : le nombre tapé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "Erreur : la sortie prise pour l'entrée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "Erreur : la constante prise pour l'entrée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "Sortie : le nombre dit",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "Erreur : l'entrée prise pour la sortie",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["22", "28"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "7",
+				"q": "4"
+			},
+			"description": "7 et 4 : 22 puis 28",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["28", "22"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "7",
+				"q": "4"
+			},
+			"description": "Erreur : sorties inversées",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["11", "28"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "7",
+				"q": "4"
+			},
+			"description": "Erreur : demi-périmètre (11)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["5", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as seulement ajouté les deux nombres : le programme multiplie ensuite la somme par 2."
+			},
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"description": "Erreur prévue : × 2 oublié (case 1)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["6", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la seconde sortie : le lutin dit d'abord 2 × (longueur + largeur)."
+			},
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"description": "Erreur prévue : Sorties échangées (case 1)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["8", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié seulement la longueur par 2 : les parenthèses font calculer la somme d'abord."
+			},
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"description": "Erreur prévue : Priorités (case 1)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["10", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les deux nombres : la seconde sortie est leur produit."
+			},
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"description": "Erreur prévue : Somme (case 2)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["10", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la première sortie : le lutin dit ensuite longueur × largeur."
+			},
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"description": "Erreur prévue : Sorties échangées (case 2)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["10", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 2 : la seconde sortie est seulement longueur × largeur."
+			},
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"description": "Erreur prévue : Double (case 2)",
+			"variationIndex": 2
+		}
+	]
+}
