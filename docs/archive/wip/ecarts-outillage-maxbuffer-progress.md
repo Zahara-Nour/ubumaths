@@ -1,19 +1,14 @@
 ---
 title: Lot d'écarts outillage-maxbuffer
 date: 2026-12-22
-status: en cours
+status: terminé
 ---
 
 # Lot `outillage-maxbuffer` (L236)
 
 ## Reprendre ici
 
-- **État** : PR ouverte, `maxBuffer` ajouté aux appels `git` qui n'en avaient pas.
-- **Prochaine action** : merger quand la CI est verte, puis clore le lot (barrer L236 au
-  registre, `fait (#PR, date)` dans `ecarts-lots.md`, archiver ce journal).
-- **En attente de David** : rien.
-- **Pièges** : aucun.
-- **Worktree** : `../ubumaths-wt-ecarts-outillage-maxbuffer`, branche `fix/ecarts-outillage-maxbuffer`.
+- **État** : lot fini, #4445 mergée le 2026-12-22 ; L236 barré au registre.
 
 ## Journal
 
