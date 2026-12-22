@@ -14,6 +14,7 @@ import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js';
 
 import { GET as getStudentWorksheet } from '../../src/routes/api/student/worksheets/[assignmentId]/+server';
+import { load as loadPublicExercise } from '../../src/routes/(public)/exercice/[slug]/+page.server';
 import {
 	cleanupAllTestData,
 	createServiceRoleClient,
@@ -88,6 +89,8 @@ let publicExercise: string;
 let givenExercise: string;
 /** Assignation « public » hors fiche : n'ouvre rien */
 let publicAssignment: string;
+/** Assigné à l'élève par un autre que son auteur : n'ouvre rien */
+let foreignAssignment: string;
 
 // ============================================================================
 // FONCTIONS
@@ -174,6 +177,7 @@ beforeAll(async () => {
 	publicExercise = await exercise();
 	givenExercise = await exercise();
 	publicAssignment = await exercise();
+	foreignAssignment = await exercise();
 	const { error: publicError } = await service
 		.from('exercises')
 		.update({ is_public: true })
@@ -190,6 +194,14 @@ beforeAll(async () => {
 		exercise_id: publicAssignment,
 		assigned_by: teacherId,
 		assigned_to_type: 'public',
+		is_active: true
+	});
+	const admin = await TestData.profile().withRole('admin').create();
+	await insert('exercise_assignments', {
+		exercise_id: foreignAssignment,
+		assigned_by: admin.id,
+		assigned_to_type: 'student',
+		student_id: studentId,
 		is_active: true
 	});
 
@@ -251,9 +263,10 @@ afterAll(async () => {
 	await purgeTokens();
 	// Dans cet ordre : une ligne de fiche et une assignation retiennent leur exercice, et un exercice
 	// public resté orphelin fausserait les recherches de la suite suivante
+	await service.from('exercise_assignments').delete().eq('student_id', studentId);
+	await service.from('exercise_assignments').delete().eq('assigned_by', teacherId);
 	for (const [table, column] of [
 		['worksheets', 'created_by'],
-		['exercise_assignments', 'assigned_by'],
 		['exercises', 'created_by']
 	]) {
 		const { error } = await service
@@ -319,6 +332,37 @@ describe('exercice lu par une fiche seulement', () => {
 	});
 });
 
+it('un exercice privé, ouvert par son adresse publique, est refusé (403) et non en panne', async () => {
+	await expect(
+		loadPublicExercise({
+			params: { slug: worksheetOnly },
+			locals: { supabase: student },
+			url: new URL(`http://localhost/exercice/${worksheetOnly}`)
+		} as never)
+	).rejects.toMatchObject({ status: 403 });
+});
+
+it('B5 : l’ancien membre relit sa fiche, aux mêmes règles', async () => {
+	const setStatus = async (status: 'active' | 'archived') => {
+		const { data, error } = await service
+			.from('class_members')
+			.update({ status })
+			.eq('student_id', studentId)
+			.select('id');
+		expect(error).toBeNull();
+		expect(data).toHaveLength(1);
+	};
+	await setStatus('archived');
+	try {
+		const page = await studentPage();
+		expect(page).toContain('ENONCE');
+		expect(page).not.toContain('SECRET');
+		expect(await versionsRead(student, worksheetOnly)).toBe(0);
+	} finally {
+		await setStatus('active');
+	}
+});
+
 describe('B4 : public ou donné seul, même s’il est aussi dans une fiche', () => {
 	it('l’exercice public se lit, sans compte compris', async () => {
 		expect(await versionsRead(student, publicExercise)).toBe(1);
@@ -337,7 +381,9 @@ describe('B4 : public ou donné seul, même s’il est aussi dans une fiche', ()
 		expect(ids).toContain(givenExercise);
 		expect(ids).toContain(publicExercise);
 		expect(ids).not.toContain(publicAssignment);
+		expect(ids).not.toContain(foreignAssignment);
 		expect(ids).not.toContain(worksheetOnly);
+		expect(await versionsRead(student, foreignAssignment)).toBe(0);
 	});
 });
 

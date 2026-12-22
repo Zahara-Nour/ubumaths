@@ -276,6 +276,27 @@ export async function getExercise(supabase: SupabaseClient<Database>, id: string
 }
 
 /**
+ * L'adresse (slug ou identifiant) désigne-t-elle un exercice privé que ce compte peut lire ?
+ *
+ * À demander avant `getExerciseBySlug` : l'élève qui n'a l'exercice que par une fiche lit sa ligne,
+ * pas sa version, et charger le contenu échouerait.
+ */
+export async function isPrivateExercise(
+	supabase: SupabaseClient<Database>,
+	slugOrId: string,
+	column: 'slug' | 'id'
+): Promise<boolean> {
+	const { data, error } = await supabase
+		.from('exercises')
+		.select('id')
+		.eq(column, slugOrId)
+		.eq('is_public', false)
+		.limit(1);
+	if (error) throw new Error(`Exercice illisible : ${error.message}`);
+	return data.length > 0;
+}
+
+/**
  * Get a single exercise by slug.
  *
  * Tags are fetched from `resource_tags` and merged into the returned

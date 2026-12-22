@@ -16,13 +16,14 @@ type ExerciseRow = Database['public']['Tables']['exercises']['Row'] & ExerciseVe
 
 vi.mock('#lib/server/exercises.ts', () => ({
 	getExerciseBySlug: vi.fn(),
-	getExercise: vi.fn()
+	getExercise: vi.fn(),
+	isPrivateExercise: vi.fn(async () => false)
 }));
 vi.mock('#lib/server/exercise-share-tokens.ts', () => ({
 	getExerciseByShareToken: vi.fn()
 }));
 
-const { getExerciseBySlug } = await import('#lib/server/exercises.ts');
+const { getExerciseBySlug, isPrivateExercise } = await import('#lib/server/exercises.ts');
 const { getExerciseByShareToken } = await import('#lib/server/exercise-share-tokens.ts');
 const { load } = await import('../+page.server');
 
@@ -188,6 +189,16 @@ describe('/exercice/[slug] — jeton et adresse', () => {
 		vi.mocked(getExerciseByShareToken).mockResolvedValue({ data: null, error: 'Token invalide' });
 		vi.mocked(getExerciseBySlug).mockResolvedValue({ data: exerciseRow(), error: null });
 		expect((await loadPage('?token=abc')).exercise.id).toBe('550e8400-e29b-41d4-a716-446655440003');
+	});
+
+	it('exercice privé sans jeton valable → 403, sans lire son contenu', async () => {
+		// L'élève qui n'a l'exercice que par une fiche lit la ligne, pas la version : charger le
+		// contenu lèverait (500)
+		vi.mocked(isPrivateExercise).mockResolvedValueOnce(true);
+		vi.mocked(getExerciseBySlug).mockRejectedValue(new Error('sans version lisible'));
+		expect(await loadStatus('')).toBe(403);
+		expect(getExerciseBySlug).not.toHaveBeenCalled();
+		vi.mocked(getExerciseBySlug).mockReset();
 	});
 
 	it('jeton invalide + adresse inconnue → 404', async () => {

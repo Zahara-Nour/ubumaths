@@ -71,6 +71,11 @@ const V1: Contenu = {
 	shared: { statement_md: 'Commun v1' },
 	generic_functions: ['f']
 };
+/** Ce que rend un lien sans compte : la correction retirée en base (20261222131834) */
+const V1_SANS_CORRECTION = {
+	...V1,
+	variations: [{ label: 'guidé', statement_md: 'Énoncé v1' }]
+};
 const V2: Contenu = {
 	variations: [{ label: 'guidé', statement_md: 'Énoncé v2', solution_md: 'Corrigé v2' }],
 	shared: { statement_md: 'Commun v2' },
@@ -539,7 +544,7 @@ describe('structure et suppression', () => {
 // 3. ACCÈS
 // ============================================================================
 
-describe('accès : une version se lit exactement quand son exercice se lit', () => {
+describe('accès : une version se lit comme son exercice, sauf par une fiche', () => {
 	const acteurs = () =>
 		[
 			['l’auteur', auteur],
@@ -549,16 +554,18 @@ describe('accès : une version se lit exactement quand son exercice se lit', () 
 			['un visiteur anonyme', visiteur]
 		] as const;
 
-	it('exercice privé : lisent l’auteur, l’élève qui a la fiche et l’élève affecté, personne d’autre', async () => {
+	it('exercice privé : lisent l’auteur et l’élève affecté ; par une fiche, l’exercice sans sa version', async () => {
 		const lus: Record<string, number[]> = {};
 		for (const [nom, client] of acteurs()) {
 			lus[nom] = await versionsLues(client, exoPrive);
-			// Parité : jamais une version sans son exercice, ni l'inverse
-			expect(lus[nom].length > 0, nom).toBe(await exerciceLu(client, exoPrive));
+			// Par une fiche, l'exercice se lit sans sa version, qui porte la correction
+			// (20261222131834) ; partout ailleurs, l'un ne va pas sans l'autre
+			const attendu = nom === 'un élève de la classe qui a la fiche' || lus[nom].length > 0;
+			expect(await exerciceLu(client, exoPrive), nom).toBe(attendu);
 		}
 		expect(lus).toEqual({
 			'l’auteur': [1, 2],
-			'un élève de la classe qui a la fiche': [1, 2],
+			'un élève de la classe qui a la fiche': [],
 			'un élève d’une autre classe': [],
 			// L'élève affecté sans fiche lit l'exercice (E78, 20261126091954) : la version suit
 			// l'exercice, elle n'ouvre rien de plus
@@ -650,7 +657,7 @@ describe('fiche restée en v1, exercice passé en v2', () => {
 	it.each([
 		['get_worksheet_by_share_token', JOURNAL_TOKEN],
 		['get_course_worksheet_by_share_token', COURSE_TOKEN]
-	])('%s rend la v1 de la fiche', async (fonction, token) => {
+	])('%s rend la v1 de la fiche, sans la correction', async (fonction, token) => {
 		const { data, error } = await visiteur.rpc(fonction, {
 			p_token: token,
 			p_worksheet_id: ficheId
@@ -658,7 +665,7 @@ describe('fiche restée en v1, exercice passé en v2', () => {
 		expect(error).toBeNull();
 		const lignes = (data as { exercises: LigneRendue[] }).exercises;
 		expect(lignes).toHaveLength(1);
-		expect(contenuDe(lignes[0].exercise)).toEqual(V1);
+		expect(contenuDe(lignes[0].exercise)).toEqual(V1_SANS_CORRECTION);
 	});
 
 	it('get_exercise_by_share_token (hors fiche) rend la dernière version', async () => {
