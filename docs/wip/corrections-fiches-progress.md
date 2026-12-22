@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 validée le 2026-12-22 (B1 à B8, Q1 oui). PR 1 (le serveur lit, rien n'est retiré en base) codée,
-  relue, vérifiée à l'écran ; mergée dès que la CI est verte.
-- **Prochaine action** : après le `deploy:prod` de la PR 1, PR 2 (§ « À couvrir par la PR 2 »), tests d'intégration rouges
-  d'abord.
-- **En attente de David** : `deploy:prod`, à sa demande explicite, avant la migration de la PR 2.
-- **Pièges** : la migration de la PR 2 retire un accès dont le code en prod dépend : `deploy:prod` de la PR 1 **avant**
-  `db:migrate`. Une version illisible ne donne pas d'erreur (RLS), seulement un contenu absent.
-- **Worktree** : `ubumaths-wt-corrections-fiches`, branche `feat/corrections-fiches`.
+- **État** : phase 0 validée le 2026-12-22 (B1 à B8, Q1 oui). PR 1 (le serveur lit, rien n'est retiré en base) mergée le
+  2026-12-22 (#4439), **pas encore en prod**.
+- **Prochaine action** : PR 2 (§ « À couvrir par la PR 2 »), tests d'intégration rouges d'abord. La coder est possible tout
+  de suite ; ne la merger qu'après le `deploy:prod` de la PR 1.
+- **En attente de David** : `deploy:prod`, à sa demande explicite.
+- **Pièges** : la migration de la PR 2 retire un accès dont le code en prod dépend, et `db:migrate` pousse toutes les
+  migrations de `main` : mergée trop tôt, une autre session l'appliquerait. Une version illisible ne donne pas d'erreur
+  (RLS), seulement un contenu absent.
+- **Worktree** : aucun (celui de la PR 1 retiré au merge).
 
 ## Constat (code et prod en lecture seule, 2026-12-22)
 
