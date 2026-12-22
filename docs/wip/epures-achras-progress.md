@@ -4,7 +4,7 @@
 
 - **État** : chantier ouvert le 2026-12-21. Étape 1 (le bloc), **phase 0 posée à David**, rien codé.
 - **Prochaine action** : réponses de David aux questions de phase 0 (§ Phase 0 de l'étape 1) ; relevé et deux vérifications faits.
-- **En attente de David** : Q1 à Q7.
+- **En attente de David** : Q1, Q3 à Q6, Q8 ; Q2 bis (les constructions ordinaires restent-elles dans les jeux de classe ?).
 - **Pièges** : la case `figure` n'est pas dans `CHALLENGE_KINDS` (une construction courte doit
   rester dans les jeux de classe) : il faudra un marqueur « épure » (Q2) ; le juge rend déjà
   faux un point « placé à l'œil ».
@@ -103,4 +103,11 @@ Questions posées à David le 2026-12-21 (voir la conversation) :
 - **Q4** : budget de gestes dans une série : note, ou seulement indication ?
 - **Q5** : instruments permis (règle et compas seuls, ou aussi l'équerre) ?
 - **Q6** : les premières épures (liste et niveaux) ?
-- **Q7** : figure tirée d'une graine, ou épures fixes ? Faut-il un juge « on déforme » ?
+- ~~**Q7**~~ : retirée (les variables `{{…}}` donnent déjà une figure par élève ; pas de juge « on déforme »).
+- **Q8** : l'épure porte-t-elle sa solution, écrite par l'auteur (preuve de faisabilité, budget, corrigé) ?
+
+Réponses de David :
+
+- **Q2** (2026-12-22) : une épure est **écartée des jeux de classe** : trop longue pour un jeu où
+  la rapidité compte. Reste ouvert (Q2 bis) : les constructions ordinaires (sans budget) y
+  restent-elles, comme aujourd'hui ?
