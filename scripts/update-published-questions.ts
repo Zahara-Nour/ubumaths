@@ -55,7 +55,8 @@
  *          programmes-erreurs-4, proportionnalite-erreurs-5, parallelogrammes-erreurs-5,
  *          pythagore-erreurs-4, calcul-litteral-erreurs-4, puissances-erreurs-5,
  *          calcul-litteral-erreurs-5, statistiques-erreurs-4, statistiques-erreurs-5,
- *          equations-erreurs-4, milieux-erreurs-4, equations-erreurs-5, ratios-erreurs-4
+ *          equations-erreurs-4, milieux-erreurs-4, equations-erreurs-5, ratios-erreurs-4,
+ *          fonctions-erreurs-5
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1451,6 +1452,14 @@ const EQUATIONS_ERREURS_5: readonly string[] = [
 	'59ac62a2-3539-44f4-af7f-7c03cb4617f0' // 5 « Compléter une multiplication à trou »
 ];
 
+/** Chantier `series-5e-fonctions` : erreurs prévues ajoutées aux modèles publiés de 5e repris dans les séries du
+ *  chapitre « Relier deux grandeurs : la notion de fonction » ; consigne de 832df844 v0 corrigée (V355) */
+const FONCTIONS_ERREURS_5: readonly string[] = [
+	'ef117fcd-d836-4f38-a72b-f3d6ef81f8c2', // 5 « Produire un tableau de valeurs »
+	'832df844-77ad-49d1-812b-2eb4fea55f62', // 5 « Interpréter un graphique cartésien »
+	'b9e88a6e-40ea-43fa-b763-ad0c12c16d5f' // 5 « Entrées et sorties d'un programme »
+];
+
 const MILIEUX_ERREURS_4: readonly string[] = [
 	'75713f0c-f3d9-4c89-af22-9d6f3a4f5ee0', // 4 « Triangle inscrit dans un demi-cercle »
 	'bdcc75c5-697a-44ae-824a-41ed7dd8ba81', // 4 « Droite des milieux »
@@ -1944,6 +1953,10 @@ const LOTS: Record<string, Lot> = {
 	'equations-erreurs-5': {
 		dossier: 'scripts/questions/5e-series-equations-erreurs',
 		cibles: EQUATIONS_ERREURS_5
+	},
+	'fonctions-erreurs-5': {
+		dossier: 'scripts/questions/5e-series-fonctions-erreurs',
+		cibles: FONCTIONS_ERREURS_5
 	},
 	'ecarts-modeles-contenu': {
 		dossier: 'scripts/questions/ecarts-modeles-contenu',

@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "5-143"
+	},
+	"title": "Cours : interpréter un graphique cartésien (carte)",
+	"description": "Carte de cours : courbe qui monte ou descend ; le point le plus haut ; dépasser un seuil (droite horizontale)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment **interpréter** un graphique cartésien ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Quand la courbe **monte** de gauche à droite, la grandeur **augmente** ; quand elle **descend**, la grandeur **diminue**.",
+					"Le point le plus haut donne la plus grande valeur, et son abscisse dit **quand** elle est atteinte.",
+					"« Pour quelles valeurs la grandeur dépasse-t-elle $10$ ? » : on trace la droite horizontale d'ordonnée $10$, on regarde la partie de la courbe **au-dessus**, et on lit ses abscisses."
+				]
+			},
+			"hint": "Que fait la courbe quand la grandeur augmente ?"
+		}
+	],
+	"testSpecs": []
+}

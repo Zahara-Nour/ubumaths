@@ -1,0 +1,134 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "5-092"
+	},
+	"title": "Cours : vrai ou faux sur « en fonction de »",
+	"description": "Vrai ou faux : la distance en fonction de la durée ; dans p = kn, c'est p qui est exprimé en fonction de n ; la pointure n'est pas fonction de l'âge",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une voiture roule toujours à la même vitesse. La distance qu'elle parcourt peut s'exprimer en fonction de la durée du trajet.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Quand on connaît la durée, on calcule la distance : à $90$ km/h, en $2$ h, elle parcourt $180$ km.",
+					"La distance dépend de la durée : on l'exprime en fonction de la durée."
+				]
+			},
+			"hint": "Si on connaît la durée, peut-on calculer la distance ?"
+		},
+		{
+			"statement": "Dans la formule $p = {{k}}n$, c'est $n$ qui est exprimé en fonction de $p$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Dans $p = {{k}}n$, on part de $n$ et on obtient $p$ : c'est $p$ qui est exprimé en fonction de $n$.",
+					"La grandeur exprimée est seule d'un côté du signe $=$ ; celle dont on part est dans le calcul."
+				]
+			},
+			"hint": "Laquelle des deux lettres est seule d'un côté du signe $=$ ?"
+		},
+		{
+			"statement": "La pointure d'un élève est fonction de son âge : si on connaît l'âge d'un élève, on peut calculer sa pointure.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Deux élèves du même âge n'ont pas forcément la même pointure : l'âge ne permet pas de calculer la pointure.",
+					"Pour exprimer une grandeur en fonction d'une autre, il faut qu'à chaque valeur de l'une corresponde une seule valeur de l'autre."
+				]
+			},
+			"hint": "Deux élèves de $12$ ans ont-ils toujours la même pointure ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"k": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"k": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

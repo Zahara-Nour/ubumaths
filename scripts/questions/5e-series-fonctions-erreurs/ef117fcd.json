@@ -1,0 +1,681 @@
+{
+	"id": "ef117fcd-d836-4f38-a72b-f3d6ef81f8c2",
+	"title": "Produire un tableau de valeurs",
+	"description": "Compléter un tableau de valeurs à partir d'une situation décrite en mots (prix avec livraison) ou d'un programme de calcul, sans formule donnée",
+	"grades": ["5"],
+	"level": 10,
+	"delay": 120,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*x1+b}}",
+					"expectedErrors": [
+						{
+							"label": "Livraison oubliée",
+							"answer": "{{eval:a*x1}}",
+							"message": "Tu as oublié la livraison : elle se paie une fois, et s'ajoute au prix des tulipes."
+						},
+						{
+							"label": "Livraison payée par tulipe",
+							"answer": "{{if:x1!=1|{{eval:(a+b)*x1}}|{{eval:a*x1}}}}",
+							"message": "Tu as fait payer la livraison pour chaque tulipe : elle ne se paie qu'une fois."
+						},
+						{
+							"label": "Prix échangés",
+							"answer": "{{if:(x1-1)*(a-b)!=0|{{if:a*x1!=b*x1+a|{{eval:b*x1+a}}|{{eval:(a+b)*x1}}}}|{{eval:a*x1}}}}",
+							"message": "Tu as échangé les deux prix : on multiplie le prix d'une tulipe par le nombre de tulipes, puis on ajoute la livraison."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*x2+b}}",
+					"expectedErrors": [
+						{
+							"label": "Livraison oubliée",
+							"answer": "{{eval:a*x2}}",
+							"message": "Tu as oublié la livraison : elle se paie une fois, et s'ajoute au prix des tulipes."
+						},
+						{
+							"label": "Livraison payée par tulipe",
+							"answer": "{{if:x2!=1|{{eval:(a+b)*x2}}|{{eval:a*x2}}}}",
+							"message": "Tu as fait payer la livraison pour chaque tulipe : elle ne se paie qu'une fois."
+						},
+						{
+							"label": "Prix échangés",
+							"answer": "{{if:(x2-1)*(a-b)!=0|{{if:a*x2!=b*x2+a|{{eval:b*x2+a}}|{{eval:(a+b)*x2}}}}|{{eval:a*x2}}}}",
+							"message": "Tu as échangé les deux prix : on multiplie le prix d'une tulipe par le nombre de tulipes, puis on ajoute la livraison."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*x3+b}}",
+					"expectedErrors": [
+						{
+							"label": "Livraison oubliée",
+							"answer": "{{eval:a*x3}}",
+							"message": "Tu as oublié la livraison : elle se paie une fois, et s'ajoute au prix des tulipes."
+						},
+						{
+							"label": "Livraison payée par tulipe",
+							"answer": "{{if:x3!=1|{{eval:(a+b)*x3}}|{{eval:a*x3}}}}",
+							"message": "Tu as fait payer la livraison pour chaque tulipe : elle ne se paie qu'une fois."
+						},
+						{
+							"label": "Prix échangés",
+							"answer": "{{if:(x3-1)*(a-b)!=0|{{if:a*x3!=b*x3+a|{{eval:b*x3+a}}|{{eval:(a+b)*x3}}}}|{{eval:a*x3}}}}",
+							"message": "Tu as échangé les deux prix : on multiplie le prix d'une tulipe par le nombre de tulipes, puis on ajoute la livraison."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*x4+b}}",
+					"expectedErrors": [
+						{
+							"label": "Livraison oubliée",
+							"answer": "{{eval:a*x4}}",
+							"message": "Tu as oublié la livraison : elle se paie une fois, et s'ajoute au prix des tulipes."
+						},
+						{
+							"label": "Livraison payée par tulipe",
+							"answer": "{{if:x4!=1|{{eval:(a+b)*x4}}|{{eval:a*x4}}}}",
+							"message": "Tu as fait payer la livraison pour chaque tulipe : elle ne se paie qu'une fois."
+						},
+						{
+							"label": "Prix échangés",
+							"answer": "{{if:(x4-1)*(a-b)!=0|{{if:a*x4!=b*x4+a|{{eval:b*x4+a}}|{{eval:(a+b)*x4}}}}|{{eval:a*x4}}}}",
+							"message": "Tu as échangé les deux prix : on multiplie le prix d'une tulipe par le nombre de tulipes, puis on ajoute la livraison."
+						}
+					]
+				}
+			],
+			"statement": "Un fleuriste vend ses tulipes ${{a}}$ € pièce. Pour toute commande, la livraison coûte ${{b}}$ €.\n\n| Nombre de tulipes | ${{x1}}$ | ${{x2}}$ | ${{x3}}$ | ${{x4}}$ |\n|---|---|---|---|---|\n| Prix payé (€) | $?$ | $?$ | $?$ | $?$ |\n\nComplète le tableau.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..8"
+				},
+				{
+					"name": "x1",
+					"expression": "1..3"
+				},
+				{
+					"name": "x2",
+					"expression": "4..6"
+				},
+				{
+					"name": "x3",
+					"expression": "7..9"
+				},
+				{
+					"name": "x4",
+					"expression": "eval:10"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour un nombre de tulipes, on multiplie par ${{a}}$ (le prix des tulipes), puis on ajoute ${{b}}$ (la livraison, payée une seule fois).",
+					"Par exemple, pour ${{x1}}$ tulipes : ${{x1}} \\times {{a}} + {{b}} = \\textcolor{{{color:primary.0}}}{{{eval:a*x1+b}}}$ €.",
+					"Les autres prix : $\\textcolor{{{color:primary.0}}}{{{eval:a*x2+b}}}$, $\\textcolor{{{color:primary.0}}}{{{eval:a*x3+b}}}$ et $\\textcolor{{{color:primary.0}}}{{{eval:a*x4+b}}}$ €."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-b}}",
+					"expectedErrors": [
+						{
+							"label": "Ordre inversé",
+							"answer": "{{eval:(0-b)*a}}",
+							"message": "Tu as fait les deux étapes dans l'autre ordre : le programme multiplie d'abord par {{a}}, puis soustrait {{b}}."
+						},
+						{
+							"label": "Soustraction oubliée",
+							"answer": "{{eval:a*0}}",
+							"message": "Tu as oublié la seconde étape : il faut encore soustraire {{b}} au résultat."
+						},
+						{
+							"label": "Ajouté au lieu de multiplié",
+							"answer": "{{if:(0+a-b-a*0)*(0+a-b-(0-b)*a)!=0|{{eval:0+a-b}}|{{eval:a*0}}}}",
+							"message": "Tu as ajouté {{a}} au lieu de multiplier par {{a}}."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a-b}}",
+					"expectedErrors": [
+						{
+							"label": "Ordre inversé",
+							"answer": "{{eval:(1-b)*a}}",
+							"message": "Tu as fait les deux étapes dans l'autre ordre : le programme multiplie d'abord par {{a}}, puis soustrait {{b}}."
+						},
+						{
+							"label": "Soustraction oubliée",
+							"answer": "{{eval:a*1}}",
+							"message": "Tu as oublié la seconde étape : il faut encore soustraire {{b}} au résultat."
+						},
+						{
+							"label": "Ajouté au lieu de multiplié",
+							"answer": "{{if:(1+a-b-a*1)*(1+a-b-(1-b)*a)!=0|{{eval:1+a-b}}|{{eval:a*1}}}}",
+							"message": "Tu as ajouté {{a}} au lieu de multiplier par {{a}}."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*x3-b}}",
+					"expectedErrors": [
+						{
+							"label": "Ordre inversé",
+							"answer": "{{eval:(x3-b)*a}}",
+							"message": "Tu as fait les deux étapes dans l'autre ordre : le programme multiplie d'abord par {{a}}, puis soustrait {{b}}."
+						},
+						{
+							"label": "Soustraction oubliée",
+							"answer": "{{eval:a*x3}}",
+							"message": "Tu as oublié la seconde étape : il faut encore soustraire {{b}} au résultat."
+						},
+						{
+							"label": "Ajouté au lieu de multiplié",
+							"answer": "{{if:(x3+a-b-a*x3)*(x3+a-b-(x3-b)*a)!=0|{{eval:x3+a-b}}|{{eval:a*x3}}}}",
+							"message": "Tu as ajouté {{a}} au lieu de multiplier par {{a}}."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:10*a-b}}",
+					"expectedErrors": [
+						{
+							"label": "Ordre inversé",
+							"answer": "{{eval:(10-b)*a}}",
+							"message": "Tu as fait les deux étapes dans l'autre ordre : le programme multiplie d'abord par {{a}}, puis soustrait {{b}}."
+						},
+						{
+							"label": "Soustraction oubliée",
+							"answer": "{{eval:a*10}}",
+							"message": "Tu as oublié la seconde étape : il faut encore soustraire {{b}} au résultat."
+						},
+						{
+							"label": "Ajouté au lieu de multiplié",
+							"answer": "{{if:(10+a-b-a*10)*(10+a-b-(10-b)*a)!=0|{{eval:10+a-b}}|{{eval:a*10}}}}",
+							"message": "Tu as ajouté {{a}} au lieu de multiplier par {{a}}."
+						}
+					]
+				}
+			],
+			"statement": "Voici un programme de calcul :\n\n- choisir un nombre ;\n- le multiplier par ${{a}}$ ;\n- soustraire ${{b}}$ au résultat.\n\n| Nombre choisi | $0$ | $1$ | ${{x3}}$ | $10$ |\n|---|---|---|---|---|\n| Résultat | $?$ | $?$ | $?$ | $?$ |\n\nComplète le tableau.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "x3",
+					"expression": "3..6"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On applique le programme à chaque nombre : d'abord $\\times {{a}}$, puis $- {{b}}$.",
+					"$0 \\times {{a}} - {{b}} = \\textcolor{{{color:primary.0}}}{{{eval:-b}}}$ ; $1 \\times {{a}} - {{b}} = \\textcolor{{{color:primary.0}}}{{{eval:a-b}}}$.",
+					"${{x3}} \\times {{a}} - {{b}} = \\textcolor{{{color:primary.0}}}{{{eval:a*x3-b}}}$ ; $10 \\times {{a}} - {{b}} = \\textcolor{{{color:primary.0}}}{{{eval:10*a-b}}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["11", "20", "29", "35"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"x1": "2",
+				"x2": "5",
+				"x3": "8"
+			},
+			"description": "3 € la tulipe, livraison 5 € : 2, 5, 8, 10 → 11, 20, 29, 35",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6", "15", "24", "30"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"x1": "2",
+				"x2": "5",
+				"x3": "8"
+			},
+			"description": "Erreur : livraison oubliée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["16", "40", "64", "80"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"x1": "2",
+				"x2": "5",
+				"x3": "8"
+			},
+			"description": "Erreur : livraison payée par tulipe",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-7", "-3", "13", "33"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"x3": "5"
+			},
+			"description": "×4 − 7 : 0, 1, 5, 10 → −7, −3, 13, 33",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["7", "3", "13", "33"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"x3": "5"
+			},
+			"description": "Erreur : 7 − 0 (soustraction retournée)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-28", "-24", "-8", "12"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"x3": "5"
+			},
+			"description": "Erreur : (n − 7) × 4",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["4", "11", "17", "23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la livraison : elle se paie une fois, et s'ajoute au prix des tulipes."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x1": "2",
+				"x2": "4",
+				"x3": "7"
+			},
+			"description": "Erreur prévue : Livraison oubliée (case 1)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["10", "11", "17", "23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait payer la livraison pour chaque tulipe : elle ne se paie qu'une fois."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x1": "2",
+				"x2": "4",
+				"x3": "7"
+			},
+			"description": "Erreur prévue : Livraison payée par tulipe (case 1)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["8", "11", "17", "23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux prix : on multiplie le prix d'une tulipe par le nombre de tulipes, puis on ajoute la livraison."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x1": "2",
+				"x2": "4",
+				"x3": "7"
+			},
+			"description": "Erreur prévue : Prix échangés (case 1)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7", "8", "17", "23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la livraison : elle se paie une fois, et s'ajoute au prix des tulipes."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x1": "2",
+				"x2": "4",
+				"x3": "7"
+			},
+			"description": "Erreur prévue : Livraison oubliée (case 2)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7", "20", "17", "23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait payer la livraison pour chaque tulipe : elle ne se paie qu'une fois."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x1": "2",
+				"x2": "4",
+				"x3": "7"
+			},
+			"description": "Erreur prévue : Livraison payée par tulipe (case 2)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7", "14", "17", "23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux prix : on multiplie le prix d'une tulipe par le nombre de tulipes, puis on ajoute la livraison."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x1": "2",
+				"x2": "4",
+				"x3": "7"
+			},
+			"description": "Erreur prévue : Prix échangés (case 2)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7", "11", "14", "23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la livraison : elle se paie une fois, et s'ajoute au prix des tulipes."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x1": "2",
+				"x2": "4",
+				"x3": "7"
+			},
+			"description": "Erreur prévue : Livraison oubliée (case 3)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7", "11", "35", "23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait payer la livraison pour chaque tulipe : elle ne se paie qu'une fois."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x1": "2",
+				"x2": "4",
+				"x3": "7"
+			},
+			"description": "Erreur prévue : Livraison payée par tulipe (case 3)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7", "11", "23", "23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux prix : on multiplie le prix d'une tulipe par le nombre de tulipes, puis on ajoute la livraison."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x1": "2",
+				"x2": "4",
+				"x3": "7"
+			},
+			"description": "Erreur prévue : Prix échangés (case 3)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7", "11", "17", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la livraison : elle se paie une fois, et s'ajoute au prix des tulipes."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x1": "2",
+				"x2": "4",
+				"x3": "7"
+			},
+			"description": "Erreur prévue : Livraison oubliée (case 4)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7", "11", "17", "50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait payer la livraison pour chaque tulipe : elle ne se paie qu'une fois."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x1": "2",
+				"x2": "4",
+				"x3": "7"
+			},
+			"description": "Erreur prévue : Livraison payée par tulipe (case 4)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7", "11", "17", "32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux prix : on multiplie le prix d'une tulipe par le nombre de tulipes, puis on ajoute la livraison."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x1": "2",
+				"x2": "4",
+				"x3": "7"
+			},
+			"description": "Erreur prévue : Prix échangés (case 4)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-6", "-1", "3", "17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait les deux étapes dans l'autre ordre : le programme multiplie d'abord par 2, puis soustrait 3."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x3": "3"
+			},
+			"description": "Erreur prévue : Ordre inversé (case 1)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0", "-1", "3", "17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la seconde étape : il faut encore soustraire 3 au résultat."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x3": "3"
+			},
+			"description": "Erreur prévue : Soustraction oubliée (case 1)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-1", "-1", "3", "17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté 2 au lieu de multiplier par 2."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x3": "3"
+			},
+			"description": "Erreur prévue : Ajouté au lieu de multiplié (case 1)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-3", "-4", "3", "17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait les deux étapes dans l'autre ordre : le programme multiplie d'abord par 2, puis soustrait 3."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x3": "3"
+			},
+			"description": "Erreur prévue : Ordre inversé (case 2)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-3", "2", "3", "17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la seconde étape : il faut encore soustraire 3 au résultat."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x3": "3"
+			},
+			"description": "Erreur prévue : Soustraction oubliée (case 2)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-3", "0", "3", "17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté 2 au lieu de multiplier par 2."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x3": "3"
+			},
+			"description": "Erreur prévue : Ajouté au lieu de multiplié (case 2)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-3", "-1", "0", "17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait les deux étapes dans l'autre ordre : le programme multiplie d'abord par 2, puis soustrait 3."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x3": "3"
+			},
+			"description": "Erreur prévue : Ordre inversé (case 3)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-3", "-1", "6", "17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la seconde étape : il faut encore soustraire 3 au résultat."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x3": "3"
+			},
+			"description": "Erreur prévue : Soustraction oubliée (case 3)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-3", "-1", "2", "17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté 2 au lieu de multiplier par 2."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x3": "3"
+			},
+			"description": "Erreur prévue : Ajouté au lieu de multiplié (case 3)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-3", "-1", "3", "14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait les deux étapes dans l'autre ordre : le programme multiplie d'abord par 2, puis soustrait 3."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x3": "3"
+			},
+			"description": "Erreur prévue : Ordre inversé (case 4)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-3", "-1", "3", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la seconde étape : il faut encore soustraire 3 au résultat."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x3": "3"
+			},
+			"description": "Erreur prévue : Soustraction oubliée (case 4)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-3", "-1", "3", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté 2 au lieu de multiplier par 2."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x3": "3"
+			},
+			"description": "Erreur prévue : Ajouté au lieu de multiplié (case 4)",
+			"variationIndex": 1
+		}
+	]
+}

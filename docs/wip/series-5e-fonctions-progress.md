@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : composition validée, phase 0 du lot proposée._
+_Mis à jour le 2026-12-22 : lot écrit, PR #4447 ouverte._
 
-- **État** : découpage et composition validés (« oui », les 4 recommandations) ; phase 0 du lot proposée, rien d'écrit
-  hors `docs/` · **Prochaine action** : à la validation de la phase 0, worktree `series-5e-fonctions`, générateur du lot
-  (19 neufs + erreurs de 3 publiés) · **En attente de David** : la phase 0 · **Pièges** : Bilan « Graphiques » rangé sur
-  « Généralités sur les fonctions » (pas de nœud commun) · **Worktree** : aucun (journal sur `main`).
+- **État** : phase 0 validée (« oui », avec la consigne de 832df844 corrigée) ; lot écrit et essayé en local, PR #4447
+  (`pr:merger` en cours) · **Prochaine action** : au merge, worktree `series-5e-fonctions-rangement` depuis
+  `origin/main`, puis demander à David `create-questions --publier` (19 brouillons) et `update-published-questions
+--lot fonctions-erreurs-5 --publier` · **En attente de David** : rien avant le merge · **Pièges** : Bilan
+  « Graphiques » rangé sur « Généralités sur les fonctions » · **Worktree** : `../ubumaths-wt-series-5e-fonctions`
+  (branche `feat/series-5e-fonctions`).
 
 ---
 
@@ -136,7 +138,29 @@ une autre vraie erreur (`ef117fcd` v0 : bx + a égale ax + b pour x = 1).
 Remarque hors lot : `832df844` v0 demande « à partir de combien de minutes la température **dépasse**-t-elle s », alors
 qu'au bout de k min elle **atteint** s ; à corriger par le lot de reprise (écart V355).
 
+### Réponse de David (2026-12-22)
+
+« oui » : phase 0 validée telle quelle, et la consigne de `832df844` v0 corrigée dans ce lot (V355).
+
+## Lot écrit (2026-12-22)
+
+- Générateurs : `questions/series-5e-fonctions.py` → 19 modèles dans `scripts/questions/5e-series-fonctions/` ;
+  `questions/series-5e-fonctions-erreurs.py` → les 3 publiés exportés de la prod (`scripts/questions/5e-series-fonctions-publies/`)
+  complétés dans `scripts/questions/5e-series-fonctions-erreurs/` (contrôle contre l'export : seuls `expectedErrors`,
+  `testSpecs` et, pour 832df844 v0, l'énoncé et la 2e étape de correction changent), lot `fonctions-erreurs-5` dans
+  `update-published-questions.ts`. (Noms en texte jusqu'au merge de #4447.)
+- Erreurs vérifiées sur tous les tirages (`soucis : 0`) ; gardes : `ef117fcd` v0 (« livraison payée par tulipe » et
+  « prix échangés » égalent la bonne réponse pour 1 tulipe, ou a = b), v1 (« ajouté au lieu de multiplié »),
+  `832df844` v1 (s = 6), `b9e88a6e` v2 (p = 6, q = 3 : pq = 2(p + q)) ; repli sur une erreur précédente de la case.
+- `question:specs` : 22 fichiers importables, specs vertes, aucun avertissement ; P1 accepte « an + b » (spec).
+  Simulation prod : 19 à créer, 0 homonyme ; `update-published-questions --lot fonctions-erreurs-5` : 3 cibles prêtes,
+  preuves rouges sur le contenu actuel.
+- Base locale : 19 brouillons (copie) ; aperçus admin (`pnpm voir --chrome`) de P1, P2, AL1 : rendu correct, 0 erreur
+  de console.
+- Écart à la phase 0 : P1, erreur « a + n » de la formule du tarif A écrite « b + a + n » (le prix fixe gardé).
+
 ## Journal
 
 - 2026-12-22 : chapitre retrouvé, 11 points relevés, inventaire ; page unique créée (23 modèles existants).
 - 2026-12-22 : découpage et composition validés (« oui », 4 recommandations) ; phase 0 proposée.
+- 2026-12-22 : phase 0 validée (« oui ») ; lot écrit, essai local, PR #4447.

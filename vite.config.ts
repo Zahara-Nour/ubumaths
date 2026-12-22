@@ -13,6 +13,7 @@ import { docsIndex } from './scripts/docs-index/plugin.ts';
 import { retoursDev } from './scripts/retours/plugin.ts';
 import { supabaseRelay } from './scripts/relais/plugin.ts';
 import { typstAssets } from './scripts/typst-assets/plugin.ts';
+import { creerSequenceur } from './scripts/lib/shards-equilibres.ts';
 
 // Read version from package.json at build time
 const pkg = JSON.parse(readFileSync('./package.json', 'utf-8'));
@@ -68,6 +69,11 @@ export default defineConfig(async ({ mode, isSsrBuild }): Promise<ViteUserConfig
 	// avant de lire cette config.
 	const browserProvider = process.env.VITEST
 		? (await import('@vitest/browser-playwright')).playwright()
+		: undefined;
+	// Découpage des shards (`--shard` de la CI), chargé sous vitest seulement, pour la
+	// même raison.
+	const sequencer = process.env.VITEST
+		? creerSequenceur((await import('vitest/node')).BaseSequencer)
 		: undefined;
 
 	return {
@@ -236,6 +242,9 @@ export default defineConfig(async ({ mode, isSsrBuild }): Promise<ViteUserConfig
 			// milliers de console.error attendus, qui noyaient la vraie cause d'un échec
 			// (11 301 lignes de log pour un job rouge le 2026-10-08).
 			silent: 'passed-only',
+			// `--shard` de la CI : les fichiers lourds sont répartis entre les shards au lieu
+			// de tomber ensemble dans le même (scripts/lib/shards-equilibres.ts).
+			sequence: { sequencer },
 			coverage: {
 				provider: 'v8',
 				reporter: ['text', 'html', 'lcov'],
