@@ -2,14 +2,16 @@
 
 ## Reprendre ici
 
-- **État** : chantier livré le 2026-12-22. PR 1 (#4439) en prod (0.169.0) ; PR 2 (#4442) mergée, migration `20261222131834`
-  jouée en prod. Contrôlé en prod : policies et droits par colonne conformes, 650 corrections du tuteur conservées, deux
-  fiches par lien de cahier avec énoncés et sans correction, PDF affiché pour l'une.
-- **Prochaine action** : après la réponse de David, verser le durable dans `docs/systeme/` si besoin et archiver ce journal.
-- **En attente de David** : ouvrir avec un compte élève une fiche distribuée, l'une à la correction libérée, l'autre non.
-- **Pièges** : le code de la PR 2 part au prochain `deploy:prod` ; d'ici là, `/exercice/[slug]` d'un exercice reçu par une
-  fiche répond 500 au lieu de 403 (accès refusé dans les deux cas). Aucun lien de cours ne menait à une fiche lisible : non rejoué.
-- **Worktree** : aucun (retiré au merge).
+_Mis à jour le 2026-12-22 : chantier clos, journal archivé._
+
+- **État** : PR 1 (#4439) en prod (0.169.0) ; PR 2 (#4442) mergée, migration `20261222131834` jouée en prod.
+- **Vérifié en prod** : policies et droits par colonne ; deux fiches par lien de cahier, sans correction, PDF affiché pour l'une.
+- **Vérifié en local, élève fictif** : non libérée ou coupée, énoncés sans correction, 0 ligne propre au corrigé sur 70 dans
+  le navigateur ; libérée, 69 sur 70 et onglet « Correction ». Appel direct à la base : 0 version lue.
+- **Prochaine action** : aucune. Le code de la PR 2 part au prochain `deploy:prod` (403 au lieu de 500 sur `/exercice/[slug]`).
+- **En attente de David** : rien. Page élève non ouverte en prod, liens de cours non rejoués (aucun ne mène à une fiche lisible).
+- **Restes au registre** : L237 (variables), L238 (sauvegarde admin), L239 (badge « Corrections disponibles »).
+- **Worktree** : aucun.
 
 ## Constat (code et prod en lecture seule, 2026-12-22)
 
