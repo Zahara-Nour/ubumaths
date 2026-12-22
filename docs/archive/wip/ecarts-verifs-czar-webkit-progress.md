@@ -1,20 +1,19 @@
 ---
 title: Lot verifs-czar-webkit (E120)
 date: 2026-12-22
-status: en cours
+status: fini (#4437, 2026-12-22)
 ---
 
 # Lot `verifs-czar-webkit` (E120)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22, avant la PR._
+_Mis à jour le 2026-12-22, après #4437._
 
-- **État** : cause trouvée, correctif et test sur la branche.
-- **Prochaine action** : ouvrir la PR, merger, clore E120 et le lot.
-- **En attente de David** : rien.
-- **Pièges en cours** : WebKit interdit de jour ; la nuit suivante rejoue `czar-demo.spec.ts` sous Safari et iPhone.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-verifs-czar-webkit`, `fix/ecarts-verifs-czar-webkit`.
+- **État** : lot fini, #4437 mergé.
+- **Prochaine action** : aucune ; la nuit suivante rejoue `czar-demo.spec.ts` sous Safari et iPhone.
+- **En attente de David** : `deploy:prod`, puis barrer E120 au registre.
+- **Worktree / branche** : retirés.
 
 ## Constat (2026-12-22)
 
