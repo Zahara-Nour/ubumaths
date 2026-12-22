@@ -440,6 +440,10 @@ _Vérifié le 2026-12-08._
     (`body.calculatrice-barre`) : dernière saisie à gauche (la toucher rouvre), dernière valeur
     à droite (la toucher copie ; deux valeurs → « Valeur exacte » / « Valeur approchée », ou
     « Écriture décimale » quand c'est `=`).
+  - **En séance plein écran** (`/automaths/test`), la série est un calque fixe
+    (`.series-fullscreen`, z-50) que les marges du `body` ne bougent pas : le calque s'arrête au
+    bord du panneau (`right: 24rem`) ou garde la place de la barre en bas ; la barre est en z-50,
+    par-dessus lui (E121 ; `e2e/verifs/calc-plein-ecran.spec.ts`).
   - Une calculatrice **neuve par question**, rien dans le navigateur ; fermée ou repliée, elle
     reste montée (la saisie en cours survit).
 - **Copie** (`copyChoices`) : dans le dernier champ réponse touché de la carte, sinon le premier ;
