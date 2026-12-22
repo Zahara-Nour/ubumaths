@@ -538,6 +538,12 @@ Pièges propres à ces modèles :
   `create-questions --dir … --mettre-a-jour` (seuls ceux-là « à mettre à jour »), puis David lance
   `--mettre-a-jour --publier && publier-lot … --publier` (Équations de 5e, 2026-12-22).
 
+- `pnpm voir` d'une page en local : une erreur de console « 403 » sur `va.vercel-scripts.com` (statistiques de Vercel,
+  bloquées hors prod) est sans rapport avec les séries ; lire `consoleErrors` et `failedRequests` dans le `.json` de la
+  capture avant de conclure. Migration de rangement : le `db:migrate` d'une autre session peut la pousser avec la sienne ;
+  répondre à sa question (`SendMessage`), puis vérifier `schema_migrations` et le rangement (Notion de fonction de 5e,
+  2026-12-22).
+
 ## 5. Le fichier des séries
 
 `scripts/series/chapitres/<GRADE>-<chapitre-court>.json`. La forme est donnée par `chapitreFichierSchema`

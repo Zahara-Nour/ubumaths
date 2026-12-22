@@ -4,8 +4,8 @@
 
 - **État** : PR 6 (« Pas encore donné à [classe] ») mergée le 2026-12-22 (#4455), migration `20261222150345` **en prod**
   (appliquée par David le 2026-12-22). Le filtre arrivera sur le site au prochain `deploy:prod`.
-- **Prochaine action** : après les réponses de David, lot 7a (exercices de Terminale), § « PR 7 ».
-- **En attente de David** : Q1 à Q5 de la phase 0 de la PR 7 ; `deploy:prod`, à sa demande explicite.
+- **Prochaine action** : finir les questions, puis PR du calcul du niveau (Q2), puis lot 7a (Terminale), § « PR 7 ».
+- **En attente de David** : Q3 à Q5 de la phase 0 de la PR 7 (une par une) ; `deploy:prod`, à sa demande explicite.
 - **Pièges** : `categories.ts` et `themes.ts` sans import. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Zod de réponse : déclarer toute clé neuve. Corps de commit : lignes ≤ 100 caractères.
 - **Worktree** : aucun (celui de la PR 6 retiré au merge).
 
@@ -745,6 +745,15 @@ Comportements déjà validés : § « Comportements attendus ». Points restés 
 - **Q4 — titres.** Proposé : ces 11 exercices reçoivent un titre qui évoque leur sujet ; l'adresse (`slug`) ne change pas.
 - **Q5 — découpage.** Proposé : 7a Terminale, 7b 2nde et 3e, 7c 1re spé (deux lots) ; une migration de données par lot.
 - **Question d'accès** : aucune règle ne change ; thèmes, nœuds, points se lisent quand on lit l'exercice (validé, PR 2 et 4).
+
+### Réponses de David (2026-12-22, questions posées une par une)
+
+- **Q1 : validée.** Thèmes choisis à la lecture de l'énoncé (règle des annales), `topic` en contrôle.
+- **Q2 : proposition remplacée.** On pose les points de **tous les programmes qui couvrent tout l'exercice**, et on corrige
+  d'abord le calcul du niveau (petite PR avant les données : vue `exercise_levels`, ADR 0058 point 4). Un niveau est
+  possible s'il a au moins un point à lui et si chaque point est vu à ce niveau ou vient d'un programme parallèle (ni avant
+  ni après lui dans la filière). « Possible aussi en… » reste rare. À vérifier dans cette PR : le bilan d'une séance ne
+  retient que les points du niveau de la classe (`exercisePointsById` ne filtre pas par niveau).
 
 ## Corrections des fiches (décision de David, 2026-12-22)
 
