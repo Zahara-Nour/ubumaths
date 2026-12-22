@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-- **État** : PR 1 (#4439) mergée le 2026-12-22, **pas encore en prod**. PR 2 codée le 2026-12-22 (branche
-  `feat/corrections-fiches-pr2`, migration `20261222131834`), revues faites, rien de bloquant ; PR ouverte en **brouillon**.
-- **Prochaine action** : après le `deploy:prod` qui livre #4439, sortir la PR 2 du brouillon et la merger, puis `pnpm db:migrate` depuis `main`,
-  puis relire en prod qu'une fiche distribuée s'affiche encore (énoncé, correction libérée, PDF d'un lien).
-- **En attente de David** : `deploy:prod`, à sa demande explicite.
-- **Pièges** : ⛔ ne pas merger la PR 2 avant ce déploiement, même CI verte : le code en prod lit encore le contenu avec
-  les droits de l'élève (fiches vides), et `db:migrate` d'une autre session pousserait la migration.
-- **Worktree** : `ubumaths-wt-corrections-fiches`.
+- **État** : chantier livré le 2026-12-22. PR 1 (#4439) en prod (0.169.0) ; PR 2 (#4442) mergée, migration `20261222131834`
+  jouée en prod. Contrôlé en prod : policies et droits par colonne conformes, 650 corrections du tuteur conservées, deux
+  fiches par lien de cahier avec énoncés et sans correction, PDF affiché pour l'une.
+- **Prochaine action** : après la réponse de David, verser le durable dans `docs/systeme/` si besoin et archiver ce journal.
+- **En attente de David** : ouvrir avec un compte élève une fiche distribuée, l'une à la correction libérée, l'autre non.
+- **Pièges** : le code de la PR 2 part au prochain `deploy:prod` ; d'ici là, `/exercice/[slug]` d'un exercice reçu par une
+  fiche répond 500 au lieu de 403 (accès refusé dans les deux cas). Aucun lien de cours ne menait à une fiche lisible : non rejoué.
+- **Worktree** : aucun (retiré au merge).
 
 ## Constat (code et prod en lecture seule, 2026-12-22)
 
