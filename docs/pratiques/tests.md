@@ -208,6 +208,9 @@ l'œil » au format iPhone : `pnpm test:verifs:captures --project iphone`.
   écart à inscrire au registre (`pnpm ecarts ajouter`), tranché par David.
 - **Lancer soi-même son serveur de dev** avant `test:verifs` (`VERIFS_PORT=<port>` s'il n'est pas
   sur 5176) : le serveur lancé par Playwright meurt avec un lot arrêté.
+- **Le filtre porte sur le chemin entier**, dossier du worktree compris : dans
+  `ubumaths-wt-ecarts-calc-plein-ecran`, `pnpm test:verifs calc-plein-ecran` joue TOUTE la suite.
+  Donner le chemin du fichier : `pnpm test:verifs e2e/verifs/calc-plein-ecran.spec`.
 - **Plusieurs lots en parallèle** (agents) : `--output=<dossier à soi>` et `--workers=1` ou `2`,
   sinon `ENOENT` et délais dépassés.
 - **L'énoncé d'un exercice est présent deux fois dans la page** (une copie cachée) : compter avec
