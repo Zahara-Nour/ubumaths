@@ -6,8 +6,10 @@
 	"grade": "5",
 	"niveauxAcceptes": ["6"],
 	"niveauxPreparation": ["6", "CM2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "1cbeae25-4fad-490a-8656-baf4b2dc82e0",
 			"title": "5e · Inconnue et solution · Cours",
 			"series_type": "course",
 			"notion": "Équations : premier degré",
@@ -31,6 +33,7 @@
 			]
 		},
 		{
+			"id": "a8ada5d1-bb96-4df3-a416-27bc239d24dd",
 			"title": "5e · Inconnue et solution · Méthodes",
 			"series_type": "methods",
 			"notion": "Équations : premier degré",
@@ -49,6 +52,7 @@
 			]
 		},
 		{
+			"id": "3fa469cf-eb8b-47b4-b0d3-491f121348c9",
 			"title": "5e · Inconnue et solution · Applications",
 			"series_type": "applications",
 			"notion": "Équations : premier degré",
@@ -66,6 +70,7 @@
 			]
 		},
 		{
+			"id": "12d6c275-a2bb-49ca-8b29-a1a2908af098",
 			"title": "5e · Résoudre x + b = c · Cours",
 			"series_type": "course",
 			"notion": "ax + b = c",
@@ -89,6 +94,7 @@
 			]
 		},
 		{
+			"id": "ce696bc7-030c-44aa-856d-dc2026c053ca",
 			"title": "5e · Résoudre x + b = c · Méthodes",
 			"series_type": "methods",
 			"notion": "ax + b = c",
@@ -106,6 +112,7 @@
 			]
 		},
 		{
+			"id": "1bfbec6f-d16b-4d3c-99ed-c205b3378e6b",
 			"title": "5e · Résoudre x + b = c · Applications",
 			"series_type": "applications",
 			"notion": "ax + b = c",
@@ -147,6 +154,7 @@
 			]
 		},
 		{
+			"id": "c74da0b1-9147-4ae2-a492-c474681b92db",
 			"title": "5e · Résoudre ax = c · Cours",
 			"series_type": "course",
 			"notion": "ax = b",
@@ -170,6 +178,7 @@
 			]
 		},
 		{
+			"id": "3e17c23d-ca72-46bf-84eb-0b7edb4a2798",
 			"title": "5e · Résoudre ax = c · Méthodes",
 			"series_type": "methods",
 			"notion": "ax = b",
@@ -193,6 +202,7 @@
 			]
 		},
 		{
+			"id": "92f71408-851e-4401-9532-eadd5c2d21d7",
 			"title": "5e · Résoudre ax = c · Applications",
 			"series_type": "applications",
 			"notion": "ax = b",
@@ -228,6 +238,7 @@
 			]
 		},
 		{
+			"id": "d72d8358-eee9-4cbd-aa2a-8933bd6306b2",
 			"title": "5e · Résoudre une équation · Bilan",
 			"series_type": "review",
 			"notion": "Équations : premier degré",
@@ -324,6 +335,7 @@
 			]
 		},
 		{
+			"id": "f10dc7f1-ebc4-4db3-906e-2bd7ff6d0e20",
 			"title": "5e · Traduire un problème par une équation · Cours",
 			"series_type": "course",
 			"notion": "Équations : premier degré",
@@ -347,6 +359,7 @@
 			]
 		},
 		{
+			"id": "0f4905d8-e214-47c0-8afd-e6e60c07c4e2",
 			"title": "5e · Traduire un problème par une équation · Méthodes",
 			"series_type": "methods",
 			"notion": "Équations : premier degré",
@@ -376,6 +389,7 @@
 			]
 		},
 		{
+			"id": "2721944c-b378-403b-a673-4597348e48f7",
 			"title": "5e · Traduire un problème par une équation · Problèmes",
 			"series_type": "problems",
 			"notion": "Équations : premier degré",
@@ -399,6 +413,7 @@
 			]
 		},
 		{
+			"id": "65fce1d6-54c0-4db1-850d-aa111aee71a4",
 			"title": "5e · Mettre en équation · Bilan",
 			"series_type": "review",
 			"notion": "Équations : premier degré",
@@ -446,6 +461,7 @@
 			]
 		},
 		{
+			"id": "892f1e3b-be67-4ed6-999f-14365c7c073b",
 			"title": "5e · Préparation · Égalités à trou et choix du calcul avant la 5e",
 			"section": "Préparation",
 			"items": [
