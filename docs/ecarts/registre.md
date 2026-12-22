@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V354 · L237 · M81 · C71 · D62 · T55 · E123
+Derniers numéros : V355 · L237 · M81 · C71 · D62 · T55 · E123
 
 ## Écarts
 
@@ -790,3 +790,4 @@ Derniers numéros : V354 · L237 · M81 · C71 · D62 · T55 · E123
 - V354 · bug visible · calculatrice · les réponses de la calculatrice ne groupent pas les chiffres (1 000 000/4 → 250000, binomiale(10;0,5;3) → 0,1171875) ; la conduite les rend non groupées à la calculatrice (session ungrouped, V341) car elle relit la réponse (Ans, comparaison exacte/approchée) et chaque application a son propre affichage · preuve : à la main · à faire
 - E123 · vérification à l'écran · révisions · Séance de révision (/dashboard/revisions/decks/<id>/study) au téléphone : le bouton rond « Signaler un problème » (BugReportFAB, fixed right-6 bottom-6, z-50) mord sur « Voir la correction » de la carte quand elle finit au bas de l'écran (le bouton reste touchable en partie, et la page défile). Même famille que E122. Vu sous Chrome à 393 × 659 avec eleve10 par le lot palotins-3 (capture revision de palotins-3-ecran.spec.ts) · preuve : à la main · à faire
 - L237 · bug latent · fiches · Les variables d'un exercice paramétré (exercises.variables) se lisent par l'élève et par un lien sans compte avant la libération de la correction : une formule de variable peut donner la réponse. Aucun exercice distribué concerné au 2026-12-22 ; la page du lien tire les valeurs dans le navigateur, d'où le besoin de les transmettre. · preuve : à la main · à faire
+- V355 · bug visible · modèles de questions · Modèle publié 832df844 (Interpréter un graphique cartésien, 5e), v0 : « à partir de combien de minutes la température dépasse-t-elle s » ; au bout de k min elle atteint s sans le dépasser, la réponse attendue est k · preuve : à la main · à faire

@@ -134,7 +134,7 @@ Une erreur qui égale la bonne réponse ou une autre erreur sur un tirage est ga
 une autre vraie erreur (`ef117fcd` v0 : bx + a égale ax + b pour x = 1).
 
 Remarque hors lot : `832df844` v0 demande « à partir de combien de minutes la température **dépasse**-t-elle s », alors
-qu'au bout de k min elle **atteint** s ; à corriger par le lot de reprise (écart à inscrire au registre).
+qu'au bout de k min elle **atteint** s ; à corriger par le lot de reprise (écart V355).
 
 ## Journal
 
