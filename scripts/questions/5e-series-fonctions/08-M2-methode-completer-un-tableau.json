@@ -1,0 +1,140 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "5-097"
+	},
+	"title": "Méthode : compléter un tableau de valeurs à partir d'une formule",
+	"description": "Compléter un tableau de valeurs à partir d'une formule : étapes à ranger, puis le calcul de la case sous k pour p = an + b (pièges : chiffres côte à côte, parenthèses, ordre)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On complète le tableau de valeurs de la formule $p = 3n + 2$, dans la colonne de $n = 4$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Lire la valeur de départ sur la première ligne : $n = 4$\n- Remplacer $n$ par $4$ dans la formule : $p = 3 \\times 4 + 2$\n- Calculer, la multiplication d'abord : $p = 12 + 2 = 14$\n- Écrire $14$ sous $4$, dans la même colonne\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On lit la valeur de départ, on la met à la place de la lettre, on calcule avec les priorités, puis on écrit le résultat en dessous."
+				]
+			},
+			"hint": "Que faut-il connaître avant de calculer ?"
+		},
+		{
+			"statement": "On complète le tableau de valeurs de la formule $p = {{a}}n + {{b}}$. Pour la case sous $n = {{k}}$, on calcule…\n\n```choix\n- ${{a}} \\times {{k}} + {{b}}$\n- ${{a}}{{k}} + {{b}}$, en écrivant ${{k}}$ à côté de ${{a}}$\n- ${{a}} \\times ({{k}} + {{b}})$\n- ${{a}} + {{k}} \\times {{b}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a!=k"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}n$ veut dire ${{a}} \\times n$ : on remplace $n$ par ${{k}}$, ce qui donne ${{a}} \\times {{k}} + {{b}}$.",
+					"Écrire ${{k}}$ à côté de ${{a}}$ forme un autre nombre ; les parenthèses changeraient l'ordre des calculs."
+				]
+			},
+			"hint": "Que veut dire ${{a}}n$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "a × k + b",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"k": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a et k côte à côte",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"k": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : parenthèses",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"k": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a + k × b",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"k": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

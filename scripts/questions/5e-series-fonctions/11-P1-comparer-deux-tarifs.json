@@ -1,0 +1,1006 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "5-098"
+	},
+	"title": "Problème : une formule pour comparer deux tarifs",
+	"description": "Deux tarifs (cinéma, vélo, piscine) : écrire la formule de chacun en fonction de n (prix fixe + prix par unité, prix par unité seul), calculer les deux prix pour une valeur, choisir le moins cher",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Au cinéma du quartier, on peut choisir entre deux tarifs.\n\n- Tarif A : une carte à ${{b}}$ €, puis ${{a}}$ € par séance ;\n- Tarif B : ${{c}}$ € par séance, sans carte.\n\nOn note $n$ le nombre de séances. Écris le prix à payer, en euros, avec chaque tarif.\n\nTarif A : $p = ?$\n\nTarif B : $p = ?$\n\nCombien paie-t-on pour ${{m}}$ séances ?\n\nTarif A : $?$ €\n\nTarif B : $?$ €\n\nLe tarif le moins cher est…\n\n```choix\nmelanger: non\n- le tarif A\n- le tarif B\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "10..20"
+				},
+				{
+					"name": "a",
+					"expression": "4..6"
+				},
+				{
+					"name": "c",
+					"expression": "7..9"
+				},
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "eval:1-min(max(c*m-b-a*m,0),1)"
+				}
+			],
+			"conditions": ["b+a*m!=c*m", "a!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}+{{a}}n",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}+{{a}}+n",
+							"message": "Tu as ajouté au lieu de multiplier : le prix se répète pour chaque séance, il faut le multiplier par $n$.",
+							"label": "b + a + n"
+						},
+						{
+							"answer": "({{a}}+{{b}})n",
+							"message": "Tu as multiplié le prix fixe par $n$ : il ne se paie qu'une fois, on l'ajoute au prix des séances.",
+							"label": "Prix fixe multiplié"
+						},
+						{
+							"answer": "{{b}}n+{{a}}",
+							"message": "Tu as échangé les deux prix : c'est le prix par séance qui multiplie $n$, le prix fixe s'ajoute.",
+							"label": "Prix échangés"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{c}}n",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}+n",
+							"message": "Tu as ajouté au lieu de multiplier : le prix se répète pour chaque séance, il faut le multiplier par $n$.",
+							"label": "c + n"
+						},
+						{
+							"answer": "n",
+							"message": "Il manque le prix d'une séance : il multiplie le nombre de séances $n$.",
+							"label": "Prix oublié"
+						},
+						{
+							"answer": "{{c}}",
+							"message": "Ta formule ne contient pas $n$ : le prix dépend du nombre de séances.",
+							"label": "Sans n"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b+a*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*m}}",
+							"message": "Tu as oublié le prix fixe, qui se paie une fois et s'ajoute.",
+							"label": "Prix fixe oublié"
+						},
+						{
+							"answer": "{{eval:(a+b)*m}}",
+							"message": "Tu as fait payer le prix fixe à chaque séance : il ne se paie qu'une fois.",
+							"label": "Prix fixe multiplié"
+						},
+						{
+							"answer": "{{eval:b*m+a}}",
+							"message": "Tu as échangé les deux prix : on multiplie le prix par séance par le nombre de séances, puis on ajoute le prix fixe.",
+							"label": "Prix échangés"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:c*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c+m}}",
+							"message": "Tu as ajouté le nombre de séances au lieu de multiplier : chaque séance coûte le même prix.",
+							"label": "c + m"
+						},
+						{
+							"answer": "{{eval:b+c*m}}",
+							"message": "Ce tarif n'a pas de prix fixe : seules les séances se paient.",
+							"label": "Prix fixe ajouté"
+						},
+						{
+							"answer": "{{eval:c}}",
+							"message": "C'est le prix d'une seule séance : il faut le multiplier par le nombre de séances.",
+							"label": "Une seule"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tarif A : le prix fixe ${{b}}$ € se paie une fois, et ${{a}}$ € pour chaque séance : $p = \\textcolor{{{color:primary}}}{{{b}} + {{a}}n}$.",
+					"Tarif B : ${{c}}$ € pour chaque séance : $p = \\textcolor{{{color:primary}}}{{{c}}n}$.",
+					"Pour $n = {{m}}$ : tarif A, ${{b}} + {{a}} \\times {{m}} = \\textcolor{{{color:primary}}}{{{eval:b+a*m}}}$ € ; tarif B, ${{c}} \\times {{m}} = \\textcolor{{{color:primary}}}{{{eval:c*m}}}$ €.",
+					"Le moins cher est donc {{if:r==0|le tarif A|le tarif B}}."
+				]
+			},
+			"hint": "Qu'est-ce qui se paie une seule fois ? Qu'est-ce qui se répète pour chaque séance ?"
+		},
+		{
+			"statement": "Un loueur de vélos propose deux tarifs.\n\n- Tarif A : ${{b}}$ € de frais d'inscription, puis ${{a}}$ € par heure ;\n- Tarif B : ${{c}}$ € par heure.\n\nOn note $n$ le nombre de heures. Écris le prix à payer, en euros, avec chaque tarif.\n\nTarif A : $p = ?$\n\nTarif B : $p = ?$\n\nCombien paie-t-on pour ${{m}}$ heures ?\n\nTarif A : $?$ €\n\nTarif B : $?$ €\n\nLe tarif le moins cher est…\n\n```choix\nmelanger: non\n- le tarif A\n- le tarif B\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "5..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..3"
+				},
+				{
+					"name": "c",
+					"expression": "4..6"
+				},
+				{
+					"name": "m",
+					"expression": "2..8"
+				},
+				{
+					"name": "r",
+					"expression": "eval:1-min(max(c*m-b-a*m,0),1)"
+				}
+			],
+			"conditions": ["b+a*m!=c*m", "a!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}+{{a}}n",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}+{{a}}+n",
+							"message": "Tu as ajouté au lieu de multiplier : le prix se répète pour chaque heure, il faut le multiplier par $n$.",
+							"label": "b + a + n"
+						},
+						{
+							"answer": "({{a}}+{{b}})n",
+							"message": "Tu as multiplié le prix fixe par $n$ : il ne se paie qu'une fois, on l'ajoute au prix des heures.",
+							"label": "Prix fixe multiplié"
+						},
+						{
+							"answer": "{{b}}n+{{a}}",
+							"message": "Tu as échangé les deux prix : c'est le prix par heure qui multiplie $n$, le prix fixe s'ajoute.",
+							"label": "Prix échangés"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{c}}n",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}+n",
+							"message": "Tu as ajouté au lieu de multiplier : le prix se répète pour chaque heure, il faut le multiplier par $n$.",
+							"label": "c + n"
+						},
+						{
+							"answer": "n",
+							"message": "Il manque le prix d'une heure : il multiplie le nombre de heures $n$.",
+							"label": "Prix oublié"
+						},
+						{
+							"answer": "{{c}}",
+							"message": "Ta formule ne contient pas $n$ : le prix dépend du nombre de heures.",
+							"label": "Sans n"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b+a*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*m}}",
+							"message": "Tu as oublié le prix fixe, qui se paie une fois et s'ajoute.",
+							"label": "Prix fixe oublié"
+						},
+						{
+							"answer": "{{eval:(a+b)*m}}",
+							"message": "Tu as fait payer le prix fixe à chaque heure : il ne se paie qu'une fois.",
+							"label": "Prix fixe multiplié"
+						},
+						{
+							"answer": "{{eval:b*m+a}}",
+							"message": "Tu as échangé les deux prix : on multiplie le prix par heure par le nombre de heures, puis on ajoute le prix fixe.",
+							"label": "Prix échangés"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:c*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c+m}}",
+							"message": "Tu as ajouté le nombre de heures au lieu de multiplier : chaque heure coûte le même prix.",
+							"label": "c + m"
+						},
+						{
+							"answer": "{{eval:b+c*m}}",
+							"message": "Ce tarif n'a pas de prix fixe : seules les heures se paient.",
+							"label": "Prix fixe ajouté"
+						},
+						{
+							"answer": "{{eval:c}}",
+							"message": "C'est le prix d'une seule heure : il faut le multiplier par le nombre de heures.",
+							"label": "Une seule"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tarif A : le prix fixe ${{b}}$ € se paie une fois, et ${{a}}$ € pour chaque heure : $p = \\textcolor{{{color:primary}}}{{{b}} + {{a}}n}$.",
+					"Tarif B : ${{c}}$ € pour chaque heure : $p = \\textcolor{{{color:primary}}}{{{c}}n}$.",
+					"Pour $n = {{m}}$ : tarif A, ${{b}} + {{a}} \\times {{m}} = \\textcolor{{{color:primary}}}{{{eval:b+a*m}}}$ € ; tarif B, ${{c}} \\times {{m}} = \\textcolor{{{color:primary}}}{{{eval:c*m}}}$ €.",
+					"Le moins cher est donc {{if:r==0|le tarif A|le tarif B}}."
+				]
+			},
+			"hint": "Qu'est-ce qui se paie une seule fois ? Qu'est-ce qui se répète pour chaque heure ?"
+		},
+		{
+			"statement": "La piscine propose deux tarifs.\n\n- Tarif A : un abonnement à ${{b}}$ €, puis ${{a}}$ € par entrée ;\n- Tarif B : ${{c}}$ € par entrée, sans abonnement.\n\nOn note $n$ le nombre de entrées. Écris le prix à payer, en euros, avec chaque tarif.\n\nTarif A : $p = ?$\n\nTarif B : $p = ?$\n\nCombien paie-t-on pour ${{m}}$ entrées ?\n\nTarif A : $?$ €\n\nTarif B : $?$ €\n\nLe tarif le moins cher est…\n\n```choix\nmelanger: non\n- le tarif A\n- le tarif B\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "20..30"
+				},
+				{
+					"name": "a",
+					"expression": "2..3"
+				},
+				{
+					"name": "c",
+					"expression": "5..7"
+				},
+				{
+					"name": "m",
+					"expression": "3..12"
+				},
+				{
+					"name": "r",
+					"expression": "eval:1-min(max(c*m-b-a*m,0),1)"
+				}
+			],
+			"conditions": ["b+a*m!=c*m", "a!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}+{{a}}n",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}+{{a}}+n",
+							"message": "Tu as ajouté au lieu de multiplier : le prix se répète pour chaque entrée, il faut le multiplier par $n$.",
+							"label": "b + a + n"
+						},
+						{
+							"answer": "({{a}}+{{b}})n",
+							"message": "Tu as multiplié le prix fixe par $n$ : il ne se paie qu'une fois, on l'ajoute au prix des entrées.",
+							"label": "Prix fixe multiplié"
+						},
+						{
+							"answer": "{{b}}n+{{a}}",
+							"message": "Tu as échangé les deux prix : c'est le prix par entrée qui multiplie $n$, le prix fixe s'ajoute.",
+							"label": "Prix échangés"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{c}}n",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}+n",
+							"message": "Tu as ajouté au lieu de multiplier : le prix se répète pour chaque entrée, il faut le multiplier par $n$.",
+							"label": "c + n"
+						},
+						{
+							"answer": "n",
+							"message": "Il manque le prix d'une entrée : il multiplie le nombre de entrées $n$.",
+							"label": "Prix oublié"
+						},
+						{
+							"answer": "{{c}}",
+							"message": "Ta formule ne contient pas $n$ : le prix dépend du nombre de entrées.",
+							"label": "Sans n"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b+a*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*m}}",
+							"message": "Tu as oublié le prix fixe, qui se paie une fois et s'ajoute.",
+							"label": "Prix fixe oublié"
+						},
+						{
+							"answer": "{{eval:(a+b)*m}}",
+							"message": "Tu as fait payer le prix fixe à chaque entrée : il ne se paie qu'une fois.",
+							"label": "Prix fixe multiplié"
+						},
+						{
+							"answer": "{{eval:b*m+a}}",
+							"message": "Tu as échangé les deux prix : on multiplie le prix par entrée par le nombre de entrées, puis on ajoute le prix fixe.",
+							"label": "Prix échangés"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:c*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c+m}}",
+							"message": "Tu as ajouté le nombre de entrées au lieu de multiplier : chaque entrée coûte le même prix.",
+							"label": "c + m"
+						},
+						{
+							"answer": "{{eval:b+c*m}}",
+							"message": "Ce tarif n'a pas de prix fixe : seules les entrées se paient.",
+							"label": "Prix fixe ajouté"
+						},
+						{
+							"answer": "{{eval:c}}",
+							"message": "C'est le prix d'une seule entrée : il faut le multiplier par le nombre de entrées.",
+							"label": "Une seule"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tarif A : le prix fixe ${{b}}$ € se paie une fois, et ${{a}}$ € pour chaque entrée : $p = \\textcolor{{{color:primary}}}{{{b}} + {{a}}n}$.",
+					"Tarif B : ${{c}}$ € pour chaque entrée : $p = \\textcolor{{{color:primary}}}{{{c}}n}$.",
+					"Pour $n = {{m}}$ : tarif A, ${{b}} + {{a}} \\times {{m}} = \\textcolor{{{color:primary}}}{{{eval:b+a*m}}}$ € ; tarif B, ${{c}} \\times {{m}} = \\textcolor{{{color:primary}}}{{{eval:c*m}}}$ €.",
+					"Le moins cher est donc {{if:r==0|le tarif A|le tarif B}}."
+				]
+			},
+			"hint": "Qu'est-ce qui se paie une seule fois ? Qu'est-ce qui se répète pour chaque entrée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "15",
+				"a": "5",
+				"c": "8",
+				"m": "7"
+			},
+			"answers": ["15+5n", "8n", "50", "56", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : b + a + n (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"b": "15",
+				"a": "5",
+				"c": "8",
+				"m": "7"
+			},
+			"answers": ["15+5+n", "8n", "50", "56", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté au lieu de multiplier : le prix se répète pour chaque séance, il faut le multiplier par $n$."
+			}
+		},
+		{
+			"description": "Erreur : Prix fixe multiplié (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"b": "15",
+				"a": "5",
+				"c": "8",
+				"m": "7"
+			},
+			"answers": ["(5+15)n", "8n", "50", "56", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le prix fixe par $n$ : il ne se paie qu'une fois, on l'ajoute au prix des séances."
+			}
+		},
+		{
+			"description": "Erreur : Prix échangés (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"b": "15",
+				"a": "5",
+				"c": "8",
+				"m": "7"
+			},
+			"answers": ["15n+5", "8n", "50", "56", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux prix : c'est le prix par séance qui multiplie $n$, le prix fixe s'ajoute."
+			}
+		},
+		{
+			"description": "Erreur : c + n (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"b": "15",
+				"a": "5",
+				"c": "8",
+				"m": "7"
+			},
+			"answers": ["15+5n", "8+n", "50", "56", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté au lieu de multiplier : le prix se répète pour chaque séance, il faut le multiplier par $n$."
+			}
+		},
+		{
+			"description": "Erreur : Prix oublié (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"b": "15",
+				"a": "5",
+				"c": "8",
+				"m": "7"
+			},
+			"answers": ["15+5n", "n", "50", "56", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le prix d'une séance : il multiplie le nombre de séances $n$."
+			}
+		},
+		{
+			"description": "Erreur : Sans n (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"b": "15",
+				"a": "5",
+				"c": "8",
+				"m": "7"
+			},
+			"answers": ["15+5n", "8", "50", "56", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta formule ne contient pas $n$ : le prix dépend du nombre de séances."
+			}
+		},
+		{
+			"description": "Erreur : Prix fixe oublié (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"b": "15",
+				"a": "5",
+				"c": "8",
+				"m": "7"
+			},
+			"answers": ["15+5n", "8n", "35", "56", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le prix fixe, qui se paie une fois et s'ajoute."
+			}
+		},
+		{
+			"description": "Erreur : Prix fixe multiplié (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"b": "15",
+				"a": "5",
+				"c": "8",
+				"m": "7"
+			},
+			"answers": ["15+5n", "8n", "140", "56", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait payer le prix fixe à chaque séance : il ne se paie qu'une fois."
+			}
+		},
+		{
+			"description": "Erreur : Prix échangés (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"b": "15",
+				"a": "5",
+				"c": "8",
+				"m": "7"
+			},
+			"answers": ["15+5n", "8n", "110", "56", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux prix : on multiplie le prix par séance par le nombre de séances, puis on ajoute le prix fixe."
+			}
+		},
+		{
+			"description": "Erreur : c + m (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"b": "15",
+				"a": "5",
+				"c": "8",
+				"m": "7"
+			},
+			"answers": ["15+5n", "8n", "50", "15", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté le nombre de séances au lieu de multiplier : chaque séance coûte le même prix."
+			}
+		},
+		{
+			"description": "Erreur : Prix fixe ajouté (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"b": "15",
+				"a": "5",
+				"c": "8",
+				"m": "7"
+			},
+			"answers": ["15+5n", "8n", "50", "71", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce tarif n'a pas de prix fixe : seules les séances se paient."
+			}
+		},
+		{
+			"description": "Erreur : Une seule (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"b": "15",
+				"a": "5",
+				"c": "8",
+				"m": "7"
+			},
+			"answers": ["15+5n", "8n", "50", "8", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le prix d'une seule séance : il faut le multiplier par le nombre de séances."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "7",
+				"a": "2",
+				"c": "6",
+				"m": "8"
+			},
+			"answers": ["7+2n", "6n", "23", "48", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : b + a + n (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"b": "7",
+				"a": "2",
+				"c": "6",
+				"m": "8"
+			},
+			"answers": ["7+2+n", "6n", "23", "48", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté au lieu de multiplier : le prix se répète pour chaque heure, il faut le multiplier par $n$."
+			}
+		},
+		{
+			"description": "Erreur : Prix fixe multiplié (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"b": "7",
+				"a": "2",
+				"c": "6",
+				"m": "8"
+			},
+			"answers": ["(2+7)n", "6n", "23", "48", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le prix fixe par $n$ : il ne se paie qu'une fois, on l'ajoute au prix des heures."
+			}
+		},
+		{
+			"description": "Erreur : Prix échangés (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"b": "7",
+				"a": "2",
+				"c": "6",
+				"m": "8"
+			},
+			"answers": ["7n+2", "6n", "23", "48", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux prix : c'est le prix par heure qui multiplie $n$, le prix fixe s'ajoute."
+			}
+		},
+		{
+			"description": "Erreur : c + n (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"b": "7",
+				"a": "2",
+				"c": "6",
+				"m": "8"
+			},
+			"answers": ["7+2n", "6+n", "23", "48", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté au lieu de multiplier : le prix se répète pour chaque heure, il faut le multiplier par $n$."
+			}
+		},
+		{
+			"description": "Erreur : Prix oublié (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"b": "7",
+				"a": "2",
+				"c": "6",
+				"m": "8"
+			},
+			"answers": ["7+2n", "n", "23", "48", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le prix d'une heure : il multiplie le nombre de heures $n$."
+			}
+		},
+		{
+			"description": "Erreur : Sans n (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"b": "7",
+				"a": "2",
+				"c": "6",
+				"m": "8"
+			},
+			"answers": ["7+2n", "6", "23", "48", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta formule ne contient pas $n$ : le prix dépend du nombre de heures."
+			}
+		},
+		{
+			"description": "Erreur : Prix fixe oublié (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"b": "7",
+				"a": "2",
+				"c": "6",
+				"m": "8"
+			},
+			"answers": ["7+2n", "6n", "16", "48", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le prix fixe, qui se paie une fois et s'ajoute."
+			}
+		},
+		{
+			"description": "Erreur : Prix fixe multiplié (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"b": "7",
+				"a": "2",
+				"c": "6",
+				"m": "8"
+			},
+			"answers": ["7+2n", "6n", "72", "48", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait payer le prix fixe à chaque heure : il ne se paie qu'une fois."
+			}
+		},
+		{
+			"description": "Erreur : Prix échangés (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"b": "7",
+				"a": "2",
+				"c": "6",
+				"m": "8"
+			},
+			"answers": ["7+2n", "6n", "58", "48", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux prix : on multiplie le prix par heure par le nombre de heures, puis on ajoute le prix fixe."
+			}
+		},
+		{
+			"description": "Erreur : c + m (case 4)",
+			"variationIndex": 1,
+			"variables": {
+				"b": "7",
+				"a": "2",
+				"c": "6",
+				"m": "8"
+			},
+			"answers": ["7+2n", "6n", "23", "14", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté le nombre de heures au lieu de multiplier : chaque heure coûte le même prix."
+			}
+		},
+		{
+			"description": "Erreur : Prix fixe ajouté (case 4)",
+			"variationIndex": 1,
+			"variables": {
+				"b": "7",
+				"a": "2",
+				"c": "6",
+				"m": "8"
+			},
+			"answers": ["7+2n", "6n", "23", "55", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce tarif n'a pas de prix fixe : seules les heures se paient."
+			}
+		},
+		{
+			"description": "Erreur : Une seule (case 4)",
+			"variationIndex": 1,
+			"variables": {
+				"b": "7",
+				"a": "2",
+				"c": "6",
+				"m": "8"
+			},
+			"answers": ["7+2n", "6n", "23", "6", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le prix d'une seule heure : il faut le multiplier par le nombre de heures."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "25",
+				"a": "3",
+				"c": "5",
+				"m": "6"
+			},
+			"answers": ["25+3n", "5n", "43", "30", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : b + a + n (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "25",
+				"a": "3",
+				"c": "5",
+				"m": "6"
+			},
+			"answers": ["25+3+n", "5n", "43", "30", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté au lieu de multiplier : le prix se répète pour chaque entrée, il faut le multiplier par $n$."
+			}
+		},
+		{
+			"description": "Erreur : Prix fixe multiplié (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "25",
+				"a": "3",
+				"c": "5",
+				"m": "6"
+			},
+			"answers": ["(3+25)n", "5n", "43", "30", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le prix fixe par $n$ : il ne se paie qu'une fois, on l'ajoute au prix des entrées."
+			}
+		},
+		{
+			"description": "Erreur : Prix échangés (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "25",
+				"a": "3",
+				"c": "5",
+				"m": "6"
+			},
+			"answers": ["25n+3", "5n", "43", "30", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux prix : c'est le prix par entrée qui multiplie $n$, le prix fixe s'ajoute."
+			}
+		},
+		{
+			"description": "Erreur : c + n (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "25",
+				"a": "3",
+				"c": "5",
+				"m": "6"
+			},
+			"answers": ["25+3n", "5+n", "43", "30", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté au lieu de multiplier : le prix se répète pour chaque entrée, il faut le multiplier par $n$."
+			}
+		},
+		{
+			"description": "Erreur : Prix oublié (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "25",
+				"a": "3",
+				"c": "5",
+				"m": "6"
+			},
+			"answers": ["25+3n", "n", "43", "30", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le prix d'une entrée : il multiplie le nombre de entrées $n$."
+			}
+		},
+		{
+			"description": "Erreur : Sans n (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "25",
+				"a": "3",
+				"c": "5",
+				"m": "6"
+			},
+			"answers": ["25+3n", "5", "43", "30", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta formule ne contient pas $n$ : le prix dépend du nombre de entrées."
+			}
+		},
+		{
+			"description": "Erreur : Prix fixe oublié (case 3)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "25",
+				"a": "3",
+				"c": "5",
+				"m": "6"
+			},
+			"answers": ["25+3n", "5n", "18", "30", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le prix fixe, qui se paie une fois et s'ajoute."
+			}
+		},
+		{
+			"description": "Erreur : Prix fixe multiplié (case 3)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "25",
+				"a": "3",
+				"c": "5",
+				"m": "6"
+			},
+			"answers": ["25+3n", "5n", "168", "30", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait payer le prix fixe à chaque entrée : il ne se paie qu'une fois."
+			}
+		},
+		{
+			"description": "Erreur : Prix échangés (case 3)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "25",
+				"a": "3",
+				"c": "5",
+				"m": "6"
+			},
+			"answers": ["25+3n", "5n", "153", "30", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux prix : on multiplie le prix par entrée par le nombre de entrées, puis on ajoute le prix fixe."
+			}
+		},
+		{
+			"description": "Erreur : c + m (case 4)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "25",
+				"a": "3",
+				"c": "5",
+				"m": "6"
+			},
+			"answers": ["25+3n", "5n", "43", "11", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté le nombre de entrées au lieu de multiplier : chaque entrée coûte le même prix."
+			}
+		},
+		{
+			"description": "Erreur : Prix fixe ajouté (case 4)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "25",
+				"a": "3",
+				"c": "5",
+				"m": "6"
+			},
+			"answers": ["25+3n", "5n", "43", "55", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce tarif n'a pas de prix fixe : seules les entrées se paient."
+			}
+		},
+		{
+			"description": "Erreur : Une seule (case 4)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "25",
+				"a": "3",
+				"c": "5",
+				"m": "6"
+			},
+			"answers": ["25+3n", "5n", "43", "5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le prix d'une seule entrée : il faut le multiplier par le nombre de entrées."
+			}
+		},
+		{
+			"description": "Juste : an + b, dans l'autre ordre",
+			"variationIndex": 0,
+			"variables": {
+				"b": "15",
+				"a": "5",
+				"c": "8",
+				"m": "7"
+			},
+			"answers": ["5n+15", "8n", "50", "56", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Juste : an + b, dans l'autre ordre",
+			"variationIndex": 1,
+			"variables": {
+				"b": "7",
+				"a": "2",
+				"c": "6",
+				"m": "8"
+			},
+			"answers": ["2n+7", "6n", "23", "48", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Juste : an + b, dans l'autre ordre",
+			"variationIndex": 2,
+			"variables": {
+				"b": "25",
+				"a": "3",
+				"c": "5",
+				"m": "6"
+			},
+			"answers": ["3n+25", "5n", "43", "30", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}
