@@ -394,6 +394,8 @@ describe('PalotinPresence — séance au téléphone (E122)', () => {
 		await vi.waitFor(() => expect(inHeader()).not.toBeNull());
 		expect(document.querySelectorAll('[data-testid="palotin-badge"]')).toHaveLength(1);
 		expect(fixedPresence()?.querySelector('button')).toBeNull();
+		// Masqué avec la fiche quand la calculatrice d'une question est ouverte
+		expect(inHeader()?.hasAttribute('data-sous-calculatrice')).toBe(true);
 	});
 
 	it('le toucher ouvre la fiche du Palotin, le retoucher la ferme', async () => {
