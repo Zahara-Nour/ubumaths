@@ -2,8 +2,8 @@
  * L'élève ne réécrit pas son instance de fiche (base locale requise)
  * ==================================================================
  *
- * `worksheet_instances.instance_data` porte le contenu RÉSOLU de la fiche, et
- * les deux routes de génération de PDF le lisent. La policy UPDATE accorde le
+ * `worksheet_instances.instance_data` est prévue pour le contenu RÉSOLU de la fiche (table
+ * vide, aucune route ne la lit depuis l'ADR 0023). La policy UPDATE accorde le
  * droit sur le seul `student_id = auth.uid()`, sans vérifier l'affectation : à
  * la lire, un élève pourrait réécrire ce que son PDF imprimé contiendrait.
  *
@@ -166,17 +166,21 @@ describe('instance de fiche : l’élève lit, il n’écrit pas', () => {
 	});
 
 	describe('ce qui reste ouvert', () => {
-		it('l’élève lit toujours sa propre instance', async () => {
-			// La policy SELECT n'est pas touchée. Si elle l'avait été, la fiche de
-			// l'élève s'afficherait vide — et rien dans le reste de la suite ne
-			// l'aurait signalé.
+		it('l’élève voit sa propre instance, jamais son contenu résolu', async () => {
+			// `instance_data` est prévue pour porter la solution : aucun compte ne la lit par l'API
+			// (20261222131834_corrections_fiches_base.sql). La table est vide, aucune route ne la lit.
 			const { data, error } = await eleve
 				.from('worksheet_instances')
-				.select('id, instance_data')
+				.select('id, status')
 				.eq('id', instanceId);
 			expect(error).toBeNull();
 			expect(data).toHaveLength(1);
-			expect(data?.[0].instance_data).toEqual(CONTENU_ORIGINE);
+
+			const contenu = await eleve
+				.from('worksheet_instances')
+				.select('instance_data')
+				.eq('id', instanceId);
+			expect(contenu.error?.code).toBe('42501');
 		});
 
 		it('le professeur propriétaire de la fiche réécrit toujours', async () => {

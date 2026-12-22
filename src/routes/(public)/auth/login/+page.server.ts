@@ -57,13 +57,7 @@ import { validateRedirectUrl } from '#lib/server/validateRedirectUrl.ts';
 const logger = createServerLogger('login/+page.server.ts');
 
 const DEFAULT_DESTINATION = '/dashboard';
-// Sans caractère de contrôle : un saut de ligne passe `validateRedirectUrl` mais fait
-// échouer l'en-tête `Location` (500 après une connexion réussie).
-const redirectToSchema = z
-	.string()
-	.min(1)
-	.max(2048)
-	.refine((value) => !/\p{Cc}/u.test(value));
+const redirectToSchema = z.string().min(1).max(2048);
 
 /**
  * Page où renvoyer l'utilisateur connecté : `redirectTo` si c'est un chemin du site,
@@ -72,12 +66,10 @@ const redirectToSchema = z
 function destinationAfterLogin(rawRedirectTo: unknown, origin: string): string {
 	const parsed = redirectToSchema.safeParse(rawRedirectTo);
 	if (!parsed.success) return DEFAULT_DESTINATION;
-	// La garde partagée rend `/` pour une adresse refusée : ici, on retombe sur le tableau de bord.
-	const validated = validateRedirectUrl(parsed.data, origin);
+	const validated = validateRedirectUrl(parsed.data, origin, DEFAULT_DESTINATION);
 	// Chemins seulement : les liens du site n'envoient que des chemins, et le chemin tiré
 	// d'une adresse absolue « du même site » peut redevenir `//autre-site`.
-	if (validated !== parsed.data || !validated.startsWith('/')) return DEFAULT_DESTINATION;
-	return validated;
+	return validated.startsWith('/') ? validated : DEFAULT_DESTINATION;
 }
 
 /**

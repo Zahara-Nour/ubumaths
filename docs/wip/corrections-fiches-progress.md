@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 validée le 2026-12-22 (B1 à B8, Q1 oui). PR 1 (le serveur lit, rien n'est retiré en base) mergée le
-  2026-12-22 (#4439), **pas encore en prod**.
-- **Prochaine action** : PR 2 (§ « À couvrir par la PR 2 »), tests d'intégration rouges d'abord. La coder est possible tout
-  de suite ; ne la merger qu'après le `deploy:prod` de la PR 1.
-- **En attente de David** : `deploy:prod`, à sa demande explicite.
-- **Pièges** : la migration de la PR 2 retire un accès dont le code en prod dépend, et `db:migrate` pousse toutes les
-  migrations de `main` : mergée trop tôt, une autre session l'appliquerait. Une version illisible ne donne pas d'erreur
-  (RLS), seulement un contenu absent.
-- **Worktree** : aucun (celui de la PR 1 retiré au merge).
+- **État** : chantier livré le 2026-12-22. PR 1 (#4439) en prod (0.169.0) ; PR 2 (#4442) mergée, migration `20261222131834`
+  jouée en prod. Contrôlé en prod : policies et droits par colonne conformes, 650 corrections du tuteur conservées, deux
+  fiches par lien de cahier avec énoncés et sans correction, PDF affiché pour l'une.
+- **Prochaine action** : après la réponse de David, verser le durable dans `docs/systeme/` si besoin et archiver ce journal.
+- **En attente de David** : ouvrir avec un compte élève une fiche distribuée, l'une à la correction libérée, l'autre non.
+- **Pièges** : le code de la PR 2 part au prochain `deploy:prod` ; d'ici là, `/exercice/[slug]` d'un exercice reçu par une
+  fiche répond 500 au lieu de 403 (accès refusé dans les deux cas). Aucun lien de cours ne menait à une fiche lisible : non rejoué.
+- **Worktree** : aucun (retiré au merge).
 
 ## Constat (code et prod en lecture seule, 2026-12-22)
 
@@ -89,3 +88,13 @@ Revue des deux PR : `code-reviewer` + `security-auditor`.
   (`line-contents-appelants.test.ts`).
 - `code-reviewer` : un défaut réel, prouvé par un test puis corrigé : sans la clé `solution_md`, le PDF d'un lien imprimait
   `{{a}}` au lieu d'une valeur tirée. La correction part donc vide, pas absente.
+
+## PR 2 : ce qui est fait (2026-12-22)
+
+- Points 1 à 6 de « À couvrir » faits par `20261222131834_corrections_fiches_base.sql` ; preuves dans
+  `tests/integration/corrections-fiches-base.test.ts`. Point 7 (variables) : inscrit au registre (L237).
+- **Point 4, choix fait** : droit de lecture par colonne sur `tutor_conversations.exercise_correction` (et sur
+  `worksheet_instances.instance_data`). Prof et admin ne la lisent plus par l'API ; aucun écran ne l'affichait. Rien
+  d'effacé.
+- `security-auditor` et `code-reviewer` : aucun bloquant. Corrigé : `/exercice/[slug]` d'un exercice reçu par une fiche
+  aurait répondu 500 au lieu de 403.

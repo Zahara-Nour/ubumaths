@@ -58,7 +58,11 @@ export const GET: RequestHandler = async ({ url, locals: { supabase } }) => {
 	// Extract OAuth code and next URL from query parameters
 	const code = url.searchParams.get('code');
 	// Validate `next` to prevent open redirect (e.g. ?next=//evil.com).
-	const next = validateRedirectUrl(url.searchParams.get('next') ?? '/dashboard', url.origin);
+	const next = validateRedirectUrl(
+		url.searchParams.get('next') ?? '/dashboard',
+		url.origin,
+		'/dashboard'
+	);
 
 	if (!code) {
 		logger.error('No code provided in OAuth callback');
