@@ -215,69 +215,31 @@ describe('exercise validation schemas', () => {
 	// QUERY SCHEMAS
 	// ============================================================================
 
+	// Pagination seulement : les filtres passent par `parseExerciseFilters`, qui ignore une
+	// valeur invalide au lieu de refuser la requête (ADR 0058 point 9).
 	describe('listExercisesQuerySchema', () => {
-		it('should accept valid query parameters', () => {
-			const data = {
-				page: 2,
-				limit: 25,
-				category: 'technique',
-				grades: '6eme,5eme',
-				topic: 'Algebra',
-				tags: 'equations,linear',
-				search: 'solve for x'
-			};
-
-			const result = listExercisesQuerySchema.safeParse(data);
-			expect(result.success).toBe(true);
+		it('sans paramètre : première page de 50', () => {
+			expect(listExercisesQuerySchema.parse({})).toEqual({ page: 1, limit: 50 });
 		});
 
-		it('should use default pagination', () => {
-			const result = listExercisesQuerySchema.safeParse({});
-			expect(result.success).toBe(true);
-			if (result.success) {
-				expect(result.data.page).toBe(1);
-				expect(result.data.limit).toBe(50);
+		it('convertit les nombres de l’adresse', () => {
+			expect(listExercisesQuerySchema.parse({ page: '3', limit: '10' })).toEqual({
+				page: 3,
+				limit: 10
+			});
+		});
+
+		it('un filtre invalide ne fait pas refuser la requête', () => {
+			const query = { category: 'invalid_cat', level: 'inconnu', search: 'a'.repeat(201) };
+			expect(listExercisesQuerySchema.parse(query)).toEqual({ page: 1, limit: 50 });
+		});
+
+		it('refuse une page ou une limite hors bornes', () => {
+			for (const query of [{ page: '0' }, { page: '1001' }, { limit: '0' }, { limit: '101' }]) {
+				expect(listExercisesQuerySchema.safeParse(query).success).toBe(false);
 			}
-		});
-
-		it('should coerce string numbers', () => {
-			const data = {
-				page: '3',
-				limit: '10',
-				category: 'technique'
-			};
-
-			const result = listExercisesQuerySchema.safeParse(data);
-			expect(result.success).toBe(true);
-			if (result.success) {
-				expect(typeof result.data.page).toBe('number');
-				expect(typeof result.data.limit).toBe('number');
-				expect(result.data.category).toBe('technique');
-			}
-		});
-
-		it('should reject invalid category', () => {
-			const data = {
-				category: 'invalid_cat'
-			};
-
-			const result = listExercisesQuerySchema.safeParse(data);
-			expect(result.success).toBe(false);
-		});
-
-		it('should reject search exceeding max length', () => {
-			const data = {
-				search: 'a'.repeat(201)
-			};
-
-			const result = listExercisesQuerySchema.safeParse(data);
-			expect(result.success).toBe(false);
 		});
 	});
-
-	// ============================================================================
-	// ASSIGNMENT SCHEMAS
-	// ============================================================================
 
 	describe('bulkAssignSchema', () => {
 		it('should accept assignment with students', () => {
@@ -802,6 +764,24 @@ describe('exercise validation schemas', () => {
 	});
 
 	describe('exerciseListResponseSchema', () => {
+		it('un exercice sans correction ne fait pas échouer la liste', () => {
+			const exercise = {
+				id: '550e8400-e29b-41d4-a716-446655440000',
+				category: 'technique',
+				variations: [{ label: 'guided', statement_md: 'Calculer.' }],
+				is_public: false,
+				search_indexed: false,
+				created_by: '550e8400-e29b-41d4-a716-446655440001',
+				created_at: '2026-12-22T10:00:00+00:00',
+				updated_at: '2026-12-22T10:00:00+00:00'
+			};
+			const result = exerciseListResponseSchema.safeParse({
+				exercises: [exercise],
+				pagination: { page: 1, limit: 20, total: 1, totalPages: 1 }
+			});
+			expect(result.success).toBe(true);
+		});
+
 		it('should accept paginated response', () => {
 			const data = {
 				exercises: [

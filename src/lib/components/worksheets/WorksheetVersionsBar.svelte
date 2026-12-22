@@ -13,7 +13,6 @@
 -->
 <script lang="ts">
 	import { goto, refreshAll } from '$app/navigation';
-	import { page } from '$app/state';
 	import MySelect from '#lib/components/MySelect.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import * as Dialog from '#lib/components/ui/dialog/index.ts';
@@ -132,7 +131,8 @@
 
 	/** Ouvre une version : l'adresse change, la page recharge son contenu */
 	async function openVersion(number: string) {
-		const url = new URL(page.url.href);
+		// L'adresse réelle : elle porte aussi les filtres du sélecteur d'exercices
+		const url = new URL(window.location.href);
 		url.searchParams.set(VERSION_PARAM, number);
 		await goto(url, { refreshAll: true });
 	}
@@ -265,7 +265,8 @@
 			deleteDialogOpen = false;
 			toaster.success(`Version ${edited.number} supprimée`);
 			// Sans `?version` : la dernière restante
-			const url = new URL(page.url.href);
+			// L'adresse réelle : elle porte aussi les filtres du sélecteur d'exercices
+			const url = new URL(window.location.href);
 			url.searchParams.delete(VERSION_PARAM);
 			await goto(url, { refreshAll: true });
 		} catch {

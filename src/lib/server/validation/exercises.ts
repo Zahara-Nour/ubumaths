@@ -7,7 +7,7 @@
  */
 
 import { z } from 'zod';
-import { gradeCodeSchema, gradeFlexibleSchema } from './grades';
+import { gradeCodeSchema } from './grades';
 import { SEARCH_INDEXED_REQUIRES_PUBLIC_MESSAGE } from '#lib/server/exercise-search-indexed.ts';
 import { EXERCISE_CATEGORY_VALUES, EXERCISE_FORMAT_VALUES } from '#lib/exercises/categories.ts';
 import { EXAM_EXERCISE_NUMBER_MAX } from '#lib/exercises/exam-papers.ts';
@@ -382,11 +382,9 @@ export const updateExerciseSchema = exerciseBaseSchema
 	.refine(searchIndexedRequiresPublic.check, searchIndexedRequiresPublic.params)
 	.refine(examPaperWithNumber.check, examPaperWithNumber.params);
 
-/** Texte de recherche de la banque d'exercices (`?search=`) */
-export const exerciseSearchSchema = z.string().trim().max(200, 'Recherche trop longue');
-
 /**
- * Schema for listing exercises query parameters (GET /api/exercises)
+ * Pagination de GET /api/exercises. Les filtres sont lus à part par `parseExerciseFilters`
+ * (bornés, une valeur invalide est ignorée : ADR 0058 point 9).
  */
 export const listExercisesQuerySchema = z.object({
 	page: z.coerce
@@ -400,25 +398,7 @@ export const listExercisesQuerySchema = z.object({
 		.int('La limite doit être un nombre entier')
 		.positive('La limite doit être positive')
 		.max(100, '100 éléments au maximum par page')
-		.default(50),
-	category: z.enum(EXERCISE_CATEGORY_VALUES).optional(),
-	grades: z
-		.string()
-		.max(200)
-		.optional()
-		.transform((val) => {
-			if (!val) return undefined;
-			const grades = val
-				.split(',')
-				.map((s) => s.trim())
-				.filter(Boolean);
-			if (grades.length === 0) return undefined;
-			return grades;
-		})
-		.pipe(z.array(gradeFlexibleSchema).optional()), // Validates grade codes
-	topic: z.string().trim().max(100).optional(),
-	tags: z.string().max(500).optional(), // Comma-separated
-	search: exerciseSearchSchema.optional()
+		.default(50)
 });
 
 /**
@@ -622,7 +602,8 @@ export function validateUpdateAssignment(data: unknown) {
 const exerciseVariationResponseSchema = z.object({
 	label: z.string(),
 	statement_md: z.string(),
-	solution_md: z.string(),
+	// Une correction peut manquer (filtre « Sans correction ») : l’exiger ferait échouer toute la liste
+	solution_md: z.string().optional(),
 	// Sans ces clés, le schéma les retire en silence de la réponse
 	answers_md: z.string().optional(),
 	translations: z.unknown().optional(),

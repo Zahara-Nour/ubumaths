@@ -657,3 +657,15 @@ l'adresse de la fiche, Niveau, Correction, recherche dans l'énoncé).
   les filtres appliqués ; noté : le sélecteur perd le multi-niveaux jusqu'à 5b. `security-auditor` — aucun
   bloquant, `db:migrate` permis ; corrigés : test élève + admin, bornes en SQL, page ≤ 1000 ; relevé hors PR : lecture
   directe de `solution_md` par l'élève (question à David).
+
+### Réalisé (2026-12-22, PR 5b)
+
+Worktree `ubumaths-wt-annales-bac-selecteur`, branche `feat/annales-bac-selecteur`.
+
+- `ExerciseSelector.svelte` : le panneau de la bibliothèque (replié derrière l'entonnoir, recherche toujours
+  visible), filtres dans l'adresse de la fiche, `?version=` gardé ; une réponse en retard est ignorée ; textes accentués.
+- Le champ « Tags » du sélecteur disparaît : le panneau validé n'en a pas (à dire à David).
+- `GET /api/exercises` : Zod de la pagination seule, un filtre invalide est ignoré. Trouvé à l'écran : un exercice
+  **sans correction** faisait échouer toute la liste (500) ; `solution_md` devient facultatif dans la réponse
+  (prod, 2026-12-22 : 0 variante sur 536 dans ce cas, mais les annales importées en auront).
+- Vu à l'écran : `e2e/verifs/selecteur-exercices-filtres.spec.ts` (ordinateur et Android).
