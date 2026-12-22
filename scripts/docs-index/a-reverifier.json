@@ -4,12 +4,12 @@
 		{
 			"doc": "systeme/base-de-donnees.md",
 			"verifie": "2026-12-10",
-			"count": 199
+			"count": 203
 		},
 		{
 			"doc": "systeme/questions.md",
 			"verifie": "2026-12-13",
-			"count": 189
+			"count": 196
 		},
 		{
 			"doc": "systeme/ubumark.md",
@@ -19,7 +19,7 @@
 		{
 			"doc": "systeme/mathast/README.md",
 			"verifie": "2026-12-08",
-			"count": 148
+			"count": 149
 		},
 		{
 			"doc": "systeme/cours-et-chapitres.md",
@@ -44,7 +44,7 @@
 		{
 			"doc": "systeme/atelier.md",
 			"verifie": "2026-12-08",
-			"count": 80
+			"count": 83
 		},
 		{
 			"doc": "systeme/mathast/panel-simplifications.md",
@@ -54,7 +54,7 @@
 		{
 			"doc": "systeme/surveillance-des-erreurs.md",
 			"verifie": "2026-12-08",
-			"count": 51
+			"count": 54
 		},
 		{
 			"doc": "systeme/exercices.md",
@@ -79,7 +79,7 @@
 		{
 			"doc": "systeme/auth.md",
 			"verifie": "2026-12-09",
-			"count": 35
+			"count": 38
 		},
 		{
 			"doc": "systeme/statistiques.md",
@@ -107,9 +107,14 @@
 			"count": 20
 		},
 		{
+			"doc": "systeme/calculatrice.md",
+			"verifie": "2026-12-08",
+			"count": 17
+		},
+		{
 			"doc": "systeme/serveur.md",
 			"verifie": "2026-12-09",
-			"count": 16
+			"count": 17
 		},
 		{
 			"doc": "pratiques/tests.md",
@@ -142,6 +147,11 @@
 			"count": 12
 		},
 		{
+			"doc": "pratiques/environnement-de-dev.md",
+			"verifie": "2026-12-08",
+			"count": 11
+		},
+		{
 			"doc": "systeme/grapheur.md",
 			"verifie": "2026-12-08",
 			"count": 11
@@ -150,11 +160,6 @@
 			"doc": "systeme/mathast/pattern-matching.md",
 			"verifie": "2026-12-08",
 			"count": 11
-		},
-		{
-			"doc": "pratiques/environnement-de-dev.md",
-			"verifie": "2026-12-08",
-			"count": 10
 		},
 		{
 			"doc": "systeme/realtime.md",
@@ -190,11 +195,6 @@
 			"doc": "systeme/python/executor-pattern.md",
 			"verifie": "2026-12-08",
 			"count": 8
-		},
-		{
-			"doc": "systeme/calculatrice.md",
-			"verifie": "2026-12-08",
-			"count": 7
 		},
 		{
 			"doc": "pratiques/couvrir-un-niveau.md",
@@ -379,6 +379,11 @@
 		{
 			"doc": "systeme/conformite/aipd-dpia.md",
 			"verifie": "2026-12-08",
+			"count": 1
+		},
+		{
+			"doc": "systeme/ecriture-des-nombres.md",
+			"verifie": "2026-12-21",
 			"count": 1
 		},
 		{
