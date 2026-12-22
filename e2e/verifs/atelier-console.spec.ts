@@ -704,3 +704,17 @@ test(
 		await expect(consoleButton(page)).toHaveAttribute('aria-expanded', 'false');
 	}
 );
+
+test(
+	'V353 — des milliers tapés dans le champ mathématique, sous une fraction aussi',
+	{ tag: ['@clavier-mathlive', '@bureau'] },
+	async ({ page }) => {
+		await chooseSetting(page, 'Écriture mathématique');
+		const sum = await calcMath(page, '123 450+1');
+		await expect(sum.locator('.reponse .math')).toHaveAttribute('data-latex', /123\\,451/);
+		// MathLive ne met en fraction que le dernier groupe, `000`
+		const quotient = await calcMath(page, '1 000 000/4');
+		await expect(quotient.locator('.reponse .math')).toHaveAttribute('data-latex', /250\\,000/);
+		await page.screenshot({ path: test.info().outputPath('champ.png'), fullPage: false });
+	}
+);
