@@ -215,9 +215,11 @@ _Vérifié le 2026-12-08._
 - **Calculs** (`CalculsApp.svelte`, `calculs.ts`) : la saisie est le `NaturalField` de l'Atelier ;
   sa ligne LaTeX devient un texte par `calcTextOf`, puis passe par **la conduite de l'Atelier**
   (`#lib/conduite/line.ts`, [conduite.md](conduite.md), depuis B1) sur sa mémoire des noms
-  (`bareHolderOf`, `fullPrecision: true`, `readContext` pour l'unité d'angle ; voir « Les noms »
-  plus bas) : la même ligne y reçoit la même réponse que dans l'Atelier et `pnpm math`
-  (ADR 0049, complément du 2026-12-05). **La calculatrice ne calcule rien elle-même** : elle
+  (`bareHolderOf`, `fullPrecision: true`, `ungrouped: true`, `readContext` pour l'unité d'angle ;
+  voir « Les noms » plus bas) : la même ligne y reçoit la même réponse que dans l'Atelier et
+  `pnpm math` (ADR 0049, complément du 2026-12-05), aux chiffres non groupés : l'Atelier écrit
+  `250 000`, la calculatrice reçoit `250000`, qu'elle relit (`Ans`, exacte / approchée) ; son
+  propre groupement est l'écart V354. **La calculatrice ne calcule rien elle-même** : elle
   refuse avant ce qu'elle n'a pas et habille la réponse après.
   - Chaque ligne passe d'abord par l'aperçu (`previewInput`) : une ligne qui rangerait autre chose
     qu'une valeur, une fonction ou (avec Suites) une suite est refusée (« Cette ligne ne se garde pas dans cette
