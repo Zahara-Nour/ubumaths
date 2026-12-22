@@ -432,8 +432,8 @@ ou sous `/constructions/essais` (`/construction-demo`), sous-pages et query stri
   Père Ubu, exercices Blockly) y est rejointe après la connexion. Le formulaire porte
   `redirectTo` dans un champ caché (son action `?/login` efface la query de la page) ;
   `destinationAfterLogin` le passe à `validateRedirectUrl` et retombe sur `/dashboard` pour un
-  chemin absent, trop long (> 2 048), avec un caractère de contrôle (un saut de ligne casse
-  l'en-tête `Location` : 500) ou vers un autre site (`//…`, `https://…`, `/\…`). Seuls les
+  chemin absent, trop long (> 2 048), avec un caractère interdit dans l'en-tête `Location`
+  (contrôle, ou non encodé hors latin-1 comme `€` : `redirect()` lèverait, erreur 500) ou vers un autre site (`//…`, `https://…`, `/\…`). Seuls les
   chemins passent : une adresse absolue, même du site, aussi (son chemin peut redevenir `//…`). Même
   règle pour un utilisateur déjà connecté qui ouvre la page de connexion (V332, tests :
   `login-redirection.test.ts`).
@@ -771,7 +771,8 @@ connexion : aucune session n'est créée.
    adresse du parent et par classe), lien d'inscription d'une classe, invitations de cours
    particulier, changement de mot de passe (seau par compte).
 8. **Les redirections venues de l'URL** (`next`, `redirect`) passent par `validateRedirectUrl`
-   ou une liste blanche équivalente.
+   ou une liste blanche équivalente. L'appelant donne la page de repli : `/dashboard` partout,
+   avec `?bienvenue=1` après une inscription confirmée (`/auth/confirm`, V350).
 9. **Rien n'est envoyé au domaine fictif** `eleves.chiph.re` (`isChildAccountEmail`).
 10. **Le parent n'a jamais de session sur le compte de l'enfant** : son lien porte un jeton
     maison (empreinte dans `app_metadata`), jamais un jeton de GoTrue ; le mot de passe est

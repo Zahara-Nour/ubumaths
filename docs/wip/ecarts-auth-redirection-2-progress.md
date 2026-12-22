@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22, phase 0 posée._
+_Mis à jour le 2026-12-22, correctif écrit._
 
-- **État** : V350 vérifié (vrai), rien de codé.
-- **Prochaine action** : après la réponse de David, tests rouges (`validateRedirectUrl.test.ts`, `confirm.server.test.ts`), puis correctif dans `src/lib/server/validateRedirectUrl.ts`.
-- **En attente de David** : les deux questions de la phase 0 ci-dessous.
+- **État** : correctif et tests faits sur la branche, revues avant la PR.
+- **Prochaine action** : revues (`code-reviewer`, `security-auditor`), PR, merge, puis clore V350.
+- **En attente de David** : rien.
 - **Pièges** : `/auth/callback` répond 403 avant tout (`GOOGLE_LOGIN_ENABLED = false`) : seul `/auth/confirm` montre le défaut aujourd'hui. `redirect()` appelé hors d'une requête (test unitaire) refuse aussi une adresse absolue du même site ; il compare à l'origine de la requête quand il la connaît : ne pas en conclure un défaut en prod.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-auth-redirection-2`, `fix/ecarts-auth-redirection-2`.
 
@@ -26,3 +26,8 @@ _Mis à jour le 2026-12-22, phase 0 posée._
   1. Adresse refusée après la confirmation : accueil `/` (aujourd'hui pour un autre site) ou
      tableau de bord (choix de David pour la connexion, V332) ?
   2. Caractère non encodé comme `€` : traité comme une adresse refusée, même règle ?
+- **Phase 0 tranchée par David** (« je te suis », les deux recommandations) : adresse refusée →
+  tableau de bord, avec la bienvenue après une inscription ; `€` non encodé → même règle.
+- Correctif : `validateRedirectUrl` refuse les caractères interdits dans `Location` et reçoit la
+  page de repli de l'appelant ; `/auth/confirm`, `/auth/callback` et la connexion la donnent. Le
+  filtre Zod de la connexion, devenu un doublon, est retiré. 22 tests rouges avant, verts après.
