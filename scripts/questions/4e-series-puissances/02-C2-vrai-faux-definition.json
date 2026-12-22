@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{a}}^{ {{n}} }$ est le produit de ${{n}}$ facteurs égaux à ${{a}}$ : ${{a}}^{ {{n}} } = {{eval:a^n}}$.",
+					"{{solution:html}}. ${{a}}^{ {{n}} }$ est le produit de ${{n}}$ facteurs égaux à ${{a}}$ : ${{a}}^{ {{n}} } = {{eval:a^n}}$.",
 					"${{a}} \\times {{n}} = {{eval:a*n}}$ : ce n'est pas le même nombre."
 				]
 			},
@@ -61,7 +61,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$(-{{a}})^{ {{n}} }$ est le produit de ${{n}}$ facteurs égaux à $-{{a}}$.",
+					"{{solution:html}}. $(-{{a}})^{ {{n}} }$ est le produit de ${{n}}$ facteurs égaux à $-{{a}}$.",
 					"L'exposant ${{n}}$ est pair : les facteurs négatifs se regroupent par deux, et chaque paire donne un produit positif. $(-{{a}})^{ {{n}} } = {{eval:a^n}}$."
 				]
 			},
@@ -83,7 +83,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Sans parenthèses, l'exposant ne porte que sur ${{a}}$ : $-{{a}}^2 = -({{a}} \\times {{a}})$.",
+					"{{solution:html}}. Sans parenthèses, l'exposant ne porte que sur ${{a}}$ : $-{{a}}^2 = -({{a}} \\times {{a}})$.",
 					"Donc $-{{a}}^2 = -{{eval:a*a}}$. C'est $(-{{a}})^2$ qui vaut ${{eval:a*a}}$."
 				]
 			},
@@ -105,7 +105,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Par convention, la puissance d'exposant $0$ d'un nombre non nul vaut $1$ : ${{a}}^0 = 1$."
+					"{{solution:html}}. Par convention, la puissance d'exposant $0$ d'un nombre non nul vaut $1$ : ${{a}}^0 = 1$."
 				]
 			},
 			"hint": "Que vaut un nombre non nul à la puissance $0$ ?"

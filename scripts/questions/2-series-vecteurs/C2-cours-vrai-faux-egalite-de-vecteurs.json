@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\overrightarrow{AB}$ et $\\overrightarrow{BA}$ ont la même direction et la même longueur, mais pas le même sens : $\\overrightarrow{BA}=\\textcolor{{{color:primary.0}}}{-\\overrightarrow{AB}}$."
+					"{{solution:html}}. $\\overrightarrow{AB}$ et $\\overrightarrow{BA}$ ont la même direction et la même longueur, mais pas le même sens : $\\overrightarrow{BA}=\\textcolor{{{color:primary.0}}}{-\\overrightarrow{AB}}$."
 				]
 			},
 			"hint": "Deux vecteurs égaux : même direction, même sens, même longueur. Les trois à la fois ?"
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Il faut aussi la même direction et le même sens : deux flèches de même longueur peuvent partir dans des directions différentes."
+					"{{solution:html}}. Il faut aussi la même direction et le même sens : deux flèches de même longueur peuvent partir dans des directions différentes."
 				]
 			},
 			"hint": "Deux vecteurs égaux : même direction, même sens, même longueur. Les trois à la fois ?"
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est la caractérisation du parallélogramme : $\\overrightarrow{AB}=\\overrightarrow{DC}$ $\\textcolor{{{color:primary.0}}}{\\text{si et seulement si}}$ $ABCD$ est un parallélogramme."
+					"{{solution:html}}. C'est la caractérisation du parallélogramme : $\\overrightarrow{AB}=\\overrightarrow{DC}$ $\\textcolor{{{color:primary.0}}}{\\text{si et seulement si}}$ $ABCD$ est un parallélogramme."
 				]
 			},
 			"hint": "Deux vecteurs égaux : même direction, même sens, même longueur. Les trois à la fois ?"
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le vecteur nul est le déplacement de longueur $0$ : on ne bouge pas, donc $\\textcolor{{{color:primary.0}}}{A=B}$."
+					"{{solution:html}}. Le vecteur nul est le déplacement de longueur $0$ : on ne bouge pas, donc $\\textcolor{{{color:primary.0}}}{A=B}$."
 				]
 			},
 			"hint": "Deux vecteurs égaux : même direction, même sens, même longueur. Les trois à la fois ?"
@@ -90,7 +90,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\overrightarrow{AI}$ et $\\overrightarrow{BI}$ sont de sens contraires. La bonne égalité est $\\textcolor{{{color:primary.0}}}{\\overrightarrow{AI}=\\overrightarrow{IB}}$."
+					"{{solution:html}}. $\\overrightarrow{AI}$ et $\\overrightarrow{BI}$ sont de sens contraires. La bonne égalité est $\\textcolor{{{color:primary.0}}}{\\overrightarrow{AI}=\\overrightarrow{IB}}$."
 				]
 			},
 			"hint": "Deux vecteurs égaux : même direction, même sens, même longueur. Les trois à la fois ?"

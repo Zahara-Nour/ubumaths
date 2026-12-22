@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Elle n'en donne qu'un **majorant**, $\\dfrac{V}{\\delta^2}$ ; la vraie probabilité est souvent bien plus petite."
+					"{{solution:html}}. Elle n'en donne qu'un **majorant**, $\\dfrac{V}{\\delta^2}$ ; la vraie probabilité est souvent bien plus petite."
 				]
 			},
 			"hint": "L'inégalité dit : $P\\big(|X-\\mu|\\geqslant\\delta\\big)\\leqslant\\dfrac{V(X)}{\\delta^2}$, pour tout $\\delta>0$."
@@ -41,7 +41,7 @@
 				}
 			],
 			"correction": {
-				"steps": ["{{solution:html}}Oui, pour tout $\\delta>0$, quelle que soit la loi de $X$."]
+				"steps": ["{{solution:html}}. Oui, pour tout $\\delta>0$, quelle que soit la loi de $X$."]
 			},
 			"hint": "L'inégalité dit : $P\\big(|X-\\mu|\\geqslant\\delta\\big)\\leqslant\\dfrac{V(X)}{\\delta^2}$, pour tout $\\delta>0$."
 		},
@@ -56,7 +56,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}L'événement $|X-\\mu|<\\delta$ est le contraire de $|X-\\mu|\\geqslant\\delta$ : $P\\big(|X-\\mu|<\\delta\\big)=1-P\\big(|X-\\mu|\\geqslant\\delta\\big)\\geqslant1-\\dfrac{V}{\\delta^2}$."
+					"{{solution:html}}. L'événement $|X-\\mu|<\\delta$ est le contraire de $|X-\\mu|\\geqslant\\delta$ : $P\\big(|X-\\mu|<\\delta\\big)=1-P\\big(|X-\\mu|\\geqslant\\delta\\big)\\geqslant1-\\dfrac{V}{\\delta^2}$."
 				]
 			},
 			"hint": "L'inégalité dit : $P\\big(|X-\\mu|\\geqslant\\delta\\big)\\leqslant\\dfrac{V(X)}{\\delta^2}$, pour tout $\\delta>0$."
@@ -72,7 +72,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le majorant vaut $\\dfrac{9}{4}=2{,}25$ : une probabilité est toujours inférieure à $1$, l'inégalité ne dit donc rien de plus."
+					"{{solution:html}}. Le majorant vaut $\\dfrac{9}{4}=2{,}25$ : une probabilité est toujours inférieure à $1$, l'inégalité ne dit donc rien de plus."
 				]
 			},
 			"hint": "L'inégalité dit : $P\\big(|X-\\mu|\\geqslant\\delta\\big)\\leqslant\\dfrac{V(X)}{\\delta^2}$, pour tout $\\delta>0$."

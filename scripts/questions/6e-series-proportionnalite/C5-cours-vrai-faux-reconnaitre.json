@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La taille d'un enfant augmente avec son âge, mais elle n'est pas proportionnelle à son âge : à $10$ ans, on ne mesure pas deux fois sa taille de $5$ ans.",
+					"{{solution:html}}. La taille d'un enfant augmente avec son âge, mais elle n'est pas proportionnelle à son âge : à $10$ ans, on ne mesure pas deux fois sa taille de $5$ ans.",
 					"Il faut que l'autre grandeur soit **multipliée par le même nombre**."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Pour $1~\\text{km}$ on paie $5~\\text{€}$, pour $2~\\text{km}$ on paie $7~\\text{€}$ : la distance est multipliée par $2$, mais pas le prix.",
+					"{{solution:html}}. Pour $1~\\text{km}$ on paie $5~\\text{€}$, pour $2~\\text{km}$ on paie $7~\\text{€}$ : la distance est multipliée par $2$, mais pas le prix.",
 					"La prise en charge de $3~\\text{€}$ est payée quelle que soit la distance."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est ce qui fait un tableau de proportionnalité : chaque nombre de la première ligne, multiplié par $\\textcolor{{{color:primary.0}}}{\\text{le même nombre}}$, donne celui du dessous."
+					"{{solution:html}}. C'est ce qui fait un tableau de proportionnalité : chaque nombre de la première ligne, multiplié par $\\textcolor{{{color:primary.0}}}{\\text{le même nombre}}$, donne celui du dessous."
 				]
 			},
 			"hint": "Relis la définition de deux grandeurs proportionnelles."

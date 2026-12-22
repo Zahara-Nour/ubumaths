@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\frac{3}{8}$ a un plus grand numérateur que $\\frac{2}{3}$, mais $\\frac{3}{8} = \\frac{9}{24}$ et $\\frac{2}{3} = \\frac{16}{24}$ : $\\frac{3}{8} < \\frac{2}{3}$.",
+					"{{solution:html}}. $\\frac{3}{8}$ a un plus grand numérateur que $\\frac{2}{3}$, mais $\\frac{3}{8} = \\frac{9}{24}$ et $\\frac{2}{3} = \\frac{16}{24}$ : $\\frac{3}{8} < \\frac{2}{3}$.",
 					"Les numérateurs ne suffisent que si les dénominateurs sont égaux."
 				]
 			},
@@ -64,7 +64,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{m}}$ est un multiple de ${{b}}$ et de ${{d}}$ : $\\frac{{{a}}}{{{b}}} = \\frac{{{eval:a*m/b}}}{{{m}}}$ et $\\frac{{{c}}}{{{d}}} = \\frac{{{eval:c*m/d}}}{{{m}}}$."
+					"{{solution:html}}. ${{m}}$ est un multiple de ${{b}}$ et de ${{d}}$ : $\\frac{{{a}}}{{{b}}} = \\frac{{{eval:a*m/b}}}{{{m}}}$ et $\\frac{{{c}}}{{{d}}} = \\frac{{{eval:c*m/d}}}{{{m}}}$."
 				]
 			},
 			"hint": "${{m}}$ est-il dans la table de ${{b}}$ ? dans celle de ${{d}}$ ?"
@@ -93,7 +93,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On a multiplié le numérateur et le dénominateur par le même nombre, ${{k}}$ : les deux fractions sont égales."
+					"{{solution:html}}. On a multiplié le numérateur et le dénominateur par le même nombre, ${{k}}$ : les deux fractions sont égales."
 				]
 			},
 			"hint": "Par quoi passe-t-on de ${{b}}$ à ${{eval:k*b}}$ ? et de ${{a}}$ à ${{eval:k*a}}$ ?"

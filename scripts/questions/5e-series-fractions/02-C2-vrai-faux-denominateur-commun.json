@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{eval:b*d}} = {{b}} \\times {{d}}$ est dans la table de ${{b}}$ et dans celle de ${{d}}$ : le produit des dénominateurs convient toujours."
+					"{{solution:html}}. ${{eval:b*d}} = {{b}} \\times {{d}}$ est dans la table de ${{b}}$ et dans celle de ${{d}}$ : le produit des dénominateurs convient toujours."
 				]
 			},
 			"hint": "${{eval:b*d}}$ est-il dans la table de ${{b}}$ ? dans celle de ${{d}}$ ?"
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{eval:b+d}} = {{b}} + {{d}}$ n'est pas dans la table de ${{d}}$ : additionner les dénominateurs ne donne pas un multiple commun."
+					"{{solution:html}}. ${{eval:b+d}} = {{b}} + {{d}}$ n'est pas dans la table de ${{d}}$ : additionner les dénominateurs ne donne pas un multiple commun."
 				]
 			},
 			"hint": "${{eval:b+d}}$ est-il dans la table de ${{d}}$ ?"
@@ -85,7 +85,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{eval:b*d/gcd(b,d)}}$ est déjà dans la table de ${{b}}$ et dans celle de ${{d}}$, et il est plus petit que ${{eval:b*d}}$.",
+					"{{solution:html}}. ${{eval:b*d/gcd(b,d)}}$ est déjà dans la table de ${{b}}$ et dans celle de ${{d}}$, et il est plus petit que ${{eval:b*d}}$.",
 					"Le produit est un dénominateur commun, mais pas toujours le plus petit."
 				]
 			},
@@ -111,7 +111,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{eval:b*d/gcd(b,d)}} = {{b}} \\times {{eval:d/gcd(b,d)}} = {{d}} \\times {{eval:b/gcd(b,d)}}$ : c'est un multiple commun à ${{b}}$ et ${{d}}$."
+					"{{solution:html}}. ${{eval:b*d/gcd(b,d)}} = {{b}} \\times {{eval:d/gcd(b,d)}} = {{d}} \\times {{eval:b/gcd(b,d)}}$ : c'est un multiple commun à ${{b}}$ et ${{d}}$."
 				]
 			},
 			"hint": "${{eval:b*d/gcd(b,d)}}$ est-il dans la table de ${{b}}$ ? dans celle de ${{d}}$ ?"

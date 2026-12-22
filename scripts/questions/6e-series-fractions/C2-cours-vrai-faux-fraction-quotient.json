@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\frac{{{a}}}{{{b}}}$ est le nombre qui, multiplié par ${{b}}$, donne ${{a}}$.",
+					"{{solution:html}}. $\\frac{{{a}}}{{{b}}}$ est le nombre qui, multiplié par ${{b}}$, donne ${{a}}$.",
 					"Donc ${{b}}\\times\\frac{{{a}}}{{{b}}}=\\textcolor{{{color:primary.0}}}{{{a}}}$."
 				]
 			},
@@ -61,7 +61,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le numérateur est divisé par le dénominateur : $\\frac{{{a}}}{{{b}}}=\\textcolor{{{color:primary.0}}}{{{a}}\\div{{b}}}$.",
+					"{{solution:html}}. Le numérateur est divisé par le dénominateur : $\\frac{{{a}}}{{{b}}}=\\textcolor{{{color:primary.0}}}{{{a}}\\div{{b}}}$.",
 					"${{b}}\\div{{a}}$, c'est $\\frac{{{b}}}{{{a}}}$, un autre nombre."
 				]
 			},
@@ -87,7 +87,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\frac{{{a}}}{{{b}}}$ est le quotient ${{a}}\\div{{b}}$ : il existe, il est plus grand que $1$.",
+					"{{solution:html}}. $\\frac{{{a}}}{{{b}}}$ est le quotient ${{a}}\\div{{b}}$ : il existe, il est plus grand que $1$.",
 					"On peut aussi prendre ${{a}}$ parts de $\\frac{1}{{{b}}}$ en utilisant plusieurs unités."
 				]
 			},

@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un dé n'a pas de mémoire et ne « voit » pas l'autre : les deux lancers sont des épreuves **indépendantes**."
+					"{{solution:html}}. Un dé n'a pas de mémoire et ne « voit » pas l'autre : les deux lancers sont des épreuves **indépendantes**."
 				]
 			},
 			"hint": "Deux épreuves sont indépendantes quand le résultat de la première ne change rien à la seconde."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La boule est remise : l'urne est la même au second tirage.",
+					"{{solution:html}}. La boule est remise : l'urne est la même au second tirage.",
 					"Le premier tirage ne change pas les chances du second : ils sont indépendants."
 				]
 			},
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Sans remise, l'urne a changé : elle a une boule de moins, de la couleur tirée.",
+					"{{solution:html}}. Sans remise, l'urne a changé : elle a une boule de moins, de la couleur tirée.",
 					"Les chances du second tirage dépendent du premier : ils ne sont pas indépendants."
 				]
 			},
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une simulation donne une **fréquence**, qui fluctue d'une simulation à l'autre.",
+					"{{solution:html}}. Une simulation donne une **fréquence**, qui fluctue d'une simulation à l'autre.",
 					"Elle est proche de la probabilité $\\dfrac{6}{36}=\\dfrac{1}{6}$, sans lui être forcément égale."
 				]
 			},

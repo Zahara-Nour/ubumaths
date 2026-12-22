@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\frac{{{a}}}{3}={{if:a==1|0.333|0.666}}\\ldots$ : la division ne s'arrête jamais.",
+					"{{solution:html}}. $\\frac{{{a}}}{3}={{if:a==1|0.333|0.666}}\\ldots$ : la division ne s'arrête jamais.",
 					"${{if:a==1|0.33|0.67}}$ est une $\\textcolor{{{color:primary.0}}}{\\text{valeur arrondie}}$ : on écrit $\\frac{{{a}}}{3}\\approx{{if:a==1|0.33|0.67}}$."
 				]
 			},
@@ -57,7 +57,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{eval:b*q}}={{b}}\\times{{q}}$ : ${{b}}$ divise ${{eval:b*q}}$.",
+					"{{solution:html}}. ${{eval:b*q}}={{b}}\\times{{q}}$ : ${{b}}$ divise ${{eval:b*q}}$.",
 					"$\\frac{{{eval:b*q}}}{{{b}}}=\\textcolor{{{color:primary.0}}}{{{q}}}$."
 				]
 			},
@@ -83,7 +83,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\frac{{{a}}}{{{b}}}={{a}}\\div{{b}}={{eval:a/b;d}}$ : ce n'est pas un nombre entier.",
+					"{{solution:html}}. $\\frac{{{a}}}{{{b}}}={{a}}\\div{{b}}={{eval:a/b;d}}$ : ce n'est pas un nombre entier.",
 					"Elle est **plus grande que $1$**, mais elle n'est entière que si ${{b}}$ divise ${{a}}$."
 				]
 			},

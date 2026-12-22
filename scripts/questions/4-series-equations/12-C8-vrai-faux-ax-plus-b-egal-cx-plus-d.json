@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$5x - 3x - 2 = 3x - 3x + 8$, donc $2x - 2 = 8$ : il n'y a plus de $x$ à droite."
+					"{{solution:html}}. $5x - 3x - 2 = 3x - 3x + 8$, donc $2x - 2 = 8$ : il n'y a plus de $x$ à droite."
 				]
 			},
 			"hint": "Que vaut $5x - 3x$ ?"
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}« Faire passer » $3x$, c'est soustraire $3x$ aux deux membres : à gauche, on obtient $5x - 3x$.",
+					"{{solution:html}}. « Faire passer » $3x$, c'est soustraire $3x$ aux deux membres : à gauche, on obtient $5x - 3x$.",
 					"Le terme change de signe en changeant de membre."
 				]
 			},
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$2(x + 3) = 2x + 6$ : l'équation devient $2x + 6 = x + 1$, qu'on résout en regroupant les $x$."
+					"{{solution:html}}. $2(x + 3) = 2x + 6$ : l'équation devient $2x + 6 = x + 1$, qu'on résout en regroupant les $x$."
 				]
 			},
 			"hint": "Que faire des parenthèses ?"

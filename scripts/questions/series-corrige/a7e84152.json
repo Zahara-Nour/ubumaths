@@ -1,0 +1,129 @@
+{
+	"id": "a7e84152-c85f-4a71-be8b-132035dc5ba5",
+	"title": "Vrai ou faux : le sens d'un pourcentage",
+	"description": "Vrai ou faux : p % = p sur 100 (p tiré), 100 % = le tout, 50 % n'est pas 1/50",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Que veut dire « pour cent » ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "${{p}}\\,\\%$ des élèves d'un collège sont demi-pensionnaires : cela veut dire que, sur $100$ élèves, ${{p}}$ sont demi-pensionnaires.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..99"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. ${{p}}\\,\\%$, c'est « ${{p}}$ $\\textcolor{{{color:primary.0}}}{\\text{sur } 100}$ » : sur $100$ élèves, ${{p}}$ sont demi-pensionnaires."
+				]
+			}
+		},
+		{
+			"hint": "Combien d'élèves sur $100$ ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$100\\,\\%$ des élèves de la classe ont rendu leur devoir : tous les élèves l'ont rendu.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $100\\,\\%$, c'est $100$ sur $100$ : $\\textcolor{{{color:primary.0}}}{\\text{le tout}}$, tous les élèves."
+				]
+			}
+		},
+		{
+			"hint": "Écris $50\\,\\%$ comme une fraction sur $100$.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "$50\\,\\% = \\dfrac{1}{50}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $50\\,\\% = \\dfrac{50}{100} = \\textcolor{{{color:primary.0}}}{\\dfrac{1}{2}}$ : c'est la moitié.",
+					"$\\dfrac{1}{50}$, c'est $2\\,\\%$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "30"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "30"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 2
+		}
+	]
+}

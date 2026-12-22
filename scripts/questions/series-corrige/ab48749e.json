@@ -1,0 +1,122 @@
+{
+	"id": "ab48749e-434f-4bc6-8b9f-84947931ffaa",
+	"title": "Vrai ou faux : la somme des angles d'un triangle",
+	"description": "Vrai ou faux : la somme ne dépend pas de la taille, pas deux angles obtus, trois angles aigus possibles",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "La règle des $180^\\circ$ parle-t-elle de la taille du triangle ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Plus un triangle est grand, plus la somme des mesures de ses angles est grande.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La somme des angles vaut $180^\\circ$ dans **tout** triangle, petit ou grand.",
+					"Agrandir un triangle allonge ses côtés, mais ne change pas ses angles."
+				]
+			}
+		},
+		{
+			"hint": "Ajoute deux angles de plus de $90^\\circ$.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Un triangle peut avoir deux angles obtus.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Deux angles obtus mesurent chacun plus de $90^\\circ$ : ensemble, plus de $180^\\circ$.",
+					"Or les **trois** angles d'un triangle font $180^\\circ$ en tout : c'est impossible."
+				]
+			}
+		},
+		{
+			"hint": "Cherche trois angles de moins de $90^\\circ$ dont la somme fait $180^\\circ$.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Un triangle peut avoir trois angles aigus.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Par exemple $50^\\circ$, $60^\\circ$ et $70^\\circ$ : chacun est aigu, et leur somme est bien $180^\\circ$.",
+					"Un triangle équilatéral a trois angles de $60^\\circ$ : ils sont aigus."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		}
+	]
+}

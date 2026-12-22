@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La valeur très grande s'ajoute à la somme : la moyenne augmente beaucoup.",
+					"{{solution:html}}. La valeur très grande s'ajoute à la somme : la moyenne augmente beaucoup.",
 					"Exemple : $10$ ; $11$ ; $12$ a pour moyenne $11$ ; avec $91$ en plus, la moyenne passe à $31$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La médiane est la valeur du milieu de la série rangée : la nouvelle valeur se place à la fin, et le milieu se décale d'au plus une demi-place.",
+					"{{solution:html}}. La médiane est la valeur du milieu de la série rangée : la nouvelle valeur se place à la fin, et le milieu se décale d'au plus une demi-place.",
 					"Exemple : $10$ ; $11$ ; $12$ a pour médiane $11$ ; avec $91$ en plus, elle passe à $11{,}5$."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le salaire du patron, très grand, fait monter la moyenne au-dessus de presque tous les salaires.",
+					"{{solution:html}}. Le salaire du patron, très grand, fait monter la moyenne au-dessus de presque tous les salaires.",
 					"La médiane, elle, bouge peu : au moins la moitié des salariés gagnent au plus la médiane."
 				]
 			},

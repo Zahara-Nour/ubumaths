@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Dix exemples, même justes, ne disent rien des autres triangles, et une mesure au rapporteur n'est jamais exacte.",
+					"{{solution:html}}. Dix exemples, même justes, ne disent rien des autres triangles, et une mesure au rapporteur n'est jamais exacte.",
 					"Une démonstration utilise des propriétés vraies pour **tous** les triangles : la parallèle à un côté, les angles alternes-internes, l'angle plat."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On trace la parallèle au côté $[BC]$ par $A$ : les angles alternes-internes ramènent en $A$ les angles du triangle en $B$ et en $C$.",
+					"{{solution:html}}. On trace la parallèle au côté $[BC]$ par $A$ : les angles alternes-internes ramènent en $A$ les angles du triangle en $B$ et en $C$.",
 					"Avec l'angle en $A$, ils forment un angle plat : $180^\\circ$."
 				]
 			},

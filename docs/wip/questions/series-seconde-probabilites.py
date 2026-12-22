@@ -93,7 +93,7 @@ def choix(enonce, bonne, autres, steps, hint):
 def vrai_faux(affirmation, vrai, steps, hint):
     return {'statement': affirmation + VRAI_FAUX, 'variables': [], 'conditions': [],
             'blanks': [{'expectedAnswer': '0' if vrai else '1'}],
-            'correction': {'steps': ['{{solution:html}}' + steps[0]] + steps[1:]}, 'hint': hint}
+            'correction': {'steps': ['{{solution:html}}. ' + steps[0]] + steps[1:]}, 'hint': hint}
 
 
 def variation(statement, variables, blanks, steps, hint, conditions=None):

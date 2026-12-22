@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Il manque une condition : $I$ doit aussi être **sur** le segment $[AB]$.",
+					"{{solution:html}}. Il manque une condition : $I$ doit aussi être **sur** le segment $[AB]$.",
 					"Un point peut être à la même distance de $A$ et de $B$ sans être sur $[AB]$, par exemple au-dessus du milieu."
 				]
 			},
@@ -48,7 +48,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le milieu partage le segment en deux longueurs égales : ${{L}}\\div2=\\textcolor{{{color:primary.0}}}{{{eval:L/2;d}}}~\\unit{cm}$."
+					"{{solution:html}}. Le milieu partage le segment en deux longueurs égales : ${{L}}\\div2=\\textcolor{{{color:primary.0}}}{{{eval:L/2;d}}}~\\unit{cm}$."
 				]
 			},
 			"hint": "Le milieu doit être sur le segment et à la même distance des deux extrémités."
@@ -64,7 +64,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Il manque une condition : $I$ doit aussi être **à la même distance** de $A$ et de $B$, c'est-à-dire $IA=IB$."
+					"{{solution:html}}. Il manque une condition : $I$ doit aussi être **à la même distance** de $A$ et de $B$, c'est-à-dire $IA=IB$."
 				]
 			},
 			"hint": "Le milieu doit être sur le segment et à la même distance des deux extrémités."

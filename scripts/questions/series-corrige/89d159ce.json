@@ -1,0 +1,202 @@
+{
+	"id": "89d159ce-a579-491c-8f4a-35e9f342c118",
+	"title": "Cours : vrai ou faux sur le développement avec k(a + b)",
+	"description": "Vrai ou faux : k(x + a) = kx + a (faux) ; k(x − a) = kx − ka (vrai) ; développer transforme une somme en produit (faux) ; k(x + a) = kx + (k + a) (faux)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Le nombre ${{a}}$ est-il multiplié par ${{k}}$ ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "${{k}}(x + {{a}}) = {{k}}x + {{a}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. On multiplie ${{k}}$ par **chaque** terme de la parenthèse : le nombre ${{a}}$ aussi.",
+					"${{k}}(x + {{a}}) = {{k}} \\times x + {{k}} \\times {{a}} = {{k}}x + {{eval:k*a}}$."
+				]
+			}
+		},
+		{
+			"hint": "Multiplie ${{k}}$ par chaque terme de la parenthèse.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "${{k}}(x - {{a}}) = {{k}}x - {{eval:k*a}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. On multiplie ${{k}}$ par $x$, puis ${{k}}$ par ${{a}}$, et on garde la soustraction.",
+					"${{k}}(x - {{a}}) = {{k}} \\times x - {{k}} \\times {{a}} = {{k}}x - {{eval:k*a}}$."
+				]
+			}
+		},
+		{
+			"hint": "Que devient $3(x + 2)$ quand on le développe ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Développer, c'est transformer une somme en produit.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. C'est l'inverse : développer transforme un **produit**, comme $3(x + 2)$, en une **somme**, comme $3x + 6$.",
+					"Transformer une somme en produit, c'est **factoriser**."
+				]
+			}
+		},
+		{
+			"hint": "Le second terme est-il ${{k}} + {{a}}$ ou ${{k}} \\times {{a}}$ ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "${{k}}(x + {{a}}) = {{k}}x + {{eval:k+a}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. On a ajouté ${{k}}$ et ${{a}}$ : il faut les **multiplier**.",
+					"${{k}}(x + {{a}}) = {{k}}x + {{k}} \\times {{a}} = {{k}}x + {{eval:k*a}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"k": "3"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"k": "3"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"k": "5"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"k": "5"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 3
+		}
+	]
+}

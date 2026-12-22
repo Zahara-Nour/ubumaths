@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une droite a une **infinité** de représentations paramétriques : on peut partir de n'importe lequel de ses points et prendre n'importe quel vecteur directeur.",
+					"{{solution:html}}. Une droite a une **infinité** de représentations paramétriques : on peut partir de n'importe lequel de ses points et prendre n'importe quel vecteur directeur.",
 					"Par exemple $\\begin{cases}x=t\\\\y=t\\\\z=t\\end{cases}$ et $\\begin{cases}x=1+2s\\\\y=1+2s\\\\z=1+2s\\end{cases}$ décrivent la même droite."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les **coefficients de $t$** donnent un vecteur directeur : $\\vec{u}\\left(2\\,;\\,1\\,;\\,-5\\right)$. Attention au $t$ seul de la deuxième ligne : son coefficient est $1$."
+					"{{solution:html}}. Les **coefficients de $t$** donnent un vecteur directeur : $\\vec{u}\\left(2\\,;\\,1\\,;\\,-5\\right)$. Attention au $t$ seul de la deuxième ligne : son coefficient est $1$."
 				]
 			},
 			"hint": "Les coefficients de $t$ donnent un vecteur directeur ; $t=0$ donne le point de départ."
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Avec $t=0$ : $x=1$, $y=-3$, $z=4$. Le point $A\\left(1\\,;\\,-3\\,;\\,4\\right)$ est bien sur $d$ : ce sont les **termes constants**."
+					"{{solution:html}}. Avec $t=0$ : $x=1$, $y=-3$, $z=4$. Le point $A\\left(1\\,;\\,-3\\,;\\,4\\right)$ est bien sur $d$ : ce sont les **termes constants**."
 				]
 			},
 			"hint": "Les coefficients de $t$ donnent un vecteur directeur ; $t=0$ donne le point de départ."
@@ -75,7 +75,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Si $A+t\\,\\vec{u}=A+t'\\,\\vec{u}$, alors $\\left(t-t'\\right)\\vec{u}=\\vec{0}$, et $\\vec{u}\\neq\\vec{0}$ donne $t=t'$.",
+					"{{solution:html}}. Si $A+t\\,\\vec{u}=A+t'\\,\\vec{u}$, alors $\\left(t-t'\\right)\\vec{u}=\\vec{0}$, et $\\vec{u}\\neq\\vec{0}$ donne $t=t'$.",
 					"Dans une représentation paramétrique donnée, chaque point correspond à **une seule** valeur de $t$."
 				]
 			},

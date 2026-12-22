@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\overrightarrow{AB}$ et $\\overrightarrow{BA}$ ont la même direction et la même longueur, mais pas le même sens.",
+					"{{solution:html}}. $\\overrightarrow{AB}$ et $\\overrightarrow{BA}$ ont la même direction et la même longueur, mais pas le même sens.",
 					"Ils sont **opposés** : $\\overrightarrow{BA} = -\\overrightarrow{AB}$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est la propriété du cours, dans l'ordre des sommets $A$, $B$, $D$, $C$.",
+					"{{solution:html}}. C'est la propriété du cours, dans l'ordre des sommets $A$, $B$, $D$, $C$.",
 					"$C$ glisse comme $A$ : la translation qui transforme $A$ en $B$ transforme $C$ en $D$."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est $ABDC$ qui est un parallélogramme, pas $ABCD$.",
+					"{{solution:html}}. C'est $ABDC$ qui est un parallélogramme, pas $ABCD$.",
 					"Dans $ABCD$, les vecteurs égaux seraient $\\overrightarrow{AB}$ et $\\overrightarrow{DC}$."
 				]
 			},
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Deux vecteurs égaux ont la même longueur (et la même direction, et le même sens).",
+					"{{solution:html}}. Deux vecteurs égaux ont la même longueur (et la même direction, et le même sens).",
 					"La réciproque est fausse : $AB = CD$ ne suffit pas pour que les vecteurs soient égaux."
 				]
 			},
@@ -94,7 +94,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\overrightarrow{BA}$ a la même direction et la même longueur que $\\overrightarrow{AB}$, et le sens contraire.",
+					"{{solution:html}}. $\\overrightarrow{BA}$ a la même direction et la même longueur que $\\overrightarrow{AB}$, et le sens contraire.",
 					"$\\overrightarrow{AB} + \\overrightarrow{BA} = \\overrightarrow{AA} = \\vec{0}$."
 				]
 			},

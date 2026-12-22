@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un carré n'est jamais négatif : aucun nombre n'a pour carré $-{{a}}$.",
+					"{{solution:html}}. Un carré n'est jamais négatif : aucun nombre n'a pour carré $-{{a}}$.",
 					"La racine carrée d'un nombre négatif n'existe pas."
 				]
 			},
@@ -53,7 +53,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\sqrt{ {{eval:k^2}} }$ est le nombre **positif** dont le carré vaut ${{eval:k^2}}$ : c'est ${{k}}$.",
+					"{{solution:html}}. $\\sqrt{ {{eval:k^2}} }$ est le nombre **positif** dont le carré vaut ${{eval:k^2}}$ : c'est ${{k}}$.",
 					"$-{{k}}$ a bien pour carré ${{eval:k^2}}$, mais une racine carrée est toujours positive."
 				]
 			},
@@ -75,7 +75,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{k}}^2 = {{eval:k^2}}$, et non ${{eval:2*k}}$ : ${{k}}$ n'est pas la racine carrée de ${{eval:2*k}}$.",
+					"{{solution:html}}. ${{k}}^2 = {{eval:k^2}}$, et non ${{eval:2*k}}$ : ${{k}}$ n'est pas la racine carrée de ${{eval:2*k}}$.",
 					"La racine carrée n'est pas la moitié : on cherche le nombre dont le **carré** vaut ${{eval:2*k}}$."
 				]
 			},
@@ -97,7 +97,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\sqrt{ {{a}} }$ est le nombre positif dont le carré vaut ${{a}}$ : son carré est donc ${{a}}$.",
+					"{{solution:html}}. $\\sqrt{ {{a}} }$ est le nombre positif dont le carré vaut ${{a}}$ : son carré est donc ${{a}}$.",
 					"Pour tout nombre $a$ positif, $(\\sqrt{a})^2 = a$."
 				]
 			},

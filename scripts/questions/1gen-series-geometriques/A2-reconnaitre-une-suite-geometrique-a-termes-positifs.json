@@ -32,7 +32,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} On multiplie chaque terme par ${{q}}$ : la suite est géométrique de raison $\\textcolor{{{color:primary.0}}}{{{q}}}$."
+					"{{solution:html}}. On multiplie chaque terme par ${{q}}$ : la suite est géométrique de raison $\\textcolor{{{color:primary.0}}}{{{q}}}$."
 				]
 			},
 			"hint": "Une suite est géométrique si l'on passe de chaque terme au suivant en multipliant toujours par le même nombre."
@@ -57,7 +57,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} Diviser par ${{k}}$, c'est multiplier par $\\dfrac{1}{ {{k}} }$ : la suite est géométrique de raison $\\textcolor{{{color:primary.0}}}{\\dfrac{1}{ {{k}} }}$."
+					"{{solution:html}}. Diviser par ${{k}}$, c'est multiplier par $\\dfrac{1}{ {{k}} }$ : la suite est géométrique de raison $\\textcolor{{{color:primary.0}}}{\\dfrac{1}{ {{k}} }}$."
 				]
 			},
 			"hint": "Une suite est géométrique si l'on passe de chaque terme au suivant en multipliant toujours par le même nombre."
@@ -82,7 +82,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} $u(n)+\\dfrac{ {{t}} }{100}\\,u(n)=\\left(1+\\dfrac{ {{t}} }{100}\\right)u(n)={{eval:1+t/100;d}}\\,u(n)$ : on multiplie toujours par ${{eval:1+t/100;d}}$. La suite est géométrique de raison $\\textcolor{{{color:primary.0}}}{{{eval:1+t/100;d}}}$."
+					"{{solution:html}}. $u(n)+\\dfrac{ {{t}} }{100}\\,u(n)=\\left(1+\\dfrac{ {{t}} }{100}\\right)u(n)={{eval:1+t/100;d}}\\,u(n)$ : on multiplie toujours par ${{eval:1+t/100;d}}$. La suite est géométrique de raison $\\textcolor{{{color:primary.0}}}{{{eval:1+t/100;d}}}$."
 				]
 			},
 			"hint": "Une suite est géométrique si l'on passe de chaque terme au suivant en multipliant toujours par le même nombre."
@@ -107,7 +107,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} On $\\textcolor{{{color:primary.0}}}{\\text{ajoute}}$ ${{r}}$ à chaque terme : la suite est arithmétique.",
+					"{{solution:html}}. On $\\textcolor{{{color:primary.0}}}{\\text{ajoute}}$ ${{r}}$ à chaque terme : la suite est arithmétique.",
 					"$u(1)={{eval:a+r}}$ et $u(2)={{eval:a+2*r}}$ : $\\dfrac{u(1)}{u(0)}$ et $\\dfrac{u(2)}{u(1)}$ ne sont pas égaux."
 				]
 			},
@@ -137,7 +137,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} On multiplie par ${{q}}$ $\\textcolor{{{color:primary.0}}}{\\text{puis on ajoute}}$ ${{b}}$ : ce n'est pas une multiplication seule.",
+					"{{solution:html}}. On multiplie par ${{q}}$ $\\textcolor{{{color:primary.0}}}{\\text{puis on ajoute}}$ ${{b}}$ : ce n'est pas une multiplication seule.",
 					"$u(1)={{eval:q*a+b}}$ et $u(2)={{eval:q*(q*a+b)+b}}$ : les quotients $\\dfrac{u(1)}{u(0)}$ et $\\dfrac{u(2)}{u(1)}$ sont différents."
 				]
 			},
@@ -163,7 +163,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} $\\dfrac{ {{eval:a*q}} }{ {{a}} }=\\dfrac{ {{eval:a*q^2}} }{ {{eval:a*q}} }=\\ldots={{q}}$ : on multiplie toujours par ${{q}}$, la suite semble géométrique de raison $\\textcolor{{{color:primary.0}}}{{{q}}}$."
+					"{{solution:html}}. $\\dfrac{ {{eval:a*q}} }{ {{a}} }=\\dfrac{ {{eval:a*q^2}} }{ {{eval:a*q}} }=\\ldots={{q}}$ : on multiplie toujours par ${{q}}$, la suite semble géométrique de raison $\\textcolor{{{color:primary.0}}}{{{q}}}$."
 				]
 			},
 			"hint": "Une suite est géométrique si l'on passe de chaque terme au suivant en multipliant toujours par le même nombre."
@@ -184,7 +184,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} $\\dfrac{ {{eval:c+1}} }{ {{c}} }$ et $\\dfrac{ {{eval:c+4}} }{ {{eval:c+1}} }$ ne sont pas égaux : on ne multiplie pas toujours par le même nombre.",
+					"{{solution:html}}. $\\dfrac{ {{eval:c+1}} }{ {{c}} }$ et $\\dfrac{ {{eval:c+4}} }{ {{eval:c+1}} }$ ne sont pas égaux : on ne multiplie pas toujours par le même nombre.",
 					"Les écarts $1$, $3$, $5$, $7$ ne sont pas constants non plus : la suite n'est ni géométrique ni arithmétique."
 				]
 			},

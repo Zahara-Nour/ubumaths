@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les points ne sont presque jamais alignés : la droite passe $\\textcolor{{{color:primary.0}}}{\\text{au plus près}}$ des points, certains au-dessus, d'autres au-dessous."
+					"{{solution:html}}. Les points ne sont presque jamais alignés : la droite passe $\\textcolor{{{color:primary.0}}}{\\text{au plus près}}$ des points, certains au-dessus, d'autres au-dessous."
 				]
 			},
 			"hint": "Une droite d'ajustement suit la tendance du nuage : elle ne passe pas par tous ses points."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les deux groupes ont le même effectif : $G$ est le milieu des deux points moyens, donc il est $\\textcolor{{{color:primary.0}}}{\\text{sur la droite}}$ qui les relie."
+					"{{solution:html}}. Les deux groupes ont le même effectif : $G$ est le milieu des deux points moyens, donc il est $\\textcolor{{{color:primary.0}}}{\\text{sur la droite}}$ qui les relie."
 				]
 			},
 			"hint": "Une droite d'ajustement suit la tendance du nuage : elle ne passe pas par tous ses points."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Au jugé, chacun trace sa droite : les deux droites sont proches, mais en général $\\textcolor{{{color:primary.0}}}{\\text{différentes}}$. Les méthodes de Mayer et de la calculatrice donnent, elles, toujours la même."
+					"{{solution:html}}. Au jugé, chacun trace sa droite : les deux droites sont proches, mais en général $\\textcolor{{{color:primary.0}}}{\\text{différentes}}$. Les méthodes de Mayer et de la calculatrice donnent, elles, toujours la même."
 				]
 			},
 			"hint": "Une droite d'ajustement suit la tendance du nuage : elle ne passe pas par tous ses points."
@@ -83,7 +83,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le coefficient directeur $a={{a}}$ est la $\\textcolor{{{color:primary.0}}}{\\text{variation de $y$}}$ quand $x$ augmente de $1$ : environ ${{a}}$ g de plus par jour. ${{b}}$ est la masse estimée à $x=0$."
+					"{{solution:html}}. Le coefficient directeur $a={{a}}$ est la $\\textcolor{{{color:primary.0}}}{\\text{variation de $y$}}$ quand $x$ augmente de $1$ : environ ${{a}}$ g de plus par jour. ${{b}}$ est la masse estimée à $x=0$."
 				]
 			},
 			"hint": "Une droite d'ajustement suit la tendance du nuage : elle ne passe pas par tous ses points."

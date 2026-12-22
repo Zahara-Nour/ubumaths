@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Ajouter un même nombre ne donne pas une fraction égale.",
+					"{{solution:html}}. Ajouter un même nombre ne donne pas une fraction égale.",
 					"$\\frac{{{a}}}{{{b}}}={{eval:a/b;d}}$ et $\\frac{{{eval:a+1}}}{{{eval:b+1}}}={{eval:(a+1)/(b+1);d}}$ : $\\textcolor{{{color:primary.0}}}{\\text{ce ne sont pas les mêmes nombres}}$."
 				]
 			},
@@ -65,7 +65,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On divise le numérateur et le dénominateur par ${{k}}$ :",
+					"{{solution:html}}. On divise le numérateur et le dénominateur par ${{k}}$ :",
 					"$\\frac{{{eval:k*a}}}{{{eval:k*b}}}=\\frac{{{eval:k*a}}\\div{{k}}}{{{eval:k*b}}\\div{{k}}}=\\textcolor{{{color:primary.0}}}{\\frac{{{a}}}{{{b}}}}$."
 				]
 			},
@@ -91,7 +91,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\frac{{{eval:n*d}}}{{{d}}}={{eval:n*d}}\\div{{d}}=\\textcolor{{{color:primary.0}}}{{{n}}}$.",
+					"{{solution:html}}. $\\frac{{{eval:n*d}}}{{{d}}}={{eval:n*d}}\\div{{d}}=\\textcolor{{{color:primary.0}}}{{{n}}}$.",
 					"On peut aussi écrire ${{n}}=\\frac{{{n}}}{1}=\\frac{{{n}}\\times{{d}}}{1\\times{{d}}}$."
 				]
 			},

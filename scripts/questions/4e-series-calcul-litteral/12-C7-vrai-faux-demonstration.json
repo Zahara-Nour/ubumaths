@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Trois exemples ne disent rien des autres nombres : une propriété peut être vraie pour trois nombres et fausse pour un quatrième.",
+					"{{solution:html}}. Trois exemples ne disent rien des autres nombres : une propriété peut être vraie pour trois nombres et fausse pour un quatrième.",
 					"Pour démontrer, on raisonne sur un nombre quelconque, désigné par une lettre."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une affirmation « pour tout nombre » est fausse dès qu'un seul nombre ne la vérifie pas.",
+					"{{solution:html}}. Une affirmation « pour tout nombre » est fausse dès qu'un seul nombre ne la vérifie pas.",
 					"Exemple : « $n^2 > n$ pour tout entier $n$ » est fausse, car $1^2 = 1$."
 				]
 			},
@@ -65,7 +65,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$n + {{k}}$ est un nombre entier.",
+					"{{solution:html}}. $n + {{k}}$ est un nombre entier.",
 					"$2(n + {{k}})$ est donc $2 \\times (\\text{un entier})$ : il est pair, quel que soit $n$."
 				]
 			},

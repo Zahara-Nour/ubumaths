@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Chaque valeur augmente de $2$ : la somme des $N$ valeurs augmente de $2N$, et la moyenne de $\\textcolor{{{color:primary.0}}}{\\dfrac{2N}{N}=2}$."
+					"{{solution:html}}. Chaque valeur augmente de $2$ : la somme des $N$ valeurs augmente de $2N$, et la moyenne de $\\textcolor{{{color:primary.0}}}{\\dfrac{2N}{N}=2}$."
 				]
 			},
 			"hint": "Écris la somme des valeurs : effectif × moyenne. Que devient-elle ?"
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Si on multiplie chaque valeur par $2$, la moyenne est $\\textcolor{{{color:primary.0}}}{\\text{multipliée par 2}}$ : une moyenne de $12$ devient $24$, pas $14$."
+					"{{solution:html}}. Si on multiplie chaque valeur par $2$, la moyenne est $\\textcolor{{{color:primary.0}}}{\\text{multipliée par 2}}$ : une moyenne de $12$ devient $24$, pas $14$."
 				]
 			},
 			"hint": "Écris la somme des valeurs : effectif × moyenne. Que devient-elle ?"
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Avec $N$ valeurs de moyenne $\\bar{x}$, la somme devient $N\\bar{x}+\\bar{x}=(N+1)\\bar{x}$ ; divisée par $N+1$, elle redonne $\\textcolor{{{color:primary.0}}}{\\bar{x}}$."
+					"{{solution:html}}. Avec $N$ valeurs de moyenne $\\bar{x}$, la somme devient $N\\bar{x}+\\bar{x}=(N+1)\\bar{x}$ ; divisée par $N+1$, elle redonne $\\textcolor{{{color:primary.0}}}{\\bar{x}}$."
 				]
 			},
 			"hint": "Écris la somme des valeurs : effectif × moyenne. Que devient-elle ?"
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Somme des valeurs = effectif × moyenne : $\\textcolor{{{color:primary.0}}}{10\\times 12=120}$."
+					"{{solution:html}}. Somme des valeurs = effectif × moyenne : $\\textcolor{{{color:primary.0}}}{10\\times 12=120}$."
 				]
 			},
 			"hint": "Écris la somme des valeurs : effectif × moyenne. Que devient-elle ?"
@@ -90,7 +90,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Il faut $\\textcolor{{{color:primary.0}}}{\\text{pondérer par les effectifs}}$ : $20$ élèves de moyenne $10$ et $5$ élèves de moyenne $15$ ont pour moyenne $\\dfrac{20\\times 10+5\\times 15}{25}=11$, pas $12{,}5$.",
+					"{{solution:html}}. Il faut $\\textcolor{{{color:primary.0}}}{\\text{pondérer par les effectifs}}$ : $20$ élèves de moyenne $10$ et $5$ élèves de moyenne $15$ ont pour moyenne $\\dfrac{20\\times 10+5\\times 15}{25}=11$, pas $12{,}5$.",
 					"Ce n'est vrai que si les deux groupes ont le même effectif."
 				]
 			},

@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le théorème de Thalès demande que les droites $(MN)$ et $(BC)$ soient **parallèles**.",
+					"{{solution:html}}. Le théorème de Thalès demande que les droites $(MN)$ et $(BC)$ soient **parallèles**.",
 					"Ici on ne le sait pas (et elles ne le sont pas) : on ne peut rien écrire."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le théorème compare les côtés du petit triangle $AMN$ à ceux du grand triangle $ABC$ : c'est $AB$ qu'il faut, pas $MB$.",
+					"{{solution:html}}. Le théorème compare les côtés du petit triangle $AMN$ à ceux du grand triangle $ABC$ : c'est $AB$ qu'il faut, pas $MB$.",
 					"$\\dfrac{AM}{AB}=\\dfrac{MN}{BC}$ ; $MB$ n'est pas un côté du triangle $ABC$."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les droites $(BM)$ et $(CN)$ sont sécantes en $A$ et $(MN)$ est parallèle à $(BC)$ : le théorème de Thalès s'applique.",
+					"{{solution:html}}. Les droites $(BM)$ et $(CN)$ sont sécantes en $A$ et $(MN)$ est parallèle à $(BC)$ : le théorème de Thalès s'applique.",
 					"Il vaut aussi pour le papillon, quand $A$ est entre $M$ et $B$."
 				]
 			},
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les droites $(BM)$ et $(CN)$ sont sécantes en $A$ et $(MN)$ est parallèle à $(BC)$ : le théorème de Thalès s'applique.",
+					"{{solution:html}}. Les droites $(BM)$ et $(CN)$ sont sécantes en $A$ et $(MN)$ est parallèle à $(BC)$ : le théorème de Thalès s'applique.",
 					"Le troisième rapport $\\dfrac{MN}{BC}$ compare les côtés parallèles."
 				]
 			},

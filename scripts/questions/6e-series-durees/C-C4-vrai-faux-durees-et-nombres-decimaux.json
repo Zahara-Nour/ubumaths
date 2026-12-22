@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$0{,}5~\\unit{h}$, c'est une demi-heure : $30~\\unit{min}$.",
+					"{{solution:html}}. $0{,}5~\\unit{h}$, c'est une demi-heure : $30~\\unit{min}$.",
 					"$1{,}5~\\unit{h} = 1~\\unit{h}~30~\\unit{min}$ : les chiffres après la virgule ne sont pas des minutes."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$0{,}5~\\unit{h}$, c'est la moitié d'une heure : $60 \\div 2 = 30~\\unit{min}$."
+					"{{solution:html}}. $0{,}5~\\unit{h}$, c'est la moitié d'une heure : $60 \\div 2 = 30~\\unit{min}$."
 				]
 			},
 			"hint": "Que vaut la moitié d'une heure ?"
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$30~\\unit{min}$, c'est une demi-heure : $0{,}5~\\unit{h}$.",
+					"{{solution:html}}. $30~\\unit{min}$, c'est une demi-heure : $0{,}5~\\unit{h}$.",
 					"$2~\\unit{h}~30~\\unit{min} = 2{,}5~\\unit{h}$, pas $2{,}30~\\unit{h}$."
 				]
 			},
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$0{,}1~\\unit{h}$, c'est un dixième d'heure : $60 \\div 10 = 6~\\unit{min}$."
+					"{{solution:html}}. $0{,}1~\\unit{h}$, c'est un dixième d'heure : $60 \\div 10 = 6~\\unit{min}$."
 				]
 			},
 			"hint": "Partage une heure en dix."

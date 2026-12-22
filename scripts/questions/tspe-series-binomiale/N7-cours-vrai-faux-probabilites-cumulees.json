@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$X$ est entier : $X<5$ signifie $X\\in\\{0, 1, 2, 3, 4\\}$, c'est-à-dire $X\\leqslant4$."
+					"{{solution:html}}. $X$ est entier : $X<5$ signifie $X\\in\\{0, 1, 2, 3, 4\\}$, c'est-à-dire $X\\leqslant4$."
 				]
 			},
 			"hint": "$X$ ne prend que des valeurs entières : « $X<5$ », c'est « $X\\leqslant4$ »."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le contraire de $X\\geqslant5$ est $X\\leqslant4$ : $P(X\\geqslant5)=1-P(X\\leqslant4)$.",
+					"{{solution:html}}. Le contraire de $X\\geqslant5$ est $X\\leqslant4$ : $P(X\\geqslant5)=1-P(X\\leqslant4)$.",
 					"Avec $1-P(X\\leqslant5)$, on retire aussi $P(X=5)$, qui fait partie de l'événement."
 				]
 			},
@@ -58,7 +58,7 @@
 				}
 			],
 			"correction": {
-				"steps": ["{{solution:html}}Le contraire de $X>5$ est $X\\leqslant5$."]
+				"steps": ["{{solution:html}}. Le contraire de $X>5$ est $X\\leqslant5$."]
 			},
 			"hint": "$X$ ne prend que des valeurs entières : « $X<5$ », c'est « $X\\leqslant4$ »."
 		},
@@ -73,7 +73,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$P(X\\leqslant7)-P(X\\leqslant3)$ retire aussi $P(X=3)$ : c'est $P(4\\leqslant X\\leqslant7)$.",
+					"{{solution:html}}. $P(X\\leqslant7)-P(X\\leqslant3)$ retire aussi $P(X=3)$ : c'est $P(4\\leqslant X\\leqslant7)$.",
 					"$P(3\\leqslant X\\leqslant7)=P(X\\leqslant7)-P(X\\leqslant2)$."
 				]
 			},

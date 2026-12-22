@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La grandeur de départ, ici le nombre de places, se lit sur l'axe horizontal ; le prix, qui en dépend, sur l'axe vertical."
+					"{{solution:html}}. La grandeur de départ, ici le nombre de places, se lit sur l'axe horizontal ; le prix, qui en dépend, sur l'axe vertical."
 				]
 			},
 			"hint": "Quelle grandeur dépend de l'autre ?"
@@ -47,7 +47,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La première coordonnée se lit sur l'axe horizontal : c'est le nombre de places, $2$.",
+					"{{solution:html}}. La première coordonnée se lit sur l'axe horizontal : c'est le nombre de places, $2$.",
 					"Le point veut dire que $2$ places coûtent ${{k}}~\\unit{€}$."
 				]
 			},
@@ -73,7 +73,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$P(2) = {{a}} \\times 2 + {{b}} = {{eval:2*a+b}}$ : c'est la valeur du tableau."
+					"{{solution:html}}. $P(2) = {{a}} \\times 2 + {{b}} = {{eval:2*a+b}}$ : c'est la valeur du tableau."
 				]
 			},
 			"hint": "Calcule $P(2)$ avec la formule."

@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On divise par l'**effectif total**, la somme des effectifs : c'est le nombre de valeurs de la série.",
+					"{{solution:html}}. On divise par l'**effectif total**, la somme des effectifs : c'est le nombre de valeurs de la série.",
 					"Le nombre de valeurs différentes, c'est le nombre de colonnes du tableau : il ne compte pas les valeurs répétées."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Chaque valeur est au plus égale à la plus grande : la somme est au plus l'effectif total fois la plus grande valeur, donc la moyenne aussi est au plus la plus grande valeur.",
+					"{{solution:html}}. Chaque valeur est au plus égale à la plus grande : la somme est au plus l'effectif total fois la plus grande valeur, donc la moyenne aussi est au plus la plus grande valeur.",
 					"De même, elle est au moins la plus petite valeur."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un coefficient joue le rôle d'un effectif : une note de coefficient $2$ est comptée deux fois dans la somme.",
+					"{{solution:html}}. Un coefficient joue le rôle d'un effectif : une note de coefficient $2$ est comptée deux fois dans la somme.",
 					"On divise ensuite par la somme des coefficients."
 				]
 			},

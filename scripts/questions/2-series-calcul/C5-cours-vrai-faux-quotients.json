@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On ne simplifie pas des **termes** : $x$ n'est pas un facteur du numérateur et du dénominateur.",
+					"{{solution:html}}. On ne simplifie pas des **termes** : $x$ n'est pas un facteur du numérateur et du dénominateur.",
 					"Contre-exemple : $x=1$ donne $\\dfrac{4}{6}=\\dfrac{2}{3}\\neq\\dfrac{3}{5}$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\dfrac{1}{a}+\\dfrac{1}{b}=\\dfrac{b+a}{ab}$ : on met au même dénominateur.",
+					"{{solution:html}}. $\\dfrac{1}{a}+\\dfrac{1}{b}=\\dfrac{b+a}{ab}$ : on met au même dénominateur.",
 					"Contre-exemple : $a=b=1$ donne $1+1=2$, mais $\\dfrac{1}{2}$."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$2$ est un **facteur** du numérateur et du dénominateur : on peut le simplifier.",
+					"{{solution:html}}. $2$ est un **facteur** du numérateur et du dénominateur : on peut le simplifier.",
 					"$\\dfrac{2x}{2y}=\\dfrac{2\\times x}{2\\times y}=\\dfrac{x}{y}$."
 				]
 			},
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Diviser par $c$, c'est multiplier par $\\dfrac{1}{c}$.",
+					"{{solution:html}}. Diviser par $c$, c'est multiplier par $\\dfrac{1}{c}$.",
 					"$\\dfrac{a}{b}\\times\\dfrac{1}{c}=\\dfrac{a}{bc}$."
 				]
 			},
@@ -94,7 +94,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les deux quotients ont le même dénominateur $b$.",
+					"{{solution:html}}. Les deux quotients ont le même dénominateur $b$.",
 					"On ajoute les numérateurs et on garde le dénominateur : $\\dfrac{a+c}{b}$."
 				]
 			},

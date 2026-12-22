@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Des cubes sont cachés : derrière, et sous le dessus de chaque pile.",
+					"{{solution:html}}. Des cubes sont cachés : derrière, et sous le dessus de chaque pile.",
 					"On compte pile par pile : une pile de $3$ compte $3$ cubes, même si on n'en voit qu'un."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}D'en haut, on ne voit que le cube du dessus.",
+					"{{solution:html}}. D'en haut, on ne voit que le cube du dessus.",
 					"Les $2$ autres sont dessous : ils comptent aussi."
 				]
 			},
@@ -73,7 +73,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un étage : ${{p}} \\times {{l}} = {{eval:p*l}}$ cubes.",
+					"{{solution:html}}. Un étage : ${{p}} \\times {{l}} = {{eval:p*l}}$ cubes.",
 					"${{h}}$ étages : ${{h}} \\times {{eval:p*l}} = {{eval:h*p*l}}$ cubes."
 				]
 			},
@@ -90,7 +90,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un étage : $3 \\times 3 = 9$ petits cubes. Mais il y a $3$ étages.",
+					"{{solution:html}}. Un étage : $3 \\times 3 = 9$ petits cubes. Mais il y a $3$ étages.",
 					"$3 \\times 9 = 27$ petits cubes."
 				]
 			},

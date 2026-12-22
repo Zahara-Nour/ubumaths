@@ -1,0 +1,154 @@
+{
+	"id": "e0711444-8865-4646-8de2-54b35263b716",
+	"title": "Cours : vrai ou faux sur les hauteurs d'un triangle",
+	"description": "Vrai ou faux : hauteur et milieu, perpendiculaire, concourantes, pas toujours à l'intérieur",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Qu'est-ce qui définit une hauteur : un milieu ou un angle droit ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "La hauteur issue de $A$ du triangle $ABC$ passe toujours par le milieu de $[BC]$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La hauteur issue de $A$ est perpendiculaire à $(BC)$ ; elle ne passe pas en général par le milieu de $[BC]$.",
+					"C'est la **médiane** issue de $A$ qui passe par le milieu de $[BC]$."
+				]
+			}
+		},
+		{
+			"hint": "Relis la définition de la hauteur.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "La hauteur issue de $A$ du triangle $ABC$ est perpendiculaire à la droite $(BC)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. C'est la définition : la hauteur issue de $A$ passe par $A$ et elle est perpendiculaire à $(BC)$."
+				]
+			}
+		},
+		{
+			"hint": "Trace les trois hauteurs d'un triangle à main levée.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Les trois hauteurs d'un triangle se coupent en un même point.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Les trois hauteurs d'un triangle sont **concourantes** : elles passent par un même point."
+				]
+			}
+		},
+		{
+			"hint": "Pense à un triangle qui a un angle obtus.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Une hauteur d'un triangle est toujours à l'intérieur du triangle.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Dans un triangle qui a un angle obtus, le pied de deux des hauteurs est sur le **prolongement** d'un côté : ces hauteurs sortent du triangle."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 3
+		}
+	]
+}

@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Contre-exemple : $-1<1$ et $\\dfrac{1}{-1}=-1<\\dfrac{1}{1}=1$ : l'ordre est $\\textcolor{{{color:primary.0}}}{\\text{conservé}}$.",
+					"{{solution:html}}. Contre-exemple : $-1<1$ et $\\dfrac{1}{-1}=-1<\\dfrac{1}{1}=1$ : l'ordre est $\\textcolor{{{color:primary.0}}}{\\text{conservé}}$.",
 					"Elle est décroissante sur $\\left]-\\infty\\,;0\\right[$ et sur $\\left]0\\,;+\\infty\\right[$, chacun séparément ; pas sur leur réunion."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La fonction inverse est décroissante sur $\\left]0\\,;+\\infty\\right[$ : elle renverse l'ordre. Par exemple $2<4$ et $\\textcolor{{{color:primary.0}}}{\\dfrac{1}{2}>\\dfrac{1}{4}}$."
+					"{{solution:html}}. La fonction inverse est décroissante sur $\\left]0\\,;+\\infty\\right[$ : elle renverse l'ordre. Par exemple $2<4$ et $\\textcolor{{{color:primary.0}}}{\\dfrac{1}{2}>\\dfrac{1}{4}}$."
 				]
 			},
 			"hint": "Teste l'affirmation sur des nombres négatifs et positifs, ou pense aux deux branches de l'hyperbole."
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Contre-exemple : $\\textcolor{{{color:primary.0}}}{\\dfrac{1}{-2}=-0{,}5<0}$.",
+					"{{solution:html}}. Contre-exemple : $\\textcolor{{{color:primary.0}}}{\\dfrac{1}{-2}=-0{,}5<0}$.",
 					"$\\dfrac{1}{x}$ a le signe de $x$ : la branche de gauche de l'hyperbole est sous l'axe des abscisses."
 				]
 			},
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}L'inverse de $x$ est le nombre $y$ tel que $x\\times y=1$ ; or $0\\times y=0$ pour tout $y$ : $\\textcolor{{{color:primary.0}}}{\\text{0 n'a pas d'inverse}}$.",
+					"{{solution:html}}. L'inverse de $x$ est le nombre $y$ tel que $x\\times y=1$ ; or $0\\times y=0$ pour tout $y$ : $\\textcolor{{{color:primary.0}}}{\\text{0 n'a pas d'inverse}}$.",
 					"On ne divise pas par $0$ : la fonction inverse n'est pas définie en $0$."
 				]
 			},
@@ -93,7 +93,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Pour tout $x$ non nul, $\\textcolor{{{color:primary.0}}}{\\dfrac{1}{-x}=-\\dfrac{1}{x}}$ : les points $\\left(x\\,;\\dfrac{1}{x}\\right)$ et $\\left(-x\\,;-\\dfrac{1}{x}\\right)$ sont tous deux sur la courbe, symétriques par rapport à l'origine."
+					"{{solution:html}}. Pour tout $x$ non nul, $\\textcolor{{{color:primary.0}}}{\\dfrac{1}{-x}=-\\dfrac{1}{x}}$ : les points $\\left(x\\,;\\dfrac{1}{x}\\right)$ et $\\left(-x\\,;-\\dfrac{1}{x}\\right)$ sont tous deux sur la courbe, symétriques par rapport à l'origine."
 				]
 			},
 			"hint": "Teste l'affirmation sur des nombres négatifs et positifs, ou pense aux deux branches de l'hyperbole."

@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$8 + 10 + 15 = 33$, puis $33 \\div 3 = 11$ : la moyenne est $11$, pas $10$.",
+					"{{solution:html}}. $8 + 10 + 15 = 33$, puis $33 \\div 3 = 11$ : la moyenne est $11$, pas $10$.",
 					"La valeur du milieu n'est pas la moyenne : on additionne toutes les valeurs, puis on divise par leur nombre."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La moyenne est toujours comprise entre la plus petite et la plus grande valeur.",
+					"{{solution:html}}. La moyenne est toujours comprise entre la plus petite et la plus grande valeur.",
 					"Par exemple, $8$ ; $10$ ; $11$ ; $13$ ; $18$ : $60 \\div 5 = 12$, entre $8$ et $18$. Même si les cinq notes valaient $18$, la moyenne serait $18$, pas plus."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La somme gagne $1$ point par note, et on la divise par le nombre de notes : la moyenne gagne $1$ point.",
+					"{{solution:html}}. La somme gagne $1$ point par note, et on la divise par le nombre de notes : la moyenne gagne $1$ point.",
 					"Par exemple, $8$ ; $10$ ; $15$ ont pour moyenne $33 \\div 3 = 11$ ; $9$ ; $11$ ; $16$ ont pour moyenne $36 \\div 3 = 12$."
 				]
 			},

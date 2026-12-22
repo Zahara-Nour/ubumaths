@@ -1,0 +1,155 @@
+{
+	"id": "c727b4b7-e96e-48b1-b5f9-20e9fb1e9f7b",
+	"title": "Cours : vrai ou faux sur les sections du pavé et du cylindre",
+	"description": "Vrai ou faux : section d'un pavé parallèle à une face, d'un cylindre perpendiculaire (disque, pas ellipse) et parallèle à l'axe (largeur)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Imagine la coupe d'un coup de couteau : une tranche de cake, une rondelle de saucisson.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "La section d'un pavé droit par un plan parallèle à une face est un rectangle superposable à cette face.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le plan coupe les quatre arêtes perpendiculaires à la face : la section a les mêmes dimensions que la face."
+				]
+			}
+		},
+		{
+			"hint": "Imagine la coupe d'un coup de couteau : une tranche de cake, une rondelle de saucisson.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "La section d'un cylindre par un plan perpendiculaire à son axe est une ellipse.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. C'est un **disque** de même rayon que la base.",
+					"En perspective, on le dessine en ellipse, mais en vraie grandeur c'est un disque."
+				]
+			}
+		},
+		{
+			"hint": "Imagine la coupe d'un coup de couteau : une tranche de cake, une rondelle de saucisson.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "La section d'un cylindre par un plan parallèle à son axe est un rectangle.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Deux côtés de la section sont des segments de la surface parallèles à l'axe, de la longueur de la hauteur ; les deux autres sont sur les bases."
+				]
+			}
+		},
+		{
+			"hint": "Imagine la coupe d'un coup de couteau : une tranche de cake, une rondelle de saucisson.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "La section d'un cylindre par un plan parallèle à son axe a toujours pour largeur le diamètre de la base.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. C'est vrai seulement si le plan passe par l'axe.",
+					"Plus le plan s'éloigne de l'axe, plus le rectangle est étroit."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 3
+		}
+	]
+}

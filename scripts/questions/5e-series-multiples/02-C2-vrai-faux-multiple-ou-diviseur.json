@@ -39,7 +39,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les deux phrases disent la même chose : ${{N}} = {{d}} \\times {{k}}$."
+					"{{solution:html}}. Les deux phrases disent la même chose : ${{N}} = {{d}} \\times {{k}}$."
 				]
 			},
 			"hint": "Écris ${{N}}$ comme un produit."
@@ -68,7 +68,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est l'inverse : ${{N}} = {{d}} \\times {{k}}$, donc ${{N}}$ est un multiple de ${{d}}$.",
+					"{{solution:html}}. C'est l'inverse : ${{N}} = {{d}} \\times {{k}}$, donc ${{N}}$ est un multiple de ${{d}}$.",
 					"Un multiple de ${{N}}$ est plus grand que ${{N}}$ (sauf $0$)."
 				]
 			},
@@ -90,7 +90,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$0 = {{d}} \\times 0$ : $0$ est un multiple de tous les nombres."
+					"{{solution:html}}. $0 = {{d}} \\times 0$ : $0$ est un multiple de tous les nombres."
 				]
 			},
 			"hint": "Peux-tu écrire $0 = {{d}} \\times \\ldots$ ?"
@@ -105,7 +105,7 @@
 				}
 			],
 			"correction": {
-				"steps": ["{{solution:html}}$n = 1 \\times n$ : $1$ et $n$ divisent $n$."]
+				"steps": ["{{solution:html}}. $n = 1 \\times n$ : $1$ et $n$ divisent $n$."]
 			},
 			"hint": "Écris $n$ comme le produit de $1$ par un nombre."
 		},
@@ -137,7 +137,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{d}}$ divise ${{N}}$ seulement si le reste est $0$.",
+					"{{solution:html}}. ${{d}}$ divise ${{N}}$ seulement si le reste est $0$.",
 					"Ici ${{N}} = {{d}} \\times {{q}} + {{r}}$ : il reste ${{r}}$."
 				]
 			},

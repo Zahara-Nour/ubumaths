@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un quotient est nul quand son $\\textcolor{{{color:primary.0}}}{\\text{numérateur est nul}}$, et il n'existe que si son dénominateur n'est pas nul."
+					"{{solution:html}}. Un quotient est nul quand son $\\textcolor{{{color:primary.0}}}{\\text{numérateur est nul}}$, et il n'existe que si son dénominateur n'est pas nul."
 				]
 			},
 			"hint": "Un quotient est nul quand son numérateur est nul, à condition que son dénominateur ne le soit pas."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$2$ est la $\\textcolor{{{color:primary.0}}}{\\text{valeur interdite}}$ : le quotient n'existe pas en $2$. Ailleurs, il vaut $1$ : l'équation n'a aucune solution."
+					"{{solution:html}}. $2$ est la $\\textcolor{{{color:primary.0}}}{\\text{valeur interdite}}$ : le quotient n'existe pas en $2$. Ailleurs, il vaut $1$ : l'équation n'a aucune solution."
 				]
 			},
 			"hint": "Un quotient est nul quand son numérateur est nul, à condition que son dénominateur ne le soit pas."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Pour $x\\neq 0$ : $3=6x$, donc $\\textcolor{{{color:primary.0}}}{x=\\dfrac{1}{2}}$, qui n'est pas interdite."
+					"{{solution:html}}. Pour $x\\neq 0$ : $3=6x$, donc $\\textcolor{{{color:primary.0}}}{x=\\dfrac{1}{2}}$, qui n'est pas interdite."
 				]
 			},
 			"hint": "Un quotient est nul quand son numérateur est nul, à condition que son dénominateur ne le soit pas."
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On cherche d'abord la $\\textcolor{{{color:primary.0}}}{\\text{valeur interdite}}$ : une solution qui lui est égale sera rejetée."
+					"{{solution:html}}. On cherche d'abord la $\\textcolor{{{color:primary.0}}}{\\text{valeur interdite}}$ : une solution qui lui est égale sera rejetée."
 				]
 			},
 			"hint": "Un quotient est nul quand son numérateur est nul, à condition que son dénominateur ne le soit pas."
@@ -90,7 +90,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$x^2-1=0$ pour $x=1$ ou $x=-1$, mais $1$ est la $\\textcolor{{{color:primary.0}}}{\\text{valeur interdite}}$ : la seule solution est $-1$."
+					"{{solution:html}}. $x^2-1=0$ pour $x=1$ ou $x=-1$, mais $1$ est la $\\textcolor{{{color:primary.0}}}{\\text{valeur interdite}}$ : la seule solution est $-1$."
 				]
 			},
 			"hint": "Un quotient est nul quand son numérateur est nul, à condition que son dénominateur ne le soit pas."

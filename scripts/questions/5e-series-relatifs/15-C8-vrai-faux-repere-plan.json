@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}L'ordonnée de $A$ est négative.",
+					"{{solution:html}}. L'ordonnée de $A$ est négative.",
 					"Une ordonnée négative place le point en dessous de l'axe des abscisses."
 				]
 			},
@@ -57,7 +57,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}L'abscisse de $B$ est nulle : $B$ est sur l'axe des **ordonnées**.",
+					"{{solution:html}}. L'abscisse de $B$ est nulle : $B$ est sur l'axe des **ordonnées**.",
 					"Un point de l'axe des abscisses a une **ordonnée** nulle."
 				]
 			},
@@ -83,7 +83,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La première coordonnée est l'abscisse : elle se lit sur l'axe **horizontal**.",
+					"{{solution:html}}. La première coordonnée est l'abscisse : elle se lit sur l'axe **horizontal**.",
 					"${{b}}$, l'ordonnée, se lit sur l'axe vertical."
 				]
 			},
@@ -109,7 +109,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}L'abscisse de $C$ est négative.",
+					"{{solution:html}}. L'abscisse de $C$ est négative.",
 					"Une abscisse négative place le point à gauche de l'axe des ordonnées."
 				]
 			},

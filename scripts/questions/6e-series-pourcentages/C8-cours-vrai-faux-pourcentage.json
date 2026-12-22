@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{p}}\\,\\%$, c'est « ${{p}}$ $\\textcolor{{{color:primary.0}}}{\\text{sur } 100}$ » : sur $100$ élèves, ${{p}}$ sont demi-pensionnaires."
+					"{{solution:html}}. ${{p}}\\,\\%$, c'est « ${{p}}$ $\\textcolor{{{color:primary.0}}}{\\text{sur } 100}$ » : sur $100$ élèves, ${{p}}$ sont demi-pensionnaires."
 				]
 			},
 			"hint": "Que veut dire « pour cent » ?"
@@ -47,7 +47,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$100\\,\\%$, c'est $100$ sur $100$ : $\\textcolor{{{color:primary.0}}}{\\text{le tout}}$, tous les élèves."
+					"{{solution:html}}. $100\\,\\%$, c'est $100$ sur $100$ : $\\textcolor{{{color:primary.0}}}{\\text{le tout}}$, tous les élèves."
 				]
 			},
 			"hint": "Combien d'élèves sur $100$ ?"
@@ -63,7 +63,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$50\\,\\% = \\dfrac{50}{100} = \\textcolor{{{color:primary.0}}}{\\dfrac{1}{2}}$ : c'est la moitié.",
+					"{{solution:html}}. $50\\,\\% = \\dfrac{50}{100} = \\textcolor{{{color:primary.0}}}{\\dfrac{1}{2}}$ : c'est la moitié.",
 					"$\\dfrac{1}{50}$, c'est $2\\,\\%$."
 				]
 			},

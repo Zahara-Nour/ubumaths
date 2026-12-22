@@ -39,7 +39,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Dans ${{a}}.{{b}}{{c}}$ : ${{a}}$ unités, ${{b}}$ dixièmes et $\\textcolor{{{color:primary.0}}}{{{c}}}$ centièmes. ${{b}}$ est le chiffre des **dixièmes**."
+					"{{solution:html}}. Dans ${{a}}.{{b}}{{c}}$ : ${{a}}$ unités, ${{b}}$ dixièmes et $\\textcolor{{{color:primary.0}}}{{{c}}}$ centièmes. ${{b}}$ est le chiffre des **dixièmes**."
 				]
 			},
 			"hint": "Écris le nombre dans le tableau des rangs : unités, dixièmes, centièmes."
@@ -64,7 +64,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{a}}.{{b}}0$, c'est ${{a}}$ unités, ${{b}}$ dixièmes et $0$ centième : le zéro à droite de la partie décimale ne change rien."
+					"{{solution:html}}. ${{a}}.{{b}}0$, c'est ${{a}}$ unités, ${{b}}$ dixièmes et $0$ centième : le zéro à droite de la partie décimale ne change rien."
 				]
 			},
 			"hint": "Écris le nombre dans le tableau des rangs : unités, dixièmes, centièmes."
@@ -85,7 +85,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$0.{{b}}$, c'est ${{b}}$ **dixièmes** : $0.{{b}}=\\textcolor{{{color:primary.0}}}{\\dfrac{ {{b}} }{10}}$. $\\dfrac{ {{b}} }{100}=0.0{{b}}$."
+					"{{solution:html}}. $0.{{b}}$, c'est ${{b}}$ **dixièmes** : $0.{{b}}=\\textcolor{{{color:primary.0}}}{\\dfrac{ {{b}} }{10}}$. $\\dfrac{ {{b}} }{100}=0.0{{b}}$."
 				]
 			},
 			"hint": "Écris le nombre dans le tableau des rangs : unités, dixièmes, centièmes."
@@ -110,7 +110,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{a}}.0{{b}}$ a $0$ dixième et ${{b}}$ centièmes ; ${{a}}.{{b}}$ a ${{b}}$ dixièmes. Le zéro **entre** la virgule et ${{b}}$ compte : $\\textcolor{{{color:primary.0}}}{{{a}}.0{{b}}<{{a}}.{{b}}}$."
+					"{{solution:html}}. ${{a}}.0{{b}}$ a $0$ dixième et ${{b}}$ centièmes ; ${{a}}.{{b}}$ a ${{b}}$ dixièmes. Le zéro **entre** la virgule et ${{b}}$ compte : $\\textcolor{{{color:primary.0}}}{{{a}}.0{{b}}<{{a}}.{{b}}}$."
 				]
 			},
 			"hint": "Écris le nombre dans le tableau des rangs : unités, dixièmes, centièmes."

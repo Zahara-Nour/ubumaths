@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Dans un cube, $(AB)$ et $(CG)$ sont orthogonales mais n'ont aucun point commun.",
+					"{{solution:html}}. Dans un cube, $(AB)$ et $(CG)$ sont orthogonales mais n'ont aucun point commun.",
 					"Orthogonales **et** sécantes : on dit **perpendiculaires**."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est la caractérisation d'une droite orthogonale à un plan : deux droites **sécantes** du plan suffisent."
+					"{{solution:html}}. C'est la caractérisation d'une droite orthogonale à un plan : deux droites **sécantes** du plan suffisent."
 				]
 			},
 			"hint": "Pense à un cube : ses arêtes, ses faces."
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Dans un cube, $(AF)$ est orthogonale à $(BC)$, droite du plan $(BCG)$, mais elle n'est pas orthogonale à $(BF)$, autre droite de ce plan.",
+					"{{solution:html}}. Dans un cube, $(AF)$ est orthogonale à $(BC)$, droite du plan $(BCG)$, mais elle n'est pas orthogonale à $(BF)$, autre droite de ce plan.",
 					"Il faut **deux droites sécantes** du plan."
 				]
 			},
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Son vecteur directeur est orthogonal à deux vecteurs non colinéaires du plan, donc à toutes leurs combinaisons linéaires : à tout vecteur du plan."
+					"{{solution:html}}. Son vecteur directeur est orthogonal à deux vecteurs non colinéaires du plan, donc à toutes leurs combinaisons linéaires : à tout vecteur du plan."
 				]
 			},
 			"hint": "Pense à un cube : ses arêtes, ses faces."

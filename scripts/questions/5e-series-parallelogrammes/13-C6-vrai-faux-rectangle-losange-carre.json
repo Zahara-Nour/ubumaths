@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un carré est un parallélogramme dont deux côtés consécutifs ont la même longueur : c'est un losange (qui a, en plus, un angle droit)."
+					"{{solution:html}}. Un carré est un parallélogramme dont deux côtés consécutifs ont la même longueur : c'est un losange (qui a, en plus, un angle droit)."
 				]
 			},
 			"hint": "Que faut-il à un parallélogramme pour être un losange ?"
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un losange n'a pas forcément d'angle droit : seul le losange qui en a un est un carré."
+					"{{solution:html}}. Un losange n'a pas forcément d'angle droit : seul le losange qui en a un est un carré."
 				]
 			},
 			"hint": "Un losange a-t-il toujours des angles droits ?"
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les diagonales d'un rectangle ont la **même longueur**, mais elles ne sont perpendiculaires que si le rectangle est un carré."
+					"{{solution:html}}. Les diagonales d'un rectangle ont la **même longueur**, mais elles ne sont perpendiculaires que si le rectangle est un carré."
 				]
 			},
 			"hint": "Dessine un rectangle long et étroit, et ses diagonales."
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est une propriété du cours : un parallélogramme dont les diagonales ont la même longueur est un **rectangle**."
+					"{{solution:html}}. C'est une propriété du cours : un parallélogramme dont les diagonales ont la même longueur est un **rectangle**."
 				]
 			},
 			"hint": "Quel parallélogramme particulier a des diagonales de même longueur ?"

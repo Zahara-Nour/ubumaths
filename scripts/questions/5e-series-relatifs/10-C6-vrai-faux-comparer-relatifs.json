@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les deux nombres sont négatifs : le plus petit a la plus grande distance à zéro.",
+					"{{solution:html}}. Les deux nombres sont négatifs : le plus petit a la plus grande distance à zéro.",
 					"${{b}} > {{a}}$, donc $-{{b}} < -{{a}}$."
 				]
 			},
@@ -69,7 +69,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les deux nombres sont négatifs : le plus petit a la plus grande distance à zéro.",
+					"{{solution:html}}. Les deux nombres sont négatifs : le plus petit a la plus grande distance à zéro.",
 					"${{eval:-y;d}} > {{eval:-x;d}}$, donc ${{y}} < {{x}}$ : l'affirmation est fausse. On compare les dixièmes, pas le nombre de chiffres."
 				]
 			},
@@ -95,7 +95,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un nombre négatif est plus petit que $0$, et $0$ plus petit qu'un nombre positif."
+					"{{solution:html}}. Un nombre négatif est plus petit que $0$, et $0$ plus petit qu'un nombre positif."
 				]
 			},
 			"hint": "Où sont ces trois nombres sur la droite graduée ?"
@@ -111,7 +111,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est le contraire : plus un nombre négatif est loin de $0$, plus il est petit.",
+					"{{solution:html}}. C'est le contraire : plus un nombre négatif est loin de $0$, plus il est petit.",
 					"Par exemple $-7 < -3$, alors que $7 > 3$."
 				]
 			},

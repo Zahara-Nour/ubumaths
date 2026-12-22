@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Dans $P(A) + P(B)$, les issues de $A \\cap B$ sont comptées deux fois : $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.",
+					"{{solution:html}}. Dans $P(A) + P(B)$, les issues de $A \\cap B$ sont comptées deux fois : $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.",
 					"L'égalité n'est vraie que si $A$ et $B$ sont incompatibles."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Incompatibles veut dire que $A$ et $B$ ne peuvent pas être réalisés en même temps : $A \\cap B$ est impossible.",
+					"{{solution:html}}. Incompatibles veut dire que $A$ et $B$ ne peuvent pas être réalisés en même temps : $A \\cap B$ est impossible.",
 					"Sa probabilité est donc $0$."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$, et $P(A \\cap B) \\geqslant 0$.",
+					"{{solution:html}}. $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$, et $P(A \\cap B) \\geqslant 0$.",
 					"On retire un nombre positif ou nul : $P(A \\cup B) \\leqslant P(A) + P(B)$."
 				]
 			},
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$A \\cap B$ demande que $A$ **et** $B$ soient réalisés tous les deux.",
+					"{{solution:html}}. $A \\cap B$ demande que $A$ **et** $B$ soient réalisés tous les deux.",
 					"C'est $A \\cup B$ qui est réalisé dès que $A$ l'est."
 				]
 			},

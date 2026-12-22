@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$0=0\\times7$, et $0$ est un entier.",
+					"{{solution:html}}. $0=0\\times7$, et $0$ est un entier.",
 					"$0$ est un multiple de tout entier."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Pour tout entier $a$, $a=a\\times1$, avec $a$ entier.",
+					"{{solution:html}}. Pour tout entier $a$, $a=a\\times1$, avec $a$ entier.",
 					"Donc tout entier est un multiple de $1$ : $1$ divise tout entier."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$-12=(-3)\\times4$, et $-3$ est un entier (relatif).",
+					"{{solution:html}}. $-12=(-3)\\times4$, et $-3$ est un entier (relatif).",
 					"Les multiples de $4$ sont aussi négatifs : $\\ldots;-8;-4;0;4;8;\\ldots$"
 				]
 			},
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$12$ est un multiple de $4$ ($12=3\\times4$), mais $4$ n'est pas un multiple de $12$.",
+					"{{solution:html}}. $12$ est un multiple de $4$ ($12=3\\times4$), mais $4$ n'est pas un multiple de $12$.",
 					"C'est l'inverse : si $a$ est un multiple de $b$, alors $b$ est un **diviseur** de $a$."
 				]
 			},
@@ -94,7 +94,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$7=1\\times7$, avec $1$ entier.",
+					"{{solution:html}}. $7=1\\times7$, avec $1$ entier.",
 					"Tout entier est un diviseur de lui-même."
 				]
 			},
@@ -111,7 +111,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Multiple et diviseur ne se disent que pour des **entiers** : $a=kb$ avec $a$, $b$ et $k$ entiers.",
+					"{{solution:html}}. Multiple et diviseur ne se disent que pour des **entiers** : $a=kb$ avec $a$, $b$ et $k$ entiers.",
 					"$2{,}5$ n'est pas un entier : on ne dit pas que $10$ est un multiple de $2{,}5$."
 				]
 			},

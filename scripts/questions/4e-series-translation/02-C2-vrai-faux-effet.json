@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une translation fait seulement **glisser** la figure : elle ne la fait ni tourner ni retourner.",
+					"{{solution:html}}. Une translation fait seulement **glisser** la figure : elle ne la fait ni tourner ni retourner.",
 					"Une figure qui a tourné est l'image par une autre transformation (un demi-tour, par exemple)."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Chaque point fait **le même déplacement**, celui de $A$ à $B$ : les flèches sont parallèles, de même sens et de même longueur."
+					"{{solution:html}}. Chaque point fait **le même déplacement**, celui de $A$ à $B$ : les flèches sont parallèles, de même sens et de même longueur."
 				]
 			},
 			"hint": "Le déplacement de $A$ à $B$ change-t-il d'un point à l'autre ?"
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La figure glisse sans tourner ni se retourner : elle garde son orientation.",
+					"{{solution:html}}. La figure glisse sans tourner ni se retourner : elle garde son orientation.",
 					"C'est ce qui la distingue de son image par une symétrie axiale, qui est retournée."
 				]
 			},

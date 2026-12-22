@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une chance sur quatre : une issue favorable sur quatre issues qui ont la même chance.",
+					"{{solution:html}}. Une chance sur quatre : une issue favorable sur quatre issues qui ont la même chance.",
 					"La probabilité est $\\dfrac{1}{4}$, soit $0{,}25$ ou $25~\\%$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Il y a des millions de combinaisons et une seule gagne : gagner a une probabilité proche de $0$.",
+					"{{solution:html}}. Il y a des millions de combinaisons et une seule gagne : gagner a une probabilité proche de $0$.",
 					"Ne pas gagner est donc presque certain : sa probabilité est proche de $1$."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une probabilité ne dépasse jamais $1$ ; or $\\dfrac{10}{6}$ est plus grand que $1$.",
+					"{{solution:html}}. Une probabilité ne dépasse jamais $1$ ; or $\\dfrac{10}{6}$ est plus grand que $1$.",
 					"Obtenir $1$ dix fois de suite est très peu probable : la probabilité est proche de $0$."
 				]
 			},
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Ce sont les boules qui ont la même chance d'être tirées, pas les couleurs : il y a $4$ boules, dont $1$ verte.",
+					"{{solution:html}}. Ce sont les boules qui ont la même chance d'être tirées, pas les couleurs : il y a $4$ boules, dont $1$ verte.",
 					"La probabilité de tirer la verte est $\\dfrac{1}{4}$ : une chance sur quatre."
 				]
 			},

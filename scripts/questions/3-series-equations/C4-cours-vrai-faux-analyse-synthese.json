@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}L'analyse donne seulement les valeurs **possibles**.",
+					"{{solution:html}}. L'analyse donne seulement les valeurs **possibles**.",
 					"Il faut ensuite vérifier chacune (synthèse) : une longueur négative, par exemple, ne convient pas."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On calcule le membre de gauche et le membre de droite pour $x=2$.",
+					"{{solution:html}}. On calcule le membre de gauche et le membre de droite pour $x=2$.",
 					"On compare ensuite les deux résultats."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est la définition d'une solution : un nombre qui rend l'égalité vraie.",
+					"{{solution:html}}. C'est la définition d'une solution : un nombre qui rend l'égalité vraie.",
 					"Les deux membres égaux pour $x=2$ : l'égalité est vraie, $2$ est solution."
 				]
 			},

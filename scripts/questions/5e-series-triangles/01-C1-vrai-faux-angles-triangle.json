@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Deux angles droits font déjà $90^\\circ + 90^\\circ = 180^\\circ$.",
+					"{{solution:html}}. Deux angles droits font déjà $90^\\circ + 90^\\circ = 180^\\circ$.",
 					"Il ne resterait rien pour le troisième angle : c'est impossible. Dans un triangle, la somme des trois angles vaut $180^\\circ$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}L'angle droit mesure $90^\\circ$, et les trois angles font $180^\\circ$.",
+					"{{solution:html}}. L'angle droit mesure $90^\\circ$, et les trois angles font $180^\\circ$.",
 					"Les deux autres font donc ensemble $180^\\circ - 90^\\circ = 90^\\circ$."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Deux angles de $100^\\circ$ font déjà $200^\\circ$, plus que $180^\\circ$.",
+					"{{solution:html}}. Deux angles de $100^\\circ$ font déjà $200^\\circ$, plus que $180^\\circ$.",
 					"Dans un triangle isocèle, les deux angles égaux sont toujours aigus."
 				]
 			},
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Dans chaque triangle, le troisième angle vaut $180^\\circ$ moins la somme des deux autres.",
+					"{{solution:html}}. Dans chaque triangle, le troisième angle vaut $180^\\circ$ moins la somme des deux autres.",
 					"Les deux autres étant les mêmes, le troisième angle est le même."
 				]
 			},

@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les abscisses augmentent en allant vers la droite, à partir de l'origine $0$."
+					"{{solution:html}}. Les abscisses augmentent en allant vers la droite, à partir de l'origine $0$."
 				]
 			},
 			"hint": "Regarde comment l'unité est partagée avant de dire ce que vaut un petit intervalle."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Cela dépend de la graduation : si l'unité est partagée en $5$, un petit intervalle vaut $1\\div5=\\textcolor{{{color:primary.0}}}{0.2}$ ; en $100$, il vaut $0.01$."
+					"{{solution:html}}. Cela dépend de la graduation : si l'unité est partagée en $5$, un petit intervalle vaut $1\\div5=\\textcolor{{{color:primary.0}}}{0.2}$ ; en $100$, il vaut $0.01$."
 				]
 			},
 			"hint": "Regarde comment l'unité est partagée avant de dire ce que vaut un petit intervalle."
@@ -57,7 +57,7 @@
 				}
 			],
 			"correction": {
-				"steps": ["{{solution:html}}$1\\div10=0.1$ : chaque petit intervalle vaut un dixième."]
+				"steps": ["{{solution:html}}. $1\\div10=0.1$ : chaque petit intervalle vaut un dixième."]
 			},
 			"hint": "Regarde comment l'unité est partagée avant de dire ce que vaut un petit intervalle."
 		}

@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Dans un triangle isocèle, les deux angles **à la base** sont égaux : ce sont les angles des deux autres sommets que ${{if:k==0|A|{{if:k==1|B|C}}}}$."
+					"{{solution:html}}. Dans un triangle isocèle, les deux angles **à la base** sont égaux : ce sont les angles des deux autres sommets que ${{if:k==0|A|{{if:k==1|B|C}}}}$."
 				]
 			},
 			"hint": "Quels sont les angles à la base d'un triangle isocèle ?"
@@ -47,7 +47,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les trois angles d'un triangle équilatéral sont égaux : $180^\\circ\\div3=60^\\circ$ chacun.",
+					"{{solution:html}}. Les trois angles d'un triangle équilatéral sont égaux : $180^\\circ\\div3=60^\\circ$ chacun.",
 					"Aucun ne mesure $90^\\circ$."
 				]
 			},
@@ -64,7 +64,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Ce sont les angles **à la base**, en $B$ et en $C$, qui sont égaux : $\\widehat{ABC}=\\widehat{ACB}$.",
+					"{{solution:html}}. Ce sont les angles **à la base**, en $B$ et en $C$, qui sont égaux : $\\widehat{ABC}=\\widehat{ACB}$.",
 					"L'angle au sommet $\\widehat{BAC}$ n'est en général pas égal aux deux autres."
 				]
 			},

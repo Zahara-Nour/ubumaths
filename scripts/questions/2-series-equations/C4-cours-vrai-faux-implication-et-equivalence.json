@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Si $x=2$, alors $x^2=2^2=\\textcolor{{{color:primary.0}}}{4}$ : l'implication est vraie."
+					"{{solution:html}}. Si $x=2$, alors $x^2=2^2=\\textcolor{{{color:primary.0}}}{4}$ : l'implication est vraie."
 				]
 			},
 			"hint": "Pour une implication, cherche un contre-exemple : un cas où la première est vraie et la seconde fausse."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Contre-exemple : $x=\\textcolor{{{color:primary.0}}}{-2}$ vérifie $x^2=4$, mais $x\\neq 2$."
+					"{{solution:html}}. Contre-exemple : $x=\\textcolor{{{color:primary.0}}}{-2}$ vérifie $x^2=4$, mais $x\\neq 2$."
 				]
 			},
 			"hint": "Pour une implication, cherche un contre-exemple : un cas où la première est vraie et la seconde fausse."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On passe de l'une à l'autre en divisant par $2$, ou en multipliant par $2$ : les deux implications sont vraies, c'est une $\\textcolor{{{color:primary.0}}}{\\text{équivalence}}$."
+					"{{solution:html}}. On passe de l'une à l'autre en divisant par $2$, ou en multipliant par $2$ : les deux implications sont vraies, c'est une $\\textcolor{{{color:primary.0}}}{\\text{équivalence}}$."
 				]
 			},
 			"hint": "Pour une implication, cherche un contre-exemple : un cas où la première est vraie et la seconde fausse."
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Contre-exemple : $x=\\textcolor{{{color:primary.0}}}{4}$ vérifie $x>3$, mais pas $x>5$.",
+					"{{solution:html}}. Contre-exemple : $x=\\textcolor{{{color:primary.0}}}{4}$ vérifie $x>3$, mais pas $x>5$.",
 					"L'implication inverse, $x>5\\Rightarrow x>3$, est vraie."
 				]
 			},
@@ -91,7 +91,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$P\\Leftrightarrow Q$ signifie que $P$ et $Q$ sont $\\textcolor{{{color:primary.0}}}{\\text{vraies ensemble ou fausses ensemble}}$.",
+					"{{solution:html}}. $P\\Leftrightarrow Q$ signifie que $P$ et $Q$ sont $\\textcolor{{{color:primary.0}}}{\\text{vraies ensemble ou fausses ensemble}}$.",
 					"Par exemple $2x=6\\Leftrightarrow x=3$ : pour $x=1$, les deux sont fausses."
 				]
 			},

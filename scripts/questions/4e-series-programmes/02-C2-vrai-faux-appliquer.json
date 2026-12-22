@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La multiplication porte sur tout le résultat $x + {{a}}$ : il faut des parenthèses.",
+					"{{solution:html}}. La multiplication porte sur tout le résultat $x + {{a}}$ : il faut des parenthèses.",
 					"Le résultat s'écrit $(x + {{a}}) \\times {{b}}$. Sans parenthèses, on ne multiplierait que ${{a}}$."
 				]
 			},
@@ -57,7 +57,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On élève au carré tout le résultat $x + {{a}}$ : les parenthèses le disent.",
+					"{{solution:html}}. On élève au carré tout le résultat $x + {{a}}$ : les parenthèses le disent.",
 					"$x + {{a}}^2$ n'élèverait au carré que ${{a}}$."
 				]
 			},
@@ -79,7 +79,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On multiplie d'abord $-{{k}}$ par $2$, puis on ajoute $1$ : $2 \\times (-{{k}}) + 1 = -{{eval:2*k}} + 1 = {{eval:1-2*k}}$.",
+					"{{solution:html}}. On multiplie d'abord $-{{k}}$ par $2$, puis on ajoute $1$ : $2 \\times (-{{k}}) + 1 = -{{eval:2*k}} + 1 = {{eval:1-2*k}}$.",
 					"Le nombre négatif s'écrit entre parenthèses."
 				]
 			},
@@ -105,7 +105,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Essaie avec le nombre $0$ : le premier donne $(0 + {{a}}) \\times {{b}} = {{eval:a*b}}$, le second $0 \\times {{b}} + {{a}} = {{a}}$.",
+					"{{solution:html}}. Essaie avec le nombre $0$ : le premier donne $(0 + {{a}}) \\times {{b}} = {{eval:a*b}}$, le second $0 \\times {{b}} + {{a}} = {{a}}$.",
 					"L'ordre des étapes compte : les deux programmes ne donnent pas le même résultat."
 				]
 			},

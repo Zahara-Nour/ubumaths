@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$3x\\times 2x=3\\times 2\\times x\\times x=6x^2$.",
+					"{{solution:html}}. $3x\\times 2x=3\\times 2\\times x\\times x=6x^2$.",
 					"Dans un produit, les lettres se multiplient aussi : $x\\times x=x^2$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$2x+3x=(2+3)x=5x$.",
+					"{{solution:html}}. $2x+3x=(2+3)x=5x$.",
 					"Dans une somme, on ajoute les nombres devant $x$ ; la lettre ne se multiplie pas."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le produit de trois facteurs égaux à $x$ s'écrit $x^3$.",
+					"{{solution:html}}. Le produit de trois facteurs égaux à $x$ s'écrit $x^3$.",
 					"Ne pas confondre avec $x+x+x=3x$."
 				]
 			},
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$4x\\times(-2)=4\\times(-2)\\times x=-8x$.",
+					"{{solution:html}}. $4x\\times(-2)=4\\times(-2)\\times x=-8x$.",
 					"On multiplie les nombres entre eux, en suivant la règle des signes."
 				]
 			},

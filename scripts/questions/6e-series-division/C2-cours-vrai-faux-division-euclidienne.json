@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le reste est le nombre **ajouté** : $\\textcolor{{{color:primary.0}}}{{{r}}}$, plus petit que le diviseur ${{d}}$.",
+					"{{solution:html}}. Le reste est le nombre **ajouté** : $\\textcolor{{{color:primary.0}}}{{{r}}}$, plus petit que le diviseur ${{d}}$.",
 					"${{q}}$ est le **quotient**."
 				]
 			},
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}L'égalité est juste, mais le reste ${{eval:r+d}}$ est plus grand que le diviseur ${{d}}$ : on peut encore enlever ${{d}}$ une fois.",
+					"{{solution:html}}. L'égalité est juste, mais le reste ${{eval:r+d}}$ est plus grand que le diviseur ${{d}}$ : on peut encore enlever ${{d}}$ une fois.",
 					"La division euclidienne de ${{N}}$ par ${{d}}$ donne ${{N}}=({{d}}\\times\\textcolor{{{color:primary.0}}}{{{q}}})+\\textcolor{{{color:primary.0}}}{{{r}}}$."
 				]
 			},
@@ -107,7 +107,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le reste est nul : ${{N}}=({{d}}\\times{{q}})+0={{d}}\\times{{q}}$.",
+					"{{solution:html}}. Le reste est nul : ${{N}}=({{d}}\\times{{q}})+0={{d}}\\times{{q}}$.",
 					"${{N}}$ est dans la table de ${{d}}$ : ${{d}}$ $\\textcolor{{{color:primary.0}}}{\\text{divise}}$ ${{N}}$."
 				]
 			},

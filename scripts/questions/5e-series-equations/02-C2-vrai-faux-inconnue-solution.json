@@ -25,7 +25,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$x$ est l'**inconnue** : c'est le nombre qui rend l'égalité vraie, ici $7$."
+					"{{solution:html}}. $x$ est l'**inconnue** : c'est le nombre qui rend l'égalité vraie, ici $7$."
 				]
 			},
 			"hint": "La lettre $x$ a-t-elle déjà une valeur connue ?"
@@ -50,7 +50,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{a}} \\times {{s}} = {{eval:a*s}}$ : l'égalité est vraie pour $x = {{s}}$.",
+					"{{solution:html}}. ${{a}} \\times {{s}} = {{eval:a*s}}$ : l'égalité est vraie pour $x = {{s}}$.",
 					"${{s}}$ est donc solution."
 				]
 			},
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{eval:c+b}} + {{b}} = {{eval:c+2*b}}$, et non ${{c}}$ : l'égalité est fausse.",
+					"{{solution:html}}. ${{eval:c+b}} + {{b}} = {{eval:c+2*b}}$, et non ${{c}}$ : l'égalité est fausse.",
 					"La solution est ${{c}} - {{b}} = {{eval:c-b}}$ : on enlève ${{b}}$, on n'ajoute pas."
 				]
 			},
@@ -102,7 +102,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{a}}x$ veut dire ${{a}} \\times x$ : ${{a}}$ est le nombre qui multiplie $x$, pas $x$.",
+					"{{solution:html}}. ${{a}}x$ veut dire ${{a}} \\times x$ : ${{a}}$ est le nombre qui multiplie $x$, pas $x$.",
 					"Avec $x = {{a}}$, on obtient ${{a}} \\times {{a}} = {{eval:a*a}}$, et non ${{eval:a*s}}$ : la solution est ${{eval:a*s}} \\div {{a}} = {{s}}$."
 				]
 			},

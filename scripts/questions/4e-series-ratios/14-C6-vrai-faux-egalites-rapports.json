@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est l'égalité des produits en croix.",
+					"{{solution:html}}. C'est l'égalité des produits en croix.",
 					"Par exemple $\\dfrac{2}{3} = \\dfrac{4}{6}$ et $2 \\times 6 = 3 \\times 4 = 12$."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\dfrac{ {{eval:p*k}} }{ {{p}} } = \\dfrac{ {{eval:q*k}} }{ {{q}} } = \\dfrac{ {{eval:r*k}} }{ {{r}} } = {{k}}$ : les rapports sont égaux.",
+					"{{solution:html}}. $\\dfrac{ {{eval:p*k}} }{ {{p}} } = \\dfrac{ {{eval:q*k}} }{ {{q}} } = \\dfrac{ {{eval:r*k}} }{ {{r}} } = {{k}}$ : les rapports sont égaux.",
 					"Les deux suites sont proportionnelles (dans le ratio ${{p}} : {{q}} : {{r}}$)."
 				]
 			},
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Ajouter ne conserve pas un rapport : $\\dfrac{1}{2} = 0{,}5$ mais $\\dfrac{1 + 2}{2 + 2} = \\dfrac{3}{4} = 0{,}75$.",
+					"{{solution:html}}. Ajouter ne conserve pas un rapport : $\\dfrac{1}{2} = 0{,}5$ mais $\\dfrac{1 + 2}{2 + 2} = \\dfrac{3}{4} = 0{,}75$.",
 					"C'est **multiplier** (ou diviser) les deux par le même nombre qui garde le rapport."
 				]
 			},
@@ -107,7 +107,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les produits en croix donnent ${{a}} \\times x = {{b}} \\times {{c}}$.",
+					"{{solution:html}}. Les produits en croix donnent ${{a}} \\times x = {{b}} \\times {{c}}$.",
 					"Donc $x = \\dfrac{ {{b}} \\times {{c}} }{ {{a}} }$ : on multiplie ${{b}}$ et ${{c}}$, placés en diagonale, puis on divise par ${{a}}$, le nombre en diagonale de $x$."
 				]
 			},

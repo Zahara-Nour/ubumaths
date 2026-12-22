@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On multiplie ${{k}}$ par **chaque** terme de la parenthèse : le nombre ${{a}}$ aussi.",
+					"{{solution:html}}. On multiplie ${{k}}$ par **chaque** terme de la parenthèse : le nombre ${{a}}$ aussi.",
 					"${{k}}(x + {{a}}) = {{k}} \\times x + {{k}} \\times {{a}} = {{k}}x + {{eval:k*a}}$."
 				]
 			},
@@ -61,7 +61,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On multiplie ${{k}}$ par $x$, puis ${{k}}$ par ${{a}}$, et on garde la soustraction.",
+					"{{solution:html}}. On multiplie ${{k}}$ par $x$, puis ${{k}}$ par ${{a}}$, et on garde la soustraction.",
 					"${{k}}(x - {{a}}) = {{k}} \\times x - {{k}} \\times {{a}} = {{k}}x - {{eval:k*a}}$."
 				]
 			},
@@ -78,7 +78,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est l'inverse : développer transforme un **produit**, comme $3(x + 2)$, en une **somme**, comme $3x + 6$.",
+					"{{solution:html}}. C'est l'inverse : développer transforme un **produit**, comme $3(x + 2)$, en une **somme**, comme $3x + 6$.",
 					"Transformer une somme en produit, c'est **factoriser**."
 				]
 			},
@@ -104,7 +104,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On a ajouté ${{k}}$ et ${{a}}$ : il faut les **multiplier**.",
+					"{{solution:html}}. On a ajouté ${{k}}$ et ${{a}}$ : il faut les **multiplier**.",
 					"${{k}}(x + {{a}}) = {{k}}x + {{k}} \\times {{a}} = {{k}}x + {{eval:k*a}}$."
 				]
 			},
