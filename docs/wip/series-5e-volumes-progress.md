@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : lot écrit et essayé en local, à créer en prod._
+_Mis à jour le 2026-12-22 : 29 brouillons créés en prod, PR du lot et du rangement ouverte._
 
-- **État** : phase 0 validée ; 29 modèles neufs et 7 publiés complétés sur la branche `feat/series-5e-volumes`
-  (poussée, pas de PR) · **Prochaine action** : dès les ids écrits, migration de rangement (`--nom
-5_series_volumes`), puis une seule PR (lot + ids + migration) · **En attente de David** : `create-questions … --publier`
-  et `update-published-questions --lot volumes-erreurs-5 --publier`, depuis le worktree · **Pièges** : lot absent de
-  `main`, donc commandes avec `cd` dans le worktree ; ne pas relancer le générateur sans garder les ids ·
-  **Worktree** : `../ubumaths-wt-series-5e-volumes`.
+- **État** : 29 brouillons en prod (ids dans les fichiers) ; une seule PR (lot, erreurs, ids, migration de rangement)
+  · **Prochaine action** : une fois mergée, `db:migrate` par David, vérifier le rangement en prod, relecture
+  (`/dev/modeles?noeud=5&statut=draft`), publication, puis fichier des séries (worktree `series-5e-volumes-fichier`) ·
+  **En attente de David** : `update-published-questions --lot volumes-erreurs-5 --publier` (depuis le dépôt principal
+  une fois la PR mergée), puis `db:migrate` · **Pièges** : `pr:merger` retire le worktree · **Worktree** :
+  `../ubumaths-wt-series-5e-volumes` jusqu'au merge.
 
 ---
 
@@ -179,8 +179,15 @@ gardée par un `{{if}}` qui la remplace par une autre vraie erreur, ou le tirage
   « B seul » partout au lieu du tiers (la pyramide est de 4e) ; P4 v0, « 2 × k » seulement pour k = 3 ; P4 v2,
   « diamètre pris pour rayon » partout.
 
+## Création et rangement en prod (2026-12-22)
+
+- `create-questions --publier` par David : 29 brouillons (ids sur la branche du lot).
+- Migration `20261222171707_questions_5_series_volumes_rangement_tags.sql` : 29 rangés, 0 refus ;
+  `migrations-rangement-tags` vert (1 009 passés, rollback compris).
+
 ## Journal
 
 - 2026-12-22 : chapitre retrouvé, 9 points relevés, inventaire ; page unique créée ; validation demandée.
 - 2026-12-22 : découpage et composition validés (« oui », 4 recommandations) ; phase 0 proposée.
 - 2026-12-22 : phase 0 validée (« oui ») ; lot écrit et essayé en local.
+- 2026-12-22 : 29 brouillons créés par David ; migration de rangement écrite, PR ouverte.
