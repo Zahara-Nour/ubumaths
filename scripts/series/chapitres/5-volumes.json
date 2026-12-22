@@ -5,8 +5,10 @@
 	},
 	"grade": "5",
 	"niveauxPreparation": ["6", "CM2", "CM1"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "d9b51c00-5860-4b8a-8968-30a018b17fdf",
 			"title": "5e · Perspective cavalière · Cours",
 			"series_type": "course",
 			"notion": "perspective cavalière",
@@ -36,6 +38,7 @@
 			]
 		},
 		{
+			"id": "8af5e3b4-62b6-4510-8697-43dc5e85bcfb",
 			"title": "5e · Perspective cavalière · Méthodes",
 			"series_type": "methods",
 			"notion": "perspective cavalière",
@@ -53,6 +56,7 @@
 			]
 		},
 		{
+			"id": "fb9c8f79-202b-4dd8-83cc-947ad3bfe6e9",
 			"title": "5e · Perspective cavalière · Applications",
 			"series_type": "applications",
 			"notion": "perspective cavalière",
@@ -76,6 +80,7 @@
 			]
 		},
 		{
+			"id": "b7141b81-ade1-4086-9317-addf22e2165e",
 			"title": "5e · Patron d'un solide · Cours",
 			"series_type": "course",
 			"notion": "patrons",
@@ -99,6 +104,7 @@
 			]
 		},
 		{
+			"id": "9b5f2cf8-6036-4576-b6fd-94ea91d2a570",
 			"title": "5e · Patron d'un solide · Méthodes",
 			"series_type": "methods",
 			"notion": "patrons",
@@ -116,6 +122,7 @@
 			]
 		},
 		{
+			"id": "f0ee2a9f-8680-4e40-9748-ae58fd8fefce",
 			"title": "5e · Patron d'un solide · Applications",
 			"series_type": "applications",
 			"notion": "patrons",
@@ -139,6 +146,7 @@
 			]
 		},
 		{
+			"id": "0ead759d-2a29-4914-9377-cc1d41a508d4",
 			"title": "5e · Représenter un solide · Bilan",
 			"series_type": "review",
 			"notion": "Solides",
@@ -198,6 +206,7 @@
 			]
 		},
 		{
+			"id": "1e6e9d92-cf88-4d34-9b6c-879906f0ef01",
 			"title": "5e · Volume d'un pavé droit · Cours",
 			"series_type": "course",
 			"notion": "cube et pavé",
@@ -221,6 +230,7 @@
 			]
 		},
 		{
+			"id": "34ac25a6-5ce4-4c0a-b9f0-3a1ab2efc4b2",
 			"title": "5e · Volume d'un pavé droit · Méthodes",
 			"series_type": "methods",
 			"notion": "cube et pavé",
@@ -238,6 +248,7 @@
 			]
 		},
 		{
+			"id": "4a65e34e-d0d0-4478-875d-e87ea687a428",
 			"title": "5e · Volume d'un pavé droit · Applications",
 			"series_type": "applications",
 			"notion": "cube et pavé",
@@ -255,6 +266,7 @@
 			]
 		},
 		{
+			"id": "5632e916-34df-4123-9c00-6947b5f74c58",
 			"title": "5e · Volume d'un pavé droit · Problèmes",
 			"series_type": "problems",
 			"notion": "cube et pavé",
@@ -272,6 +284,7 @@
 			]
 		},
 		{
+			"id": "1acca74e-af4b-4eb3-82d0-3acf9cac54e9",
 			"title": "5e · Convertir des volumes et des contenances · Cours",
 			"series_type": "course",
 			"notion": "conversions",
@@ -301,6 +314,7 @@
 			]
 		},
 		{
+			"id": "7b2bf2ba-516f-4d96-906a-70b97bc7bf63",
 			"title": "5e · Convertir des volumes et des contenances · Méthodes",
 			"series_type": "methods",
 			"notion": "conversions",
@@ -318,6 +332,7 @@
 			]
 		},
 		{
+			"id": "93e60d63-18c3-424d-8491-412ff8f802fb",
 			"title": "5e · Convertir des volumes et des contenances · Applications",
 			"series_type": "applications",
 			"notion": "conversions",
@@ -342,6 +357,7 @@
 			]
 		},
 		{
+			"id": "c3efa06b-a7e9-4e54-9e25-94f3e87a5e5f",
 			"title": "5e · Convertir des volumes et des contenances · Problèmes",
 			"series_type": "problems",
 			"notion": "conversions",
@@ -359,6 +375,7 @@
 			]
 		},
 		{
+			"id": "a34b2763-2d41-46c3-9921-8e15d2738267",
 			"title": "5e · Pavés droits et unités de volume · Bilan",
 			"series_type": "review",
 			"notion": "Volumes",
@@ -425,6 +442,7 @@
 			]
 		},
 		{
+			"id": "bc2de7be-da9e-4801-bf6b-5d0ed24c2838",
 			"title": "5e · Volume d'un prisme droit · Cours",
 			"series_type": "course",
 			"notion": "prisme et cylindre",
@@ -448,6 +466,7 @@
 			]
 		},
 		{
+			"id": "6bd4391d-2807-4dd7-b7b6-7b7cdeec680a",
 			"title": "5e · Volume d'un prisme droit · Méthodes",
 			"series_type": "methods",
 			"notion": "prisme et cylindre",
@@ -465,6 +484,7 @@
 			]
 		},
 		{
+			"id": "ced563a8-7a8f-4d08-a8fc-9ddffd8453ac",
 			"title": "5e · Volume d'un prisme droit · Applications",
 			"series_type": "applications",
 			"notion": "prisme et cylindre",
@@ -482,6 +502,7 @@
 			]
 		},
 		{
+			"id": "53400c7e-8ee9-4cd5-bb2d-28a2537bcf27",
 			"title": "5e · Volume d'un prisme droit · Problèmes",
 			"series_type": "problems",
 			"notion": "prisme et cylindre",
@@ -499,6 +520,7 @@
 			]
 		},
 		{
+			"id": "c0927682-6eb8-44ff-be5b-d73548ec1b57",
 			"title": "5e · Aire d'un disque · Cours",
 			"series_type": "course",
 			"notion": "disque",
@@ -522,6 +544,7 @@
 			]
 		},
 		{
+			"id": "2ca8d1d1-29eb-41df-9885-10909e2e1d24",
 			"title": "5e · Aire d'un disque · Méthodes",
 			"series_type": "methods",
 			"notion": "disque",
@@ -539,6 +562,7 @@
 			]
 		},
 		{
+			"id": "ac8915c6-d188-40a9-93ee-5351ed4e0832",
 			"title": "5e · Aire d'un disque · Applications",
 			"series_type": "applications",
 			"notion": "disque",
@@ -562,6 +586,7 @@
 			]
 		},
 		{
+			"id": "77438b99-d3da-453e-9163-887bce7346af",
 			"title": "5e · Aire d'un disque · Problèmes",
 			"series_type": "problems",
 			"notion": "disque",
@@ -579,6 +604,7 @@
 			]
 		},
 		{
+			"id": "54a47674-a76f-47eb-9c1a-4cfb390aff15",
 			"title": "5e · Volume d'un cylindre · Cours",
 			"series_type": "course",
 			"notion": "prisme et cylindre",
@@ -602,6 +628,7 @@
 			]
 		},
 		{
+			"id": "c4fbd3eb-b5cc-4634-bdc9-6b6f4ea49a0f",
 			"title": "5e · Volume d'un cylindre · Méthodes",
 			"series_type": "methods",
 			"notion": "prisme et cylindre",
@@ -619,6 +646,7 @@
 			]
 		},
 		{
+			"id": "4efd72af-855a-4372-ab00-72c1043dd51b",
 			"title": "5e · Volume d'un cylindre · Applications",
 			"series_type": "applications",
 			"notion": "prisme et cylindre",
@@ -642,6 +670,7 @@
 			]
 		},
 		{
+			"id": "b76c46d7-d48c-4479-9ad5-5d1ad4177aba",
 			"title": "5e · Volume d'un cylindre · Problèmes",
 			"series_type": "problems",
 			"notion": "prisme et cylindre",
@@ -659,6 +688,7 @@
 			]
 		},
 		{
+			"id": "5309e5aa-3637-4af7-a47a-5ff8ad50a84b",
 			"title": "5e · Prismes, disques et cylindres · Bilan",
 			"series_type": "review",
 			"notion": "Volumes",
@@ -754,6 +784,7 @@
 			]
 		},
 		{
+			"id": "11110e3d-14e8-4f52-9d76-9150897b0d69",
 			"title": "5e · Préparation · Solides, aires, cercles et contenances avant la 5e",
 			"section": "Préparation",
 			"items": [
