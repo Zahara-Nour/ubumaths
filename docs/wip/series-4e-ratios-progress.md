@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : brouillons créés en prod, PR de rangement ouverte._
+_Mis à jour le 2026-12-22 : rangement en prod, relecture des brouillons._
 
-- **État** : lot mergé ; 19 brouillons créés en prod par David (ids dans les fichiers) ; migration de rangement
-  écrite · **Prochaine action** : PR de rangement verte → merge → `db:migrate` par David ; relecture dans
-  `/dev/modeles` · **En attente de David** : `update-published-questions --lot ratios-erreurs-4 --publier` (depuis le
-  dépôt principal) ; `db:migrate` après le merge · **Pièges** : `{{eval}}`
-  sans espace des milliers · **Worktree / branche** : `ubumaths-wt-series-4e-ratios-rangement`,
-  `feat/series-4e-ratios-rangement`.
+- **État** : lot et rangement mergés (#4422, #4426) ; erreurs prévues des 5 modèles publiés écrites en prod ;
+  migration de rangement appliquée (19 brouillons rangés et tagués, vérifié en prod) · **Prochaine action** :
+  après la relecture, `publier-lot --publier` par David, puis fichier des séries dans un worktree neuf
+  `series-4e-ratios-fichier` · **En attente de David** : relecture des 19 brouillons dans
+  `/dev/modeles?noeud=4&statut=draft` · **Pièges** : `{{eval}}` sans espace des milliers · **Worktree** : aucun.
 
 ---
 
@@ -172,3 +171,5 @@ David) :
   `series-4e-ratios-rangement` ouvert ; simulation `create-questions` : 19 à créer.
 - 2026-12-21 : 19 brouillons créés en prod par David. Migration `20261221215958_questions_4_series_ratios_rangement_tags`
   (19 rangés), test d'intégration `migrations-rangement-tags` vert.
+- 2026-12-22 : #4426 mergée ; `db:migrate` par David (part aussi `recherche_exercices_filtres` du chantier
+  annales-bac, additive, session prévenue) ; rangement des 19 brouillons vérifié en prod (nœuds et points).
