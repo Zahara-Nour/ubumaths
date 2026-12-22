@@ -13,8 +13,9 @@
 --   - les rôles de l'API (authenticated, anon) n'ont plus le droit UPDATE sur la table : 42501
 --     pour toute ligne, élève hors classe compris (un trigger ne joue que sur les lignes que la
 --     policy laisse passer) ;
---   - ils n'ont plus non plus le droit DELETE. Pas de garde en plus ici : un trigger BEFORE
---     DELETE jouerait aussi pour la cascade de la suppression d'un compte ;
+--   - ils n'ont plus non plus le droit DELETE. Une seule barrière ici, pas de garde : la policy
+--     « Admins can manage all consents » reste, donc rendre ce droit rouvrirait la suppression
+--     à l'admin (un test d'intégration lit les droits de chaque rôle) ;
 --   - la garde Q76 refuse aussi toute modification, si ce droit était rendu un jour ;
 --   - grant_parental_consent verrouille la demande avant de la lire et refuse une demande
 --     fermée : un clic du parent pendant la fermeture accordait l'ancienne demande.

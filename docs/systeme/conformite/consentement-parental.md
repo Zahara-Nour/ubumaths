@@ -81,9 +81,10 @@ verifie: 2026-12-08
 > dernière, bloque le changement d'adresse (409). Un envoi ne part que sur une demande encore en
 > attente.
 >
-> **Aucune modification directe** (T54, migration `20261222151115_consentement_modification_serveur`) :
-> les rôles de l'API n'ont plus le droit `UPDATE` sur la table, et la garde Q76 refuse aussi toute
-> modification. Le prof et l'admin ne peuvent donc plus, hors de la page, réécrire l'adresse d'une
+> **Aucune modification ni suppression directe** (T54, migration `20261222151115_consentement_modification_serveur`) :
+> les rôles de l'API n'ont plus les droits `UPDATE` et `DELETE` sur la table, et la garde Q76 refuse
+> aussi toute modification. L'admin ne peut donc plus effacer la preuve d'un accord ; seul le droit
+> retiré l'en empêche, sa policy `ALL` reste. Le prof et l'admin ne peuvent plus non plus, hors de la page, réécrire l'adresse d'une
 > demande accordée ni rouvrir une demande fermée. `grant_parental_consent` verrouille la demande et
 > refuse une demande fermée, même si le parent clique pendant la fermeture. Preuve :
 > `tests/integration/consentement-modification-serveur.test.ts`.
