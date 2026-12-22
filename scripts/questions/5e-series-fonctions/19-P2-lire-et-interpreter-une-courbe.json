@@ -1,0 +1,807 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "5-143"
+	},
+	"title": "Problème : lire et interpréter une courbe en situation",
+	"description": "Courbe croissante en situation (cuve, randonnée, plante) : lire une valeur, puis l'instant où la grandeur atteint k (erreurs : abscisse recopiée, graduation voisine ; seuil recopié, une graduation trop tôt ou trop tard)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On remplit une cuve. Le graphique donne la hauteur d'eau, en dm, selon le temps écoulé, en minutes.\n\n```courbe\nx: -1 ; 7\ny: -1 ; 17\ngrille: 1 ; 1\naxes: x = Temps (min) ; y = Hauteur (dm)\ndonnées: (0 ; {{y0}}) ; (1 ; {{y1}}) ; (2 ; {{y2}}) ; (3 ; {{y3}}) ; (4 ; {{y4}}) ; (5 ; {{y5}}) ; (6 ; {{y6}})\ntaille: moyenne\ndescription: Courbe qui monte de 0 à 6.\n```\n\nQuelle est la hauteur d'eau au bout de ${{t}}$ min ? $?~\\unit{dm}$\n\nAu bout de combien de minutes la hauteur d'eau atteint-elle ${{k}}~\\unit{dm}$ ? $?~\\unit{min}$",
+			"variables": [
+				{
+					"name": "y0",
+					"expression": "2..4"
+				},
+				{
+					"name": "d1",
+					"expression": "1..2"
+				},
+				{
+					"name": "d2",
+					"expression": "1..2"
+				},
+				{
+					"name": "d3",
+					"expression": "1..2"
+				},
+				{
+					"name": "d4",
+					"expression": "1..2"
+				},
+				{
+					"name": "d5",
+					"expression": "1..2"
+				},
+				{
+					"name": "d6",
+					"expression": "1..2"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:y0+d1"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:y1+d2"
+				},
+				{
+					"name": "y3",
+					"expression": "eval:y2+d3"
+				},
+				{
+					"name": "y4",
+					"expression": "eval:y3+d4"
+				},
+				{
+					"name": "y5",
+					"expression": "eval:y4+d5"
+				},
+				{
+					"name": "y6",
+					"expression": "eval:y5+d6"
+				},
+				{
+					"name": "t",
+					"expression": "1..6"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "v",
+					"expression": "eval:y0*(1-min(abs(t-0),1))+y1*(1-min(abs(t-1),1))+y2*(1-min(abs(t-2),1))+y3*(1-min(abs(t-3),1))+y4*(1-min(abs(t-4),1))+y5*(1-min(abs(t-5),1))+y6*(1-min(abs(t-6),1))"
+				},
+				{
+					"name": "k",
+					"expression": "eval:y0*(1-min(abs(m-0),1))+y1*(1-min(abs(m-1),1))+y2*(1-min(abs(m-2),1))+y3*(1-min(abs(m-3),1))+y4*(1-min(abs(m-4),1))+y5*(1-min(abs(m-5),1))+y6*(1-min(abs(m-6),1))"
+				}
+			],
+			"conditions": ["t!=m"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t}}",
+							"message": "Tu as recopié le temps : la valeur demandée se lit sur l'axe vertical.",
+							"label": "Abscisse recopiée"
+						},
+						{
+							"answer": "{{eval:v+1}}",
+							"message": "Lecture décalée d'une graduation vers le haut : suis bien l'horizontale du point jusqu'à l'axe vertical.",
+							"label": "Graduation au-dessus"
+						},
+						{
+							"answer": "{{eval:v-1}}",
+							"message": "Lecture décalée d'une graduation vers le bas : suis bien l'horizontale du point jusqu'à l'axe vertical.",
+							"label": "Graduation au-dessous"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k}}",
+							"message": "Tu as recopié la valeur {{k}} : l'instant demandé se lit sur l'axe horizontal.",
+							"label": "Seuil recopié"
+						},
+						{
+							"answer": "{{eval:m-1}}",
+							"message": "Une graduation trop tôt : à cet instant, la courbe est encore sous la droite d'ordonnée {{k}}.",
+							"label": "Trop tôt"
+						},
+						{
+							"answer": "{{eval:m+1}}",
+							"message": "Une graduation trop tard : la courbe atteint déjà {{k}} un peu avant.",
+							"label": "Trop tard"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de ${{t}}$ sur l'axe horizontal, on monte jusqu'à la courbe, puis on lit sur l'axe vertical : $\\textcolor{{{color:primary}}}{{{v}}}$~\\unit{dm}.",
+					"On part de ${{k}}$ sur l'axe vertical, à l'horizontale jusqu'à la courbe, puis on descend lire l'abscisse : la grandeur atteint ${{k}}$ au bout de $\\textcolor{{{color:primary}}}{{{m}}}$~\\unit{min}.",
+					"Comme la courbe monte, elle reste ensuite au-dessus de ${{k}}$."
+				]
+			},
+			"hint": "Quelle grandeur est sur l'axe horizontal ? Et sur l'axe vertical ?"
+		},
+		{
+			"statement": "Lina fait une randonnée. Le graphique donne la distance parcourue, en km, selon la durée de marche, en heures.\n\n```courbe\nx: -1 ; 7\ny: -1 ; 17\ngrille: 1 ; 1\naxes: x = Durée (h) ; y = Distance (km)\ndonnées: (0 ; {{y0}}) ; (1 ; {{y1}}) ; (2 ; {{y2}}) ; (3 ; {{y3}}) ; (4 ; {{y4}}) ; (5 ; {{y5}}) ; (6 ; {{y6}})\ntaille: moyenne\ndescription: Courbe qui monte de 0 à 6.\n```\n\nQuelle distance Lina a-t-elle parcourue au bout de ${{t}}$ h ? $?~\\unit{km}$\n\nAu bout de combien d'heures Lina a-t-elle parcouru ${{k}}~\\unit{km}$ ? $?~\\unit{h}$",
+			"variables": [
+				{
+					"name": "y0",
+					"expression": "2..4"
+				},
+				{
+					"name": "d1",
+					"expression": "1..2"
+				},
+				{
+					"name": "d2",
+					"expression": "1..2"
+				},
+				{
+					"name": "d3",
+					"expression": "1..2"
+				},
+				{
+					"name": "d4",
+					"expression": "1..2"
+				},
+				{
+					"name": "d5",
+					"expression": "1..2"
+				},
+				{
+					"name": "d6",
+					"expression": "1..2"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:y0+d1"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:y1+d2"
+				},
+				{
+					"name": "y3",
+					"expression": "eval:y2+d3"
+				},
+				{
+					"name": "y4",
+					"expression": "eval:y3+d4"
+				},
+				{
+					"name": "y5",
+					"expression": "eval:y4+d5"
+				},
+				{
+					"name": "y6",
+					"expression": "eval:y5+d6"
+				},
+				{
+					"name": "t",
+					"expression": "1..6"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "v",
+					"expression": "eval:y0*(1-min(abs(t-0),1))+y1*(1-min(abs(t-1),1))+y2*(1-min(abs(t-2),1))+y3*(1-min(abs(t-3),1))+y4*(1-min(abs(t-4),1))+y5*(1-min(abs(t-5),1))+y6*(1-min(abs(t-6),1))"
+				},
+				{
+					"name": "k",
+					"expression": "eval:y0*(1-min(abs(m-0),1))+y1*(1-min(abs(m-1),1))+y2*(1-min(abs(m-2),1))+y3*(1-min(abs(m-3),1))+y4*(1-min(abs(m-4),1))+y5*(1-min(abs(m-5),1))+y6*(1-min(abs(m-6),1))"
+				}
+			],
+			"conditions": ["t!=m"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t}}",
+							"message": "Tu as recopié la durée : la valeur demandée se lit sur l'axe vertical.",
+							"label": "Abscisse recopiée"
+						},
+						{
+							"answer": "{{eval:v+1}}",
+							"message": "Lecture décalée d'une graduation vers le haut : suis bien l'horizontale du point jusqu'à l'axe vertical.",
+							"label": "Graduation au-dessus"
+						},
+						{
+							"answer": "{{eval:v-1}}",
+							"message": "Lecture décalée d'une graduation vers le bas : suis bien l'horizontale du point jusqu'à l'axe vertical.",
+							"label": "Graduation au-dessous"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k}}",
+							"message": "Tu as recopié la valeur {{k}} : l'instant demandé se lit sur l'axe horizontal.",
+							"label": "Seuil recopié"
+						},
+						{
+							"answer": "{{eval:m-1}}",
+							"message": "Une graduation trop tôt : à cet instant, la courbe est encore sous la droite d'ordonnée {{k}}.",
+							"label": "Trop tôt"
+						},
+						{
+							"answer": "{{eval:m+1}}",
+							"message": "Une graduation trop tard : la courbe atteint déjà {{k}} un peu avant.",
+							"label": "Trop tard"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de ${{t}}$ sur l'axe horizontal, on monte jusqu'à la courbe, puis on lit sur l'axe vertical : $\\textcolor{{{color:primary}}}{{{v}}}$~\\unit{km}.",
+					"On part de ${{k}}$ sur l'axe vertical, à l'horizontale jusqu'à la courbe, puis on descend lire l'abscisse : la grandeur atteint ${{k}}$ au bout de $\\textcolor{{{color:primary}}}{{{m}}}$~\\unit{h}.",
+					"Comme la courbe monte, elle reste ensuite au-dessus de ${{k}}$."
+				]
+			},
+			"hint": "Quelle grandeur est sur l'axe horizontal ? Et sur l'axe vertical ?"
+		},
+		{
+			"statement": "Le graphique donne la hauteur d'une plante, en cm, selon son âge, en semaines.\n\n```courbe\nx: -1 ; 7\ny: -1 ; 17\ngrille: 1 ; 1\naxes: x = Âge (semaines) ; y = Hauteur (cm)\ndonnées: (0 ; {{y0}}) ; (1 ; {{y1}}) ; (2 ; {{y2}}) ; (3 ; {{y3}}) ; (4 ; {{y4}}) ; (5 ; {{y5}}) ; (6 ; {{y6}})\ntaille: moyenne\ndescription: Courbe qui monte de 0 à 6.\n```\n\nQuelle est la hauteur de la plante à ${{t}}$ semaines ? $?~\\unit{cm}$\n\nÀ quel âge, en semaines, la plante atteint-elle ${{k}}~\\unit{cm}$ ? $?$ semaines",
+			"variables": [
+				{
+					"name": "y0",
+					"expression": "2..4"
+				},
+				{
+					"name": "d1",
+					"expression": "1..2"
+				},
+				{
+					"name": "d2",
+					"expression": "1..2"
+				},
+				{
+					"name": "d3",
+					"expression": "1..2"
+				},
+				{
+					"name": "d4",
+					"expression": "1..2"
+				},
+				{
+					"name": "d5",
+					"expression": "1..2"
+				},
+				{
+					"name": "d6",
+					"expression": "1..2"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:y0+d1"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:y1+d2"
+				},
+				{
+					"name": "y3",
+					"expression": "eval:y2+d3"
+				},
+				{
+					"name": "y4",
+					"expression": "eval:y3+d4"
+				},
+				{
+					"name": "y5",
+					"expression": "eval:y4+d5"
+				},
+				{
+					"name": "y6",
+					"expression": "eval:y5+d6"
+				},
+				{
+					"name": "t",
+					"expression": "1..6"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "v",
+					"expression": "eval:y0*(1-min(abs(t-0),1))+y1*(1-min(abs(t-1),1))+y2*(1-min(abs(t-2),1))+y3*(1-min(abs(t-3),1))+y4*(1-min(abs(t-4),1))+y5*(1-min(abs(t-5),1))+y6*(1-min(abs(t-6),1))"
+				},
+				{
+					"name": "k",
+					"expression": "eval:y0*(1-min(abs(m-0),1))+y1*(1-min(abs(m-1),1))+y2*(1-min(abs(m-2),1))+y3*(1-min(abs(m-3),1))+y4*(1-min(abs(m-4),1))+y5*(1-min(abs(m-5),1))+y6*(1-min(abs(m-6),1))"
+				}
+			],
+			"conditions": ["t!=m"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t}}",
+							"message": "Tu as recopié l'âge : la valeur demandée se lit sur l'axe vertical.",
+							"label": "Abscisse recopiée"
+						},
+						{
+							"answer": "{{eval:v+1}}",
+							"message": "Lecture décalée d'une graduation vers le haut : suis bien l'horizontale du point jusqu'à l'axe vertical.",
+							"label": "Graduation au-dessus"
+						},
+						{
+							"answer": "{{eval:v-1}}",
+							"message": "Lecture décalée d'une graduation vers le bas : suis bien l'horizontale du point jusqu'à l'axe vertical.",
+							"label": "Graduation au-dessous"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k}}",
+							"message": "Tu as recopié la valeur {{k}} : l'instant demandé se lit sur l'axe horizontal.",
+							"label": "Seuil recopié"
+						},
+						{
+							"answer": "{{eval:m-1}}",
+							"message": "Une graduation trop tôt : à cet instant, la courbe est encore sous la droite d'ordonnée {{k}}.",
+							"label": "Trop tôt"
+						},
+						{
+							"answer": "{{eval:m+1}}",
+							"message": "Une graduation trop tard : la courbe atteint déjà {{k}} un peu avant.",
+							"label": "Trop tard"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de ${{t}}$ sur l'axe horizontal, on monte jusqu'à la courbe, puis on lit sur l'axe vertical : $\\textcolor{{{color:primary}}}{{{v}}}$~\\unit{cm}.",
+					"On part de ${{k}}$ sur l'axe vertical, à l'horizontale jusqu'à la courbe, puis on descend lire l'abscisse : la grandeur atteint ${{k}}$ au bout de $\\textcolor{{{color:primary}}}{{{m}}}$ semaines.",
+					"Comme la courbe monte, elle reste ensuite au-dessus de ${{k}}$."
+				]
+			},
+			"hint": "Quelle grandeur est sur l'axe horizontal ? Et sur l'axe vertical ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste",
+			"variationIndex": 0,
+			"variables": {
+				"y0": "3",
+				"d1": "2",
+				"d2": "1",
+				"d3": "1",
+				"d4": "1",
+				"d5": "1",
+				"d6": "1",
+				"t": "1",
+				"m": "2"
+			},
+			"answers": ["5", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Abscisse recopiée (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"y0": "3",
+				"d1": "2",
+				"d2": "1",
+				"d3": "1",
+				"d4": "1",
+				"d5": "1",
+				"d6": "1",
+				"t": "1",
+				"m": "2"
+			},
+			"answers": ["1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le temps : la valeur demandée se lit sur l'axe vertical."
+			}
+		},
+		{
+			"description": "Erreur : Graduation au-dessus (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"y0": "3",
+				"d1": "2",
+				"d2": "1",
+				"d3": "1",
+				"d4": "1",
+				"d5": "1",
+				"d6": "1",
+				"t": "1",
+				"m": "2"
+			},
+			"answers": ["6", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Lecture décalée d'une graduation vers le haut : suis bien l'horizontale du point jusqu'à l'axe vertical."
+			}
+		},
+		{
+			"description": "Erreur : Graduation au-dessous (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"y0": "3",
+				"d1": "2",
+				"d2": "1",
+				"d3": "1",
+				"d4": "1",
+				"d5": "1",
+				"d6": "1",
+				"t": "1",
+				"m": "2"
+			},
+			"answers": ["4", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Lecture décalée d'une graduation vers le bas : suis bien l'horizontale du point jusqu'à l'axe vertical."
+			}
+		},
+		{
+			"description": "Erreur : Seuil recopié (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"y0": "3",
+				"d1": "2",
+				"d2": "1",
+				"d3": "1",
+				"d4": "1",
+				"d5": "1",
+				"d6": "1",
+				"t": "1",
+				"m": "2"
+			},
+			"answers": ["5", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la valeur 6 : l'instant demandé se lit sur l'axe horizontal."
+			}
+		},
+		{
+			"description": "Erreur : Trop tôt (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"y0": "3",
+				"d1": "2",
+				"d2": "1",
+				"d3": "1",
+				"d4": "1",
+				"d5": "1",
+				"d6": "1",
+				"t": "1",
+				"m": "2"
+			},
+			"answers": ["5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une graduation trop tôt : à cet instant, la courbe est encore sous la droite d'ordonnée 6."
+			}
+		},
+		{
+			"description": "Erreur : Trop tard (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"y0": "3",
+				"d1": "2",
+				"d2": "1",
+				"d3": "1",
+				"d4": "1",
+				"d5": "1",
+				"d6": "1",
+				"t": "1",
+				"m": "2"
+			},
+			"answers": ["5", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une graduation trop tard : la courbe atteint déjà 6 un peu avant."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 1,
+			"variables": {
+				"y0": "3",
+				"d1": "2",
+				"d2": "1",
+				"d3": "1",
+				"d4": "1",
+				"d5": "1",
+				"d6": "1",
+				"t": "1",
+				"m": "2"
+			},
+			"answers": ["5", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Abscisse recopiée (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"y0": "3",
+				"d1": "2",
+				"d2": "1",
+				"d3": "1",
+				"d4": "1",
+				"d5": "1",
+				"d6": "1",
+				"t": "1",
+				"m": "2"
+			},
+			"answers": ["1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la durée : la valeur demandée se lit sur l'axe vertical."
+			}
+		},
+		{
+			"description": "Erreur : Graduation au-dessus (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"y0": "3",
+				"d1": "2",
+				"d2": "1",
+				"d3": "1",
+				"d4": "1",
+				"d5": "1",
+				"d6": "1",
+				"t": "1",
+				"m": "2"
+			},
+			"answers": ["6", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Lecture décalée d'une graduation vers le haut : suis bien l'horizontale du point jusqu'à l'axe vertical."
+			}
+		},
+		{
+			"description": "Erreur : Graduation au-dessous (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"y0": "3",
+				"d1": "2",
+				"d2": "1",
+				"d3": "1",
+				"d4": "1",
+				"d5": "1",
+				"d6": "1",
+				"t": "1",
+				"m": "2"
+			},
+			"answers": ["4", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Lecture décalée d'une graduation vers le bas : suis bien l'horizontale du point jusqu'à l'axe vertical."
+			}
+		},
+		{
+			"description": "Erreur : Seuil recopié (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"y0": "3",
+				"d1": "2",
+				"d2": "1",
+				"d3": "1",
+				"d4": "1",
+				"d5": "1",
+				"d6": "1",
+				"t": "1",
+				"m": "2"
+			},
+			"answers": ["5", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la valeur 6 : l'instant demandé se lit sur l'axe horizontal."
+			}
+		},
+		{
+			"description": "Erreur : Trop tôt (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"y0": "3",
+				"d1": "2",
+				"d2": "1",
+				"d3": "1",
+				"d4": "1",
+				"d5": "1",
+				"d6": "1",
+				"t": "1",
+				"m": "2"
+			},
+			"answers": ["5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une graduation trop tôt : à cet instant, la courbe est encore sous la droite d'ordonnée 6."
+			}
+		},
+		{
+			"description": "Erreur : Trop tard (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"y0": "3",
+				"d1": "2",
+				"d2": "1",
+				"d3": "1",
+				"d4": "1",
+				"d5": "1",
+				"d6": "1",
+				"t": "1",
+				"m": "2"
+			},
+			"answers": ["5", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une graduation trop tard : la courbe atteint déjà 6 un peu avant."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 2,
+			"variables": {
+				"y0": "3",
+				"d1": "2",
+				"d2": "1",
+				"d3": "1",
+				"d4": "1",
+				"d5": "1",
+				"d6": "1",
+				"t": "1",
+				"m": "2"
+			},
+			"answers": ["5", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Abscisse recopiée (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"y0": "3",
+				"d1": "2",
+				"d2": "1",
+				"d3": "1",
+				"d4": "1",
+				"d5": "1",
+				"d6": "1",
+				"t": "1",
+				"m": "2"
+			},
+			"answers": ["1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'âge : la valeur demandée se lit sur l'axe vertical."
+			}
+		},
+		{
+			"description": "Erreur : Graduation au-dessus (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"y0": "3",
+				"d1": "2",
+				"d2": "1",
+				"d3": "1",
+				"d4": "1",
+				"d5": "1",
+				"d6": "1",
+				"t": "1",
+				"m": "2"
+			},
+			"answers": ["6", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Lecture décalée d'une graduation vers le haut : suis bien l'horizontale du point jusqu'à l'axe vertical."
+			}
+		},
+		{
+			"description": "Erreur : Graduation au-dessous (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"y0": "3",
+				"d1": "2",
+				"d2": "1",
+				"d3": "1",
+				"d4": "1",
+				"d5": "1",
+				"d6": "1",
+				"t": "1",
+				"m": "2"
+			},
+			"answers": ["4", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Lecture décalée d'une graduation vers le bas : suis bien l'horizontale du point jusqu'à l'axe vertical."
+			}
+		},
+		{
+			"description": "Erreur : Seuil recopié (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"y0": "3",
+				"d1": "2",
+				"d2": "1",
+				"d3": "1",
+				"d4": "1",
+				"d5": "1",
+				"d6": "1",
+				"t": "1",
+				"m": "2"
+			},
+			"answers": ["5", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la valeur 6 : l'instant demandé se lit sur l'axe horizontal."
+			}
+		},
+		{
+			"description": "Erreur : Trop tôt (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"y0": "3",
+				"d1": "2",
+				"d2": "1",
+				"d3": "1",
+				"d4": "1",
+				"d5": "1",
+				"d6": "1",
+				"t": "1",
+				"m": "2"
+			},
+			"answers": ["5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une graduation trop tôt : à cet instant, la courbe est encore sous la droite d'ordonnée 6."
+			}
+		},
+		{
+			"description": "Erreur : Trop tard (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"y0": "3",
+				"d1": "2",
+				"d2": "1",
+				"d3": "1",
+				"d4": "1",
+				"d5": "1",
+				"d6": "1",
+				"t": "1",
+				"m": "2"
+			},
+			"answers": ["5", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une graduation trop tard : la courbe atteint déjà 6 un peu avant."
+			}
+		}
+	]
+}

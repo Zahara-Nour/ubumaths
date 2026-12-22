@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "5-092"
+	},
+	"title": "Cours : « en fonction de » (carte)",
+	"description": "Carte de cours : deux grandeurs liées, « en fonction de » (on part de l'une, on obtient l'autre), p = 8n",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que veut dire « le prix **en fonction du** nombre de places » ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Deux grandeurs sont **liées** : quand le nombre de places change, le prix change.",
+					"« Le prix en fonction du nombre de places » : on **part** du nombre de places, et on **obtient** le prix.",
+					"Une place coûte $8$ € : pour $n$ places, le prix est $p = 8n$. Le prix $p$ est exprimé **en fonction de** $n$ : $p$ est seul d'un côté du signe $=$, $n$ est dans le calcul.",
+					"Pour $n = 3$ : $p = 8 \\times 3 = 24$ €."
+				]
+			},
+			"hint": "Dans « le prix en fonction du nombre de places », de quelle grandeur part-on ?"
+		}
+	],
+	"testSpecs": []
+}

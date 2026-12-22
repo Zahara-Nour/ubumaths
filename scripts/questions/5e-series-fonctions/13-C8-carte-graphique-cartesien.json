@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "5-096"
+	},
+	"title": "Cours : le graphique cartésien (carte)",
+	"description": "Carte de cours : abscisse, ordonnée ; une colonne d'un tableau = un point ; lire l'ordonnée du point d'abscisse 2",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment lire un **graphique cartésien** ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La grandeur dont on part est sur l'axe **horizontal** (les abscisses) ; celle qui en dépend, sur l'axe **vertical** (les ordonnées).",
+					"Chaque colonne d'un tableau de valeurs donne un point : (valeur de départ ; valeur obtenue). La colonne $2$ | $16$ donne le point $(2 ; 16)$ : à $2$ sur l'axe horizontal, à $16$ sur l'axe vertical.",
+					"« L'ordonnée du point d'abscisse $2$ » : on part de $2$ sur l'axe horizontal, on monte jusqu'à la courbe, puis on lit la valeur sur l'axe vertical.",
+					"Dans l'autre sens, on part de l'axe vertical, on va à l'horizontale jusqu'à la courbe, puis on descend lire l'abscisse."
+				]
+			},
+			"hint": "Sur quel axe place-t-on la grandeur dont on part ?"
+		}
+	],
+	"testSpecs": []
+}
