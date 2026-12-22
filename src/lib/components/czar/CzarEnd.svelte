@@ -71,7 +71,9 @@ La démonstration (`/dev/czar-demo`) remplace les boutons par les siens (`action
 		: 'bg-[linear-gradient(#4b6b80,#9fb9c8)] text-white'}"
 >
 	<div class="flex h-48 min-h-0 items-end justify-center md:h-full">
-		<div class="h-full" class:cz-fall={victory}>
+		<!-- Proportions du dessin écrites ici : sans elles, Safari donne une largeur nulle à ce
+		     cadre et le Czar déborde sur les boutons (écart E120) -->
+		<div class="aspect-[210/310] h-full" class:cz-fall={victory}>
 			<CzarFigure mood={victory ? 'beaten' : 'proud'} />
 		</div>
 	</div>
