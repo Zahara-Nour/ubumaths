@@ -1,0 +1,816 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Mesurer ce que contient un solide : les volumes",
+		"id": "e8148409-22ca-42ed-abc4-bc6bf2a772bf"
+	},
+	"grade": "5",
+	"niveauxPreparation": ["6", "CM2", "CM1"],
+	"series": [
+		{
+			"title": "5e · Perspective cavalière · Cours",
+			"series_type": "course",
+			"notion": "perspective cavalière",
+			"notion_node_id": "5becbd79-dfa5-4993-8183-f0b54ac23357",
+			"group_name": "Perspective cavalière",
+			"part_name": "Représenter un solide",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la perspective cavalière",
+					"templateId": "a8732c13-65f6-4087-a109-bb77462e133b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : le prisme droit et le cylindre",
+					"templateId": "b5fb24b5-59cd-4e50-9c9e-ba841d32f69e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la perspective cavalière",
+					"templateId": "9df71907-950e-45b0-ad41-0ebb948b147f",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Perspective cavalière · Méthodes",
+			"series_type": "methods",
+			"notion": "perspective cavalière",
+			"notion_node_id": "5becbd79-dfa5-4993-8183-f0b54ac23357",
+			"group_name": "Perspective cavalière",
+			"part_name": "Représenter un solide",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : dessiner un solide en perspective cavalière",
+					"templateId": "61885468-762b-4f80-9e1d-99e003b50b3a",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Perspective cavalière · Applications",
+			"series_type": "applications",
+			"notion": "perspective cavalière",
+			"notion_node_id": "5becbd79-dfa5-4993-8183-f0b54ac23357",
+			"group_name": "Perspective cavalière",
+			"part_name": "Représenter un solide",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Reconnaître un cube, un pavé",
+					"templateId": "e2419609-0d83-4531-a799-acf1659323a5",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire des perspectives cavalières",
+					"templateId": "9cc1336b-bb55-4995-884a-446e53727f16",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Patron d'un solide · Cours",
+			"series_type": "course",
+			"notion": "patrons",
+			"notion_node_id": "20e4f657-f2de-4636-bcfd-eae928e2fc4e",
+			"group_name": "Patron d'un solide",
+			"part_name": "Représenter un solide",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : le patron d'un solide",
+					"templateId": "b9a77de1-40cd-4527-ac17-df02d700cd38",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les patrons de solides",
+					"templateId": "894ead92-fd8c-4ad9-8a3b-f96f66a4693f",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Patron d'un solide · Méthodes",
+			"series_type": "methods",
+			"notion": "patrons",
+			"notion_node_id": "20e4f657-f2de-4636-bcfd-eae928e2fc4e",
+			"group_name": "Patron d'un solide",
+			"part_name": "Représenter un solide",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : du solide au patron",
+					"templateId": "02dfec69-e971-4c5a-9047-890c62cf8e21",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Patron d'un solide · Applications",
+			"series_type": "applications",
+			"notion": "patrons",
+			"notion_node_id": "20e4f657-f2de-4636-bcfd-eae928e2fc4e",
+			"group_name": "Patron d'un solide",
+			"part_name": "Représenter un solide",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Perspective et patron",
+					"templateId": "b4c9a2a1-320b-4f3c-86c6-dfa43908d31b",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Dimensions du patron d'un cylindre ou d'un prisme",
+					"templateId": "a331ffc3-6b9c-4473-be15-b087aa2fd06f",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Représenter un solide · Bilan",
+			"series_type": "review",
+			"notion": "Solides",
+			"notion_node_id": "e567352e-4416-438b-a4a3-bc2d817f8231",
+			"group_name": null,
+			"part_name": "Représenter un solide",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Reconnaître un cube, un pavé",
+					"templateId": "e2419609-0d83-4531-a799-acf1659323a5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire des perspectives cavalières",
+					"templateId": "9cc1336b-bb55-4995-884a-446e53727f16",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Perspective et patron",
+					"templateId": "b4c9a2a1-320b-4f3c-86c6-dfa43908d31b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la perspective cavalière",
+					"templateId": "9df71907-950e-45b0-ad41-0ebb948b147f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : dessiner un solide en perspective cavalière",
+					"templateId": "61885468-762b-4f80-9e1d-99e003b50b3a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les patrons de solides",
+					"templateId": "894ead92-fd8c-4ad9-8a3b-f96f66a4693f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : du solide au patron",
+					"templateId": "02dfec69-e971-4c5a-9047-890c62cf8e21",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dimensions du patron d'un cylindre ou d'un prisme",
+					"templateId": "a331ffc3-6b9c-4473-be15-b087aa2fd06f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Volume d'un pavé droit · Cours",
+			"series_type": "course",
+			"notion": "cube et pavé",
+			"notion_node_id": "c89807d4-9675-4618-8c93-e548d36cc5e8",
+			"group_name": "Volume d'un pavé droit",
+			"part_name": "Pavés droits et unités de volume",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : le volume du pavé droit et du cube",
+					"templateId": "5ea63820-9533-4d3b-8f4e-0db86b9d74bf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le volume d'un pavé droit",
+					"templateId": "cb623f05-6972-4291-917d-f1b9dc08d6d6",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Volume d'un pavé droit · Méthodes",
+			"series_type": "methods",
+			"notion": "cube et pavé",
+			"notion_node_id": "c89807d4-9675-4618-8c93-e548d36cc5e8",
+			"group_name": "Volume d'un pavé droit",
+			"part_name": "Pavés droits et unités de volume",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : calculer avec le volume d'un pavé droit",
+					"templateId": "8de0b16e-9392-462b-a1a7-f8c915e8e3d9",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Volume d'un pavé droit · Applications",
+			"series_type": "applications",
+			"notion": "cube et pavé",
+			"notion_node_id": "c89807d4-9675-4618-8c93-e548d36cc5e8",
+			"group_name": "Volume d'un pavé droit",
+			"part_name": "Pavés droits et unités de volume",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Volume d'un cube ou d'un pavé droit",
+					"templateId": "0761124d-6ca7-47bd-bd16-eaa31d47025f",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Volume d'un pavé droit · Problèmes",
+			"series_type": "problems",
+			"notion": "cube et pavé",
+			"notion_node_id": "c89807d4-9675-4618-8c93-e548d36cc5e8",
+			"group_name": "Volume d'un pavé droit",
+			"part_name": "Pavés droits et unités de volume",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : cartons et pavés droits",
+					"templateId": "f4541cab-0100-4770-be88-ee679ecc3837",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Convertir des volumes et des contenances · Cours",
+			"series_type": "course",
+			"notion": "conversions",
+			"notion_node_id": "84d96a67-04c3-4bcf-b637-d0f0e090d9fa",
+			"group_name": "Convertir des volumes et des contenances",
+			"part_name": "Pavés droits et unités de volume",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : les unités de volume",
+					"templateId": "fdf00533-715a-4ab3-afec-7a7d4ed11c8e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : volume et contenance",
+					"templateId": "1cdba840-6ff2-4fee-a2cf-f51f6755bf51",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les volumes et les contenances",
+					"templateId": "73b4fae8-f863-4886-83e4-8fb2bafd0e5a",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Convertir des volumes et des contenances · Méthodes",
+			"series_type": "methods",
+			"notion": "conversions",
+			"notion_node_id": "84d96a67-04c3-4bcf-b637-d0f0e090d9fa",
+			"group_name": "Convertir des volumes et des contenances",
+			"part_name": "Pavés droits et unités de volume",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : convertir un volume ou une contenance",
+					"templateId": "8dcdb387-00cc-4f63-bc6b-61d5dc9a172f",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Convertir des volumes et des contenances · Applications",
+			"series_type": "applications",
+			"notion": "conversions",
+			"notion_node_id": "84d96a67-04c3-4bcf-b637-d0f0e090d9fa",
+			"group_name": "Convertir des volumes et des contenances",
+			"part_name": "Pavés droits et unités de volume",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Convertir dans une autre unité",
+					"templateId": "b79d4cb7-d138-4be0-86e5-57131c8e265d",
+					"quantity": 5,
+					"delay": 0
+				},
+				{
+					"modele": "Convertir dans une autre unité",
+					"templateId": "355bd41a-1589-4c25-be09-5f062bada81a",
+					"quantity": 6,
+					"delay": 0,
+					"variations": [0, 1, 2, 4, 6, 7]
+				}
+			]
+		},
+		{
+			"title": "5e · Convertir des volumes et des contenances · Problèmes",
+			"series_type": "problems",
+			"notion": "conversions",
+			"notion_node_id": "84d96a67-04c3-4bcf-b637-d0f0e090d9fa",
+			"group_name": "Convertir des volumes et des contenances",
+			"part_name": "Pavés droits et unités de volume",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : combien de litres ?",
+					"templateId": "26f83e72-0aa9-4e1a-9f15-af4550e4d5be",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Pavés droits et unités de volume · Bilan",
+			"series_type": "review",
+			"notion": "Volumes",
+			"notion_node_id": "773d6f5c-62be-43a9-93bf-30d1b7cdf906",
+			"group_name": null,
+			"part_name": "Pavés droits et unités de volume",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Volume d'un cube ou d'un pavé droit",
+					"templateId": "0761124d-6ca7-47bd-bd16-eaa31d47025f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Convertir dans une autre unité",
+					"templateId": "b79d4cb7-d138-4be0-86e5-57131c8e265d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Convertir dans une autre unité",
+					"templateId": "355bd41a-1589-4c25-be09-5f062bada81a",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 4, 6, 7]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le volume d'un pavé droit",
+					"templateId": "cb623f05-6972-4291-917d-f1b9dc08d6d6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer avec le volume d'un pavé droit",
+					"templateId": "8de0b16e-9392-462b-a1a7-f8c915e8e3d9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : cartons et pavés droits",
+					"templateId": "f4541cab-0100-4770-be88-ee679ecc3837",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les volumes et les contenances",
+					"templateId": "73b4fae8-f863-4886-83e4-8fb2bafd0e5a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : convertir un volume ou une contenance",
+					"templateId": "8dcdb387-00cc-4f63-bc6b-61d5dc9a172f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : combien de litres ?",
+					"templateId": "26f83e72-0aa9-4e1a-9f15-af4550e4d5be",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Volume d'un prisme droit · Cours",
+			"series_type": "course",
+			"notion": "prisme et cylindre",
+			"notion_node_id": "9cad2e9a-b1e9-4fb5-b3ad-f95ebf718f53",
+			"group_name": "Volume d'un prisme droit",
+			"part_name": "Prismes, disques et cylindres",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : le volume du prisme droit",
+					"templateId": "55ac0791-39a4-46e9-bd7b-9527a2515d14",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le volume d'un prisme droit",
+					"templateId": "63844878-647e-4636-93cb-17fc19b7fe32",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Volume d'un prisme droit · Méthodes",
+			"series_type": "methods",
+			"notion": "prisme et cylindre",
+			"notion_node_id": "9cad2e9a-b1e9-4fb5-b3ad-f95ebf718f53",
+			"group_name": "Volume d'un prisme droit",
+			"part_name": "Prismes, disques et cylindres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : volume d'un prisme droit",
+					"templateId": "719dd8b5-362a-4f8f-acb8-0d8c6ebc1808",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Volume d'un prisme droit · Applications",
+			"series_type": "applications",
+			"notion": "prisme et cylindre",
+			"notion_node_id": "9cad2e9a-b1e9-4fb5-b3ad-f95ebf718f53",
+			"group_name": "Volume d'un prisme droit",
+			"part_name": "Prismes, disques et cylindres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Volume d'un prisme droit",
+					"templateId": "9dea9199-078b-4458-8ef5-2f160174d5e1",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Volume d'un prisme droit · Problèmes",
+			"series_type": "problems",
+			"notion": "prisme et cylindre",
+			"notion_node_id": "9cad2e9a-b1e9-4fb5-b3ad-f95ebf718f53",
+			"group_name": "Volume d'un prisme droit",
+			"part_name": "Prismes, disques et cylindres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : tente, rampe et abreuvoir",
+					"templateId": "f461dade-ebfa-4215-ba6c-0c2cf43852dc",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Aire d'un disque · Cours",
+			"series_type": "course",
+			"notion": "disque",
+			"notion_node_id": "940cf7df-187e-4bf9-baca-c6f0fd529954",
+			"group_name": "Aire d'un disque",
+			"part_name": "Prismes, disques et cylindres",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : l'aire d'un disque",
+					"templateId": "2fbb68a4-a536-4b7a-8c27-acef4fac6af2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'aire d'un disque",
+					"templateId": "d1d0bdcf-76ac-4ee6-9cbe-97323ecff851",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Aire d'un disque · Méthodes",
+			"series_type": "methods",
+			"notion": "disque",
+			"notion_node_id": "940cf7df-187e-4bf9-baca-c6f0fd529954",
+			"group_name": "Aire d'un disque",
+			"part_name": "Prismes, disques et cylindres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quel calcul pour un disque ?",
+					"templateId": "09ee2ae7-76b5-4c23-860b-0a15f7cafd3d",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Aire d'un disque · Applications",
+			"series_type": "applications",
+			"notion": "disque",
+			"notion_node_id": "940cf7df-187e-4bf9-baca-c6f0fd529954",
+			"group_name": "Aire d'un disque",
+			"part_name": "Prismes, disques et cylindres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Aire d'un disque : valeur exacte",
+					"templateId": "8db109a5-ea7a-41e6-9a6d-62caed1160de",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Aire d'un disque avec π ≈ 3,14",
+					"templateId": "28d7ad74-09ae-4e39-a4da-1a2ab2261af6",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Aire d'un disque · Problèmes",
+			"series_type": "problems",
+			"notion": "disque",
+			"notion_node_id": "940cf7df-187e-4bf9-baca-c6f0fd529954",
+			"group_name": "Aire d'un disque",
+			"part_name": "Prismes, disques et cylindres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : pizzas, allée et massif",
+					"templateId": "cc8a6e4a-800f-469e-ba52-4f93fbd49651",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Volume d'un cylindre · Cours",
+			"series_type": "course",
+			"notion": "prisme et cylindre",
+			"notion_node_id": "9cad2e9a-b1e9-4fb5-b3ad-f95ebf718f53",
+			"group_name": "Volume d'un cylindre",
+			"part_name": "Prismes, disques et cylindres",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : le volume du cylindre",
+					"templateId": "0f7d230e-df2c-4155-8ab5-e6449f8e13e0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le volume d'un cylindre",
+					"templateId": "b3a75841-f367-4e5e-b4be-9d90b23fcdd8",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Volume d'un cylindre · Méthodes",
+			"series_type": "methods",
+			"notion": "prisme et cylindre",
+			"notion_node_id": "9cad2e9a-b1e9-4fb5-b3ad-f95ebf718f53",
+			"group_name": "Volume d'un cylindre",
+			"part_name": "Prismes, disques et cylindres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : volume d'un cylindre",
+					"templateId": "04b2c5aa-8100-46a5-8552-50ba961cb3a9",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Volume d'un cylindre · Applications",
+			"series_type": "applications",
+			"notion": "prisme et cylindre",
+			"notion_node_id": "9cad2e9a-b1e9-4fb5-b3ad-f95ebf718f53",
+			"group_name": "Volume d'un cylindre",
+			"part_name": "Prismes, disques et cylindres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Volume d'un cylindre : valeur exacte",
+					"templateId": "47971d3d-cc14-4880-8b1b-09f80f703d2a",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Volume d'un cylindre avec π ≈ 3,14",
+					"templateId": "55b26d32-b3dd-40cc-b294-a63938cc5325",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Volume d'un cylindre · Problèmes",
+			"series_type": "problems",
+			"notion": "prisme et cylindre",
+			"notion_node_id": "9cad2e9a-b1e9-4fb5-b3ad-f95ebf718f53",
+			"group_name": "Volume d'un cylindre",
+			"part_name": "Prismes, disques et cylindres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : canette, citerne et verres",
+					"templateId": "9c622056-051e-4933-98d8-e486c743a553",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Prismes, disques et cylindres · Bilan",
+			"series_type": "review",
+			"notion": "Volumes",
+			"notion_node_id": "773d6f5c-62be-43a9-93bf-30d1b7cdf906",
+			"group_name": null,
+			"part_name": "Prismes, disques et cylindres",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Volume d'un prisme droit",
+					"templateId": "9dea9199-078b-4458-8ef5-2f160174d5e1",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Aire d'un disque : valeur exacte",
+					"templateId": "8db109a5-ea7a-41e6-9a6d-62caed1160de",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Aire d'un disque avec π ≈ 3,14",
+					"templateId": "28d7ad74-09ae-4e39-a4da-1a2ab2261af6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Volume d'un cylindre : valeur exacte",
+					"templateId": "47971d3d-cc14-4880-8b1b-09f80f703d2a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Volume d'un cylindre avec π ≈ 3,14",
+					"templateId": "55b26d32-b3dd-40cc-b294-a63938cc5325",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le volume d'un prisme droit",
+					"templateId": "63844878-647e-4636-93cb-17fc19b7fe32",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : volume d'un prisme droit",
+					"templateId": "719dd8b5-362a-4f8f-acb8-0d8c6ebc1808",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : tente, rampe et abreuvoir",
+					"templateId": "f461dade-ebfa-4215-ba6c-0c2cf43852dc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'aire d'un disque",
+					"templateId": "d1d0bdcf-76ac-4ee6-9cbe-97323ecff851",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel calcul pour un disque ?",
+					"templateId": "09ee2ae7-76b5-4c23-860b-0a15f7cafd3d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : pizzas, allée et massif",
+					"templateId": "cc8a6e4a-800f-469e-ba52-4f93fbd49651",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le volume d'un cylindre",
+					"templateId": "b3a75841-f367-4e5e-b4be-9d90b23fcdd8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : volume d'un cylindre",
+					"templateId": "04b2c5aa-8100-46a5-8552-50ba961cb3a9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : canette, citerne et verres",
+					"templateId": "9c622056-051e-4933-98d8-e486c743a553",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Préparation · Solides, aires, cercles et contenances avant la 5e",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Nommer un solide, prisme droit compris",
+					"templateId": "b80d1619-1738-4a0e-ba1a-4d13fc9f2507",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Reconnaître le patron d'un pavé",
+					"templateId": "0a155341-edd0-4255-97c7-b1b2e7e676af",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Cours : le centimètre cube",
+					"templateId": "2bbf37c8-15cc-4c7b-910c-a8f000ce3c32",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Volume d'un assemblage de cubes",
+					"templateId": "650dcfc6-19f5-40a5-a9a1-13d3e657d60f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Cours : l'aire du carré et du rectangle",
+					"templateId": "1cc0d48a-c1f1-4f73-963c-bce809516519",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : le périmètre d'un disque",
+					"templateId": "8cf3a394-9d88-4170-83d3-f8f7a4ce1e4e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer le périmètre d'un disque",
+					"templateId": "cfb4c692-04d8-4cd9-9849-3b5cb94628e5",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Relations entre les unités de contenance",
+					"templateId": "e297293d-41fd-4c8d-94de-be0e4e377756",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [5]
+				}
+			]
+		}
+	]
+}
