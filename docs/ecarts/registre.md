@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V356 · L239 · M81 · C71 · D62 · T55 · E123
+Derniers numéros : V357 · L239 · M81 · C71 · D62 · T55 · E123
 
 ## Écarts
 
@@ -794,3 +794,4 @@ Derniers numéros : V356 · L239 · M81 · C71 · D62 · T55 · E123
 - L238 · bug latent · admin · La sauvegarde des exercices (/dashboard/admin/backup, src/lib/server/admin/exercise-backup.ts) ne contient pas les exercices privés du prof : elle lit exercises et exercise_versions avec le compte admin, qu'aucune policy de lecture n'autorise (public, auteur, élève assigné seulement), et la RLS rend zéro ligne sans erreur. 476 exercices privés en prod au 2026-12-22, tous d'un prof. Lu dans le code et les policies, export non rejoué · preuve : à la main · à faire
 - L239 · bug latent · fiches · Page élève d'une fiche et sa carte : le badge « Corrections disponibles » suit show_corrections seul (WorksheetHeader.svelte, WorksheetCard.svelte), pas la libération. Une distribution en libération manuelle non libérée, avec show_corrections vrai, l'affiche alors qu'aucune correction n'est donnée (vu en local le 2026-12-22). Aucune distribution dans cet état en prod à cette date ; modes « programmée » et « après échéance » à regarder · preuve : à la main · à faire
 - V356 · bug visible · conformite · page des consentements du prof : l'étiquette d'un élève dispensé affiche « not_required », en anglais (getStatusBadge n'a pas ce cas) · preuve : à la main · à faire
+- V357 · bug visible · calculatrice · un exposant de deux chiffres tapé au clavier s'affiche mal : 2^20 montre « 2²0 » dans le champ et dans l'historique, alors que le calcul fait bien 2 puissance 20 (1 048 576) ; le champ sort de l'exposant après un chiffre (smartSuperscript de MathLive) et garde 2^20 sans accolades · preuve : à la main · à faire
