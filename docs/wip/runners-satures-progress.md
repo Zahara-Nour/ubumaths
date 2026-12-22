@@ -123,3 +123,21 @@ Puis, à la question « où tourne la suite entière entre la PR et le déploiem
 - Script de ciblage en échec ou dans le doute (diff illisible, pas un commit de merge) : suite entière, jamais zéro test.
 
 **À mesurer avant de coder** : les tests client liés sur les 13 PR du § Tests liés ; s'ils se ciblent mal, ils restent en suite entière.
+
+### Tests client liés (mesure du 2026-12-22)
+
+Par l'API de vitest (`createVitest` avec `related`, puis `getRelevantTestSpecifications`), sans lancer de navigateur : ~16 s par PR. `vitest list` n'a pas d'option `--related`. Contrôle : la même mesure sur le projet `server` redonne les 9 tests de #4443. Fichiers de code = `.ts`, `.js`, `.svelte` sous `src/` ou `scripts/` encore présents sur `main` (d'où des nombres plus petits que dans le tableau du serveur). 693 fichiers de test client en tout.
+
+| PR    | Fichiers de code | dont `.svelte` | Tests client liés |
+| ----- | ---------------- | -------------- | ----------------- |
+| #4443 | 7                | 0              | 0                 |
+| #4442 | 4                | 0              | 0                 |
+| #4440 | 3                | 2              | 112               |
+| #4439 | 19               | 0              | 0                 |
+| #4438 | 3                | 0              | 0                 |
+| #4437 | 1                | 1              | 0                 |
+| #4436 | 11               | 11             | 16                |
+| #4431 | 12               | 5              | 1                 |
+| #4433 | 23               | 0              | 226               |
+
+#4441, #4435, #4434, #4432 : aucun fichier de code de ce type. Les tests client se ciblent donc aussi : 0 test sur 9 PR de 13, au plus un tiers de la suite (#4433). Un composant très partagé (#4440 : 2 `.svelte`, 112 tests) reste sous le seuil de 200.
