@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22, après #4446, PR 2 ouverte._
+_Mis à jour le 2026-12-22, après #4452._
 
-- **État** : PR 1 (#4446) mergée : CodeQL une fois par nuit, shards de tests équilibrés. PR 2 ouverte : le test du corpus de la liste blanche (`student-answer-safety`) découpé en 4 fichiers.
-- **Prochaine action** : après le merge de la PR 2, relever la durée des 4 shards serveur sur 3 CI complètes (tableau « Shards serveur » plus bas) ; vérifier le lendemain que le CodeQL de 03:47 UTC a abouti (`gh run list --workflow codeql.yml`) ; poser à David la question des tests ciblés sur les PR (§ Tests liés).
-- **En attente de David** : Vercel construit pendant la CI de la version (amende l'ADR 0021) ; Type Check (tsgo en CI, ou sauté sur le commit de version) ; tests ciblés sur les PR. Rien n'est tranché.
-- **Pièges en cours** : un shard ne finit jamais avant son fichier de test le plus long (un fichier = un processus) : c'est le découpage en fichiers qui compte, pas seulement la répartition ; la durée d'un même fichier varie du simple au double selon le runner ; `vitest list` ignore `--shard` (voir un découpage : `vitest run --shard=i/n <dossier> -t zzz --reporter=json`) ; `FICHIERS_LOURDS` est relevée à la main dans les logs de la CI.
-- **Worktree / branche** : `../ubumaths-wt-runners-satures`, `ci/runners-satures-2`.
+- **État** : PR 1 (#4446) et PR 2 (#4452) mergées : CodeQL une fois par nuit, shards de tests équilibrés, corpus de la liste blanche découpé en 4 fichiers. Les shards serveur sont équilibrés en contenu ; ce qui reste d'écart vient de la vitesse du runner (§ Shards serveur après la PR 2).
+- **Prochaine action** : le 2026-12-23, vérifier que le CodeQL de 03:47 UTC a abouti (`gh run list --workflow codeql.yml`) ; puis attendre les décisions de David.
+- **En attente de David** : (1) tests ciblés sur les PR (§ Tests liés) ; (2) Vercel construit pendant la CI de la version (amende l'ADR 0021) ; (3) Type Check : tsgo en CI, ou sauté sur le commit de version. Rien n'est tranché.
+- **Pièges en cours** : un shard ne finit jamais avant son fichier de test le plus long (un fichier = un processus) ; la durée d'un même fichier varie du simple au double selon le runner, une seule CI ne prouve rien ; `vitest list` ignore `--shard` (voir un découpage : `vitest run --shard=i/n <dossier> -t zzz --reporter=json`) ; `FICHIERS_LOURDS` est relevée à la main dans les logs de la CI.
+- **Worktree / branche** : aucun.
 
 ## La demande (David, 2026-12-22)
 
@@ -58,6 +58,17 @@ Durée de vitest : shard 1 466 s, shard 2 377 s, shard 3 369 s, shard 4 475 s. P
 
 - Le test du corpus de la liste blanche sort de `student-answer-safety.render.test.ts` : corps commun `student-answer-safety-corpus.ts`, quatre fichiers `student-answer-safety.corpus-part<N>.test.ts` de 3 paquets chacun (les 12 paquets d'avant, même partage des modèles). En local : 7 fichiers, 164 tests verts, 78 s.
 - `FICHIERS_LOURDS` remise à jour avec les deux relevés.
+
+## Shards serveur après la PR 2 (CI de #4452)
+
+| Shard | Durée de vitest | Fichiers de 12 s et plus | Le reste |
+| ----- | --------------- | ------------------------ | -------- |
+| 1     | 393 s           | 276 s                    | 146 s    |
+| 2     | 337 s           | 315 s                    | 113 s    |
+| 3     | 313 s           | 261 s                    | 102 s    |
+| 4     | 518 s           | 443 s                    | 203 s    |
+
+Plus aucun fichier au-dessus de 132 s (`periodique-non-borne`). Le shard 4 est tombé sur un runner environ 1,5 fois plus lent : les mêmes morceaux de corpus y prennent 87 à 91 s contre 53 à 62 s ailleurs, et ses petits fichiers 203 s contre 102 à 146 s. À contenu égal il aurait fini vers 350 s. Jobs les plus longs de cette CI : tests client 1/2 (10 min 04), tests serveur 4/4 (9 min 22), tests client 2/2 (7 min 51), Type Check (7 min 04).
 
 ## Tests liés aux fichiers d'une PR (mesure pour la question des tests ciblés)
 
