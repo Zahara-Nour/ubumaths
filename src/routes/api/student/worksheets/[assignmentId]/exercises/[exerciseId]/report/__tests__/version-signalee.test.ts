@@ -21,6 +21,9 @@ import { copySeed } from '#lib/worksheets/student-copy.ts';
 
 const STUDENT = '550e8400-e29b-41d4-a716-446655440021';
 
+vi.mock('#lib/server/serviceRoleClient.ts', async () =>
+	(await import('#lib/server/worksheets/__tests__/table-mock.ts')).serviceClientMock()
+);
 vi.mock('#lib/server/worksheets/student-assignment-view.ts', async () =>
 	(
 		await import('#lib/server/worksheets/__tests__/student-assignment-view-mock.ts')
@@ -70,14 +73,18 @@ function supabase(guidanceLevel: string, individualized: boolean): TableMock {
 				}
 			},
 			worksheet_exercises: {
+				// Liste : la numérotation, et le contenu lu par le serveur
 				data: [
-					{
-						id: WE_ID,
-						line_id: WE_ID,
-						worksheet_version_id: VERSION_ID,
-						section_id: null,
-						position: 1
-					}
+					versionedLine(
+						{
+							id: WE_ID,
+							line_id: WE_ID,
+							worksheet_version_id: VERSION_ID,
+							section_id: null,
+							position: 1
+						},
+						EXERCISE
+					)
 				],
 				error: null,
 				single: {

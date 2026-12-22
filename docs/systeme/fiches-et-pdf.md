@@ -294,6 +294,8 @@ Le Markdown → Typst lui-même vit dans ubumark : `src/lib/ubumark/generators/t
 - `src/lib/server/worksheets/assignment-classes.ts` — `fetchAssignmentClasses`, `fetchClassesByAssignment`, `formatClassNames` (jonction `worksheet_assignment_classes`).
 - `src/lib/server/worksheets/correction-release.ts` — Libération de la correction : `canAccessCorrections`, `releaseCorrections` (relit la ligne écrite : zéro ligne = refus de la RLS → échec), `revokeCorrections`, `updateCorrectionSettings`, `getCorrectionReleaseStatus`.
 - `src/lib/server/worksheets/correction-visibility.ts` — `isCorrectionVisible`, `getCorrectionVisibilityMap`, `getCorrectionContext` (cascade, voir plus bas). Ne vérifie **pas** l'autorisation : à l'appelant.
+- `src/lib/server/worksheets/line-contents.ts` — `fetchLineContents`, `withLineContents` : le contenu (énoncé **et** correction) des lignes d'une fiche, lu avec le client service pour un élève ou un visiteur. À n'appeler qu'avec des lignes déjà obtenues sous les droits de la personne ; contenu manquant = erreur, jamais une fiche vide. L'appelant n'envoie la correction que si `correction-visibility.ts` l'autorise.
+- `src/lib/server/worksheets/shared-worksheet.ts` — `forVisitor` : la fiche d'un lien sans compte (cahier, cours) sans `solution_md` ni `answers_md`, traductions comprises, sauf sujet d'évaluation passée (`correction_visible`). Les cadres de réponse, mesurés sur la correction, sont résolus ici et partent dans `answer_frame_lines`.
 - `src/lib/server/worksheets/display-number.ts` — `fetchCopyNumbering` : le numéro d'un exercice dans la copie de chaque élève (ordre mélangé compris, `copyDisplayNumbers`), pour les signalements ; `resolveExercisesAtDisplayNumbers` (`[[worksheet:…#3]]`).
 - `src/lib/server/worksheets/assignment-target.ts` — **Ce que vise une distribution** (ADR 0054, points 4-5) : une classe **ou** des élèves choisis. `targetError` (validation précoce du PATCH), `isClassOrStudentsViolation` / `isOneClassViolation` (codes de la base `DG001` et index unique `worksheet_assignment_classes_une_classe`) et leurs messages. Lus par le POST et le PATCH des affectations et les deux routes d'ajout d'élèves (`…/students`, 400 sur une distribution à une classe).
 - `src/lib/server/worksheets/assignment-recipients.ts` — `isStudentOfAssignment` : l'élève est-il destinataire (nommé ou membre actif d'une classe visée) ? Aperçu « vue élève » et corrigé d'après la copie d'un élève.
@@ -528,6 +530,9 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
   fiche (`worksheet_exercises.correction_visible`). Une lecture en panne cache la correction, jamais
   ne l'ouvre. Le décompte des élèves touchés par une libération échoue (exception) plutôt que de
   compter un sous-ensemble silencieux d'élèves.
+  Une correction cachée ne part jamais au navigateur : ni par la page de l'élève, ni par un lien sans
+  compte. ⚠️ Un appel direct à la base la donne encore (`exercise_versions` et les deux fonctions de
+  lien) : fermé par la seconde PR du chantier `corrections-fiches`.
 - **Fiche d'automatismes** : exercices ordinaires dont l'énoncé est une série figée (graine fixe,
   même copie pour la classe), créés par script (sur le modèle de `scripts/create-automatismes-droites-1spe.ts`) —
   [ADR 0011](../adr/0011-fiche-d-automatismes-figee-par-graine.md),

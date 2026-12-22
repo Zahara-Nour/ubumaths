@@ -35,6 +35,12 @@ import { extractRollback } from '../helpers/database/migration-rollback';
 import { GET as studentWorksheetRoute } from '../../src/routes/api/student/worksheets/[assignmentId]/+server';
 import { fetchCopyNumbering } from '../../src/lib/server/worksheets/display-number';
 
+// Le serveur lit le contenu des lignes avec le client service : celui de la base de test
+vi.mock('#lib/server/serviceRoleClient.ts', async () => {
+	const helpers = await import('../helpers/database/trigger-test-helpers');
+	return { createServiceRoleClient: helpers.createServiceRoleClient };
+});
+
 // ============================================================================
 // TYPES
 // ============================================================================

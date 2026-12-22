@@ -5,7 +5,6 @@
  * POST: Create new conversation
  */
 
-import { WORKSHEET_LINE_VERSION, withLineVersion } from '#lib/server/exercise-versions.ts';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import {
@@ -13,7 +12,6 @@ import {
 	createTutorConversationSchema
 } from '#lib/server/validation/chat.ts';
 import { requireAuth } from '#lib/server/middleware/auth.ts';
-import { getExerciseContentSafe, type Exercise } from '#lib/exercises/types.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/tutor/conversations/+server');
@@ -66,7 +64,7 @@ export const GET: RequestHandler = async ({ url, locals }) => {
  * POST /api/tutor/conversations
  *
  * Creates a new tutor conversation for the current student + exercise + assignment.
- * Fetches the exercise correction server-side (never from client).
+ * The correction is never stored in the conversation: the student can read that row.
  */
 export const POST: RequestHandler = async ({ request, locals }) => {
 	// Check authentication with proper session validation
@@ -108,8 +106,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		throw error(409, 'Une conversation existe déjà pour cet exercice');
 	}
 
-	// Le corrigé, lu côté serveur dans la VERSION que la fiche de l'affectation utilise (ADR 0044) :
-	// celle que l'élève a sous les yeux, pas la dernière.
+	// L'exercice doit être dans la fiche de ce devoir
 	const { data: assignment, error: assignmentError } = await locals.supabase
 		.from('worksheet_assignments')
 		.select('worksheet_id, worksheet_version_id')
@@ -123,24 +120,18 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 
 	const { data: lines, error: exerciseError } = await locals.supabase
 		.from('worksheet_exercises')
-		.select(`exercise:exercises (id), ${WORKSHEET_LINE_VERSION}`)
+		.select('id')
 		// La version de la fiche que désigne l'affectation (ADR 0050)
 		.eq('worksheet_version_id', assignment.worksheet_version_id)
 		.eq('exercise_id', exerciseId)
 		.order('position')
 		.limit(1);
-	const exerciseLine = lines?.[0];
 
 	if (exerciseError) {
 		logger.error('Lecture impossible :', exerciseError);
 		throw error(500, 'Impossible de vérifier l’état actuel');
 	}
-	if (!exerciseLine) throw error(404, 'Exercice absent de ce devoir');
-	const exercise = withLineVersion(exerciseLine).exercise;
-	const content = exercise
-		? getExerciseContentSafe(exercise as unknown as Exercise)
-		: { statement_md: '', solution_md: '' };
-	const correction = content.solution_md || null;
+	if (!lines?.length) throw error(404, 'Exercice absent de ce devoir');
 
 	// Create the conversation
 	const { data: conversation, error: createError } = await locals.supabase
@@ -152,7 +143,6 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 			class_id: classId || null,
 			exercise_statement: statement,
 			exercise_topic: topic || null,
-			exercise_correction: correction,
 			is_active: true,
 			message_count: 0,
 			max_help_level_reached: 0

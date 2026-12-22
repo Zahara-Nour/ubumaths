@@ -13,7 +13,7 @@
  *
  * @vitest-environment node
  */
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import {
 	cleanupAllTestData,
@@ -22,6 +22,12 @@ import {
 } from '../helpers/database/trigger-test-helpers';
 import { TestData } from '../helpers/database/test-data-factory';
 import type { Database } from '#lib/types/database.ts';
+import { resolveWorksheetByShareToken } from '#lib/server/journal-share-tokens.ts';
+
+vi.mock('#lib/server/serviceRoleClient.ts', async () => {
+	const helpers = await import('../helpers/database/trigger-test-helpers');
+	return { createServiceRoleClient: helpers.createServiceRoleClient };
+});
 
 const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
 const ANON_KEY =
@@ -88,7 +94,18 @@ describe('fiche accessible par le lien de consultation', () => {
 		// Lettres déclarées comme fonctions : le PDF en a besoin pour lire C'(x)
 		const { error: declarationError } = await service
 			.from('exercise_versions')
-			.update({ generic_functions: ['C', 'u', 'v'] })
+			.update({
+				generic_functions: ['C', 'u', 'v'],
+				variations: [
+					{
+						label: 'guided',
+						statement_md: 'ENONCE',
+						solution_md: 'SECRET',
+						answers_md: 'SECRET',
+						translations: { en: { statement_md: 'STATEMENT', solution_md: 'SECRET' } }
+					}
+				]
+			})
 			.eq('exercise_id', exercise.id);
 		if (declarationError) throw new Error(`déclaration : ${declarationError.message}`);
 		sansDeclaration = (await TestData.exercise(teacher.id).create()) as { id: string };
@@ -125,6 +142,13 @@ describe('fiche accessible par le lien de consultation', () => {
 			created_by: teacher.id,
 			is_active: true
 		});
+	});
+
+	it('la page reçoit l’énoncé, jamais la correction', async () => {
+		const text = JSON.stringify(await resolveWorksheetByShareToken(lecteur, TOKEN, citee));
+		expect(text).toContain('ENONCE');
+		expect(text).toContain('STATEMENT');
+		expect(text).not.toContain('SECRET');
 	});
 
 	afterAll(async () => {

@@ -18,6 +18,9 @@ import {
 import { assignmentCopyScope, copyDisplayNumbers } from '#lib/worksheets/worksheet-copy.ts';
 
 const user = vi.hoisted(() => ({ id: '' }));
+vi.mock('#lib/server/serviceRoleClient.ts', async () =>
+	(await import('#lib/server/worksheets/__tests__/table-mock.ts')).serviceClientMock()
+);
 // Fiche sans déclinaison ni exclusion : toutes les lignes, numérotées par leur rang (ADR 0050)
 vi.mock('#lib/server/worksheets/student-assignment-view.ts', async () =>
 	(
@@ -102,7 +105,8 @@ function supabase(overrides: Record<string, object> = {}) {
 				}
 			},
 			worksheet_exercises: {
-				data: ROWS,
+				// Liste : la numérotation, et le contenu lu par le serveur
+				data: ROWS.map((row) => versionedLine(row, EXERCISE)),
 				error: null,
 				single: {
 					data: versionedLine({ id: REPORTED.id, position: 1, variation_index: null }, EXERCISE),

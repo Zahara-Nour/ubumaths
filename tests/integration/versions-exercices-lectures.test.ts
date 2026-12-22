@@ -49,6 +49,12 @@ import { createAuthenticatedClient } from '../helpers/database/supabase-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import type { Database } from '#lib/types/database.ts';
 
+// Le serveur lit le contenu des lignes avec le client service : celui de la base de test
+vi.mock('#lib/server/serviceRoleClient.ts', async () => {
+	const helpers = await import('../helpers/database/trigger-test-helpers');
+	return { createServiceRoleClient: helpers.createServiceRoleClient };
+});
+
 // ============================================================================
 // TYPES
 // ============================================================================
@@ -292,7 +298,7 @@ describe('dans la fiche restée en v1', () => {
 		expect(text).not.toContain('Corrigé v2');
 	});
 
-	it('tuteur : le corrigé est celui de la version de la fiche', async () => {
+	it('tuteur : la conversation ne garde pas la correction (l’élève lit cette ligne)', async () => {
 		const response = await startTutor({
 			locals: studentLocals,
 			request: jsonRequest({ exerciseId, assignmentId, statement: 'Énoncé v1', classId })
@@ -304,7 +310,7 @@ describe('dans la fiche restée en v1', () => {
 			.eq('student_id', studentId)
 			.eq('assignment_id', assignmentId)
 			.single();
-		expect(data?.exercise_correction).toBe('Corrigé v1');
+		expect(data).toEqual({ exercise_correction: null });
 	});
 
 	it('signalement : le prof lit la v1, sa correction modifie la v1 et pas la v2', async () => {

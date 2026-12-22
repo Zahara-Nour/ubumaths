@@ -59,6 +59,19 @@ const NEUTRAL_RPC: Record<string, TableResponse> = {
 	student_worksheet_version_total_points: { data: null, error: null }
 };
 
+/** Le client du dernier `tableMock` : le client service lit les mêmes tables que l'élève */
+let latestClient: SupabaseClient<Database> | null = null;
+
+/** À passer à `vi.mock('#lib/server/serviceRoleClient.ts', …)` */
+export function serviceClientMock() {
+	return {
+		createServiceRoleClient: () => {
+			if (!latestClient) throw new Error('serviceClientMock : aucun tableMock créé');
+			return latestClient;
+		}
+	};
+}
+
 export function tableMock(
 	responses: Record<string, TableResponse>,
 	rpc: Record<string, TableResponse> = {}
@@ -120,6 +133,7 @@ export function tableMock(
 		}
 	} as unknown as SupabaseClient<Database>;
 
+	latestClient = client;
 	return { client, tablesRead, writes, rpcCalls, eqs, selects };
 }
 
