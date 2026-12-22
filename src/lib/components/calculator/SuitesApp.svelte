@@ -37,7 +37,7 @@
 	import { provideGrapheurStore } from '#lib/stores/grapheur-context.ts';
 	import { CURVE_COLORS, curveColorValue } from '#lib/grapheur/colors.ts';
 	import type { CoordinateTransformer } from '#lib/grapheur/viewport.ts';
-	import { calculatorMarkup } from '#lib/calculator/markup.ts';
+	import { answerText, calculatorMarkup } from '#lib/calculator/markup.ts';
 	import type { CalculsEngine } from '#lib/calculator/calculs.ts';
 	import {
 		cloudsOf,
@@ -431,7 +431,7 @@
 	{:else if outcome.kind === 'answer'}
 		<span class="flex flex-wrap items-baseline gap-x-1.5" role="status" aria-label={label}>
 			{#if outcome.text !== undefined}
-				<span>{outcome.text}</span>
+				<span>{answerText(outcome.text)}</span>
 			{:else}
 				{#if outcome.exact !== undefined}{@render math(outcome.exact)}{/if}
 				{#if outcome.approx !== undefined}

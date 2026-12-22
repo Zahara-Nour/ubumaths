@@ -107,8 +107,10 @@ Restent **sans** espaces, parce qu'on les relit ou les réédite :
 - `decimalCommaLatex` / `decimalCommaText` : la virgule seule, pour ce que l'élève réédite (champ
   d'une définition, formule d'une case) ;
 - la valeur à pleine précision (`fullDecimal`), relue par la calculatrice ;
-- **la calculatrice** : sa session est `ungrouped` (elle relit la réponse pour `Ans` et pour
-  comparer l'exact et l'approché ; chaque application a son affichage) ; son groupement est V354 ;
+- **ce que la calculatrice relit** : sa session est `ungrouped` (`Ans`, comparaison de l'exact et de
+  l'approché, copie dans une réponse). Elle groupe **à l'affichage** (V354, David, 2026-12-22),
+  ligne tapée et cases de données comprises : `calculatorMarkup` pour une formule, `answerText`
+  pour une phrase (`src/lib/calculator/markup.ts`) ;
 - **la réponse copiée** (« Copier ») : `123450`, la console refusant encore `123 450 + 1` (V353) ;
   une ligne sans formule (`.stats`) se copie elle aussi aux chiffres collés.
 

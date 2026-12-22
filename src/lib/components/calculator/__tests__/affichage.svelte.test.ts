@@ -12,6 +12,7 @@ import type { MathfieldElement } from 'mathlive';
 import Calculator from '../Calculator.svelte';
 import ProbabilitesApp from '../ProbabilitesApp.svelte';
 import { CALCULATOR_STORAGE_KEY } from '#lib/calculator/storage.ts';
+import { calculatorMarkup } from '#lib/calculator/markup.ts';
 import { createCalculsEngine } from '#lib/calculator/calculs.ts';
 import { createNameMemory } from '#lib/calculator/names.ts';
 import { DEFAULT_PROBABILITES, type ProbabilitesSettings } from '#lib/calculator/probabilites.ts';
@@ -90,6 +91,26 @@ describe('calc-affichage', () => {
 		const field = await openCalculs();
 		await userEvent.keyboard('0,');
 		await vi.waitFor(() => expect(field.value).toBe('0,'));
+	});
+
+	it('V354 : ligne tapée et réponse groupées, la ligne reprise et Ans gardent leurs chiffres collés', async () => {
+		const field = await openCalculs();
+		await userEvent.keyboard('12345*100{Enter}');
+		const history = await waitFor(() =>
+			document.querySelector('[aria-label="Historique des calculs"]')
+		);
+		// Le HTML relu par le navigateur, comme celui de l'historique
+		const written = (latex: string) => {
+			const holder = document.createElement('div');
+			holder.innerHTML = calculatorMarkup(latex) ?? '';
+			return holder.innerHTML;
+		};
+		await vi.waitFor(() => expect(history.innerHTML).toContain(written('1\\,234\\,500')));
+		const typed = history.querySelector('.text-lg');
+		expect(typed?.querySelector('.ML__latex')?.textContent).not.toBe('');
+
+		await userEvent.click(button(document.body, 'Reprendre le calcul'));
+		await vi.waitFor(() => expect(field.value).toContain('12345'));
 	});
 
 	it('V237 : la loi d’un tableau dit « −2 » avec le signe moins', async () => {

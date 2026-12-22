@@ -52,9 +52,9 @@ describe('Probabilités', () => {
 			threshold: '0{,}95'
 		});
 		expect(container.textContent).toContain('X suit B(10 ; 0,3)');
-		expect(container.textContent).toContain('σ(X) ≈ 1,449138');
-		expect(container.textContent).toContain('P(X ⩽ 4) ≈ 0,8497317');
-		expect(container.textContent).toContain('k = 5 (P(X ⩽ 5) ≈ 0,9526510)');
+		expect(container.textContent).toContain('σ(X) ≈ 1,449\u202f138');
+		expect(container.textContent).toContain('P(X ⩽ 4) ≈ 0,849\u202f731\u202f7');
+		expect(container.textContent).toContain('k = 5 (P(X ⩽ 5) ≈ 0,952\u202f651\u202f0)');
 		// Le tableau du registre, sans ses lignes arrondies répétées
 		expect(container.querySelector('table')).not.toBeNull();
 		expect(container.textContent).not.toContain('0,850');
