@@ -241,6 +241,7 @@ import {
 	decimalCommaLatex,
 	decimalCommaProse,
 	decimalCommaStep,
+	decimalCommaText,
 	displayLatex,
 	displayStep,
 	displayText,
@@ -287,6 +288,13 @@ export interface LineSession {
 	 * est la même.
 	 */
 	readonly fullPrecision?: true;
+	/**
+	 * Des réponses aux chiffres NON groupés (`250000`, pas `250 000`) : la
+	 * calculatrice relit la réponse comme une donnée (`Ans`, comparaison exacte /
+	 * approchée) et a ses propres affichages (V341, David, 2026-12-22). Absent :
+	 * chiffres groupés, règle du BIPM (`displayLatex`).
+	 */
+	readonly ungrouped?: true;
 	/**
 	 * Le contexte de calcul tel que l'outil le lit : la calculatrice en degrés y
 	 * relit le corps de ses fonctions en degrés (chantier `calculatrice`, B1).
@@ -2715,6 +2723,7 @@ export function runInput(
 					);
 	return resultWithDegreeSign(
 		resultWithDecimalComma(
+			session,
 			measureLine(
 				session.atelier,
 				line,
@@ -3085,35 +3094,50 @@ function approximatedResult(atelier: CalcHolder, text: string, result: CalcResul
 }
 
 /**
+ * Les écritures d'une réponse : chiffres groupés (V341), sauf pour une session
+ * `ungrouped` (la calculatrice), qui garde la virgule seule.
+ */
+function writersOf(session: LineSession): {
+	readonly text: (written: string) => string;
+	readonly latex: (written: string) => string;
+	readonly step: (written: RenderedStep) => RenderedStep;
+} {
+	return session.ungrouped === true
+		? { text: decimalCommaText, latex: decimalCommaLatex, step: decimalCommaStep }
+		: { text: displayText, latex: displayLatex, step: displayStep };
+}
+
+/**
  * Ce qu'affiche une ligne, décimaux écrits à la française (`0,5`, `0{,}5`).
  *
  * L'arbre (`ast`) et l'écho (`input`) ne sont pas convertis.
  */
-function resultWithDecimalComma(result: CalcResult): CalcResult {
+function resultWithDecimalComma(session: LineSession, result: CalcResult): CalcResult {
+	const { text, latex, step } = writersOf(session);
 	switch (result.kind) {
 		case 'calcul':
 			return {
 				...result,
-				output: displayText(result.output),
-				...(result.latex !== undefined && { latex: displayLatex(result.latex) }),
+				output: text(result.output),
+				...(result.latex !== undefined && { latex: latex(result.latex) }),
 				// Le LaTeX promis (`fullPrecision`) : `0{,}9166…`, comme la porte du registre
 				...(result.fullDecimal !== undefined && {
 					fullDecimal: decimalCommaLatex(result.fullDecimal)
 				}),
-				...(result.steps !== undefined && { steps: result.steps.map(displayStep) }),
-				...alternativeWithDecimalComma(result.alternative),
+				...(result.steps !== undefined && { steps: result.steps.map(step) }),
+				...alternativeWithDecimalComma(result.alternative, latex),
 				...(result.note !== undefined && { note: decimalCommaProse(result.note) })
 			};
 		case 'commande':
 			return {
 				...result,
-				output: displayText(result.output),
-				...(result.latex !== undefined && { latex: displayLatex(result.latex) }),
-				...(result.steps !== undefined && { steps: result.steps.map(displayStep) }),
-				...(result.summary !== undefined && { summary: result.summary.map(displayStep) }),
+				output: text(result.output),
+				...(result.latex !== undefined && { latex: latex(result.latex) }),
+				...(result.steps !== undefined && { steps: result.steps.map(step) }),
+				...(result.summary !== undefined && { summary: result.summary.map(step) }),
 				...(result.table !== undefined && { table: decimalCommaDeep(result.table) }),
 				...(result.note !== undefined && { note: decimalCommaProse(result.note) }),
-				...alternativeWithDecimalComma(result.alternative)
+				...alternativeWithDecimalComma(result.alternative, latex)
 			};
 		// La commande que cite un refus se relit avec ses virgules
 		// (`decimalCommaInput`) : il les écrit, comme le reste de la ligne
@@ -3131,7 +3155,10 @@ function resultWithDecimalComma(result: CalcResult): CalcResult {
 }
 
 /** L'autre écriture d'une ligne, décimaux à la française comme la ligne elle-même. */
-function alternativeWithDecimalComma(alternative: Alternative | undefined): {
+function alternativeWithDecimalComma(
+	alternative: Alternative | undefined,
+	latex: (written: string) => string
+): {
 	alternative?: Alternative;
 } {
 	return alternative === undefined
@@ -3139,7 +3166,7 @@ function alternativeWithDecimalComma(alternative: Alternative | undefined): {
 		: {
 				alternative: {
 					...alternative,
-					latex: displayLatex(alternative.latex),
+					latex: latex(alternative.latex),
 					// La note passe à la virgule (`decimalCommaProse`) : la phrase à
 					// retirer aussi, sinon elle ne s'y retrouve plus (revue de E9)
 					...(alternative.outdatedNote !== undefined && {
@@ -3172,20 +3199,24 @@ function latexName(name: string): string {
 export function runReciprocal(session: LineSession, name: string): CalcResult {
 	const { screen } = session.atelier;
 	if (screen === undefined) return { kind: 'refus', message: screenOnly('réciproque') };
-	return resultWithDecimalComma(reciprocalResult(screen, name, undefined, `.réciproque ${name}`));
+	return resultWithDecimalComma(
+		session,
+		reciprocalResult(screen, name, undefined, `.réciproque ${name}`)
+	);
 }
 
 /** Une action, décimaux à la française — même règle que `resultWithDecimalComma`. */
-function outcomeWithDecimalComma(outcome: ActionOutcome): ActionOutcome {
+function outcomeWithDecimalComma(session: LineSession, outcome: ActionOutcome): ActionOutcome {
 	if (!outcome.ok) return outcome;
+	const { text, latex, step } = writersOf(session);
 	return {
 		...outcome,
-		output: displayText(outcome.output),
-		...(outcome.latex !== undefined && { latex: displayLatex(outcome.latex) }),
-		...(outcome.steps !== undefined && { steps: outcome.steps.map(displayStep) }),
-		...(outcome.summary !== undefined && { summary: outcome.summary.map(displayStep) }),
+		output: text(outcome.output),
+		...(outcome.latex !== undefined && { latex: latex(outcome.latex) }),
+		...(outcome.steps !== undefined && { steps: outcome.steps.map(step) }),
+		...(outcome.summary !== undefined && { summary: outcome.summary.map(step) }),
 		...(outcome.table !== undefined && { table: decimalCommaDeep(outcome.table) }),
-		...alternativeWithDecimalComma(outcome.alternative)
+		...alternativeWithDecimalComma(outcome.alternative, latex)
 	};
 }
 
@@ -3828,7 +3859,7 @@ export function runAction(
 	name: string,
 	argument?: string
 ): ActionOutcome {
-	return outcomeWithDecimalComma(computeAction(session, actionId, name, argument));
+	return outcomeWithDecimalComma(session, computeAction(session, actionId, name, argument));
 }
 
 function computeAction(

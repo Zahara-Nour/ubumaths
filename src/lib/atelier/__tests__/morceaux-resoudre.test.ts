@@ -182,7 +182,7 @@ describe('.résoudre f(x) = … : cas limites', () => {
 		const s = session(['f', '1/3 pour x < 0, x sinon']);
 
 		expect(solved(runInput(s, '.résoudre f(x) = 0,333333333333')).latex).toBe(
-			'S = \\left\\{ 0{,}333333333333 \\right\\}'
+			'S = \\left\\{ 0{,}333\\,333\\,333\\,333 \\right\\}'
 		);
 	});
 

@@ -773,6 +773,8 @@ function lineSessionOf(
 		atelier: bareHolderOf(memory),
 		engine: engine.registry,
 		fullPrecision: true,
+		// Les réponses relues (`Ans`, exacte / approchée) : chiffres non groupés (V341)
+		ungrouped: true,
 		readContext: (context) => inCalculatorUnit(context, angleUnit)
 	};
 }

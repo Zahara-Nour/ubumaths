@@ -82,6 +82,29 @@ Quelle que soit l'écriture de l'auteur (`0.05`, `0,05`, `0{,}05`), l'affichage 
   4 chiffres » (règle de l'école). Une seule fonction : `mathAST/digit-grouping.ts`.
 - **Unités** : voir [notation-unites.md](../pratiques/notation-unites.md).
 
+## Ce que répondent les outils
+
+Une **réponse** de l'Atelier ou de `pnpm math` suit les mêmes règles que les formules des énoncés
+(V341, David, 2026-12-22) : `12345*10` → 123 450, `0,123456+1000` → 1000,123 456, `1234*1` → 1234. L'écriture passe par **deux fonctions**, parce qu'elles ne lisent pas la même chose :
+
+| Ce qui est écrit                   | Une virgule entre deux chiffres              | Fonction                                                    |
+| ---------------------------------- | -------------------------------------------- | ----------------------------------------------------------- |
+| formule d'un énoncé (auteur)       | décimale (ADR 0059)                          | `toLocaleDecimal` (`utils/french-math.ts`)                  |
+| réponse d'un outil (moteur, point) | séparatrice : `(1.5, 2)` devient `(1,5 ; 2)` | `displayLatex`, `displayText` (`cli/core/decimal-comma.ts`) |
+
+Les deux groupent par `digit-grouping.ts` : la règle est écrite une fois. `displayLatex` sépare
+par `\,`, `displayText` par l'espace fine insécable (U+202F) : « 123 450 » ne se coupe pas en fin
+de ligne.
+
+Restent **sans** espaces, parce qu'on les relit ou les réédite :
+
+- `decimalCommaLatex` / `decimalCommaText` : la virgule seule, pour ce que l'élève réédite (champ
+  d'une définition, formule d'une case) ;
+- la valeur à pleine précision (`fullDecimal`), relue par la calculatrice ;
+- **la calculatrice** : sa session est `ungrouped` (elle relit la réponse pour `Ans` et pour
+  comparer l'exact et l'approché ; chaque application a son affichage) ; son groupement est V354 ;
+- **la réponse copiée** (« Copier ») : `123450`, la console refusant encore `123 450 + 1` (V353).
+
 ## Pour l'auteur d'un énoncé
 
 - Écrire les décimaux comme on veut : `0,05`, `0{,}05` ou `0.05`.
@@ -99,4 +122,7 @@ Quelle que soit l'écriture de l'auteur (`0.05`, `0,05`, `0{,}05`), l'affichage 
 - `src/lib/mathAST/decimal-comma.ts` — lecture de la virgule nue dans la saisie de l'élève et dans
   les formules des modèles.
 - `src/lib/mathAST/digit-grouping.ts` — le groupement par trois.
+- `src/lib/mathAST/cli/core/decimal-comma.ts` — `displayLatex`, `displayText`, `displayStep` : la
+  réponse d'un outil, virgule et chiffres groupés (V341).
+- Tests : `src/lib/atelier/__tests__/groupement-chiffres.test.ts` (réponses, copie, `.simuler`).
 - Tests : `src/lib/utils/__tests__/french-math.test.ts` (« virgule nue entre deux chiffres »).

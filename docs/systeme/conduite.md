@@ -27,8 +27,9 @@ l'outil :
 
 - **une définition** (`f(x) = 2x + 3`, `a = 2`, `u(0) = 3`, un point `A = (1 ; 2)`) : lue, puis
   rangée dans la mémoire de l'outil ;
-- **un calcul** (`f(3)`, `3 km en m`) : calculé, puis écrit à la française (virgule, degrés, `=`
-  ou `≈` selon que la valeur est exacte ou approchée) ;
+- **un calcul** (`f(3)`, `3 km en m`) : calculé, puis écrit à la française (virgule, chiffres
+  groupés par trois dès 5 chiffres, degrés, `=` ou `≈` selon que la valeur est exacte ou
+  approchée) ;
 - **une commande** (`.résoudre`, `.dériver`, une loi de probabilité…) : confiée au registre des
   commandes ;
 - **un refus**, avec une phrase qui dit pourquoi. Par exemple, `f'(x) = 3x` quand f existe déjà
@@ -124,6 +125,11 @@ montrée par la carte d'une mesure).
   ses lignes ne changent ni le mode ni la dernière réponse de la mémoire.
 - `quietAnswer` : la dernière réponse d'une ligne `quiet`, rendue à l'appelant qui la relit
   aussitôt (la conversion naturelle la pose dans le contexte de `.convertir`, `withPrevious`).
+- `ungrouped` : les réponses gardent leurs chiffres collés (`250000`, pas `250 000`). La
+  calculatrice le demande : elle relit la réponse (`Ans`, comparaison exacte / approchée) et
+  l'écrit elle-même. Sans ce réglage (l'Atelier, `pnpm math`), réponse, autre écriture, étapes et
+  actions sont groupées (`writersOf`, V341 ; règles :
+  [ecriture-des-nombres.md](ecriture-des-nombres.md#ce-que-répondent-les-outils)).
 - `fullPrecision` : la ligne de calcul porte aussi la valeur à pleine précision du registre
   (`fullDecimal`, en LaTeX avec la virgule, `0{,}9166…`, comme à la porte du registre, et
   `fullDecimalExact` : valeur exacte ou arrondi), demandée par

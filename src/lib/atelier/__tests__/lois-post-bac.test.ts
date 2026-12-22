@@ -164,7 +164,7 @@ describe('quantiles tapés seuls (L1c)', () => {
 
 	it('dans pnpm math', () => {
 		expect(terminal('.binomiale X 10 0,5', 'P(X ⩽ ?) = 0,623046875')).toBe(
-			'P(X ⩽ k) = 0,623046875 pour k = 5'
+			'P(X ⩽ k) = 0,623\u202f046\u202f875 pour k = 5'
 		);
 		expect(terminal('.exponentielle T 0,5', 'P(T ⩽ ?) = 0,5')).toBe(
 			'P(T ⩽ a) = 0,5 pour a = ln(2)/0,5 ≈ 1,386'
@@ -404,6 +404,8 @@ describe('ranger une probabilité, une espérance, une variance', () => {
 	}
 	const output = (result: ReturnType<typeof runInput>) =>
 		result.kind === 'calcul' || result.kind === 'commande' ? result.output : result.kind;
+	// V341 : l'Atelier groupe les chiffres, la valeur rangée reste entière
+	const ungrouped = (s: string): string => s.replace(/(?<=\d)(?:\\,|\u202f)(?=\d)/g, '');
 
 	it('loi exacte : la fraction, sans note quand elle est montrée telle quelle', () => {
 		const a = stored('.uniforme X 1 6', 'A = P(X <= 3)');
@@ -421,21 +423,21 @@ describe('ranger une probabilité, une espérance, une variance', () => {
 	it('binomiale : la fraction exacte rangée, la note dit l’arrondi montré', () => {
 		const a = stored('.binomiale X 10 0,3', 'A = P(X <= 3)');
 		expect(a.note).toBe('P(X ⩽ 3) ≈ 0,650, rangée sans arrondi');
-		expect(output(a.value('A'))).toBe('406006699/625000000');
+		expect(output(a.value('A'))).toBe('406\u202f006\u202f699/625\u202f000\u202f000');
 	});
 
 	// Plafond validé par David le 2026-12-06 : au-delà de ~15 chiffres, le flottant entier
 	it('binomiale à grand n : fraction trop longue, le flottant entier rangé', () => {
 		const a = stored('.binomiale X 100 0,3', 'A = P(X <= 30)');
 		expect(a.note).toBe('P(X ⩽ 30) ≈ 0,549, rangée sans arrondi');
-		expect(output(a.value('A'))).toMatch(/^0,54912360076/);
-		expect(output(a.value('1 - A'))).toMatch(/^0,45087639923/);
+		expect(ungrouped(String(output(a.value('A'))))).toMatch(/^0,54912360076/);
+		expect(ungrouped(String(output(a.value('1 - A'))))).toMatch(/^0,45087639923/);
 	});
 
 	it('normale : la valeur sans arrondi', () => {
 		const a = stored('.normale X 0 1', 'A = P(X <= 1)');
 		expect(a.note).toBe('P(X ⩽ 1) ≈ 0,841, rangée sans arrondi');
-		expect(output(a.value('A'))).toMatch(/^0,84134474606854/);
+		expect(ungrouped(String(output(a.value('A'))))).toMatch(/^0,84134474606854/);
 	});
 
 	it('une valeur minuscule (10⁻³⁰⁵) se range aussi', () => {
@@ -446,9 +448,9 @@ describe('ranger une probabilité, une espérance, une variance', () => {
 	});
 
 	it('exponentielle, uniforme continue, LaTeX de MathLive, deux fois la même question', () => {
-		expect(output(stored('.exponentielle T 0,5', 'A = P(T > 2)').value('A'))).toMatch(
-			/^0,36787944117144/
-		);
+		expect(
+			ungrouped(String(output(stored('.exponentielle T 0,5', 'A = P(T > 2)').value('A'))))
+		).toMatch(/^0,36787944117144/);
 		expect(output(stored('.uniforme X 1 6', 'A=P\\left(X\\leqslant 2\\right)').value('A'))).toBe(
 			'1/3'
 		);

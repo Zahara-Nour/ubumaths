@@ -69,6 +69,6 @@ describe('.convertir', () => {
 		const s = session();
 		runInput(s, '12[km]+300[m]');
 
-		expect(latexOf(runInput(s, '.convertir m'))).toBe('12{,}3~\\mathrm{km} = 12300~\\mathrm{m}');
+		expect(latexOf(runInput(s, '.convertir m'))).toBe('12{,}3~\\mathrm{km} = 12\\,300~\\mathrm{m}');
 	});
 });

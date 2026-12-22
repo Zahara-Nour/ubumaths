@@ -1,18 +1,17 @@
 ---
 title: Lot d'écarts atelier-milliers — groupement des chiffres dans l'Atelier
 date: 2026-12-21
-status: phase 0, attend David
+status: revue puis PR
 ---
 
 # Lot `atelier-milliers` (V341)
 
 ## Reprendre ici
 
-- **État** : phase 0 tranchée (§ Décision) ; code en cours, commit de travail (66 tests rouges,
-  dont 22 de la calculatrice : § Calculatrice).
-- **Prochaine action** : selon la réponse de David sur la calculatrice, la brancher ou l'exclure,
-  puis mettre à jour les tests qui attendaient l'ancien affichage.
-- **En attente de David** : la calculatrice (§ Calculatrice).
+- **État** : code fini, tests verts (13 212 sur Atelier, conduite, terminal, calculatrice),
+  types tenus, vu à l'écran ; revue `code-reviewer` puis PR.
+- **Prochaine action** : PR, CI, merge ; puis clore le lot (V341 barré, journal archivé).
+- **En attente de David** : rien.
 - **Pièges** : la console refuse un nombre groupé tapé (`123 450 + 1` → « Nombre « 450 » écrit
   après un facteur ») ; la copie de la réponse (`copy-text.ts`, `answerToCopy`) doit donc rester
   sans espaces, ou la saisie apprendre à les lire.
@@ -71,4 +70,15 @@ reste sans espace.
 La calculatrice relit la réponse de la conduite comme une donnée (25 lectures de
 `result.latex` / `result.output` dans `src/lib/calculator/`) et a ses propres affichages par
 application. Groupée à la source, elle montre « 250 000 = 250000 » (la comparaison exacte /
-approchée de `dressed` ne se reconnaît plus). Question posée à David.
+approchée de `dressed` ne se reconnaît plus). David (2026-12-22) : la calculatrice reste telle
+quelle (session `ungrouped: true` dans `lineSessionOf`) ; son groupement est V354, la saisie
+groupée dans la console V353 (lots `calculatrice-milliers`, `console-saisie-milliers`).
+
+## Tests et écran (2026-12-22)
+
+- 45 attentes mises à jour (agent Sonnet, relu) : affichages groupés, ou `ungrouped(…)` quand le
+  test compare l'Atelier au registre (moteur brut, non groupé). Aucun échec étranger au
+  groupement.
+- `tabuler.test.ts` (« ≈ 2,9 ») rouge une fois dans le passage complet, vert seul et au passage
+  suivant : rouge de charge.
+- Chrome, serveur 5176 : `12345*10` → 123 450, `0,123456+1000` → 1000,123 456, `1234*1` → 1234.
