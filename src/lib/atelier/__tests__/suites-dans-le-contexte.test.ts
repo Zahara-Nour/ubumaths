@@ -37,6 +37,9 @@ function atelier(setup: readonly Step[] = []): CalcSession {
 	return s;
 }
 
+// V341 : l'Atelier groupe les chiffres, le registre non
+const ungrouped = (s: string): string => s.replace(/(?<=\d)(?:\\,|\u202f)(?=\d)/g, '');
+
 /** La réponse de l'Atelier : le texte d'un calcul ou d'une commande, ou « REFUS: … ». */
 function inAtelier(setup: readonly Step[], line: string): string {
 	const result = runInput(atelier(setup), line);
@@ -88,7 +91,7 @@ describe('C5-N2 — les termes d’une récurrence, Atelier et registre avec con
 		['u(3) == 7', 'false'],
 		['u_3 + z', '31+z']
 	])('%s → %s', (line, answer) => {
-		expect(inAtelier(RECURRENCE, line)).toBe(answer);
+		expect(ungrouped(inAtelier(RECURRENCE, line))).toBe(answer);
 		expect(inRegistry(RECURRENCE, line).replace(/\s+\(variables: .*$/, '')).toBe(answer);
 	});
 });
@@ -142,7 +145,7 @@ describe('C5-L1 — exact tant qu’il s’écrit', () => {
 	it('au-delà du flottant : ≈ et écriture scientifique', () => {
 		const squares: readonly Step[] = ['u(n+1) = u(n)^2', 'u(0) = 3'];
 		expect(inAtelier(squares, 'u(12)')).toMatch(/^≈ .*10\^/);
-		expect(inRegistry(squares, 'u(12)')).toBe(inAtelier(squares, 'u(12)'));
+		expect(inRegistry(squares, 'u(12)')).toBe(ungrouped(inAtelier(squares, 'u(12)')));
 	});
 });
 
@@ -186,7 +189,7 @@ describe('C5-L4 — le premier terme est toute expression qui a une valeur (Q-C5
 	])('%s puis %s → %s', (first, line, answer) => {
 		const setup = [...RELATION, first];
 		expect(atelier(setup).atelier.get('u')).toMatchObject({ status: 'ok' });
-		expect(inAtelier(setup, line)).toBe(answer);
+		expect(ungrouped(inAtelier(setup, line))).toBe(answer);
 		expect(inRegistry(setup, line)).toBe(answer);
 	});
 	it('sur la ligne de la relation : avec u(0) = 3/2', () => {

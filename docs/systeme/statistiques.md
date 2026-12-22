@@ -365,7 +365,8 @@ _Vérifié le 2026-12-08._
   au plus 2σ/√n de μ ; leur boucle, `drawSampleMeans`, sert aussi la loi retenue d'une variable
   et le curseur n du théorème central limite, L3g ; `checkSampleCounts` dit les bornes). Bornes : `SIMULATION_LIMITS` (100 000 tirages, 10 000 pour la moyenne
   courante, 1 000 × 1 000 pour les échantillons). Les nombres des messages sont groupés par
-  trois dès 5 chiffres (`100 000`, mais `1000`, règle du BIPM, `mathAST/digit-grouping.ts`).
+  trois dès 5 chiffres (`100 000`, mais `1000`, règle du BIPM, `mathAST/digit-grouping.ts`), les
+  effectifs de `.simuler` compris (« 20 179 fois », V341).
 - Le hasard vient d'une `RandomSource` : avec une graine (`createRandomSource(seed)`), les
   mêmes tirages à chaque fois (un atelier partagé montre ce qu'a vu l'élève).
 

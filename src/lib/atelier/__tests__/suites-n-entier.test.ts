@@ -76,6 +76,9 @@ function both(line: string, setup: readonly string[]): { registre: Read; atelier
 	return { registre: registre(line, setup), atelier: shown(atelier(line, setup)) };
 }
 
+// V341 : l'Atelier groupe les chiffres, le registre non
+const ungrouped = (s: string): string => s.replace(/(?<=\d)(?:\\,|\u202f)(?=\d)/g, '');
+
 function expectBoth(
 	line: string,
 	setup: readonly string[],
@@ -88,7 +91,13 @@ function expectBoth(
 			continue;
 		}
 		expect(side.refus).toBeUndefined();
-		if (expected.reponse !== undefined) expect(side.reponse).toBe(expected.reponse);
+		if (expected.reponse !== undefined) {
+			const shown =
+				side === read.atelier && side.reponse !== undefined
+					? ungrouped(side.reponse)
+					: side.reponse;
+			expect(shown).toBe(expected.reponse);
+		}
 		expect(side.note).toBe(expected.note);
 	}
 }

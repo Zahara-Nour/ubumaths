@@ -156,6 +156,8 @@ describe('V204, seconde revue — chaque ordre compte, le saut de ⌊u⌋ se com
 	});
 
 	it('tangente : la pente exacte fait foi (|x − 10⁻¹⁰| en 0 → pente −1)', () => {
-		expect(last('.tangente abs(x-0.0000000001) en 0')).toBe('Tangente en 0 : y = -x+0,0000000001');
+		expect(last('.tangente abs(x-0.0000000001) en 0')).toBe(
+			'Tangente en 0 : y = -x+0,000\u202f000\u202f000\u202f1'
+		);
 	});
 });

@@ -446,6 +446,9 @@ describe('revue', () => {
 // V159 — les termes d'une récurrence, exacts tant que c'est possible
 // =============================================================================
 
+// V341 : l'Atelier groupe les chiffres, le registre non
+const ungrouped = (s: string): string => s.replace(/(?<=\d)(?:\\,|\u202f)(?=\d)/g, '');
+
 describe('V159 — termes d’une récurrence en valeur exacte', () => {
 	const DOUBLE = ['u(n+1) = 2u(n) avec u(0) = 1'];
 	const TIERS = ['u(n+1) = u(n)/3 avec u(0) = 1'];
@@ -455,7 +458,7 @@ describe('V159 — termes d’une récurrence en valeur exacte', () => {
 
 	it('un grand entier garde tous ses chiffres', () => {
 		expect(registre('u(60)', DOUBLE).reponse).toBe('1152921504606846976');
-		expect(latexOf(atelier('u(60)', DOUBLE))).toBe('1152921504606846976');
+		expect(latexOf(atelier('u(60)', DOUBLE))).toBe('1\\,152\\,921\\,504\\,606\\,846\\,976');
 	});
 
 	it('une fraction reste une fraction', () => {
@@ -471,13 +474,13 @@ describe('V159 — termes d’une récurrence en valeur exacte', () => {
 
 	it('une suite écrite en décimaux répond un décimal exact, sans ≈', () => {
 		expect(registre('u(5)', DECIMALE).reponse).toBe('5{,}90625');
-		expect(latexOf(atelier('u(5)', DECIMALE))).toBe('5{,}90625');
+		expect(latexOf(atelier('u(5)', DECIMALE))).toBe('5{,}906\\,25');
 	});
 
 	it('sans valeur exacte (racine), la réponse est dite ≈', () => {
 		expect(registre('u(3)', RACINE).reponse).toBe('\\approx 1{,}98288972274762');
 		const read = atelier('u(3)', RACINE);
-		expect(latexOf(read)).toBe('\\approx 1{,}98288972274762');
+		expect(latexOf(read)).toBe('\\approx 1{,}982\\,889\\,722\\,747\\,62');
 		expect(read.result.kind === 'calcul' && read.result.alternative).toBeFalsy();
 	});
 
@@ -494,7 +497,7 @@ describe('V159 — termes d’une récurrence en valeur exacte', () => {
 
 	it('exact trop long (plus de 1 000 caractères) : valeur approchée, dite ≈', () => {
 		expect(registre('u(20)', LOGISTIQUE).reponse).toMatch(/^\\approx 0{,}\d+$/);
-		expect(latexOf(atelier('u(20)', LOGISTIQUE))).toMatch(/^\\approx 0{,}\d+$/);
+		expect(ungrouped(latexOf(atelier('u(20)', LOGISTIQUE)) ?? '')).toMatch(/^\\approx 0{,}\d+$/);
 	});
 
 	it('un test d’égalité se décide sur la valeur exacte', () => {
