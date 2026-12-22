@@ -74,7 +74,8 @@ type BarrelExport = {
 function listBarrels(): string[] {
 	const sortie = execFileSync('git', ['ls-files', 'src/lib/components/**/index.ts'], {
 		cwd: ROOT,
-		encoding: 'utf8'
+		encoding: 'utf8',
+		maxBuffer: 64 * 1024 * 1024
 	});
 	return sortie.split('\n').filter(Boolean);
 }

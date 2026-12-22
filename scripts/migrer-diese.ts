@@ -66,7 +66,10 @@ export function convertir(
 
 function fichiersDeLaBranche(racine: string): string[] {
 	const git = (...args: string[]) =>
-		execFileSync('git', args, { cwd: racine, encoding: 'utf8' }).split('\n').filter(Boolean);
+		// Tampon par défaut : 1 Mio, ENOBUFS au-delà (écart L236)
+		execFileSync('git', args, { cwd: racine, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+			.split('\n')
+			.filter(Boolean);
 	return [
 		...git('diff', '--name-only', '--diff-filter=AMR', 'origin/main...HEAD'),
 		...git('diff', '--name-only', '--diff-filter=AMR', 'HEAD'),
