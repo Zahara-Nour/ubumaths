@@ -393,6 +393,12 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : le parallélogramme",
+					"templateId": "c71b9765-c673-40cf-9e82-66032932c437",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Cours : le symétrique d'un point par rapport à un point",
 					"templateId": "0cbc5ab7-140d-4270-a434-66bdfa7d3856",
 					"quantity": 1,

@@ -505,6 +505,12 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : le parallélogramme",
+					"templateId": "c71b9765-c673-40cf-9e82-66032932c437",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Définir le parallélogramme",
 					"templateId": "9920615f-cf91-46f6-a2ae-1daf52fd5f90",
 					"quantity": 1,

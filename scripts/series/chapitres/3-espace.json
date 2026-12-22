@@ -475,6 +475,18 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : le volume du pavé droit et du cube",
+					"templateId": "5ea63820-9533-4d3b-8f4e-0db86b9d74bf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : le volume du cylindre",
+					"templateId": "0f7d230e-df2c-4155-8ab5-e6449f8e13e0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Volume d'un cube ou d'un pavé droit",
 					"templateId": "0761124d-6ca7-47bd-bd16-eaa31d47025f",
 					"quantity": 1,
