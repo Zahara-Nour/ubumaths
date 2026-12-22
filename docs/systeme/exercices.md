@@ -108,7 +108,9 @@ groupes = les deux) ; **Niveau** (les exercices faisables à ce niveau, ceux de 
 tête ; « Seulement ce qui est nouveau à ce niveau » écarte ceux d'avant ; « Sans niveau » montre ceux
 qu'il faut encore relier au programme) ; **Catégorie**, **Format** ; **Source** (Bac, Concours…,
 puis l'année et le centre du sujet, ou « Sans source ») ; **Correction** (« Sans correction » : la
-liste des exercices dont un niveau de guidage n'a pas de solution). L'adresse de la page garde les
+liste des exercices dont un niveau de guidage n'a pas de solution) ; **Pas encore donné à** (une classe
+active : cache ce qu'elle a déjà eu, par une fiche distribuée, un exercice donné à la classe ou publié
+dans un de ses chapitres ; donné à quelques élèves choisis ne compte pas). L'adresse de la page garde les
 filtres : la recharger ou l'envoyer redonne la même liste. Sans résultat, « Retirer les filtres ».
 Les mêmes filtres servent dans une fiche, au bouton « Ajouter des Corvées » (l'entonnoir les déplie).
 
@@ -470,14 +472,14 @@ le filtre Niveau aussi (ce dernier en base, même règle). Le schéma de répons
   un 400 ; l'ancien `grades=` donne le niveau, `category=automatisme` la catégorie technique) et
   réécrit par `writeExerciseFilters` ; `searchNodes` (recherche par mots dans l'arbre, avec chemin),
   `examYearsOf` / `examCentresOf`. Année et centre ne se lisent que sous un type de source.
-- `src/lib/server/exercises.ts` — `searchExerciseIds` appelle la fonction SQL `search_exercises`
+- `src/lib/server/exercises.ts` — `searchExerciseIds` appelle la fonction SQL `search_exercise_bank`
   (tout le tri en base, sous la RLS de l'appelant, détail dans
   [base-de-donnees.md](base-de-donnees.md)) ; `getExercises` (tous les exercices lisibles, sélecteur
   de fiche) et `getTeacherExercises` (`p_only_mine`) relisent ensuite les lignes de la page et les
   remettent dans l'ordre de la recherche. Une page au-delà de la fin (dernier exercice de la
   page supprimé, adresse périmée) relit le total sur la première page : la pagination reste.
 - `src/lib/server/exercise-filter-options.ts` — les listes du panneau : arbre, thèmes non archivés
-  par groupe, types de source, sujets d'examen (type, année, centre).
+  par groupe, types de source, sujets d'examen (type, année, centre), classes actives.
 - `ExerciseFiltersPanel.svelte`, `NodeFilterField.svelte` — le panneau, commun à la bibliothèque et
   au sélecteur de fiche (`ExerciseSelector.svelte`, qui a son propre champ de recherche,
   `showSearch={false}`, et ne montre pas « non rangées »).
@@ -492,7 +494,11 @@ entre groupes ; Niveau = possible au niveau choisi (lui ou un niveau d'avant, `g
 exact en tête, « nouveau » = exact, `none` = aucun niveau affiché ; Source = type du sujet, sinon de
 l'exercice, `none` = ni type, ni sujet, ni texte ; Correction `without` = une variante sans
 `solution_md` (ni la sienne ni celle de `shared`) ; recherche = titre, source et `statement_md` de
-la dernière version. Tests : `tests/integration/exercices-filtres.test.ts`,
+la dernière version. « Pas encore donné à » (`not_given_to`, PR 6) cache les exercices de la
+**version** de fiche distribuée à la classe (`active`, même programmée, ou `completed` ; ni `draft` ni
+`cancelled` ; une exclusion de déclinaison n'y change rien), ceux d'une affectation active à la classe
+et ceux publiés (ou à publication programmée) dans un de ses chapitres, même caché ; une classe
+inconnue ou inactive est ignorée (`withKnownClass`). Tests : `tests/integration/exercices-filtres.test.ts`,
 `src/lib/exercises/__tests__/filters.test.ts`, `ExerciseSelector-filtres.svelte.test.ts`,
 `e2e/verifs/selecteur-exercices-filtres.spec.ts`. _Vérifié le 2026-12-22._
 

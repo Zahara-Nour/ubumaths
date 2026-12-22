@@ -25,14 +25,18 @@ let source = '';
 let worksheetTitle = '';
 let technique = '';
 let application = '';
+/** « Pas encore donné à » (PR 6) : la classe a déjà eu l'exercice technique */
+let className = '';
+let givenTitle = '';
 
 // Functions
 
 async function wipe(): Promise<void> {
-	await sql(`delete from worksheets where created_by = $1 and title = $2`, [
+	await sql(`delete from worksheets where created_by = $1 and title = any($2)`, [
 		TEACHER_ID,
-		worksheetTitle
+		[worksheetTitle, givenTitle]
 	]);
+	await sql(`delete from classes where name = $1`, [className]);
 	await sql(`delete from exercises where created_by = $1 and source = $2`, [TEACHER_ID, source]);
 }
 
@@ -67,15 +71,29 @@ test.beforeAll(async () => {
 	worksheetTitle = `VerifsSel fiche ${project}`;
 	technique = `VerifsSel technique ${project}`;
 	application = `VerifsSel application ${project}`;
+	className = `VerifsSel classe ${project}`;
+	givenTitle = `VerifsSel fiche donnée ${project}`;
 	mkdirSync(SHOTS, { recursive: true });
 	await wipe();
-	await createExercise(technique, 'technique');
+	const given = await createExercise(technique, 'technique');
 	await createExercise(application, 'application');
 	worksheetId = await createWorksheet({
 		title: worksheetTitle,
 		status: 'draft',
 		exercises: []
 	});
+	const givenId = await createWorksheet({ title: givenTitle, exercises: [{ exercise: given }] });
+	await sql(
+		`with c as (
+			insert into classes (name, join_code) values ($1, $2) returning id
+		), a as (
+			insert into worksheet_assignments (worksheet_id, worksheet_version_id, created_by, status)
+			select v.worksheet_id, v.id, $4, 'active' from worksheet_versions v where v.worksheet_id = $3
+			returning id
+		)
+		insert into worksheet_assignment_classes (assignment_id, class_id) select a.id, c.id from a, c`,
+		[className, crypto.randomUUID().slice(0, 8).toUpperCase(), givenId, TEACHER_ID]
+	);
 });
 
 test.afterAll(wipe);
@@ -138,4 +156,43 @@ test('aucun résultat : message, puis « Retirer les filtres »', async ({ page 
 	await expect(dialog(page).getByText(/ne correspond à ces filtres/)).toHaveCount(0);
 	await expect.poll(() => params(page).has('category')).toBe(false);
 	expect(params(page).has('search')).toBe(false);
+});
+
+test('« Pas encore donné à » : la fiche et la bibliothèque cachent ce que la classe a eu', async ({
+	page
+}) => {
+	await login(page, TEACHER.email, TEACHER.password);
+	await page.goto(`/dashboard/teacher/contenu/worksheets/${worksheetId}?search=${word}`);
+	await page.waitForLoadState('networkidle');
+	await openSelector(page);
+	await expect(dialog(page).getByText(technique)).toBeVisible();
+	await dialog(page).getByRole('button', { name: 'Afficher les filtres' }).click();
+	await dialog(page)
+		.getByRole('combobox', { name: /^Pas encore donné à :/ })
+		.click();
+	await page.getByRole('option', { name: className }).click();
+	await page.screenshot({ path: `${SHOTS}/${test.info().project.name}-classe-panneau.png` });
+	await dialog(page).getByRole('button', { name: 'Tamiser' }).click();
+	await expect(dialog(page).getByText(technique)).toHaveCount(0);
+	await expect(dialog(page).getByText(application)).toBeVisible();
+	const classId = params(page).get('not_given_to');
+	expect(classId).not.toBeNull();
+
+	// Bibliothèque : la même adresse donne la même liste, le champ montre la classe
+	await page.goto(
+		`/dashboard/teacher/contenu/exercices?search=${word}&not_given_to=${classId ?? ''}`
+	);
+	await page.waitForLoadState('networkidle');
+	await expect(page.getByText(application).first()).toBeVisible();
+	await expect(page.getByText(technique)).toHaveCount(0);
+	await expect(
+		page.getByRole('combobox', { name: `Pas encore donné à : ${className}` })
+	).toBeVisible();
+	await page.screenshot({ path: `${SHOTS}/${test.info().project.name}-classe-bibliotheque.png` });
+
+	// Classe inconnue dans l'adresse : ignorée
+	await page.goto(
+		`/dashboard/teacher/contenu/exercices?search=${word}&not_given_to=${crypto.randomUUID()}`
+	);
+	await expect(page.getByText(technique).first()).toBeVisible();
 });

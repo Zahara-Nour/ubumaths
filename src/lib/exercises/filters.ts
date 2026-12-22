@@ -5,7 +5,7 @@
  * l'adresse. Une valeur invalide (inconnue, UUID faux) est IGNORÉE : la page
  * s'affiche sans ce filtre, jamais d'erreur (comportements validés le 2026-12-21).
  *
- * Le tri se fait en base (`search_exercises`) ; ce module lit et écrit l'adresse.
+ * Le tri se fait en base (`search_exercise_bank`) ; ce module lit et écrit l'adresse.
  */
 import {
 	EXERCISE_CATEGORY_VALUES,
@@ -41,6 +41,8 @@ export interface ExerciseFilterState {
 	centre: string;
 	correction: ExerciseCorrectionFilter | null;
 	unranked: boolean;
+	/** Classe : cache ce qui lui est déjà donné (« Pas encore donné à… »). */
+	notGivenTo: string | null;
 }
 
 /** Un groupe de thèmes et ses thèmes non archivés, dans leur ordre. */
@@ -63,6 +65,8 @@ export interface ExerciseFilterOptions {
 	themeGroups: ThemeFilterGroup[];
 	sourceTypes: { id: string; name: string }[];
 	examPapers: ExamPaperFilterItem[];
+	/** Classes actives du prof, pour « Pas encore donné à… » */
+	classes: { id: string; name: string }[];
 }
 
 // ============================================================================
@@ -83,7 +87,8 @@ export const FILTER_PARAMS = {
 	year: 'year',
 	centre: 'centre',
 	correction: 'correction',
-	unranked: 'non_rangees'
+	unranked: 'non_rangees',
+	notGivenTo: 'not_given_to'
 } as const;
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -107,7 +112,8 @@ export const EMPTY_EXERCISE_FILTERS: ExerciseFilterState = {
 	year: null,
 	centre: '',
 	correction: null,
-	unranked: false
+	unranked: false,
+	notGivenTo: null
 };
 
 // ============================================================================
@@ -154,6 +160,7 @@ export function parseExerciseFilters(params: URLSearchParams): ExerciseFilterSta
 	const format = params.get(FILTER_PARAMS.format);
 	const source = params.get(FILTER_PARAMS.sourceType);
 	const correction = params.get(FILTER_PARAMS.correction);
+	const notGivenTo = params.get(FILTER_PARAMS.notGivenTo);
 	const level = parseLevel(params);
 	const sourceType = source === 'none' || (source !== null && isUuid(source)) ? source : null;
 	const examType = sourceType !== null && sourceType !== 'none';
@@ -175,7 +182,8 @@ export function parseExerciseFilters(params: URLSearchParams): ExerciseFilterSta
 		year: examType ? parseYear(params.get(FILTER_PARAMS.year)) : null,
 		centre: examType ? text(params, FILTER_PARAMS.centre).trim().slice(0, MAX_CENTRE) : '',
 		correction: correction === 'with' || correction === 'without' ? correction : null,
-		unranked: params.get(FILTER_PARAMS.unranked) === '1'
+		unranked: params.get(FILTER_PARAMS.unranked) === '1',
+		notGivenTo: notGivenTo !== null && isUuid(notGivenTo) ? notGivenTo.toLowerCase() : null
 	};
 }
 
@@ -201,6 +209,19 @@ export function writeExerciseFilters(params: URLSearchParams, state: ExerciseFil
 	set(FILTER_PARAMS.centre, state.centre.trim());
 	set(FILTER_PARAMS.correction, state.correction);
 	set(FILTER_PARAMS.unranked, state.unranked && '1');
+	set(FILTER_PARAMS.notGivenTo, state.notGivenTo);
+}
+
+/**
+ * Retire une classe absente de la liste proposée (inconnue, inactive) : la base l'ignore
+ * déjà, le panneau ne doit pas annoncer un filtre qu'il ne montre pas.
+ */
+export function withKnownClass(
+	state: ExerciseFilterState,
+	classes: ExerciseFilterOptions['classes']
+): ExerciseFilterState {
+	if (state.notGivenTo === null || classes.some((c) => c.id === state.notGivenTo)) return state;
+	return { ...state, notGivenTo: null };
 }
 
 /** Au moins un filtre actif (hors recherche par mots). */

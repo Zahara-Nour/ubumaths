@@ -21,13 +21,15 @@ import type { ExerciseFilterOptions } from '#lib/exercises/filters.ts';
 
 // Décor
 
+const CLASS_A = '30000000-0000-4000-8000-000000000001';
 const BAC = '10000000-0000-4000-8000-000000000001';
 
 const filterOptions: ExerciseFilterOptions = {
 	nodes: [],
 	themeGroups: [],
 	sourceTypes: [{ id: BAC, name: 'Bac' }],
-	examPapers: []
+	examPapers: [],
+	classes: [{ id: CLASS_A, name: '1re A' }]
 };
 
 const initialHref = window.location.href;
@@ -86,6 +88,24 @@ describe('ExerciseSelector — filtres dans l’adresse de la fiche', () => {
 		setAddress('?level=inconnu&non_rangees=1&tags=algebre');
 		await openSelector();
 		expect([...(lastRequest()?.keys() ?? [])].sort()).toEqual(['limit', 'page']);
+	});
+
+	it('« Pas encore donné à » : choisir une classe filtre et s’écrit dans l’adresse', async () => {
+		setAddress('?version=2');
+		await openSelector();
+		await screen.getByRole('button', { name: 'Afficher les filtres' }).click();
+		await screen.getByRole('combobox', { name: 'Pas encore donné à : Peu importe' }).click();
+		await screen.getByRole('option', { name: '1re A' }).click();
+		await screen.getByRole('button', { name: lore.actions.filter }).click();
+		await expect.poll(() => lastRequest()?.get('not_given_to')).toBe(CLASS_A);
+		expect(address().get('not_given_to')).toBe(CLASS_A);
+		expect(address().get('version')).toBe('2');
+	});
+
+	it('une classe absente de la liste est ignorée', async () => {
+		setAddress(`?not_given_to=${BAC}`);
+		await openSelector();
+		expect(lastRequest()?.has('not_given_to')).toBe(false);
 	});
 
 	it('la recherche s’écrit dans l’adresse, sans toucher à la version affichée', async () => {

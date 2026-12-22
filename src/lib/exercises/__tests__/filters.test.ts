@@ -10,6 +10,7 @@ import {
 	hasActiveExerciseFilters,
 	parseExerciseFilters,
 	searchNodes,
+	withKnownClass,
 	writeExerciseFilters,
 	type ExerciseFilterState
 } from '../filters.ts';
@@ -37,7 +38,7 @@ describe('parseExerciseFilters', () => {
 			parse(
 				`search=+exponentielle+&category=technique&format=mcq&tags=python,tableur` +
 					`&nodes=${ID1},${ID2}&themes=${ID1}&level=2&new_only=1&source=${ID2}` +
-					`&year=2025&centre=Métropole&correction=without&non_rangees=1`
+					`&year=2025&centre=Métropole&correction=without&non_rangees=1&not_given_to=${ID1}`
 			)
 		).toEqual({
 			search: 'exponentielle',
@@ -52,7 +53,8 @@ describe('parseExerciseFilters', () => {
 			year: 2025,
 			centre: 'Métropole',
 			correction: 'without',
-			unranked: true
+			unranked: true,
+			notGivenTo: ID1
 		});
 	});
 
@@ -60,7 +62,7 @@ describe('parseExerciseFilters', () => {
 		expect(
 			parse(
 				'category=mission&format=dessin&nodes=pas-un-uuid&themes=x&level=CE7' +
-					'&source=abc&year=20x5&correction=peut-etre&non_rangees=oui'
+					'&source=abc&year=20x5&correction=peut-etre&non_rangees=oui&not_given_to=1A'
 			)
 		).toEqual(EMPTY_EXERCISE_FILTERS);
 	});
@@ -116,7 +118,8 @@ describe('writeExerciseFilters', () => {
 			sourceType: ID2,
 			year: 2024,
 			centre: 'Asie',
-			correction: 'with'
+			correction: 'with',
+			notGivenTo: ID2
 		};
 		const params = new URLSearchParams();
 		writeExerciseFilters(params, state);
@@ -134,6 +137,15 @@ describe('hasActiveExerciseFilters', () => {
 	it('la recherche par mots seule ne compte pas', () => {
 		expect(hasActiveExerciseFilters({ ...EMPTY_EXERCISE_FILTERS, search: 'x' })).toBe(false);
 		expect(hasActiveExerciseFilters({ ...EMPTY_EXERCISE_FILTERS, unranked: true })).toBe(true);
+	});
+});
+
+describe('withKnownClass', () => {
+	const classes = [{ id: ID1, name: '1re A' }];
+	it('garde une classe proposée, retire une classe inconnue ou inactive', () => {
+		const known = { ...EMPTY_EXERCISE_FILTERS, notGivenTo: ID1 };
+		expect(withKnownClass(known, classes)).toEqual(known);
+		expect(withKnownClass({ ...known, notGivenTo: ID2 }, classes).notGivenTo).toBeNull();
 	});
 });
 
