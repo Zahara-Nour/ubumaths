@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : lot écrit, PR #4447 ouverte._
+_Mis à jour le 2026-12-22 : 19 brouillons rangés en prod, relecture demandée._
 
-- **État** : phase 0 validée (« oui », avec la consigne de 832df844 corrigée) ; lot écrit et essayé en local, PR #4447
-  (`pr:merger` en cours) · **Prochaine action** : au merge, worktree `series-5e-fonctions-rangement` depuis
-  `origin/main`, puis demander à David `create-questions --publier` (19 brouillons) et `update-published-questions
---lot fonctions-erreurs-5 --publier` · **En attente de David** : rien avant le merge · **Pièges** : Bilan
-  « Graphiques » rangé sur « Généralités sur les fonctions » · **Worktree** : `../ubumaths-wt-series-5e-fonctions`
-  (branche `feat/series-5e-fonctions`).
+- **État** : PR #4447 (lot) et #4450 (rangement) mergées ; 19 brouillons créés et rangés en prod (migration
+  `20261222150041` appliquée, vérifié) ; 3 publiés complétés (`fonctions-erreurs-5`, consigne de 832df844 corrigée) ·
+  **Prochaine action** : à la validation de la relecture, `publier-lot` par David, puis le fichier des séries (worktree
+  `series-5e-fonctions-fichier`) · **En attente de David** : relecture des 19 brouillons dans `/dev/modeles`
+  (niveau 5, brouillons) · **Pièges** : Bilan « Graphiques » rangé sur « Généralités sur les fonctions » ; barrer V355
+  (corrigé en prod) · **Worktree** : aucun (les deux retirés par `pr:merger`).
 
 ---
 
@@ -159,8 +159,18 @@ qu'au bout de k min elle **atteint** s ; à corriger par le lot de reprise (éca
   de console.
 - Écart à la phase 0 : P1, erreur « a + n » de la formule du tarif A écrite « b + a + n » (le prix fixe gardé).
 
+## Création et rangement en prod (2026-12-22)
+
+- `create-questions --publier` par David : 19 brouillons (ids écrits sur la branche de rangement, PR #4450).
+- `update-published-questions --lot fonctions-erreurs-5 --publier` par David : 3 modèles relus conformes.
+- Migration `20261222150041_questions_5_series_fonctions_rangement_tags.sql` : 19 rangés, 0 refus ; poussée par le
+  `db:migrate` de la session annales-bac (avec sa `20261222150345`) ; vérifié en prod : 19 brouillons avec nœud et
+  point.
+
 ## Journal
 
 - 2026-12-22 : chapitre retrouvé, 11 points relevés, inventaire ; page unique créée (23 modèles existants).
 - 2026-12-22 : découpage et composition validés (« oui », 4 recommandations) ; phase 0 proposée.
 - 2026-12-22 : phase 0 validée (« oui ») ; lot écrit, essai local, PR #4447.
+- 2026-12-22 : PR #4447 mergée ; brouillons créés et 3 publiés complétés par David ; rangement (PR #4450) mergé et
+  appliqué en prod ; relecture demandée.
