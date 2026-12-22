@@ -5,12 +5,11 @@
 _Mis à jour le 2026-12-22, aucune PR encore._
 
 - **État** : étape 1 (le bloc), **phase 0 tranchée par David le 2026-12-22** (§ Réponses de David) ; rien codé.
-- **Prochaine action** : proposer à David le découpage de l'étape 1 en comportements
-  (nominal / limite / erreur, en français) : réglage `gestes: N` de `figure-a-completer`,
-  solution portée par l'épure passée au juge à l'écriture, règle et compas seuls, épure hors
-  jeux de classe ; lot 1 = classiques. Attendre sa validation, puis tests rouges.
-- **En attente de David** : validation de ce découpage (pas encore écrit).
-- **Pièges** : points cachés comptés comme points de départ par le juge ; instruction imbriquée
+- **Prochaine action** : découpage en comportements écrit (§ Découpage de l'étape 1) ; attendre la
+  validation de David, puis tests rouges.
+- **En attente de David** : validation du découpage et réponses à D1, D2, D3.
+- **Pièges** : la clé `solution:` existe déjà (`solution: oui`, corrigé des automatismes) : autre
+  nom pour les gestes de l'auteur ; points cachés comptés comme points de départ par le juge ; instruction imbriquée
   (`perpendiculaire(A, droite(O, A))`) : la droite attendue lue est l'intérieure (§ Les deux
   vérifications) — à corriger avant le lot 2 ; la case `figure` reste dans les jeux de classe
   (seule l'épure en sort).
@@ -128,3 +127,38 @@ Toutes le 2026-12-22 (Q2 de sa main, les autres en validant mes recommandations)
   (tangente, centre d'un cercle, carré…), après correction des deux pièges.
 - **Q8** : oui, l'épure porte sa solution écrite par l'auteur : passée au juge à l'écriture
   (preuve de faisabilité), son nombre de traits = budget, elle sert de corrigé.
+
+## Découpage de l'étape 1 (proposé le 2026-12-22, PAS encore validé)
+
+**Nominal**
+
+1. `gestes: 3` dans `figure-a-completer` fait de la figure une épure ; sans lui, rien ne change.
+2. L'auteur écrit sa solution, trait par trait ; elle passe au juge à l'écriture et sert de corrigé.
+3. Construction juste, dans le budget : « juste ».
+4. Juste mais trop longue : « juste », avec « Construite en 5 gestes, on peut en 4. »
+5. Palette : règle et compas seulement (droite, segment, compas, report, point).
+6. Perpendiculaire et parallèle au compas acceptées dans une épure.
+7. Une question qui contient une épure n'est jamais tirée dans un jeu de classe ; les autres
+   figures à compléter y restent.
+
+**Limite**
+
+8. Un trait effacé ne compte pas ; un point placé non plus ; un segment compte comme une droite.
+9. Moins de gestes que l'auteur : « juste », sans message.
+10. Trait inutile laissé sur la figure : il compte.
+11. Point caché de la figure : ne sert pas de point de départ dans une épure.
+12. Figure à variables : la solution est vérifiée pour les valeurs tirées, pas pour un seul exemple.
+
+**Erreur**
+
+13. Construction fausse : message habituel du juge, rien sur les gestes.
+14. Tracé à l'œil : faux, comme aujourd'hui.
+15. Refusé à l'écriture, message en français : solution absente, solution jugée fausse, nombre de
+    traits différent de `gestes:`, équerre / rapporteur / règle graduée dans `outils:`, budget hors
+    de 1 à 20, `gestes:` dans une figure de travail ou sur quadrillage.
+
+**Lot 1** : médiatrice, milieu, bissectrice, perpendiculaire, parallèle, triangle équilatéral.
+
+**Questions** : D1, le budget est-il montré pendant la recherche ? (reco : non, seulement après
+Valider) · D2, l'outil Report est-il permis ? (reco : oui, c'est un compas ; 1 geste) · D3, points
+cachés refusés comme départ ? (reco : oui, dans les épures seulement).
