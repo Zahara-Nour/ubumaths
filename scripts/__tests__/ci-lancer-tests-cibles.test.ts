@@ -1,0 +1,106 @@
+/**
+ * Tests d'un shard sur une PR de code ciblée (quality.yml, jobs de tests)
+ * ======================================================================
+ *
+ * `scripts/ci-lancer-tests-cibles.sh` lance les tests liés sur le shard 1, rien sur les
+ * autres, et la suite entière dès que la liste est trop longue ou introuvable.
+ *
+ * `pnpm` est remplacé par un faux, dans un dossier jetable : il écrit la liste voulue à la
+ * place de scripts/ci-tests-lies.ts et affiche la commande vitest au lieu de la lancer.
+ */
+
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { spawnSync } from 'node:child_process';
+import { chmodSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve, sep } from 'node:path';
+
+const SCRIPT = resolve(__dirname, '../ci-lancer-tests-cibles.sh');
+
+const FAUX_PNPM = `#!/bin/bash
+# exec tsx scripts/ci-tests-lies.ts <projet> --sortie <fichier>
+if [ "$2" = tsx ]; then
+	[ "$FAUSSE_LISTE" != ECHEC ] || exit 1
+	printf '%s' "$FAUSSE_LISTE" > "$6"
+	exit 0
+fi
+echo "LANCE : $*"
+`;
+
+let dossier: string;
+
+function lancer(liste: string, shard: number, projet = 'server', nombre = 4) {
+	const r = spawnSync('bash', [SCRIPT, projet, String(shard), String(nombre)], {
+		cwd: dossier,
+		env: { ...process.env, PATH: `${dossier}:${process.env.PATH}`, FAUSSE_LISTE: liste },
+		encoding: 'utf8'
+	});
+	return { code: r.status, sortie: r.stdout };
+}
+
+beforeEach(() => {
+	dossier = realpathSync(mkdtempSync(join(tmpdir(), 'ci-lancer-')));
+	if (!dossier || dossier === sep) throw new Error('dossier jetable invalide');
+	writeFileSync(join(dossier, 'pnpm'), FAUX_PNPM);
+	chmodSync(join(dossier, 'pnpm'), 0o755);
+});
+
+afterEach(() => {
+	if (dossier && dossier.startsWith(realpathSync(tmpdir())))
+		rmSync(dossier, { recursive: true, force: true });
+});
+
+describe('ci-lancer-tests-cibles', () => {
+	it('shard 1 : lance les tests liés, et eux seuls, sans --shard', () => {
+		const r = lancer('src/a.test.ts\nscripts/__tests__/b.test.ts\nFIN\n', 1);
+		expect(r.code).toBe(0);
+		expect(r.sortie).toContain(
+			'LANCE : exec vitest run --project server src/a.test.ts scripts/__tests__/b.test.ts\n'
+		);
+		expect(r.sortie).toContain('2 fichier(s) de test server');
+	});
+
+	it('autres shards : rien à lancer', () => {
+		const r = lancer('src/a.test.ts\nFIN\n', 3);
+		expect(r.code).toBe(0);
+		expect(r.sortie).not.toContain('LANCE');
+		expect(r.sortie).toContain('Le shard 1 lance');
+	});
+
+	it('aucun test lié : vert sans rien lancer, sur tous les shards, et le dit', () => {
+		for (const shard of [1, 2]) {
+			const r = lancer('FIN\n', shard, 'client', 2);
+			expect(r.code).toBe(0);
+			expect(r.sortie).not.toContain('LANCE');
+			expect(r.sortie).toContain('Aucun test client lié');
+		}
+	});
+
+	it('TOUT : chaque shard lance sa part de la suite entière', () => {
+		for (const shard of [1, 4]) {
+			const r = lancer('TOUT\nFIN\n', shard);
+			expect(r.code).toBe(0);
+			expect(r.sortie).toContain(`LANCE : exec vitest run --project server --shard=${shard}/4\n`);
+		}
+	});
+
+	it('script des tests liés en échec : suite entière, jamais zéro test', () => {
+		const r = lancer('ECHEC', 2, 'client', 2);
+		expect(r.code).toBe(0);
+		expect(r.sortie).toContain('LANCE : exec vitest run --project client --shard=2/2\n');
+	});
+
+	it('liste sans ligne FIN (script coupé, fichier vide) : suite entière', () => {
+		for (const liste of ['', 'src/a.test.ts\n']) {
+			const r = lancer(liste, 1);
+			expect(r.code).toBe(0);
+			expect(r.sortie).toContain('LANCE : exec vitest run --project server --shard=1/4\n');
+		}
+	});
+
+	it('le code de sortie de vitest est celui du job', () => {
+		writeFileSync(join(dossier, 'pnpm'), FAUX_PNPM + 'exit 7\n');
+		expect(lancer('src/a.test.ts\nFIN\n', 1).code).toBe(7);
+		expect(lancer('TOUT\nFIN\n', 2).code).toBe(7);
+	});
+});

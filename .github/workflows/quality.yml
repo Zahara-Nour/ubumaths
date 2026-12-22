@@ -61,6 +61,10 @@ jobs:
   # ceux qui lisent scripts/questions (scripts/ci-tests-contenu.sh, shard 1 seul).
   # Le 2026-11-02 : 69 PR de contenu sur 179 depuis la veille, ~30 min de runner
   # chacune, dont 24 pour des tests qui ne pouvaient pas changer de verdict.
+  # Il dit enfin si les tests d'une PR de code peuvent se réduire à ceux liés aux
+  # fichiers changés (sortie `cible`, 2026-12-22) : voir les jobs de tests. La suite
+  # entière tourne alors sur le commit de version et, toutes les 2 heures, sur main
+  # (suite-entiere-main.yml). Les tests des PR prenaient 60 % des minutes de runner.
   version:
     name: Porte de la CI
     runs-on: ubuntu-latest
@@ -68,6 +72,7 @@ jobs:
     outputs:
       allegee: ${{ steps.allegee.outputs.allegee }}
       contenu: ${{ steps.nature.outputs.contenu }}
+      cible: ${{ steps.nature.outputs.cible }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -83,9 +88,24 @@ jobs:
           fi
           bash scripts/garde-migrations-horodatage.sh
 
+      # L'étiquette `ci-complete` d'une PR force la suite de tests entière. Lue par
+      # l'API et non dans l'événement : « Re-run all jobs » voit une étiquette posée
+      # après coup. Lecture en échec : dans le doute, suite entière.
       - name: Nature du changement
         id: nature
-        run: bash scripts/ci-nature-changement.sh >> "$GITHUB_OUTPUT" || echo "contenu=false" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if [ -n "$PR" ]; then
+            if etiquettes="$(gh api "repos/${{ github.repository }}/issues/$PR/labels" --jq '.[].name')"; then
+              if grep -qx 'ci-complete' <<<"$etiquettes"; then export CI_COMPLETE=true; fi
+            else
+              echo "::warning::Étiquettes de la PR illisibles : suite de tests entière."
+              export CI_COMPLETE=true
+            fi
+          fi
+          bash scripts/ci-nature-changement.sh >> "$GITHUB_OUTPUT" || { echo "contenu=false"; echo "cible=false"; } >> "$GITHUB_OUTPUT"
 
       - name: CI allégée ? (push de main hors commit de version)
         id: allegee
@@ -431,6 +451,9 @@ jobs:
   # PR de contenu : les 4 jobs restent (checks exigés par la protection de main),
   # mais le shard 1 ne lance que les tests qui lisent scripts/questions
   # (scripts/ci-tests-contenu.sh) et les shards 2-4 s'arrêtent tout de suite.
+  # PR de code ciblée (`cible`, scripts/ci-nature-changement.sh) : chaque shard demande à
+  # scripts/ci-tests-lies.ts les tests liés aux fichiers changés. 200 au plus : le shard 1
+  # les lance, les autres s'arrêtent ; au-delà, ou si le script échoue : suite entière.
   test-server:
     name: Server Tests (shard ${{ matrix.shard }}/4)
     needs: version
@@ -443,8 +466,9 @@ jobs:
         shard: [1, 2, 3, 4]
 
     env:
-      # « complet », « contenu » (shard 1 d'une PR de contenu) ou « rien » (shards 2-4).
-      PORTEE: ${{ needs.version.outputs.contenu != 'true' && 'complet' || (matrix.shard == 1 && 'contenu' || 'rien') }}
+      # « complet », « cible » (PR de code ciblée), « contenu » (shard 1 d'une PR de
+      # contenu) ou « rien » (shards 2-4 d'une PR de contenu).
+      PORTEE: ${{ needs.version.outputs.contenu == 'true' && (matrix.shard == 1 && 'contenu' || 'rien') || (needs.version.outputs.cible == 'true' && 'cible' || 'complet') }}
 
     steps:
       - name: Portée
@@ -453,6 +477,9 @@ jobs:
       - name: Checkout code
         if: env.PORTEE != 'rien'
         uses: actions/checkout@v7
+        with:
+          # 2 : le commit de merge et sa base, pour `git diff HEAD^1 HEAD` (tests liés).
+          fetch-depth: 2
 
       - name: Setup pnpm
         if: env.PORTEE != 'rien'
@@ -477,6 +504,10 @@ jobs:
         if: env.PORTEE == 'complet'
         run: pnpm exec vitest run --project server --shard=${{ matrix.shard }}/4
 
+      - name: Run server tests (PR de code, tests liés aux fichiers changés)
+        if: env.PORTEE == 'cible'
+        run: bash scripts/ci-lancer-tests-cibles.sh server ${{ matrix.shard }} 4
+
       - name: Run server tests (PR de contenu, tests qui lisent scripts/questions)
         if: env.PORTEE == 'contenu'
         run: |
@@ -494,6 +525,7 @@ jobs:
   # les porte.
   # PR de contenu : sautés. Le projet `client` ne prend que src/**/*.svelte.test.*,
   # et aucun ne lit scripts/questions ni docs/ : rien ne peut changer leur verdict.
+  # PR de code ciblée : comme les tests serveur (scripts/ci-lancer-tests-cibles.sh).
   test-client:
     name: Client Tests (browser, shard ${{ matrix.shard }}/2)
     needs: version
@@ -518,6 +550,14 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+        with:
+          # 2 : le commit de merge et sa base, pour `git diff HEAD^1 HEAD` (tests liés).
+          fetch-depth: 2
+
+      # Dans un conteneur, le dépôt appartient à un autre utilisateur que celui du job :
+      # sans cela, le `git diff` des tests liés est refusé (« dubious ownership »).
+      - name: Dépôt sûr pour git
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
@@ -561,7 +601,13 @@ jobs:
           # le seuil est relu après). Mesuré le 2026-11-08 : 0 plantage sur 40 jobs,
           # ~+50 s par job. Détail : docs/archive/ci-navigateur-plante-progress.md (§ 1 quater).
           VITEST_CHROMIUM_GC_DISK_THRESHOLD_GB: '100000'
-        run: pnpm exec vitest run --project client --shard=${{ matrix.shard }}/2
+          CIBLE: ${{ needs.version.outputs.cible }}
+        run: |
+          if [ "$CIBLE" = true ]; then
+            bash scripts/ci-lancer-tests-cibles.sh client ${{ matrix.shard }} 2
+          else
+            pnpm exec vitest run --project client --shard=${{ matrix.shard }}/2
+          fi
 
   # Security gate for production dependencies (incl. transitive vulns Dependabot
   # can't auto-PR for pnpm — those need `pnpm.overrides`). Tuned to avoid locking

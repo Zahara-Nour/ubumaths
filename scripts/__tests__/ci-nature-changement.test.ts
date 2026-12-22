@@ -6,6 +6,10 @@
  * merge) qui ne change que des modèles de questions JSON, de la doc ou des `.md` hors
  * `src/`, `static/`, `data/`. Dans tous les autres cas : `contenu=false` (CI complète).
  *
+ * Il dit aussi `cible=true` pour une PR de code dont tous les fichiers sont suivis par les
+ * imports (code sous `src/` ou `scripts/`, doc à côté) : les tests se réduisent alors à ceux
+ * liés aux fichiers changés (scripts/ci-tests-lies.ts). Dans le doute : `cible=false`.
+ *
  * Dépôt jetable : git ne tourne jamais hors du dossier temporaire.
  */
 
@@ -60,7 +64,24 @@ function pr(...fichiers: string[]): void {
 function verdict(extra: NodeJS.ProcessEnv = {}): string {
 	const r = spawnSync('bash', [SCRIPT], { cwd: racine, env: env(extra), encoding: 'utf8' });
 	expect(r.status).toBe(0);
-	return r.stdout.trim();
+	return r.stdout.trim().split('\n')[0];
+}
+
+/** La deuxième ligne de la sortie : `cible=true` ou `cible=false`. */
+function cible(extra: NodeJS.ProcessEnv = {}): string {
+	const r = spawnSync('bash', [SCRIPT], { cwd: racine, env: env(extra), encoding: 'utf8' });
+	expect(r.status).toBe(0);
+	const lignes = r.stdout.trim().split('\n');
+	expect(lignes).toHaveLength(2);
+	return lignes[1];
+}
+
+function depotNeuf(): void {
+	rmSync(racine, { recursive: true, force: true });
+	mkdirSync(racine);
+	git('init', '-q', '-b', 'main');
+	ecrire('src/app.ts');
+	git('commit', '-q', '-m', 'init');
 }
 
 beforeEach(() => {
@@ -111,5 +132,66 @@ describe('ci-nature-changement', () => {
 		ecrire('docs/b.md');
 		git('commit', '-q', '-m', 'commit simple');
 		expect(verdict()).toBe('contenu=false');
+	});
+
+	it('code suivi par les imports, avec ou sans doc : tests ciblés', () => {
+		pr(
+			'src/lib/utils/a.ts',
+			'src/lib/components/B.svelte',
+			'src/lib/stores/c.svelte.ts',
+			'scripts/outil.ts',
+			'scripts/outil.mjs',
+			'src/lib/utils/__tests__/a.test.ts',
+			'docs/wip/x-progress.md',
+			'README.md'
+		);
+		expect(verdict()).toBe('contenu=false');
+		expect(cible()).toBe('cible=true');
+	});
+
+	it('un fichier que les imports ne suivent pas : suite entière', () => {
+		for (const f of [
+			'scripts/questions/lot/01.json',
+			'src/lib/data/table.json',
+			'src/app.css',
+			'src/app.d.ts',
+			'src/lib/server/shtam/articles/a.md',
+			'data/corrections/a.md',
+			'static/logo.svg',
+			'tests/fixtures/a.json',
+			'tests/integration/a.test.ts',
+			'package.json',
+			'pnpm-lock.yaml',
+			'vite.config.ts',
+			'.github/workflows/quality.yml',
+			'supabase/migrations/20261101220001_x.sql',
+			'scripts/ci-nature-changement.sh'
+		]) {
+			depotNeuf();
+			pr('src/lib/utils/a.ts', f);
+			expect(cible(), f).toBe('cible=false');
+		}
+		// 15 dépôts jetables à la suite : au-delà des 5 s par défaut sur un runner chargé.
+	}, 60_000);
+
+	it('PR de contenu : pas de ciblage (la portée « contenu » s’applique)', () => {
+		pr('scripts/questions/lot/01.json', 'docs/a.md');
+		expect(verdict()).toBe('contenu=true');
+		expect(cible()).toBe('cible=false');
+	});
+
+	it('étiquette ci-complete : suite entière', () => {
+		pr('src/lib/utils/a.ts');
+		expect(cible()).toBe('cible=true');
+		expect(cible({ CI_COMPLETE: 'true' })).toBe('cible=false');
+	});
+
+	it('hors PR ou sans commit de merge : suite entière', () => {
+		pr('src/lib/utils/a.ts');
+		expect(cible({ GITHUB_EVENT_NAME: 'push' })).toBe('cible=false');
+		expect(cible({ GITHUB_EVENT_NAME: 'workflow_dispatch' })).toBe('cible=false');
+		ecrire('src/lib/utils/b.ts');
+		git('commit', '-q', '-m', 'commit simple');
+		expect(cible()).toBe('cible=false');
 	});
 });
