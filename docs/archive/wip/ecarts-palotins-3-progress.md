@@ -1,20 +1,19 @@
 ---
 title: Lot d'écarts palotins-3
 date: 2026-12-22
-status: en cours
+status: fini (#4436, 2026-12-22)
 ---
 
 # Lot d'écarts `palotins-3`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22, correction écrite, PR à ouvrir ou en CI._
-
-- **État** : E122 corrigé sur la branche. Au téléphone et sur écran tactile, l'écusson est dans la ligne « Quitter » des séances (Saisie, Flash-cards, Contrôle blanc, Course, révisions). Doc à jour.
-- **Prochaine action** : CI verte → `pnpm pr:merger <n>`, puis barrer E122 au registre et retirer le lot de `ecarts-lots.md`.
-- **En attente de David** : la mise en prod (`pnpm deploy:prod`), sur sa demande seulement. Le défaut est en prod depuis 0.167.0.
-- **Pièges** : une nouvelle forme de séance doit poser `<PalotinSeanceBadge />` à côté de « Quitter », sinon pas d'écusson au téléphone. WebKit interdit de jour : #2720 rejoué sous Chrome au format téléphone, la nuit le rejouera sur iphone.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-palotins-3` · `fix/ecarts-palotins-3`.
+- **État** : lot fini, #4436 mergé le 2026-12-22 ; E122 barré au registre.
+- **Prochaine action** : aucune.
+- **En attente de David** : la mise en prod (`pnpm deploy:prod`, sur sa demande) ; le défaut est en prod depuis 0.167.0.
+- **Pièges** : E123 relevé à côté (bouton « Signaler un problème » sur « Voir la correction » en
+  révision), au registre, à ranger. L'en-tête de la révision par chapitre n'a pas été vu à l'écran.
+- **Worktree / branche** : retirés.
 
 ## Écart
 
