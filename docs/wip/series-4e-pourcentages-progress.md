@@ -2,15 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : 16 brouillons rangés en prod, relecture en attente._
+_Mis à jour le 2026-12-22 : « Ana et Léo » corrigé, PR de correction ouverte._
 
-- **État** : 16 brouillons rangés et tagués en prod (vérifié) ; `4f599434` complété en prod · **Prochaine action** :
-  après la relecture, corrections s'il y en a, puis publication par David (`publier-lot.ts`, lot
+- **État** : 16 brouillons rangés et tagués en prod ; `4f599434` complété en prod ; P1 v0 (Ana et Léo) corrigée dans le
+  générateur et le JSON, PR `fix/series-4e-pourcentages-relecture` · **Prochaine action** : PR verte → merge → mise à
+  jour du brouillon en prod par David → relecture → publication (`publier-lot.ts`, lot
   `scripts/questions/4e-series-pourcentages`) ; ensuite fichier des séries dans un worktree neuf
   (`series-4e-pourcentages-fichier`, sur le modèle de `questions/series-4e-ratios-fichier.py`) · **En attente de
-  David** : relire les 16 brouillons, `/dev/modeles?noeud=4&statut=draft` (ce sont les seuls brouillons de 4e) ·
-  **Pièges** : une correction se fait dans le générateur (qui garde les ids), puis `create-questions --publier
---mettre-a-jour` ; jamais un titre changé · **Worktree** : aucun.
+  David** : après le merge, depuis le dépôt principal, `pnpm tsx scripts/create-questions.ts --dir
+scripts/questions/4e-series-pourcentages --publier --mettre-a-jour` (1 modèle change) ; puis relire
+  `/dev/modeles?noeud=4&statut=draft` (seuls brouillons de 4e) · **Pièges** : une correction se fait dans le
+  générateur (qui garde les ids) ; jamais un titre changé · **Worktree** :
+  `../ubumaths-wt-series-4e-pourcentages-relecture` (retiré au merge).
 
 ---
 
@@ -166,3 +169,7 @@ David) :
   migration de rangement est la seule en attente.
 - 2026-12-22 : `db:migrate` par David ; rangement des 16 brouillons vérifié en prod (11 sur « calculs de
   pourcentages », 5 sur « variations en pourcentage », un point chacun). Relecture demandée.
+- 2026-12-22 : P1 v0 « Ana et Léo » : réponse tirée (Ana, Léo, autant) au lieu de toujours « autant » (« oui » de
+  David à la recommandation) ; la somme de Léo vaut a − 10, a + 10 ou a. Salaire de 1 400 à 1 900 € gardé. M1, C4, M2,
+  A3, P2 et P1 v0 regardés à l'écran, toutes leurs variations : rendu bon. Une capture de P2 v0 sans ses nombres (prise
+  avant le rendu des formules) : quatre reprises correctes, sous Safari et Chrome.

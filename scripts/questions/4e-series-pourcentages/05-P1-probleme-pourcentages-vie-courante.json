@@ -5,7 +5,7 @@
 		"point": "4-056"
 	},
 	"title": "Problème : des pourcentages de la vie courante",
-	"description": "Comparer 30 % de 60 € et 60 % de 30 € ; ce qui reste d'un forfait internet ; les matières grasses d'un lait",
+	"description": "Comparer deux dépenses, comme 30 % de 60 € et 60 % de 30 € ; ce qui reste d'un forfait internet ; les matières grasses d'un lait",
 	"grades": ["4"],
 	"level": 1,
 	"delay": 60,
@@ -14,27 +14,35 @@
 	"shared": {},
 	"variations": [
 		{
-			"statement": "Ana dépense ${{a}}~\\%$ de ses ${{b}}~\\unit{€}$. Léo dépense ${{b}}~\\%$ de ses ${{a}}~\\unit{€}$.\n\nCelui qui dépense le plus est…\n\n```choix\nmelanger: non\n- Ana\n- Léo\n- ni Ana ni Léo : ils dépensent autant\n```",
+			"statement": "Ana dépense ${{a}}~\\%$ de ses ${{b}}~\\unit{€}$. Léo dépense ${{b}}~\\%$ de ses ${{c}}~\\unit{€}$.\n\nCelui qui dépense le plus est…\n\n```choix\nmelanger: non\n- Ana\n- Léo\n- ni Ana ni Léo : ils dépensent autant\n```",
 			"variables": [
+				{
+					"name": "k",
+					"expression": "0..2"
+				},
 				{
 					"name": "a",
 					"expression": "20|30|40"
 				},
 				{
 					"name": "b",
-					"expression": "50|60|80"
+					"expression": "60|70|80"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a+10*(2-k)*(3*k-1)/2"
 				}
 			],
 			"conditions": [],
 			"blanks": [
 				{
-					"expectedAnswer": "2"
+					"expectedAnswer": "{{k}}"
 				}
 			],
 			"correction": {
 				"steps": [
-					"Ana : $\\dfrac{ {{a}} }{100} \\times {{b}} = {{eval:a*b/100;d}}~\\unit{€}$. Léo : $\\dfrac{ {{b}} }{100} \\times {{a}} = {{eval:a*b/100;d}}~\\unit{€}$.",
-					"Ils dépensent autant : ${{a}}~\\%$ de ${{b}}$ et ${{b}}~\\%$ de ${{a}}$ sont le même produit, divisé par $100$. Léo a le plus grand taux, mais Ana a la plus grande somme."
+					"Ana : $\\dfrac{ {{a}} }{100} \\times {{b}} = {{eval:a*b/100;d}}~\\unit{€}$. Léo : $\\dfrac{ {{b}} }{100} \\times {{c}} = {{eval:b*c/100;d}}~\\unit{€}$.",
+					"{{if:k==0|Ana dépense le plus, même si le taux de Léo est plus grand.|}}{{if:k==1|Léo dépense le plus, même si Ana a la plus grande somme.|}}{{if:k==2|Ils dépensent autant : ${{a}}~\\%$ de ${{b}}$ et ${{b}}~\\%$ de ${{a}}$ sont égaux.|}}"
 				]
 			},
 			"hint": "Calcule la dépense de chacun, en euros."
@@ -124,9 +132,88 @@
 	],
 	"testSpecs": [
 		{
-			"description": "autant",
+			"description": "Ana (18 € et 12 €)",
 			"variationIndex": 0,
 			"variables": {
+				"k": "0",
+				"a": "30",
+				"b": "60"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Léo",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"a": "30",
+				"b": "60"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : autant",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"a": "30",
+				"b": "60"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Léo (18 € et 24 €)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"a": "30",
+				"b": "60"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Ana",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"a": "30",
+				"b": "60"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : autant",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"a": "30",
+				"b": "60"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "autant (18 € et 18 €)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
 				"a": "30",
 				"b": "60"
 			},
@@ -139,6 +226,7 @@
 			"description": "Erreur : Ana",
 			"variationIndex": 0,
 			"variables": {
+				"k": "2",
 				"a": "30",
 				"b": "60"
 			},
@@ -151,6 +239,7 @@
 			"description": "Erreur : Léo",
 			"variationIndex": 0,
 			"variables": {
+				"k": "2",
 				"a": "30",
 				"b": "60"
 			},
