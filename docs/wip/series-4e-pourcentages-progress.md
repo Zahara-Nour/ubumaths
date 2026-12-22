@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : découpage et composition proposés._
+_Mis à jour le 2026-12-22 : composition validée, phase 0 du lot proposée._
 
-- **État** : inventaire fait, découpage et composition proposés sur une page à cocher (17 séries, 86 questions et
-  5 cartes, 16 modèles à écrire) · **Prochaine action** : après le « oui » de David, phase 0 du lot (16 neufs +
-  erreurs prévues de `4f599434` v0, v2) · **En attente de David** : validation de la composition (4 questions) ·
-  **Pièges** : Cours et Méthode du coefficient multiplicateur de 3e existent (`e15a2da1`, `2338ae38`, `ea1ada2e`) :
-  titres neufs distincts · **Worktree** : aucun (journal sur `main`).
+- **État** : composition validée (« je valide », 4 recommandations comprises) ; phase 0 du lot proposée (16 neufs +
+  erreurs prévues de `4f599434` v0, v2) · **Prochaine action** : après le « oui » de David, worktree
+  `series-4e-pourcentages`, générateur `questions/series-4e-pourcentages.py` · **En attente de David** : validation
+  de la phase 0 · **Pièges** : Cours et Méthode du coefficient multiplicateur de 3e existent (`e15a2da1`,
+  `2338ae38`, `ea1ada2e`) : titres neufs distincts (vérifiés libres) · **Worktree** : aucun (journal sur `main`).
 
 ---
 
@@ -72,7 +72,78 @@ Page unique : https://claude.ai/artifact/Nr7w3TtUqPfhiWSZYA2Fys
 4. Cours et Méthodes du coefficient multiplicateur écrits pour la 4e (C5, C6, M3, M4) plutôt que ceux de 3e ?
    Recommandation : oui.
 
+### Réponse de David (2026-12-22)
+
+« je valide » : découpage et composition validés tels que proposés sur la page, recommandations comprises (**1.** deux
+parties, deux groupes et un bilan chacune ; **2.** Préparation de 5e, `niveauxPreparation: ["5"]` ; **3.** erreurs
+prévues de `4f599434` v0 et v2 dans le lot ; **4.** Cours et Méthodes du coefficient multiplicateur écrits pour la 4e).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-22)
+
+16 modèles neufs, en brouillon, `grades: ['4']`, un point de 4e par modèle, rangés sur le nœud de leur point (lu en
+base) : 4-056 → « calculs de pourcentages » `a013145c` ; 4-057, 4-080, 4-058 → « variations en pourcentage »
+`4eb20dcf`. Titres libres en prod (vérifiés). Question d'accès : personne ne lit rien de neuf (brouillons, visibles
+des seuls admin et prof).
+
+Formes : **Cours** = 3 cartes (`courseCard`, chacune un modèle à part, non évaluable) et 3 vrai/faux, `intent:
+"course"` ; **Méthodes** = choix **simple** ou étapes à ranger, sans calcul, `intent: "method"`. Énoncés : phrases à
+trou ; consigne commune seulement quand l'énoncé n'est qu'une formule (`Calcule.`) ; `$$…$$` seulement en fin de
+phrase ; pourcentages écrits `t~\%`, unités en `\unit{}` ; nombres de moins de 10 000 et décimaux courts. Les cases
+choix, vrai/faux et ranger n'ont pas d'erreur prévue (le piège de chaque option va dans la correction) ; chaque case
+numérique en a trois, vérifiées sur tous les tirages (aucune égale à la bonne réponse ni à une autre erreur de la
+case ; sinon gardée par un `{{if}}` qui la remplace par une autre vraie erreur).
+
+| Id  | Titre                                                         | Point | Variations                                                                                                                           |
+| --- | ------------------------------------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| C1  | Cours : un pourcentage en écriture décimale                   | 4-056 | carte : t % = t/100 = 0,t ; 4,5 % = 0,045 ; 150 % = 1,5 ; t % de N = 0,t × N ; raccourcis 100, 50, 25, 10, 1 % ; t % de N = N % de t |
+| C2  | Cours : vrai ou faux sur l'écriture décimale d'un pourcentage | 4-056 | 4 : 35 % de N = 0,35 × N (vrai) ; 5 % = 0,5 (faux) ; 150 % de 40 = 60 (vrai) ; 20 % de 50 = 50 % de 20 (vrai) ; valeurs tirées       |
+| M1  | Méthode : le raccourci ou le décimal pour t %                 | 4-056 | 3, choix : 25 % de N → ÷ 4 ; 4,5 % de N → × 0,045 ; 75 % de N → le quart, puis × 3                                                   |
+| A1  | Pourcentages à virgule, au-delà de 100 % et de tête           | 4-056 | 3 : t % de N (t = 2,5 ; 12,5 ; 4,5 ; 0,5) ; t % de N (t = 120, 150, 200, 250) ; a % de c (a = 100, 50, 25, 10, 1, automatisme)       |
+| P1  | Problème : des pourcentages de la vie courante                | 4-056 | 3 : Ana 30 % de 60 €, Léo 60 % de 30 € (choix : Ana, Léo, autant) ; Go restants d'un forfait ; matières grasses d'un lait à 3,5 %    |
+| C3  | Cours : retrouver un taux ou une quantité de départ           | 4-056 | carte : taux = part ÷ total, en % ; t % valent v → 1 % vaut v ÷ t, le nombre vaut v ÷ t × 100 ; 30 = 3/100 × 1 000                   |
+| C4  | Cours : vrai ou faux sur le taux et la quantité de départ     | 4-056 | 4 : 15 sur 60 = 15 % (faux) ; 10 % valent 7 → 70 (vrai) ; 30 = 3/100 × 1 000 (vrai) ; 20 % valent 8 → 8 × 20 (faux)                  |
+| M2  | Méthode : quel calcul pour le taux ou la quantité de départ ? | 4-056 | 3, choix : part et total → p ÷ N en % ; t % valent v → v ÷ t × 100 ; 7 élèves sur 25 → 7 ÷ 25 d'abord                                |
+| A2  | Quel pourcentage d'une quantité ?                             | 4-056 | 2 : p est quel % de N ? ; c = ?/100 × N (automatisme)                                                                                |
+| A3  | Retrouver une quantité dont on connaît un pourcentage         | 4-056 | 2 : t % d'un nombre valent v (t = 4, 15, 35, 40, 60, 75) ; n élèves, soit t % de la classe : effectif                                |
+| P2  | Problème : retrouver un prix, un taux ou une capacité         | 4-056 | 3 : réduction de r €, soit t % du prix : prix avant ; sondage p sur N : taux ; réservoir à t % contient v L : capacité               |
+| C5  | Cours : le coefficient multiplicateur                         | 4-058 | carte : arrivée ÷ départ ; + t % → × (1 + t/100) ; − t % → × (1 − t/100) ; > 1 hausse, < 1 baisse ; × 1,07 → + 7 %, × 0,65 → − 35 %  |
+| C6  | Cours : vrai ou faux sur le coefficient multiplicateur        | 4-058 | 4 : + 20 % = × 1,2 (vrai) ; − 30 % = × 0,3 (faux) ; × 0,95 = − 5 % (vrai) ; de 50 € à 60 €, coefficient 10 (faux) ; valeurs tirées   |
+| M3  | Méthode : du taux au coefficient et du coefficient au taux    | 4-057 | 3, choix : hausse de t % → 1 + t/100 ; hausse ou baisse → comparer k à 1 ; × 0,k → 1 − 0,k, en %                                     |
+| M4  | Méthode : calculer une évolution avec le coefficient          | 4-080 | 2 : étapes à ranger d'une baisse de t % sur P ; choix : de a € à b €, le premier calcul → b ÷ a                                      |
+| P3  | Problème : TVA, population, soldes et salaire                 | 4-057 | 4 : prix TTC (TVA 20 %) ; village + 2,5 % ; pull, − 20 % ou − 15 € (choix : A, B, autant) ; salaire + 3 %                            |
+
+Pièges des options : ceux de la composition (`questions/series-4e-pourcentages-composition.py`).
+
+**Erreurs prévues des modèles neufs** (cases numériques) :
+
+| Modèle | Case                                 | Erreurs prévues                                                                    |
+| ------ | ------------------------------------ | ---------------------------------------------------------------------------------- |
+| A1     | v0 t % de N, t décimal (t × N ÷ 100) | t × N ÷ 10, virgule mal placée (4,5 % lu 0,45) ; t × N, sans ÷ 100 ; N − t         |
+| A1     | v1 t % de N, t > 100 (t × N ÷ 100)   | (t − 100) × N ÷ 100, l'excédent seul ; t × N ; N + t                               |
+| A1     | v2 a % de c (a × c ÷ 100)            | c × a ; c − a ; mauvais raccourci (÷ 10 pour 1 %, ÷ 100 pour 10 %, ÷ 4 pour 50 %…) |
+| P1     | v1 Go restants (g × (100 − t) ÷ 100) | g × t ÷ 100, la part utilisée ; g − t ; g × (100 − t), sans ÷ 100                  |
+| P1     | v2 matières grasses (3,5 × m ÷ 100)  | 0,35 × m ; 3,5 × m ; m − 3,5                                                       |
+| A2     | v0 p est quel % de N (100 p ÷ N)     | 100 N ÷ p, quotient inversé ; p ÷ N, sans × 100 ; p recopié                        |
+| A2     | v1 c = ?/100 × N (100 c ÷ N)         | 100 N ÷ c ; c ÷ N ; c × 100                                                        |
+| A3     | v0 t % valent v (100 v ÷ t)          | v × t ÷ 100 ; v × t ; v × 100                                                      |
+| A3     | v1 effectif (100 n ÷ t)              | n × t ÷ 100 ; n × t ; n × 100                                                      |
+| P2     | v0 prix avant (100 r ÷ t)            | r × t ÷ 100 ; r + t ; 100 r ÷ t − r, le prix payé                                  |
+| P2     | v1 taux du sondage (100 p ÷ N)       | 100 N ÷ p ; p ÷ N ; p                                                              |
+| P2     | v2 capacité (100 v ÷ t)              | v × t ÷ 100 ; v × t ; v × (100 − t) ÷ t, ce qui manque                             |
+| P3     | v0 prix TTC (1,2 x)                  | 0,2 x, la TVA seule ; x + 20 ; 0,8 x                                               |
+| P3     | v1 population (1,025 n)              | 1,25 n ; n + 2,5 ; 0,025 n, l'augmentation seule                                   |
+| P3     | v3 salaire (1,03 s)                  | 1,3 s ; s + 3 ; 0,03 s, l'augmentation seule                                       |
+
+**Erreurs prévues du publié de 4e** (`export-question-templates.ts`, puis `update-published-questions.ts` par
+David) :
+
+| Modèle                            | Var. | Erreurs prévues             |
+| --------------------------------- | ---- | --------------------------- |
+| `4f599434` 1 % de c               | v0   | c ÷ 10 ; c ÷ 1 000 ; c − 1  |
+| `4f599434` t % d'un nombre font v | v2   | v × t ÷ 100 ; v × t ; v ÷ t |
+
 ## Journal
 
 - 2026-12-22 : chapitre retrouvé (4 points, 0 classe liée), inventaire, découpage et composition proposés (page à
   cocher). Journal d'année : chapitre 13 en cours.
+- 2026-12-22 : composition validée par David (« je valide »), recommandations comprises. Phase 0 du lot proposée.
