@@ -1479,7 +1479,9 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    « Construite en 5 gestes, on peut en 4. » (`tooManyGesturesFeedback`, seul message d'un verdict juste ;
    le budget n'est pas montré avant). Au juge, `judgeConstruction` enveloppe `judgeFigure` : les points
    cachés ne sont pas un départ (`startingPoints`), une droite posée comme à l'équerre n'est pas
-   construite (`noSquare`). La solution de l'auteur (`tracer:`) est calculée par `resolveEpure`
+   construite (`noSquare`) ; pour une perpendiculaire ou une parallèle, un compas piqué en un point
+   construit et ouvert au hasard construit ses croisements avec les traits droits construits
+   (`freeOpening`, David, 2026-12-22), sauf sur la droite cherchée. La solution de l'auteur (`tracer:`) est calculée par `resolveEpure`
    (`positions-setup.ts`, `FigureShapes.epure`) ; `assertConstructionChecks` la fait juger à chaque
    tirage, croisements dans la fenêtre compris (`assertEpure`), et la correction la dessine, écran et PDF
    (`CorrectionStep.epure`). Écartée des jeux de classe (`construction.epure` de la case).

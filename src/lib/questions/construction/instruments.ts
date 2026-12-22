@@ -559,10 +559,13 @@ export function angleSideVertex(
 function sameRadiusCrossings(
 	objects: readonly DrawnObject[],
 	built: ReadonlySet<number>,
-	isBuilt: (p: Position) => boolean
+	isBuilt: (p: Position) => boolean,
+	/** Ouverture libre : un cercle construit de même rayon qu'un cercle à l'œil compte aussi */
+	withBuilt = false
 ): Position[] {
 	const circles = objects.flatMap((object, index) => {
-		if (built.has(index) || (object.kind !== 'cercle' && object.kind !== 'report')) return [];
+		if (built.has(index) && !withBuilt) return [];
+		if (object.kind !== 'cercle' && object.kind !== 'report') return [];
 		const trait = traitOf(object);
 		if (!trait || isStraight(trait) || !isBuilt(trait.center)) return [];
 		return [trait];
@@ -615,6 +618,14 @@ export interface ConstructionOptions {
 	 * (`perpendicularThrough`) n'est pas construite
 	 */
 	noSquare?: boolean;
+	/**
+	 * Épure, perpendiculaire ou parallèle par un point (D4 de David, 2026-12-22) : un
+	 * cercle à l'œil centré sur un point construit construit ses croisements avec TOUT
+	 * trait droit construit (piqué en A, ouvert au hasard, il coupe (d) en U et V), sans
+	 * devenir un trait. `isTarget` : les points de la droite cherchée, jamais construits
+	 * ainsi (un pied posé à l'œil, pile à sa place, passerait pour construit)
+	 */
+	freeOpening?: { isTarget: (p: Position) => boolean };
 }
 
 export function constructionOf(
@@ -649,7 +660,7 @@ export function constructionOf(
 			crossings = intersectionsOf(traits);
 			grew = true;
 		});
-		for (const p of sameRadiusCrossings(objects, built, isBuilt)) {
+		for (const p of sameRadiusCrossings(objects, built, isBuilt, !!options.freeOpening)) {
 			if (isBuilt(p)) continue;
 			paired.push(p);
 			grew = true;
@@ -661,8 +672,8 @@ export function constructionOf(
 				grew = true;
 			}
 		}
-		if (!options.arcsOnSides) continue;
-		for (const arc of arcsOnSides(objects, built, isBuilt, traits)) {
+		if (!options.arcsOnSides && !options.freeOpening) continue;
+		for (const arc of arcsOnSides(objects, built, isBuilt, traits, options.freeOpening)) {
 			eyeballed.push(arc);
 			for (const p of arc.points) {
 				if (isBuilt(p)) continue;
@@ -756,20 +767,26 @@ function sameCircle(
 /**
  * Exception 4 (lot 9, § 25) : chaque cercle (compas ou report) non construit,
  * centré sur un point construit, et ses intersections avec les traits droits
- * construits qui passent par son centre
+ * construits qui passent par son centre ; avec `free` (épure, D4), tous les traits droits
+ * construits, sauf aux points de la droite cherchée
  */
 function arcsOnSides(
 	objects: readonly DrawnObject[],
 	built: ReadonlySet<number>,
 	isBuilt: (p: Position) => boolean,
-	traits: readonly Trait[]
+	traits: readonly Trait[],
+	free?: ConstructionOptions['freeOpening']
 ): EyeballedArc[] {
 	return objects.flatMap((object, index) => {
 		if (built.has(index) || (object.kind !== 'cercle' && object.kind !== 'report')) return [];
 		const circle = traitOf(object);
 		if (!circle || isStraight(circle) || !isBuilt(circle.center)) return [];
-		const sides = traits.filter((t) => isStraight(t) && isOnSomeTrait(circle.center, [t]));
-		const points = sides.flatMap((side) => intersectTraits(side, circle));
+		const sides = traits.filter(
+			(t) => isStraight(t) && (free !== undefined || isOnSomeTrait(circle.center, [t]))
+		);
+		const points = sides
+			.flatMap((side) => intersectTraits(side, circle))
+			.filter((p) => !free?.isTarget(p));
 		return points.length > 0 ? [{ circle, points }] : [];
 	});
 }

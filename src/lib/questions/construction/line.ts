@@ -567,6 +567,10 @@ export function judgeLines(
 		(withRuler && (o.kind === 'regle' || o.kind === 'point'));
 	if (!objects.every(allowed)) return { status: 'incorrect' };
 	const figureTraits = shapes?.traits ?? [];
+	// Épure (D4) : perpendiculaire ou parallèle, compas ouvert au hasard
+	const freeTargets = shapes?.epure
+		? checks.filter((c) => throughLineOf(c.expression)).map((c) => expectedOf(c, expected))
+		: [];
 	// Papier uni : droite construite de proche en proche (décision de David, 2026-11-03, § 14) ;
 	// l'exception 4 (§ 25) pour la bissectrice seulement
 	const construction =
@@ -574,6 +578,9 @@ export function judgeLines(
 			? constructionOf(objects, basePointsOf(points, shapes.segments), figureTraits, {
 					arcsOnSides: withBissectrice,
 					noSquare: shapes.epure !== undefined,
+					...(freeTargets.length > 0 && {
+						freeOpening: { isTarget: (p: Position) => freeTargets.some((t) => isOnLine(p, t)) }
+					}),
 					...(withRuler && { rulerLength: rulerLengthOf(shapes.window) })
 				})
 			: null;

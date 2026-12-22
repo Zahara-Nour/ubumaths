@@ -321,6 +321,75 @@ describe('épure : ce qui ne sert pas de départ', () => {
 	});
 });
 
+describe('épure : compas ouvert au hasard (D4 de David)', () => {
+	const K = { x: 1, y: 4 };
+	const L = { x: 8, y: 4 };
+	const D = droite(K, L);
+	const body = (a: P) => [
+		'K = point(1, 4)',
+		'L = point(8, 4)',
+		'd = droite(K, L)',
+		`A = point(${a.x}, ${a.y})`
+	];
+	const tracer = ['x = cercle(A, passant=K)'];
+	const perpendiculaire = (a: P) => epure({ ...PERPENDICULAIRE, body: body(a), tracer });
+	const parallele = (a: P) => epure({ ...PARALLELE, header: [], body: body(a), tracer });
+	/** Cercle de centre `c`, de rayon `r` pris à l'œil */
+	const ouvert = (c: P, r: number) => cercle(c, { x: c.x + r * 0.6, y: c.y + r * 0.8 });
+	const autre = (points: P[], from: P) =>
+		points.reduce((p, q) =>
+			Math.hypot(p.x - from.x, p.y - from.y) > Math.hypot(q.x - from.x, q.y - from.y) ? p : q
+		);
+
+	it.each([
+		['A hors de (d)', { x: 3, y: 6 }],
+		['A sur (d)', { x: 4, y: 4 }]
+	])('perpendiculaire de l’école, %s', (_, a) => {
+		const arc = ouvert(a, 2.7);
+		const [U, V] = cross(D, arc);
+		const [u, v] = [ouvert(U, 3.1), ouvert(V, 3.1)];
+		const p = autre(cross(u, v), a);
+		expect(judge(perpendiculaire(a), [arc, u, v, droite(a, p)]).status).toBe('correct');
+		// De U à V : les cercles passent par des points devenus construits
+		const [u2, v2] = [cercle(U, V), cercle(V, U)];
+		const q = autre(cross(u2, v2), a);
+		expect(judge(perpendiculaire(a), [arc, u2, v2, droite(a, q)]).status).toBe('correct');
+	});
+
+	it('parallèle par le losange, en commençant par A', () => {
+		const a = { x: 3, y: 6 };
+		const arc = ouvert(a, 2.7);
+		const U = cross(D, arc)[1];
+		const second = cercle(U, a);
+		const W = cross(D, second)[1];
+		const third = cercle(W, U);
+		const fourth = autre(cross(arc, third), U);
+		expect(judge(parallele(a), [arc, second, third, droite(a, fourth)]).status).toBe('correct');
+	});
+
+	it('le pied placé à l’œil, même pile dessous, reste à l’œil', () => {
+		const a = { x: 3, y: 6 };
+		const foot = { x: 3, y: 4 };
+		for (const center of [a, K]) {
+			const verdict = judge(perpendiculaire(a), [cercle(center, foot), droite(a, foot)]);
+			expect(verdict.status).toBe('incorrect');
+		}
+	});
+
+	it('deux cercles libres qui se croisent pile sous A ne construisent rien', () => {
+		const a = { x: 3, y: 6 };
+		const under = { x: 3, y: 1 };
+		const objects = [cercle(K, under), cercle(L, under), droite(a, under)];
+		expect(judge(perpendiculaire(a), objects).status).toBe('incorrect');
+	});
+
+	it('le triangle ne l’admet pas : une longueur prise au hasard reste à l’œil', () => {
+		const C = cross(cercle(A, { x: 7.1, y: 4 }), c2)[0];
+		const objects = [cercle(A, { x: 7.1, y: 4 }), c2, segment(A, C), segment(B, C)];
+		expect(judge(epure(EQUILATERAL), objects).status).toBe('incorrect');
+	});
+});
+
 describe('épure : refusée à l’écriture', () => {
 	const refus = (change: Partial<Epure>) => errorsOf(epure({ ...MEDIATRICE, ...change }));
 
