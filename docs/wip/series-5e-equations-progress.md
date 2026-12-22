@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : PR du lot #4420 mergée, brouillons demandés._
+_Mis à jour le 2026-12-22 : brouillons créés, PR du rangement #4432 ouverte._
 
-- **État** : lot mergé (#4420) ; worktree de rangement ouvert ; simulation `create-questions` : 15 à créer ·
-  **Prochaine action** : après la création, `migration-rangement.ts --nom 5_series_equations`, PR du rangement,
-  `db:migrate` et `update-published-questions --lot equations-erreurs-5 --publier` par David, puis relecture ·
-  **En attente de David** : création des 15 brouillons en prod (commande dans le message) · **Pièges** : aucun ·
-  **Worktree** : `../ubumaths-wt-series-5e-equations-rangement` (branche `feat/series-5e-equations-rangement`).
+- **État** : 15 brouillons créés en prod par David ; migration de rangement sur la branche, PR #4432 (CI suivie par
+  `pr:merger`) · **Prochaine action** : après le merge, lire `migration list --linked`, puis donner à David
+  `db:migrate` et `update-published-questions --lot equations-erreurs-5 --publier` (depuis le dépôt principal) ;
+  relecture dans `/dev/modeles?noeud=5&statut=draft` · **En attente de David** : rien avant le merge ·
+  **Pièges** : sous-nœud « mettre en équation » archivé (voir l'écart) · **Worktree** :
+  `../ubumaths-wt-series-5e-equations-rangement` (retiré au merge).
 
 ---
 
@@ -151,9 +152,17 @@ une autre vraie erreur (`b − a` de `60274461` ne peut pas égaler `a + b` ; `c
     sur 245) ; `8ad66c77` : « dénominateurs additionnés » gardée quand b = c (35 tirages) ; `1a6ff542` : « b ÷ a » gardée
     quand le quotient est un décimal illimité (24 tirages sur 64), « a + b » quand a = b = 2.
 
+## Rangement (2026-12-22)
+
+- **Écart** : le sous-nœud « mettre en équation » (`d77439a1`) est archivé en prod depuis le 2026-10-10 ;
+  `migration-rangement.ts` l'a refusé. C7, C8, M3, P1, P2 sont rangés sur la notion « Équations : premier degré »
+  (comme les publiés `1cd9dc60` et `d4668b2d`). Les séries « Traduire un problème par une équation » et le Bilan de la
+  partie 2 prennent donc la notion « Équations : premier degré » au lieu de « mettre en équation ».
+
 ## Journal
 
 - 2026-12-21 : chapitre retrouvé, 5 points relevés, 24 modèles de 5e passés à `question:specs` ; page unique créée.
 - 2026-12-21 : découpage et composition validés (« je valide », 4 recommandations) ; phase 0 proposée.
 - 2026-12-21 : phase 0 validée (« oui ») ; lot écrit, essai local, PR #4420.
 - 2026-12-21 : PR #4420 mergée ; worktree de rangement ouvert, brouillons demandés à David.
+- 2026-12-22 : 15 brouillons créés en prod par David ; rangement (5 modèles sur la notion, sous-nœud archivé), PR #4432.
