@@ -572,6 +572,24 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : résoudre x + b = c (carte)",
+					"templateId": "da75c330-977d-460b-bb2a-61e71cc79a52",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : résoudre ax = c (carte)",
+					"templateId": "ebf5f9ed-c9f3-4eea-b436-34cf9d2d57c2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : traduire un problème par une équation (carte)",
+					"templateId": "2c9cadb9-f731-4996-b6db-e7d97cb8bb17",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Addition",
 					"templateId": "b5fb27b0-dd83-4d19-bb23-fec0f51c82bb",
 					"quantity": 2,

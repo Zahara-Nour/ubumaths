@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : rangement et erreurs des publiés en prod, relecture demandée._
+_Mis à jour le 2026-12-22 : chantier clos._
 
-- **État** : 15 brouillons rangés en prod (vérifié) ; erreurs des 6 publiés écrites (relance : « identique ») ·
-  **Prochaine action** : après « je valide », simulation `publier-lot.ts --dir scripts/questions/5e-series-equations`,
-  puis `--publier` par David ; puis fichier des séries (worktree `<sujet>-fichier`) · **En attente de David** :
-  relecture des 15 brouillons dans `/dev/modeles?noeud=5&statut=draft` · **Pièges** : sous-nœud « mettre en
-  équation » archivé (voir « Rangement ») · **Worktree** : aucun.
+- **État** : chapitre 13 de 5e fait : 15 séries (14 du bloc + 1 de Préparation), `scripts/series/chapitres/5-equations.json` ;
+  Préparation de 4e « Équations » complétée de 3 cartes · **Prochaine action** : aucune · **En attente de David** :
+  rien · **Pièges** : aucun · **Worktree** : aucun.
 
 ---
 
@@ -43,7 +41,7 @@ a73f55ba, c0c8920a, 3af94d7d.
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-21)
 
-Données : [`questions/series-5e-equations-composition.py`](questions/series-5e-equations-composition.py) (totaux par
+Données : [`questions/series-5e-equations-composition.py`](../../wip/questions/series-5e-equations-composition.py) (totaux par
 script : **14 séries typées + 1 de Préparation, 58 questions + 4 cartes** dans le bloc, Préparation 5 items, **15 modèles
 à écrire**). Page à cocher : https://claude.ai/artifact/V74ZjRC85jJUEyf8eDCW89.
 
@@ -134,8 +132,8 @@ une autre vraie erreur (`b − a` de `60274461` ne peut pas égaler `a + b` ; `c
 
 ## Lot écrit (2026-12-21)
 
-- Générateurs : `questions/series-5e-equations.py` → 15 modèles dans `scripts/questions/5e-series-equations/` ;
-  `questions/series-5e-equations-erreurs.py` → les 6 publiés exportés de la prod (`scripts/questions/5e-series-equations-publies/`)
+- Générateurs : [`questions/series-5e-equations.py`](../../wip/questions/series-5e-equations.py) → 15 modèles dans `scripts/questions/5e-series-equations/` ;
+  [`questions/series-5e-equations-erreurs.py`](../../wip/questions/series-5e-equations-erreurs.py) → les 6 publiés exportés de la prod (`scripts/questions/5e-series-equations-publies/`)
   complétés dans `scripts/questions/5e-series-equations-erreurs/` (24 specs ajoutées ; contrôle contre l'export : seuls
   `expectedErrors` et `testSpecs` changent), lot `equations-erreurs-5` dans `update-published-questions.ts`. (Noms en texte
   jusqu'au merge de #4420 : le pre-push refuse un lien vers un fichier absent de `main`.)
@@ -168,3 +166,13 @@ une autre vraie erreur (`b − a` de `60274461` ne peut pas égaler `a + b` ; `c
 - 2026-12-22 : PR #4432 mergée ; `db:migrate` et erreurs des publiés demandés à David.
 - 2026-12-22 : migration déjà poussée par le `db:migrate` d'une autre session (rangement vérifié en prod) ; erreurs des 6
   publiés écrites par David ; relecture demandée.
+- 2026-12-22 : relecture validée (« je valide ») ; publication refusée d'abord sur les 4 vrai/faux (V340 : réponse collée
+  au corrigé, corrigée sur `main` par une autre session après la création des brouillons) ; `--mettre-a-jour` puis
+  `publier-lot` par David : 15/15 publiés.
+- 2026-12-22 : fichier des séries (générateur `questions/series-5e-equations-fichier.py`) : 15 séries, 67 items (58
+  questions + 4 cartes + Préparation 5) ; simulation prod 15 prêtes, 0 chapitre lié ; essai local (« Équations 5e
+  (essai) », sans `462cc934`, absent en local) : 14 enregistrées, rattachées, publiées, relance sans écriture ; page prof
+  vue, 0 erreur de console. `--publier` par David : 15 enregistrées et rattachées ; vérifié en prod (seule la
+  Préparation sans notion ; partie 2 sur « Équations : premier degré »).
+- 2026-12-22 : Préparation de 4e « Équations et égalités à trou de 5e » complétée (« oui » de David) : cartes `da75c330`,
+  `ebf5f9ed`, `2c9cadb9` en tête ; `--publier` par David (1 complétée), vérifié en prod. Chantier clos, journal archivé.
