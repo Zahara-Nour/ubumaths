@@ -1,0 +1,491 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Trouver le nombre inconnu : les équations",
+		"id": "808c66f8-4726-4552-a0a8-7cd0a8d17ab6"
+	},
+	"grade": "5",
+	"niveauxAcceptes": ["6"],
+	"niveauxPreparation": ["6", "CM2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "1cbeae25-4fad-490a-8656-baf4b2dc82e0",
+			"title": "5e · Inconnue et solution · Cours",
+			"series_type": "course",
+			"notion": "Équations : premier degré",
+			"notion_node_id": "f4d9a099-6f97-4dcb-8cc9-a9eaa78d9db7",
+			"group_name": "Inconnue et solution",
+			"part_name": "Résoudre une équation",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : équation, inconnue et solution (carte)",
+					"templateId": "de241475-4160-4a98-ac49-4bf5bd28fcdb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'inconnue et la solution",
+					"templateId": "e2df5822-1f58-40aa-b17f-4203c1ad2f5f",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a8ada5d1-bb96-4df3-a416-27bc239d24dd",
+			"title": "5e · Inconnue et solution · Méthodes",
+			"series_type": "methods",
+			"notion": "Équations : premier degré",
+			"notion_node_id": "f4d9a099-6f97-4dcb-8cc9-a9eaa78d9db7",
+			"group_name": "Inconnue et solution",
+			"part_name": "Résoudre une équation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : tester une égalité",
+					"templateId": "462cc934-e753-410b-b209-6c987cf64313",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		},
+		{
+			"id": "3fa469cf-eb8b-47b4-b0d3-491f121348c9",
+			"title": "5e · Inconnue et solution · Applications",
+			"series_type": "applications",
+			"notion": "Équations : premier degré",
+			"notion_node_id": "f4d9a099-6f97-4dcb-8cc9-a9eaa78d9db7",
+			"group_name": "Inconnue et solution",
+			"part_name": "Résoudre une équation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Trouver la solution d'une équation parmi quatre nombres",
+					"templateId": "9f471004-f4b9-4a86-a362-1fef56e54eaf",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "12d6c275-a2bb-49ca-8b29-a1a2908af098",
+			"title": "5e · Résoudre x + b = c · Cours",
+			"series_type": "course",
+			"notion": "ax + b = c",
+			"notion_node_id": "603fba3a-b87d-44f6-a656-cfd2e33be342",
+			"group_name": "Résoudre x + b = c",
+			"part_name": "Résoudre une équation",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : résoudre x + b = c (carte)",
+					"templateId": "da75c330-977d-460b-bb2a-61e71cc79a52",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur x + b = c",
+					"templateId": "dcaf2d65-6c42-4b51-bec4-a2a1981ae474",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ce696bc7-030c-44aa-856d-dc2026c053ca",
+			"title": "5e · Résoudre x + b = c · Méthodes",
+			"series_type": "methods",
+			"notion": "ax + b = c",
+			"notion_node_id": "603fba3a-b87d-44f6-a656-cfd2e33be342",
+			"group_name": "Résoudre x + b = c",
+			"part_name": "Résoudre une équation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : l'opération inverse pour résoudre x + b = c",
+					"templateId": "e140ed66-7037-4f48-873a-b26b99ce878b",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1bfbec6f-d16b-4d3c-99ed-c205b3378e6b",
+			"title": "5e · Résoudre x + b = c · Applications",
+			"series_type": "applications",
+			"notion": "ax + b = c",
+			"notion_node_id": "603fba3a-b87d-44f6-a656-cfd2e33be342",
+			"group_name": "Résoudre x + b = c",
+			"part_name": "Résoudre une équation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Addition",
+					"templateId": "b5fb27b0-dd83-4d19-bb23-fec0f51c82bb",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Soustraction  $x-a=b$",
+					"templateId": "2c695c23-74d0-44e4-998c-a048ad7d231b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Soustraction $x-a=b$",
+					"templateId": "60274461-d74e-4f9d-bde0-64059d17d7c7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Addition",
+					"templateId": "91d67722-87da-4afd-a5e8-bda65c28ed84",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Soustraction",
+					"templateId": "8ad66c77-ecb1-44bb-86f6-321248445615",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c74da0b1-9147-4ae2-a492-c474681b92db",
+			"title": "5e · Résoudre ax = c · Cours",
+			"series_type": "course",
+			"notion": "ax = b",
+			"notion_node_id": "78b687d6-deb3-4c7d-9d4a-2400e903386e",
+			"group_name": "Résoudre ax = c",
+			"part_name": "Résoudre une équation",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : résoudre ax = c (carte)",
+					"templateId": "ebf5f9ed-c9f3-4eea-b436-34cf9d2d57c2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur ax = c",
+					"templateId": "a12a2a11-b7e6-4dd5-a85c-cf4a4e263efb",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3e17c23d-ca72-46bf-84eb-0b7edb4a2798",
+			"title": "5e · Résoudre ax = c · Méthodes",
+			"series_type": "methods",
+			"notion": "ax = b",
+			"notion_node_id": "78b687d6-deb3-4c7d-9d4a-2400e903386e",
+			"group_name": "Résoudre ax = c",
+			"part_name": "Résoudre une équation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : trouver le facteur manquant d'un produit",
+					"templateId": "1863c349-7db0-4a59-8f9f-45503eab3f8c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : l'opération inverse pour résoudre ax = c",
+					"templateId": "4cefea04-512b-43f9-9181-c46ba5e44ff9",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "92f71408-851e-4401-9532-eadd5c2d21d7",
+			"title": "5e · Résoudre ax = c · Applications",
+			"series_type": "applications",
+			"notion": "ax = b",
+			"notion_node_id": "78b687d6-deb3-4c7d-9d4a-2400e903386e",
+			"group_name": "Résoudre ax = c",
+			"part_name": "Résoudre une équation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Multiplication $a \\times x=b$",
+					"templateId": "aca32223-37cb-4d05-8d4d-5fe27bb9b921",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Division $x \\div a=b$",
+					"templateId": "1a6ff542-94c6-4f90-a4cc-e67f9af3cc59",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter une multiplication à trou",
+					"templateId": "59ac62a2-3539-44f4-af7f-7c03cb4617f0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre ax = c quand la division ne tombe pas juste",
+					"templateId": "31fa04ae-3503-4b0e-a777-e0aeb65b05a3",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d72d8358-eee9-4cbd-aa2a-8933bd6306b2",
+			"title": "5e · Résoudre une équation · Bilan",
+			"series_type": "review",
+			"notion": "Équations : premier degré",
+			"notion_node_id": "f4d9a099-6f97-4dcb-8cc9-a9eaa78d9db7",
+			"group_name": null,
+			"part_name": "Résoudre une équation",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Méthode : tester une égalité",
+					"templateId": "462cc934-e753-410b-b209-6c987cf64313",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Addition",
+					"templateId": "b5fb27b0-dd83-4d19-bb23-fec0f51c82bb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Soustraction  $x-a=b$",
+					"templateId": "2c695c23-74d0-44e4-998c-a048ad7d231b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Addition",
+					"templateId": "91d67722-87da-4afd-a5e8-bda65c28ed84",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Multiplication $a \\times x=b$",
+					"templateId": "aca32223-37cb-4d05-8d4d-5fe27bb9b921",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Division $x \\div a=b$",
+					"templateId": "1a6ff542-94c6-4f90-a4cc-e67f9af3cc59",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : trouver le facteur manquant d'un produit",
+					"templateId": "1863c349-7db0-4a59-8f9f-45503eab3f8c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'inconnue et la solution",
+					"templateId": "e2df5822-1f58-40aa-b17f-4203c1ad2f5f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Trouver la solution d'une équation parmi quatre nombres",
+					"templateId": "9f471004-f4b9-4a86-a362-1fef56e54eaf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur x + b = c",
+					"templateId": "dcaf2d65-6c42-4b51-bec4-a2a1981ae474",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : l'opération inverse pour résoudre x + b = c",
+					"templateId": "e140ed66-7037-4f48-873a-b26b99ce878b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur ax = c",
+					"templateId": "a12a2a11-b7e6-4dd5-a85c-cf4a4e263efb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : l'opération inverse pour résoudre ax = c",
+					"templateId": "4cefea04-512b-43f9-9181-c46ba5e44ff9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre ax = c quand la division ne tombe pas juste",
+					"templateId": "31fa04ae-3503-4b0e-a777-e0aeb65b05a3",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f10dc7f1-ebc4-4db3-906e-2bd7ff6d0e20",
+			"title": "5e · Traduire un problème par une équation · Cours",
+			"series_type": "course",
+			"notion": "Équations : premier degré",
+			"notion_node_id": "f4d9a099-6f97-4dcb-8cc9-a9eaa78d9db7",
+			"group_name": "Traduire un problème par une équation",
+			"part_name": "Mettre en équation",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : traduire un problème par une équation (carte)",
+					"templateId": "2c9cadb9-f731-4996-b6db-e7d97cb8bb17",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la traduction d'un problème",
+					"templateId": "3031dc6b-71bf-483e-8f7e-8586fa93a4c5",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0f4905d8-e214-47c0-8afd-e6e60c07c4e2",
+			"title": "5e · Traduire un problème par une équation · Méthodes",
+			"series_type": "methods",
+			"notion": "Équations : premier degré",
+			"notion_node_id": "f4d9a099-6f97-4dcb-8cc9-a9eaa78d9db7",
+			"group_name": "Traduire un problème par une équation",
+			"part_name": "Mettre en équation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Quelle équation traduit le problème ?",
+					"templateId": "1cd9dc60-8fcf-4f8e-85e4-b5a66398f8cf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Quelle équation traduit le problème ?",
+					"templateId": "d4668b2d-5eba-4836-8661-b13776b9c422",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : résoudre un problème par une équation, les étapes",
+					"templateId": "a0fad2ef-470d-49a0-a8b8-387e24fddf9a",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2721944c-b378-403b-a673-4597348e48f7",
+			"title": "5e · Traduire un problème par une équation · Problèmes",
+			"series_type": "problems",
+			"notion": "Équations : premier degré",
+			"notion_node_id": "f4d9a099-6f97-4dcb-8cc9-a9eaa78d9db7",
+			"group_name": "Traduire un problème par une équation",
+			"part_name": "Mettre en équation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : une addition à trou mise en équation",
+					"templateId": "c61092d4-3eb9-4c9f-aaeb-c0395ac10a8d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : une multiplication à trou mise en équation",
+					"templateId": "7cda5f38-6d88-4630-a644-89b9954448b1",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "65fce1d6-54c0-4db1-850d-aa111aee71a4",
+			"title": "5e · Mettre en équation · Bilan",
+			"series_type": "review",
+			"notion": "Équations : premier degré",
+			"notion_node_id": "f4d9a099-6f97-4dcb-8cc9-a9eaa78d9db7",
+			"group_name": null,
+			"part_name": "Mettre en équation",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Quelle équation traduit le problème ?",
+					"templateId": "1cd9dc60-8fcf-4f8e-85e4-b5a66398f8cf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Quelle équation traduit le problème ?",
+					"templateId": "d4668b2d-5eba-4836-8661-b13776b9c422",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la traduction d'un problème",
+					"templateId": "3031dc6b-71bf-483e-8f7e-8586fa93a4c5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : résoudre un problème par une équation, les étapes",
+					"templateId": "a0fad2ef-470d-49a0-a8b8-387e24fddf9a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : une addition à trou mise en équation",
+					"templateId": "c61092d4-3eb9-4c9f-aaeb-c0395ac10a8d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : une multiplication à trou mise en équation",
+					"templateId": "7cda5f38-6d88-4630-a644-89b9954448b1",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "892f1e3b-be67-4ed6-999f-14365c7c073b",
+			"title": "5e · Préparation · Égalités à trou et choix du calcul avant la 5e",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Compléter une addition à trou",
+					"templateId": "6661b9ae-ece2-4d5c-8bcf-91f6825cf56f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter une égalité : un calcul de chaque côté",
+					"templateId": "818d5e6b-1268-44f0-841f-4a0241f3069f",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Choisir le calcul qui résout le problème",
+					"templateId": "9e0a8c36-f362-497e-9fb0-7e294d791b9d",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 3]
+				}
+			]
+		}
+	]
+}
