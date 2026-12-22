@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : découpage et composition proposés._
+_Mis à jour le 2026-12-22 : composition validée, phase 0 du lot proposée._
 
-- **État** : découpage et composition proposés (page à cocher), rien d'écrit hors `docs/` · **Prochaine action** : à la
-  réponse de David, phase 0 du lot (19 modèles neufs + erreurs prévues de 3 publiés) · **En attente de David** : les
-  4 questions de « Découpage et composition » · **Pièges** : le Bilan « Graphiques » n'a pas de nœud commun
-  (question 2) · **Worktree** : aucun (journal sur `main`).
+- **État** : découpage et composition validés (« oui », les 4 recommandations) ; phase 0 du lot proposée, rien d'écrit
+  hors `docs/` · **Prochaine action** : à la validation de la phase 0, worktree `series-5e-fonctions`, générateur du lot
+  (19 neufs + erreurs de 3 publiés) · **En attente de David** : la phase 0 · **Pièges** : Bilan « Graphiques » rangé sur
+  « Généralités sur les fonctions » (pas de nœud commun) · **Worktree** : aucun (journal sur `main`).
 
 ---
 
@@ -65,6 +65,78 @@ Méthodes (M1 à M5), 2 Problèmes (P1, P2), 1 Algorithme (AL1).
 3. `niveauxPreparation: ["6", "CM2", "CM1"]`, aucun `niveauxAcceptes` ? Recommandation : oui.
 4. Erreurs prévues des 3 publiés repris sans erreur (ef117fcd, 832df844, b9e88a6e v2) dans le lot ? Recommandation : oui.
 
+### Réponse de David (2026-12-22)
+
+« oui », en réponse au message qui donnait une recommandation pour chacune des quatre questions : composition validée ;
+**2.** Bilan « Graphiques » sur « Généralités sur les fonctions » (les 2 questions de proportionnalité dedans) ; **3.**
+`niveauxPreparation: ["6", "CM2", "CM1"]`, aucun `niveauxAcceptes` ; **4.** erreurs prévues de ef117fcd, 832df844 et
+b9e88a6e v2 dans ce lot.
+
+## Lot des modèles : phase 0 (proposée le 2026-12-22)
+
+19 modèles neufs, en brouillon, `grades: ['5']`, un point de 5e par modèle. Rangement : tous sur « Généralités sur les
+fonctions » (`acb6a17e`, nœud des points 5-092 à 5-098, 5-142, 5-143), sauf AL1 sur « Variables et instructions »
+(`506c3771`, nœud de 5-101). Titres libres en prod (vérifié, les 19). Question d'accès : personne ne lit rien de neuf
+(brouillons, visibles des seuls admin et prof).
+
+Formes : **Cours** = 5 cartes (`courseCard`, chacune un modèle à part) et 6 vrai/faux, `intent: "course"` ;
+**Méthodes** = choix **simple** sans calcul ni lecture, ou étapes à ranger, `intent: "method"` ; AL1 `intent:
+"algorithm"` (bloc ```scratch, chapeau `quand @greenFlag est cliqué`) ; P1, P2 sans intention. Énoncés : phrases à trou
+(« Le prix est $?$ €. ») ; `$$…$$` seulement en fin de phrase ; tableaux de 4 colonnes de valeurs au plus ; courbes au
+pas de grille lisible sur petit téléphone (valeurs tirées sur les lignes de la grille). Les cases choix, vrai/faux et à
+ranger n'ont pas d'erreur prévue (le piège de chaque option va dans la correction) ; chaque case à écrire en a trois,
+vérifiées par script sur tous les tirages (aucune n'égale la bonne réponse, deux erreurs d'une case jamais égales).
+
+| Id  | Titre                                                            | Point | Variations                                                                                                                                                                                         |
+| --- | ---------------------------------------------------------------- | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| C1  | Cours : « en fonction de » (carte)                               | 5-092 | carte : deux grandeurs liées ; « le prix en fonction du nombre de places » : on part du nombre de places, on obtient le prix ; p = 8n                                                              |
+| C2  | Cours : vrai ou faux sur « en fonction de »                      | 5-092 | 3 : la distance dépend de la durée (vrai) ; dans p = 8n, n est exprimé en fonction de p (faux) ; l'âge est fonction de la taille (faux)                                                            |
+| C3  | Cours : lire un tableau de valeurs (carte)                       | 5-094 | carte : 1re ligne = valeurs de départ, 2e = valeurs correspondantes ; lire dans les deux sens ; augmente si la 2e ligne grandit de gauche à droite                                                 |
+| C4  | Cours : vrai ou faux sur la lecture d'un tableau de valeurs      | 5-142 | 3, tableau tiré : « à 3 correspond 12 » (vrai ou faux, tiré) ; « la grandeur augmente » (monte puis descend : faux) ; « 5 et sa valeur sont dans la même colonne » (vrai)                          |
+| M1  | Méthode : où lire dans un tableau de valeurs ?                   | 5-094 | 3, choix simple : on connaît la valeur de départ ; on connaît la valeur obtenue ; savoir si la grandeur augmente                                                                                   |
+| C5  | Cours : produire un tableau de valeurs (carte)                   | 5-093 | carte : choisir des valeurs de départ, calculer pour chacune avec la formule ou le programme, écrire dessous ; p = 3n + 2 pour n = 0, 1, 2, 5                                                      |
+| C6  | Cours : vrai ou faux sur la production d'un tableau de valeurs   | 5-097 | 3 : p = 3n + 2, sous 4 on écrit 14 (vrai, tiré) ; on choisit les valeurs de la 1re ligne (vrai) ; A = c × c, sous 5 on écrit 10 (faux)                                                             |
+| M2  | Méthode : compléter un tableau de valeurs à partir d'une formule | 5-097 | 2 : étapes à ranger (lire la valeur, la mettre à la place de la lettre, calculer avec les priorités, écrire dessous) ; choix du calcul sous 4 pour p = 3n + 2                                      |
+| C7  | Cours : vrai ou faux sur la formule d'une dépendance             | 5-098 | 3 : p = 4 + 2n, 4 € une fois puis 2 € par film (vrai) ; 5 € par cahier : p = n + 5 (faux) ; une formule donne toutes les valeurs d'un tableau (vrai)                                               |
+| M3  | Méthode : quelle forme pour la formule d'une dépendance ?        | 5-098 | 3, choix simple : prix par objet (p = an) ; prix fixe plus prix par objet (p = b + an) ; vitesse constante (d = vt) ; pièges a + n, n + b, an + bn                                                 |
+| P1  | Problème : une formule pour comparer deux tarifs                 | 5-098 | 3 (cinéma avec ou sans carte, location de vélo, piscine) : formule de chaque tarif (2 cases), prix des deux pour n₀ (2 cases), le moins cher (choix)                                               |
+| AL1 | Programme : entrée, sortie et tableau de valeurs                 | 5-101 | 2 (programme « × a puis + b », prix d'une commande « b + a × n ») : on tape trois nombres, compléter le tableau entrée → sortie (3 cases)                                                          |
+| C8  | Cours : le graphique cartésien (carte)                           | 5-096 | carte : grandeur de départ en abscisse (axe horizontal), l'autre en ordonnée ; une colonne du tableau = un point (x ; y) ; lire l'ordonnée du point d'abscisse 2                                   |
+| C9  | Cours : vrai ou faux sur le graphique cartésien                  | 5-095 | 3 : (3 ; 7) est à 3 sur l'axe horizontal (vrai) ; l'ordonnée se lit sur l'axe horizontal (faux) ; la colonne 4                                                                                     | 10 donne le point (10 ; 4) (faux) |
+| M4  | Méthode : lire un graphique cartésien                            | 5-096 | 3, choix simple : ordonnée du point d'abscisse a ; abscisses des points d'ordonnée b ; placer le point d'une colonne                                                                               |
+| C10 | Cours : interpréter un graphique cartésien (carte)               | 5-143 | carte : la courbe monte, la grandeur augmente ; elle descend, elle diminue ; « dépasse 10 » : droite horizontale d'ordonnée 10, partie au-dessus, ses abscisses                                    |
+| C11 | Cours : vrai ou faux sur l'interprétation d'un graphique         | 5-143 | 3, courbe tirée : « la grandeur augmente entre 0 et 3 » (tiré) ; « dépasser 10 : points au-dessus de la droite d'ordonnée 10 » (vrai) ; « le point le plus haut a la plus grande abscisse » (faux) |
+| M5  | Méthode : répondre à une question sur un graphique               | 5-143 | 3, choix simple : quand dépasse-t-elle k ? ; quand est-elle la plus grande ? ; augmente-t-elle entre a et b ?                                                                                      |
+| P2  | Problème : lire et interpréter une courbe en situation           | 5-143 | 3 (réservoir, trajet à vélo, croissance d'une plante) : une lecture (valeur à une abscisse donnée), puis une interprétation (à partir de quand la grandeur dépasse k, ou combien de temps)         |
+
+**Erreurs prévues des modèles neufs** (cases à écrire) :
+
+| Modèle | Case                         | Erreurs prévues                                                                                           |
+| ------ | ---------------------------- | --------------------------------------------------------------------------------------------------------- |
+| P1     | formule avec prix fixe       | a + n (somme au lieu de produit) ; (a + b)n (prix fixe multiplié) ; bn + a (prix échangés)                |
+| P1     | formule sans prix fixe       | c + n (somme) ; n (prix oublié) ; c (nombre recopié)                                                      |
+| P1     | prix de chaque tarif pour n₀ | prix fixe oublié ; prix fixe multiplié par n₀ ; prix échangés (selon le tarif, trois de ces quatre)       |
+| AL1    | chaque sortie (3 cases)      | (x + b) × a (instructions dans l'autre ordre) ; x (entrée recopiée) ; a × x (seconde instruction oubliée) |
+| P2     | lecture                      | abscisse recopiée ; une graduation au-dessus ; une graduation au-dessous                                  |
+| P2     | interprétation               | le seuil recopié ; une graduation trop tôt ; une graduation trop tard                                     |
+
+**Erreurs prévues des publiés repris** (`export-question-templates.ts`, puis `update-published-questions.ts` par David) :
+
+| Modèle                         | Var.         | Énoncé (réponse)                               | Erreurs prévues                                                                                                     |
+| ------------------------------ | ------------ | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `ef117fcd` produire un tableau | v0 (4 cases) | tulipes à a €, livraison b € (ax + b)          | ax (livraison oubliée) ; (a + b)x (livraison payée par tulipe) ; bx + a (prix échangés)                             |
+| `ef117fcd`                     | v1 (4 cases) | × a puis − b (ax − b)                          | (x − b) × a (ordre inversé) ; ax (soustraction oubliée) ; x + a − b (ajouté au lieu de × a)                         |
+| `832df844` graphique cartésien | v0 (1 case)  | à partir de quand la température dépasse s (k) | s (ordonnée donnée) ; k − 1 ; k + 1 (graduation voisine)                                                            |
+| `832df844`                     | v1 (2 cases) | de x₁ s à x₂ s                                 | case 1 : 0 (début du vol), 3 (sommet), s (seuil recopié) ; case 2 : 6 (fin), 3, s                                   |
+| `b9e88a6e` entrées et sorties  | v2 (2 cases) | 2(p + q), puis pq                              | case 1 : p + q (× 2 oublié), pq (sorties échangées), 2p + q (priorités) ; case 2 : 2(p + q) (échangées), p + q, 2pq |
+
+Une erreur qui égale la bonne réponse ou une autre erreur sur un tirage est gardée par un `{{if}}` qui la remplace par
+une autre vraie erreur (`ef117fcd` v0 : bx + a égale ax + b pour x = 1).
+
+Remarque hors lot : `832df844` v0 demande « à partir de combien de minutes la température **dépasse**-t-elle s », alors
+qu'au bout de k min elle **atteint** s ; à corriger par le lot de reprise (écart à inscrire au registre).
+
 ## Journal
 
 - 2026-12-22 : chapitre retrouvé, 11 points relevés, inventaire ; page unique créée (23 modèles existants).
+- 2026-12-22 : découpage et composition validés (« oui », 4 recommandations) ; phase 0 proposée.
