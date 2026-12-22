@@ -75,7 +75,14 @@ Un champ par question posée (principe de l'ADR 0019, gardé) :
 4. **Niveau calculé.** `exercises.grades` (niveau coché à la main) disparaît.
    - Le niveau d'un exercice est **« possible à partir de »** : le premier niveau de la filière où
      **tous ses points du programme** ont été vus.
-   - **Repli** : un exercice sans point prend la même règle sur **ses nœuds** (niveaux des points qui
+   - **Programmes parallèles** (précisé par David le 2026-12-22) : un exercice porte les points de
+     **chaque programme qui le couvre en entier** (la convexité a un point en Tle spé et un autre en Tle
+     complémentaires). Un niveau est donc possible si l'exercice a un point de ce niveau et aucun d'un
+     niveau qui vient après lui : les deux Terminales, ici. Un programme qui ne couvre qu'une partie de
+     l'exercice ne lui donne aucun point. Écartés : les points d'un seul programme, complétés par
+     « possible aussi en… » (l'exception deviendrait la règle, et la séance d'une classe de
+     complémentaires ne compterait rien).
+   - **Repli** : un exercice sans point se lit sur **ses nœuds** : le premier niveau où tous ont été vus (niveaux des points qui
      pointent chaque nœud ; un nœud large prend le niveau le plus bas de ce qu'il contient).
    - Un exercice rangé sur un nœud qu'aucun point ne pointe, sans point du programme qui lui
      corresponde, est **hors programme ou pas encore relié** : il est signalé.

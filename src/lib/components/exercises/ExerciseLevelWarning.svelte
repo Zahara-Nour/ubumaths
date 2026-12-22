@@ -3,7 +3,7 @@
 	====================
 	Bandeau de l'éditeur d'un exercice quand il n'a pas de niveau calculé (ADR 0058,
 	PR 4) : une notion sans point du programme (« hors programme ou pas encore
-	relié »), ou des points / notions sans niveau commun. Rien sinon.
+	relié »), ou des notions sans niveau commun (des points en ont toujours un). Rien sinon.
 
 	Props:
 	- level: niveau calculé lu par la page
@@ -50,8 +50,8 @@
 		<TriangleAlert />
 		<Alert.Title>Aucun niveau commun</Alert.Title>
 		<Alert.Description class="text-amber-900 dark:text-amber-100">
-			{level?.basis === 'points' ? 'Ses points du programme' : 'Ses notions'} ne se retrouvent ensemble
-			dans aucune filière (par exemple 1re générale et 1re technologique). Pas de niveau calculé.
+			Ses notions ne se retrouvent ensemble dans aucune filière (par exemple 1re générale et 1re
+			technologique). Pas de niveau calculé.
 		</Alert.Description>
 	</Alert.Root>
 {/if}

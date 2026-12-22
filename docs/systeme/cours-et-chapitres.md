@@ -1021,7 +1021,7 @@ couverture vide que `reconcileCoverage` prendrait pour « plus aucun point » (l
 Les ressources sont lues **une fois par type** (exercices, modèles, évaluations, séries), puis
 réparties origine par origine. Une suppression qui rend moins de lignes qu'attendu est relue : une
 réconciliation concurrente a pu passer avant ; seule une ligne restante est une erreur.
-Un modèle rattaché à plusieurs
+Un modèle ou un exercice rattaché à plusieurs
 niveaux ne garde que les points du niveau de la classe (`keepLinksOfGrade`), **sauf** un point de
 la liste d'automatismes de ce niveau, gardé quel que soit son niveau (outil 108). Les modèles et
 leurs liens se lisent par lots de 200 identifiants et par pages de 1 000 (plafond de PostgREST).

@@ -60,8 +60,8 @@ describe('levelProblem', () => {
 		expect(levelProblem(level({ unlinkedNodeIds: ['n1'] }))).toBe('unlinked');
 	});
 
-	it('des points ou des nœuds sans niveau commun', () => {
-		expect(levelProblem(level({ basis: 'points' }))).toBe('no_common');
+	it('des nœuds sans niveau commun', () => {
+		expect(levelProblem(level({ basis: 'nodes' }))).toBe('no_common');
 	});
 
 	it('ni point ni nœud', () => {

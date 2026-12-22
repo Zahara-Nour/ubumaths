@@ -2,9 +2,9 @@
  * Niveau calculé d'un exercice (ADR 0058, PR 4).
  *
  * Calculé en base, à la lecture (vue `exercise_levels`) : le premier niveau de la
- * filière où tous ses points du programme sont vus ; sans point, la même règle sur
- * ses nœuds. Une liste quand plusieurs niveaux parallèles conviennent
- * (« 1re spé · 1re techno »). « Possible aussi en… » (`extra_grades`) s'y ajoute
+ * filière où tous ses points du programme sont vus, chaque programme parallèle lu de
+ * son côté ; sans point, d'après ses nœuds. Une liste quand plusieurs niveaux
+ * parallèles conviennent (« Tle spé · Tle complémentaires »). « Possible aussi en… » (`extra_grades`) s'y ajoute
  * à la main.
  *
  * Les badges lisent `displayedGrades` : le niveau calculé et l'exception, à défaut

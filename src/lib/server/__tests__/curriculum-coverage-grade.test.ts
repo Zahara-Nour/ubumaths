@@ -150,3 +150,75 @@ describe('evaluationCurriculumPoints — niveau de la classe', () => {
 		expect(points.sort()).toEqual(['p-comp', 'p-comp-seul', 'p-spe']);
 	});
 });
+
+/**
+ * Exercices (ADR 0058, PR 7) : un exercice porte les points de chaque programme qui le couvre en
+ * entier. Même règle que les cartes : la séance d'une classe ne compte que ceux de son niveau.
+ */
+describe('reconcileCoverage — points d’un exercice et niveau de la classe', () => {
+	const EXO = '77777777-7777-4777-8777-777777777771';
+	const EXO_AUTRE = '77777777-7777-4777-8777-777777777772';
+
+	const exerciseTag = (exercise_id: string, point_id: string, grade: string | null) => ({
+		exercise_id,
+		point_id,
+		curriculum_points: grade ? { grade } : null
+	});
+
+	async function pointsOfClass(classGrade: string | null, automatismes: string[] = []) {
+		const fake = createFakeSupabase((table, calls) => {
+			switch (table) {
+				case 'class_journal_entries':
+					return {
+						data: {
+							lesson_content: `[[exercise:${EXO}|Partagé]] [[exercise:${EXO_AUTRE}|Autre]]`,
+							classes: { grade: classGrade }
+						}
+					};
+				case 'journal_entry_homework':
+					return { data: [] };
+				case 'curriculum_point_automatismes':
+					return { data: automatismes.map((point_id) => ({ point_id })) };
+				case 'exercise_curriculum_points':
+					return {
+						data: [
+							exerciseTag(EXO, 'p-spe', 'T_SPE'),
+							exerciseTag(EXO, 'p-comp', 'T_COMP'),
+							exerciseTag(EXO, 'p-masque', null),
+							exerciseTag(EXO_AUTRE, 'p-2de', '2')
+						]
+					};
+				case 'curriculum_points': {
+					const ids = calls.find((c) => c.method === 'in')?.args[1] as string[];
+					return { data: ids.map((id) => ({ id, archived_at: null })) };
+				}
+				case 'journal_entry_points':
+					return journalEntryPointsResponse(calls);
+				default:
+					throw new Error(`Table inattendue : ${table}`);
+			}
+		});
+		await reconcileCoverage(fake.client as never, ENTRY);
+		const upsert = fake
+			.on('journal_entry_points')
+			.flatMap((q) => q.calls)
+			.find((c) => c.method === 'upsert');
+		return ((upsert?.args[0] ?? []) as { point_id: string }[]).map((r) => r.point_id).sort();
+	}
+
+	it('classe de Tle comp : son point seulement, et l’exercice d’un autre niveau garde le sien', async () => {
+		expect(await pointsOfClass('T_COMP')).toEqual(['p-2de', 'p-comp']);
+	});
+
+	it('classe de Tle spé : pas le point de Tle comp', async () => {
+		expect(await pointsOfClass('T_SPE')).toEqual(['p-2de', 'p-spe']);
+	});
+
+	it('un point de la liste d’automatismes de la classe est gardé, même d’un autre niveau', async () => {
+		expect(await pointsOfClass('T_SPE', ['p-comp'])).toEqual(['p-2de', 'p-comp', 'p-spe']);
+	});
+
+	it('classe sans niveau : tous les points lisibles', async () => {
+		expect(await pointsOfClass(null)).toEqual(['p-2de', 'p-comp', 'p-spe']);
+	});
+});

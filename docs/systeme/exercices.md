@@ -85,10 +85,12 @@ Corvées ») :
    (Classique, QCM, Vrai ou faux), thème, tags, le **niveau** et les cases « Corvée publique » et
    « Afficher sur Google ». Le niveau ne se coche plus : il se **calcule** d'après les points du
    programme cochés plus bas, à défaut d'après les notions où l'exercice est rangé (le premier
-   niveau où tout a été vu ; parfois deux à la fois, « 1ère Spé · 1ère techno »). Seule l'exception
+   niveau où tout a été vu ; parfois deux à la fois, « 1ère Spé · 1ère techno »). Un exercice au
+   programme de deux filières (Terminale spé et complémentaires) reçoit les points des deux, à
+   condition que chacune couvre **tout** l'exercice : il a alors les deux niveaux. Seule l'exception
    se choisit à la main : « Possible aussi en… », pour un approfondissement voulu ou un exercice
    hors programme. Une notion sans aucun point du programme (« hors programme ou pas encore
-   relié »), ou des points sans niveau commun, font paraître un avertissement au-dessus des
+   relié »), ou des notions sans niveau commun, font paraître un avertissement au-dessus des
    métadonnées, même repliées. Les badges de niveau des listes suivent le niveau calculé ; un
    exercice sans niveau calculé garde ceux qui avaient été cochés.
 3. Carte « Niveaux de guidage » : un onglet par niveau (« Guidée » d'abord) ; « + » en ajoute un
@@ -280,11 +282,14 @@ serveur et les schémas Zod le lisent sans entraîner `ubumark`. L'éditeur norm
 qu'il reçoit : une ligne brute en `automatisme` s'y affiche et s'y enregistre en `technique`.
 
 **Niveau calculé** ([ADR 0058](../adr/0058-classement-des-exercices.md), PR 4, migration
-`20261221210556`) : jamais stocké, lu dans la vue `exercise_levels` (`security_invoker` : elle ne
-rend que les exercices lisibles). Un niveau G est possible si chaque point du programme de
-l'exercice est vu au plus tard en G (G ou un niveau qui le précède dans `grade_predecessors`) ;
-sans point, même règle sur ses nœuds, un nœud comptant les points de toute sa descendance (le plus
-bas suffit). Les points archivés ne comptent pas. `computed_grades` = les niveaux possibles les plus tôt, en liste (niveaux parallèles) ;
+`20261221210556`, règle des points revue par `20261222171436`) : jamais stocké, lu dans la vue `exercise_levels` (`security_invoker` : elle ne
+rend que les exercices lisibles). Un niveau G est possible si l'exercice a un point du programme de
+G et aucun point d'un niveau qui vient après G (`grade_predecessors`) : les points de deux programmes
+parallèles (Tle spé, Tle complémentaires) donnent les deux niveaux, un point de 1re spé et un de Tle
+spé donnent la Tle spé. Convention : on ne pose les points d'un programme que s'il couvre tout
+l'exercice, rien en base ne le vérifie. Sans point, repli sur ses nœuds : chacun doit avoir un point vu
+au plus tard en G, un nœud comptant les points de toute sa descendance (le plus bas suffit) ; seul ce
+repli peut n'aboutir à aucun niveau commun. Les points archivés ne comptent pas. `computed_grades` = les niveaux possibles les plus tôt, en liste (niveaux parallèles) ;
 `basis` = `points`, `nodes` ou `null` (ni point ni nœud) ; `unlinked_node_ids` = nœuds sans aucun
 point ; `extra_grades` = colonne de `exercises`, l'exception « possible aussi en… » (codes de
 niveau connus, contrainte `exercises_extra_grades_valid`). Parcours : les expertes suivent la Tle
