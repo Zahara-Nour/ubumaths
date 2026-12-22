@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : PR 4 (niveau calculé) mergée le 2026-12-21 (#4425). Migration `20261221210556_niveau_calcule_exercices.sql` appliquée en prod le 2026-12-21 (vue lue : 487 exercices, 352 avec niveau, 11 non reliés, 124 sans base). Détail : § « PR 4 — Réalisé ».
-- **Prochaine action** : PR 5 (filtres de la bibliothèque et du sélecteur ; le filtre Niveau et la recherche lisent encore `grades`). Nouveau worktree depuis `origin/main`.
-- **En attente de David** : rien (le `deploy:prod` reste à sa demande ; la base est prête pour le code de `main`).
-- **Pièges** : `categories.ts` et `themes.ts` sans import. Une table neuve se classe dans `scripts/db-seed-riche/regles.ts`. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Aucun exercice n'a de point du programme en prod : niveau par les nœuds partout. Zod de réponse : déclarer toute clé neuve. Une vue mêlée aux tables dans un `from(union)` des tests casse le cliquet des types (« excessively deep »).
-- **Worktree** : aucun (celui de la PR 4 retiré au merge).
+- **État** : PR 5a (filtres de la bibliothèque) mergée le 2026-12-22 (#4429). Migration `20261221221812_recherche_exercices_filtres.sql` (additive) **pas encore en prod**. Détail : § « PR 5 — Réalisé ».
+- **Prochaine action** : `db:migrate` dès que la prod n'attend plus que notre migration (sinon la passer avec celle de l'autre session), puis PR 5b (le panneau dans le sélecteur de fiche, filtres dans l'adresse de la fiche) dans un nouveau worktree depuis `origin/main`.
+- **En attente de David** : (1) `db:migrate` : devant la nôtre attend `20261221215958_questions_4_series_ratios_rangement_tags.sql` (session séries 4e, avec des `delete`) ; je ne la pousse pas. (2) Les élèves lisent `solution_md` des exercices qui leur sont donnés ou publics, en direct par l'API (antérieur, relevé par l'audit) : voulu ou à cacher ? (3) `deploy:prod` à sa demande, de préférence après la 5b.
+- **Pièges** : jusqu'à la 5b, le sélecteur de fiche qui envoie `grades=5,6` ne filtre que sur le premier niveau ; ne pas déployer sans la migration (la bibliothèque appelle `search_exercises`). `categories.ts` et `themes.ts` sans import. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Zod de réponse : déclarer toute clé neuve. Corps de commit : lignes ≤ 100 caractères.
+- **Worktree** : aucun (celui de la 5a retiré au merge).
 
 ## But
 
@@ -593,3 +593,67 @@ plus tôt. Filière supposée : collège → 2nde → 1re spé → Tle spé → 
   de bout en bout : écrit, `grades` intact, `level` rendu.
 - Reste pour la PR 5 : le filtre Niveau (`overlaps('grades')`) et la page de recherche lisent encore `grades` ;
   un exercice créé depuis la PR 4 a `grades = []` et n'apparaît donc dans aucun filtre de niveau.
+
+## PR 5 — filtres
+
+Worktree `ubumaths-wt-annales-bac-filtres`, branche `feat/annales-bac-filtres` (depuis `origin/main`, 2026-12-21).
+Comportements attendus : § « ADR et comportements attendus » (Filtres), ADR 0058 point 9.
+
+### Phase 0 (2026-12-21) : ce que le code montre
+
+- Bibliothèque (`/dashboard/teacher/contenu/exercices`, exercices du prof) : recherche, catégorie, niveau
+  (`overlaps('grades')`), « non rangés » ; dans l'adresse. Sélecteur de fiche (`ExerciseSelector.svelte`, une
+  fenêtre dans l'éditeur de fiche, exercices du prof + publics, `GET /api/exercises`) : recherche, catégorie,
+  niveau, tags ; rien dans l'adresse. Les deux requêtes sont écrites deux fois (`getExercises`,
+  `getTeacherExercises`).
+- L'énoncé et la correction vivent dans le JSON de la dernière version (`exercise_versions.shared`,
+  `variations[]` : `statement_md`, `solution_md`) ; la recherche ne lit que `search_text` (titre + source).
+- `ClassificationNodePicker.svelte` est une cascade (branche, notion, sous-notion), sans recherche par mot :
+  la recherche par mot est à écrire (`searchNodes`, `NodeFilterField.svelte`), la cascade sert à « Parcourir l'arbre ».
+
+### Questions à David
+
+- **Q1 — découpage.** Proposé : **5a** = filtres côté serveur + bibliothèque (Notion, Thèmes, Niveau, Catégorie,
+  Format, Source, Correction, recherche dans l'énoncé) ; **5b** = le même panneau dans le sélecteur de fiche. Ou
+  tout dans une PR.
+- **Q2 — où se fait le tri.** Proposé : **une fonction en base** qui reçoit tous les filtres et rend la page
+  (droits du prof qui appelle, comme aujourd'hui : il ne voit que ce que la RLS lui montre). Elle seule sait
+  descendre l'arbre, lire les groupes de thèmes, mettre « le niveau exact en tête », lire l'énoncé de la dernière
+  version. Écarté : empiler les filtres sur la requête actuelle (une requête de plus par filtre, tri par niveau
+  impossible). Question d'accès : personne ne lit rien de plus.
+- **Q3 — sélecteur et adresse.** Le sélecteur est une fenêtre dans l'éditeur de fiche. Proposé : ses filtres vont
+  dans l'adresse de la page de la fiche (recharger la fiche puis rouvrir le sélecteur redonne les mêmes filtres).
+  Ou bien seulement gardés tant que la page est ouverte.
+- **Q4 — Niveau.** Proposé : (a) le filtre lit le niveau calculé, à défaut `grades` (comme les badges) ; (b) un
+  choix « Sans niveau » dans la liste montre les exercices signalés (hors programme, pas encore reliés, ou sans
+  rien) ; (c) exemple 2nde : les exercices de 2nde d'abord, puis ceux de 3e, 4e… ; la case « seulement ce qui est
+  nouveau à ce niveau » ne garde que ceux de 2nde.
+- **Q5 — Correction.** Proposé : « sans correction » = au moins une variante sans correction (c'est la liste des
+  exercices à compléter) ; « avec » = toutes les variantes en ont une.
+- **Q6 — recherche dans l'énoncé.** Proposé : titre, source et texte de l'énoncé de la dernière version (toutes les
+  variantes), sans la correction ; les formules sont cherchées telles qu'écrites (« exponentielle » trouve, « e^x »
+  seulement si c'est écrit ainsi).
+
+### Réponses de David (2026-12-21)
+
+Q1 à Q6 : « je valide », telles que proposées (5a puis 5b, une fonction en base, filtres du sélecteur dans
+l'adresse de la fiche, Niveau, Correction, recherche dans l'énoncé).
+
+### Réalisé (2026-12-21, PR 5a)
+
+- Migration `20261221221812_recherche_exercices_filtres.sql` (additive) : `search_exercises(...)`, SECURITY
+  INVOKER, `authenticated` + `service_role`, rend identifiants + total ; bornée (20 nœuds, thèmes, tags ;
+  200 caractères), nœud ou thème inconnu ignoré. Mesure locale : 4 ms sans filtre, ~50 ms avec niveau ou énoncé.
+- Tests d'intégration `tests/integration/exercices-filtres.test.ts` : 22 rouges sans la migration ; 27 verts avec
+  (élève et admin compris).
+- `src/lib/exercises/filters.ts` (adresse, invalides ignorés, ancien `grades=`), `searchExerciseIds` dans
+  `src/lib/server/exercises.ts` (`getExercises`, `getTeacherExercises` relisent la page dans l'ordre),
+  `exercise-filter-options.ts`, `ExerciseFiltersPanel.svelte`, `NodeFilterField.svelte`, bibliothèque et
+  `/api/teacher/exercises` (lit enfin `sortBy`), `/api/exercises` (filtres de l'adresse ; son Zod reste jusqu'à 5b).
+- Vu à l'écran (Playwright, compte prof, base locale) : notion par mot, adresse gardée, aucun résultat → message et
+  « Retirer les filtres », 0 erreur de console. Doc : `exercices.md` (En clair + détails), `base-de-donnees.md`.
+- Revues : `code-reviewer` — bloquant (page au-delà de la fin : total 0) corrigé par une relecture du total ;
+  corrigés aussi : nœud inconnu ignoré, année/centre seulement sous un type, message « aucun résultat » d'après
+  les filtres appliqués ; noté : le sélecteur perd le multi-niveaux jusqu'à 5b. `security-auditor` — aucun
+  bloquant, `db:migrate` permis ; corrigés : test élève + admin, bornes en SQL, page ≤ 1000 ; relevé hors PR : lecture
+  directe de `solution_md` par l'élève (question à David).
