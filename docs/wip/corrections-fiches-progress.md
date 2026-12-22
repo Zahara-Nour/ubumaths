@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 validée le 2026-12-22 (B1 à B8, Q1 oui). PR 1 (le serveur lit, rien n'est retiré en base) mergée le
-  2026-12-22 (#4439), **pas encore en prod**.
-- **Prochaine action** : PR 2 (§ « À couvrir par la PR 2 »), tests d'intégration rouges d'abord. La coder est possible tout
-  de suite ; ne la merger qu'après le `deploy:prod` de la PR 1.
+- **État** : PR 1 (#4439) mergée le 2026-12-22, **pas encore en prod**. PR 2 codée le 2026-12-22 (branche
+  `feat/corrections-fiches-pr2`, migration `20261222131834`), revues faites, rien de bloquant.
+- **Prochaine action** : après le `deploy:prod` qui livre #4439, merger la PR 2, puis `pnpm db:migrate` depuis `main`,
+  puis relire en prod qu'une fiche distribuée s'affiche encore (énoncé, correction libérée, PDF d'un lien).
 - **En attente de David** : `deploy:prod`, à sa demande explicite.
-- **Pièges** : la migration de la PR 2 retire un accès dont le code en prod dépend, et `db:migrate` pousse toutes les
-  migrations de `main` : mergée trop tôt, une autre session l'appliquerait. Une version illisible ne donne pas d'erreur
-  (RLS), seulement un contenu absent.
-- **Worktree** : aucun (celui de la PR 1 retiré au merge).
+- **Pièges** : ⛔ ne pas merger la PR 2 avant ce déploiement, même CI verte : le code en prod lit encore le contenu avec
+  les droits de l'élève (fiches vides), et `db:migrate` d'une autre session pousserait la migration.
+- **Worktree** : `ubumaths-wt-corrections-fiches`.
 
 ## Constat (code et prod en lecture seule, 2026-12-22)
 
@@ -89,3 +88,13 @@ Revue des deux PR : `code-reviewer` + `security-auditor`.
   (`line-contents-appelants.test.ts`).
 - `code-reviewer` : un défaut réel, prouvé par un test puis corrigé : sans la clé `solution_md`, le PDF d'un lien imprimait
   `{{a}}` au lieu d'une valeur tirée. La correction part donc vide, pas absente.
+
+## PR 2 : ce qui est fait (2026-12-22)
+
+- Points 1 à 6 de « À couvrir » faits par `20261222131834_corrections_fiches_base.sql` ; preuves dans
+  `tests/integration/corrections-fiches-base.test.ts`. Point 7 (variables) : inscrit au registre des écarts.
+- **Point 4, choix fait** : droit de lecture par colonne sur `tutor_conversations.exercise_correction` (et sur
+  `worksheet_instances.instance_data`). Prof et admin ne la lisent plus par l'API ; aucun écran ne l'affichait. Rien
+  d'effacé.
+- `security-auditor` et `code-reviewer` : aucun bloquant. Corrigé : `/exercice/[slug]` d'un exercice reçu par une fiche
+  aurait répondu 500 au lieu de 403.
