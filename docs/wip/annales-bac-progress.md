@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : PR 5a (filtres de la bibliothèque) prête : Q1 à Q6 validées par David le 2026-12-21, code, tests, revues traitées (§ « PR 5 — Réalisé »). PR ouverte, puis merge quand la CI est verte.
-- **Prochaine action** : après le merge, `db:migrate` (migration additive `20261221221812`, conditions remplies : tests rouges sans elle, `security-auditor` sans bloquant), puis PR 5b (le panneau dans le sélecteur de fiche) dans un nouveau worktree.
-- **En attente de David** : (1) les élèves lisent `solution_md` des exercices qui leur sont donnés ou publics, en direct par l'API (antérieur, relevé par l'audit) : voulu ou à cacher ? (2) le `deploy:prod` reste à sa demande.
-- **Pièges** : jusqu'à la PR 5b, le sélecteur de fiche qui envoie `grades=5,6` ne filtre plus que sur le premier niveau (lecture `parseLevel`) : ne pas déployer 5a seule sans le dire. `categories.ts` et `themes.ts` sans import. Une table neuve se classe dans `scripts/db-seed-riche/regles.ts`. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Zod de réponse : déclarer toute clé neuve. Un corps de commit garde des lignes ≤ 100 caractères (commitlint).
-- **Worktree** : `ubumaths-wt-annales-bac-filtres`, branche `feat/annales-bac-filtres`.
+- **État** : PR 5a (filtres de la bibliothèque) mergée le 2026-12-22 (#4429). Migration `20261221221812_recherche_exercices_filtres.sql` (additive) **pas encore en prod**. Détail : § « PR 5 — Réalisé ».
+- **Prochaine action** : `db:migrate` dès que la prod n'attend plus que notre migration (sinon la passer avec celle de l'autre session), puis PR 5b (le panneau dans le sélecteur de fiche, filtres dans l'adresse de la fiche) dans un nouveau worktree depuis `origin/main`.
+- **En attente de David** : (1) `db:migrate` : devant la nôtre attend `20261221215958_questions_4_series_ratios_rangement_tags.sql` (session séries 4e, avec des `delete`) ; je ne la pousse pas. (2) Les élèves lisent `solution_md` des exercices qui leur sont donnés ou publics, en direct par l'API (antérieur, relevé par l'audit) : voulu ou à cacher ? (3) `deploy:prod` à sa demande, de préférence après la 5b.
+- **Pièges** : jusqu'à la 5b, le sélecteur de fiche qui envoie `grades=5,6` ne filtre que sur le premier niveau ; ne pas déployer sans la migration (la bibliothèque appelle `search_exercises`). `categories.ts` et `themes.ts` sans import. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Zod de réponse : déclarer toute clé neuve. Corps de commit : lignes ≤ 100 caractères.
+- **Worktree** : aucun (celui de la 5a retiré au merge).
 
 ## But
 
