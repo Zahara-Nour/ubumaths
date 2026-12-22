@@ -214,6 +214,9 @@ fichier des séries (dans `scripts/series/chapitres/`), le simule contre la prod
 lances l'écriture en prod (`creer-series-chapitre.ts --publier`), qui enregistre les séries, les rattache
 au modèle de chapitre et les publie dans les chapitres de classe qui lui sont liés.
 
+Les pièges rencontrés sont à part, dans [series-chapitre-pieges.md](series-chapitre-pieges.md), rangés par étape :
+la session lit la section au début de l'étape, et y ajoute ses leçons en fin de chapitre (2026-12-22).
+
 ## `reprendre` — repartir d'un chantier après un `/clear`
 
 `/reprendre <sujet>` (ou « reprends », « on en était où ? ») : la session retrouve le journal

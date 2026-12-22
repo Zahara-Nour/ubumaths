@@ -6,10 +6,9 @@ Audit des consignes données à Claude (`CLAUDE.md`, agents, skills, mémoire) :
 
 _Mis à jour le 2026-12-22, après `f8dfe21cd6`._
 
-- **État** : audit fait le 2026-12-22 (`/doctor prompt-audit`, cible Opus 5.6), 25 constats corrigés et validés par David : 18 fichiers du dépôt (`f8dfe21cd6`), 9 fichiers de mémoire, 1 ligne de la skill globale `llm-council`.
-- **Prochaine action** : poser à David la décision 6 ci-dessous (la dernière), **une par message**, avec une recommandation ; appliquer chaque réponse aux fichiers cités.
-- **En attente de David** : la décision 6 ci-dessous.
-- **Pièges** : les numéros de ligne sont ceux de `f8dfe21cd6`.
+- **État** : clos le 2026-12-22. 25 constats corrigés, six décisions tranchées par David et appliquées.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
 - **Worktree / branche** : aucun (100 % documentaire, commit direct sur `main`).
 
 ## Décisions à prendre
@@ -25,6 +24,7 @@ _Mis à jour le 2026-12-22, après `f8dfe21cd6`._
 5. **Suite de tests complète avant le commit** (mémoire `feedback_tests-verts-trompeurs`) ou laissée à la CI (agent `test-automator` l. 24) ?
    → **Tranché le 2026-12-22** : tests ciblés en local (intégration concernée obligatoire pour RLS, trigger, migration), la CI fait le reste. Mémoire corrigée.
 6. **Pièges de `series-chapitre`** (environ 365 lignes datées, chargées à chaque usage) : les sortir dans une doc de `docs/pratiques/`, classée par étape et lue au besoin ?
+   → **Tranché le 2026-12-22** : oui, `docs/pratiques/series-chapitre-pieges.md`, dix sections, lecture obligatoire en début d'étape. Skill : 612 → 262 lignes. Cinq doublons fusionnés (doc-inchangée des migrations, total des questions, essai local avec le vrai modèle, `MM` de lint-staged, `db:migrate` déjà joué par une autre session).
 
 ## Relevé sans suite proposée
 
