@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > prisme et cylindre",
+		"point": "5-053"
+	},
+	"title": "Cours : le volume du cylindre",
+	"description": "Carte de cours : aire de la base × hauteur = π × R × R × h, avec un exemple",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calculer le volume d'un **cylindre** de rayon $R$ et de hauteur $h$ ?\n\n```solide\nforme: cylindre 2 4\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Comme pour un prisme droit : volume $=$ **aire de la base** $\\times$ **hauteur**.",
+					"La base est un disque : volume $= \\pi \\times R \\times R \\times h$.",
+					"Pour $R = 2~\\unit{cm}$ et $h = 5~\\unit{cm}$ : $\\pi \\times 2 \\times 2 \\times 5 = 20\\pi$. Le volume est $20\\pi~\\unit{cm^3}$, environ $62{,}8~\\unit{cm^3}$ avec $\\pi \\approx 3{,}14$.",
+					"Si on connaît le diamètre, on commence par le diviser par $2$."
+				]
+			},
+			"hint": "Quelle est la forme de la base ? Comment calcule-t-on son aire ?"
+		}
+	],
+	"testSpecs": []
+}

@@ -1,0 +1,349 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > cube et pavé",
+		"point": "5-050"
+	},
+	"title": "Problème : cartons et pavés droits",
+	"description": "Pavés droits en situation : la hauteur d'un carton de volume connu, le volume d'un marchepied formé de deux pavés, le nombre de boîtes dans un carton",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un carton a la forme d'un pavé droit de ${{L}}~\\unit{dm}$ de long et ${{l}}~\\unit{dm}$ de large. Son volume est ${{V}}~\\unit{dm^3}$.\n\nLa hauteur du carton est $?~\\unit{dm}$.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "5|8|10"
+				},
+				{
+					"name": "l",
+					"expression": "2..4"
+				},
+				{
+					"name": "L",
+					"expression": "eval:s-l"
+				},
+				{
+					"name": "h",
+					"expression": "3..9"
+				},
+				{
+					"name": "V",
+					"expression": "eval:L*l*h"
+				}
+			],
+			"conditions": ["L>l"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:V/L;d}}",
+							"message": "Tu as divisé seulement par la longueur : divise aussi par la largeur.",
+							"label": "Une seule dimension"
+						},
+						{
+							"answer": "{{eval:V/(L+l);d}}",
+							"message": "Tu as divisé par la somme des deux longueurs : il faut diviser par leur produit, l'aire du fond.",
+							"label": "Divisé par la somme"
+						},
+						{
+							"answer": "{{eval:V-L*l;d}}",
+							"message": "Tu as soustrait l'aire du fond : le volume est un produit, on cherche un facteur, donc on divise.",
+							"label": "Soustraction"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le fond du carton a pour aire ${{L}} \\times {{l}} = {{eval:L*l}}~\\unit{dm^2}$.",
+					"Volume $=$ aire du fond $\\times$ hauteur, donc hauteur $= {{V}} \\div {{eval:L*l}} = \\textcolor{{{color:primary}}}{{{h}}}~\\unit{dm}$."
+				]
+			},
+			"hint": "Volume $=$ longueur $\\times$ largeur $\\times$ hauteur : quel facteur manque ?"
+		},
+		{
+			"statement": "Un marchepied en bois plein est formé de deux pavés droits posés l'un sur l'autre. Le voici vu de face. Il mesure ${{p}}~\\unit{dm}$ de profondeur partout.\n\n```figure\nfenetre: -2 ; {{eval:a+2}} ; -1.5 ; {{eval:2*h+1.5}}\ngrille: non\ndescription: Vue de face, en forme de marche : un rectangle de {{a}} dm sur {{h}} dm, surmonté à gauche d'un rectangle de {{b}} dm sur {{h}} dm.\n---\nA = point(0, 0, visible=faux)\nB = point({{a}}, 0, visible=faux)\nC = point({{a}}, {{h}}, visible=faux)\nD = point({{b}}, {{h}}, visible=faux)\nE = point({{b}}, {{eval:2*h}}, visible=faux)\nF = point(0, {{eval:2*h}}, visible=faux)\nG = point(0, {{h}}, visible=faux)\npolygone(A, B, C, G, couleur=\"noir\", epaisseur=2, remplissage=\"bleu\", opacite_fond=0.2)\npolygone(G, D, E, F, couleur=\"noir\", epaisseur=2, remplissage=\"orange\", opacite_fond=0.2)\ntexte({{eval:a/2;d}}, -0.7, \"{{a}} dm\")\ntexte({{eval:b/2;d}}, {{eval:2*h+0.7;d}}, \"{{b}} dm\")\ntexte({{eval:a+1.1;d}}, {{eval:h/2;d}}, \"{{h}} dm\")\ntexte(-1.1, {{eval:3*h/2;d}}, \"{{h}} dm\")\n```\n\nLe volume de bois est $?~\\unit{dm^3}$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "6..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..4"
+				},
+				{
+					"name": "h",
+					"expression": "2..3"
+				},
+				{
+					"name": "p",
+					"expression": "3..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*h*(a+b);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*h*a;d}}",
+							"message": "C'est le volume du pavé du bas : ajoute celui du pavé du haut.",
+							"label": "Pavé du bas seul"
+						},
+						{
+							"answer": "{{eval:p*h*b;d}}",
+							"message": "C'est le volume du pavé du haut : ajoute celui du pavé du bas.",
+							"label": "Pavé du haut seul"
+						},
+						{
+							"answer": "{{eval:2*p*h*a;d}}",
+							"message": "C'est le volume du grand pavé qui entoure la marche : il compte aussi du vide.",
+							"label": "Grand pavé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On découpe le solide en deux pavés de ${{p}}~\\unit{dm}$ de profondeur.",
+					"Pavé du bas : ${{a}} \\times {{h}} \\times {{p}} = {{eval:a*h*p}}~\\unit{dm^3}$. Pavé du haut : ${{b}} \\times {{h}} \\times {{p}} = {{eval:b*h*p}}~\\unit{dm^3}$.",
+					"En tout : ${{eval:a*h*p}} + {{eval:b*h*p}} = \\textcolor{{{color:primary}}}{{{eval:p*h*(a+b)}}}~\\unit{dm^3}$."
+				]
+			},
+			"hint": "Calcule séparément le volume de chaque pavé."
+		},
+		{
+			"statement": "On range des boîtes cubiques de ${{c}}~\\unit{dm}$ d'arête dans un grand carton de ${{eval:m*c}}~\\unit{dm}$ de long, ${{eval:n*c}}~\\unit{dm}$ de large et ${{eval:q*c}}~\\unit{dm}$ de haut, sans laisser de vide.\n\nLe carton plein contient $?$ boîtes.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..4"
+				},
+				{
+					"name": "m",
+					"expression": "5..7"
+				},
+				{
+					"name": "n",
+					"expression": "3..4"
+				},
+				{
+					"name": "q",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m*n*q;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m*n;d}}",
+							"message": "C'est le nombre de boîtes d'une seule couche : combien y a-t-il de couches ?",
+							"label": "Une seule couche"
+						},
+						{
+							"answer": "{{eval:m+n+q;d}}",
+							"message": "Tu as additionné les nombres de boîtes par côté : il faut les multiplier.",
+							"label": "Somme"
+						},
+						{
+							"answer": "{{eval:m*n*q*c*c*c;d}}",
+							"message": "C'est le volume du carton, en décimètres cubes : on demande un nombre de boîtes.",
+							"label": "Volume du carton"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans la longueur : ${{eval:m*c}} \\div {{c}} = {{m}}$ boîtes ; dans la largeur : ${{eval:n*c}} \\div {{c}} = {{n}}$ ; dans la hauteur : ${{eval:q*c}} \\div {{c}} = {{q}}$.",
+					"${{m}} \\times {{n}} \\times {{q}} = \\textcolor{{{color:primary}}}{{{eval:m*n*q}}}$ boîtes."
+				]
+			},
+			"hint": "Combien de boîtes tiennent côte à côte dans la longueur ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "10",
+				"l": "2",
+				"h": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Une seule dimension (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "10",
+				"l": "2",
+				"h": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé seulement par la longueur : divise aussi par la largeur."
+			}
+		},
+		{
+			"description": "Erreur : Divisé par la somme (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "10",
+				"l": "2",
+				"h": "3"
+			},
+			"answers": ["4,8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par la somme des deux longueurs : il faut diviser par leur produit, l'aire du fond."
+			}
+		},
+		{
+			"description": "Erreur : Soustraction (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "10",
+				"l": "2",
+				"h": "3"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait l'aire du fond : le volume est un produit, on cherche un facteur, donc on divise."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"b": "2",
+				"h": "2",
+				"p": "3"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Pavé du bas seul (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"b": "2",
+				"h": "2",
+				"p": "3"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume du pavé du bas : ajoute celui du pavé du haut."
+			}
+		},
+		{
+			"description": "Erreur : Pavé du haut seul (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"b": "2",
+				"h": "2",
+				"p": "3"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume du pavé du haut : ajoute celui du pavé du bas."
+			}
+		},
+		{
+			"description": "Erreur : Grand pavé (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"b": "2",
+				"h": "2",
+				"p": "3"
+			},
+			"answers": ["96"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume du grand pavé qui entoure la marche : il compte aussi du vide."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3",
+				"m": "6",
+				"n": "4",
+				"q": "2"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Une seule couche (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3",
+				"m": "6",
+				"n": "4",
+				"q": "2"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de boîtes d'une seule couche : combien y a-t-il de couches ?"
+			}
+		},
+		{
+			"description": "Erreur : Somme (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3",
+				"m": "6",
+				"n": "4",
+				"q": "2"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les nombres de boîtes par côté : il faut les multiplier."
+			}
+		},
+		{
+			"description": "Erreur : Volume du carton (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3",
+				"m": "6",
+				"n": "4",
+				"q": "2"
+			},
+			"answers": ["1296"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume du carton, en décimètres cubes : on demande un nombre de boîtes."
+			}
+		}
+	]
+}

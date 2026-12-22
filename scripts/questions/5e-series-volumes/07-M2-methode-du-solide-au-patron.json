@@ -1,0 +1,213 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Solides > patrons",
+		"point": "5-049"
+	},
+	"title": "Méthode : du solide au patron",
+	"description": "Choisir sans calculer : le côté enroulé du rectangle d'un cylindre, le nombre de rectangles d'un prisme, ce qu'on vérifie sur un patron de pavé",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On trace le patron d'un cylindre de rayon ${{r}}~\\unit{cm}$ et de hauteur ${{h}}~\\unit{cm}$. Le côté du rectangle qui s'enroule autour du disque se calcule par…\n\n```choix\n- $2 \\times \\pi \\times {{r}}$\n- $\\pi \\times {{r}} \\times {{r}}$\n- $2 \\times {{r}}$\n- $\\pi \\times {{r}} \\times {{h}}$\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..9"
+				},
+				{
+					"name": "h",
+					"expression": "10..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ce côté fait exactement le tour du disque : c'est son **périmètre**, $2 \\times \\pi \\times {{r}}$.",
+					"$\\pi \\times {{r}} \\times {{r}}$ est l'aire du disque, et $2 \\times {{r}}$ son diamètre."
+				]
+			},
+			"hint": "Quelle longueur du disque ce côté recouvre-t-il en s'enroulant ?"
+		},
+		{
+			"statement": "Un prisme droit a pour base un {{if:n==5|pentagone ($5$ côtés)|hexagone ($6$ côtés)}}. Son patron est formé de ses deux bases et de…\n\n```choix\n- ${{n}}$ rectangles\n- ${{eval:n+2}}$ rectangles\n- $4$ rectangles\n- $2$ rectangles\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque côté de la base donne une face latérale rectangulaire : il y a donc ${{n}}$ rectangles.",
+					"${{eval:n+2}}$ est le nombre total de faces, bases comprises."
+				]
+			},
+			"hint": "Combien de faces latérales touchent une base ?"
+		},
+		{
+			"statement": "Un dessin est formé de $6$ rectangles. Pour savoir si c'est le patron d'un pavé droit, on…\n\n```choix\n- vérifie que les faces opposées sont identiques et que, une fois pliées, deux faces ne se recouvrent pas\n- vérifie seulement qu'il y a bien $6$ rectangles\n- vérifie que les $6$ rectangles sont identiques\n- vérifie que les $6$ rectangles sont alignés\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Six rectangles ne suffisent pas : en pliant, deux faces peuvent venir au même endroit, ou ne pas avoir les bonnes dimensions.",
+					"Il faut trois paires de faces opposées identiques, qui se placent chacune à leur endroit."
+				]
+			},
+			"hint": "Que peut-il arriver de gênant quand on plie le dessin ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Périmètre du disque",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"h": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : aire du disque",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"h": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diamètre",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"h": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rayon par hauteur",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"h": "10"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Un rectangle par côté",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : bases comptées",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 4 comme un pavé",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Faces opposées et recouvrement",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 6 rectangles",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tous identiques",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : alignés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

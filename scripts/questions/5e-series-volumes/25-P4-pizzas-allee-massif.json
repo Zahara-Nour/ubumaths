@@ -1,0 +1,306 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > disque",
+		"point": "5-052"
+	},
+	"title": "Problème : pizzas, allée et massif",
+	"description": "Aires de disques en situation : diamètre multiplié par 2 ou 3 ; allée autour d'un bassin ; gazon autour d'un massif rond (π ≈ 3,14)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une petite pizza a un diamètre de ${{d}}~\\unit{cm}$, une grande un diamètre de ${{eval:k*d}}~\\unit{cm}$. Elles ont la même épaisseur.\n\nLa grande contient $?$ fois plus de pizza que la petite.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "10|12|14|15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*k;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k;d}}",
+							"message": "C'est le diamètre qui est multiplié par {{k}} : compare les aires, $\\pi \\times R \\times R$.",
+							"label": "Facteur du diamètre"
+						},
+						{
+							"answer": "{{eval:k*k*k;d}}",
+							"message": "Tu as utilisé trois fois le facteur : l'aire n'utilise que deux fois le rayon.",
+							"label": "Cube"
+						},
+						{
+							"answer": "{{if:k==2|{{eval:k;d}}|{{eval:2*k;d}}}}",
+							"message": "Tu as multiplié le facteur par 2 : le rayon intervient deux fois dans un produit, il faut multiplier le facteur par lui-même.",
+							"label": "Double"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le diamètre est multiplié par ${{k}}$, donc le rayon aussi.",
+					"Dans $\\pi \\times R \\times R$, le rayon intervient deux fois : l'aire est multipliée par ${{k}} \\times {{k}} = \\textcolor{{{color:primary}}}{{{eval:k*k}}}$."
+				]
+			},
+			"hint": "Compare les aires des deux disques, pas leurs diamètres."
+		},
+		{
+			"statement": "Un bassin rond de rayon ${{r}}~\\unit{m}$ est entouré d'une allée de ${{w}}~\\unit{m}$ de large. On prend $3{,}14$ pour $\\pi$.\n\n```figure\nfenetre: {{eval:-g-1}} ; {{eval:g+1}} ; {{eval:-g-1}} ; {{eval:g+1}}\ngrille: non\ndescription: Un bassin rond, en bleu, entouré d'une allée circulaire, en orange.\n---\nO = point(0, 0)\ncercle(O, rayon={{g}}, couleur=\"noir\", epaisseur=2, remplissage=\"orange\", opacite_fond=0.3)\ncercle(O, rayon={{r}}, couleur=\"noir\", epaisseur=2, remplissage=\"bleu\", opacite_fond=0.3)\n```\n\nL'aire de l'allée est $?~\\unit{m^2}$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..6"
+				},
+				{
+					"name": "w",
+					"expression": "1|3"
+				},
+				{
+					"name": "g",
+					"expression": "eval:r+w"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:314*(g*g-r*r)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:314*g*g/100;d}}",
+							"message": "C'est l'aire du bassin et de l'allée réunis : enlève celle du bassin.",
+							"label": "Grand disque entier"
+						},
+						{
+							"answer": "{{eval:314*w*w/100;d}}",
+							"message": "Tu as calculé l'aire d'un disque dont le rayon est la largeur de l'allée : il faut soustraire l'aire du bassin à celle du grand disque.",
+							"label": "Disque de rayon la largeur"
+						},
+						{
+							"answer": "{{eval:628*w/100;d}}",
+							"message": "Tu as soustrait les périmètres : l'aire d'un disque est $\\pi \\times R \\times R$.",
+							"label": "Périmètres"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Bassin et allée réunis forment un disque de rayon ${{r}} + {{w}} = {{g}}~\\unit{m}$, d'aire $3{,}14 \\times {{g}} \\times {{g}} = {{eval:314*g*g/100;d}}~\\unit{m^2}$.",
+					"Aire du bassin : $3{,}14 \\times {{r}} \\times {{r}} = {{eval:314*r*r/100;d}}~\\unit{m^2}$.",
+					"Aire de l'allée : ${{eval:314*g*g/100;d}} - {{eval:314*r*r/100;d}} = \\textcolor{{{color:primary}}}{{{eval:314*(g*g-r*r)/100;d}}}~\\unit{m^2}$."
+				]
+			},
+			"hint": "Quel est le rayon du grand disque formé par le bassin et l'allée ?"
+		},
+		{
+			"statement": "Un jardin carré de ${{c}}~\\unit{m}$ de côté est couvert de gazon, sauf un massif de fleurs rond de ${{r}}~\\unit{m}$ de rayon. On prend $3{,}14$ pour $\\pi$.\n\nL'aire du gazon est $?~\\unit{m^2}$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "12..20"
+				},
+				{
+					"name": "r",
+					"expression": "3..5"
+				}
+			],
+			"conditions": ["c>=4*r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c*c-314*r*r/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c*c+314*r*r/100;d}}",
+							"message": "Tu as ajouté l'aire du massif : il n'y a pas de gazon à cet endroit, enlève-la.",
+							"label": "Massif ajouté"
+						},
+						{
+							"answer": "{{eval:c*c-628*r/100;d}}",
+							"message": "Tu as enlevé le périmètre du massif : enlève son aire, $\\pi \\times R \\times R$.",
+							"label": "Périmètre retiré"
+						},
+						{
+							"answer": "{{eval:c*c-1256*r*r/100;d}}",
+							"message": "Tu as pris le diamètre pour calculer l'aire du massif : la formule utilise le rayon.",
+							"label": "Diamètre pour rayon"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aire du jardin : ${{c}} \\times {{c}} = {{eval:c*c}}~\\unit{m^2}$.",
+					"Aire du massif : $3{,}14 \\times {{r}} \\times {{r}} = {{eval:314*r*r/100;d}}~\\unit{m^2}$.",
+					"Aire du gazon : ${{eval:c*c}} - {{eval:314*r*r/100;d}} = \\textcolor{{{color:primary}}}{{{eval:c*c-314*r*r/100;d}}}~\\unit{m^2}$."
+				]
+			},
+			"hint": "Quelle surface faut-il enlever à celle du jardin ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"d": "10"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Facteur du diamètre (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"d": "10"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le diamètre qui est multiplié par 3 : compare les aires, $\\pi \\times R \\times R$."
+			}
+		},
+		{
+			"description": "Erreur : Cube (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"d": "10"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé trois fois le facteur : l'aire n'utilise que deux fois le rayon."
+			}
+		},
+		{
+			"description": "Erreur : Double (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"d": "10"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le facteur par 2 : le rayon intervient deux fois dans un produit, il faut multiplier le facteur par lui-même."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"w": "3"
+			},
+			"answers": ["103,62"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Grand disque entier (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"w": "3"
+			},
+			"answers": ["153,86"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire du bassin et de l'allée réunis : enlève celle du bassin."
+			}
+		},
+		{
+			"description": "Erreur : Disque de rayon la largeur (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"w": "3"
+			},
+			"answers": ["28,26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'aire d'un disque dont le rayon est la largeur de l'allée : il faut soustraire l'aire du bassin à celle du grand disque."
+			}
+		},
+		{
+			"description": "Erreur : Périmètres (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"w": "3"
+			},
+			"answers": ["18,84"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les périmètres : l'aire d'un disque est $\\pi \\times R \\times R$."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "17",
+				"r": "4"
+			},
+			"answers": ["238,76"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Massif ajouté (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"c": "17",
+				"r": "4"
+			},
+			"answers": ["339,24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté l'aire du massif : il n'y a pas de gazon à cet endroit, enlève-la."
+			}
+		},
+		{
+			"description": "Erreur : Périmètre retiré (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"c": "17",
+				"r": "4"
+			},
+			"answers": ["263,88"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as enlevé le périmètre du massif : enlève son aire, $\\pi \\times R \\times R$."
+			}
+		},
+		{
+			"description": "Erreur : Diamètre pour rayon (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"c": "17",
+				"r": "4"
+			},
+			"answers": ["88,04"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le diamètre pour calculer l'aire du massif : la formule utilise le rayon."
+			}
+		}
+	]
+}

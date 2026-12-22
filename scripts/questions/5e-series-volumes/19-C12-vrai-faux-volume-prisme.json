@@ -1,0 +1,145 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > prisme et cylindre",
+		"point": "5-108"
+	},
+	"title": "Cours : vrai ou faux sur le volume d'un prisme droit",
+	"description": "Vrai ou faux : la base est la face posée (faux) ; même aire de base et même hauteur ; base triangle rectangle sans la moitié (faux)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La base d'un prisme droit est toujours la face sur laquelle il est posé.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Un prisme peut être couché, comme une tente : il est alors posé sur une face latérale, un rectangle.",
+					"Ses **bases** sont les deux faces parallèles et superposables, ici les triangles de devant et de derrière."
+				]
+			},
+			"hint": "Sur quelle face une tente est-elle posée ?"
+		},
+		{
+			"statement": "Deux prismes droits ont des bases de même aire et la même hauteur. Ils ont donc le même volume, même si leurs bases n'ont pas la même forme.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Volume $=$ aire de la base $\\times$ hauteur : seules ces deux grandeurs comptent, pas la forme de la base."
+				]
+			},
+			"hint": "De quoi dépend le volume d'un prisme droit ?"
+		},
+		{
+			"statement": "Un prisme droit de hauteur ${{h}}~\\unit{cm}$ a pour base un triangle rectangle dont les côtés de l'angle droit mesurent ${{a}}~\\unit{cm}$ et ${{b}}~\\unit{cm}$.\n\nSon volume est ${{a}} \\times {{b}} \\times {{h}}$, en $\\unit{cm^3}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..5"
+				},
+				{
+					"name": "b",
+					"expression": "6..8"
+				},
+				{
+					"name": "h",
+					"expression": "9..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. ${{a}} \\times {{b}}$ est l'aire d'un rectangle ; le triangle rectangle en est la **moitié**.",
+					"Le volume est donc $\\dfrac{{{a}} \\times {{b}}}{2} \\times {{h}}$."
+				]
+			},
+			"hint": "Quelle est l'aire de la base ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"h": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"h": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

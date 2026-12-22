@@ -1,0 +1,462 @@
+{
+	"id": "b79d4cb7-d138-4be0-86e5-57131c8e265d",
+	"title": "Convertir dans une autre unité",
+	"description": "Unités de volume",
+	"grades": ["5"],
+	"level": 2,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "1..9"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*0.001;d}}",
+					"expectedErrors": [
+						{
+							"label": "Facteur 10",
+							"answer": "{{eval:a/10;d}}",
+							"message": "$10$ est le facteur des longueurs : pour des volumes, on passe d'une unité à la suivante avec $1\\,000$."
+						},
+						{
+							"label": "Facteur 100",
+							"answer": "{{eval:a/100;d}}",
+							"message": "$100$ est le facteur des aires : pour des volumes, on passe d'une unité à la suivante avec $1\\,000$."
+						},
+						{
+							"label": "Sens inverse",
+							"answer": "{{eval:a*1000;d}}",
+							"message": "L'unité d'arrivée est plus grande : il en faut moins, on divise."
+						}
+					]
+				}
+			],
+			"statement": "Convertis dans l'unité demandée.\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "a[dm^3] = ?[m^3]"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Tableau de conversion des volumes.** Trois colonnes par unité ($1~\\text{m}^3 = 1000~\\text{dm}^3$) : passer à l’unité voisine plus petite multiplie par $1000$.",
+					"De $\\text{dm}^3$ à $\\text{m}^3$, on passe 1 unité vers la gauche du tableau ($\\textcolor{{{color:primary.1}}}{3}$ colonnes) : on divise par $\\textcolor{{{color:primary.1}}}{1000}$.",
+					"$$\\begin{array}{|c|c|c|c|c|c|}  &  & \\text{m}^3 &  &  & \\text{dm}^3 \\\\ \\textcolor{{{color:primary.1}}}{0} & \\textcolor{{{color:primary.1}}}{0} & \\textcolor{{{color:primary.1}}}{0,} & \\textcolor{{{color:primary.1}}}{0} & \\textcolor{{{color:primary.1}}}{0} & \\textcolor{{{color:primary.0}}}{{{a}}} \\end{array}$$",
+					"$$\\begin{align} ? &= {{a}} : \\textcolor{{{color:primary.1}}}{1000} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*0.000001;d}}",
+					"expectedErrors": [
+						{
+							"label": "Une seule étape",
+							"answer": "{{eval:a/1000;d}}",
+							"message": "Tu as converti en décimètres cubes seulement : divise encore par $1\\,000$."
+						},
+						{
+							"label": "Facteurs des aires",
+							"answer": "{{eval:a/10000;d}}",
+							"message": "$100$ est le facteur des aires : pour des volumes, on passe d'une unité à la suivante avec $1\\,000$."
+						},
+						{
+							"label": "Facteurs des longueurs",
+							"answer": "{{eval:a/100;d}}",
+							"message": "$10$ est le facteur des longueurs : pour des volumes, on passe d'une unité à la suivante avec $1\\,000$."
+						}
+					]
+				}
+			],
+			"statement": "Convertis dans l'unité demandée.\n\n$${{expression4}}$$",
+			"variables": [
+				{
+					"name": "expression4",
+					"expression": "a[cm^3] = ?[m^3]"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Tableau de conversion des volumes.** Trois colonnes par unité ($1~\\text{m}^3 = 1000~\\text{dm}^3$) : passer à l’unité voisine plus petite multiplie par $1000$.",
+					"De $\\text{cm}^3$ à $\\text{m}^3$, on passe 2 unités vers la gauche du tableau ($\\textcolor{{{color:primary.1}}}{6}$ colonnes) : on divise par $\\textcolor{{{color:primary.1}}}{1000000}$.",
+					"$$\\begin{array}{|c|c|c|c|c|c|c|c|c|}  &  & \\text{m}^3 &  &  & \\text{dm}^3 &  &  & \\text{cm}^3 \\\\ \\textcolor{{{color:primary.1}}}{0} & \\textcolor{{{color:primary.1}}}{0} & \\textcolor{{{color:primary.1}}}{0,} & \\textcolor{{{color:primary.1}}}{0} & \\textcolor{{{color:primary.1}}}{0} & \\textcolor{{{color:primary.1}}}{0} & \\textcolor{{{color:primary.1}}}{0} & \\textcolor{{{color:primary.1}}}{0} & \\textcolor{{{color:primary.0}}}{{{a}}} \\end{array}$$",
+					"$$\\begin{align} ? &= {{a}} : \\textcolor{{{color:primary.1}}}{1000000} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*1000;d}}",
+					"expectedErrors": [
+						{
+							"label": "Facteur 10",
+							"answer": "{{eval:a*10;d}}",
+							"message": "$10$ est le facteur des longueurs : pour des volumes, on passe d'une unité à la suivante avec $1\\,000$."
+						},
+						{
+							"label": "Facteur 100",
+							"answer": "{{eval:a*100;d}}",
+							"message": "$100$ est le facteur des aires : pour des volumes, on passe d'une unité à la suivante avec $1\\,000$."
+						},
+						{
+							"label": "Sens inverse",
+							"answer": "{{eval:a/1000;d}}",
+							"message": "L'unité d'arrivée est plus petite : il en faut plus, on multiplie."
+						}
+					]
+				}
+			],
+			"statement": "Convertis dans l'unité demandée.\n\n$${{expression7}}$$",
+			"variables": [
+				{
+					"name": "expression7",
+					"expression": "a[m^3] = ?[dm^3]"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Tableau de conversion des volumes.** Trois colonnes par unité ($1~\\text{m}^3 = 1000~\\text{dm}^3$) : passer à l’unité voisine plus petite multiplie par $1000$.",
+					"De $\\text{m}^3$ à $\\text{dm}^3$, on passe 1 unité vers la droite du tableau ($\\textcolor{{{color:primary.1}}}{3}$ colonnes) : on multiplie par $\\textcolor{{{color:primary.1}}}{1000}$.",
+					"$$\\begin{array}{|c|c|c|c|c|c|}  &  & \\text{m}^3 &  &  & \\text{dm}^3 \\\\  &  & \\textcolor{{{color:primary.0}}}{{{a}}} & \\textcolor{{{color:primary.1}}}{0} & \\textcolor{{{color:primary.1}}}{0} & \\textcolor{{{color:primary.1}}}{0} \\end{array}$$",
+					"$$\\begin{align} ? &= {{a}} \\times \\textcolor{{{color:primary.1}}}{1000} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*1000;d}}",
+					"expectedErrors": [
+						{
+							"label": "Facteur 10",
+							"answer": "{{eval:a*10;d}}",
+							"message": "$10$ est le facteur des longueurs : pour des volumes, on passe d'une unité à la suivante avec $1\\,000$."
+						},
+						{
+							"label": "Facteur 100",
+							"answer": "{{eval:a*100;d}}",
+							"message": "$100$ est le facteur des aires : pour des volumes, on passe d'une unité à la suivante avec $1\\,000$."
+						},
+						{
+							"label": "Sens inverse",
+							"answer": "{{eval:a/1000;d}}",
+							"message": "L'unité d'arrivée est plus petite : il en faut plus, on multiplie."
+						}
+					]
+				}
+			],
+			"statement": "Convertis dans l'unité demandée.\n\n$${{expression8}}$$",
+			"variables": [
+				{
+					"name": "expression8",
+					"expression": "a[dm^3] = ?[cm^3]"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Tableau de conversion des volumes.** Trois colonnes par unité ($1~\\text{m}^3 = 1000~\\text{dm}^3$) : passer à l’unité voisine plus petite multiplie par $1000$.",
+					"De $\\text{dm}^3$ à $\\text{cm}^3$, on passe 1 unité vers la droite du tableau ($\\textcolor{{{color:primary.1}}}{3}$ colonnes) : on multiplie par $\\textcolor{{{color:primary.1}}}{1000}$.",
+					"$$\\begin{array}{|c|c|c|c|c|c|}  &  & \\text{dm}^3 &  &  & \\text{cm}^3 \\\\  &  & \\textcolor{{{color:primary.0}}}{{{a}}} & \\textcolor{{{color:primary.1}}}{0} & \\textcolor{{{color:primary.1}}}{0} & \\textcolor{{{color:primary.1}}}{0} \\end{array}$$",
+					"$$\\begin{align} ? &= {{a}} \\times \\textcolor{{{color:primary.1}}}{1000} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*0.001;d}}",
+					"expectedErrors": [
+						{
+							"label": "Facteur 10",
+							"answer": "{{eval:a/10;d}}",
+							"message": "$10$ est le facteur des longueurs : pour des volumes, on passe d'une unité à la suivante avec $1\\,000$."
+						},
+						{
+							"label": "Facteur 100",
+							"answer": "{{eval:a/100;d}}",
+							"message": "$100$ est le facteur des aires : pour des volumes, on passe d'une unité à la suivante avec $1\\,000$."
+						},
+						{
+							"label": "Sens inverse",
+							"answer": "{{eval:a*1000;d}}",
+							"message": "L'unité d'arrivée est plus grande : il en faut moins, on divise."
+						}
+					]
+				}
+			],
+			"statement": "Convertis dans l'unité demandée.\n\n$${{expression11}}$$",
+			"variables": [
+				{
+					"name": "expression11",
+					"expression": "a[cm^3] = ?[dm^3]"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Tableau de conversion des volumes.** Trois colonnes par unité ($1~\\text{m}^3 = 1000~\\text{dm}^3$) : passer à l’unité voisine plus petite multiplie par $1000$.",
+					"De $\\text{cm}^3$ à $\\text{dm}^3$, on passe 1 unité vers la gauche du tableau ($\\textcolor{{{color:primary.1}}}{3}$ colonnes) : on divise par $\\textcolor{{{color:primary.1}}}{1000}$.",
+					"$$\\begin{array}{|c|c|c|c|c|c|}  &  & \\text{dm}^3 &  &  & \\text{cm}^3 \\\\ \\textcolor{{{color:primary.1}}}{0} & \\textcolor{{{color:primary.1}}}{0} & \\textcolor{{{color:primary.1}}}{0,} & \\textcolor{{{color:primary.1}}}{0} & \\textcolor{{{color:primary.1}}}{0} & \\textcolor{{{color:primary.0}}}{{{a}}} \\end{array}$$",
+					"$$\\begin{align} ? &= {{a}} : \\textcolor{{{color:primary.1}}}{1000} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0{,}007"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "7 dm^3 = 0{,}007 m^3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}000\\,007"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "7 cm^3 = 0{,}000\\,007 m^3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["7\\,000"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "7 m^3 = 7\\,000 dm^3",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["70\\,000"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "erreur d'un rang (m^3→dm^3)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["7\\,000"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "7 dm^3 = 7\\,000 cm^3",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0{,}007"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "7 cm^3 = 0{,}007 dm^3",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["0,5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$10$ est le facteur des longueurs : pour des volumes, on passe d'une unité à la suivante avec $1\\,000$."
+			},
+			"variables": {
+				"a": "5"
+			},
+			"description": "Erreur prévue : Facteur 10",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,05"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$100$ est le facteur des aires : pour des volumes, on passe d'une unité à la suivante avec $1\\,000$."
+			},
+			"variables": {
+				"a": "5"
+			},
+			"description": "Erreur prévue : Facteur 100",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'unité d'arrivée est plus grande : il en faut moins, on divise."
+			},
+			"variables": {
+				"a": "5"
+			},
+			"description": "Erreur prévue : Sens inverse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,005"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as converti en décimètres cubes seulement : divise encore par $1\\,000$."
+			},
+			"variables": {
+				"a": "5"
+			},
+			"description": "Erreur prévue : Une seule étape",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0,0005"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$100$ est le facteur des aires : pour des volumes, on passe d'une unité à la suivante avec $1\\,000$."
+			},
+			"variables": {
+				"a": "5"
+			},
+			"description": "Erreur prévue : Facteurs des aires",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0,05"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$10$ est le facteur des longueurs : pour des volumes, on passe d'une unité à la suivante avec $1\\,000$."
+			},
+			"variables": {
+				"a": "5"
+			},
+			"description": "Erreur prévue : Facteurs des longueurs",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$10$ est le facteur des longueurs : pour des volumes, on passe d'une unité à la suivante avec $1\\,000$."
+			},
+			"variables": {
+				"a": "5"
+			},
+			"description": "Erreur prévue : Facteur 10",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$100$ est le facteur des aires : pour des volumes, on passe d'une unité à la suivante avec $1\\,000$."
+			},
+			"variables": {
+				"a": "5"
+			},
+			"description": "Erreur prévue : Facteur 100",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0,005"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'unité d'arrivée est plus petite : il en faut plus, on multiplie."
+			},
+			"variables": {
+				"a": "5"
+			},
+			"description": "Erreur prévue : Sens inverse",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$10$ est le facteur des longueurs : pour des volumes, on passe d'une unité à la suivante avec $1\\,000$."
+			},
+			"variables": {
+				"a": "5"
+			},
+			"description": "Erreur prévue : Facteur 10",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$100$ est le facteur des aires : pour des volumes, on passe d'une unité à la suivante avec $1\\,000$."
+			},
+			"variables": {
+				"a": "5"
+			},
+			"description": "Erreur prévue : Facteur 100",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0,005"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'unité d'arrivée est plus petite : il en faut plus, on multiplie."
+			},
+			"variables": {
+				"a": "5"
+			},
+			"description": "Erreur prévue : Sens inverse",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0,5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$10$ est le facteur des longueurs : pour des volumes, on passe d'une unité à la suivante avec $1\\,000$."
+			},
+			"variables": {
+				"a": "5"
+			},
+			"description": "Erreur prévue : Facteur 10",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["0,05"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$100$ est le facteur des aires : pour des volumes, on passe d'une unité à la suivante avec $1\\,000$."
+			},
+			"variables": {
+				"a": "5"
+			},
+			"description": "Erreur prévue : Facteur 100",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["5000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'unité d'arrivée est plus grande : il en faut moins, on divise."
+			},
+			"variables": {
+				"a": "5"
+			},
+			"description": "Erreur prévue : Sens inverse",
+			"variationIndex": 4
+		}
+	]
+}

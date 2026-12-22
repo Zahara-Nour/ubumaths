@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Solides > perspective cavalière",
+		"point": "5-048"
+	},
+	"title": "Cours : la perspective cavalière",
+	"description": "Carte de cours : face de devant en vraie grandeur, arêtes fuyantes parallèles et raccourcies, arêtes cachées en pointillés",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelles sont les règles d'un dessin en **perspective cavalière** ?\n\n```solide\nforme: pave 4 2 3\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La face de **devant** est dessinée en vraie grandeur : un rectangle reste un rectangle.",
+					"Les arêtes qui partent vers l'arrière sont dessinées **parallèles** entre elles, et plus courtes que dans la réalité.",
+					"Les arêtes **cachées** sont en pointillés.",
+					"Deux arêtes parallèles du solide restent parallèles sur le dessin."
+				]
+			},
+			"hint": "Regarde la face de devant, les arêtes qui partent vers l'arrière, puis les pointillés."
+		}
+	],
+	"testSpecs": []
+}

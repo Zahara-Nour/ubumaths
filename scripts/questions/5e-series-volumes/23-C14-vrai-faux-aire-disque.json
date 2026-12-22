@@ -1,0 +1,133 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > disque",
+		"point": "5-052"
+	},
+	"title": "Cours : vrai ou faux sur l'aire d'un disque",
+	"description": "Vrai ou faux : 2 × π × R (faux) ; aire exacte r²π ; rayon doublé, aire doublée (faux : × 4)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "L'aire d'un disque de rayon $R$ est $2 \\times \\pi \\times R$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $2 \\times \\pi \\times R$ est le **périmètre** du disque, une longueur.",
+					"L'aire est $\\pi \\times R \\times R$."
+				]
+			},
+			"hint": "Dans la formule d'une aire, combien de longueurs multiplie-t-on ?"
+		},
+		{
+			"statement": "L'aire exacte d'un disque de rayon ${{r}}~\\unit{cm}$ est ${{eval:r*r}}\\pi~\\unit{cm^2}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $\\pi \\times {{r}} \\times {{r}} = {{eval:r*r}}\\pi$ : la valeur exacte garde $\\pi$."
+				]
+			},
+			"hint": "Calcule rayon $\\times$ rayon."
+		},
+		{
+			"statement": "Si on double le rayon d'un disque, son aire double.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le rayon intervient deux fois dans $\\pi \\times R \\times R$ : l'aire est multipliée par $2 \\times 2 = 4$.",
+					"Par exemple, un rayon de $3~\\unit{cm}$ donne $9\\pi~\\unit{cm^2}$, un rayon de $6~\\unit{cm}$ donne $36\\pi~\\unit{cm^2}$."
+				]
+			},
+			"hint": "Essaie avec un rayon de $1~\\unit{cm}$, puis de $2~\\unit{cm}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

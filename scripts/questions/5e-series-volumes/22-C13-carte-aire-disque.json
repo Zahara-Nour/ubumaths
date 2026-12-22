@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > disque",
+		"point": "5-052"
+	},
+	"title": "Cours : l'aire d'un disque",
+	"description": "Carte de cours : π × R × R, à côté du périmètre 2 × π × R ; valeur exacte et valeur approchée",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calculer l'**aire** d'un disque de rayon $R$ ?\n\n```figure\nfenetre: -4 ; 4 ; -4 ; 4\ngrille: non\ndescription: Un disque de centre O et un rayon, noté R.\n---\nO = point(0, 0, etiquette=\"bas\")\ncercle(O, rayon=3, couleur=\"noir\", epaisseur=2, remplissage=\"bleu\", opacite_fond=0.2)\nB = point(3, 0, visible=faux)\nsegment(O, B, couleur=\"rouge\", epaisseur=2)\ntexte(1.5, 0.5, \"R\")\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Aire $= \\pi \\times R \\times R$, dans une unité d'aire ($\\unit{cm^2}$, $\\unit{m^2}$…).",
+					"À ne pas confondre avec le **périmètre**, $2 \\times \\pi \\times R$, qui est une longueur.",
+					"Pour $R = 5~\\unit{cm}$ : $\\pi \\times 5 \\times 5 = 25\\pi$. L'aire est $25\\pi~\\unit{cm^2}$ (valeur **exacte**), environ $78{,}5~\\unit{cm^2}$ avec $\\pi \\approx 3{,}14$ (valeur **approchée**).",
+					"Si on connaît le diamètre, on commence par le diviser par $2$."
+				]
+			},
+			"hint": "Une aire se mesure en unités carrées : combien de longueurs multiplie-t-on ?"
+		}
+	],
+	"testSpecs": []
+}

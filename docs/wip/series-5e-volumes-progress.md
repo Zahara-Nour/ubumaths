@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : découpage et composition validés, phase 0 du lot proposée._
+_Mis à jour le 2026-12-22 : lot écrit et essayé en local, à créer en prod._
 
-- **État** : validations 1 et 2 faites (« oui » aux 4 questions) ; phase 0 écrite (29 neufs, 7 publiés à compléter)
-  · **Prochaine action** : après le « oui » de David, worktree `series-5e-volumes`, générateur du lot · **En attente
-  de David** : validation de la phase 0 · **Pièges** : aucun chapitre de classe lié ; « disque » est sous « Aires » ;
-  réponses gardées sous 10 000 · **Worktree** : aucun (à ouvrir au premier fichier hors `docs/`).
+- **État** : phase 0 validée ; 29 modèles neufs et 7 publiés complétés sur la branche `feat/series-5e-volumes`
+  (poussée, pas de PR) · **Prochaine action** : dès les ids écrits, migration de rangement (`--nom
+5_series_volumes`), puis une seule PR (lot + ids + migration) · **En attente de David** : `create-questions … --publier`
+  et `update-published-questions --lot volumes-erreurs-5 --publier`, depuis le worktree · **Pièges** : lot absent de
+  `main`, donc commandes avec `cd` dans le worktree ; ne pas relancer le générateur sans garder les ids ·
+  **Worktree** : `../ubumaths-wt-series-5e-volumes`.
 
 ---
 
@@ -159,7 +161,26 @@ Une erreur qui égale la bonne réponse ou une autre erreur sur un tirage (`a = 
 gardée par un `{{if}}` qui la remplace par une autre vraie erreur, ou le tirage est écarté dans un modèle neuf.
 `355bd41a` v3 et v5, hors séries, reçoivent les erreurs de v2 et v4 pour ne pas laisser le modèle à moitié complété.
 
+### Réponse de David (2026-12-22)
+
+« oui » : phase 0 validée, avec l'ajout (355bd41a v3 et v5 complétées aussi).
+
+## Lot écrit (2026-12-22)
+
+- `questions/series-5e-volumes.py` → 29 modèles dans `scripts/questions/5e-series-volumes/` ;
+  `questions/series-5e-volumes-erreurs.py` → les 7 publiés (export `5e-series-volumes-publies/`) complétés dans
+  `5e-series-volumes-erreurs/`, lot `volumes-erreurs-5` d'`update-published-questions.ts`.
+- Erreurs vérifiées sur tous les tirages (`soucis : 0`) ; `question:specs` : 36 fichiers importables, specs vertes, aucun
+  avertissement. Simulation prod : 29 à créer, 0 homonyme ; 7 cibles prêtes, preuves rouges sur le contenu actuel.
+- Base locale : 29 brouillons ; toutes les variations relues à l'écran (0 erreur de console).
+- Repris après relecture : M5 (« repérer la hauteur » pouvait se placer avant « calculer l'aire »), tente plus large que
+  haute, correction des deux verres.
+- Écarts à la phase 0 : P1 v0, tirages limités à L + l = 5, 8 ou 10 (V ÷ (L + l) reste décimal) ; `9dea9199` v0,
+  « B seul » partout au lieu du tiers (la pyramide est de 4e) ; P4 v0, « 2 × k » seulement pour k = 3 ; P4 v2,
+  « diamètre pris pour rayon » partout.
+
 ## Journal
 
 - 2026-12-22 : chapitre retrouvé, 9 points relevés, inventaire ; page unique créée ; validation demandée.
 - 2026-12-22 : découpage et composition validés (« oui », 4 recommandations) ; phase 0 proposée.
+- 2026-12-22 : phase 0 validée (« oui ») ; lot écrit et essayé en local.

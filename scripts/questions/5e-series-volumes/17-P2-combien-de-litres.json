@@ -1,0 +1,321 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > conversions",
+		"point": "5-129"
+	},
+	"title": "Problème : combien de litres ?",
+	"description": "Un volume, puis des litres : aquarium en cm, bassin en m, citerne en m³ vidée par un arrosoir de 10 L",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un aquarium a la forme d'un pavé droit. On le remplit entièrement.\n\n```solide\nforme: pave {{L}} {{l}} {{h}}\ncotes: cm\n```\n\nIl contient $?~\\unit{L}$ d'eau.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..4"
+				},
+				{
+					"name": "c",
+					"expression": "3..5"
+				},
+				{
+					"name": "L",
+					"expression": "eval:10*a"
+				},
+				{
+					"name": "l",
+					"expression": "eval:10*b"
+				},
+				{
+					"name": "h",
+					"expression": "eval:10*c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:L*l*h/1000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:L*l*h;d}}",
+							"message": "C'est le volume en centimètres cubes : il faut $1\\,000~\\unit{cm^3}$ pour faire un litre.",
+							"label": "cm³ recopiés"
+						},
+						{
+							"answer": "{{eval:L*l*h/100;d}}",
+							"message": "Tu as divisé par 100, comme pour des aires : $1~\\unit{L} = 1\\,000~\\unit{cm^3}$.",
+							"label": "Divisé par 100"
+						},
+						{
+							"answer": "{{eval:L*l*h/10;d}}",
+							"message": "Tu as divisé par 10, comme pour des longueurs : $1~\\unit{L} = 1\\,000~\\unit{cm^3}$.",
+							"label": "Divisé par 10"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{L}}~\\unit{cm} = {{a}}~\\unit{dm}$, ${{l}}~\\unit{cm} = {{b}}~\\unit{dm}$ et ${{h}}~\\unit{cm} = {{c}}~\\unit{dm}$.",
+					"Volume : ${{a}} \\times {{b}} \\times {{c}} = {{eval:a*b*c}}~\\unit{dm^3}$.",
+					"$1~\\unit{dm^3} = 1~\\unit{L}$ : l'aquarium contient $\\textcolor{{{color:primary}}}{{{eval:a*b*c}}}~\\unit{L}$."
+				]
+			},
+			"hint": "$1~\\unit{L} = 1~\\unit{dm^3}$ : et si tu écrivais les longueurs en $\\unit{dm}$ ?"
+		},
+		{
+			"statement": "Un petit bassin a la forme d'un pavé droit de ${{a}}~\\unit{m}$ de long, ${{b}}~\\unit{m}$ de large et ${{eval:c/10;d}}~\\unit{m}$ de profondeur. On le remplit entièrement.\n\nIl contient $?~\\unit{L}$ d'eau.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..3"
+				},
+				{
+					"name": "c",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*a*b*c;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b*c/10;d}}",
+							"message": "C'est le volume en mètres cubes : écris-le en litres.",
+							"label": "m³ recopiés"
+						},
+						{
+							"answer": "{{eval:10*a*b*c;d}}",
+							"message": "Tu as multiplié par 100, comme pour des aires : $1~\\unit{m^3} = 1\\,000~\\unit{L}$.",
+							"label": "Multiplié par 100"
+						},
+						{
+							"answer": "{{eval:a*b*c;d}}",
+							"message": "Tu as multiplié par 10, comme pour des longueurs : $1~\\unit{m^3} = 1\\,000~\\unit{L}$.",
+							"label": "Multiplié par 10"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Volume : ${{a}} \\times {{b}} \\times {{eval:c/10;d}} = {{eval:a*b*c/10;d}}~\\unit{m^3}$.",
+					"$1~\\unit{m^3} = 1\\,000~\\unit{L}$ : ${{eval:a*b*c/10;d}} \\times 1\\,000 = \\textcolor{{{color:primary}}}{{{eval:100*a*b*c}}}$, en litres."
+				]
+			},
+			"hint": "Calcule d'abord le volume en $\\unit{m^3}$. Combien de litres dans $1~\\unit{m^3}$ ?"
+		},
+		{
+			"statement": "Une citerne contient ${{v}}~\\unit{m^3}$ d'eau de pluie. On la vide avec un arrosoir de $10~\\unit{L}$, plein à chaque fois.\n\nOn peut remplir l'arrosoir $?$ fois.",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*v;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1000*v;d}}",
+							"message": "C'est le nombre de litres : combien d'arrosoirs de 10 litres cela fait-il ?",
+							"label": "Nombre de litres"
+						},
+						{
+							"answer": "{{eval:10*v;d}}",
+							"message": "Un mètre cube, c'est $1\\,000$ litres, pas $100$.",
+							"label": "1 m³ pris pour 100 L"
+						},
+						{
+							"answer": "{{eval:v/10;d}}",
+							"message": "Tu as divisé des mètres cubes par des litres : écris d'abord la quantité d'eau en litres.",
+							"label": "Sans conversion"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{v}}~\\unit{m^3} = {{v}} \\times 1\\,000~\\unit{L} = {{v}}\\,000~\\unit{L}$.",
+					"${{v}}\\,000 \\div 10 = \\textcolor{{{color:primary}}}{{{eval:100*v}}}$ fois."
+				]
+			},
+			"hint": "Écris d'abord la quantité d'eau en litres."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["84"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : cm³ recopiés (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["84000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume en centimètres cubes : il faut $1\\,000~\\unit{cm^3}$ pour faire un litre."
+			}
+		},
+		{
+			"description": "Erreur : Divisé par 100 (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["840"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 100, comme pour des aires : $1~\\unit{L} = 1\\,000~\\unit{cm^3}$."
+			}
+		},
+		{
+			"description": "Erreur : Divisé par 10 (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["8400"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 10, comme pour des longueurs : $1~\\unit{L} = 1\\,000~\\unit{cm^3}$."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "3"
+			},
+			"answers": ["3600"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : m³ recopiés (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "3"
+			},
+			"answers": ["3,6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume en mètres cubes : écris-le en litres."
+			}
+		},
+		{
+			"description": "Erreur : Multiplié par 100 (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "3"
+			},
+			"answers": ["360"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 100, comme pour des aires : $1~\\unit{m^3} = 1\\,000~\\unit{L}$."
+			}
+		},
+		{
+			"description": "Erreur : Multiplié par 10 (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "3"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 10, comme pour des longueurs : $1~\\unit{m^3} = 1\\,000~\\unit{L}$."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 2,
+			"variables": {
+				"v": "6"
+			},
+			"answers": ["600"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Nombre de litres (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"v": "6"
+			},
+			"answers": ["6000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de litres : combien d'arrosoirs de 10 litres cela fait-il ?"
+			}
+		},
+		{
+			"description": "Erreur : 1 m³ pris pour 100 L (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"v": "6"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un mètre cube, c'est $1\\,000$ litres, pas $100$."
+			}
+		},
+		{
+			"description": "Erreur : Sans conversion (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"v": "6"
+			},
+			"answers": ["0,6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé des mètres cubes par des litres : écris d'abord la quantité d'eau en litres."
+			}
+		}
+	]
+}

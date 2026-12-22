@@ -1,0 +1,132 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > prisme et cylindre",
+		"point": "5-053"
+	},
+	"title": "Méthode : volume d'un cylindre",
+	"description": "Étapes à ranger à partir du diamètre ; choisir le calcul du volume",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On connaît le diamètre et la hauteur d'un cylindre, et on cherche son volume. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Diviser le diamètre par $2$ pour obtenir le rayon\n- Multiplier le rayon par lui-même\n- Multiplier par $\\pi$ : on obtient l'aire de la base\n- Multiplier l'aire de la base par la hauteur\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Du diamètre au rayon, puis $\\pi \\times R \\times R$, l'aire de la base, et enfin aire de la base $\\times$ hauteur."
+				]
+			},
+			"hint": "Quelle longueur faut-il connaître pour calculer l'aire d'un disque ?"
+		},
+		{
+			"statement": "Un cylindre a pour rayon ${{r}}~\\unit{cm}$ et pour hauteur ${{h}}~\\unit{cm}$. Son volume, en $\\unit{cm^3}$, se calcule par…\n\n```choix\n- $\\pi \\times {{r}} \\times {{r}} \\times {{h}}$\n- $2 \\times \\pi \\times {{r}} \\times {{h}}$\n- $\\pi \\times {{r}} \\times {{h}} \\times {{h}}$\n- $\\pi \\times {{r}} \\times {{h}}$\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..6"
+				},
+				{
+					"name": "h",
+					"expression": "7..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aire de la base : $\\pi \\times {{r}} \\times {{r}}$. On la multiplie par la hauteur, ${{h}}$.",
+					"$2 \\times \\pi \\times {{r}}$ est le périmètre de la base : $2 \\times \\pi \\times {{r}} \\times {{h}}$ est une aire, pas un volume."
+				]
+			},
+			"hint": "Écris d'abord l'aire de la base."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Aire de la base × hauteur",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"h": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : périmètre × hauteur",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"h": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : hauteur au carré",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"h": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un seul rayon",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"h": "10"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

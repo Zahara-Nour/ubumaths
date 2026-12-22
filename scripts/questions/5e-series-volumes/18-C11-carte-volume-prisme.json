@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > prisme et cylindre",
+		"point": "5-108"
+	},
+	"title": "Cours : le volume du prisme droit",
+	"description": "Carte de cours : aire de la base × hauteur ; la base d'un prisme couché ; un exemple",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calculer le volume d'un **prisme droit** ?\n\n```solide\nforme: prisme triangle-rectangle 3 2 5\nmarquer: face devant\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Volume $=$ **aire de la base** $\\times$ **hauteur**.",
+					"La **base** est une des deux faces parallèles et superposables (ici, le triangle grisé). La **hauteur** est la distance entre ces deux bases.",
+					"Un prisme peut être **couché** : sa base n'est pas forcément la face posée sur la table.",
+					"Exemple : base d'aire $3~\\unit{cm^2}$ et hauteur $5~\\unit{cm}$ : $3 \\times 5 = 15$, soit $15~\\unit{cm^3}$."
+				]
+			},
+			"hint": "Cherche d'abord les deux faces parallèles et superposables."
+		}
+	],
+	"testSpecs": []
+}

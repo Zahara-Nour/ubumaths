@@ -1,0 +1,252 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > disque",
+		"point": "5-052"
+	},
+	"title": "Méthode : quel calcul pour un disque ?",
+	"description": "Choisir sans calculer : passer du diamètre au rayon ; aire ou périmètre ; disque percé",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On cherche l'aire d'un disque de **diamètre** ${{d}}~\\unit{cm}$. On commence par…\n\n```choix\n- calculer le rayon : ${{d}} \\div 2$\n- calculer $\\pi \\times {{d}} \\times {{d}}$\n- calculer $\\pi \\times {{d}}$\n- calculer le rayon : ${{d}} \\times 2$\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..9"
+				},
+				{
+					"name": "d",
+					"expression": "eval:2*r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire est $\\pi \\times R \\times R$ : il faut le **rayon**, la moitié du diamètre.",
+					"$\\pi \\times {{d}}$ est le périmètre du disque ; $\\pi \\times {{d}} \\times {{d}}$ serait l'aire d'un disque deux fois trop large."
+				]
+			},
+			"hint": "Quelle longueur apparaît dans la formule de l'aire ?"
+		},
+		{
+			"statement": "Un jardinier veut {{if:g==0|semer du gazon sur tout un massif rond|poser une bordure tout autour d'un massif rond}}, de rayon $R$. Pour savoir combien il lui en faut, il calcule…\n\n```choix\n- {{if:g==0|l'aire du massif : $\\pi \\times R \\times R$|le périmètre du massif : $2 \\times \\pi \\times R$}}\n- {{if:g==0|le périmètre du massif : $2 \\times \\pi \\times R$|l'aire du massif : $\\pi \\times R \\times R$}}\n- le diamètre du massif : $2 \\times R$\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "0..1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:g==0|Le gazon recouvre toute la surface : on cherche une **aire**.|La bordure fait le tour : on cherche une longueur, le **périmètre**.}}",
+					"Périmètre : $2 \\times \\pi \\times R$, avec une seule fois le rayon. Aire : $\\pi \\times R \\times R$, avec deux fois le rayon."
+				]
+			},
+			"hint": "Faut-il recouvrir la surface, ou en faire le tour ?"
+		},
+		{
+			"statement": "Un disque de rayon ${{a}}~\\unit{cm}$ est percé, en son centre, d'un trou rond de rayon ${{b}}~\\unit{cm}$. Pour calculer l'aire de la partie qui reste, on…\n\n```choix\n- soustrait l'aire du petit disque à celle du grand\n- calcule l'aire d'un disque de rayon ${{a}} - {{b}}$\n- additionne les aires des deux disques\n- soustrait le périmètre du trou à l'aire du grand disque\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "7..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On enlève une aire à une aire : $\\pi \\times {{a}} \\times {{a}} - \\pi \\times {{b}} \\times {{b}}$.",
+					"Un disque de rayon ${{a}} - {{b}}$ n'a pas la même aire que la partie qui reste."
+				]
+			},
+			"hint": "Quelle surface a-t-on enlevée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Le rayon d'abord",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : diamètre pris pour rayon",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : périmètre",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diamètre doublé",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Gazon : aire",
+			"variationIndex": 1,
+			"variables": {
+				"g": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : périmètre",
+			"variationIndex": 1,
+			"variables": {
+				"g": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diamètre",
+			"variationIndex": 1,
+			"variables": {
+				"g": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bordure : périmètre",
+			"variationIndex": 1,
+			"variables": {
+				"g": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : aire",
+			"variationIndex": 1,
+			"variables": {
+				"g": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diamètre",
+			"variationIndex": 1,
+			"variables": {
+				"g": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Grand moins petit",
+			"variationIndex": 2,
+			"variables": {
+				"a": "8",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rayon a − b",
+			"variationIndex": 2,
+			"variables": {
+				"a": "8",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 2,
+			"variables": {
+				"a": "8",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : périmètre retiré",
+			"variationIndex": 2,
+			"variables": {
+				"a": "8",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,123 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Solides > patrons",
+		"point": "5-049"
+	},
+	"title": "Cours : vrai ou faux sur les patrons de solides",
+	"description": "Vrai ou faux : 2 triangles et 3 rectangles pour un prisme triangulaire ; un seul patron (faux) ; le rectangle du cylindre et le diamètre (faux : périmètre)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le patron d'un prisme droit à base triangulaire est formé de $2$ triangles et de $3$ rectangles.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Les deux bases sont des triangles, et il y a un rectangle pour chaque côté du triangle : $3$ rectangles."
+				]
+			},
+			"hint": "Combien un triangle a-t-il de côtés ?"
+		},
+		{
+			"statement": "Un solide n'a qu'un seul patron possible.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. On peut déplier un solide de plusieurs façons : un cube, par exemple, a $11$ patrons différents."
+				]
+			},
+			"hint": "Peut-on déplier un cube en commençant par une autre arête ?"
+		},
+		{
+			"statement": "Dans le patron d'un cylindre, un côté du rectangle est la hauteur du cylindre, l'autre est le diamètre de la base.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le rectangle s'enroule autour du disque : son second côté est le **périmètre** de la base, pas le diamètre.",
+					"Ce côté vaut $2 \\times \\pi \\times R$ : un peu plus de $3$ fois le diamètre."
+				]
+			},
+			"hint": "Quand on enroule le rectangle, quelle longueur du disque recouvre-t-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

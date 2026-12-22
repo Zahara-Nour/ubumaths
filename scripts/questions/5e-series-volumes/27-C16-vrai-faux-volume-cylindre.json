@@ -1,0 +1,123 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > prisme et cylindre",
+		"point": "5-053"
+	},
+	"title": "Cours : vrai ou faux sur le volume d'un cylindre",
+	"description": "Vrai ou faux : hauteur doublée, volume doublé ; rayon doublé, volume doublé (faux : × 4) ; π × diamètre × hauteur (faux)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Si on double la hauteur d'un cylindre, sans changer son rayon, son volume double.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Volume $=$ aire de la base $\\times$ hauteur : la hauteur intervient une seule fois, le volume est multiplié par $2$."
+				]
+			},
+			"hint": "Imagine deux cylindres identiques posés l'un sur l'autre."
+		},
+		{
+			"statement": "Si on double le rayon d'un cylindre, sans changer sa hauteur, son volume double.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le rayon intervient **deux fois** dans $\\pi \\times R \\times R \\times h$ : le volume est multiplié par $2 \\times 2 = 4$."
+				]
+			},
+			"hint": "Combien de fois le rayon apparaît-il dans la formule ?"
+		},
+		{
+			"statement": "Pour calculer le volume d'un cylindre, on calcule $\\pi \\times$ diamètre $\\times$ hauteur.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $\\pi \\times$ diamètre est le **périmètre** de la base : multiplié par la hauteur, il donne l'aire de la surface qui s'enroule.",
+					"Le volume est l'**aire** de la base multipliée par la hauteur : $\\pi \\times R \\times R \\times h$."
+				]
+			},
+			"hint": "Que représente $\\pi \\times$ diamètre pour la base ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
