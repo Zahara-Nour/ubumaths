@@ -135,7 +135,7 @@ cette section (ou en a deux). `niveauxPreparation` ne vaut que pour ces séries.
   se fait par une migration **écrite à la main** (`migration-rangement.ts` refuse un modèle déjà rangé), sur le
   modèle de `questions_tcomp_0b` : ordre imposé par les triggers (tag retiré → nœud → tag posé), pas de « tout
   ou rien » (la base locale n'a pas tous les modèles de la prod), chaque point retiré garde ≥ 2 modèles. Question
-  d'accès, test rouge sans la migration, `security-auditor`, `db:migrate` par David.
+  d'accès, test rouge sans la migration, `security-auditor`, puis `db:migrate` selon les 4 conditions de `CLAUDE.md`.
 
 ## 3. Composition (validation 2)
 
@@ -222,7 +222,8 @@ Pièges propres à ces modèles :
 - Essai local d'un niveau sans classe locale (Tle comp.) : modèle de chapitre « (essai) » aux bons `grades`, lié
   à un chapitre créé dans une classe d'un autre niveau, plus sa section « Préparation » (`chapter_sections`,
   `template_id`) ; la capture montre alors deux « Préparation » (celle semée par trigger), sans importance.
-- `db:migrate` et `publier-lot --publier` sont des écritures en prod : refusées à Claude, David les lance.
+- `publier-lot --publier` (écriture de contenu en prod) : toujours lancé par David, lui donner la commande `!`.
+  `db:migrate` : Claude le lance, selon les 4 conditions de `CLAUDE.md`.
 - **Relecture des brouillons** : `creer-serie.ts` refuse un modèle non publié, donc pas de série de relecture
   avant la publication. Adresse : `/dev/modeles?noeud=<niveau>&statut=draft` (tous les brouillons du niveau ;
   nommer à David ceux d'autres chantiers) (Second degré, 2026-12-12).

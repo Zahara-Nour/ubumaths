@@ -65,7 +65,7 @@ pnpm deploy:prod                    # mise en prod + version — SUR DEMANDE DE 
 
 - Jamais « approuves-tu cette migration ? ». **Avant le SQL**, la question d'accès en français : « qui pourra lire quoi, qu'il ne pouvait pas lire avant ? ».
 - Additive → `db:migrate` au merge, depuis la branche mergée ; destructive → seulement après le `deploy:prod` qui livre le code qui n'en dépend plus.
-- `db:migrate` **autonome** (jamais depuis une tâche planifiée) si (1) question d'accès tranchée par David ; (2) tests d'intégration **rouges sans la migration** ; (3) `security-auditor` sans finding bloquant ; (4) additive, rollback en commentaire. Sinon **stop et le dire**.
+- `db:migrate` **autonome** (jamais depuis une tâche planifiée) si (1) question d'accès tranchée par David ; (2) tests d'intégration **rouges sans la migration** ; (3) `security-auditor` sans finding bloquant ; (4) additive, rollback en commentaire. Sinon **stop et le dire**. Il pousse **toutes** les migrations en attente : lister avant (`pnpm exec supabase migration list --linked`) ; celle d'une autre session attend → stop. Scripts de contenu en prod (`publier-lot --publier`…) : David seul.
 - ⛔ **Destructive** (`DROP`, `DELETE`, perte de donnée) : **toujours s'arrêter** et expliquer en français ce qui sera perdu.
 - ⚠️ **Avant tout `DROP`** : (1) **usages** : `grep -rn "<objet>" src` (chaînes PostgREST et Zod compris) = zéro ; (2) **données** réconciliées. **Le grep se colle dans le message.**
 - « Explique-moi cette migration » → qui gagne quel accès, ce qui casserait si elle était fausse ; pas le SQL.
