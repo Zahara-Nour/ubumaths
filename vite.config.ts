@@ -69,6 +69,11 @@ export default defineConfig(async ({ mode, isSsrBuild }): Promise<ViteUserConfig
 	const browserProvider = process.env.VITEST
 		? (await import('@vitest/browser-playwright')).playwright()
 		: undefined;
+	// Découpage des shards (`--shard` de la CI), chargé sous vitest seulement, pour la
+	// même raison.
+	const sequencer = process.env.VITEST
+		? (await import('./scripts/lib/shards-equilibres.ts')).SequenceurEquilibre
+		: undefined;
 
 	return {
 		plugins: [
@@ -236,6 +241,9 @@ export default defineConfig(async ({ mode, isSsrBuild }): Promise<ViteUserConfig
 			// milliers de console.error attendus, qui noyaient la vraie cause d'un échec
 			// (11 301 lignes de log pour un job rouge le 2026-10-08).
 			silent: 'passed-only',
+			// `--shard` de la CI : les fichiers lourds sont répartis entre les shards au lieu
+			// de tomber ensemble dans le même (scripts/lib/shards-equilibres.ts).
+			sequence: { sequencer },
 			coverage: {
 				provider: 'v8',
 				reporter: ['text', 'html', 'lcov'],
