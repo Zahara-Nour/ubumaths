@@ -531,9 +531,12 @@ _Vérifié le 2026-12-08._
   leur v1), avec cinq fonctions mortes qui les lisaient (`get_my|teacher|all_exercise_assignments`,
   `exercise_has_multiple_variations`, `exercise_variation_count`). `get_exercise_by_share_token`
   rend une table explicite : la fiche d'identité et le contenu de la dernière version.
-  Accès : une version se lit exactement quand son exercice se lit (la policy délègue à la RLS
-  d'`exercises`) ; elle s'écrit par le prof auteur de l'exercice. Personne ne gagne d'accès (David,
-  2026-11-25). Fonctions (`20261125183550`, PR 2, toutes avec les droits de l'appelant) :
+  Accès (`20261222131834`) : une version porte la correction, elle se lit donc **moins** que son
+  exercice : par tous si l'exercice est public, par son auteur, et par l'élève à qui il est donné
+  **seul** (`student_has_direct_exercise_access`). ⚠️ L'élève qui n'a l'exercice que par une fiche lit
+  sa fiche d'identité, jamais sa version : zéro ligne, sans erreur. Le serveur la lit pour lui
+  (`worksheets/line-contents.ts`). Elle s'écrit par le prof auteur. Test :
+  `tests/integration/corrections-fiches-base.test.ts`. Fonctions (`20261125183550`, PR 2, toutes avec les droits de l'appelant) :
   `latest_exercise_versions(ids)` rend la dernière version de chaque exercice (une ligne par
   exercice, jamais tronquée par la limite de lignes de PostgREST) ; `create_exercise_version`
   (« Nouvelle version ») recopie la dernière au numéro suivant (`created_by` = l'appelant, ou, sans
@@ -1514,7 +1517,10 @@ _Vérifié le 2026-12-08._
 ### Tuteur et recherche documentaire (RAG)
 
 `tutor_conversations` → `tutor_messages` : l'élève lit et écrit ses conversations, le professeur lit
-celles de tous les élèves. `rag_documents` → `rag_chunks` : documents du professeur ou du système
+celles de tous les élèves. ⚠️ Droit de lecture **par colonne** (`20261222131834`) :
+`exercise_correction` ne se lit par aucun compte (`42501`, `select('*')` compris), et une colonne
+ajoutée demande son `grant select (colonne)`. Même règle pour `worksheet_instances.instance_data`.
+`rag_documents` → `rag_chunks` : documents du professeur ou du système
 (`teacher_id` NULL). Code : `src/lib/server/tutor/`, `src/lib/server/rag/`, `src/routes/api/tutor`.
 
 _Vérifié le 2026-12-08._

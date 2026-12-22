@@ -343,7 +343,8 @@ conversations (`src/routes/api/account/export/+server.ts:217`).
   `tutor_conversations`, donc `exercise_correction` lui donnait la correction d'une fiche avant sa
   libération. `POST /api/tutor/conversations` ne l'écrit plus (il vérifie seulement que l'exercice est
   dans la version de fiche de l'affectation, sinon 404) et l'export de compte ne la rend plus. Les
-  lignes d'avant la portent encore.
+  lignes d'avant la portent encore, mais aucun compte ne peut plus lire cette colonne
+  (`20261222131834`, droit par colonne).
 - **Le niveau scolaire aussi.** `studentGrade` vient du client ; `ExerciseModal` et
   `/exercice/[slug]` ne l'envoient pas, donc le tuteur y parle à un élève de **6e** et le RAG filtre
   sur `6` (`api/chat/+server.ts:98`), quel que soit son niveau réel.

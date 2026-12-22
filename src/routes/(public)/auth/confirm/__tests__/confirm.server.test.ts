@@ -50,12 +50,35 @@ describe('/auth/confirm', () => {
 		expect(await redirectOf(run)).toMatchObject({ location: '/dashboard/student/work' });
 	});
 
-	it('une destination `next` hors du site est refusée', async () => {
-		const { run } = call('?token_hash=abc&type=signup&next=https://ailleurs.example/x');
+	// Décision de David (2026-12-22, V350) : page refusée → tableau de bord, avec la
+	// bienvenue après une inscription ; un caractère interdit donnait une erreur 500.
+	const REFUSED = [
+		['autre site', 'https://ailleurs.example/x'],
+		['autre site sans protocole', '//ailleurs.example/x'],
+		['tabulation', '/\t/x'],
+		['saut de ligne', '/a\nb'],
+		['caractère non encodé', '/€']
+	];
 
-		const { location } = await redirectOf(run);
-		expect(location.startsWith('/')).toBe(true);
-		expect(location).not.toContain('ailleurs.example');
+	it.each(REFUSED)('inscription, `next` refusé (%s) → bienvenue', async (_label, next) => {
+		const { run } = call(`?token_hash=abc&type=signup&next=${encodeURIComponent(next)}`);
+
+		expect(await redirectOf(run)).toMatchObject({
+			status: 303,
+			location: '/dashboard?bienvenue=1'
+		});
+	});
+
+	it.each(REFUSED)('autre lien, `next` refusé (%s) → tableau de bord', async (_label, next) => {
+		const { run } = call(`?token_hash=abc&type=magiclink&next=${encodeURIComponent(next)}`);
+
+		expect(await redirectOf(run)).toMatchObject({ status: 303, location: '/dashboard' });
+	});
+
+	it('autre lien sans `next` → accueil (inchangé)', async () => {
+		const { run } = call('?token_hash=abc&type=magiclink');
+
+		expect(await redirectOf(run)).toMatchObject({ status: 303, location: '/' });
 	});
 
 	it('mot de passe oublié → page du nouveau mot de passe (inchangé)', async () => {

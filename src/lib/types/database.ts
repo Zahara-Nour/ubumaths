@@ -19207,6 +19207,7 @@ export type Database = {
 					left_at: string;
 				}[];
 			};
+			student_has_direct_exercise_access: { Args: { p_exercise_id: string }; Returns: boolean };
 			student_has_exercise_access:
 				| { Args: { p_exercise_id: string }; Returns: boolean }
 				| { Args: { p_exercise_id: string; p_student_id: string }; Returns: boolean };
@@ -19434,6 +19435,7 @@ export type Database = {
 					week_best_reward: number;
 				}[];
 			};
+			without_corrections: { Args: { p_value: Json }; Returns: Json };
 			worksheet_line_version_editable: { Args: { p_line_id: string }; Returns: boolean };
 			worksheet_reader_payload: { Args: { p_worksheet_id: string }; Returns: Json };
 			worksheet_track_line_labels: {

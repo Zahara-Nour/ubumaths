@@ -12,7 +12,7 @@
 
 import { error, redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { getExerciseBySlug, getExercise } from '#lib/server/exercises.ts';
+import { getExerciseBySlug, getExercise, isPrivateExercise } from '#lib/server/exercises.ts';
 import { getExerciseByShareToken } from '#lib/server/exercise-share-tokens.ts';
 import type { Exercise } from '#lib/exercises/types.ts';
 import { asExerciseCategory, asExerciseFormat } from '#lib/types/exercise-row.ts';
@@ -58,6 +58,8 @@ function dbRowToExercise(
 	};
 }
 
+const PRIVATE_EXERCISE = "Cet exercice n'est pas public. Un lien de partage est requis.";
+
 export const load: PageServerLoad = async ({ params, locals, url }) => {
 	const { slug } = params;
 	const token = url.searchParams.get('token');
@@ -91,6 +93,16 @@ export const load: PageServerLoad = async ({ params, locals, url }) => {
 		}
 	}
 
+	// Exercice privé sans jeton valable : refus AVANT de lire son contenu, que la base ne donne pas à
+	// l'élève qui n'a l'exercice que par une fiche
+	if (
+		!dbExercise &&
+		((await isPrivateExercise(locals.supabase, slug, 'slug')) ||
+			(isUUID(slug) && (await isPrivateExercise(locals.supabase, slug, 'id'))))
+	) {
+		throw error(403, tokenError ?? PRIVATE_EXERCISE);
+	}
+
 	// Strategy 2: Try to fetch by slug
 	if (!dbExercise) {
 		const result = await getExerciseBySlug(locals.supabase, slug);
@@ -119,7 +131,7 @@ export const load: PageServerLoad = async ({ params, locals, url }) => {
 		if (tokenError) {
 			throw error(403, tokenError);
 		}
-		throw error(403, "Cet exercice n'est pas public. Un lien de partage est requis.");
+		throw error(403, PRIVATE_EXERCISE);
 	}
 
 	// Convert to Exercise type

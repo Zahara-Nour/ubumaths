@@ -34,6 +34,7 @@
  * 4. Server sets cookies → user is logged in
  * 5. Redirect to /dashboard?bienvenue=1 : le tableau de bord dit « adresse confirmée »
  *    (décision de David du 2026-12-08, chantier `confirmation-arrivee`), sauf `next` explicite
+ *    (un `next` refusé mène aussi au tableau de bord)
  *
  * Password Reset:
  * 1. User requests reset → Supabase sends recovery email
@@ -95,8 +96,11 @@ export const GET: RequestHandler = async ({ url, locals: { supabase } }) => {
 	const token_hash = url.searchParams.get('token_hash');
 	const type = url.searchParams.get('type');
 	const rawNext = url.searchParams.get('next');
+	// Page refusée (autre site, caractère interdit) : tableau de bord, avec la bienvenue après
+	// une inscription (décision de David du 2026-12-22, V350)
+	const refusedNextPath = type && SIGNUP_TYPES.includes(type) ? WELCOME_PATH : '/dashboard';
 	// Validate redirect URL to prevent open redirect attacks
-	const next = validateRedirectUrl(rawNext ?? '/', url.origin);
+	const next = validateRedirectUrl(rawNext ?? '/', url.origin, refusedNextPath);
 
 	logger.info('Auth confirmation request:', { type, hasOtpHash: !!token_hash });
 

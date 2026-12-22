@@ -28,6 +28,7 @@ const PIEGES = [
 	'http://localhost//site-pirate.example',
 	'http://localhost/\\site-pirate.example',
 	'/a\tb',
+	'/€',
 	'/' + 'a'.repeat(3000)
 ];
 
