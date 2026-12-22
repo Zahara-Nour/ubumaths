@@ -18,7 +18,7 @@
  *
  * On lit la TABLE avec le client de l'élève (ce que la RLS laisse voir), jamais
  * la fonction seule : c'est la ligne masquée qui faisait le 404. Les versions
- * (`exercise_versions`) suivent la lecture de l'exercice.
+ * (`exercise_versions`) suivent la lecture de l'exercice donné seul, jamais celle d'une fiche.
  *
  * Le chemin « fiche » de la même fonction (inchangé) est tenu par
  * `worksheet-assignment-voies.test.ts` et `archived-member-worksheet-access.test.ts`.

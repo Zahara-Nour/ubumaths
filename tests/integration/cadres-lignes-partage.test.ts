@@ -326,7 +326,7 @@ describe.each(OPEN)('par le lien du %s', (_, open, worksheetKeys) => {
 		}
 	});
 
-	it('le corrigé suit les mêmes règles qu’avant : le contenu de l’exercice tel qu’en base', async () => {
+	it('le contenu de l’exercice tel qu’en base, sans la correction', async () => {
 		const [stored] = await sql(
 			`select e.id, e.title, e.variables, v.shared, v.variations, v.generic_functions
 			 from public.exercises e
@@ -334,10 +334,15 @@ describe.each(OPEN)('par le lien du %s', (_, open, worksheetKeys) => {
 			 where e.id = $1 and v.number = 1`,
 			[exerciseId]
 		);
+		// La correction est retirée en base (20261222131834), et rien d'autre
+		const variations = stored.variations as Record<string, unknown>[];
+		expect(variations[0]).toHaveProperty('solution_md');
+		const visible = variations.map(({ solution_md: _solution, ...rest }) => rest);
 		const fiche = await open();
 
+		expect(fiche?.exercises.length).toBeGreaterThan(0);
 		for (const exercise of fiche?.exercises ?? []) {
-			expect(exercise.exercise).toEqual(stored);
+			expect(exercise.exercise).toEqual({ ...stored, variations: visible });
 		}
 	});
 });

@@ -747,7 +747,12 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	'student_has_exercise_access(p_exercise_id uuid)': {
 		categorie: 'predicat-rls',
 		justification:
-			'fiche : délègue à student_has_worksheet_line_access (ligne de la version et de la déclinaison de son affectation, ADR 0050) ; hors fiche : assignation active à auth.uid() ou à sa classe (membre actif)'
+			'fiche : délègue à student_has_worksheet_line_access (ligne de la version et de la déclinaison de son affectation, ADR 0050) ; hors fiche : délègue à student_has_direct_exercise_access'
+	},
+	'student_has_direct_exercise_access(p_exercise_id uuid)': {
+		categorie: 'predicat-rls',
+		justification:
+			'hors fiche seulement : assignation active posée par l’auteur, à auth.uid() ou à sa classe (membre actif) ; ouvre exercise_versions, correction comprise'
 	},
 	'student_has_worksheet_access(p_worksheet_id uuid)': {
 		categorie: 'predicat-rls',
