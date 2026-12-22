@@ -5,8 +5,10 @@
 	},
 	"grade": "5",
 	"niveauxPreparation": ["6", "CM2", "CM1"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "3bee791e-9a1b-4123-90b2-4190a6d38b8b",
 			"title": "5e · En fonction de · Cours",
 			"series_type": "course",
 			"notion": "Généralités sur les fonctions",
@@ -30,6 +32,7 @@
 			]
 		},
 		{
+			"id": "fef4bbd4-99c1-47d6-863e-5c78091cbbc0",
 			"title": "5e · En fonction de · Applications",
 			"series_type": "applications",
 			"notion": "Généralités sur les fonctions",
@@ -47,6 +50,7 @@
 			]
 		},
 		{
+			"id": "63d99310-e838-4684-9691-07bc0f6ed05c",
 			"title": "5e · Lire un tableau de valeurs · Cours",
 			"series_type": "course",
 			"notion": "Généralités sur les fonctions",
@@ -70,6 +74,7 @@
 			]
 		},
 		{
+			"id": "a2ae908c-4093-4e67-8ece-f71fdb7781a0",
 			"title": "5e · Lire un tableau de valeurs · Méthodes",
 			"series_type": "methods",
 			"notion": "Généralités sur les fonctions",
@@ -87,6 +92,7 @@
 			]
 		},
 		{
+			"id": "8d954b83-8353-40e4-9448-b5af81e12549",
 			"title": "5e · Lire un tableau de valeurs · Applications",
 			"series_type": "applications",
 			"notion": "Généralités sur les fonctions",
@@ -110,6 +116,7 @@
 			]
 		},
 		{
+			"id": "15aa95bf-00fb-4778-897c-31ac7959d568",
 			"title": "5e · Produire un tableau de valeurs · Cours",
 			"series_type": "course",
 			"notion": "Généralités sur les fonctions",
@@ -133,6 +140,7 @@
 			]
 		},
 		{
+			"id": "ed40cf09-304a-4b91-b972-f3d7a6042e3a",
 			"title": "5e · Produire un tableau de valeurs · Méthodes",
 			"series_type": "methods",
 			"notion": "Généralités sur les fonctions",
@@ -150,6 +158,7 @@
 			]
 		},
 		{
+			"id": "64467c36-52f5-44b9-9eb5-abcbad850e90",
 			"title": "5e · Produire un tableau de valeurs · Applications",
 			"series_type": "applications",
 			"notion": "Généralités sur les fonctions",
@@ -173,6 +182,7 @@
 			]
 		},
 		{
+			"id": "76e403ee-eebf-4908-a2d7-d6c26dc8701b",
 			"title": "5e · Formule d'une dépendance · Cours",
 			"series_type": "course",
 			"notion": "Généralités sur les fonctions",
@@ -196,6 +206,7 @@
 			]
 		},
 		{
+			"id": "10e082f3-3bd3-4d35-910a-408478744d02",
 			"title": "5e · Formule d'une dépendance · Méthodes",
 			"series_type": "methods",
 			"notion": "Généralités sur les fonctions",
@@ -213,6 +224,7 @@
 			]
 		},
 		{
+			"id": "ea8f7c22-85b1-4b6e-a174-608582dec18d",
 			"title": "5e · Formule d'une dépendance · Applications",
 			"series_type": "applications",
 			"notion": "Généralités sur les fonctions",
@@ -230,6 +242,7 @@
 			]
 		},
 		{
+			"id": "7e1db017-799d-4689-927e-387cdc754085",
 			"title": "5e · Formule d'une dépendance · Problèmes",
 			"series_type": "problems",
 			"notion": "Généralités sur les fonctions",
@@ -247,6 +260,7 @@
 			]
 		},
 		{
+			"id": "e31ff2a3-a999-41ae-950e-0175bdae5577",
 			"title": "5e · Entrées et sorties d'un programme · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "Variables et instructions",
@@ -270,6 +284,7 @@
 			]
 		},
 		{
+			"id": "62103fbc-1288-4a01-be3a-3499a229cc06",
 			"title": "5e · Tableaux de valeurs et formules · Bilan",
 			"series_type": "review",
 			"notion": "Généralités sur les fonctions",
@@ -365,6 +380,7 @@
 			]
 		},
 		{
+			"id": "101d24db-8e98-43b9-906a-7a6792e07407",
 			"title": "5e · Lire un graphique cartésien · Cours",
 			"series_type": "course",
 			"notion": "Généralités sur les fonctions",
@@ -388,6 +404,7 @@
 			]
 		},
 		{
+			"id": "78549bff-e87d-429b-9dae-c9f7617b08f8",
 			"title": "5e · Lire un graphique cartésien · Méthodes",
 			"series_type": "methods",
 			"notion": "Généralités sur les fonctions",
@@ -405,6 +422,7 @@
 			]
 		},
 		{
+			"id": "f13cf56a-1520-4c44-87bd-8e2727e7b7f9",
 			"title": "5e · Lire un graphique cartésien · Applications",
 			"series_type": "applications",
 			"notion": "Généralités sur les fonctions",
@@ -428,6 +446,7 @@
 			]
 		},
 		{
+			"id": "374f5367-7ab0-4905-bf89-3140aef37eea",
 			"title": "5e · Interpréter un graphique cartésien · Cours",
 			"series_type": "course",
 			"notion": "Généralités sur les fonctions",
@@ -451,6 +470,7 @@
 			]
 		},
 		{
+			"id": "6c22c694-cced-489c-9e81-38de02a0dc12",
 			"title": "5e · Interpréter un graphique cartésien · Méthodes",
 			"series_type": "methods",
 			"notion": "Généralités sur les fonctions",
@@ -468,6 +488,7 @@
 			]
 		},
 		{
+			"id": "16935af0-6b71-4048-9842-2290c31ec95d",
 			"title": "5e · Interpréter un graphique cartésien · Applications",
 			"series_type": "applications",
 			"notion": "Généralités sur les fonctions",
@@ -485,6 +506,7 @@
 			]
 		},
 		{
+			"id": "5fbac393-2c11-4ded-bc6b-d2762f5d4caf",
 			"title": "5e · Interpréter un graphique cartésien · Problèmes",
 			"series_type": "problems",
 			"notion": "Généralités sur les fonctions",
@@ -502,6 +524,7 @@
 			]
 		},
 		{
+			"id": "5ea59ef5-3872-4863-a9f4-2a23886982e3",
 			"title": "5e · Reconnaître la proportionnalité sur un graphique · Cours",
 			"series_type": "course",
 			"notion": "caractérisation",
@@ -525,6 +548,7 @@
 			]
 		},
 		{
+			"id": "eca79944-ca09-4367-bc81-9274d0a6d199",
 			"title": "5e · Reconnaître la proportionnalité sur un graphique · Applications",
 			"series_type": "applications",
 			"notion": "caractérisation",
@@ -554,6 +578,7 @@
 			]
 		},
 		{
+			"id": "c799084f-e374-4eeb-8611-033c08bfcc63",
 			"title": "5e · Graphiques · Bilan",
 			"series_type": "review",
 			"notion": "Généralités sur les fonctions",
@@ -631,6 +656,7 @@
 			]
 		},
 		{
+			"id": "19e5e06b-1570-40aa-8567-9d1cc6ead626",
 			"title": "5e · Préparation · Lire un tableau, une courbe et appliquer une formule avant la 5e",
 			"section": "Préparation",
 			"items": [
