@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : PR 1 (#4439) mergée le 2026-12-22, **pas encore en prod**. PR 2 codée le 2026-12-22 (branche
-  `feat/corrections-fiches-pr2`, migration `20261222131834`), revues faites, rien de bloquant.
-- **Prochaine action** : après le `deploy:prod` qui livre #4439, merger la PR 2, puis `pnpm db:migrate` depuis `main`,
+  `feat/corrections-fiches-pr2`, migration `20261222131834`), revues faites, rien de bloquant ; PR ouverte en **brouillon**.
+- **Prochaine action** : après le `deploy:prod` qui livre #4439, sortir la PR 2 du brouillon et la merger, puis `pnpm db:migrate` depuis `main`,
   puis relire en prod qu'une fiche distribuée s'affiche encore (énoncé, correction libérée, PDF d'un lien).
 - **En attente de David** : `deploy:prod`, à sa demande explicite.
 - **Pièges** : ⛔ ne pas merger la PR 2 avant ce déploiement, même CI verte : le code en prod lit encore le contenu avec
