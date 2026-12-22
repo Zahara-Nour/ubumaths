@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On divise par $-2$, négatif : le sens $\\textcolor{{{color:primary.0}}}{\\text{change}}$, $\\textcolor{{{color:primary.0}}}{x>-3}$.",
+					"{{solution:html}}. On divise par $-2$, négatif : le sens $\\textcolor{{{color:primary.0}}}{\\text{change}}$, $\\textcolor{{{color:primary.0}}}{x>-3}$.",
 					"Test : $x=0$ vérifie $-2\\times 0<6$, mais pas $x<-3$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Inégalité large : $4$ est solution, crochet $\\textcolor{{{color:primary.0}}}{\\text{fermé}}$ en $4$ ; toujours ouvert en $+\\infty$."
+					"{{solution:html}}. Inégalité large : $4$ est solution, crochet $\\textcolor{{{color:primary.0}}}{\\text{fermé}}$ en $4$ ; toujours ouvert en $+\\infty$."
 				]
 			},
 			"hint": "Refais l'étape, ou teste un nombre de l'intervalle proposé."
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$3x>-1$, puis on divise par $3$, positif : $x>-\\dfrac{1}{3}$.",
+					"{{solution:html}}. $3x>-1$, puis on divise par $3$, positif : $x>-\\dfrac{1}{3}$.",
 					"$S=\\textcolor{{{color:primary.0}}}{\\left]-\\frac{1}{3}\\,;\\,+\\infty\\right[}$."
 				]
 			},
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Ses solutions forment en général un $\\textcolor{{{color:primary.0}}}{\\text{intervalle}}$ : une infinité de nombres. Par exemple $x>2$ : $3$, $4$, $2{,}5$…"
+					"{{solution:html}}. Ses solutions forment en général un $\\textcolor{{{color:primary.0}}}{\\text{intervalle}}$ : une infinité de nombres. Par exemple $x>2$ : $3$, $4$, $2{,}5$…"
 				]
 			},
 			"hint": "Refais l'étape, ou teste un nombre de l'intervalle proposé."
@@ -92,7 +92,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}« Au plus $20$ » : $20$ ou moins, donc $\\textcolor{{{color:primary.0}}}{p\\leqslant 20}$."
+					"{{solution:html}}. « Au plus $20$ » : $20$ ou moins, donc $\\textcolor{{{color:primary.0}}}{p\\leqslant 20}$."
 				]
 			},
 			"hint": "Refais l'étape, ou teste un nombre de l'intervalle proposé."

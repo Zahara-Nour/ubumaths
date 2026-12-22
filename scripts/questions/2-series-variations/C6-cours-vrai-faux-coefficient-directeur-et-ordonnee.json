@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$f(0)=3-2\\times 0=\\textcolor{{{color:primary.0}}}{3}$ : l'ordonnée à l'origine est $3$.",
+					"{{solution:html}}. $f(0)=3-2\\times 0=\\textcolor{{{color:primary.0}}}{3}$ : l'ordonnée à l'origine est $3$.",
 					"$-2$ est le coefficient directeur, le nombre qui multiplie $x$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$f(x+1)=4x+4+1=f(x)+\\textcolor{{{color:primary.0}}}{4}$ : c'est le coefficient directeur."
+					"{{solution:html}}. $f(x+1)=4x+4+1=f(x)+\\textcolor{{{color:primary.0}}}{4}$ : c'est le coefficient directeur."
 				]
 			},
 			"hint": "p est la valeur de f en 0 ; m est l'augmentation de f(x) quand x augmente de 1."
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Pour une fonction affine, ce quotient vaut toujours $\\textcolor{{{color:primary.0}}}{m}$, quels que soient $a\\neq b$ : le taux d'accroissement est $\\textcolor{{{color:primary.0}}}{\\text{le même partout}}$."
+					"{{solution:html}}. Pour une fonction affine, ce quotient vaut toujours $\\textcolor{{{color:primary.0}}}{m}$, quels que soient $a\\neq b$ : le taux d'accroissement est $\\textcolor{{{color:primary.0}}}{\\text{le même partout}}$."
 				]
 			},
 			"hint": "p est la valeur de f en 0 ; m est l'augmentation de f(x) quand x augmente de 1."
@@ -75,7 +75,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$f(0)=m\\times 0+p=p$ : le point $\\textcolor{{{color:primary.0}}}{(0\\,;p)}$ est sur la droite, sur l'axe des ordonnées."
+					"{{solution:html}}. $f(0)=m\\times 0+p=p$ : le point $\\textcolor{{{color:primary.0}}}{(0\\,;p)}$ est sur la droite, sur l'axe des ordonnées."
 				]
 			},
 			"hint": "p est la valeur de f en 0 ; m est l'augmentation de f(x) quand x augmente de 1."
@@ -91,7 +91,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$m=\\dfrac{f(4)-f(2)}{4-2}=\\dfrac{9-5}{2}=\\textcolor{{{color:primary.0}}}{2}$."
+					"{{solution:html}}. $m=\\dfrac{f(4)-f(2)}{4-2}=\\dfrac{9-5}{2}=\\textcolor{{{color:primary.0}}}{2}$."
 				]
 			},
 			"hint": "p est la valeur de f en 0 ; m est l'augmentation de f(x) quand x augmente de 1."

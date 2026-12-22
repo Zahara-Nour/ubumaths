@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une fréquence est l'effectif d'une valeur divisé par l'effectif total.",
+					"{{solution:html}}. Une fréquence est l'effectif d'une valeur divisé par l'effectif total.",
 					"L'effectif d'une valeur ne dépasse jamais l'effectif total : une fréquence est comprise entre $0$ et $1$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$1 \\div 4 = 0{,}25$ et $\\frac{1}{4} = \\frac{25}{100}$, c'est-à-dire $25~\\%$ : ce sont trois écritures du même nombre."
+					"{{solution:html}}. $1 \\div 4 = 0{,}25$ et $\\frac{1}{4} = \\frac{25}{100}$, c'est-à-dire $25~\\%$ : ce sont trois écritures du même nombre."
 				]
 			},
 			"hint": "Calcule $1 \\div 4$."
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les effectifs de toutes les valeurs s'ajoutent en l'effectif total : divisée par l'effectif total, leur somme donne $1$, c'est-à-dire $100~\\%$.",
+					"{{solution:html}}. Les effectifs de toutes les valeurs s'ajoutent en l'effectif total : divisée par l'effectif total, leur somme donne $1$, c'est-à-dire $100~\\%$.",
 					"Par exemple : $\\frac{6}{24} + \\frac{10}{24} + \\frac{8}{24} = \\frac{24}{24} = 1$."
 				]
 			},
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}5e A : $\\frac{15}{30} = 0{,}5$, soit $50~\\%$ ; 5e B : $\\frac{12}{20} = 0{,}6$, soit $60~\\%$.",
+					"{{solution:html}}. 5e A : $\\frac{15}{30} = 0{,}5$, soit $50~\\%$ ; 5e B : $\\frac{12}{20} = 0{,}6$, soit $60~\\%$.",
 					"La fréquence est plus grande en 5e B. Les deux classes n'ont pas le même nombre d'élèves : on compare les fréquences, pas les effectifs."
 				]
 			},

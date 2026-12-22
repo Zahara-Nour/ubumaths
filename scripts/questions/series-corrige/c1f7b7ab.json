@@ -1,0 +1,144 @@
+{
+	"id": "c1f7b7ab-0def-43f9-9d40-a4aa89e2a4f7",
+	"title": "Cours : vrai ou faux sur formule, tableau et graphique",
+	"description": "Vrai ou faux : axe de la grandeur de départ, sens d'un point, accord de la formule et du tableau",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Quelle grandeur dépend de l'autre ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Sur le graphique qui représente le prix en fonction du nombre de places, le nombre de places se lit sur l'axe horizontal.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La grandeur de départ, ici le nombre de places, se lit sur l'axe horizontal ; le prix, qui en dépend, sur l'axe vertical."
+				]
+			}
+		},
+		{
+			"hint": "Quelle coordonnée donne le nombre de places ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Sur le graphique qui représente le prix, en euros, en fonction du nombre de places, le point de coordonnées $(2 ; {{k}})$ veut dire que ${{k}}$ places coûtent $2~\\unit{€}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "10..30"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La première coordonnée se lit sur l'axe horizontal : c'est le nombre de places, $2$.",
+					"Le point veut dire que $2$ places coûtent ${{k}}~\\unit{€}$."
+				]
+			}
+		},
+		{
+			"hint": "Calcule $P(2)$ avec la formule.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Le prix, en euros, de $n$ places est $P(n) = {{a}}n + {{b}}$. Un tableau de valeurs donne ${{eval:2*a+b}}$ pour $n = 2$ : le tableau et la formule sont d'accord pour $n = 2$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $P(2) = {{a}} \\times 2 + {{b}} = {{eval:2*a+b}}$ : c'est la valeur du tableau."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "15"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "15"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		}
+	]
+}

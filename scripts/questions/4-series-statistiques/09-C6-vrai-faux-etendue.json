@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}L'étendue se calcule avec les **valeurs** : la plus grande valeur moins la plus petite.",
+					"{{solution:html}}. L'étendue se calcule avec les **valeurs** : la plus grande valeur moins la plus petite.",
 					"Les effectifs disent combien de fois chaque valeur apparaît ; ils ne changent pas l'étendue."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$9$ ; $10$ ; $11$ et $2$ ; $10$ ; $18$ ont la même moyenne, $10$.",
+					"{{solution:html}}. $9$ ; $10$ ; $11$ et $2$ ; $10$ ; $18$ ont la même moyenne, $10$.",
 					"Leurs étendues sont $2$ et $16$ : la seconde est bien plus dispersée."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Étendue nulle : la plus grande valeur est égale à la plus petite.",
+					"{{solution:html}}. Étendue nulle : la plus grande valeur est égale à la plus petite.",
 					"Toutes les valeurs, comprises entre les deux, sont donc égales."
 				]
 			},

@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\cos'(x)=-\\sin x$ : attention au signe moins. C'est la dérivée de sinus qui est cosinus."
+					"{{solution:html}}. $\\cos'(x)=-\\sin x$ : attention au signe moins. C'est la dérivée de sinus qui est cosinus."
 				]
 			},
 			"hint": "$\\sin'=\\cos$ et $\\cos'=-\\sin$."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\sin'(x)=\\cos x\\geqslant0$ sur $\\left[-\\dfrac{\\pi}{2}\\,;\\,\\dfrac{\\pi}{2}\\right]$ : sinus y croît de $-1$ à $1$."
+					"{{solution:html}}. $\\sin'(x)=\\cos x\\geqslant0$ sur $\\left[-\\dfrac{\\pi}{2}\\,;\\,\\dfrac{\\pi}{2}\\right]$ : sinus y croît de $-1$ à $1$."
 				]
 			},
 			"hint": "$\\sin'=\\cos$ et $\\cos'=-\\sin$."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\cos'(x)=-\\sin x\\leqslant0$ sur $\\left[0\\,;\\,\\pi\\right]$ : cosinus y décroît de $1$ à $-1$."
+					"{{solution:html}}. $\\cos'(x)=-\\sin x\\leqslant0$ sur $\\left[0\\,;\\,\\pi\\right]$ : cosinus y décroît de $1$ à $-1$."
 				]
 			},
 			"hint": "$\\sin'=\\cos$ et $\\cos'=-\\sin$."
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\left(\\sin\\left(ax+b\\right)\\right)'=a\\cos\\left(ax+b\\right)$ : la dérivée est $x\\mapsto2\\cos\\left(2x\\right)$. Le facteur $2$ vient de la dérivée de $2x$."
+					"{{solution:html}}. $\\left(\\sin\\left(ax+b\\right)\\right)'=a\\cos\\left(ax+b\\right)$ : la dérivée est $x\\mapsto2\\cos\\left(2x\\right)$. Le facteur $2$ vient de la dérivée de $2x$."
 				]
 			},
 			"hint": "$\\sin'=\\cos$ et $\\cos'=-\\sin$."

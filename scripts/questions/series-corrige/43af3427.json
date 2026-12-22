@@ -1,0 +1,137 @@
+{
+	"id": "43af3427-81b4-4d35-b173-66f602064d4c",
+	"title": "Cours : vrai ou faux sur la symétrie axiale",
+	"description": "Vrai ou faux : longueurs conservées (tirée), angles conservés, cercle de même rayon (tiré)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "En pliant, les deux segments se superposent-ils ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Le symétrique d'un segment de ${{l}}~\\unit{cm}$ par rapport à une droite mesure ${{l}}~\\unit{cm}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La symétrie axiale **conserve les longueurs** : le symétrique mesure aussi $\\textcolor{{{color:primary.0}}}{{{l}}~\\unit{cm}}$."
+				]
+			}
+		},
+		{
+			"hint": "En pliant, l'angle et son symétrique se superposent-ils ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "La symétrie axiale change la mesure des angles.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La symétrie axiale **conserve les angles** : un angle et son symétrique ont la même mesure. Seul le sens de la figure change."
+				]
+			}
+		},
+		{
+			"hint": "La symétrie conserve-t-elle les longueurs ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Le symétrique d'un cercle de rayon ${{r}}~\\unit{cm}$ par rapport à une droite est un cercle de rayon ${{r}}~\\unit{cm}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le symétrique d'un cercle est un cercle de **même rayon** $\\textcolor{{{color:primary.0}}}{{{r}}~\\unit{cm}}$, centré au symétrique du centre."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"l": "5"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"l": "5"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"r": "3"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"r": "3"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		}
+	]
+}

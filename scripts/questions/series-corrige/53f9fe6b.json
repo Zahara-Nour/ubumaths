@@ -1,0 +1,143 @@
+{
+	"id": "53f9fe6b-09cf-4118-873b-814842cbbc8e",
+	"title": "Cours : vrai ou faux sur le test d’une égalité",
+	"description": "Vrai ou faux : vraie pour x = 2 donc pour tout x (faux) ; k x + b = k a + b vraie pour x = a (vrai, nombres tirés) ; on calcule seulement le membre de gauche (faux)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Essaie $x + x = x \\times x$ avec $x = 2$, puis avec $x = 3$.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Si une égalité est vraie pour $x = 2$, elle est vraie pour tout nombre $x$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Une égalité peut être vraie pour une valeur et fausse pour une autre.",
+					"Exemple : $x + x = x \\times x$ est vraie pour $x = 2$ ($4 = 4$), mais fausse pour $x = 3$ ($6 \\neq 9$)."
+				]
+			}
+		},
+		{
+			"hint": "Remplace $x$ par ${{a}}$ dans le membre de gauche.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "L'égalité ${{k}}x + {{b}} = {{eval:k*a+b}}$ est vraie pour $x = {{a}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Membre de gauche : ${{k}} \\times {{a}} + {{b}} = {{eval:k*a}} + {{b}} = {{eval:k*a+b}}$.",
+					"Membre de droite : ${{eval:k*a+b}}$. Les deux membres sont égaux : l'égalité est vraie pour $x = {{a}}$."
+				]
+			}
+		},
+		{
+			"hint": "Que faut-il comparer pour savoir si une égalité est vraie ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Pour tester une égalité, on calcule seulement le membre de gauche.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. On calcule **les deux membres** avec la même valeur, puis on les compare.",
+					"Si les deux résultats sont égaux, l'égalité est vraie pour cette valeur ; sinon, elle est fausse."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"k": "2"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"k": "2"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 2
+		}
+	]
+}

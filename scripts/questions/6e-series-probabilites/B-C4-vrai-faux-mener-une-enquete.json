@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Ses amis ont souvent les mêmes goûts : leurs réponses ne disent pas l'avis de tout le collège.",
+					"{{solution:html}}. Ses amis ont souvent les mêmes goûts : leurs réponses ne disent pas l'avis de tout le collège.",
 					"Il faut interroger assez d'élèves, dans toutes les classes."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le tableau donne l'effectif de chaque réponse ; le diagramme se construit à partir de ces effectifs."
+					"{{solution:html}}. Le tableau donne l'effectif de chaque réponse ; le diagramme se construit à partir de ces effectifs."
 				]
 			},
 			"hint": "De quoi a-t-on besoin pour tracer les barres ?"
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On répond par oui ou par non : la réponse ne donne aucun nombre d'heures.",
+					"{{solution:html}}. On répond par oui ou par non : la réponse ne donne aucun nombre d'heures.",
 					"Il faut demander : « Combien d'heures de sport fais-tu par semaine ? »"
 				]
 			},
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On mène l'enquête pour répondre à une question : la conclusion y répond, à l'aide du tableau ou du diagramme."
+					"{{solution:html}}. On mène l'enquête pour répondre à une question : la conclusion y répond, à l'aide du tableau ou du diagramme."
 				]
 			},
 			"hint": "Pourquoi mène-t-on une enquête ?"

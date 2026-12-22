@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un cube de $2~\\unit{cm}$ d'arête se remplit de $2 \\times 2 \\times 2 = 8$ cubes de $1~\\unit{cm}$ d'arête.\n\n```cubes\nhauteurs: 2 2 / 2 2\n```",
+					"{{solution:html}}. Un cube de $2~\\unit{cm}$ d'arête se remplit de $2 \\times 2 \\times 2 = 8$ cubes de $1~\\unit{cm}$ d'arête.\n\n```cubes\nhauteurs: 2 2 / 2 2\n```",
 					"Son volume est $8~\\unit{cm^3}$, pas $2~\\unit{cm^3}$."
 				]
 			},
@@ -42,7 +42,7 @@
 				}
 			],
 			"correction": {
-				"steps": ["{{solution:html}}C'est la définition du centimètre cube."]
+				"steps": ["{{solution:html}}. C'est la définition du centimètre cube."]
 			},
 			"hint": "Que veut dire « centimètre cube » ?"
 		},
@@ -57,7 +57,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le $\\unit{cm^2}$ mesure une **aire** ; un volume se mesure en $\\unit{cm^3}$."
+					"{{solution:html}}. Le $\\unit{cm^2}$ mesure une **aire** ; un volume se mesure en $\\unit{cm^3}$."
 				]
 			},
 			"hint": "Une surface ou un solide : que mesure le $\\unit{cm^2}$ ?"
@@ -78,7 +78,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Chaque cube a un volume de $1~\\unit{cm^3}$.",
+					"{{solution:html}}. Chaque cube a un volume de $1~\\unit{cm^3}$.",
 					"${{n}}$ cubes font ${{n}}~\\unit{cm^3}$."
 				]
 			},

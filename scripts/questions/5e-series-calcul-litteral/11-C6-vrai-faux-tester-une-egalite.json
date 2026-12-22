@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une égalité peut être vraie pour une valeur et fausse pour une autre.",
+					"{{solution:html}}. Une égalité peut être vraie pour une valeur et fausse pour une autre.",
 					"Exemple : $x + x = x \\times x$ est vraie pour $x = 2$ ($4 = 4$), mais fausse pour $x = 3$ ($6 \\neq 9$)."
 				]
 			},
@@ -56,7 +56,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Membre de gauche : ${{k}} \\times {{a}} + {{b}} = {{eval:k*a}} + {{b}} = {{eval:k*a+b}}$.",
+					"{{solution:html}}. Membre de gauche : ${{k}} \\times {{a}} + {{b}} = {{eval:k*a}} + {{b}} = {{eval:k*a+b}}$.",
 					"Membre de droite : ${{eval:k*a+b}}$. Les deux membres sont égaux : l'égalité est vraie pour $x = {{a}}$."
 				]
 			},
@@ -73,7 +73,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On calcule **les deux membres** avec la même valeur, puis on les compare.",
+					"{{solution:html}}. On calcule **les deux membres** avec la même valeur, puis on les compare.",
 					"Si les deux résultats sont égaux, l'égalité est vraie pour cette valeur ; sinon, elle est fausse."
 				]
 			},

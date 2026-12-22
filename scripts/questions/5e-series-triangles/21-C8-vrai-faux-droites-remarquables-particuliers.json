@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Dans un triangle isocèle en $A$, la hauteur issue de $A$ est aussi la médiane issue de $A$ : elle passe par le milieu de $[BC]$."
+					"{{solution:html}}. Dans un triangle isocèle en $A$, la hauteur issue de $A$ est aussi la médiane issue de $A$ : elle passe par le milieu de $[BC]$."
 				]
 			},
 			"hint": "Pense à l'axe de symétrie du triangle isocèle."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$(BA)$ passe par $B$ et elle est perpendiculaire à $(AC)$, puisque l'angle en $A$ est droit.",
+					"{{solution:html}}. $(BA)$ passe par $B$ et elle est perpendiculaire à $(AC)$, puisque l'angle en $A$ est droit.",
 					"C'est donc la hauteur issue de $B$."
 				]
 			},
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le centre du cercle circonscrit d'un triangle rectangle est le **milieu de l'hypoténuse**.",
+					"{{solution:html}}. Le centre du cercle circonscrit d'un triangle rectangle est le **milieu de l'hypoténuse**.",
 					"Le sommet de l'angle droit est sur le cercle, pas en son centre."
 				]
 			},
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est vrai seulement si le triangle est isocèle en $A$.",
+					"{{solution:html}}. C'est vrai seulement si le triangle est isocèle en $A$.",
 					"Dans un triangle quelconque, le pied de la hauteur n'est pas le milieu de $[BC]$."
 				]
 			},

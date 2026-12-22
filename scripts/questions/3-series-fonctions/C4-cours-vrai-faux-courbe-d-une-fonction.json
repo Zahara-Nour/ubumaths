@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La courbe de $f$ est formée des points $(x\\,;\\,f(x))$.",
+					"{{solution:html}}. La courbe de $f$ est formée des points $(x\\,;\\,f(x))$.",
 					"$A(2\\,;\\,5)$ en fait partie exactement quand $f(2)=5$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le nombre $x$ se place sur l'axe des abscisses.",
+					"{{solution:html}}. Le nombre $x$ se place sur l'axe des abscisses.",
 					"Son image $f(x)$ se lit sur l'axe des **ordonnées**."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Deux points sur une même verticale ont la même abscisse $x$.",
+					"{{solution:html}}. Deux points sur une même verticale ont la même abscisse $x$.",
 					"Ils donneraient deux images à $x$ : impossible, $x$ n'a qu'une image."
 				]
 			},

@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$1$ n'a qu'un seul diviseur, lui-même : il n'est pas premier.",
+					"{{solution:html}}. $1$ n'a qu'un seul diviseur, lui-même : il n'est pas premier.",
 					"Un nombre premier a **exactement deux** diviseurs."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$9$ est impair, mais $9=3\\times3$ : il a trois diviseurs, $1$, $3$ et $9$. Il n'est pas premier.",
+					"{{solution:html}}. $9$ est impair, mais $9=3\\times3$ : il a trois diviseurs, $1$, $3$ et $9$. Il n'est pas premier.",
 					"Un seul contre-exemple suffit : $15=3\\times5$, $21=3\\times7$ sont aussi impairs et non premiers."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$2$ a deux diviseurs, $1$ et $2$ : il est premier.",
+					"{{solution:html}}. $2$ a deux diviseurs, $1$ et $2$ : il est premier.",
 					"Tout autre nombre pair est divisible par $1$, par $2$ et par lui-même : il a au moins trois diviseurs, il n'est pas premier."
 				]
 			},

@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$V(S_n)=nV$, et $V\\left(\\dfrac{S_n}{n}\\right)=\\dfrac{1}{n^2}V(S_n)=\\dfrac{nV}{n^2}=\\dfrac{V}{n}$.",
+					"{{solution:html}}. $V(S_n)=nV$, et $V\\left(\\dfrac{S_n}{n}\\right)=\\dfrac{1}{n^2}V(S_n)=\\dfrac{nV}{n^2}=\\dfrac{V}{n}$.",
 					"$\\dfrac{V}{n^2}$ oublie que la variance de la somme est déjà $nV$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\sigma(M_n)=\\sqrt{\\dfrac{V}{n}}=\\dfrac{\\sqrt{V}}{\\sqrt{n}}=\\dfrac{\\sigma}{\\sqrt{n}}$."
+					"{{solution:html}}. $\\sigma(M_n)=\\sqrt{\\dfrac{V}{n}}=\\dfrac{\\sqrt{V}}{\\sqrt{n}}=\\dfrac{\\sigma}{\\sqrt{n}}$."
 				]
 			},
 			"hint": "$M_n=\\dfrac{S_n}{n}$ : diviser par $n$ divise l'espérance par $n$, et la variance par $n^2$."
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$E(M_n)=\\dfrac{n\\mu}{n}=\\mu$ ne dépend pas de $n$. C'est la **variance** de $M_n$ qui change : elle diminue quand $n$ grandit."
+					"{{solution:html}}. $E(M_n)=\\dfrac{n\\mu}{n}=\\mu$ ne dépend pas de $n$. C'est la **variance** de $M_n$ qui change : elle diminue quand $n$ grandit."
 				]
 			},
 			"hint": "$M_n=\\dfrac{S_n}{n}$ : diviser par $n$ divise l'espérance par $n$, et la variance par $n^2$."
@@ -74,7 +74,9 @@
 				}
 			],
 			"correction": {
-				"steps": ["{{solution:html}}C'est la définition d'un échantillon de taille $n$ d'une loi."]
+				"steps": [
+					"{{solution:html}}. C'est la définition d'un échantillon de taille $n$ d'une loi."
+				]
 			},
 			"hint": "$M_n=\\dfrac{S_n}{n}$ : diviser par $n$ divise l'espérance par $n$, et la variance par $n^2$."
 		}

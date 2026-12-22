@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On soustrait $5$ aux **deux** membres : $3x = 12$.",
+					"{{solution:html}}. On soustrait $5$ aux **deux** membres : $3x = 12$.",
 					"Changer un seul membre rend l'égalité fausse."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$2x = 4 - 3 = 1$, puis $x = \\dfrac{1}{2}$.",
+					"{{solution:html}}. $2x = 4 - 3 = 1$, puis $x = \\dfrac{1}{2}$.",
 					"Vérification : $2 \\times \\dfrac{1}{2} + 3 = 1 + 3 = 4$."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On divise par $-2$, avec son signe : $x = \\dfrac{6}{-2} = -3$.",
+					"{{solution:html}}. On divise par $-2$, avec son signe : $x = \\dfrac{6}{-2} = -3$.",
 					"Vérification : $-2 \\times 3 = -6$, pas $6$."
 				]
 			},

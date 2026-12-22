@@ -55,7 +55,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} Plus on est près de $a$, plus la courbe se confond avec sa tangente."
+					"{{solution:html}}. Plus on est près de $a$, plus la courbe se confond avec sa tangente."
 				]
 			},
 			"hint": "Près du point de contact, la courbe s'écarte-t-elle beaucoup de sa tangente ?"

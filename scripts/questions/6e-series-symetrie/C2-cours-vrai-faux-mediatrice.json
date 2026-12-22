@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La médiatrice est perpendiculaire au segment **et passe par son milieu** : c'est sa définition."
+					"{{solution:html}}. La médiatrice est perpendiculaire au segment **et passe par son milieu** : c'est sa définition."
 				]
 			},
 			"hint": "Relis la définition : quels sont les deux mots-clés ?"
@@ -47,7 +47,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Il y a beaucoup de droites perpendiculaires à $[AB]$, mais **une seule** passe par son milieu : c'est la médiatrice."
+					"{{solution:html}}. Il y a beaucoup de droites perpendiculaires à $[AB]$, mais **une seule** passe par son milieu : c'est la médiatrice."
 				]
 			},
 			"hint": "La définition de la médiatrice a deux conditions."
@@ -63,7 +63,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La médiatrice est une **droite** : elle n'a pas d'extrémités, on la prolonge des deux côtés."
+					"{{solution:html}}. La médiatrice est une **droite** : elle n'a pas d'extrémités, on la prolonge des deux côtés."
 				]
 			},
 			"hint": "La médiatrice s'arrête-t-elle quelque part ?"

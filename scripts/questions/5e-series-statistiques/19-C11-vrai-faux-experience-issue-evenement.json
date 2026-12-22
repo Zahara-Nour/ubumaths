@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On peut prévoir le résultat : la table a toujours la même longueur.",
+					"{{solution:html}}. On peut prévoir le résultat : la table a toujours la même longueur.",
 					"Une expérience est aléatoire quand on connaît les résultats possibles sans pouvoir prévoir lequel sortira, comme lancer un dé."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les issues sont $1$, $2$, $3$, $4$, $5$ et $6$ : aucune ne réalise « obtenir $7$ ».",
+					"{{solution:html}}. Les issues sont $1$, $2$, $3$, $4$, $5$ et $6$ : aucune ne réalise « obtenir $7$ ».",
 					"Un évènement réalisé par aucune issue est impossible."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les issues sont les résultats possibles : $1$, $2$, $3$, $4$, $5$ et $6$.",
+					"{{solution:html}}. Les issues sont les résultats possibles : $1$, $2$, $3$, $4$, $5$ et $6$.",
 					"$5$ en fait partie : « obtenir $5$ » est une issue (et aussi un évènement, réalisé par cette seule issue)."
 				]
 			},
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les nombres pairs du dé sont $2$, $4$ et $6$ : trois issues réalisent cet évènement.",
+					"{{solution:html}}. Les nombres pairs du dé sont $2$, $4$ et $6$ : trois issues réalisent cet évènement.",
 					"Un évènement peut être réalisé par plusieurs issues ; une issue, elle, est un seul résultat."
 				]
 			},

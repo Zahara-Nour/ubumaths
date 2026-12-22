@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\|\\vec{u}+\\vec{v}\\|^2=\\|\\vec{u}\\|^2+2\\,\\vec{u}\\cdot\\vec{v}+\\|\\vec{v}\\|^2$ : il manque le terme $2\\,\\vec{u}\\cdot\\vec{v}$.",
+					"{{solution:html}}. $\\|\\vec{u}+\\vec{v}\\|^2=\\|\\vec{u}\\|^2+2\\,\\vec{u}\\cdot\\vec{v}+\\|\\vec{v}\\|^2$ : il manque le terme $2\\,\\vec{u}\\cdot\\vec{v}$.",
 					"L'égalité n'est vraie que si $\\vec{u}$ et $\\vec{v}$ sont **orthogonaux** : c'est le théorème de Pythagore."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Dans un cube d'arête 1, $\\|\\overrightarrow{AB}+\\overrightarrow{AD}\\|=\\|\\overrightarrow{AC}\\|=\\sqrt{2}$, alors que $\\|\\overrightarrow{AB}\\|+\\|\\overrightarrow{AD}\\|=2$.",
+					"{{solution:html}}. Dans un cube d'arête 1, $\\|\\overrightarrow{AB}+\\overrightarrow{AD}\\|=\\|\\overrightarrow{AC}\\|=\\sqrt{2}$, alors que $\\|\\overrightarrow{AB}\\|+\\|\\overrightarrow{AD}\\|=2$.",
 					"En général $\\|\\vec{u}+\\vec{v}\\|\\leqslant\\|\\vec{u}\\|+\\|\\vec{v}\\|$ (inégalité triangulaire), avec égalité seulement pour des vecteurs de même sens."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On développe : $\\vec{u}\\cdot\\vec{u}-\\vec{u}\\cdot\\vec{v}+\\vec{v}\\cdot\\vec{u}-\\vec{v}\\cdot\\vec{v}=\\|\\vec{u}\\|^2-\\|\\vec{v}\\|^2$, car $\\vec{u}\\cdot\\vec{v}=\\vec{v}\\cdot\\vec{u}$."
+					"{{solution:html}}. On développe : $\\vec{u}\\cdot\\vec{u}-\\vec{u}\\cdot\\vec{v}+\\vec{v}\\cdot\\vec{u}-\\vec{v}\\cdot\\vec{v}=\\|\\vec{u}\\|^2-\\|\\vec{v}\\|^2$, car $\\vec{u}\\cdot\\vec{v}=\\vec{v}\\cdot\\vec{u}$."
 				]
 			},
 			"hint": "Développe le carré de la norme comme un carré scalaire."
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\|\\vec{u}+\\vec{v}\\|^2=\\|\\vec{u}\\|^2+2\\,\\vec{u}\\cdot\\vec{v}+\\|\\vec{v}\\|^2$ : on isole $\\vec{u}\\cdot\\vec{v}$. C'est une **formule de polarisation**."
+					"{{solution:html}}. $\\|\\vec{u}+\\vec{v}\\|^2=\\|\\vec{u}\\|^2+2\\,\\vec{u}\\cdot\\vec{v}+\\|\\vec{v}\\|^2$ : on isole $\\vec{u}\\cdot\\vec{v}$. C'est une **formule de polarisation**."
 				]
 			},
 			"hint": "Développe le carré de la norme comme un carré scalaire."

@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On multiplie ${{k}}$ par **chaque** terme de la parenthèse : ${{k}}(x + {{a}}) = {{k}}x + {{eval:k*a}}$.",
+					"{{solution:html}}. On multiplie ${{k}}$ par **chaque** terme de la parenthèse : ${{k}}(x + {{a}}) = {{k}}x + {{eval:k*a}}$.",
 					"Le second terme, ${{a}}$, doit lui aussi être multiplié par ${{k}}$."
 				]
 			},
@@ -52,7 +52,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Développer transforme un produit, comme $3(x + 2)$, en une somme, comme $3x + 6$.",
+					"{{solution:html}}. Développer transforme un produit, comme $3(x + 2)$, en une somme, comme $3x + 6$.",
 					"L'opération inverse, d'une somme vers un produit, s'appelle **factoriser**."
 				]
 			},
@@ -78,7 +78,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le second produit est $(-{{k}}) \\times (-{{a}}) = +{{eval:k*a}}$ : un produit de deux nombres négatifs est positif.",
+					"{{solution:html}}. Le second produit est $(-{{k}}) \\times (-{{a}}) = +{{eval:k*a}}$ : un produit de deux nombres négatifs est positif.",
 					"Donc $-{{k}}(x - {{a}}) = -{{k}}x + {{eval:k*a}}$."
 				]
 			},
@@ -100,7 +100,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$x \\times x = x^2$ et $x \\times {{a}} = {{a}}x$.",
+					"{{solution:html}}. $x \\times x = x^2$ et $x \\times {{a}} = {{a}}x$.",
 					"Donc $x(x + {{a}}) = x^2 + {{a}}x$."
 				]
 			},

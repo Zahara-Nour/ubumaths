@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$x-2=0$ ou $x+5=0$, donc $x=\\textcolor{{{color:primary.0}}}{2}$ ou $x=\\textcolor{{{color:primary.0}}}{-5}$."
+					"{{solution:html}}. $x-2=0$ ou $x+5=0$, donc $x=\\textcolor{{{color:primary.0}}}{2}$ ou $x=\\textcolor{{{color:primary.0}}}{-5}$."
 				]
 			},
 			"hint": "Un produit nul : un facteur nul. Un carré : il a deux racines carrées, au signe près."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$(-3)^2=9$ aussi : les solutions sont $\\textcolor{{{color:primary.0}}}{3}$ et $\\textcolor{{{color:primary.0}}}{-3}$."
+					"{{solution:html}}. $(-3)^2=9$ aussi : les solutions sont $\\textcolor{{{color:primary.0}}}{3}$ et $\\textcolor{{{color:primary.0}}}{-3}$."
 				]
 			},
 			"hint": "Un produit nul : un facteur nul. Un carré : il a deux racines carrées, au signe près."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un carré n'est jamais négatif : $x^2=-4$ n'a $\\textcolor{{{color:primary.0}}}{\\text{aucune solution}}$."
+					"{{solution:html}}. Un carré n'est jamais négatif : $x^2=-4$ n'a $\\textcolor{{{color:primary.0}}}{\\text{aucune solution}}$."
 				]
 			},
 			"hint": "Un produit nul : un facteur nul. Un carré : il a deux racines carrées, au signe près."
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La règle ne vaut que pour un produit égal à $\\textcolor{{{color:primary.0}}}{\\text{0}}$.",
+					"{{solution:html}}. La règle ne vaut que pour un produit égal à $\\textcolor{{{color:primary.0}}}{\\text{0}}$.",
 					"Ici, il faut développer : $x^2+x-2=3$."
 				]
 			},
@@ -91,7 +91,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Diviser par $x$, c'est supposer $x\\neq 0$ : on perd la solution $\\textcolor{{{color:primary.0}}}{0}$.",
+					"{{solution:html}}. Diviser par $x$, c'est supposer $x\\neq 0$ : on perd la solution $\\textcolor{{{color:primary.0}}}{0}$.",
 					"On écrit $x^2-5x=0$, soit $x(x-5)=0$ : $x=0$ ou $x=5$."
 				]
 			},

@@ -25,7 +25,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$5$ cahiers coûtent $5$ fois le prix d'un cahier : $5 \\times x = 12$, c'est-à-dire $5x = 12$.",
+					"{{solution:html}}. $5$ cahiers coûtent $5$ fois le prix d'un cahier : $5 \\times x = 12$, c'est-à-dire $5x = 12$.",
 					"C'est une multiplication à trou, pas une addition."
 				]
 			},
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}« $x$ est le prix d'un cahier » : sans cette phrase, on ne sait pas ce que veut dire la solution."
+					"{{solution:html}}. « $x$ est le prix d'un cahier » : sans cette phrase, on ne sait pas ce que veut dire la solution."
 				]
 			},
 			"hint": "Comment savoir ce que la solution veut dire ?"
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}L'équation dit ce qui se passe : $x + 5 = 12$.",
+					"{{solution:html}}. L'équation dit ce qui se passe : $x + 5 = 12$.",
 					"$x = 12 - 5$ est le calcul qui la résout, l'étape suivante."
 				]
 			},

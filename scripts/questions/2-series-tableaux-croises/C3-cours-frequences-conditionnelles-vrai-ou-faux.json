@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Elles ont la même case au numérateur, mais $\\textcolor{{{color:primary.0}}}{\\text{pas le même dénominateur}}$ : le nombre de filles pour l'une, le nombre d'internes pour l'autre.",
+					"{{solution:html}}. Elles ont la même case au numérateur, mais $\\textcolor{{{color:primary.0}}}{\\text{pas le même dénominateur}}$ : le nombre de filles pour l'une, le nombre d'internes pour l'autre.",
 					"Avec 20 filles internes, 80 filles et 60 internes : $\\dfrac{20}{80}=25\\,\\%$, mais $\\dfrac{20}{60}\\approx 33{,}3\\,\\%$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Chaque fille est dans une seule colonne : les trois fréquences, de même dénominateur (le nombre de filles), ont pour somme $\\textcolor{{{color:primary.0}}}{\\text{100 %}}$.",
+					"{{solution:html}}. Chaque fille est dans une seule colonne : les trois fréquences, de même dénominateur (le nombre de filles), ont pour somme $\\textcolor{{{color:primary.0}}}{\\text{100 %}}$.",
 					"Avec 24, 36 et 20 filles sur 80 : $\\dfrac{24+36+20}{80}=1$."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est la définition : la fréquence marginale porte sur $\\textcolor{{{color:primary.0}}}{\\text{toute la population}}$, une seule modalité à la fois.",
+					"{{solution:html}}. C'est la définition : la fréquence marginale porte sur $\\textcolor{{{color:primary.0}}}{\\text{toute la population}}$, une seule modalité à la fois.",
 					"Les internes : $\\dfrac{60}{200}=30\\,\\%$ des élèves."
 				]
 			},
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Ces pourcentages portent sur $\\textcolor{{{color:primary.0}}}{\\text{deux groupes différents}}$ : on ne peut pas les additionner.",
+					"{{solution:html}}. Ces pourcentages portent sur $\\textcolor{{{color:primary.0}}}{\\text{deux groupes différents}}$ : on ne peut pas les additionner.",
 					"La part des internes est entre $30\\,\\%$ et $40\\,\\%$ : avec 100 filles et 100 garçons, il y a $30+40=70$ internes sur 200 élèves, soit $35\\,\\%$."
 				]
 			},
@@ -94,7 +94,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Elle peut être $\\textcolor{{{color:primary.0}}}{\\text{plus grande}}$ : c'est même ce qui montre qu'un groupe se distingue.",
+					"{{solution:html}}. Elle peut être $\\textcolor{{{color:primary.0}}}{\\text{plus grande}}$ : c'est même ce qui montre qu'un groupe se distingue.",
 					"Avec 40 garçons internes sur 120 et 60 internes sur 200 : parmi les garçons, $\\dfrac{40}{120}\\approx 33{,}3\\,\\%$ sont internes, plus que $\\dfrac{60}{200}=30\\,\\%$ de tous les élèves."
 				]
 			},

@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Pour $x=5$ : $3\\times 5=15$ et $15\\geqslant 12$ est vrai.",
+					"{{solution:html}}. Pour $x=5$ : $3\\times 5=15$ et $15\\geqslant 12$ est vrai.",
 					"$5$ est donc solution (comme tout nombre supérieur ou égal à $4$)."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On divise par $-2$, un nombre **négatif** : le sens de l'inégalité change.",
+					"{{solution:html}}. On divise par $-2$, un nombre **négatif** : le sens de l'inégalité change.",
 					"$-2x<6 \\iff x>-3$."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On divise les deux membres de $4x>8$ par $4$, nombre positif : le sens reste.",
+					"{{solution:html}}. On divise les deux membres de $4x>8$ par $4$, nombre positif : le sens reste.",
 					"$4x>8 \\iff x>2$."
 				]
 			},
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Pour $x=4$ : $3\\times 4=12$, et $12>12$ est faux (inégalité stricte).",
+					"{{solution:html}}. Pour $x=4$ : $3\\times 4=12$, et $12>12$ est faux (inégalité stricte).",
 					"$4$ n'est pas solution ; les solutions sont les nombres $x>4$."
 				]
 			},

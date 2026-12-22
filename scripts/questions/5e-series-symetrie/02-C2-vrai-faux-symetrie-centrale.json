@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est la définition : $A'$ est le symétrique de $A$ par rapport à $O$ quand $O$ est le milieu de $[AA']$."
+					"{{solution:html}}. C'est la définition : $A'$ est le symétrique de $A$ par rapport à $O$ quand $O$ est le milieu de $[AA']$."
 				]
 			},
 			"hint": "Relis la définition du symétrique d'un point par rapport à un point."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un demi-tour autour de $O$ ne déplace pas $O$.",
+					"{{solution:html}}. Un demi-tour autour de $O$ ne déplace pas $O$.",
 					"$O$ est le milieu du « segment » $[OO]$ : son symétrique est lui-même."
 				]
 			},
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$OA = OA'$ ne suffit pas : tous les points du cercle de centre $O$ qui passe par $A$ sont à la même distance de $O$.",
+					"{{solution:html}}. $OA = OA'$ ne suffit pas : tous les points du cercle de centre $O$ qui passe par $A$ sont à la même distance de $O$.",
 					"Il faut aussi que $A$, $O$ et $A'$ soient alignés, c'est-à-dire que $O$ soit le milieu de $[AA']$."
 				]
 			},
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$O$ est le milieu de $[AA']$ : il est sur le segment $[AA']$.",
+					"{{solution:html}}. $O$ est le milieu de $[AA']$ : il est sur le segment $[AA']$.",
 					"$A$, $O$ et $A'$ sont donc toujours alignés."
 				]
 			},

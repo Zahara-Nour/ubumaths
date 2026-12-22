@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$15=3\\times5$ et $28=2^2\\times7$ : aucun facteur premier commun.",
+					"{{solution:html}}. $15=3\\times5$ et $28=2^2\\times7$ : aucun facteur premier commun.",
 					"Leur seul diviseur commun positif est $1$ : la fraction est irréductible."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$21=3\\times7$ et $35=5\\times7$ : $7$ est un diviseur commun.",
+					"{{solution:html}}. $21=3\\times7$ et $35=5\\times7$ : $7$ est un diviseur commun.",
 					"$\\dfrac{21}{35}=\\dfrac{3}{5}$ : elle n'était pas irréductible."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$91=7\\times13$ et $65=5\\times13$ : $13$ est un diviseur commun.",
+					"{{solution:html}}. $91=7\\times13$ et $65=5\\times13$ : $13$ est un diviseur commun.",
 					"$\\dfrac{91}{65}=\\dfrac{7}{5}$ : elle n'était pas irréductible."
 				]
 			},

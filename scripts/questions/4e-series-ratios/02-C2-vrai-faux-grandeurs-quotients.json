@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\unit{km/h}$ se lit « kilomètres **par** heure » : ${{v}}~\\unit{km}$ en $1~\\unit{h}$.",
+					"{{solution:html}}. $\\unit{km/h}$ se lit « kilomètres **par** heure » : ${{v}}~\\unit{km}$ en $1~\\unit{h}$.",
 					"Une vitesse dit la distance parcourue en une unité de temps."
 				]
 			},
@@ -48,7 +48,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une heure compte $60$ minutes, pas $100$ : $30~\\unit{min}$ est la moitié d'une heure.",
+					"{{solution:html}}. Une heure compte $60$ minutes, pas $100$ : $30~\\unit{min}$ est la moitié d'une heure.",
 					"$1~\\unit{h}~30~\\unit{min} = 1{,}5~\\unit{h}$."
 				]
 			},
@@ -65,7 +65,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On **divise** la distance par la vitesse : $t = \\dfrac{d}{v}$.",
+					"{{solution:html}}. On **divise** la distance par la vitesse : $t = \\dfrac{d}{v}$.",
 					"Par exemple, $120~\\unit{km}$ à $60~\\unit{km/h}$ prennent $120 \\div 60 = 2~\\unit{h}$."
 				]
 			},
@@ -82,7 +82,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}En une heure ($3\\,600~\\unit{s}$), on parcourt $3\\,600~\\unit{m}$, soit $3{,}6~\\unit{km}$.",
+					"{{solution:html}}. En une heure ($3\\,600~\\unit{s}$), on parcourt $3\\,600~\\unit{m}$, soit $3{,}6~\\unit{km}$.",
 					"Pour passer des $\\unit{m/s}$ aux $\\unit{km/h}$, on multiplie par $3{,}6$."
 				]
 			},

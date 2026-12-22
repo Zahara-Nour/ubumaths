@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les racines sont ${{u}}$ et ${{w}}$ ; l'axe passe au milieu : $x=\\dfrac{ {{u}}+{{w}} }{2}=\\textcolor{{{color:primary.0}}}{ {{eval:(u+w)/2}} }$."
+					"{{solution:html}}. Les racines sont ${{u}}$ et ${{w}}$ ; l'axe passe au milieu : $x=\\dfrac{ {{u}}+{{w}} }{2}=\\textcolor{{{color:primary.0}}}{ {{eval:(u+w)/2}} }$."
 				]
 			},
 			"hint": "L'axe de symétrie passe à mi-chemin de deux points de même ordonnée."
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{eval:w-u}}$ est l'écart entre les racines. L'axe passe au $\\textcolor{{{color:primary.0}}}{\\text{milieu}}$ : $x=\\dfrac{ {{u}}+{{w}} }{2}={{eval:(u+w)/2}}$."
+					"{{solution:html}}. ${{eval:w-u}}$ est l'écart entre les racines. L'axe passe au $\\textcolor{{{color:primary.0}}}{\\text{milieu}}$ : $x=\\dfrac{ {{u}}+{{w}} }{2}={{eval:(u+w)/2}}$."
 				]
 			},
 			"hint": "L'axe de symétrie passe à mi-chemin de deux points de même ordonnée."
@@ -101,7 +101,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}L'axe de symétrie est l'axe des ordonnées, $x=0$, et $f(0)={{c}}$ : le sommet est $\\textcolor{{{color:primary.0}}}{(0\\,;{{c}})}$."
+					"{{solution:html}}. L'axe de symétrie est l'axe des ordonnées, $x=0$, et $f(0)={{c}}$ : le sommet est $\\textcolor{{{color:primary.0}}}{(0\\,;{{c}})}$."
 				]
 			},
 			"hint": "L'axe de symétrie passe à mi-chemin de deux points de même ordonnée."
@@ -126,7 +126,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Coordonnées inversées : le sommet est sur l'axe $x=0$, et $f(0)={{c}}$. C'est $\\textcolor{{{color:primary.0}}}{(0\\,;{{c}})}$."
+					"{{solution:html}}. Coordonnées inversées : le sommet est sur l'axe $x=0$, et $f(0)={{c}}$. C'est $\\textcolor{{{color:primary.0}}}{(0\\,;{{c}})}$."
 				]
 			},
 			"hint": "L'axe de symétrie passe à mi-chemin de deux points de même ordonnée."
@@ -159,7 +159,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Deux points de même ordonnée sont symétriques par rapport à l'axe : il passe au milieu, $x=\\dfrac{ {{u}}+{{w}} }{2}=\\textcolor{{{color:primary.0}}}{ {{eval:(u+w)/2}} }$."
+					"{{solution:html}}. Deux points de même ordonnée sont symétriques par rapport à l'axe : il passe au milieu, $x=\\dfrac{ {{u}}+{{w}} }{2}=\\textcolor{{{color:primary.0}}}{ {{eval:(u+w)/2}} }$."
 				]
 			},
 			"hint": "L'axe de symétrie passe à mi-chemin de deux points de même ordonnée."
@@ -192,7 +192,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{eval:w-u}}$ est l'écart entre ${{u}}$ et ${{w}}$. L'axe passe au $\\textcolor{{{color:primary.0}}}{\\text{milieu}}$ : $x=\\dfrac{ {{u}}+{{w}} }{2}={{eval:(u+w)/2}}$."
+					"{{solution:html}}. ${{eval:w-u}}$ est l'écart entre ${{u}}$ et ${{w}}$. L'axe passe au $\\textcolor{{{color:primary.0}}}{\\text{milieu}}$ : $x=\\dfrac{ {{u}}+{{w}} }{2}={{eval:(u+w)/2}}$."
 				]
 			},
 			"hint": "L'axe de symétrie passe à mi-chemin de deux points de même ordonnée."

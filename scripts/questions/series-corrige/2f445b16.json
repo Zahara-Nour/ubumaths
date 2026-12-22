@@ -1,0 +1,129 @@
+{
+	"id": "2f445b16-b4d4-4f14-9c5c-c2915369b126",
+	"title": "Cours : vrai ou faux sur le milieu d'un segment",
+	"description": "Vrai ou faux : IA = IB ne suffit pas, le milieu est à la moitié de la longueur (longueur tirée), être sur [AB] ne suffit pas",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Le milieu doit être sur le segment et à la même distance des deux extrémités.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Si $IA=IB$, alors le point $I$ est le milieu du segment $[AB]$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Il manque une condition : $I$ doit aussi être **sur** le segment $[AB]$.",
+					"Un point peut être à la même distance de $A$ et de $B$ sans être sur $[AB]$, par exemple au-dessus du milieu."
+				]
+			}
+		},
+		{
+			"hint": "Le milieu doit être sur le segment et à la même distance des deux extrémités.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Le milieu d'un segment de ${{L}}~\\unit{cm}$ est à ${{eval:L/2;d}}~\\unit{cm}$ de chacune de ses extrémités.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "5..15"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le milieu partage le segment en deux longueurs égales : ${{L}}\\div2=\\textcolor{{{color:primary.0}}}{{{eval:L/2;d}}}~\\unit{cm}$."
+				]
+			}
+		},
+		{
+			"hint": "Le milieu doit être sur le segment et à la même distance des deux extrémités.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Si le point $I$ est sur le segment $[AB]$, alors $I$ est le milieu de $[AB]$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Il manque une condition : $I$ doit aussi être **à la même distance** de $A$ et de $B$, c'est-à-dire $IA=IB$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"L": "7"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"L": "7"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 2
+		}
+	]
+}

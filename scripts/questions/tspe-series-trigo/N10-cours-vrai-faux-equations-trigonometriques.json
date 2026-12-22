@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Pour tout réel $x$, $\\cos x\\leqslant1$ : la droite verticale d'abscisse $2$ ne coupe pas le cercle."
+					"{{solution:html}}. Pour tout réel $x$, $\\cos x\\leqslant1$ : la droite verticale d'abscisse $2$ ne coupe pas le cercle."
 				]
 			},
 			"hint": "Trace sur le cercle la droite $x=a$ (pour $\\cos$) ou $y=a$ (pour $\\sin$)."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La droite d'abscisse $\\dfrac{1}{2}$ coupe le cercle en **deux** points : $x=\\dfrac{\\pi}{3}$ et $x=-\\dfrac{\\pi}{3}$."
+					"{{solution:html}}. La droite d'abscisse $\\dfrac{1}{2}$ coupe le cercle en **deux** points : $x=\\dfrac{\\pi}{3}$ et $x=-\\dfrac{\\pi}{3}$."
 				]
 			},
 			"hint": "Trace sur le cercle la droite $x=a$ (pour $\\cos$) ou $y=a$ (pour $\\sin$)."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\cos\\left(-\\alpha\\right)=\\cos\\alpha=a$ : la fonction cosinus est paire."
+					"{{solution:html}}. $\\cos\\left(-\\alpha\\right)=\\cos\\alpha=a$ : la fonction cosinus est paire."
 				]
 			},
 			"hint": "Trace sur le cercle la droite $x=a$ (pour $\\cos$) ou $y=a$ (pour $\\sin$)."
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\sin x=0$ pour $x=k\\pi$, $k\\in\\mathbb{Z}$ : une **infinité** de solutions. Il n'y en a deux que sur un intervalle de longueur $2\\pi$ comme $\\left[0\\,;\\,2\\pi\\right[$."
+					"{{solution:html}}. $\\sin x=0$ pour $x=k\\pi$, $k\\in\\mathbb{Z}$ : une **infinité** de solutions. Il n'y en a deux que sur un intervalle de longueur $2\\pi$ comme $\\left[0\\,;\\,2\\pi\\right[$."
 				]
 			},
 			"hint": "Trace sur le cercle la droite $x=a$ (pour $\\cos$) ou $y=a$ (pour $\\sin$)."

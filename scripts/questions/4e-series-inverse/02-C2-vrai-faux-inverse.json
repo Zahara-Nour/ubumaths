@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On calcule leur produit : ${{n}} \\times {{x}} = 1$.",
+					"{{solution:html}}. On calcule leur produit : ${{n}} \\times {{x}} = 1$.",
 					"Leur produit vaut $1$ : ils sont inverses."
 				]
 			},
@@ -57,7 +57,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$-{{n}}$ est l'**opposé** de ${{n}}$ : ${{n}} + (-{{n}}) = 0$.",
+					"{{solution:html}}. $-{{n}}$ est l'**opposé** de ${{n}}$ : ${{n}} + (-{{n}}) = 0$.",
 					"L'inverse de ${{n}}$ est $\\dfrac{1}{{{n}}}$, car ${{n}} \\times \\dfrac{1}{{{n}}} = 1$."
 				]
 			},
@@ -83,7 +83,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un nombre et son inverse ont le **même signe** : leur produit doit valoir $1$, qui est positif.",
+					"{{solution:html}}. Un nombre et son inverse ont le **même signe** : leur produit doit valoir $1$, qui est positif.",
 					"L'inverse de $-\\dfrac{{{a}}}{{{b}}}$ est $-\\dfrac{{{b}}}{{{a}}}$."
 				]
 			},
@@ -100,7 +100,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Pour tout nombre $x$, $0 \\times x = 0$ : on n'obtient jamais $1$.",
+					"{{solution:html}}. Pour tout nombre $x$, $0 \\times x = 0$ : on n'obtient jamais $1$.",
 					"$0$ n'a donc pas d'inverse."
 				]
 			},

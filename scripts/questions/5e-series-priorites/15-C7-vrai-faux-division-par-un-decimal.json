@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On multiplie le dividende **et** le diviseur par $10$ : le quotient ne change pas.",
+					"{{solution:html}}. On multiplie le dividende **et** le diviseur par $10$ : le quotient ne change pas.",
 					"${{x}} \\div {{y}} = {{eval:d*q}} \\div {{d}} = {{q}}$."
 				]
 			},
@@ -69,7 +69,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Diviser par un nombre plus petit que $1$ donne un nombre **plus grand**.",
+					"{{solution:html}}. Diviser par un nombre plus petit que $1$ donne un nombre **plus grand**.",
 					"Par exemple, $6 \\div {{y}} = {{eval:60/d}}$, et ${{eval:60/d}}$ est plus grand que $6$."
 				]
 			},
@@ -99,7 +99,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Diviser par ${{eval:1/u;d}}$, c'est multiplier par ${{u}}$.",
+					"{{solution:html}}. Diviser par ${{eval:1/u;d}}$, c'est multiplier par ${{u}}$.",
 					"${{n}} \\div {{eval:1/u;d}} = {{n}} \\times {{u}} = {{eval:n*u}}$, pas ${{eval:n/u;d}}$."
 				]
 			},

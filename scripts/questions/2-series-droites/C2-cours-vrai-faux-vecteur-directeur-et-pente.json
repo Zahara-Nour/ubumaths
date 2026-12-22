@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\begin{pmatrix}2\\\\-6\\end{pmatrix}=-2\\times\\begin{pmatrix}-1\\\\3\\end{pmatrix}$ : les deux vecteurs sont $\\textcolor{{{color:primary.0}}}{\\text{colinéaires}}$, donc s'ils dirigent une droite, ils dirigent la même direction.",
+					"{{solution:html}}. $\\begin{pmatrix}2\\\\-6\\end{pmatrix}=-2\\times\\begin{pmatrix}-1\\\\3\\end{pmatrix}$ : les deux vecteurs sont $\\textcolor{{{color:primary.0}}}{\\text{colinéaires}}$, donc s'ils dirigent une droite, ils dirigent la même direction.",
 					"Un vecteur directeur n'est pas unique : tous ses multiples non nuls conviennent."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est l'inverse : $\\textcolor{{{color:primary.0}}}{m=\\dfrac{y_B-y_A}{x_B-x_A}}$, la variation de $y$ divisée par la variation de $x$."
+					"{{solution:html}}. C'est l'inverse : $\\textcolor{{{color:primary.0}}}{m=\\dfrac{y_B-y_A}{x_B-x_A}}$, la variation de $y$ divisée par la variation de $x$."
 				]
 			},
 			"hint": "Reviens aux définitions : un vecteur directeur est colinéaire à AB ; la pente est « montée sur avancée »."
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Ses points ont tous la même abscisse : $x_B-x_A=0$, on ne peut pas diviser. Elle $\\textcolor{{{color:primary.0}}}{\\text{n'a pas de pente}}$.",
+					"{{solution:html}}. Ses points ont tous la même abscisse : $x_B-x_A=0$, on ne peut pas diviser. Elle $\\textcolor{{{color:primary.0}}}{\\text{n'a pas de pente}}$.",
 					"C'est une droite parallèle à l'axe des **abscisses** qui a pour pente $0$."
 				]
 			},
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Quand $x$ augmente de $1$, $y$ augmente de $-2$, c'est-à-dire $\\textcolor{{{color:primary.0}}}{\\text{diminue}}$ de $2$ : la droite descend."
+					"{{solution:html}}. Quand $x$ augmente de $1$, $y$ augmente de $-2$, c'est-à-dire $\\textcolor{{{color:primary.0}}}{\\text{diminue}}$ de $2$ : la droite descend."
 				]
 			},
 			"hint": "Reviens aux définitions : un vecteur directeur est colinéaire à AB ; la pente est « montée sur avancée »."
@@ -92,7 +92,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}En avançant de $1$, on monte de $m$ : le déplacement $\\textcolor{{{color:primary.0}}}{\\begin{pmatrix}1\\\\m\\end{pmatrix}}$ reste sur la droite, c'est un vecteur directeur."
+					"{{solution:html}}. En avançant de $1$, on monte de $m$ : le déplacement $\\textcolor{{{color:primary.0}}}{\\begin{pmatrix}1\\\\m\\end{pmatrix}}$ reste sur la droite, c'est un vecteur directeur."
 				]
 			},
 			"hint": "Reviens aux définitions : un vecteur directeur est colinéaire à AB ; la pente est « montée sur avancée »."

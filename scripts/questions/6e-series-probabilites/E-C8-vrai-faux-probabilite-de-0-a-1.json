@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une probabilité est toujours comprise entre $0$ et $1$.",
+					"{{solution:html}}. Une probabilité est toujours comprise entre $0$ et $1$.",
 					"$1{,}5$ est plus grand que $1$ : ce n'est pas une probabilité."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un évènement impossible n'a aucune chance d'arriver : sa probabilité est $0$."
+					"{{solution:html}}. Un évènement impossible n'a aucune chance d'arriver : sa probabilité est $0$."
 				]
 			},
 			"hint": "Combien de chances a-t-il d'arriver ?"
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\dfrac{3}{4} = 3 \\div 4 = 0{,}75$, et $0{,}75 = \\dfrac{75}{100} = 75~\\%$."
+					"{{solution:html}}. $\\dfrac{3}{4} = 3 \\div 4 = 0{,}75$, et $0{,}75 = \\dfrac{75}{100} = 75~\\%$."
 				]
 			},
 			"hint": "Calcule $3 \\div 4$."
@@ -75,7 +75,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$0{,}9$ est plus proche de $1$ que $0{,}3$ : l'évènement de probabilité $0{,}9$ a **plus** de chances d'arriver."
+					"{{solution:html}}. $0{,}9$ est plus proche de $1$ que $0{,}3$ : l'évènement de probabilité $0{,}9$ a **plus** de chances d'arriver."
 				]
 			},
 			"hint": "Lequel des deux nombres est le plus proche de $1$ ?"

@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$f(0)=a\\times 0=0$ : le point $(0\\,;\\,0)$ est sur la droite.",
+					"{{solution:html}}. $f(0)=a\\times 0=0$ : le point $(0\\,;\\,0)$ est sur la droite.",
 					"C'est l'origine du repère."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$f(1)=a\\times 1=a$ : le point $(1\\,;\\,a)$ est sur la droite.",
+					"{{solution:html}}. $f(1)=a\\times 1=a$ : le point $(1\\,;\\,a)$ est sur la droite.",
 					"Avec l'origine, il suffit pour la tracer."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$f(1)=-2$ : quand $x$ augmente de $1$, $f(x)$ **diminue** de $2$.",
+					"{{solution:html}}. $f(1)=-2$ : quand $x$ augmente de $1$, $f(x)$ **diminue** de $2$.",
 					"Le coefficient est négatif : la droite descend de gauche à droite."
 				]
 			},

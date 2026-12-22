@@ -1,0 +1,151 @@
+{
+	"id": "b527b6f1-2f33-4c37-8134-5bfc5e5752af",
+	"title": "Cours : vrai ou faux sur l'inégalité de Bienaymé-Tchebychev",
+	"description": "Vrai ou faux : Bienaymé-Tchebychev donne un majorant (pas la valeur), vaut pour tout δ > 0, forme minorée par le contraire, majorant supérieur à 1 inutile",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "L'inégalité dit : $P\\big(|X-\\mu|\\geqslant\\delta\\big)\\leqslant\\dfrac{V(X)}{\\delta^2}$, pour tout $\\delta>0$.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "$X$ est une variable aléatoire d'espérance $\\mu$ et de variance $V$. L'inégalité de Bienaymé-Tchebychev donne la valeur de $P\\big(|X-\\mu|\\geqslant\\delta\\big)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Elle n'en donne qu'un **majorant**, $\\dfrac{V}{\\delta^2}$ ; la vraie probabilité est souvent bien plus petite."
+				]
+			}
+		},
+		{
+			"hint": "L'inégalité dit : $P\\big(|X-\\mu|\\geqslant\\delta\\big)\\leqslant\\dfrac{V(X)}{\\delta^2}$, pour tout $\\delta>0$.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$X$ est une variable aléatoire d'espérance $\\mu$ et de variance $V$. L'inégalité de Bienaymé-Tchebychev s'applique pour tout réel $\\delta>0$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": ["{{solution:html}}. Oui, pour tout $\\delta>0$, quelle que soit la loi de $X$."]
+			}
+		},
+		{
+			"hint": "L'inégalité dit : $P\\big(|X-\\mu|\\geqslant\\delta\\big)\\leqslant\\dfrac{V(X)}{\\delta^2}$, pour tout $\\delta>0$.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$X$ est une variable aléatoire d'espérance $\\mu$ et de variance $V$. Pour tout $\\delta>0$, $P\\big(|X-\\mu|<\\delta\\big)\\geqslant1-\\dfrac{V}{\\delta^2}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. L'événement $|X-\\mu|<\\delta$ est le contraire de $|X-\\mu|\\geqslant\\delta$ : $P\\big(|X-\\mu|<\\delta\\big)=1-P\\big(|X-\\mu|\\geqslant\\delta\\big)\\geqslant1-\\dfrac{V}{\\delta^2}$."
+				]
+			}
+		},
+		{
+			"hint": "L'inégalité dit : $P\\big(|X-\\mu|\\geqslant\\delta\\big)\\leqslant\\dfrac{V(X)}{\\delta^2}$, pour tout $\\delta>0$.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$X$ a pour variance $V=9$. Pour $\\delta=2$, l'inégalité de Bienaymé-Tchebychev n'apprend rien sur $P\\big(|X-\\mu|\\geqslant2\\big)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le majorant vaut $\\dfrac{9}{4}=2{,}25$ : une probabilité est toujours inférieure à $1$, l'inégalité ne dit donc rien de plus."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 3
+		}
+	]
+}

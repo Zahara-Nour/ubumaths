@@ -1,0 +1,122 @@
+{
+	"id": "5ea75b83-a3d7-45de-b700-c20a705b519c",
+	"title": "Cours : vrai ou faux sur les nombres premiers",
+	"description": "Vrai ou faux : 1 n'est pas premier, un nombre impair n'est pas toujours premier, 2 est le seul premier pair",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Reviens à la définition : un nombre premier a exactement deux diviseurs.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "$1$ est un nombre premier.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $1$ n'a qu'un seul diviseur, lui-même : il n'est pas premier.",
+					"Un nombre premier a **exactement deux** diviseurs."
+				]
+			}
+		},
+		{
+			"hint": "Cherche un nombre impair qui a plus de deux diviseurs.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Tout nombre impair est un nombre premier.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $9$ est impair, mais $9=3\\times3$ : il a trois diviseurs, $1$, $3$ et $9$. Il n'est pas premier.",
+					"Un seul contre-exemple suffit : $15=3\\times5$, $21=3\\times7$ sont aussi impairs et non premiers."
+				]
+			}
+		},
+		{
+			"hint": "Un nombre pair plus grand que $2$ a au moins trois diviseurs : lesquels ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$2$ est le seul nombre premier pair.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $2$ a deux diviseurs, $1$ et $2$ : il est premier.",
+					"Tout autre nombre pair est divisible par $1$, par $2$ et par lui-même : il a au moins trois diviseurs, il n'est pas premier."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		}
+	]
+}

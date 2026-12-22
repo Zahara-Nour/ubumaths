@@ -91,7 +91,7 @@ def choix(enonce, bonne, autres, steps, hint, variables=None, conditions=None):
 def vrai_faux(affirmation, vrai, explication, hint):
     return {'statement': affirmation + VRAI_FAUX, 'variables': [], 'conditions': [],
             'blanks': [{'expectedAnswer': '0' if vrai else '1'}],
-            'correction': {'steps': ['{{solution:html}}' + explication]}, 'hint': hint}
+            'correction': {'steps': ['{{solution:html}}. ' + explication]}, 'hint': hint}
 
 
 def case(enonce, attendue, erreurs, steps, hint, variables, conditions=None):

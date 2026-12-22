@@ -1,0 +1,156 @@
+{
+	"id": "1ab02b1e-0854-42b4-8ba0-411b7d1de80a",
+	"title": "Cours : vrai ou faux sur la section d'une boule",
+	"description": "Vrai ou faux : la section d'une sphère n'est pas toujours un cercle, taille selon la distance, hypoténuse du triangle OHM, plan trop loin",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Compare la distance du plan au centre avec le rayon de la boule.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "La section d'une sphère par un plan est toujours un cercle.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Un plan à la distance $R$ du centre touche la sphère en un seul point ; plus loin, il ne la coupe pas.",
+					"La section n'est un cercle que si la distance est inférieure au rayon."
+				]
+			}
+		},
+		{
+			"hint": "Compare la distance du plan au centre avec le rayon de la boule.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Plus le plan de coupe est proche du centre de la boule, plus la section est grande.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $r^2 = R^2 - d^2$ : quand $d$ diminue, $r$ augmente.",
+					"La plus grande section passe par le centre : un grand cercle."
+				]
+			}
+		},
+		{
+			"hint": "Compare la distance du plan au centre avec le rayon de la boule.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$O$ est le centre de la boule, $H$ celui de la section, $M$ un point du bord de la section. Dans le triangle $OHM$, l'hypoténuse est le rayon de la boule.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le triangle $OHM$ est rectangle en $H$ ; l'hypoténuse est $[OM]$.",
+					"$M$ est sur la sphère : $OM$ est le rayon de la boule."
+				]
+			}
+		},
+		{
+			"hint": "Compare la distance du plan au centre avec le rayon de la boule.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Un plan situé à $7~\\unit{cm}$ du centre d'une boule de rayon $5~\\unit{cm}$ la coupe suivant un petit disque.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $7 > 5$ : le plan passe à l'extérieur de la boule, il ne la coupe pas."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 3
+		}
+	]
+}

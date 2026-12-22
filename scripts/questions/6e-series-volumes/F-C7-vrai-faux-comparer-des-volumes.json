@@ -39,7 +39,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}A compte ${{h}}$ cubes ; B compte ${{eval:2*l}}$ cubes.",
+					"{{solution:html}}. A compte ${{h}}$ cubes ; B compte ${{eval:2*l}}$ cubes.",
 					"Le plus haut n'est pas le plus grand : on compare les volumes en comptant les cubes."
 				]
 			},
@@ -56,7 +56,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le volume, c'est la place occupée : $8$ cubes identiques occupent la même place, quelle que soit leur disposition."
+					"{{solution:html}}. Le volume, c'est la place occupée : $8$ cubes identiques occupent la même place, quelle que soit leur disposition."
 				]
 			},
 			"hint": "Si tu déplaces les cubes, la place qu'ils occupent change-t-elle ?"
@@ -72,7 +72,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Chaque cube a le même volume : celui qui a le plus de cubes a le plus grand volume."
+					"{{solution:html}}. Chaque cube a le même volume : celui qui a le plus de cubes a le plus grand volume."
 				]
 			},
 			"hint": "Les cubes sont identiques : que suffit-il de comparer ?"
@@ -88,7 +88,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un gros cube occupe plus de place qu'un petit.",
+					"{{solution:html}}. Un gros cube occupe plus de place qu'un petit.",
 					"On ne compare en comptant les cubes que si les cubes sont **identiques**."
 				]
 			},

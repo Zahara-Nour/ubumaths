@@ -1,0 +1,120 @@
+{
+	"id": "ceb83b15-ca3a-41e6-bdf4-3aaaa8e4ae0a",
+	"title": "Cours : vrai ou faux sur la mise en équation",
+	"description": "Vrai ou faux : dire ce que représente x ; une solution qui ne convient pas au problème ; vérifier dans l'énoncé",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Comment savoir ce que la solution veut dire ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Quand on met un problème en équation, il faut dire ce que représente l'inconnue $x$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. « $x$ est le nombre de séances » : sans cette phrase, on ne sait pas ce que l'équation calcule, ni ce que veut dire sa solution."
+				]
+			}
+		},
+		{
+			"hint": "Peut-on aller $7{,}5$ fois au cinéma ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "$x$ est un nombre de séances de cinéma. L'équation donne $x = 7{,}5$ : la réponse au problème est $7{,}5$ séances.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Un nombre de séances est un nombre entier : $7{,}5$ ne convient pas au problème.",
+					"Il faut revoir l'équation, ou conclure qu'aucun nombre de séances ne répond à la question."
+				]
+			}
+		},
+		{
+			"hint": "Que se passe-t-il si l'équation a été mal écrite ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Après avoir résolu l'équation d'un problème, on vérifie la réponse dans l'énoncé.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. On vérifie avec les données de l'énoncé, pas seulement dans l'équation : si l'équation est fausse, sa solution l'est aussi pour le problème."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		}
+	]
+}

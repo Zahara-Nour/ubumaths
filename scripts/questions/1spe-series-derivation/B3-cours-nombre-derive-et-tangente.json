@@ -65,7 +65,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} La tangente a pour coefficient directeur $f'(a)=0$ : elle est horizontale, donc parallèle à l'axe des abscisses."
+					"{{solution:html}}. La tangente a pour coefficient directeur $f'(a)=0$ : elle est horizontale, donc parallèle à l'axe des abscisses."
 				]
 			},
 			"hint": "Une droite de coefficient directeur $0$, comment est-elle ?"

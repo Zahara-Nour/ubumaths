@@ -1,0 +1,189 @@
+{
+	"id": "b7b0cfb6-4916-48cb-a94f-bdb431d71cd6",
+	"title": "Vrai ou faux : la fraction d'un nombre",
+	"description": "Vrai ou faux : « de » = ×, a/b de n (a < b) est plus petit que n, 1/q de n = n ÷ q (nombres tirés)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Par quelle opération traduit-on le mot « de » ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Calculer $\\dfrac{{{a}}}{{{b}}}$ de ${{n}}$, c'est calculer $\\dfrac{{{a}}}{{{b}}} \\times {{n}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..8"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "n",
+					"expression": "2..30"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le mot « de » se traduit par une $\\textcolor{{{color:primary.0}}}{\\text{multiplication}}$ : $\\dfrac{{{a}}}{{{b}}}$ de ${{n}}$ $= \\dfrac{{{a}}}{{{b}}} \\times {{n}}$."
+				]
+			}
+		},
+		{
+			"hint": "La fraction est-elle plus petite ou plus grande que $1$ ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "$\\dfrac{{{a}}}{{{b}}}$ de ${{n}}$ est plus grand que ${{n}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..8"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "eval:b*k"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $\\dfrac{{{a}}}{{{b}}}$ est plus petit que $1$ : on prend seulement ${{a}}$ parts sur ${{b}}$ de ${{n}}$, donc $\\textcolor{{{color:primary.0}}}{\\text{moins}}$ que ${{n}}$.",
+					"$\\dfrac{{{a}}}{{{b}}}$ de ${{n}}$ $= ({{n}} \\div {{b}}) \\times {{a}} = {{eval:n*a/b}}$."
+				]
+			}
+		},
+		{
+			"hint": "En combien de parts égales partage-t-on ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$\\dfrac{1}{{{q}}}$ de ${{n}}$, c'est ${{n}} \\div {{q}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "eval:q*k"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Prendre $\\dfrac{1}{{{q}}}$ de ${{n}}$, c'est partager ${{n}}$ en ${{q}}$ parts égales et en prendre une : ${{n}} \\div {{q}} = \\textcolor{{{color:primary.0}}}{{{eval:n/q}}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"n": "20"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"n": "20"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "5",
+				"n": "20"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "5",
+				"n": "20"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "4",
+				"n": "12",
+				"q": "3"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "4",
+				"n": "12",
+				"q": "3"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		}
+	]
+}

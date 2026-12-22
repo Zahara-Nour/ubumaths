@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Soustraire un nombre, c'est ajouter son opposé.",
+					"{{solution:html}}. Soustraire un nombre, c'est ajouter son opposé.",
 					"L'opposé de $-{{a}}$ est ${{a}}$."
 				]
 			},
@@ -57,7 +57,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Soustraire $-{{a}}$, c'est ajouter son opposé ${{a}}$.",
+					"{{solution:html}}. Soustraire $-{{a}}$, c'est ajouter son opposé ${{a}}$.",
 					"${{b}} - (-{{a}}) = {{b}} + {{a}} = {{eval:b+a}}$, alors que ${{b}} - {{a}} = {{eval:b-a}}$."
 				]
 			},
@@ -83,7 +83,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{a}} - {{b}} = {{eval:a-b}}$ et ${{b}} - {{a}} = {{eval:b-a}}$ : ce sont deux nombres opposés.",
+					"{{solution:html}}. ${{a}} - {{b}} = {{eval:a-b}}$ et ${{b}} - {{a}} = {{eval:b-a}}$ : ce sont deux nombres opposés.",
 					"On ne peut pas échanger les deux nombres d'une soustraction."
 				]
 			},
@@ -109,7 +109,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Soustraire ${{b}}$, c'est ajouter $-{{b}}$ : $(-{{a}}) - {{b}} = (-{{a}}) + (-{{b}})$.",
+					"{{solution:html}}. Soustraire ${{b}}$, c'est ajouter $-{{b}}$ : $(-{{a}}) - {{b}} = (-{{a}}) + (-{{b}})$.",
 					"La somme de deux nombres négatifs est négative : $-{{eval:a+b}}$."
 				]
 			},

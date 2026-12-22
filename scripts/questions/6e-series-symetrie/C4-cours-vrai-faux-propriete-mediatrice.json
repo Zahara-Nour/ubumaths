@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$MA=MB$ dit que $M$ est **sur la médiatrice** de $[AB]$, pas forcément sur le segment.",
+					"{{solution:html}}. $MA=MB$ dit que $M$ est **sur la médiatrice** de $[AB]$, pas forcément sur le segment.",
 					"Le milieu est un seul de ces points : celui qui est aussi sur $[AB]$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est la propriété de la médiatrice : si $M$ est sur la médiatrice de $[AB]$, alors $MA=MB$."
+					"{{solution:html}}. C'est la propriété de la médiatrice : si $M$ est sur la médiatrice de $[AB]$, alors $MA=MB$."
 				]
 			},
 			"hint": "Relis la propriété de la médiatrice."
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un point de la médiatrice est **à la même distance** de $A$ et de $B$.",
+					"{{solution:html}}. Un point de la médiatrice est **à la même distance** de $A$ et de $B$.",
 					"Un point plus près de $A$ est du côté de $A$, il n'est pas sur la médiatrice."
 				]
 			},

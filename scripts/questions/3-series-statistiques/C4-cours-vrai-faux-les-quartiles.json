@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$Q_1$ est la plus petite **valeur de la série** telle qu'au moins 25 % des valeurs lui sont inférieures ou égales.",
+					"{{solution:html}}. $Q_1$ est la plus petite **valeur de la série** telle qu'au moins 25 % des valeurs lui sont inférieures ou égales.",
 					"On le lit à un rang de la série rangée : c'est donc une de ses valeurs."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Environ 25 % des valeurs sont avant $Q_1$, environ 25 % après $Q_3$.",
+					"{{solution:html}}. Environ 25 % des valeurs sont avant $Q_1$, environ 25 % après $Q_3$.",
 					"Il en reste environ 50 % entre les deux."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}L'étendue est la différence entre la plus grande et la plus petite valeur.",
+					"{{solution:html}}. L'étendue est la différence entre la plus grande et la plus petite valeur.",
 					"$Q_3-Q_1$ est l'**écart interquartile** : il ne tient pas compte des valeurs extrêmes."
 				]
 			},

@@ -1,0 +1,122 @@
+{
+	"id": "1a2930a0-daf0-4b09-a886-8f6bd215ef48",
+	"title": "Cours : vrai ou faux sur la moyenne pondérée",
+	"description": "Vrai ou faux : diviser par l'effectif total, la moyenne entre la plus petite et la plus grande valeur, un coefficient compte comme un effectif",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Combien y a-t-il de valeurs en tout dans la série ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Pour calculer la moyenne d'une série donnée par un tableau d'effectifs, on divise la somme des produits « valeur × effectif » par le nombre de valeurs différentes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. On divise par l'**effectif total**, la somme des effectifs : c'est le nombre de valeurs de la série.",
+					"Le nombre de valeurs différentes, c'est le nombre de colonnes du tableau : il ne compte pas les valeurs répétées."
+				]
+			}
+		},
+		{
+			"hint": "La moyenne peut-elle dépasser la meilleure note ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "La moyenne d'une série est toujours comprise entre la plus petite et la plus grande valeur de la série.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Chaque valeur est au plus égale à la plus grande : la somme est au plus l'effectif total fois la plus grande valeur, donc la moyenne aussi est au plus la plus grande valeur.",
+					"De même, elle est au moins la plus petite valeur."
+				]
+			}
+		},
+		{
+			"hint": "Un coefficient joue le rôle de quoi dans un tableau d'effectifs ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Dans une moyenne, une note de coefficient $2$ compte comme deux notes de coefficient $1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Un coefficient joue le rôle d'un effectif : une note de coefficient $2$ est comptée deux fois dans la somme.",
+					"On divise ensuite par la somme des coefficients."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		}
+	]
+}

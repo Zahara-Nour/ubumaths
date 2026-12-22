@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On aligne les **virgules** : le $7$ (dixièmes) de $12.7$ se place sous le $8$ (dixièmes) de $3.85$, pas sous le $5$ (centièmes).",
+					"{{solution:html}}. On aligne les **virgules** : le $7$ (dixièmes) de $12.7$ se place sous le $8$ (dixièmes) de $3.85$, pas sous le $5$ (centièmes).",
 					"$12.70+3.85=\\textcolor{{{color:primary.0}}}{16.55}$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$15$, c'est $15$ unités et $0$ dixième : $15=15.0$. On pose alors $15.0-3.6=\\textcolor{{{color:primary.0}}}{11.4}$."
+					"{{solution:html}}. $15$, c'est $15$ unités et $0$ dixième : $15=15.0$. On pose alors $15.0-3.6=\\textcolor{{{color:primary.0}}}{11.4}$."
 				]
 			},
 			"hint": "Pense au rang de chaque chiffre : unités sous unités, dixièmes sous dixièmes."
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On n'additionne pas les parties entières et les parties décimales à part : ${{b}}$ dixièmes et ${{d}}$ dixièmes font ${{eval:b+d}}$ dixièmes, soit $1$ unité et ${{eval:b+d-10}}$ dixièmes.",
+					"{{solution:html}}. On n'additionne pas les parties entières et les parties décimales à part : ${{b}}$ dixièmes et ${{d}}$ dixièmes font ${{eval:b+d}}$ dixièmes, soit $1$ unité et ${{eval:b+d-10}}$ dixièmes.",
 					"${{a}}.{{b}}+{{c}}.{{d}}=\\textcolor{{{color:primary.0}}}{{{eval:(10*a+b+10*c+d)/10;d}}}$."
 				]
 			},

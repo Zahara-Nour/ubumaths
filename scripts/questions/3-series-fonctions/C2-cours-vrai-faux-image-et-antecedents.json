@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une fonction associe à chaque nombre **une seule** image.",
+					"{{solution:html}}. Une fonction associe à chaque nombre **une seule** image.",
 					"C'est un antécédent qui peut être partagé : deux nombres peuvent avoir la même image."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Plusieurs nombres peuvent avoir la même image.",
+					"{{solution:html}}. Plusieurs nombres peuvent avoir la même image.",
 					"Exemple : avec $f(x)=x^2$, $f(2)=f(-2)=4$ : $4$ a deux antécédents."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$f(3)=7$ signifie que $7$ est l'image de $3$.",
+					"{{solution:html}}. $f(3)=7$ signifie que $7$ est l'image de $3$.",
 					"Et $3$ est un antécédent de $7$."
 				]
 			},
@@ -76,7 +76,7 @@
 				}
 			],
 			"correction": {
-				"steps": ["{{solution:html}}$g(0)=2\\times 0+5=5$.", "L'image de $0$ est donc $5$."]
+				"steps": ["{{solution:html}}. $g(0)=2\\times 0+5=5$.", "L'image de $0$ est donc $5$."]
 			},
 			"hint": "Retiens : « $f(a)=b$ » se lit « l'image de $a$ est $b$ » et « $a$ est un antécédent de $b$ »."
 		}

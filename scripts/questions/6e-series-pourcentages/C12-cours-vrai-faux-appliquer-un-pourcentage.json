@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$10\\,\\%$ de ${{N}}$ $= \\dfrac{10}{100} \\times {{N}} = \\dfrac{1}{10} \\times {{N}} = {{N}} \\div 10 = \\textcolor{{{color:primary.0}}}{{{eval:N/10;d}}}$."
+					"{{solution:html}}. $10\\,\\%$ de ${{N}}$ $= \\dfrac{10}{100} \\times {{N}} = \\dfrac{1}{10} \\times {{N}} = {{N}} \\div 10 = \\textcolor{{{color:primary.0}}}{{{eval:N/10;d}}}$."
 				]
 			},
 			"hint": "Simplifie $\\dfrac{10}{100}$."
@@ -56,7 +56,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{p}}\\,\\%$ de ${{N}}$ $= \\dfrac{{{p}}}{100} \\times {{N}} = \\textcolor{{{color:primary.0}}}{{{eval:p*N/100}}}$, pas ${{N}} - {{p}} = {{eval:N-p}}$.",
+					"{{solution:html}}. ${{p}}\\,\\%$ de ${{N}}$ $= \\dfrac{{{p}}}{100} \\times {{N}} = \\textcolor{{{color:primary.0}}}{{{eval:p*N/100}}}$, pas ${{N}} - {{p}} = {{eval:N-p}}$.",
 					"On ne retranche pas le pourcentage : on prend ${{p}}$ parts sur $100$."
 				]
 			},
@@ -82,7 +82,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La réduction est ${{p}}\\,\\%$ **de** ${{P}}~\\text{€}$ : $\\dfrac{{{p}}}{100} \\times {{P}} = {{eval:p*P/100}}~\\text{€}$.",
+					"{{solution:html}}. La réduction est ${{p}}\\,\\%$ **de** ${{P}}~\\text{€}$ : $\\dfrac{{{p}}}{100} \\times {{P}} = {{eval:p*P/100}}~\\text{€}$.",
 					"On paie ${{P}} - {{eval:p*P/100}} = \\textcolor{{{color:primary.0}}}{{{eval:P-p*P/100}}~\\text{€}}$, pas ${{eval:P-p}}~\\text{€}$."
 				]
 			},

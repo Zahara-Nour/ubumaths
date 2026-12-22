@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le point de la droite sur l'axe des ordonnées a pour abscisse $0$, et $f(0)=b$.",
+					"{{solution:html}}. Le point de la droite sur l'axe des ordonnées a pour abscisse $0$, et $f(0)=b$.",
 					"Son ordonnée est donc $b$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Là où la droite coupe l'axe des abscisses, c'est l'ordonnée qui vaut $0$ : on y lit la solution de $f(x)=0$.",
+					"{{solution:html}}. Là où la droite coupe l'axe des abscisses, c'est l'ordonnée qui vaut $0$ : on y lit la solution de $f(x)=0$.",
 					"$b$ se lit sur l'axe des **ordonnées**."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Quand $x$ augmente de $1$, $f(x)$ change de $a$.",
+					"{{solution:html}}. Quand $x$ augmente de $1$, $f(x)$ change de $a$.",
 					"Si la droite descend, $f(x)$ diminue : $a$ est négatif."
 				]
 			},
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est l'inverse : on avance de $1$ **vers la droite** (x augmente de $1$) et on compte de combien on **monte ou descend**.",
+					"{{solution:html}}. C'est l'inverse : on avance de $1$ **vers la droite** (x augmente de $1$) et on compte de combien on **monte ou descend**.",
 					"Sinon, on obtiendrait $\\dfrac{1}{a}$ au lieu de $a$."
 				]
 			},

@@ -83,7 +83,7 @@ def vrai_faux(affirmation, vrai, steps, hint, variables=None, conditions=None):
     return {'statement': affirmation + VRAI_FAUX, 'variables': variables or [],
             'conditions': conditions or [],
             'blanks': [{'expectedAnswer': '0' if vrai else '1'}],
-            'correction': {'steps': ['{{solution:html}}' + steps[0]] + steps[1:]},
+            'correction': {'steps': ['{{solution:html}}. ' + steps[0]] + steps[1:]},
             'hint': hint}
 
 

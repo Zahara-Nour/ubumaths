@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$1~\\%$, c'est $1$ sur $100$ : ${{q}} \\div 100 = {{eval:q/100;d}}$."
+					"{{solution:html}}. $1~\\%$, c'est $1$ sur $100$ : ${{q}} \\div 100 = {{eval:q/100;d}}$."
 				]
 			},
 			"hint": "$1~\\%$ : par quoi divise-t-on ?"
@@ -64,7 +64,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{p}}~\\%$ de ${{N}}$, c'est ${{N}} \\times {{p}} \\div 100 = {{eval:N*p/100}}$, alors que ${{N}} \\div {{p}}$ ne vaut pas ce nombre.",
+					"{{solution:html}}. ${{p}}~\\%$ de ${{N}}$, c'est ${{N}} \\times {{p}} \\div 100 = {{eval:N*p/100}}$, alors que ${{N}} \\div {{p}}$ ne vaut pas ce nombre.",
 					"Diviser par ${{p}}$ ne donne pas ${{p}}~\\%$ : $25~\\%$, c'est diviser par $4$."
 				]
 			},

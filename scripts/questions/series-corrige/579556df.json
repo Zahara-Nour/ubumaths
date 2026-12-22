@@ -1,0 +1,130 @@
+{
+	"id": "579556df-319f-4fc4-bc83-975d49c81ad1",
+	"title": "Cours : vrai ou faux sur l'aire d'une surface",
+	"description": "Vrai ou faux : même aire n'implique pas même périmètre, découper et recoller garde l'aire, une unité d'aire est l'aire d'un carré de côté 1 (unité tirée)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Dessine deux figures de $8$ carreaux, de formes différentes, et compare leurs contours.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Deux figures qui ont la même aire ont forcément le même périmètre.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Un rectangle de $4$ carreaux sur $2$ et une bande de $8$ carreaux sur $1$ ont la même aire, $8$ carreaux, mais pas le même périmètre : $12$ et $18$ côtés de carreau.",
+					"L'aire et le périmètre ne varient pas ensemble."
+				]
+			}
+		},
+		{
+			"hint": "Les morceaux recollés couvrent-ils plus, ou moins, de place qu'avant ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "On découpe une figure en morceaux et on les recolle autrement, sans qu'ils se chevauchent et sans en perdre : l'aire de la nouvelle figure est la même.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Les morceaux occupent toujours la même place : l'aire **ne change pas**.",
+					"C'est ainsi qu'on compare deux aires sans mesurer. Le périmètre, lui, peut changer."
+				]
+			}
+		},
+		{
+			"hint": "Une unité d'aire porte le nom d'une unité de longueur : pour quelle figure ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$1~\\unit{{{if:u==0|cm^2|{{if:u==1|dm^2|m^2}}}}}$ est l'aire d'un carré de $1~\\unit{{{if:u==0|cm|{{if:u==1|dm|m}}}}}$ de côté.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. C'est la définition de l'unité d'aire : $1~\\unit{{{if:u==0|cm^2|{{if:u==1|dm^2|m^2}}}}}$ est l'aire d'un $\\textcolor{{{color:primary.0}}}{\\text{carré de } 1~\\unit{{{if:u==0|cm|{{if:u==1|dm|m}}}}} \\text{ de côté}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"u": "2"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"u": "2"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		}
+	]
+}

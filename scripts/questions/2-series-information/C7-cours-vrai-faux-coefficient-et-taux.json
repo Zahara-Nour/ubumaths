@@ -25,7 +25,7 @@
 				}
 			],
 			"correction": {
-				"steps": ["{{solution:html}}$c=1+t=1+1{,}5=\\textcolor{{{color:primary.0}}}{2{,}5}$."]
+				"steps": ["{{solution:html}}. $c=1+t=1+1{,}5=\\textcolor{{{color:primary.0}}}{2{,}5}$."]
 			},
 			"hint": "Le coefficient multiplicateur vaut 1 + t, où t est le taux écrit en nombre décimal."
 		},
@@ -40,7 +40,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le coefficient serait $1-1{,}2=-0{,}2<0$ : la grandeur deviendrait négative.",
+					"{{solution:html}}. Le coefficient serait $1-1{,}2=-0{,}2<0$ : la grandeur deviendrait négative.",
 					"Une baisse ne dépasse jamais $100\\,\\%$ (et $-100\\,\\%$, c'est tomber à $0$)."
 				]
 			},
@@ -57,7 +57,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$c=0{,}3$ donne $t=c-1=-0{,}7$ : c'est une baisse de $\\textcolor{{{color:primary.0}}}{70\\,\\%}$.",
+					"{{solution:html}}. $c=0{,}3$ donne $t=c-1=-0{,}7$ : c'est une baisse de $\\textcolor{{{color:primary.0}}}{70\\,\\%}$.",
 					"Baisser de $30\\,\\%$, c'est multiplier par $0{,}7$."
 				]
 			},
@@ -73,7 +73,7 @@
 				}
 			],
 			"correction": {
-				"steps": ["{{solution:html}}$c=1+t=1-0{,}2=\\textcolor{{{color:primary.0}}}{0{,}8}$."]
+				"steps": ["{{solution:html}}. $c=1+t=1-0{,}2=\\textcolor{{{color:primary.0}}}{0{,}8}$."]
 			},
 			"hint": "Le coefficient multiplicateur vaut 1 + t, où t est le taux écrit en nombre décimal."
 		},
@@ -88,7 +88,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Doubler, c'est multiplier par $2$ : $t=2-1=1$, soit une hausse de $\\textcolor{{{color:primary.0}}}{100\\,\\%}$.",
+					"{{solution:html}}. Doubler, c'est multiplier par $2$ : $t=2-1=1$, soit une hausse de $\\textcolor{{{color:primary.0}}}{100\\,\\%}$.",
 					"Une hausse de $200\\,\\%$ multiplie par $3$ : elle triple la grandeur."
 				]
 			},

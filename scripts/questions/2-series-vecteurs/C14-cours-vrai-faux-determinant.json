@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est une différence : $\\textcolor{{{color:primary.0}}}{\\det(\\vec{u},\\vec{v})=xy'-x'y}$."
+					"{{solution:html}}. C'est une différence : $\\textcolor{{{color:primary.0}}}{\\det(\\vec{u},\\vec{v})=xy'-x'y}$."
 				]
 			},
 			"hint": "det(u, v) = xy' − x'y : un produit en croix, avec un signe moins."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est le $\\textcolor{{{color:primary.0}}}{\\text{critère de colinéarité}}$ (démontré en cours)."
+					"{{solution:html}}. C'est le $\\textcolor{{{color:primary.0}}}{\\text{critère de colinéarité}}$ (démontré en cours)."
 				]
 			},
 			"hint": "det(u, v) = xy' − x'y : un produit en croix, avec un signe moins."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$A$, $B$, $C$ alignés $\\iff$ $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ colinéaires $\\iff$ $\\textcolor{{{color:primary.0}}}{\\det\\left(\\overrightarrow{AB},\\overrightarrow{AC}\\right)=0}$."
+					"{{solution:html}}. $A$, $B$, $C$ alignés $\\iff$ $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ colinéaires $\\iff$ $\\textcolor{{{color:primary.0}}}{\\det\\left(\\overrightarrow{AB},\\overrightarrow{AC}\\right)=0}$."
 				]
 			},
 			"hint": "det(u, v) = xy' − x'y : un produit en croix, avec un signe moins."
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\det(\\vec{v},\\vec{u})=x'y-xy'=\\textcolor{{{color:primary.0}}}{-\\det(\\vec{u},\\vec{v})}$ : on obtient l'opposé (égaux seulement quand ils sont nuls)."
+					"{{solution:html}}. $\\det(\\vec{v},\\vec{u})=x'y-xy'=\\textcolor{{{color:primary.0}}}{-\\det(\\vec{u},\\vec{v})}$ : on obtient l'opposé (égaux seulement quand ils sont nuls)."
 				]
 			},
 			"hint": "det(u, v) = xy' − x'y : un produit en croix, avec un signe moins."
@@ -90,7 +90,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\det(\\vec{u},\\vec{v})=2\\times6-4\\times3=\\textcolor{{{color:primary.0}}}{0}$ ; d'ailleurs $\\vec{v}=2\\vec{u}$."
+					"{{solution:html}}. $\\det(\\vec{u},\\vec{v})=2\\times6-4\\times3=\\textcolor{{{color:primary.0}}}{0}$ ; d'ailleurs $\\vec{v}=2\\vec{u}$."
 				]
 			},
 			"hint": "det(u, v) = xy' − x'y : un produit en croix, avec un signe moins."

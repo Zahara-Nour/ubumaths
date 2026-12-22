@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On multiplie les numérateurs entre eux et les dénominateurs entre eux : $\\dfrac{{{a}} \\times {{c}}}{{{b}} \\times {{d}}} = \\dfrac{{{eval:a*c}}}{{{eval:b*d}}}$."
+					"{{solution:html}}. On multiplie les numérateurs entre eux et les dénominateurs entre eux : $\\dfrac{{{a}} \\times {{c}}}{{{b}} \\times {{d}}} = \\dfrac{{{eval:a*c}}}{{{eval:b*d}}}$."
 				]
 			},
 			"hint": "Que fait-on des numérateurs ? Et des dénominateurs ?"
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est pour **additionner** ou **soustraire** qu'il faut un dénominateur commun.",
+					"{{solution:html}}. C'est pour **additionner** ou **soustraire** qu'il faut un dénominateur commun.",
 					"Pour multiplier, on multiplie directement les numérateurs et les dénominateurs."
 				]
 			},
@@ -89,7 +89,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les dénominateurs se multiplient aussi : $\\dfrac{{{a}}}{{{b}}} \\times \\dfrac{{{c}}}{{{b}}} = \\dfrac{{{eval:a*c}}}{{{eval:b*b}}}$.",
+					"{{solution:html}}. Les dénominateurs se multiplient aussi : $\\dfrac{{{a}}}{{{b}}} \\times \\dfrac{{{c}}}{{{b}}} = \\dfrac{{{eval:a*c}}}{{{eval:b*b}}}$.",
 					"On garde le dénominateur pour une **somme**, pas pour un produit."
 				]
 			},
@@ -123,7 +123,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Deux facteurs négatifs : le produit est **positif**.",
+					"{{solution:html}}. Deux facteurs négatifs : le produit est **positif**.",
 					"$\\left(-\\dfrac{{{a}}}{{{b}}}\\right) \\times \\left(-\\dfrac{{{c}}}{{{d}}}\\right) = \\dfrac{{{eval:a*c}}}{{{eval:b*d}}}$"
 				]
 			},

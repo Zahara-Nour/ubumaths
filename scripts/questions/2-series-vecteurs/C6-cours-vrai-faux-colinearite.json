@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$-2<0$ : $-2\\vec{u}$ a la direction de $\\vec{u}$, mais le $\\textcolor{{{color:primary.0}}}{\\text{sens contraire}}$."
+					"{{solution:html}}. $-2<0$ : $-2\\vec{u}$ a la direction de $\\vec{u}$, mais le $\\textcolor{{{color:primary.0}}}{\\text{sens contraire}}$."
 				]
 			},
 			"hint": "k u a la direction de u ; son sens dépend du signe de k, sa longueur de |k|."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La longueur de $k\\vec{u}$ est $|k|\\times\\|\\vec{u}\\|$, ici $\\textcolor{{{color:primary.0}}}{3\\|\\vec{u}\\|}$."
+					"{{solution:html}}. La longueur de $k\\vec{u}$ est $|k|\\times\\|\\vec{u}\\|$, ici $\\textcolor{{{color:primary.0}}}{3\\|\\vec{u}\\|}$."
 				]
 			},
 			"hint": "k u a la direction de u ; son sens dépend du signe de k, sa longueur de |k|."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Colinéaires veut dire « même direction » seulement : $\\vec{u}$ et $2\\vec{u}$ sont colinéaires, mais pas égaux (si $\\vec{u}\\neq\\vec{0}$)."
+					"{{solution:html}}. Colinéaires veut dire « même direction » seulement : $\\vec{u}$ et $2\\vec{u}$ sont colinéaires, mais pas égaux (si $\\vec{u}\\neq\\vec{0}$)."
 				]
 			},
 			"hint": "k u a la direction de u ; son sens dépend du signe de k, sa longueur de |k|."
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\vec{0}=\\textcolor{{{color:primary.0}}}{0}\\times\\vec{u}$ pour tout vecteur $\\vec{u}$."
+					"{{solution:html}}. $\\vec{0}=\\textcolor{{{color:primary.0}}}{0}\\times\\vec{u}$ pour tout vecteur $\\vec{u}$."
 				]
 			},
 			"hint": "k u a la direction de u ; son sens dépend du signe de k, sa longueur de |k|."
@@ -90,7 +90,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\vec{v}=\\textcolor{{{color:primary.0}}}{(-1)}\\,\\vec{u}$ : ils ont la même direction (sens contraires)."
+					"{{solution:html}}. $\\vec{v}=\\textcolor{{{color:primary.0}}}{(-1)}\\,\\vec{u}$ : ils ont la même direction (sens contraires)."
 				]
 			},
 			"hint": "k u a la direction de u ; son sens dépend du signe de k, sa longueur de |k|."

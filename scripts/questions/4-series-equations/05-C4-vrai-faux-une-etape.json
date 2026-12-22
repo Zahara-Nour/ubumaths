@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On **soustrait** $5$ aux deux membres : $x + 5 - 5 = 2 - 5$, donc $x = -3$.",
+					"{{solution:html}}. On **soustrait** $5$ aux deux membres : $x + 5 - 5 = 2 - 5$, donc $x = -3$.",
 					"Ajouter $5$ donnerait $x + 10 = 7$ : $x$ ne serait toujours pas seul."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Diviser les deux membres par un même nombre non nul garde l'égalité vraie, et on peut revenir en arrière en multipliant : les solutions ne changent pas.",
+					"{{solution:html}}. Diviser les deux membres par un même nombre non nul garde l'égalité vraie, et on peut revenir en arrière en multipliant : les solutions ne changent pas.",
 					"C'est ce qu'on fait pour résoudre $ax = c$ : on divise par $a$."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On divise les deux membres par $3$ : $x = \\dfrac{7}{3}$.",
+					"{{solution:html}}. On divise les deux membres par $3$ : $x = \\dfrac{7}{3}$.",
 					"Une solution n'est pas forcément un nombre entier : $3 \\times \\dfrac{7}{3} = 7$."
 				]
 			},

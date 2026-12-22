@@ -1,0 +1,153 @@
+{
+	"id": "cb5b9507-9f8e-4da9-a4bd-9f95d849048b",
+	"title": "Cours : vrai ou faux sur les équations cos x = a et sin x = a",
+	"description": "Vrai ou faux : cos x = 2 sans solution, cos x = 1/2 a deux solutions sur ]−π ; π], parité, sin x = 0 a une infinité de solutions dans ℝ",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Trace sur le cercle la droite $x=a$ (pour $\\cos$) ou $y=a$ (pour $\\sin$).",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "L'équation $\\cos x=2$ n'a pas de solution.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Pour tout réel $x$, $\\cos x\\leqslant1$ : la droite verticale d'abscisse $2$ ne coupe pas le cercle."
+				]
+			}
+		},
+		{
+			"hint": "Trace sur le cercle la droite $x=a$ (pour $\\cos$) ou $y=a$ (pour $\\sin$).",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Sur $\\left]-\\pi\\,;\\,\\pi\\right]$, l'équation $\\cos x=\\dfrac{1}{2}$ a une seule solution.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La droite d'abscisse $\\dfrac{1}{2}$ coupe le cercle en **deux** points : $x=\\dfrac{\\pi}{3}$ et $x=-\\dfrac{\\pi}{3}$."
+				]
+			}
+		},
+		{
+			"hint": "Trace sur le cercle la droite $x=a$ (pour $\\cos$) ou $y=a$ (pour $\\sin$).",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Si $\\alpha$ est une solution de $\\cos x=a$, alors $-\\alpha$ en est une aussi.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $\\cos\\left(-\\alpha\\right)=\\cos\\alpha=a$ : la fonction cosinus est paire."
+				]
+			}
+		},
+		{
+			"hint": "Trace sur le cercle la droite $x=a$ (pour $\\cos$) ou $y=a$ (pour $\\sin$).",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Dans $\\mathbb{R}$, l'équation $\\sin x=0$ a exactement deux solutions.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $\\sin x=0$ pour $x=k\\pi$, $k\\in\\mathbb{Z}$ : une **infinité** de solutions. Il n'y en a deux que sur un intervalle de longueur $2\\pi$ comme $\\left[0\\,;\\,2\\pi\\right[$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 3
+		}
+	]
+}

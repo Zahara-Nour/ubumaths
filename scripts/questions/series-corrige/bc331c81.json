@@ -1,0 +1,156 @@
+{
+	"id": "bc331c81-f11e-4289-b411-909be31c4438",
+	"title": "Vrai ou faux : lire un tableau, un diagramme, une courbe",
+	"description": "Vrai ou faux : disque = total, pas d'une graduation, quart = 25 %, hauteur d'une barre",
+	"grades": ["CM2", "6"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Que représente le disque entier ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Dans un diagramme circulaire qui présente les réponses des élèves interrogés, le disque entier représente tous ces élèves.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le disque entier représente le **total** : ici, tous les élèves interrogés.",
+					"Chaque part représente une partie de ce total."
+				]
+			}
+		},
+		{
+			"hint": "Partage $1\\,000$ en $10$ intervalles égaux.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Un axe va de $0$ à $1\\,000$ et compte $10$ intervalles égaux : une graduation vaut $10$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Une graduation vaut $1\\,000 \\div 10 = 100$.",
+					"On divise l'écart entre les nombres écrits par le nombre d'intervalles."
+				]
+			}
+		},
+		{
+			"hint": "Le disque entier, c'est $100~\\%$.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Un quart de disque représente $25~\\%$ du total.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le disque entier, c'est $100~\\%$ ; un quart : $100 \\div 4 = 25~\\%$."
+				]
+			}
+		},
+		{
+			"hint": "Sur quel axe sont écrits les nombres ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Dans un diagramme en barres vertical, la hauteur d'une barre se lit sur l'axe horizontal.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. L'axe horizontal porte les catégories (les mois, les sports…).",
+					"La hauteur d'une barre se lit sur l'axe **vertical**."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 3
+		}
+	]
+}

@@ -22,7 +22,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Vrai : si $a>0$, la parabole est tournée vers le haut ; si $a<0$, vers le bas."
+					"{{solution:html}}. Vrai : si $a>0$, la parabole est tournée vers le haut ; si $a<0$, vers le bas."
 				]
 			},
 			"hint": "Pense à la parabole de $x\\mapsto x^2$, pour laquelle $a=1$."
@@ -37,7 +37,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Faux : si $a<0$, la parabole est tournée vers le bas ; la fonction admet un maximum, atteint au sommet."
+					"{{solution:html}}. Faux : si $a<0$, la parabole est tournée vers le bas ; la fonction admet un maximum, atteint au sommet."
 				]
 			},
 			"hint": "Si $a<0$, la parabole est-elle tournée vers le haut ou vers le bas ?"
@@ -52,7 +52,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Vrai : $a(x-\\alpha)^2\\geqslant0$ si $a>0$, donc $f(x)\\geqslant\\beta$, avec égalité en $x=\\alpha$."
+					"{{solution:html}}. Vrai : $a(x-\\alpha)^2\\geqslant0$ si $a>0$, donc $f(x)\\geqslant\\beta$, avec égalité en $x=\\alpha$."
 				]
 			},
 			"hint": "Quel est le signe de $a(x-\\alpha)^2$ quand $a>0$ ?"
