@@ -38,14 +38,21 @@ vi.mock('#lib/server/middleware/auth.ts', () => ({
 vi.mock('#lib/server/middleware/student-access.ts', () => ({
 	verifyTeacherStudent: async () => true
 }));
-/** Le client service (renvoi : réservation, empreinte) est le même faux client. */
+/**
+ * Le client service (création, réservation, empreinte) sert les mêmes données que celui du
+ * prof, mais ses écritures sont marquées `service` : la création d'une demande par le client
+ * du prof serait refusée en prod par la garde Q76 (T53).
+ */
 let serviceClient: unknown = null;
+const serviceOf = new WeakMap<object, unknown>();
 vi.mock('#lib/server/serviceRoleClient.ts', () => ({
 	createServiceRoleClient: () => serviceClient
 }));
 
 interface Existing {
 	email_count: number;
+	/** Statut de la demande ; `pending` par défaut. */
+	status?: 'pending' | 'granted' | 'expired';
 }
 
 /**
@@ -56,12 +63,13 @@ interface Existing {
 function fakeSupabase(existing: Existing | null, updateRows: unknown[] = [{ id: CONSENT_ID }]) {
 	const writes: {
 		op: 'insert' | 'update';
+		via: 'prof' | 'service';
 		payload: Record<string, unknown>;
 		filters: [string, unknown][];
 	}[] = [];
 	const future = new Date(Date.now() + 86_400_000).toISOString();
 
-	function consentsChain() {
+	function consentsChain(via: 'prof' | 'service') {
 		let lastOp: 'select' | 'insert' | 'update' = 'select';
 		const chain: Record<string, unknown> = {};
 		for (const m of ['select', 'order', 'limit']) chain[m] = vi.fn(() => chain);
@@ -71,12 +79,12 @@ function fakeSupabase(existing: Existing | null, updateRows: unknown[] = [{ id: 
 		});
 		chain.insert = vi.fn((payload: Record<string, unknown>) => {
 			lastOp = 'insert';
-			writes.push({ op: 'insert', payload, filters: [] });
+			writes.push({ op: 'insert', via, payload, filters: [] });
 			return chain;
 		});
 		chain.update = vi.fn((payload: Record<string, unknown>) => {
 			lastOp = 'update';
-			writes.push({ op: 'update', payload, filters: [] });
+			writes.push({ op: 'update', via, payload, filters: [] });
 			return chain;
 		});
 		chain.single = vi.fn(async () => {
@@ -88,7 +96,7 @@ function fakeSupabase(existing: Existing | null, updateRows: unknown[] = [{ id: 
 						data: {
 							id: CONSENT_ID,
 							email_count: existing.email_count,
-							status: 'pending',
+							status: existing.status ?? 'pending',
 							consent_token_hash: OLD_HASH,
 							expires_at: future,
 							parent_email: PARENT_EMAIL
@@ -101,14 +109,19 @@ function fakeSupabase(existing: Existing | null, updateRows: unknown[] = [{ id: 
 			Promise.resolve(
 				lastOp === 'update'
 					? { data: updateRows, error: null }
-					: { data: existing ? [{ email_count: existing.email_count }] : [], error: null }
+					: {
+							data: existing
+								? [{ email_count: existing.email_count, status: existing.status ?? 'pending' }]
+								: [],
+							error: null
+						}
 			).then(resolve);
 		return chain;
 	}
 
-	const client = {
+	const makeClient = (via: 'prof' | 'service') => ({
 		from: vi.fn((table: string) => {
-			if (table === 'parental_consents') return consentsChain();
+			if (table === 'parental_consents') return consentsChain(via);
 			if (table === 'profiles') {
 				const c: Record<string, unknown> = {};
 				for (const m of ['select', 'eq']) c[m] = vi.fn(() => c);
@@ -126,7 +139,9 @@ function fakeSupabase(existing: Existing | null, updateRows: unknown[] = [{ id: 
 			}
 			throw new Error(`Table inattendue : ${table}`);
 		})
-	};
+	});
+	const client = makeClient('prof');
+	serviceOf.set(client, makeClient('service'));
 	return { client, writes };
 }
 
@@ -141,7 +156,7 @@ function post(client: unknown) {
 }
 
 async function call(client: unknown): Promise<{ status: number }> {
-	serviceClient = client;
+	serviceClient = serviceOf.get(client as object);
 	const { POST } = await import('../+server');
 	try {
 		const res = await POST(post(client));
@@ -220,12 +235,22 @@ describe('api/consent/send-email : compteur d’envois', () => {
 		expect(release?.payload.consent_token_hash).toBe(OLD_HASH);
 	});
 
+	it('accord déjà donné : 409, aucune nouvelle demande, aucun courriel', async () => {
+		sendConsentEmail.mockResolvedValue({ success: true, messageId: 'm1' });
+		const { client, writes } = fakeSupabase({ email_count: 1, status: 'granted' });
+
+		expect((await call(client)).status).toBe(409);
+		expect(writes).toHaveLength(0);
+		expect(sendConsentEmail).not.toHaveBeenCalled();
+	});
+
 	it('première demande acceptée par Brevo : compteur à 1', async () => {
 		sendConsentEmail.mockResolvedValue({ success: true, messageId: 'm1' });
 		const { client, writes } = fakeSupabase(null);
 
 		expect((await call(client)).status).toBe(200);
 		const insert = writes.find((w) => w.op === 'insert');
+		expect(insert?.via).toBe('service');
 		expect(insert?.payload.email_count).toBe(0);
 		expect(insert?.payload.consent_token_hash).toBe(hashOf(sentToken()));
 		expect(insert?.payload).not.toHaveProperty('consent_token');

@@ -7,6 +7,8 @@
  * enverrait ce lien à une adresse que personne n'a confirmée → refus (David, 2026-10-21).
  * Demande EN ATTENTE (contre-revue) : son lien est peut-être déjà parti à l'ancienne adresse ;
  * il accorderait la demande à la nouvelle. La demande est fermée, une nouvelle est créée.
+ * T53 : la nouvelle demande est créée par le client service, jamais par celui du prof (qui
+ * crée la demande choisit l'empreinte, donc connaîtrait le lien qui l'accorde).
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -26,6 +28,18 @@ const LINK_HASH = 'b'.repeat(64);
 vi.mock('#lib/server/parental-consent-requests.ts', () => ({
 	closePendingConsentRequest,
 	newConsentLink: () => ({ token: 'jeton-du-lien', hash: LINK_HASH })
+}));
+
+const { serviceInsert } = vi.hoisted(() => ({ serviceInsert: vi.fn() }));
+vi.mock('#lib/server/serviceRoleClient.ts', () => ({
+	createServiceRoleClient: () => ({
+		from: () => ({
+			insert: (payload: unknown) => {
+				serviceInsert(payload);
+				return Promise.resolve({ error: null });
+			}
+		})
+	})
 }));
 
 const { actions } = await import('../+page.server');
@@ -105,7 +119,8 @@ describe('updateParentEmail', () => {
 		expect(res).toEqual({ success: true });
 		expect(closePendingConsentRequest).toHaveBeenCalledWith(expect.anything(), 'c1');
 		expect(calls.update).not.toHaveBeenCalled();
-		expect(calls.insert).toHaveBeenCalledWith(
+		expect(calls.insert).not.toHaveBeenCalled();
+		expect(serviceInsert).toHaveBeenCalledWith(
 			expect.objectContaining({
 				parent_email: 'autre@exemple.fr',
 				status: 'pending',
@@ -120,6 +135,7 @@ describe('updateParentEmail', () => {
 		const { res, calls } = await modifier({ id: 'c1', status: 'pending', parent_email: ANCIENNE });
 		expect(res.status).toBe(409);
 		expect(calls.insert).not.toHaveBeenCalled();
+		expect(serviceInsert).not.toHaveBeenCalled();
 	});
 
 	it('demande en attente, même adresse → rien ne change', async () => {
@@ -144,7 +160,8 @@ describe('updateParentEmail', () => {
 	it('aucune demande → création d’une demande en attente', async () => {
 		const { res, calls } = await modifier(null);
 		expect(res).toEqual({ success: true });
-		expect(calls.insert).toHaveBeenCalledWith(
+		expect(calls.insert).not.toHaveBeenCalled();
+		expect(serviceInsert).toHaveBeenCalledWith(
 			expect.objectContaining({
 				parent_email: 'autre@exemple.fr',
 				status: 'pending',

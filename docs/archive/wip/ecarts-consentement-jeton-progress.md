@@ -2,11 +2,8 @@
 
 ## Reprendre ici
 
-- **État** : PR 1 (#4411) mergée le 2026-12-21 (empreinte du lien, garde Q76 étendue). Migration `20261221163158` en prod (poussée avec les autres par la session annales-bac, sur décision de David « tout d'un coup » ; vérifiée par `supabase migration list`).
-- **Prochaine action** : PR 2 (destructive), **seulement après le `deploy:prod`** qui livre la PR 1 et le go de David : retirer `consent_token` ; recréer `guard_parental_consent_proof` sans `consent_token` (sinon tout UPDATE/INSERT du prof plante) ; retirer le trigger `parental_consents_fill_token_hash` ; T53 (demande créée par le serveur seul, garde qui refuse l'empreinte à l'insertion aux rôles de l'API) ; seed riche (`scripts/db-seed-riche/echanges.ts`, `unique: ['consent_token']`) ; tests qui créent par l'aide `insert` (`securite-points-mineurs`, `anon-preparation`) ou lisent `consent_token` (`securite-points-mineurs`).
-- **En attente de David** : `deploy:prod` de la PR 1, puis son go pour la PR 2 (perte : les codes en clair des demandes créées avant le 2026-12-21, déjà doublés par leur empreinte).
-- **Pièges** : T52 reste ouvert jusqu'à la PR 2 ; `db:migrate` pousse TOUTES les migrations en attente.
-- **Worktree** : retiré ; nouveau worktree `../ubumaths-wt-ecarts-consentement-jeton`, branche `fix/ecarts-consentement-jeton-2`.
+- **État** : lot fini. PR 1 (#4411), 2a (#4421), 2b (#4423) en prod (v0.167.0) ; migration destructive `20261221204718` poussée le 2026-12-21 après le `deploy:prod` ; prod = dépôt. T52, T53 barrés.
+- **Prochaine action** : aucune. Suites hors lot au registre : T54, T55.
 
 ## Écarts
 
@@ -30,3 +27,8 @@ Question d'accès : personne ne gagne de lecture ; le prof et l'admin **perdent*
 - 2026-12-21 : PR #4411 mergée. `db:migrate` attendu : une autre migration (`20261221163636`, chantier series-4e-milieux) était aussi en attente ; attente qu'elle soit poussée par sa session.
 - 2026-12-21 18:36 : `db:migrate` PAS fait. Après 25 min d'attente, trois migrations en attente en prod (`20261221163158` la nôtre, `20261221163636` series-4e-milieux, `20261221170102`) : `db:migrate` les pousserait toutes ; décision laissée à David.
 - 2026-12-21 : migration `20261221163158` en prod, poussée par la session annales-bac (décision de David). Vérifié en lecture seule : plus aucune migration en attente.
+- 2026-12-21 : `deploy:prod` v0.166.0 (PR 1 en prod), go de David pour la PR 2. Migration `20261221204718_consentement_jeton_retrait_clair` écrite (branche `fix/ecarts-consentement-jeton-2`) : colonne et index retirés, trigger de remplissage retiré, garde Q76 qui refuse toute création aux rôles de l'API (T53). Preuve rouge sans la migration (4/8 de `consentement-jeton-empreinte`), vert avec (25 fichiers, 917 tests). Création par le client service dans `updateParentEmail` et `send-email` ; test de la vraie action (`consentement-creation-serveur`, rouge avec le client du prof).
+- 2026-12-21 : revues. `code-reviewer` : rien de bloquant ; corrigé : `compteur-envois` distingue le client du prof du client service. `security-auditor` : rien de bloquant pour la migration ; corrigé : `send-email` créait une nouvelle demande vers n'importe quelle adresse après un accord déjà donné (redirection du lien « Mot de passe oublié » de l'enfant), élargi aux élèves hors classe par le client service → 409. Registre : T54 (garde sans `parent_email` d'une demande accordée ni réouverture), T55 (prof sans UPDATE sur les demandes des élèves hors classe). Doc : T53 protège la preuve, pas l'issue. Écart accepté : l'ancienne policy INSERT exigeait une classe ; le client service non (mono-prof, comme l'admin et `createParentRequest`).
+- 2026-12-21 : découpage en 2a / 2b (règle : migration destructive non mergée avant son `db:migrate`, et ici `db:migrate` seulement après le `deploy:prod` du code). 2a : 26 fichiers d'intégration verts sur la base actuelle (918 tests).
+- 2026-12-21 : PR 2a #4421 mergée. PR 2b sur `fix/ecarts-consentement-jeton-2b` (depuis `origin/main`) : migration, `database.ts`, tests qui exigent la migration, doc de conformité ; 26 fichiers d'intégration verts avec la migration (920 tests).
+- 2026-12-21 : `deploy:prod` v0.167.0 (2a en prod) ; PR 2b #4423 mergée (CI verte) ; aucune autre migration en attente ; `db:migrate` : `20261221204718` appliquée, prod = dépôt (9609 éléments). Vérification des données en prod non faite (connecteur en lecture seule refusé) : inutile, l'empreinte est NOT NULL depuis la PR 1 et seule lue. T52, T53 barrés. Lot fini.

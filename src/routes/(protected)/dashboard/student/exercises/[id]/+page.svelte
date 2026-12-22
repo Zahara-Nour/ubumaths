@@ -11,6 +11,7 @@
 	import { formatUserError, logNonCriticalError } from '#lib/utils/errors.ts';
 	import { formatDeadlineFull, getDeadlineStatus } from '#lib/utils/dates.ts';
 	import { formatGradeShort } from '#lib/utils/grades.ts';
+	import { displayedGrades } from '#lib/exercises/level.ts';
 	import { exerciseCategoryLabel } from '#lib/exercises/types.ts';
 	import type { PageData } from './$types';
 
@@ -22,7 +23,10 @@
 	const categoryLabel = $derived(
 		data.exercise.category ? exerciseCategoryLabel(data.exercise.category) : 'Non catégorisé'
 	);
-	const gradeLabels = $derived((data.exercise.grades ?? []).map(formatGradeShort).join(', '));
+	// Niveau calculé, à défaut les niveaux cochés (ADR 0058)
+	const gradeLabels = $derived(
+		displayedGrades(data.exercise.level, data.exercise.grades).map(formatGradeShort).join(', ')
+	);
 
 	// State
 	let showSolution = $state(false);

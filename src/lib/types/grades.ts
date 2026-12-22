@@ -193,7 +193,8 @@ export const GRADES: Record<GradeCode, GradeInfo> = {
 		prerequisites: ['1_SPE']
 	},
 
-	// Maths expertes (requires spé maths background)
+	// Maths expertes : option suivie en même temps que la Tle spé, qui la précède
+	// donc dans la hiérarchie (même année : les badges ne les relient pas)
 	T_EXP: {
 		code: 'T_EXP',
 		displayName: 'Terminale maths expertes',
@@ -202,10 +203,10 @@ export const GRADES: Record<GradeCode, GradeInfo> = {
 		schoolYear: 12,
 		track: 'spe_maths',
 		mathsIntensity: 'expert',
-		prerequisites: ['1_SPE'] // Students who took spé maths in 1ère
+		prerequisites: ['T_SPE']
 	},
 
-	// Maths complémentaires (for students without spé maths)
+	// Maths complémentaires : élèves de 1re spé qui arrêtent la spécialité en Terminale
 	T_COMP: {
 		code: 'T_COMP',
 		displayName: 'Terminale maths complémentaires',
@@ -214,7 +215,7 @@ export const GRADES: Record<GradeCode, GradeInfo> = {
 		schoolYear: 12,
 		track: 'general',
 		mathsIntensity: 'standard',
-		prerequisites: ['1_GEN'] // Students who didn't take spé maths in 1ère
+		prerequisites: ['1_SPE']
 	},
 
 	// Voie technologique — le programme de maths du tronc commun est COMMUN aux

@@ -1,0 +1,242 @@
+{
+	"id": "91d67722-87da-4afd-a5e8-bda65c28ed84",
+	"title": "Addition",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..9"
+			},
+			{
+				"name": "b",
+				"expression": "5..9!a"
+			},
+			{
+				"name": "c",
+				"expression": "2..9!a"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/a}}",
+					"expectedErrors": [
+						{
+							"label": "(2b + c)/a",
+							"answer": "{{eval:(2*b+c)/a}}",
+							"message": "Tu as ajouté la fraction au lieu de la soustraire : pour défaire « ajouter », on soustrait la même fraction aux deux membres."
+						},
+						{
+							"label": "Le second membre recopié",
+							"answer": "{{eval:(b+c)/a}}",
+							"message": "Tu as recopié le second membre : il reste à soustraire la fraction ajoutée à x."
+						},
+						{
+							"label": "Le numérateur seul",
+							"answer": "{{if:c*a!=b+c|{{if:c*a!=2*b+c|{{eval:c}}|{{eval:(b+c)/a}}}}|{{eval:(2*b+c)/a}}}}",
+							"message": "Tu as oublié le dénominateur : en soustrayant deux fractions de même dénominateur, on garde ce dénominateur."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$$x+{{b}}/{{a}}={{eval:b+c}}/{{a}}$$\n\n$x=?$",
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 x+\\frac{{{b}}}{{{a}}}=\\frac{{{eval:b+c}}}{{{a}}}               & \\quad \\lrArr \\quad x=\\frac{{{eval:b+c}}}{{{a}}}-\\frac{{{b}}}{{{a}}} \\\\               {{if:gcd({{c}}, {{a}}) = 1|& \\quad \\lrArr \\quad  x= {{solution:0}}|& \\quad \\lrArr \\quad  x= \\frac{{{c}}}{{{a}}} \\\\ & \\quad \\lrArr \\quad  x= {{solution:0}}}}               \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/a}}",
+					"expectedErrors": [
+						{
+							"label": "(2b + c)/a",
+							"answer": "{{eval:(2*b+c)/a}}",
+							"message": "Tu as ajouté la fraction au lieu de la soustraire : pour défaire « ajouter », on soustrait la même fraction aux deux membres."
+						},
+						{
+							"label": "Le second membre recopié",
+							"answer": "{{eval:(b+c)/a}}",
+							"message": "Tu as recopié le second membre : il reste à soustraire la fraction ajoutée à x."
+						},
+						{
+							"label": "Le numérateur seul",
+							"answer": "{{if:c*a!=b+c|{{if:c*a!=2*b+c|{{eval:c}}|{{eval:(b+c)/a}}}}|{{eval:(2*b+c)/a}}}}",
+							"message": "Tu as oublié le dénominateur : en soustrayant deux fractions de même dénominateur, on garde ce dénominateur."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$${{b}}/{{a}}+x={{eval:c+b}}/{{a}}$$\n\n$x=?$",
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 \\frac{{{b}}}{{{a}}} + x = \\frac{{{eval:b+c}}}{{{a}}}               & \\quad \\lrArr \\quad x=\\frac{{{eval:b+c}}}{{{a}}}-\\frac{{{b}}}{{{a}}} \\\\               {{if:gcd({{c}}, {{a}}) = 1|& \\quad \\lrArr \\quad  x= {{solution:0}}|& \\quad \\lrArr \\quad  x= \\frac{{{c}}}{{{a}}} \\\\ & \\quad \\lrArr \\quad  x= {{solution:0}}}}               \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"c": "4"
+			},
+			"description": "bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{4}{6}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"c": "4"
+			},
+			"description": "non simplifiée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{11}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"c": "4"
+			},
+			"description": "somme au lieu de différence",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "2",
+				"b": "7",
+				"c": "4"
+			},
+			"description": "entier",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"c": "4"
+			},
+			"description": "b/a + x",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté la fraction au lieu de la soustraire : pour défaire « ajouter », on soustrait la même fraction aux deux membres."
+			},
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"c": "4"
+			},
+			"description": "Erreur prévue : (2b + c)/a",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{11}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le second membre : il reste à soustraire la fraction ajoutée à x."
+			},
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"c": "4"
+			},
+			"description": "Erreur prévue : Le second membre recopié",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le dénominateur : en soustrayant deux fractions de même dénominateur, on garde ce dénominateur."
+			},
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"c": "4"
+			},
+			"description": "Erreur prévue : Le numérateur seul",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté la fraction au lieu de la soustraire : pour défaire « ajouter », on soustrait la même fraction aux deux membres."
+			},
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"c": "4"
+			},
+			"description": "Erreur prévue : (2b + c)/a",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{11}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le second membre : il reste à soustraire la fraction ajoutée à x."
+			},
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"c": "4"
+			},
+			"description": "Erreur prévue : Le second membre recopié",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le dénominateur : en soustrayant deux fractions de même dénominateur, on garde ce dénominateur."
+			},
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"c": "4"
+			},
+			"description": "Erreur prévue : Le numérateur seul",
+			"variationIndex": 1
+		}
+	]
+}

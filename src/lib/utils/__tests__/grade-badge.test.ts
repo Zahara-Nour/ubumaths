@@ -36,6 +36,12 @@ describe('formatGradeBadge', () => {
 
 	it('même année, deux filières : ne se suivent pas', () => {
 		expect(formatGradeBadge(['T_SPE', 'T_COMP'])).toBe('Term Spé · Term Comp');
+		// Les expertes ont la Tle spé pour prérequis, mais la même année : pas de tiret
+		expect(formatGradeBadge(['T_SPE', 'T_EXP'])).toBe('Term Spé · Term Exp');
+	});
+
+	it('1re spé puis Tle complémentaires : se suivent', () => {
+		expect(formatGradeBadge(['1_SPE', 'T_COMP'])).toBe('1ère Spé–Term Comp');
 	});
 
 	it('code inconnu ignoré, doublon compté une fois ; aucun niveau : chaîne vide', () => {

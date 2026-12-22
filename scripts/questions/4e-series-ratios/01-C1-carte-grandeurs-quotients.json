@@ -1,0 +1,34 @@
+{
+	"id": "a50d2396-3899-4d4d-bd00-71a5febcbab1",
+	"rangement": {
+		"noeud": "Proportionnalité > Vitesse",
+		"point": "4-052"
+	},
+	"title": "Cours : les grandeurs quotients",
+	"description": "Carte de cours : grandeur quotient, unité lue « par », les trois formules de la vitesse, heures et minutes en heures décimales",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'une grandeur quotient ? Comment calcule-t-on une vitesse, une distance, une durée ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **grandeur quotient** est le quotient de deux grandeurs : vitesse = distance ÷ durée, débit = volume ÷ durée, masse volumique = masse ÷ volume, prix au kilo = prix ÷ masse, densité de population = habitants ÷ aire.",
+					"Son unité se lit « par » : $\\unit{km/h}$ (on écrit aussi $\\unit{km.h^{-1}}$) se lit « kilomètres par heure » : $80~\\unit{km/h}$, ce sont $80~\\unit{km}$ parcourus en une heure.",
+					"Pour une vitesse $v$, une distance $d$ et une durée $t$ : $$v = \\dfrac{d}{t} \\qquad d = v \\times t \\qquad t = \\dfrac{d}{v}$$",
+					"La durée doit être dans l'unité de la vitesse : $1~\\unit{h}~30~\\unit{min} = 1{,}5~\\unit{h}$, car $30~\\unit{min}$ est la moitié d'une heure (et non $1{,}30~\\unit{h}$)."
+				]
+			},
+			"hint": "Que veut dire le mot « par » dans « kilomètres par heure » ?"
+		}
+	],
+	"testSpecs": []
+}

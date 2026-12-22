@@ -195,8 +195,7 @@ aujourd'hui, puisque la détection est éteinte.
 - **Vocabulaire de l'écran** : « deck » partout au lieu de « paquet » (« Nouveau deck », « Total
   Decks », « Retour aux decks », « Gestion des decks SRS »), « templates » et « Template ID » suivi
   d'un identifiant brut, « Prochaine review : il y a 24 jours », « Easy », « Again » ; erreurs « Failed to load decks » en anglais ; « attribué » ici,
-  « assigné » là ; « Ratées » en fin de séance pour « Pas réussi ». Tutoiement et vouvoiement mêlés
-  dans la même séance (« Vérifie ta connexion », « Retournez la carte »). Majuscules en trop
+  « assigné » là ; « Ratées » en fin de séance pour « Pas réussi ». Majuscules en trop
   (« Mes Révisions », « À Réviser »).
 - **Paquets personnels** : on ne peut ni en supprimer un, ni lui ajouter une carte après sa
   création.

@@ -1,0 +1,125 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax = b",
+		"point": "5-126"
+	},
+	"title": "Cours : vrai ou faux sur ax = c",
+	"description": "Vrai ou faux : diviser pour défaire une multiplication, une solution en fraction, multiplier pour défaire une division",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$4x = 20$, donc $x = 20 - 4$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$4x$ veut dire $4 \\times x$ : on défait « multiplier par $4$ » en divisant par $4$, $x = 20 \\div 4 = 5$.",
+					"Vérification : $4 \\times 5 = 20$ ; avec $16$, on aurait $4 \\times 16 = 64$."
+				]
+			},
+			"hint": "Que veut dire $4x$ ?"
+		},
+		{
+			"statement": "L'équation $3x = 7$ a pour solution $\\dfrac{7}{3}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$x = 7 \\div 3 = \\dfrac{7}{3}$ : la division ne tombe pas juste, la solution s'écrit en fraction.",
+					"Vérification : $3 \\times \\dfrac{7}{3} = 7$."
+				]
+			},
+			"hint": "Par quoi faut-il diviser $7$ ?"
+		},
+		{
+			"statement": "$x \\div 2 = 6$, donc $x = 3$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On défait « diviser par $2$ » en multipliant par $2$ : $x = 6 \\times 2 = 12$.",
+					"Vérification : $12 \\div 2 = 6$ ; avec $3$, on aurait $3 \\div 2 = 1{,}5$."
+				]
+			},
+			"hint": "Quelle opération défait « diviser par $2$ » ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -30,6 +30,12 @@ vi.mock('#lib/server/resource-tags.ts', () => ({
 	fetchResourceIdsByAnyTag: vi.fn().mockResolvedValue([])
 }));
 
+// Niveau calculé (vue `exercise_levels`) : couvert par son test d'intégration.
+vi.mock('#lib/server/exercise-levels.ts', () => ({
+	fetchExerciseLevels: vi.fn().mockResolvedValue(new Map()),
+	fetchExerciseLevel: vi.fn().mockResolvedValue(null)
+}));
+
 import { fetchResourceIdsByAnyTag, fetchResourceTagNames } from '#lib/server/resource-tags.ts';
 
 // Un exercice tel que le code le rend : fiche d'identité + contenu de sa version (ADR 0044)
@@ -113,6 +119,7 @@ describe('getExercises', () => {
 				category: 'technique',
 				format: 'classic',
 				grades: ['3'],
+				extra_grades: [],
 				topic: 'Algèbre',
 				created_at: '2024-01-01T00:00:00Z',
 				updated_at: '2024-01-01T00:00:00Z',
@@ -232,6 +239,7 @@ describe('getExercise', () => {
 			category: 'technique',
 			format: 'classic',
 			grades: ['3'],
+			extra_grades: [],
 			topic: 'Algèbre',
 			created_at: '2024-01-01T00:00:00Z',
 			updated_at: '2024-01-01T00:00:00Z',
@@ -318,6 +326,7 @@ describe('createExercise', () => {
 			exam_paper_id: null,
 			exam_exercise_number: null,
 			grades: null,
+			extra_grades: [],
 			topic: null,
 			created_at: '2024-01-01T00:00:00Z',
 			updated_at: '2024-01-01T00:00:00Z',
@@ -398,6 +407,7 @@ describe('updateExercise', () => {
 			category: 'technique',
 			format: 'classic',
 			grades: ['3'],
+			extra_grades: [],
 			topic: 'Algèbre',
 			created_at: '2024-01-01T00:00:00Z',
 			updated_at: '2024-01-01T00:00:00Z',
@@ -516,6 +526,7 @@ describe('updateExercise', () => {
 			category: 'technique',
 			format: 'classic',
 			grades: null,
+			extra_grades: [],
 			topic: null,
 			created_at: '2024-01-01T00:00:00Z',
 			updated_at: '2024-01-01T00:00:00Z',
@@ -566,6 +577,7 @@ describe('deleteExercise', () => {
 			category: 'technique',
 			format: 'classic',
 			grades: null,
+			extra_grades: [],
 			topic: null,
 			created_at: '2024-01-01T00:00:00Z',
 			updated_at: '2024-01-01T00:00:00Z',
@@ -662,6 +674,7 @@ describe('deleteExercise', () => {
 			category: 'technique',
 			format: 'classic',
 			grades: null,
+			extra_grades: [],
 			topic: null,
 			created_at: '2024-01-01T00:00:00Z',
 			updated_at: '2024-01-01T00:00:00Z',

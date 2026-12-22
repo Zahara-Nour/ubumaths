@@ -1,0 +1,324 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > mettre en équation",
+		"point": "5-125"
+	},
+	"title": "Problème : une multiplication à trou mise en équation",
+	"description": "Problème de multiplication à trou (cahiers, rectangle, sachets) : choisir l'équation ax = c, puis la résoudre (erreurs : c × a, c − a, a ÷ c)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{a}}$ cahiers identiques coûtent ${{c}}$ € en tout. On note $x$ le prix d'un cahier, en euros. Quelle équation traduit ce problème ?\n\n```choix\n- ${{a}}x = {{c}}$\n- $x + {{a}} = {{c}}$\n- $x = {{a}} \\times {{c}}$\n- ${{c}}x = {{a}}$\n```\n\nUn cahier coûte $?$ €.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..8"
+				},
+				{
+					"name": "s",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a*s"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				},
+				{
+					"expectedAnswer": "{{eval:c/a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c*a}}",
+							"message": "Tu as multiplié au lieu de diviser : pour défaire « multiplier par ce nombre », on divise. Vérifie ta réponse dans l'énoncé.",
+							"label": "c × a"
+						},
+						{
+							"answer": "{{eval:c-a}}",
+							"message": "Tu as soustrait : l'énoncé parle de plusieurs objets identiques, c'est une multiplication à trou, qu'on défait par une division.",
+							"label": "c − a"
+						},
+						{
+							"answer": "{{eval:a/c}}",
+							"message": "Tu as renversé le quotient : on divise le total par le nombre d'objets, pas l'inverse.",
+							"label": "Quotient renversé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ce qui se passe : ${{a}}$ fois $x$ donne ${{c}}$ : ${{a}}x = {{c}}$.",
+					"On défait « multiplier par ${{a}}$ » : $x = {{c}} \\div {{a}} = \\textcolor{{{color:primary}}}{{{eval:c/a}}}$~\\text{€}.",
+					"Vérification : ${{a}} \\times {{eval:c/a}} = {{c}}$."
+				]
+			},
+			"hint": "Combien coûtent ${{a}}$ cahiers à $x$ euros ?"
+		},
+		{
+			"statement": "Un rectangle a une largeur de ${{a}}~\\unit{cm}$ et une aire de ${{c}}~\\unit{cm^2}$. On note $x$ sa longueur, en $\\unit{cm}$. Quelle équation traduit ce problème ?\n\n```choix\n- ${{a}}x = {{c}}$\n- $x + {{a}} = {{c}}$\n- $x = {{a}} \\times {{c}}$\n- ${{c}}x = {{a}}$\n```\n\nLa longueur du rectangle est $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "s",
+					"expression": "3..12"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a*s"
+				}
+			],
+			"conditions": ["s!=a"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				},
+				{
+					"expectedAnswer": "{{eval:c/a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c*a}}",
+							"message": "Tu as multiplié au lieu de diviser : pour défaire « multiplier par ce nombre », on divise. Vérifie ta réponse dans l'énoncé.",
+							"label": "c × a"
+						},
+						{
+							"answer": "{{eval:c-a}}",
+							"message": "Tu as soustrait : l'énoncé parle de plusieurs objets identiques, c'est une multiplication à trou, qu'on défait par une division.",
+							"label": "c − a"
+						},
+						{
+							"answer": "{{eval:a/c}}",
+							"message": "Tu as renversé le quotient : on divise le total par le nombre d'objets, pas l'inverse.",
+							"label": "Quotient renversé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ce qui se passe : ${{a}}$ fois $x$ donne ${{c}}$ : ${{a}}x = {{c}}$.",
+					"On défait « multiplier par ${{a}}$ » : $x = {{c}} \\div {{a}} = \\textcolor{{{color:primary}}}{{{eval:c/a}}}$~\\unit{cm}.",
+					"Vérification : ${{a}} \\times {{eval:c/a}} = {{c}}$, l'aire du rectangle."
+				]
+			},
+			"hint": "Comment calcule-t-on l'aire d'un rectangle ?"
+		},
+		{
+			"statement": "Un paquet de ${{a}}$ sachets identiques pèse ${{c}}~\\unit{g}$. On note $x$ la masse d'un sachet, en grammes. Quelle équation traduit ce problème ?\n\n```choix\n- ${{a}}x = {{c}}$\n- $x + {{a}} = {{c}}$\n- $x = {{a}} \\times {{c}}$\n- ${{c}}x = {{a}}$\n```\n\nUn sachet pèse $?~\\unit{g}$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..12"
+				},
+				{
+					"name": "s",
+					"expression": "15..60"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a*s"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				},
+				{
+					"expectedAnswer": "{{eval:c/a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c*a}}",
+							"message": "Tu as multiplié au lieu de diviser : pour défaire « multiplier par ce nombre », on divise. Vérifie ta réponse dans l'énoncé.",
+							"label": "c × a"
+						},
+						{
+							"answer": "{{eval:c-a}}",
+							"message": "Tu as soustrait : l'énoncé parle de plusieurs objets identiques, c'est une multiplication à trou, qu'on défait par une division.",
+							"label": "c − a"
+						},
+						{
+							"answer": "{{eval:a/c}}",
+							"message": "Tu as renversé le quotient : on divise le total par le nombre d'objets, pas l'inverse.",
+							"label": "Quotient renversé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ce qui se passe : ${{a}}$ fois $x$ donne ${{c}}$ : ${{a}}x = {{c}}$.",
+					"On défait « multiplier par ${{a}}$ » : $x = {{c}} \\div {{a}} = \\textcolor{{{color:primary}}}{{{eval:c/a}}}$~\\unit{g}.",
+					"Vérification : ${{a}} \\times {{eval:c/a}} = {{c}}$."
+				]
+			},
+			"hint": "Que pèsent ${{a}}$ sachets de $x$ grammes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"s": "2"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : c × a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"s": "2"
+			},
+			"answers": ["0", "72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié au lieu de diviser : pour défaire « multiplier par ce nombre », on divise. Vérifie ta réponse dans l'énoncé."
+			}
+		},
+		{
+			"description": "Erreur : c − a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"s": "2"
+			},
+			"answers": ["0", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait : l'énoncé parle de plusieurs objets identiques, c'est une multiplication à trou, qu'on défait par une division."
+			}
+		},
+		{
+			"description": "Erreur : Quotient renversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"s": "2"
+			},
+			"answers": ["0", "\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : on divise le total par le nombre d'objets, pas l'inverse."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"s": "12"
+			},
+			"answers": ["0", "12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : c × a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"s": "12"
+			},
+			"answers": ["0", "300"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié au lieu de diviser : pour défaire « multiplier par ce nombre », on divise. Vérifie ta réponse dans l'énoncé."
+			}
+		},
+		{
+			"description": "Erreur : c − a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"s": "12"
+			},
+			"answers": ["0", "55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait : l'énoncé parle de plusieurs objets identiques, c'est une multiplication à trou, qu'on défait par une division."
+			}
+		},
+		{
+			"description": "Erreur : Quotient renversé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"s": "12"
+			},
+			"answers": ["0", "\\frac{1}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : on divise le total par le nombre d'objets, pas l'inverse."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "8",
+				"s": "38"
+			},
+			"answers": ["0", "38"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : c × a",
+			"variationIndex": 2,
+			"variables": {
+				"a": "8",
+				"s": "38"
+			},
+			"answers": ["0", "2432"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié au lieu de diviser : pour défaire « multiplier par ce nombre », on divise. Vérifie ta réponse dans l'énoncé."
+			}
+		},
+		{
+			"description": "Erreur : c − a",
+			"variationIndex": 2,
+			"variables": {
+				"a": "8",
+				"s": "38"
+			},
+			"answers": ["0", "296"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait : l'énoncé parle de plusieurs objets identiques, c'est une multiplication à trou, qu'on défait par une division."
+			}
+		},
+		{
+			"description": "Erreur : Quotient renversé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "8",
+				"s": "38"
+			},
+			"answers": ["0", "\\frac{1}{38}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : on divise le total par le nombre d'objets, pas l'inverse."
+			}
+		}
+	]
+}

@@ -1,0 +1,34 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré",
+		"point": "5-043"
+	},
+	"title": "Cours : équation, inconnue et solution (carte)",
+	"description": "Carte de cours : équation, inconnue, membres, solution ; tester un nombre",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'une **équation** ? Et une **solution** ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **équation** est une égalité où une lettre, souvent $x$, désigne un nombre qu'on ne connaît pas encore : l'**inconnue**.",
+					"De part et d'autre du signe $=$, on lit les deux **membres** de l'équation.",
+					"Une **solution** est un nombre qui, mis à la place de $x$, rend l'égalité **vraie**.",
+					"Exemple : $7$ est solution de $x + 5 = 12$, car $7 + 5 = 12$ ; $6$ ne l'est pas, car $6 + 5 = 11$.",
+					"Pour tester un nombre, on le met à la place de $x$, on calcule, puis on compare les deux membres."
+				]
+			},
+			"hint": "Que représente la lettre $x$ dans $x + 5 = 12$ ?"
+		}
+	],
+	"testSpecs": []
+}

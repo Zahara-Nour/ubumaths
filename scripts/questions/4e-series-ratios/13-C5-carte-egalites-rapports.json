@@ -1,0 +1,34 @@
+{
+	"id": "d69a5d2a-775c-48bc-b8a4-714156cc8ecd",
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > ratio",
+		"point": "4-054"
+	},
+	"title": "Cours : égalités de rapports et produit en croix",
+	"description": "Carte de cours : proportionnalité dite par des rapports égaux, produits en croix, quatrième proportionnelle",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment dit-on que deux suites de nombres sont proportionnelles avec des rapports ? Comment calcule-t-on une quatrième proportionnelle ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Deux suites de nombres $x_1, x_2, x_3$ et $y_1, y_2, y_3$ sont **proportionnelles** quand les rapports sont égaux : $\\dfrac{x_1}{y_1} = \\dfrac{x_2}{y_2} = \\dfrac{x_3}{y_3}$. On dit aussi qu'elles sont dans le même ratio.",
+					"**Produits en croix** : si $\\dfrac{a}{b} = \\dfrac{c}{d}$, alors $a \\times d = b \\times c$.",
+					"**Quatrième proportionnelle** : si $\\dfrac{a}{b} = \\dfrac{c}{x}$, alors $a \\times x = b \\times c$, donc $x = \\dfrac{b \\times c}{a}$.",
+					"Exemple : $\\dfrac{4}{10} = \\dfrac{6}{x}$ donne $x = \\dfrac{10 \\times 6}{4} = 15$."
+				]
+			},
+			"hint": "Que vaut $\\dfrac{2}{4}$ ? Et $\\dfrac{3}{6}$ ?"
+		}
+	],
+	"testSpecs": []
+}

@@ -44,6 +44,8 @@ function dbRowToExercise(
 		distribution_mode: dbExercise.distribution_mode as Exercise['distribution_mode'],
 		is_public: dbExercise.is_public,
 		grades: (dbExercise.grades as Exercise['grades']) ?? undefined,
+		// Niveau calculé (ADR 0058), lu par `getExerciseBySlug` / `getExercise`
+		level: dbExercise.level,
 		topic: dbExercise.topic ?? undefined,
 		resources: dbExercise.resources as unknown as Exercise['resources'],
 		created_at: dbExercise.created_at,

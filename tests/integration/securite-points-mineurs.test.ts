@@ -132,12 +132,15 @@ describe('sécurité : points mineurs Q76 / Q77 / Q78', () => {
 
 	describe('Q76 — preuve du consentement', () => {
 		let demande: string;
+		// Le code du lien n'est jamais gardé : le test garde celui qu'il a fabriqué (T52).
+		const lienDemande = newConsentLink();
 
 		beforeAll(async () => {
 			await service.from('parental_consents').delete().eq('student_id', eleveId);
 			demande = await insert('parental_consents', {
 				student_id: eleveId,
-				parent_email: 'parent.zz-secu@example.com'
+				parent_email: 'parent.zz-secu@example.com',
+				consent_token_hash: lienDemande.hash
 			});
 		});
 
@@ -197,35 +200,26 @@ describe('sécurité : points mineurs Q76 / Q77 / Q78', () => {
 			expect(error?.code).toBe('42501');
 		});
 
-		it("le professeur crée toujours une demande en attente et change l'e-mail du parent", async () => {
-			const { data: cree, error: errCree } = await enseignant
-				.from('parental_consents')
-				.insert({
-					student_id: eleveId,
-					parent_email: 'p2.zz-secu@example.com',
-					status: 'pending',
-					consent_token_hash: newConsentLink().hash
-				})
-				.select('id');
-			expect(errCree).toBeNull();
-			expect(cree).toHaveLength(1);
+		it("le professeur change toujours l'e-mail du parent d'une demande en attente", async () => {
+			// Demande créée par le serveur (client service) : le prof n'en crée plus (T53).
+			const cree = await insert('parental_consents', {
+				student_id: eleveId,
+				parent_email: 'p2.zz-secu@example.com',
+				status: 'pending',
+				consent_token_hash: newConsentLink().hash
+			});
 			const { data, error } = await enseignant
 				.from('parental_consents')
 				.update({ parent_email: 'p3.zz-secu@example.com' })
-				.eq('id', cree![0].id)
+				.eq('id', cree)
 				.select('id');
 			expect(error).toBeNull();
 			expect(data).toHaveLength(1);
 		});
 
 		it('le lien du parent accorde toujours le consentement, avec sa preuve', async () => {
-			const { data: ligne } = await service
-				.from('parental_consents')
-				.select('consent_token')
-				.eq('id', demande)
-				.single();
 			const { data, error } = await service.rpc('grant_parental_consent', {
-				p_token: ligne!.consent_token,
+				p_token: lienDemande.token,
 				p_ip: '198.51.100.20',
 				p_user_agent: 'Firefox réel'
 			});

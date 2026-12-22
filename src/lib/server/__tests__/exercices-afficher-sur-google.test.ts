@@ -33,6 +33,12 @@ vi.mock('#lib/server/resource-tags.ts', () => ({
 	fetchResourceIdsByAnyTag: vi.fn().mockResolvedValue([])
 }));
 
+// Niveau calculé (vue `exercise_levels`) : couvert par son test d'intégration.
+vi.mock('#lib/server/exercise-levels.ts', () => ({
+	fetchExerciseLevels: vi.fn().mockResolvedValue(new Map()),
+	fetchExerciseLevel: vi.fn().mockResolvedValue(null)
+}));
+
 // Types
 
 // Un exercice tel que le code le rend : fiche d'identité + contenu de sa version (ADR 0044)
@@ -66,6 +72,7 @@ function exerciseRow(overrides: Partial<ExerciseRow> = {}): ExerciseRow {
 		category: 'technique',
 		format: 'classic',
 		grades: null,
+		extra_grades: [],
 		topic: null,
 		created_at: '2026-10-01T08:00:00+00:00',
 		updated_at: '2026-10-02T08:00:00+00:00',

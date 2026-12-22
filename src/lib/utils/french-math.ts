@@ -132,10 +132,35 @@ export function toFrenchDecimal(latex: string, options: FrenchDecimalOptions = {
 /** Séparateur décimal écrit en LaTeX, par langue du document. */
 const DECIMAL_SEPARATORS: Record<ContentLocale, string> = { fr: '{,}', en: '.' };
 
+/** Virgule nue collée entre deux chiffres (ni `\\,`, ni `{,}`, ni `1, 2`). */
+const BARE_COMMA_BETWEEN_DIGITS = /(?<=\d),(?=\d)/g;
+
+/** Texte dans une formule (`\\text{…}`, `\\textbf{…}`…) : ses virgules restent des virgules. */
+const TEXT_COMMAND = /\\text(?:bf|it|rm|sf|tt|normal)?\s*\{[^{}]*\}/g;
+
+/**
+ * En français, « ; » sépare : une virgule nue entre deux chiffres (`0,05`) est
+ * décimale et devient la virgule LaTeX `{,}` (sans espace après, contrairement
+ * à la virgule de ponctuation). Le texte `\\text{…}` n'est pas touché. Sert au
+ * rendu ({@link toLocaleDecimal}) et au champ de formule de l'éditeur. V345,
+ * décision de David du 2026-12-21 (docs/systeme/ecriture-des-nombres.md).
+ */
+export function bareDecimalCommasToLatex(latex: string): string {
+	let result = '';
+	let last = 0;
+	for (const match of latex.matchAll(TEXT_COMMAND)) {
+		result += latex.slice(last, match.index).replace(BARE_COMMA_BETWEEN_DIGITS, '{,}') + match[0];
+		last = match.index + match[0].length;
+	}
+	return result + latex.slice(last).replace(BARE_COMMA_BETWEEN_DIGITS, '{,}');
+}
+
 /**
  * Nombres d'une formule LaTeX mis en forme selon la langue du document :
  * virgule en français (`3{,}14`), point en anglais (`3.14`) ; groupement par
  * espaces fines dès 5 chiffres dans les deux langues (`12\,500`, `3.141\,59`).
+ * En français, une virgule nue entre deux chiffres est décimale (`0,05` → `0{,}05`) ;
+ * en anglais elle reste telle quelle (`1,000`).
  * Une langue inconnue est traitée en français, comme les libellés du document.
  *
  * @example
@@ -147,7 +172,9 @@ export function toLocaleDecimal(
 	options: FrenchDecimalOptions = {}
 ): string {
 	const opts = { ...DEFAULT_OPTIONS, ...options };
-	const separator = locale === 'en' ? DECIMAL_SEPARATORS.en : DECIMAL_SEPARATORS.fr;
+	const isEnglish = locale === 'en';
+	const separator = isEnglish ? DECIMAL_SEPARATORS.en : DECIMAL_SEPARATORS.fr;
+	const source = isEnglish ? latex : bareDecimalCommasToLatex(latex);
 
 	// Match all numbers and convert them to French notation
 	// Pattern: digit sequences with optional decimal point
@@ -156,7 +183,7 @@ export function toLocaleDecimal(
 	// comme un entier et s'affichait « 0,0 484 ».
 	// Un code couleur (`\\textcolor{#FF5722}`, `#2196F3`) n'est pas un nombre : groupé
 	// (`#FF5\\,722`), la couleur devenait invalide et toute correction colorée cassait.
-	return latex.replace(
+	return source.replace(
 		/(#[0-9A-Fa-f]{3,8}(?![0-9A-Za-z]))|(\{,\})?(\d+(?:\.\d+)?)/g,
 		(match, hexColor, latexComma, numStr) => {
 			if (hexColor) return hexColor;
