@@ -2,17 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : PR du lot mergée (#4456), worktree de rangement ouvert._
+_Mis à jour le 2026-12-22 : brouillons créés en prod, PR de rangement ouverte._
 
-- **État** : lot sur `main` (#4456) ; simulations refaites depuis le worktree de rangement (16 à créer, 1 cible) ·
-  **Prochaine action** : dès que David a créé les brouillons (ids écrits dans les fichiers du worktree), migration de
-  rangement et de tags (`migration-rangement.ts`), test d'intégration, PR, puis relecture dans `/dev/modeles`,
-  publication, fichier des séries · **En attente de David** : lancer, depuis le worktree de rangement,
-  `create-questions.ts --dir scripts/questions/4e-series-pourcentages --publier`, puis
-  `update-published-questions.ts --lot pourcentages-erreurs-4 --publier` · **Pièges** : ids à commiter aussitôt
-  créés ; les brouillons de l'essai local ont d'autres ids · **Worktree** :
-  `../ubumaths-wt-series-4e-pourcentages-rangement`, branche `feat/series-4e-pourcentages-rangement` (journal tenu
-  sur la branche).
+- **État** : 16 brouillons créés en prod par David (ids dans les fichiers) ; migration de rangement écrite, PR ouverte ·
+  **Prochaine action** : PR verte → merge → `db:migrate` ; vérifier le rangement en prod ; relecture dans
+  `/dev/modeles` ; publication ; fichier des séries (worktree neuf) · **En attente de David** :
+  `update-published-questions.ts --lot pourcentages-erreurs-4 --publier` (depuis le dépôt principal une fois le
+  worktree retiré) ; `db:migrate` après le merge · **Pièges** : lire `migration list --linked` avant `db:migrate`
+  (une autre session a pu la passer) · **Worktree** : `../ubumaths-wt-series-4e-pourcentages-rangement`, branche
+  `feat/series-4e-pourcentages-rangement` (retiré au merge).
 
 ---
 
@@ -161,3 +159,6 @@ David) :
   locaux de 11 modèles (choix, ranger, case dans une fraction, cartes) : rendu bon ; seule erreur de console, le
   script de mesure de Vercel refusé en local.
 - 2026-12-22 : PR #4456 mergée. Worktree `series-4e-pourcentages-rangement` ouvert ; simulations : 16 à créer, 1 cible.
+- 2026-12-22 : 16 brouillons créés en prod par David. Migration
+  `20261222165723_questions_4e_series_pourcentages_rangement_tags` (16 rangés), test d'intégration
+  `migrations-rangement-tags` vert.
