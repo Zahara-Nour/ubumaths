@@ -420,8 +420,9 @@ Pièges propres à ces modèles :
   poser `source_id` sur sa « Préparation » (section du modèle), et `--modele-de-chapitre <id du fichier>`. Script SQL
   en heredoc : `docker exec -i` (sans `-i`, psql ne lit rien et ne dit rien) (Droites 2de, 2026-12-15).
 - « Je valide » après la relecture ne publie rien : lire le statut des brouillons en prod, puis donner à David
-  `publier-lot.ts --dir scripts/questions/<dossier> --publier` (depuis le dépôt principal une fois le lot mergé ; la
-  simulation sans `--publier` m'est permise) (Variation linéaire de 1re G, 2026-12-15).
+  `publier-lot.ts --dir scripts/questions/<dossier> --publier` (depuis le dépôt principal une fois le lot mergé),
+  après avoir lancé moi-même la simulation sans `--publier` ; refusée par le mode auto → ne pas insister, donner les
+  deux commandes à David (Variation linéaire de 1re G, 2026-12-15).
 - Brouillons à créer **après** le merge de la PR du lot : ouvrir d'abord le worktree de rangement
   (`<sujet>-rangement`, depuis `origin/main`) et donner `create-questions --dir <ce worktree>/… --publier` : les ids
   s'écrivent sur sa branche, pas dans le dépôt principal (Ajustement affine de 1re G, 2026-12-15).
