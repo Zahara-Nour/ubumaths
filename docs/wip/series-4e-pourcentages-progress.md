@@ -2,17 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : lot écrit, PR du lot ouverte._
+_Mis à jour le 2026-12-22 : brouillons créés en prod, PR de rangement ouverte._
 
-- **État** : lot écrit (16 modèles neufs, erreurs prévues de `4f599434` v0 et v2), specs vertes, simulations et essai
-  local faits ; PR du lot ouverte depuis `feat/series-4e-pourcentages` · **Prochaine action** : PR mergée → worktree
-  `../ubumaths-wt-series-4e-pourcentages-rangement` (branche neuve depuis `origin/main`), David y crée les 16
-  brouillons, puis migration de rangement et de tags (`migration-rangement.ts`), relecture, publication, fichier des
-  séries · **En attente de David** (après le merge) : créer les brouillons
-  (`create-questions.ts --dir scripts/questions/4e-series-pourcentages --publier`) et compléter `4f599434`
-  (`update-published-questions.ts --lot pourcentages-erreurs-4 --publier`) · **Pièges** : ne pas committer les ids
-  locaux (essai local fait sur une copie hors du dépôt ; les 16 brouillons existent dans la base locale) ·
-  **Worktree** : `../ubumaths-wt-series-4e-pourcentages` (retiré au merge).
+- **État** : 16 brouillons créés en prod par David (ids dans les fichiers) ; migration de rangement écrite, PR ouverte ·
+  **Prochaine action** : PR verte → merge → `db:migrate` ; vérifier le rangement en prod ; relecture dans
+  `/dev/modeles` ; publication ; fichier des séries (worktree neuf) · **En attente de David** :
+  `update-published-questions.ts --lot pourcentages-erreurs-4 --publier` (depuis le dépôt principal une fois le
+  worktree retiré) ; `db:migrate` après le merge · **Pièges** : lire `migration list --linked` avant `db:migrate`
+  (une autre session a pu la passer) · **Worktree** : `../ubumaths-wt-series-4e-pourcentages-rangement`, branche
+  `feat/series-4e-pourcentages-rangement` (retiré au merge).
 
 ---
 
@@ -160,3 +158,7 @@ David) :
   verts, sans avertissement. Simulations : 16 à créer, 0 refus ; lot `pourcentages-erreurs-4`, 1 cible. Aperçus
   locaux de 11 modèles (choix, ranger, case dans une fraction, cartes) : rendu bon ; seule erreur de console, le
   script de mesure de Vercel refusé en local.
+- 2026-12-22 : PR #4456 mergée. Worktree `series-4e-pourcentages-rangement` ouvert ; simulations : 16 à créer, 1 cible.
+- 2026-12-22 : 16 brouillons créés en prod par David. Migration
+  `20261222165723_questions_4e_series_pourcentages_rangement_tags` (16 rangés), test d'intégration
+  `migrations-rangement-tags` vert.
