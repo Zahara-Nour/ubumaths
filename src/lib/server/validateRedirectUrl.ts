@@ -33,7 +33,8 @@ export function validateRedirectUrl(url: string, origin: string, fallback: strin
 	try {
 		const parsed = new URL(url);
 		const originUrl = new URL(origin);
-		if (parsed.origin === originUrl.origin) {
+		// Protocole et hôte, comme SvelteKit : `origin` laisserait passer `blob:https://<site>/x`
+		if (parsed.protocol === originUrl.protocol && parsed.host === originUrl.host) {
 			return url;
 		}
 	} catch {

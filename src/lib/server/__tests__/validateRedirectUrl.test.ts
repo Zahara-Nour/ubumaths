@@ -33,6 +33,8 @@ describe('validateRedirectUrl', () => {
 	it('rejette les schemes/URLs malformes -> repli', () => {
 		expect(validateRedirectUrl('javascript:alert(1)', ORIGIN, FALLBACK)).toBe(FALLBACK);
 		expect(validateRedirectUrl('not a url', ORIGIN, FALLBACK)).toBe(FALLBACK);
+		// `origin` d'une adresse blob: = celle du site, mais `redirect()` la refuse (500)
+		expect(validateRedirectUrl('blob:https://app.example.com/x', ORIGIN, FALLBACK)).toBe(FALLBACK);
 	});
 
 	it('rejette les backslashes (finding L4 : /\\evil.com -> //evil.com) -> repli', () => {

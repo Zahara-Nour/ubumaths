@@ -4,8 +4,8 @@
 
 _Mis à jour le 2026-12-22, correctif écrit._
 
-- **État** : correctif et tests faits sur la branche, revues avant la PR.
-- **Prochaine action** : revues (`code-reviewer`, `security-auditor`), PR, merge, puis clore V350.
+- **État** : correctif, tests et revues faits ; PR ouverte, à merger dès que la CI est verte.
+- **Prochaine action** : après le merge, clore V350 au registre et le lot, archiver ce journal.
 - **En attente de David** : rien.
 - **Pièges** : `/auth/callback` répond 403 avant tout (`GOOGLE_LOGIN_ENABLED = false`) : seul `/auth/confirm` montre le défaut aujourd'hui. `redirect()` appelé hors d'une requête (test unitaire) refuse aussi une adresse absolue du même site ; il compare à l'origine de la requête quand il la connaît : ne pas en conclure un défaut en prod.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-auth-redirection-2`, `fix/ecarts-auth-redirection-2`.
@@ -31,3 +31,8 @@ _Mis à jour le 2026-12-22, correctif écrit._
 - Correctif : `validateRedirectUrl` refuse les caractères interdits dans `Location` et reçoit la
   page de repli de l'appelant ; `/auth/confirm`, `/auth/callback` et la connexion la donnent. Le
   filtre Zod de la connexion, devenu un doublon, est retiré. 22 tests rouges avant, verts après.
+- Vu sur un serveur local (5179) avec de vrais jetons de `student@local.test` : tabulation, saut de
+  ligne, `€`, autre site → `/dashboard?bienvenue=1` (`/dashboard` pour un `magiclink`) ; `next`
+  permis et absence de `next` inchangés.
+- `code-reviewer` : rien à corriger dans le code. `security-auditor` : aucune faille ajoutée ;
+  `blob:https://<site>/x` donnait la même 500 → corrigé (protocole et hôte comparés).
