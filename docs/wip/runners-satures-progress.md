@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22, à l'ouverture de la PR 3._
+_Mis à jour le 2026-12-22, après #4463._
 
-- **État** : PR 1 (#4446) et PR 2 (#4452) mergées. PR 3 (tests ciblés sur les PR de code + suite entière sur `main` toutes les 2 heures) codée, revue, PR à ouvrir puis à merger au vert (§ PR 3).
-- **Prochaine action** : après le merge de la PR 3 : (1) `gh workflow run suite-entiere-main.yml` et vérifier le passage (le `cron` ne se voit que depuis `main`) ; (2) regarder la CI de la première PR de code suivante : jobs de tests en portée « cible » ; (3) le 2026-12-23, vérifier le CodeQL de 03:47 UTC (`gh run list --workflow codeql.yml`) ; (4) retirer le worktree si `pr:merger` ne l'a pas fait. Ensuite : essai de « Vercel pendant la CI de la version » (décision 2).
+- **État** : PR 1 (#4446), PR 2 (#4452) et PR 3 (#4463) mergées : CodeQL une fois par nuit, shards équilibrés, corpus découpé, **tests ciblés sur les PR de code** et suite entière sur `main` toutes les 2 heures (`suite-entiere-main.yml`). Premier passage lancé à la main juste après le merge (run 51128165364).
+- **Prochaine action** : (1) lire le verdict du run 51128165364 (`gh run view 51128165364`) ; (2) regarder la CI de la première PR de code ouverte après #4463 : jobs de tests en portée « cible », durée, nombre de tests lancés ; (3) le 2026-12-23, vérifier le CodeQL de 03:47 UTC (`gh run list --workflow codeql.yml`) et les passages planifiés de la nuit (`gh run list --workflow suite-entiere-main.yml`) ; (4) ensuite, décision 2 de David : essai de « Vercel pendant la CI de la version » (CI rouge puis relancée, `vercel-ignore-build.sh`), qui amende l'ADR 0021 ; puis décision 3 (Type Check sauté sur le commit de version, avec les tests client en 4 shards).
 - **En attente de David** : rien.
-- **Pièges en cours** : cette PR touche `.github/`, sa CI est en suite entière, le chemin ciblé n'est donc pas encore vu en CI ; vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 (ne pas y remettre la suite entière à chaque merge) ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`).
-- **Worktree / branche** : `../ubumaths-wt-runners-satures`, branche `ci/tests-cibles`.
+- **Pièges en cours** : le chemin ciblé n'a pas encore été vu en CI (#4463 touchait `.github/`, donc suite entière) ; vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`) ; un rouge de `suite-entiere-main.yml` est rejoué toutes les 2 heures jusqu'au vert.
+- **Worktree / branche** : aucun.
 
 ## La demande (David, 2026-12-22)
 
