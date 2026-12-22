@@ -2,18 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : « Ana et Léo » corrigé, PR de correction ouverte._
+_Mis à jour le 2026-12-22 : « Ana et Léo » corrigé sur `main` (#4462), brouillon à mettre à jour en prod._
 
 - **État** : 16 brouillons rangés et tagués en prod ; `4f599434` complété en prod ; P1 v0 (Ana et Léo) corrigée dans le
-  générateur et le JSON, PR `fix/series-4e-pourcentages-relecture` · **Prochaine action** : PR verte → merge → mise à
+  générateur et le JSON, PR #4462 mergée · **Prochaine action** : mise à
   jour du brouillon en prod par David → relecture → publication (`publier-lot.ts`, lot
   `scripts/questions/4e-series-pourcentages`) ; ensuite fichier des séries dans un worktree neuf
   (`series-4e-pourcentages-fichier`, sur le modèle de `questions/series-4e-ratios-fichier.py`) · **En attente de
-  David** : après le merge, depuis le dépôt principal, `pnpm tsx scripts/create-questions.ts --dir
+  David** : depuis le dépôt principal, `pnpm tsx scripts/create-questions.ts --dir
 scripts/questions/4e-series-pourcentages --publier --mettre-a-jour` (1 modèle change) ; puis relire
   `/dev/modeles?noeud=4&statut=draft` (seuls brouillons de 4e) · **Pièges** : une correction se fait dans le
-  générateur (qui garde les ids) ; jamais un titre changé · **Worktree** :
-  `../ubumaths-wt-series-4e-pourcentages-relecture` (retiré au merge).
+  générateur (qui garde les ids) ; jamais un titre changé · **Worktree** : aucun.
 
 ---
 
