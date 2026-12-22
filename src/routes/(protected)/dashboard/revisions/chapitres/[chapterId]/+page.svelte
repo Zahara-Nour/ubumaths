@@ -9,6 +9,7 @@
 
 <script lang="ts">
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
+	import PalotinSeanceBadge from '#lib/components/buddy/PalotinSeanceBadge.svelte';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
@@ -33,13 +34,17 @@
 
 <div class="mx-auto max-w-6xl p-4">
 	<div class="mb-6">
-		<BackLink
-			href={resolve('/(protected)/dashboard/student/cours/[chapterId]', {
-				chapterId: data.chapter.id
-			})}
-			label="Quitter"
-			kind="quit"
-		/>
+		<div class="mb-2 flex items-center gap-2">
+			<BackLink
+				href={resolve('/(protected)/dashboard/student/cours/[chapterId]', {
+					chapterId: data.chapter.id
+				})}
+				label="Quitter"
+				kind="quit"
+				class="mb-0"
+			/>
+			<PalotinSeanceBadge />
+		</div>
 		<h1 class="text-xl font-semibold">Réviser : {data.chapter.title}</h1>
 	</div>
 

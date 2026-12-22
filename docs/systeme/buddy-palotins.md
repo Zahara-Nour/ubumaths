@@ -59,7 +59,9 @@ dise ni que l'élève le voie** : pas de série perdue affichée. Son record, lu
   sinon au plus une fois toutes les 10 minutes (« des Mathoux font la sieste »).
 - **Pendant une séance** (Entraînement, révisions) : au plus **une réaction par séance**, après 5
   bonnes réponses d'affilée ou 3 erreurs sur la même notion (un encouragement, jamais un indice),
-  jamais sur la dernière question. La question suivante attend qu'il soit reparti.
+  jamais sur la dernière question. La question suivante attend qu'il soit reparti. Le reste du temps,
+  l'élève voit l'écusson : en bas à droite sur ordinateur, **à côté de « Quitter »** au téléphone et
+  sur tablette, pour ne couvrir aucun bouton.
 - **En fin de série** (Entraînement, Course aux nombres, Contrôle blanc, Saisie, révisions) : une
   carte « Cotice a gagné 12 pansées », avec une réplique, « Nouveau tour
   de panse : 12 ! » s'il en a passé un, ou « Sa panse est pleine pour aujourd'hui… » si le plafond du
@@ -404,7 +406,17 @@ passe devant le calque de la seance plein ecran (`.series-fullscreen`, z-50, V34
 fenetres et menus, rendus a la fin du `body` (garde : `e2e/verifs/palotins-2-ecran.spec.ts`). Ailleurs
 il reste a z-40, sous les fenetres que les pages posent elles-memes (z-50, non portalisees : echange
 de la boutique, demineur…), et sous le voile de « As-tu 15 ans ou plus ? » (V348). Il s'efface pendant
-que la calculatrice d'une question est ouverte (`data-sous-calculatrice`). La zone se lit dans l'adresse
+que la calculatrice d'une question est ouverte (`data-sous-calculatrice`).
+
+**Au telephone et sur ecran tactile, l'ecusson de seance est dans la ligne « Quitter »** (E122, decide
+par David le 2026-12-22) : fixe en bas a droite, il couvrait « Voir la correction » et « Retour en
+haut ». `PalotinPresence` le publie (`seance-badge.svelte.ts`, requete `SEANCE_BADGE_QUERY`) et
+l'en-tete de la seance l'affiche (`PalotinSeanceBadge`, dans le fil de la page). Une nouvelle forme de
+seance pose donc `<PalotinSeanceBadge />` a cote de « Quitter ». Sans cette ligne (resultats,
+chargement, « En classe »), pas d'ecusson au telephone. La reaction et la fiche restent en bas a
+droite. Garde : `e2e/verifs/palotins-3-ecran.spec.ts`.
+
+La zone se lit dans l'adresse
 (`palotinZone`, `src/lib/components/buddy/palotin-presence.ts`) :
 
 | Zone        | Pages                                                                                             | Ce que voit l'eleve                                    |

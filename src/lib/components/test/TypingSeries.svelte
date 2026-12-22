@@ -41,6 +41,7 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
 	import EasyReadingToggle from '#lib/components/EasyReadingToggle.svelte';
+	import PalotinSeanceBadge from '#lib/components/buddy/PalotinSeanceBadge.svelte';
 	import { CART_RETURN, type ReturnLink } from '#lib/navigation/return-links.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Progress } from '#lib/components/ui/progress/index.ts';
@@ -300,6 +301,7 @@
 			<BackLink href={practice.href} label="Quitter" kind="quit" class="mb-0" />
 			<!-- L'en-tête du site est couvert : lecture facilitée ici (E103) -->
 			<EasyReadingToggle />
+			<PalotinSeanceBadge />
 		</div>
 		<div class="space-y-2">
 			<p class="text-sm text-muted-foreground" data-testid="typing-position">

@@ -544,6 +544,9 @@ carte de modèle la notion du modèle (`notionId`, `classification_node_id`), lu
 `toSessionPayload` (absente ou mal formée : `null`). Voir
 [buddy-palotins.md § Réactions en séance](buddy-palotins.md#reactions-en-seance-2026-11-11).
 
+Au téléphone, l'écusson du Palotin est à côté de « Quitter » (`PalotinSeanceBadge`, écart E122 :
+[buddy-palotins.md § Maison et passages](buddy-palotins.md#maison-et-passages-2026-11-11)).
+
 « Quitter », en tête de séance (`BackLink kind="quit"`, [composants-ui.md § BackLink](../pratiques/composants-ui.md#backlink--bouton-retour-obligatoire)), ramène là
 où elle a commencé : la page du paquet, ou le Programme si elle en part (`?depuis=programme`, posé par
 `studySessionHref` et relu par `studySessionReturnHref`, `src/lib/navigation/return-links.ts`). Une
