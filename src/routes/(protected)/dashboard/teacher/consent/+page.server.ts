@@ -387,6 +387,11 @@ export const actions: Actions = {
 			});
 		}
 
+		// Client service : seul le serveur crée ou modifie une demande (T53, T54), élève hors
+		// classe compris (T55). L'accès à l'élève vient d'être vérifié, et la demande a été lue
+		// avec le client du prof (RLS).
+		const service = createServiceRoleClient();
+
 		// Demande en attente : son lien est peut-être déjà parti à l'ancienne adresse, et
 		// l'accorderait à la nouvelle. Elle est fermée ; une nouvelle demande, à jeton neuf,
 		// est créée plus bas (contre-revue de la PR 3).
@@ -394,12 +399,12 @@ export const actions: Actions = {
 		if (replacesPending && existing.parent_email === parentEmail) {
 			return { success: true };
 		}
-		if (replacesPending && !(await closePendingConsentRequest(supabase, existing.id))) {
+		if (replacesPending && !(await closePendingConsentRequest(service, existing.id))) {
 			return fail(409, { error: "L'adresse n'a pas pu être changée." });
 		}
 
 		if (existing && !replacesPending) {
-			const { data: updated, error: updateError } = await supabase
+			const { data: updated, error: updateError } = await service
 				.from('parental_consents')
 				.update({ parent_email: parentEmail })
 				.eq('id', existing.id)
@@ -410,24 +415,21 @@ export const actions: Actions = {
 				logger.error('[Consent Page] Update error:', updateError);
 				return fail(500, { error: 'Erreur lors de la mise à jour' });
 			}
-			// Zéro ligne : refus de la RLS, ou demande confirmée entre-temps.
+			// Zéro ligne : demande confirmée entre-temps.
 			if (!updated || updated.length !== 1) {
 				return fail(409, { error: "L'adresse n'a pas pu être changée." });
 			}
 		} else {
-			// Client service : seul le serveur crée une demande, l'accès à l'élève vient
-			// d'être vérifié (T53 : qui crée la demande choisit l'empreinte, donc
-			// connaîtrait le lien qui l'accorde).
-			const { error: insertError } = await createServiceRoleClient()
-				.from('parental_consents')
-				.insert({
-					student_id: studentId,
-					parent_email: parentEmail,
-					status: 'pending',
-					email_count: 0,
-					// Lien fabriqué au premier envoi (`/api/consent/send-email`), qui change l'empreinte.
-					consent_token_hash: newConsentLink().hash
-				});
+			// T53 : qui crée la demande choisit l'empreinte, donc connaîtrait le lien qui
+			// l'accorde.
+			const { error: insertError } = await service.from('parental_consents').insert({
+				student_id: studentId,
+				parent_email: parentEmail,
+				status: 'pending',
+				email_count: 0,
+				// Lien fabriqué au premier envoi (`/api/consent/send-email`), qui change l'empreinte.
+				consent_token_hash: newConsentLink().hash
+			});
 
 			if (insertError) {
 				logger.error('[Consent Page] Insert error:', insertError);

@@ -8,53 +8,29 @@
  * personne n'a confirmée. Correctif : l'ancienne demande est fermée (`closePendingConsentRequest`)
  * et une nouvelle, à jeton neuf, part à B.
  *
- * Ce que le fichier prouve, avec le client du PROF (RLS et trigger réels) :
+ * Ce que le fichier prouve, avec le client SERVICE, comme le serveur (T53, T54) :
  *   1. la demande fermée ne s'accorde plus avec son jeton (`grant_parental_consent` ne regarde
  *      que l'échéance : le statut `expired` seul ne suffirait pas) ;
- *   2. le prof peut créer la nouvelle demande, dont le jeton s'accorde.
+ *   2. la nouvelle demande est créée, et le jeton s'accorde.
  *
  * @vitest-environment node
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import {
 	createServiceRoleClient,
 	cleanupAllTestData
 } from '../helpers/database/trigger-test-helpers';
-import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import {
 	closePendingConsentRequest,
 	newConsentLink
 } from '#lib/server/parental-consent-requests.ts';
-import type { Database } from '#lib/types/database.ts';
-
-// ============================================================================
-// CONSTANTS
-// ============================================================================
-
-const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
-const ANON_KEY =
-	process.env.SUPABASE_TEST_ANON_KEY ||
-	'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5OTZ9.CRXP1A7WOeoJeXxjNni43kdQwgnWNReilDMblYTn_I0';
 
 const service = createServiceRoleClient();
 
 // ============================================================================
 // HELPERS
 // ============================================================================
-
-async function clientFor(email: string): Promise<SupabaseClient<Database>> {
-	const client = createClient<Database>(SUPABASE_URL, ANON_KEY, {
-		auth: { persistSession: false, autoRefreshToken: false }
-	});
-	const { error } = await client.auth.signInWithPassword({
-		email,
-		password: DEFAULT_TEST_PASSWORD
-	});
-	if (error) throw new Error(`connexion impossible pour ${email} : ${error.message}`);
-	return client;
-}
 
 /** Ce que fait la page /consent/[token] (client service). */
 async function accorder(token: string) {
@@ -73,19 +49,11 @@ async function accorder(token: string) {
 
 describe('changer l’adresse du parent invalide l’ancien lien', () => {
 	let studentId: string;
-	let prof: SupabaseClient<Database>;
 
 	beforeAll(async () => {
 		await cleanupAllTestData();
-		const teacher = await TestData.profile().withRole('teacher').create();
-		const klass = await TestData.class().withName('3e consentement adresse ZZ').create();
 		const eleve = await TestData.profile().withRole('student').create();
 		studentId = eleve.id;
-		const { error } = await service
-			.from('class_members')
-			.insert({ class_id: klass.id, student_id: studentId, status: 'active' });
-		expect(error, 'le décor n’a pas pu être posé').toBeNull();
-		prof = await clientFor(teacher.email);
 	});
 
 	afterAll(async () => {
@@ -93,9 +61,9 @@ describe('changer l’adresse du parent invalide l’ancien lien', () => {
 		await cleanupAllTestData();
 	});
 
-	it('demande fermée par le prof → son jeton est refusé, rien n’est accordé', async () => {
+	it('demande fermée → son jeton est refusé, rien n’est accordé', async () => {
 		const lien = newConsentLink();
-		// Demande créée par le serveur (client service, T53) ; le prof la ferme.
+		// Demande créée par le serveur (client service, T53), qui la ferme aussi (T54).
 		const { data: ancienne, error } = await service
 			.from('parental_consents')
 			.insert({
@@ -107,7 +75,7 @@ describe('changer l’adresse du parent invalide l’ancien lien', () => {
 			.single();
 		expect(error).toBeNull();
 
-		expect(await closePendingConsentRequest(prof, ancienne!.id)).toBe(true);
+		expect(await closePendingConsentRequest(service, ancienne!.id)).toBe(true);
 
 		expect(await accorder(lien.token)).toMatchObject({
 			success: false,
@@ -140,6 +108,6 @@ describe('changer l’adresse du parent invalide l’ancien lien', () => {
 			.eq('student_id', studentId)
 			.eq('status', 'granted')
 			.single();
-		expect(await closePendingConsentRequest(prof, accordee!.id)).toBe(false);
+		expect(await closePendingConsentRequest(service, accordee!.id)).toBe(false);
 	});
 });

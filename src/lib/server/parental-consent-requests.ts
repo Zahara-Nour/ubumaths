@@ -59,13 +59,16 @@ export function consentRequestPlan(
 /**
  * Ferme une demande EN ATTENTE : statut `expired` ET échéance passée — `grant_parental_consent`
  * ne regarde que l'échéance, le statut seul laisserait le lien valable. Rend `false` si la
- * demande n'est pas (ou plus) en attente, ou si la RLS refuse (zéro ligne, sans erreur).
+ * demande n'est pas (ou plus) en attente.
+ *
+ * Client SERVICE : seul le serveur modifie une demande (T54), et la policy du prof ne couvre
+ * pas un élève hors classe (T55). L'appelant a déjà vérifié l'accès à l'élève.
  */
 export async function closePendingConsentRequest(
-	supabase: SupabaseClient<Database>,
+	service: SupabaseClient<Database>,
 	requestId: string
 ): Promise<boolean> {
-	const { data, error } = await supabase
+	const { data, error } = await service
 		.from('parental_consents')
 		.update({ status: 'expired', expires_at: new Date().toISOString() })
 		.eq('id', requestId)

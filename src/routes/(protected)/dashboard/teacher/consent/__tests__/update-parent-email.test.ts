@@ -9,6 +9,7 @@
  * il accorderait la demande à la nouvelle. La demande est fermée, une nouvelle est créée.
  * T53 : la nouvelle demande est créée par le client service, jamais par celui du prof (qui
  * crée la demande choisit l'empreinte, donc connaîtrait le lien qui l'accorde).
+ * T54, T55 : toute modification passe aussi par le client service.
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -30,10 +31,25 @@ vi.mock('#lib/server/parental-consent-requests.ts', () => ({
 	newConsentLink: () => ({ token: 'jeton-du-lien', hash: LINK_HASH })
 }));
 
-const { serviceInsert } = vi.hoisted(() => ({ serviceInsert: vi.fn() }));
+const { serviceInsert, serviceUpdate, serviceFilters, updatedRows } = vi.hoisted(() => ({
+	serviceInsert: vi.fn(),
+	serviceUpdate: vi.fn(),
+	serviceFilters: vi.fn(),
+	updatedRows: { value: [{ id: 'c1' }] as { id: string }[] }
+}));
 vi.mock('#lib/server/serviceRoleClient.ts', () => ({
 	createServiceRoleClient: () => ({
+		marque: 'service',
 		from: () => ({
+			update: (payload: unknown) => {
+				serviceUpdate(payload);
+				const chain = {
+					eq: (...args: unknown[]) => (serviceFilters('eq', ...args), chain),
+					neq: (...args: unknown[]) => (serviceFilters('neq', ...args), chain),
+					select: () => Promise.resolve({ data: updatedRows.value, error: null })
+				};
+				return chain;
+			},
 			insert: (payload: unknown) => {
 				serviceInsert(payload);
 				return Promise.resolve({ error: null });
@@ -43,6 +59,7 @@ vi.mock('#lib/server/serviceRoleClient.ts', () => ({
 }));
 
 const { actions } = await import('../+page.server');
+const { verifyTeacherStudent } = await import('#lib/server/middleware/student-access.ts');
 
 const TEACHER_ID = '550e8400-e29b-41d4-a716-446655440000';
 const STUDENT_ID = '550e8400-e29b-41d4-a716-446655440001';
@@ -101,6 +118,7 @@ async function modifier(existing: Existing) {
 beforeEach(() => {
 	vi.clearAllMocks();
 	closePendingConsentRequest.mockResolvedValue(true);
+	updatedRows.value = [{ id: 'c1' }];
 });
 
 const ANCIENNE = 'ancienne@exemple.fr';
@@ -117,7 +135,10 @@ describe('updateParentEmail', () => {
 	it('demande en attente, autre adresse → ancienne fermée, nouvelle demande (jeton neuf)', async () => {
 		const { res, calls } = await modifier({ id: 'c1', status: 'pending', parent_email: ANCIENNE });
 		expect(res).toEqual({ success: true });
-		expect(closePendingConsentRequest).toHaveBeenCalledWith(expect.anything(), 'c1');
+		expect(closePendingConsentRequest).toHaveBeenCalledWith(
+			expect.objectContaining({ marque: 'service' }),
+			'c1'
+		);
 		expect(calls.update).not.toHaveBeenCalled();
 		expect(calls.insert).not.toHaveBeenCalled();
 		expect(serviceInsert).toHaveBeenCalledWith(
@@ -154,7 +175,27 @@ describe('updateParentEmail', () => {
 		const { res, calls } = await modifier({ id: 'c1', status: 'expired', parent_email: ANCIENNE });
 		expect(res).toEqual({ success: true });
 		expect(closePendingConsentRequest).not.toHaveBeenCalled();
-		expect(calls.update).toHaveBeenCalledWith({ parent_email: 'autre@exemple.fr' });
+		expect(calls.update).not.toHaveBeenCalled();
+		expect(serviceUpdate).toHaveBeenCalledWith({ parent_email: 'autre@exemple.fr' });
+		// Le client service ignore la RLS : la demande visée et le refus d'une demande
+		// accordée entre-temps ne tiennent qu'à ces filtres.
+		expect(serviceFilters).toHaveBeenCalledWith('eq', 'id', 'c1');
+		expect(serviceFilters).toHaveBeenCalledWith('neq', 'status', 'granted');
+	});
+
+	it('demande expirée accordée entre-temps (zéro ligne) → 409', async () => {
+		updatedRows.value = [];
+		const { res } = await modifier({ id: 'c1', status: 'expired', parent_email: ANCIENNE });
+		expect(res.status).toBe(409);
+	});
+
+	it('élève refusé au prof → 403, aucune écriture', async () => {
+		vi.mocked(verifyTeacherStudent).mockResolvedValueOnce(false);
+		const { res } = await modifier({ id: 'c1', status: 'pending', parent_email: ANCIENNE });
+		expect(res.status).toBe(403);
+		expect(closePendingConsentRequest).not.toHaveBeenCalled();
+		expect(serviceUpdate).not.toHaveBeenCalled();
+		expect(serviceInsert).not.toHaveBeenCalled();
 	});
 
 	it('aucune demande → création d’une demande en attente', async () => {

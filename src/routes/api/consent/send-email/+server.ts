@@ -189,17 +189,17 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	// confirmée (contre-revue de la PR 3). Autre adresse → ancienne fermée, jeton neuf.
 	const plan = consentRequestPlan(existingConsent, parent_email);
 
+	// Client service : une demande n'est créée et modifiée que par le serveur (garde Q76, T53
+	// et T54 : qui crée la demande choisit l'empreinte, donc connaîtrait le lien ; un lien reçu
+	// pour un élève ne se déplace pas sur un autre), élève hors classe compris (T55). L'accès à
+	// l'élève est déjà vérifié, et la demande a été lue avec le client du prof (RLS).
+	const service = createServiceRoleClient();
+
 	if (plan === 'replace' && existingConsent) {
-		if (!(await closePendingConsentRequest(supabase, existingConsent.id))) {
+		if (!(await closePendingConsentRequest(service, existingConsent.id))) {
 			throw error(409, 'La demande précédente n’a pas pu être fermée');
 		}
 	}
-
-	// Client service : la demande et l'empreinte de son lien ne sont écrites que par le
-	// serveur (garde Q76 et T53 : qui crée la demande choisit l'empreinte, donc connaîtrait le
-	// lien ; un lien reçu pour un élève ne se déplace pas sur un autre). L'accès à l'élève est
-	// déjà vérifié, et la demande a été lue avec le client du prof (RLS).
-	const service = createServiceRoleClient();
 
 	if (plan === 'reuse' && existingConsent) {
 		requestId = existingConsent.id;
@@ -233,7 +233,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 
 	// 7 bis. Réserver l'envoi AVANT l'appel à Brevo, sous condition que le compteur
 	// n'ait pas bougé : deux requêtes simultanées (double clic) ne passent pas toutes
-	// les deux. Zéro ligne rendue (course perdue, ou RLS qui refuse en silence) →
+	// les deux. Zéro ligne rendue (course perdue) →
 	// rien ne part, sinon l'envoi échapperait au quota.
 	const { data: reserved, error: reserveError } = await service
 		.from('parental_consents')
@@ -295,11 +295,12 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 
 	// 10. Update last_email_sent_at (le courriel est parti : une erreur ici est
 	// seulement journalisée, un 500 ferait renvoyer)
-	const { error: sentAtError } = await supabase
+	const { data: dated, error: sentAtError } = await service
 		.from('parental_consents')
 		.update({ last_email_sent_at: new Date().toISOString() })
-		.eq('id', requestId);
-	if (sentAtError) {
+		.eq('id', requestId)
+		.select('id');
+	if (sentAtError || !dated?.length) {
 		logger.error('[Send Consent Email] Date d’envoi non écrite :', sentAtError);
 	}
 
