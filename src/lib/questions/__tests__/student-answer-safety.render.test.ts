@@ -8,21 +8,18 @@
  * la réponse neutralisée avec MathLive et on vérifie l'absence de lien, d'URL, de
  * positionnement et d'attribut de données.
  *
- * Liste BLANCHE (lot 2) : le test « corpus » vérifie qu'aucune réponse attendue
- * réelle n'est abîmée, et que tout ce que le clavier MathLive produit est admis.
+ * Liste BLANCHE (lot 2) : tout ce que le clavier MathLive produit est admis. Le test
+ * « corpus » (aucune réponse attendue réelle abîmée) vit dans
+ * `student-answer-safety.corpus-part<N>.test.ts` (corps : `student-answer-safety-corpus.ts`).
  */
-import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { convertLatexToMarkup } from 'mathlive/ssr';
 import { neutralizeStudentLatex } from '../student-answer-safety';
-import { draftTemplate, parseReviewFile } from '#lib/questions/review/review-file.ts';
-import { generateInstance } from '../generator/instance-generator';
-import { REAL_TEMPLATES } from '#lib/server/validation/__tests__/fixtures/real-templates.ts';
 import { parseLatex, toLatex } from '#lib/mathAST/index.ts';
 import { unitWritingToLatex } from '#lib/mathAST/units/display.ts';
-import { parseResolutionAnswer } from '../resolution/resolution-lines';
-import type { QuestionTemplate } from '../types';
+import { changedByNeutralizing } from './student-answer-safety-corpus.ts';
 
 function nest(times: number, wrap: (inner: string) => string, seed = 'x'): string {
 	let latex = seed;
@@ -185,62 +182,6 @@ describe('réponse élève neutralisée rendue par MathLive', () => {
 	});
 });
 
-// Corpus : réponses attendues réelles (cf. answer-complexity-corpus.ts)
-const RELECTURE_DIR = join(process.cwd(), 'data/relecture');
-const SCRIPTS_DIR = join(process.cwd(), 'scripts/questions');
-const SEEDS = [0, 1, 2, 3, 4, 5];
-
-function jsonFiles(dir: string): string[] {
-	return readdirSync(dir).flatMap((name) => {
-		const path = join(dir, name);
-		if (statSync(path).isDirectory()) return jsonFiles(path);
-		return name.endsWith('.json') ? [path] : [];
-	});
-}
-
-function loadTemplates(): QuestionTemplate[] {
-	const reviewed = jsonFiles(RELECTURE_DIR).flatMap((path) => {
-		const source = relative(process.cwd(), path);
-		const template = draftTemplate(
-			parseReviewFile(JSON.parse(readFileSync(path, 'utf-8')), source)
-		);
-		return template ? [template] : [];
-	});
-	const written = jsonFiles(SCRIPTS_DIR).map((path) => {
-		const raw = JSON.parse(readFileSync(path, 'utf-8')) as QuestionTemplate;
-		return { ...raw, id: raw.id ?? relative(process.cwd(), path) };
-	});
-	return [...reviewed, ...written, ...Object.values(REAL_TEMPLATES)];
-}
-
-/** Réponses attendues (modèle, instance, LaTeX) et réponses des specs */
-function expectedAnswers(template: QuestionTemplate): string[] {
-	const answers: string[] = [];
-	for (const variation of template.variations ?? []) {
-		for (const blank of variation.blanks ?? []) answers.push(String(blank.expectedAnswer ?? ''));
-		const single: QuestionTemplate = { ...template, variations: [variation] };
-		for (const seed of SEEDS) {
-			const result = generateInstance(single, seed);
-			if (!result.success) continue;
-			for (const blank of result.instance.blanks ?? []) {
-				// Programme Python : jamais lu comme du LaTeX (code affiché tel quel par le corrigé)
-				if (blank.construire === 'python') continue;
-				answers.push(blank.expectedAnswer, blank.expectedAnswerLatex ?? '');
-			}
-		}
-	}
-	// Case « résolution » : ses lignes, séparées par `\\`, sont neutralisées une à une
-	// (`resolutionStudentLatex`, corrigé)
-	for (const spec of template.testSpecs ?? []) {
-		const blanks = template.variations?.[spec.variationIndex ?? 0]?.blanks ?? [];
-		(spec.answers ?? []).forEach((answer, k) => {
-			if (blanks[k]?.answerKind === 'resolution') answers.push(...parseResolutionAnswer(answer));
-			else answers.push(answer);
-		});
-	}
-	return answers.filter((answer) => answer.trim() !== '');
-}
-
 /** Réponses usuelles réécrites par le moteur, et unités du clavier */
 const ENGINE_LATEX = [
 	...[
@@ -274,43 +215,10 @@ function mathliveCommands(source: string, from: string, to: string): string[] {
 	return [...new Set([...block.matchAll(/\\\\([a-zA-Z]+)/g)].map((m) => m[1]))];
 }
 
-/** Seule transformation admise : un `%` nu devient `\%` (même affichage, plus de commentaire) */
-function changedByNeutralizing(answers: readonly string[]): string[] {
-	const withEscapedPercent = (a: string) => a.replace(/(?<!\\)%/g, '\\%');
-	return [...new Set(answers)].filter((a) => neutralizeStudentLatex(a) !== withEscapedPercent(a));
-}
-
-/**
- * Le corpus en paquets, un test par paquet (T51) : tirer six fois chaque variation
- * des ~7 000 modèles prend ~50 s sur un poste, plus de 300 s sur une CI chargée en
- * un seul test. Le temps total ne change pas ; chaque paquet garde sa marge.
- */
-const CORPUS_CHUNKS = 12;
-const CORPUS_TEMPLATES = loadTemplates();
-const corpusChunks = Array.from({ length: CORPUS_CHUNKS }, (_, k) => ({
-	k: k + 1,
-	templates: CORPUS_TEMPLATES.filter((_, i) => i % CORPUS_CHUNKS === k)
-}));
-
 describe('liste blanche : aucune écriture légitime abîmée', () => {
-	it('le corpus est bien lu (modèles relus, écrits et de référence)', () => {
-		// ~7 200 modèles le 2026-12-20 : une lecture qui en perdrait la moitié se voit
-		expect(CORPUS_TEMPLATES.length).toBeGreaterThan(6_000);
-	});
-
 	it('les réponses usuelles réécrites par le moteur passent inchangées', () => {
 		expect(changedByNeutralizing(ENGINE_LATEX)).toEqual([]);
 	});
-
-	it.each(corpusChunks)(
-		'chaque réponse attendue réelle passe inchangée (paquet $k)',
-		({ templates }) => {
-			const answers = templates.flatMap(expectedAnswers);
-			expect(answers.length).toBeGreaterThan(1_000);
-			expect(changedByNeutralizing(answers)).toEqual([]);
-		},
-		120_000
-	);
 
 	it('tout ce que le clavier MathLive et ses raccourcis insèrent est admis', () => {
 		const source = readFileSync(join(process.cwd(), 'node_modules/mathlive/mathlive.mjs'), 'utf-8');

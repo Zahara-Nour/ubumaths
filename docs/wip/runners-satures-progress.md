@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22, PR 1 ouverte._
+_Mis à jour le 2026-12-22, après #4446, PR 2 ouverte._
 
-- **État** : PR 1 ouverte (CodeQL une fois par nuit, shards de tests équilibrés).
-- **Prochaine action** : après le merge, relever la durée des 4 shards serveur sur 3 CI complètes et la comparer au tableau ci-dessous ; puis préparer pour David la question des tests ciblés sur les PR (point 3), avec ce qu'ils laisseraient passer.
+- **État** : PR 1 (#4446) mergée : CodeQL une fois par nuit, shards de tests équilibrés. PR 2 ouverte : le test du corpus de la liste blanche (`student-answer-safety`) découpé en 4 fichiers.
+- **Prochaine action** : après le merge de la PR 2, relever la durée des 4 shards serveur sur 3 CI complètes (tableau « Shards serveur » plus bas) ; vérifier le lendemain que le CodeQL de 03:47 UTC a abouti (`gh run list --workflow codeql.yml`) ; poser à David la question des tests ciblés sur les PR (§ Tests liés).
 - **En attente de David** : Vercel construit pendant la CI de la version (amende l'ADR 0021) ; Type Check (tsgo en CI, ou sauté sur le commit de version) ; tests ciblés sur les PR. Rien n'est tranché.
-- **Pièges en cours** : `vitest list` ignore `--shard` (pour voir un découpage : `vitest run --shard=i/n <dossier> -t zzz --reporter=json`) ; la liste `FICHIERS_LOURDS` est relevée à la main dans les logs de la CI.
-- **Worktree / branche** : `../ubumaths-wt-runners-satures`, `ci/runners-satures`.
+- **Pièges en cours** : un shard ne finit jamais avant son fichier de test le plus long (un fichier = un processus) : c'est le découpage en fichiers qui compte, pas seulement la répartition ; la durée d'un même fichier varie du simple au double selon le runner ; `vitest list` ignore `--shard` (voir un découpage : `vitest run --shard=i/n <dossier> -t zzz --reporter=json`) ; `FICHIERS_LOURDS` est relevée à la main dans les logs de la CI.
+- **Worktree / branche** : `../ubumaths-wt-runners-satures`, `ci/runners-satures-2`.
 
 ## La demande (David, 2026-12-22)
 
@@ -49,3 +49,34 @@ Vercel (v0.168.0, 2 cœurs) : clone 19 s, build serveur 51 s, build client 55 s,
 - `.github/workflows/codeql.yml` : chaque nuit à 03:47 UTC et à la main, délai 60 min ; plus de push.
 - `scripts/lib/shards-equilibres.ts` + `vite.config.ts` (`test.sequence.sequencer`) : fichiers lourds répartis au shard le moins chargé, les autres par empreinte du chemin comme avant. Vérifié par quatre lancements `--shard=i/4` sur `scripts/__tests__` : 88 fichiers, aucun en double, les trois lourds dans trois shards différents.
 - Doc : `docs/pratiques/environnement-de-dev.md`.
+
+## Shards serveur après la PR 1 (CI de #4446)
+
+Durée de vitest : shard 1 466 s, shard 2 377 s, shard 3 369 s, shard 4 475 s. Pas de gain : `student-answer-safety.render.test.ts` a pris 320 s à lui seul dans le shard 1 (182 s sur la v0.168.0), et ce runner était plus lent dans l'ensemble (somme des tests 1 963 s contre 1 630 s). Type Check : 362 s.
+
+## PR 2 (2026-12-22)
+
+- Le test du corpus de la liste blanche sort de `student-answer-safety.render.test.ts` : corps commun `student-answer-safety-corpus.ts`, quatre fichiers `student-answer-safety.corpus-part<N>.test.ts` de 3 paquets chacun (les 12 paquets d'avant, même partage des modèles). En local : 7 fichiers, 164 tests verts, 78 s.
+- `FICHIERS_LOURDS` remise à jour avec les deux relevés.
+
+## Tests liés aux fichiers d'une PR (mesure pour la question des tests ciblés)
+
+`vitest related <fichiers de code de la PR> --project server`, sur les 13 dernières PR mergées au 2026-12-22 (3 109 fichiers de test serveur en tout) :
+
+| PR    | Fichiers de code | Tests serveur liés |
+| ----- | ---------------- | ------------------ |
+| #4443 | 7                | 9                  |
+| #4442 | 9                | 10                 |
+| #4441 | 1                | 0                  |
+| #4440 | 4                | 4                  |
+| #4439 | 28               | 164                |
+| #4438 | 4                | 1                  |
+| #4437 | 1                | 3                  |
+| #4436 | 12               | 3                  |
+| #4435 | 1                | 0                  |
+| #4431 | 13               | 83                 |
+| #4434 | 1                | 0                  |
+| #4433 | 23               | 419                |
+| #4432 | 1                | 0                  |
+
+Au plus 13 % de la suite (#4433), le plus souvent moins de 1 %. Non mesuré : les fichiers lus sans import (JSON de `scripts/questions`, `data/`), que `vitest related` ne suit pas ; les tests client.

@@ -1146,7 +1146,7 @@ mise dans un groupe (un `[999em]` en tête de ligne serait sinon l'espacement du
 rendus inertes, bornes de rendu mesurées sur la réponse ENTIÈRE ; au-delà, ou plus de 20 lignes,
 texte inerte. Hauteurs cumulées admises : ~97em au pire (20 lignes profondes, mesure du
 commentaire de `resolutionStudentLatex`) ; le test (`simple-correction-resolution.test.ts`) fige un
-plafond de 120em. Le test du corpus (`student-answer-safety.render.test.ts`) lit de même les réponses des
+plafond de 120em. Le test du corpus (`student-answer-safety.corpus-part<N>.test.ts`) lit de même les réponses des
 specs d'une case « résolution » ligne par ligne. ⚠️ `read-only` n'est posé que sur une case verrouillée :
 `read-only="false"` laisse MathLive en lecture seule. « Aller à la première case vide » vise la
 ligne marquée `data-resolution-focus` (la première vide, sinon la dernière).
@@ -2977,7 +2977,7 @@ _Vérifié le 2026-12-08._
   (`checkTemplate` complet) ; avec `scripts/questions`, il borne aussi la garde de complexité
   (`answer-complexity-corpus.ts`, en 8 morceaux
   `answer-complexity-corpus-part<N>.test.ts` : un seul test dépassait 300 s sur la CI) et le rendu
-  sûr (`student-answer-safety.render.test.ts`). Limite : instantané de la relecture, un modèle
+  sûr (`student-answer-safety.corpus-part<N>.test.ts`, en 4 morceaux). Limite : instantané de la relecture, un modèle
   modifié ensuite dans l'éditeur n'est pas couvert.
 - **Corrections rédigées** : `data/corrections/` (lots), outils `pnpm corrections:generate`,
   `pnpm corrections:check`, `pnpm corrections:import` ; rejoués par
