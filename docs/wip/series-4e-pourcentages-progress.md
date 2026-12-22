@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : brouillons créés en prod, PR de rangement ouverte._
+_Mis à jour le 2026-12-22 : rangement mergé (#4458), migration en attente._
 
-- **État** : 16 brouillons créés en prod par David (ids dans les fichiers) ; migration de rangement écrite, PR ouverte ·
-  **Prochaine action** : PR verte → merge → `db:migrate` ; vérifier le rangement en prod ; relecture dans
-  `/dev/modeles` ; publication ; fichier des séries (worktree neuf) · **En attente de David** :
-  `update-published-questions.ts --lot pourcentages-erreurs-4 --publier` (depuis le dépôt principal une fois le
-  worktree retiré) ; `db:migrate` après le merge · **Pièges** : lire `migration list --linked` avant `db:migrate`
-  (une autre session a pu la passer) · **Worktree** : `../ubumaths-wt-series-4e-pourcentages-rangement`, branche
-  `feat/series-4e-pourcentages-rangement` (retiré au merge).
+- **État** : 16 brouillons en prod, `4f599434` complété en prod, migration de rangement sur `main` (#4458) ·
+  **Prochaine action** : après `db:migrate`, vérifier en prod (lecture seule) nœuds et points des 16 brouillons ;
+  relecture par David dans `/dev/modeles`, corrections, publication (`publier-lot`), puis fichier des séries dans un
+  worktree neuf (`series-4e-pourcentages-fichier`, sur le modèle de `questions/series-4e-ratios-fichier.py`) ·
+  **En attente de David** : `pnpm db:migrate` (seule migration en attente :
+  `20261222165723_questions_4e_series_pourcentages_rangement_tags`), puis la relecture · **Pièges** : une correction
+  se fait dans le générateur, puis `create-questions --mettre-a-jour` (jamais un titre changé) · **Worktree** : aucun.
 
 ---
 
@@ -162,3 +162,5 @@ David) :
 - 2026-12-22 : 16 brouillons créés en prod par David. Migration
   `20261222165723_questions_4e_series_pourcentages_rangement_tags` (16 rangés), test d'intégration
   `migrations-rangement-tags` vert.
+- 2026-12-22 : PR #4458 mergée. `4f599434` complété en prod par David (relu conforme). `migration list --linked` : la
+  migration de rangement est la seule en attente.
