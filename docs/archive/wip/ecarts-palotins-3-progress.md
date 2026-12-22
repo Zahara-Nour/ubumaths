@@ -10,7 +10,7 @@ status: fini (#4436, 2026-12-22)
 
 - **État** : lot fini, #4436 mergé le 2026-12-22 ; E122 barré au registre.
 - **Prochaine action** : aucune.
-- **En attente de David** : la mise en prod (`pnpm deploy:prod`, sur sa demande) ; le défaut est en prod depuis 0.167.0.
+- **En attente de David** : rien. En prod depuis 0.168.0 (2026-12-22).
 - **Pièges** : E123 relevé à côté (bouton « Signaler un problème » sur « Voir la correction » en
   révision), au registre, à ranger. L'en-tête de la révision par chapitre n'a pas été vu à l'écran.
 - **Worktree / branche** : retirés.
