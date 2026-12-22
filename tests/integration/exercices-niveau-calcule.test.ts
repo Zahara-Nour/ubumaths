@@ -2,10 +2,10 @@
  * Niveau calculé des exercices (ADR 0058, chantier annales-bac, PR 4) — base locale requise
  * ============================================================================
  *
- * Règle (journal, § « PR 4 — niveau calculé ») : un niveau G est possible si chaque point
- * du programme de l'exercice est vu au plus tard en G (G ou un niveau qui le précède dans
- * `grade_predecessors`) ; sans point, la même règle sur ses nœuds (un nœud compte les
- * points de sa descendance). Le niveau calculé = les niveaux possibles les plus tôt (une
+ * Règle : un niveau G est possible si l'exercice a un point du programme de G et aucun d'un
+ * niveau qui vient après G (`grade_predecessors`) ; un programme parallèle (Tle spé, Tle
+ * complémentaires) ne gêne pas l'autre. Sans point, repli sur ses nœuds : chacun doit avoir un
+ * point vu au plus tard en G (un nœud compte les points de sa descendance). Le niveau calculé = les niveaux possibles les plus tôt (une
  * liste : « 1re spé · 1re techno »). Un nœud sans aucun point est signalé.
  *
  * Question d'accès (validée par David le 2026-12-21) : les points du programme d'un
@@ -214,17 +214,52 @@ describe('niveau calculé des exercices', () => {
 			expect(await levelOf(id)).toMatchObject({ computed_grades: ['T_COMP'] });
 		});
 
-		it('aucun niveau commun (1re générale + 1re techno) : liste vide, sans nœud signalé', async () => {
+		// PR 7, Q2 (David, 2026-12-22) : un exercice porte les points de tous les programmes qui le
+		// couvrent en entier ; un programme parallèle n'empêche pas l'autre.
+		it('deux programmes parallèles : Tle spé + Tle comp → les deux', async () => {
 			const notion = await node('notion', branchId);
-			const pGen = await point(notion, '1_GEN');
-			const pTechno = await point(notion, '1_TECHNO');
-			const id = await exercise([notion], [pGen, pTechno]);
+			const pSpe = await point(notion, 'T_SPE');
+			const pComp = await point(notion, 'T_COMP');
+			const id = await exercise([notion], [pSpe, pComp]);
 
 			expect(await levelOf(id)).toMatchObject({
 				basis: 'points',
-				computed_grades: [],
+				computed_grades: ['T_SPE', 'T_COMP'],
 				unlinked_node_ids: []
 			});
+		});
+
+		it('un point d’une année d’avant n’ajoute pas son niveau : 1re spé + Tle spé + Tle comp', async () => {
+			const notion = await node('notion', branchId);
+			const p1 = await point(notion, '1_SPE');
+			const pSpe = await point(notion, 'T_SPE');
+			const pComp = await point(notion, 'T_COMP');
+			const id = await exercise([notion], [p1, pSpe, pComp]);
+
+			expect(await levelOf(id)).toMatchObject({ computed_grades: ['T_SPE', 'T_COMP'] });
+		});
+
+		it('trois 1res parallèles, dans l’ordre des niveaux', async () => {
+			const notion = await node('notion', branchId);
+			const points = [
+				await point(notion, '1_TECHNO'),
+				await point(notion, '1_SPE'),
+				await point(notion, '1_GEN')
+			];
+			const id = await exercise([notion], points);
+
+			expect(await levelOf(id)).toMatchObject({
+				computed_grades: ['1_GEN', '1_SPE', '1_TECHNO']
+			});
+		});
+
+		it('un point archivé d’une année d’après ne compte pas', async () => {
+			const notion = await node('notion', branchId);
+			const p1 = await point(notion, '1_SPE');
+			const pOld = await point(notion, 'T_SPE', true);
+			const id = await exercise([notion], [p1, pOld]);
+
+			expect(await levelOf(id)).toMatchObject({ computed_grades: ['1_SPE'] });
 		});
 	});
 
@@ -256,6 +291,20 @@ describe('niveau calculé des exercices', () => {
 			const id = await exercise([notion]);
 
 			expect(await levelOf(id)).toMatchObject({ computed_grades: ['1_SPE', '1_TECHNO'] });
+		});
+
+		it('nœuds de deux programmes parallèles : aucun niveau commun, sans nœud signalé', async () => {
+			const a = await node('notion', branchId);
+			const b = await node('notion', branchId);
+			await point(a, '1_GEN');
+			await point(b, '1_TECHNO');
+			const id = await exercise([a, b]);
+
+			expect(await levelOf(id)).toMatchObject({
+				basis: 'nodes',
+				computed_grades: [],
+				unlinked_node_ids: []
+			});
 		});
 
 		it('un nœud sans aucun point est signalé, et l’exercice n’a pas de niveau', async () => {

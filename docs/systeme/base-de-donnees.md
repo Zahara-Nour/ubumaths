@@ -497,10 +497,11 @@ _Vérifié le 2026-12-08._
     `get_exercise_by_share_token` ne rend pas `format` : un exercice ouvert par jeton se lit
     `classic` (sans effet tant que la page publique n'affiche pas le format).
     Test : `tests/integration/exercices-categorie-format.test.ts`. _Vérifié le 2026-12-21._
-  - Niveau calculé ([ADR 0058](../adr/0058-classement-des-exercices.md), `20261221210556`) : vue
+  - Niveau calculé ([ADR 0058](../adr/0058-classement-des-exercices.md), `20261221210556`,
+    `20261222171436`) : vue
     `exercise_levels` (`security_invoker`), calculée à la lecture, jamais stockée — le premier niveau
-    du parcours (`grade_predecessors`) où tous les points de l'exercice sont vus, à défaut tous ses
-    nœuds (points de leur descendance) ; colonnes `basis`, `computed_grades`, `unlinked_node_ids`,
+    du parcours (`grade_predecessors`) où tous les points de l'exercice sont vus, programmes parallèles
+    lus chacun de son côté, à défaut tous ses nœuds (points de leur descendance) ; colonnes `basis`, `computed_grades`, `unlinked_node_ids`,
     `extra_grades`. `exercises.extra_grades` (« possible aussi en… », `{}` par défaut, CHECK
     `exercises_extra_grades_valid`) suit les droits de la ligne. La migration ajoute au parcours
     `T_EXP ← T_SPE` (la ligne `T_EXP ← 1_SPE` reste) et la policy « Read curriculum points of
