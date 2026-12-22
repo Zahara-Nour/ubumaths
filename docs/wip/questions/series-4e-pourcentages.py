@@ -76,11 +76,11 @@ def choix(enonce, bonne, autres, steps, hint, variables=None, conditions=None):
                    'hint': hint}, variables, conditions)
 
 
-def choix_tire(enonce, options, steps, hint, variables, conditions=None, reponse='{{k}}'):
-    """Case choix dans un ordre fixe, réponse tirée (variable `k`) ou fixe."""
+def choix_tire(enonce, options, steps, hint, variables, conditions=None):
+    """Case choix dans un ordre fixe, réponse tirée : variable `k`."""
     bloc = '\n\n```choix\nmelanger: non\n' + ''.join('- ' + l + '\n' for l in options) + '```'
     return tirage({'statement': enonce + bloc, 'variables': [], 'conditions': [],
-                   'blanks': [{'expectedAnswer': reponse}], 'correction': {'steps': steps},
+                   'blanks': [{'expectedAnswer': '{{k}}'}], 'correction': {'steps': steps},
                    'hint': hint}, variables, conditions)
 
 
@@ -347,15 +347,16 @@ ajouter(A1, modele('Pourcentages à virgule, au-delà de 100 % et de tête', N_C
 
 P1 = '05-P1-probleme-pourcentages-vie-courante'
 P1_V = [
-    choix_tire(r"Ana dépense ${{a}}~\%$ de ses ${{b}}~\unit{€}$. Léo dépense ${{b}}~\%$ de ses ${{a}}~\unit{€}$."
+    choix_tire(r"Ana dépense ${{a}}~\%$ de ses ${{b}}~\unit{€}$. Léo dépense ${{b}}~\%$ de ses ${{c}}~\unit{€}$."
                r"\n\nCelui qui dépense le plus est…",
                ['Ana', 'Léo', 'ni Ana ni Léo : ils dépensent autant'],
                [r"Ana : $\dfrac{ {{a}} }{100} \times {{b}} = {{eval:a*b/100;d}}~\unit{€}$. Léo :"
-                r" $\dfrac{ {{b}} }{100} \times {{a}} = {{eval:a*b/100;d}}~\unit{€}$.",
-                r"Ils dépensent autant : ${{a}}~\%$ de ${{b}}$ et ${{b}}~\%$ de ${{a}}$ sont le même produit, divisé"
-                r" par $100$. Léo a le plus grand taux, mais Ana a la plus grande somme."],
+                r" $\dfrac{ {{b}} }{100} \times {{c}} = {{eval:b*c/100;d}}~\unit{€}$.",
+                r"{{if:k==0|Ana dépense le plus, même si le taux de Léo est plus grand.|}}"
+                r"{{if:k==1|Léo dépense le plus, même si Ana a la plus grande somme.|}}"
+                r"{{if:k==2|Ils dépensent autant : ${{a}}~\%$ de ${{b}}$ et ${{b}}~\%$ de ${{a}}$ sont égaux.|}}"],
                r"Calcule la dépense de chacun, en euros.",
-               [('a', '20|30|40'), ('b', '50|60|80')], reponse='2'),
+               [('k', '0..2'), ('a', '20|30|40'), ('b', '60|70|80'), ('c', 'eval:a+10*(2-k)*(3*k-1)/2')]),
     num_v(P1, 1,
           r"Un forfait compte ${{g}}~\unit{Go}$ d'internet par mois. Ce mois-ci, ${{t}}~\%$ sont déjà utilisés.\n\nIl"
           r" reste $?~\unit{Go}$.",
@@ -396,8 +397,11 @@ P1_V = [
           dict(m=[120, 200, 240, 300, 400, 500, 600]), lambda t: True, dict(m=200)),
 ]
 ajouter(P1, modele('Problème : des pourcentages de la vie courante', N_CP, '4-056', P1_V,
-                   specs_choix(0, 'autant', ['Ana', 'Léo'], {'a': 30, 'b': 60}, bonne='2') + specs_num(P1),
-                   "Comparer 30 % de 60 € et 60 % de 30 € ; ce qui reste d'un forfait internet ; les matières grasses"
+                   specs_choix(0, 'Ana (18 € et 12 €)', ['Léo', 'autant'], {'k': 0, 'a': 30, 'b': 60})
+                   + specs_choix(0, 'Léo (18 € et 24 €)', ['Ana', 'autant'], {'k': 1, 'a': 30, 'b': 60}, bonne='1')
+                   + specs_choix(0, 'autant (18 € et 18 €)', ['Ana', 'Léo'], {'k': 2, 'a': 30, 'b': 60}, bonne='2')
+                   + specs_num(P1),
+                   "Comparer deux dépenses, comme 30 % de 60 € et 60 % de 30 € ; ce qui reste d'un forfait internet ; les matières grasses"
                    " d'un lait", delay=60))
 
 # =============================================================================================
