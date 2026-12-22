@@ -1,0 +1,339 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "4-056"
+	},
+	"title": "Pourcentages à virgule, au-delà de 100 % et de tête",
+	"description": "Prendre 4,5 % ou 150 % d'un nombre ; 100, 50, 25, 10 ou 1 % d'un nombre, de tête",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{eval:u/10;d}}~\\%$ de ${{n}}$ sont égaux à $?$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "5|25|45|125"
+				},
+				{
+					"name": "n",
+					"expression": "40|60|80|120|200|400|600"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u*n/1000;d}}",
+					"expectedErrors": [
+						{
+							"label": "Virgule mal placée",
+							"answer": "{{eval:u*n/100;d}}",
+							"message": "Virgule mal placée : pour écrire un pourcentage en écriture décimale, on divise par $100$, pas par $10$. Par exemple, $3{,}5~\\% = 0{,}035$."
+						},
+						{
+							"label": "Pas divisé par 100",
+							"answer": "{{eval:u*n/10;d}}",
+							"message": "Tu as multiplié par le taux sans diviser par $100$ : « pour cent » veut dire « divisé par $100$ »."
+						},
+						{
+							"label": "Taux soustrait",
+							"answer": "{{eval:n-u/10;d}}",
+							"message": "Prendre un pourcentage d'un nombre, c'est le **multiplier** par le taux, pas lui soustraire le taux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:u/10;d}}~\\% = {{eval:u/10;d}} \\div 100 = {{eval:u/1000;d}}$.",
+					"${{eval:u/1000;d}} \\times {{n}} = \\textcolor{{{color:primary}}}{ {{eval:u*n/1000;d}} }$."
+				]
+			},
+			"hint": "Commence par écrire le taux en écriture décimale : divise-le par $100$."
+		},
+		{
+			"statement": "${{t}}~\\%$ de ${{n}}$ sont égaux à $?$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "120|150|200|250"
+				},
+				{
+					"name": "n",
+					"expression": "14|16|18|24|26|30|36"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:t*n/100;d}}",
+					"expectedErrors": [
+						{
+							"label": "L'excédent seul",
+							"answer": "{{eval:(t-100)*n/100;d}}",
+							"message": "Tu as calculé seulement ce qui dépasse $100~\\%$ : ajoute les $100~\\%$, c'est-à-dire ${{n}}$."
+						},
+						{
+							"label": "Pas divisé par 100",
+							"answer": "{{eval:t*n}}",
+							"message": "Tu as multiplié par ${{t}}$ sans diviser par $100$."
+						},
+						{
+							"label": "Taux ajouté",
+							"answer": "{{eval:n+t}}",
+							"message": "On n'ajoute pas le taux au nombre : prendre ${{t}}~\\%$, c'est multiplier par $\\dfrac{{{t}}}{100}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{t}}~\\% = {{t}} \\div 100 = {{eval:t/100;d}}$.",
+					"${{eval:t/100;d}} \\times {{n}} = \\textcolor{{{color:primary}}}{ {{eval:t*n/100;d}} }$ : c'est plus que ${{n}}$, car ${{t}}~\\%$ dépasse $100~\\%$."
+				]
+			},
+			"hint": "Le résultat est-il plus petit ou plus grand que ${{n}}$ ?"
+		},
+		{
+			"statement": "${{a}}~\\%$ de ${{c}}$ sont égaux à $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "100|50|25|10|1"
+				},
+				{
+					"name": "b",
+					"expression": "1|10|25|50"
+				},
+				{
+					"name": "c",
+					"expression": "120|140|160|180|220|240|260|280|320|360|420|480"
+				},
+				{
+					"name": "r",
+					"expression": "eval:100/a"
+				}
+			],
+			"conditions": ["a!=b", "(a*b-100)*(a*b-1250)*(a*b-10)==0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*c/100;d}}",
+					"expectedErrors": [
+						{
+							"label": "Pas divisé par 100",
+							"answer": "{{eval:a*c}}",
+							"message": "Tu as multiplié par ${{a}}$ sans diviser par $100$."
+						},
+						{
+							"label": "Taux soustrait",
+							"answer": "{{eval:c-a}}",
+							"message": "On ne soustrait pas le taux : ${{a}}~\\%$ de ${{c}}$, c'est une part de ${{c}}$."
+						},
+						{
+							"label": "Mauvais raccourci",
+							"answer": "{{eval:b*c/100;d}}",
+							"message": "Tu as calculé ${{b}}~\\%$ de ${{c}}$. Les raccourcis : $50~\\%$, la moitié ; $25~\\%$, le quart ; $10~\\%$, le dixième ; $1~\\%$, le centième."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:a==100|$100~\\%$ d'un nombre, c'est ce nombre entier.|Prendre ${{a}}~\\%$ d'un nombre, c'est le diviser par ${{r}}$ : $\\dfrac{ {{a}} }{100} = \\dfrac{1}{ {{r}} }$.}}",
+					"${{a}}~\\%$ de ${{c}}$ sont égaux à $\\textcolor{{{color:primary}}}{ {{eval:a*c/100;d}} }$."
+				]
+			},
+			"hint": "Quelle fraction simple du nombre est ${{a}}~\\%$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste : 9",
+			"variationIndex": 0,
+			"variables": {
+				"u": "45",
+				"n": "200"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : virgule mal placée",
+			"variationIndex": 0,
+			"variables": {
+				"u": "45",
+				"n": "200"
+			},
+			"answers": ["90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Virgule mal placée : pour écrire un pourcentage en écriture décimale, on divise par $100$, pas par $10$. Par exemple, $3{,}5~\\% = 0{,}035$."
+			}
+		},
+		{
+			"description": "Erreur prévue : pas divisé par 100",
+			"variationIndex": 0,
+			"variables": {
+				"u": "45",
+				"n": "200"
+			},
+			"answers": ["900"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par le taux sans diviser par $100$ : « pour cent » veut dire « divisé par $100$ »."
+			}
+		},
+		{
+			"description": "Erreur prévue : taux soustrait",
+			"variationIndex": 0,
+			"variables": {
+				"u": "45",
+				"n": "200"
+			},
+			"answers": ["195{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prendre un pourcentage d'un nombre, c'est le **multiplier** par le taux, pas lui soustraire le taux."
+			}
+		},
+		{
+			"description": "Juste : 36",
+			"variationIndex": 1,
+			"variables": {
+				"t": "150",
+				"n": "24"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : l'excédent seul",
+			"variationIndex": 1,
+			"variables": {
+				"t": "150",
+				"n": "24"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé seulement ce qui dépasse $100~\\%$ : ajoute les $100~\\%$, c'est-à-dire $24$."
+			}
+		},
+		{
+			"description": "Erreur prévue : pas divisé par 100",
+			"variationIndex": 1,
+			"variables": {
+				"t": "150",
+				"n": "24"
+			},
+			"answers": ["3\\,600"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par $150$ sans diviser par $100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : taux ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"t": "150",
+				"n": "24"
+			},
+			"answers": ["174"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'ajoute pas le taux au nombre : prendre $150~\\%$, c'est multiplier par $\\dfrac{150}{100}$."
+			}
+		},
+		{
+			"description": "Juste : 60",
+			"variationIndex": 2,
+			"variables": {
+				"a": "25",
+				"b": "50",
+				"c": "240"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : pas divisé par 100",
+			"variationIndex": 2,
+			"variables": {
+				"a": "25",
+				"b": "50",
+				"c": "240"
+			},
+			"answers": ["6\\,000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par $25$ sans diviser par $100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : taux soustrait",
+			"variationIndex": 2,
+			"variables": {
+				"a": "25",
+				"b": "50",
+				"c": "240"
+			},
+			"answers": ["215"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne soustrait pas le taux : $25~\\%$ de $240$, c'est une part de $240$."
+			}
+		},
+		{
+			"description": "Erreur prévue : mauvais raccourci",
+			"variationIndex": 2,
+			"variables": {
+				"a": "25",
+				"b": "50",
+				"c": "240"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $50~\\%$ de $240$. Les raccourcis : $50~\\%$, la moitié ; $25~\\%$, le quart ; $10~\\%$, le dixième ; $1~\\%$, le centième."
+			}
+		},
+		{
+			"description": "Juste : 100 % de 240",
+			"variationIndex": 2,
+			"variables": {
+				"a": "100",
+				"b": "1",
+				"c": "240"
+			},
+			"answers": ["240"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : 100 × 240",
+			"variationIndex": 2,
+			"variables": {
+				"a": "100",
+				"b": "1",
+				"c": "240"
+			},
+			"answers": ["24\\,000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par $100$ sans diviser par $100$."
+			}
+		}
+	]
+}

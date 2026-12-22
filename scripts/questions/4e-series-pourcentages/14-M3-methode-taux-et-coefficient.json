@@ -1,0 +1,192 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "4-057"
+	},
+	"title": "Méthode : du taux au coefficient et du coefficient au taux",
+	"description": "Choisir sans calculer : le coefficient d'une hausse, comparer à 1, le taux d'une baisse",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour trouver le coefficient multiplicateur d'une hausse de $t~\\%$, on calcule…\n\n```choix\n- $1 + \\dfrac{t}{100}$\n- $\\dfrac{t}{100}$\n- $1 + t$\n- $t \\times 100$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On garde la quantité entière ($100~\\%$, soit $1$) et on ajoute $\\dfrac{t}{100}$.",
+					"$\\dfrac{t}{100}$ donne seulement l'augmentation ; $1 + t$ oublie de diviser le taux par $100$ ; $t \\times 100$ multiplie au lieu de diviser."
+				]
+			},
+			"hint": "Après une hausse, le coefficient est-il plus petit ou plus grand que $1$ ?"
+		},
+		{
+			"statement": "Pour savoir si un coefficient multiplicateur traduit une hausse ou une baisse, on le compare à…\n\n```choix\n- $1$\n- $0$\n- $100$\n- $0{,}5$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Multiplier par $1$ ne change rien. Plus grand que $1$, le coefficient augmente la quantité ; plus petit que $1$, il la diminue.",
+					"Un coefficient n'est jamais négatif, donc le comparer à $0$ n'apprend rien ; $100$ est le nombre des pourcentages ; $0{,}5$ et $0{,}8$ sont tous deux des baisses."
+				]
+			},
+			"hint": "Par quel nombre multiplie-t-on une quantité qui ne change pas ?"
+		},
+		{
+			"statement": "Une quantité est multipliée par ${{eval:k/100;d}}$. Pour trouver le taux de la baisse, on…\n\n```choix\n- calcule $1 - {{eval:k/100;d}}$, puis on écrit le résultat en pourcentage\n- écrit ${{eval:k/100;d}}$ en pourcentage\n- calcule $1 + {{eval:k/100;d}}$, puis on écrit le résultat en pourcentage\n- divise ${{eval:k/100;d}}$ par $100$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "65|72|85|92"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il reste ${{k}}~\\%$ de la quantité : la baisse est ce qui manque pour faire $1$, c'est-à-dire $100~\\%$.",
+					"${{k}}~\\%$, c'est ce qui **reste**, pas la baisse ; ajouter $1$ sert pour une hausse ; diviser par $100$ ne donne pas un taux."
+				]
+			},
+			"hint": "Quel pourcentage de la quantité reste-t-il après la baisse ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "1 + t/100",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : t/100",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1 + t",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : t × 100",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 100",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 0,5",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "1 − k",
+			"variationIndex": 2,
+			"variables": {
+				"k": "65"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : k lu comme le taux",
+			"variationIndex": 2,
+			"variables": {
+				"k": "65"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1 + k",
+			"variationIndex": 2,
+			"variables": {
+				"k": "65"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : k ÷ 100",
+			"variationIndex": 2,
+			"variables": {
+				"k": "65"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -2,15 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : phase 0 du lot validée, worktree ouvert._
+_Mis à jour le 2026-12-22 : lot écrit, PR du lot ouverte._
 
-- **État** : composition validée ; phase 0 du lot **validée** (« oui » de David, 2026-12-22) : 16 neufs + erreurs
-  prévues de `4f599434` v0, v2 · **Prochaine action** : générateur `docs/wip/questions/series-4e-pourcentages.py`
-  (16 modèles, sur le modèle de `series-4e-ratios.py`), générateur d'erreurs `series-4e-pourcentages-erreurs.py`
-  (export de `4f599434`), `question:specs --file` un par un, simulation `create-questions`, essai local, PR du lot ·
-  **En attente de David** : rien · **Pièges** : titres neufs distincts de ceux de 3e (vérifiés libres) ; erreurs
-  vérifiées sur tous les tirages (aucune = bonne réponse ni autre erreur de la case) · **Worktree** :
-  `../ubumaths-wt-series-4e-pourcentages`, branche `feat/series-4e-pourcentages` (journal tenu sur la branche).
+- **État** : lot écrit (16 modèles neufs, erreurs prévues de `4f599434` v0 et v2), specs vertes, simulations et essai
+  local faits ; PR du lot ouverte depuis `feat/series-4e-pourcentages` · **Prochaine action** : PR mergée → worktree
+  `../ubumaths-wt-series-4e-pourcentages-rangement` (branche neuve depuis `origin/main`), David y crée les 16
+  brouillons, puis migration de rangement et de tags (`migration-rangement.ts`), relecture, publication, fichier des
+  séries · **En attente de David** (après le merge) : créer les brouillons
+  (`create-questions.ts --dir scripts/questions/4e-series-pourcentages --publier`) et compléter `4f599434`
+  (`update-published-questions.ts --lot pourcentages-erreurs-4 --publier`) · **Pièges** : ne pas committer les ids
+  locaux (essai local fait sur une copie hors du dépôt ; les 16 brouillons existent dans la base locale) ·
+  **Worktree** : `../ubumaths-wt-series-4e-pourcentages` (retiré au merge).
 
 ---
 
@@ -149,3 +151,12 @@ David) :
 - 2026-12-22 : chapitre retrouvé (4 points, 0 classe liée), inventaire, découpage et composition proposés (page à
   cocher). Journal d'année : chapitre 13 en cours.
 - 2026-12-22 : composition validée par David (« je valide »), recommandations comprises. Phase 0 du lot proposée.
+- 2026-12-22 : phase 0 validée par David (« oui »). Générateurs `questions/series-4e-pourcentages.py` (16 modèles) et
+  `questions/series-4e-pourcentages-erreurs.py` (`4f599434` v0, v2 ; seuls `expectedErrors` et specs ajoutées changent,
+  contrôlé par script) ; erreurs vérifiées sur tous les tirages. Écarts à la phase 0 : l'erreur « quotient inversé »
+  (A2 v0 et v1, P2 v1) n'est gardée que si elle est décimale, sinon repli sur la différence ; `4f599434` v2 à t = 10 :
+  v × t est la bonne réponse et v ÷ t égale v × t ÷ 100, replis v + t et v × 100 ; P2 v0 sans t = 40 (deux erreurs
+  égales) ; P3 v1 : villages de moins de 1 000 habitants (pas d'espace des milliers). Specs : 16/16 et 1/1 fichiers
+  verts, sans avertissement. Simulations : 16 à créer, 0 refus ; lot `pourcentages-erreurs-4`, 1 cible. Aperçus
+  locaux de 11 modèles (choix, ranger, case dans une fraction, cartes) : rendu bon ; seule erreur de console, le
+  script de mesure de Vercel refusé en local.

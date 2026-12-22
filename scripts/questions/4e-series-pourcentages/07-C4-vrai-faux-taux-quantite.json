@@ -1,0 +1,201 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "4-056"
+	},
+	"title": "Cours : vrai ou faux sur le taux et la quantité de départ",
+	"description": "Vrai ou faux : 15 sur 60 n'est pas 15 %, 10 % valent 7 donc le nombre est 70, 30 = 3/100 × 1 000",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{p}}$ élèves sur ${{n}}$, c'est ${{p}}~\\%$ des élèves.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "6|9|12|15|18|24"
+				},
+				{
+					"name": "n",
+					"expression": "40|50|60"
+				}
+			],
+			"conditions": ["mod(100*p,n)==0"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. ${{p}}~\\%$, ce serait ${{p}}$ élèves sur **$100$**, pas sur ${{n}}$.",
+					"${{p}} \\div {{n}} = {{eval:p/n;d}}$, soit ${{eval:100*p/n}}~\\%$."
+				]
+			},
+			"hint": "« Pour cent » : combien d'élèves faudrait-il en tout ?"
+		},
+		{
+			"statement": "Si $10~\\%$ d'un nombre valent ${{v}}$, ce nombre est ${{eval:10*v}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "3..25"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $10~\\%$, c'est le dixième : le nombre est $10$ fois plus grand que ${{v}}$.",
+					"${{v}} \\times 10 = {{eval:10*v}}$."
+				]
+			},
+			"hint": "Combien de fois $10~\\%$ faut-il pour faire $100~\\%$ ?"
+		},
+		{
+			"statement": "${{c}}0 = \\dfrac{ {{c}} }{100} \\times 1\\,000$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $1~\\%$ de $1\\,000$, c'est $10$ : ${{c}}~\\%$ de $1\\,000$, c'est ${{c}} \\times 10 = {{c}}0$."
+				]
+			},
+			"hint": "Que vaut $1~\\%$ de $1\\,000$ ?"
+		},
+		{
+			"statement": "Si $20~\\%$ d'un nombre valent ${{v}}$, ce nombre est ${{v}} \\times 20$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "6..18"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $20~\\%$, c'est le cinquième : il faut $5$ fois $20~\\%$ pour faire $100~\\%$.",
+					"Le nombre est ${{v}} \\times 5 = {{eval:5*v}}$, et non ${{v}} \\times 20 = {{eval:20*v}}$."
+				]
+			},
+			"hint": "Combien de fois $20~\\%$ faut-il pour faire $100~\\%$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"p": "15",
+				"n": "60"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"p": "15",
+				"n": "60"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"v": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"v": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {
+				"v": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"v": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

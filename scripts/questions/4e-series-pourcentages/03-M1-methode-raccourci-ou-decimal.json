@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "4-056"
+	},
+	"title": "Méthode : le raccourci ou le décimal pour t %",
+	"description": "Choisir sans calculer : 25 % est le quart, 4,5 % est 0,045, 75 % est trois quarts",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer de tête $25~\\%$ d'un nombre, on…\n\n```choix\n- divise ce nombre par $4$\n- divise ce nombre par $25$\n- enlève $25$ à ce nombre\n- multiplie ce nombre par $25$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$25~\\% = \\dfrac{25}{100} = \\dfrac{1}{4}$ : on prend le **quart** du nombre, donc on le divise par $4$.",
+					"Diviser par $25$ donne $4~\\%$ du nombre ; enlever $25$ n'est pas prendre un pourcentage ; multiplier par $25$ oublie de diviser par $100$."
+				]
+			},
+			"hint": "Quelle fraction simple est égale à $\\dfrac{25}{100}$ ?"
+		},
+		{
+			"statement": "Pour calculer $4{,}5~\\%$ d'un nombre, on le multiplie par…\n\n```choix\n- $0{,}045$\n- $0{,}45$\n- $4{,}5$\n- $45$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$4{,}5~\\% = \\dfrac{4{,}5}{100} = 4{,}5 \\div 100 = 0{,}045$.",
+					"$0{,}45$, c'est $45~\\%$ ; $4{,}5$, c'est $450~\\%$ ; $45$, c'est $4\\,500~\\%$."
+				]
+			},
+			"hint": "Diviser par $100$, de combien de rangs cela déplace-t-il les chiffres ?"
+		},
+		{
+			"statement": "Pour calculer de tête $75~\\%$ d'un nombre, on…\n\n```choix\n- prend le quart de ce nombre, puis on le multiplie par $3$\n- enlève $75$ à ce nombre\n- divise ce nombre par $75$\n- divise ce nombre par $3$, puis on multiplie par $4$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$75~\\% = \\dfrac{75}{100} = \\dfrac{3}{4}$ : trois quarts du nombre, donc le quart, puis fois $3$.",
+					"Diviser par $3$ puis multiplier par $4$ prend les $\\dfrac{4}{3}$ : on trouverait plus que le nombre. Enlever $75$ ou diviser par $75$ ne donne pas $75~\\%$."
+				]
+			},
+			"hint": "Quelle fraction simple est égale à $\\dfrac{75}{100}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "÷ 4",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 25",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : − 25",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : × 25",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "0,045",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 0,45",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 4,5",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 45",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "le quart, puis × 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : − 75",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 75",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 3, puis × 4",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
