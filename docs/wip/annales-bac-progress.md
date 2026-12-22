@@ -2,13 +2,10 @@
 
 ## Reprendre ici
 
-- **État** : PR 6 (« Pas encore donné à [classe] ») mergée le 2026-12-22 (#4455). Sa migration `20261222150345`
-  **n'est pas encore en prod** : `db:migrate` pousserait aussi `20261222150041` (session `cinquieme`, #4450), prévenue.
-- **Prochaine action** : (1) relister les migrations en attente ; `150345` seule, ou `150041` libérée par sa session ou
-  par David → `pnpm db:migrate` (additive, auditée, autonome) ; déjà partie → rien ; à faire **avant** le prochain
-  `deploy:prod`, sinon la bibliothèque d'exercices tombe en erreur ; (2) phase 0 de la PR 7 (données des exercices
-  existants : `topic` → thèmes et sources, points du programme).
-- **En attente de David** : `deploy:prod`, à sa demande explicite, après la migration.
+- **État** : PR 6 (« Pas encore donné à [classe] ») mergée le 2026-12-22 (#4455), migration `20261222150345` **en prod**
+  (appliquée par David le 2026-12-22). Le filtre arrivera sur le site au prochain `deploy:prod`.
+- **Prochaine action** : après les réponses de David, lot 7a (exercices de Terminale), § « PR 7 ».
+- **En attente de David** : Q1 à Q5 de la phase 0 de la PR 7 ; `deploy:prod`, à sa demande explicite.
 - **Pièges** : `categories.ts` et `themes.ts` sans import. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Zod de réponse : déclarer toute clé neuve. Corps de commit : lignes ≤ 100 caractères.
 - **Worktree** : aucun (celui de la PR 6 retiré au merge).
 
@@ -719,6 +716,35 @@ Comportements déjà validés : § « Comportements attendus ». Points restés 
   rien de bloquant, aucun accès de plus, `db:migrate` permis ; ajouté : test d'un élève sur **sa** classe (fiche
   programmée, brouillon, chapitre caché, publication programmée, témoin). Connu : une distribution créée par l'admin
   ne se voit pas du prof (policies d'avant), elle resterait « pas encore donnée ».
+
+## PR 7 — données des exercices existants
+
+### Phase 0 (2026-12-22) : ce que la prod montre (lecture seule)
+
+- 487 exercices, 0 thème, 0 point du programme, 0 sujet d'examen ; 363 rangés, 124 sans nœud (18 séries d'automatismes,
+  36 fonctions affines, 23 loi binomiale, 16 loi géométrique, 10 variables aléatoires, 8 suites… et « debug »).
+- La règle en base refuse un point hors des nœuds de l'exercice (ou de leur notion) : les 123 se rangent d'abord.
+- **Piège du niveau calculé** : tous les points doivent être vus au niveau rendu. Un point de Tle spé **et** son
+  jumeau de Tle complémentaires = aucun niveau commun, liste vide. Avec les seuls points de Tle spé, l'exercice quitte
+  le filtre « Tle complémentaires », où le repli par les nœuds le met aujourd'hui (49 exercices ; 73 pour 1re spé et 1re techno).
+- 7 exercices « BAC » déjà en prod (2021, 2024, 2025) sont aussi dans `extern/banque-bac/`, dont un modifié
+  (2024 Suède J1 ex. 2). Un numéro est unique par sujet : l'import les rencontrera. Aussi 3 « EAM », 1 « Concours général ».
+- Format : 487 « Classique » ; 5 ont un bloc `choix`, 9 parlent de vrai ou faux.
+- Suivi du programme : aucun point enregistré dans une séance en prod ; rien ne change rétroactivement.
+- Volume : 98 exercices de Terminale, 93 de 2nde et 3e, 295 de 1re spé (dont un sans niveau coché), plus « debug ».
+
+### Questions à David
+
+- **Q1 — méthode.** Proposé : Claude lit chaque énoncé et pose nœuds manquants, points, thèmes ; `topic` sert de contrôle
+  (écart = énoncé relu), au lieu de la table « topic → thème ». Aucun nœud existant retiré, catégorie inchangée,
+  format posé si l'énoncé est un QCM ou un vrai ou faux. « debug » laissé de côté.
+- **Q2 — deux filières.** Proposé : points d'une seule filière (celle du niveau coché), et « possible aussi en… » rempli
+  par Claude quand l'autre programme contient tous les savoir-faire de l'exercice.
+- **Q3 — annales déjà là.** Proposé : 7 Bac et 3 EAM reliés à leur sujet d'examen et à leur numéro ; l'import les saute.
+  Celui de Suède, modifié, garde un texte libre, et l'original sera importé. Concours général : texte libre.
+- **Q4 — titres.** Proposé : ces 11 exercices reçoivent un titre qui évoque leur sujet ; l'adresse (`slug`) ne change pas.
+- **Q5 — découpage.** Proposé : 7a Terminale, 7b 2nde et 3e, 7c 1re spé (deux lots) ; une migration de données par lot.
+- **Question d'accès** : aucune règle ne change ; thèmes, nœuds, points se lisent quand on lit l'exercice (validé, PR 2 et 4).
 
 ## Corrections des fiches (décision de David, 2026-12-22)
 
