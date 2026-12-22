@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : PR du rangement #4432 mergée._
+_Mis à jour le 2026-12-22 : rangement et erreurs des publiés en prod, relecture demandée._
 
-- **État** : lot (#4420) et rangement (#4432) mergés ; seule migration en attente en prod : `20261222113015` (la
-  nôtre) · **Prochaine action** : vérifier en prod le rangement des 15 et les erreurs des 6 publiés, puis relecture
-  dans `/dev/modeles?noeud=5&statut=draft` · **En attente de David** : `pnpm db:migrate` et
-  `pnpm tsx scripts/update-published-questions.ts --lot equations-erreurs-5 --publier`, depuis le dépôt principal ·
-  **Pièges** : sous-nœud « mettre en équation » archivé (voir « Rangement ») · **Worktree** : aucun.
+- **État** : 15 brouillons rangés en prod (vérifié) ; erreurs des 6 publiés écrites (relance : « identique ») ·
+  **Prochaine action** : après « je valide », simulation `publier-lot.ts --dir scripts/questions/5e-series-equations`,
+  puis `--publier` par David ; puis fichier des séries (worktree `<sujet>-fichier`) · **En attente de David** :
+  relecture des 15 brouillons dans `/dev/modeles?noeud=5&statut=draft` · **Pièges** : sous-nœud « mettre en
+  équation » archivé (voir « Rangement ») · **Worktree** : aucun.
 
 ---
 
@@ -166,3 +166,5 @@ une autre vraie erreur (`b − a` de `60274461` ne peut pas égaler `a + b` ; `c
 - 2026-12-21 : PR #4420 mergée ; worktree de rangement ouvert, brouillons demandés à David.
 - 2026-12-22 : 15 brouillons créés en prod par David ; rangement (5 modèles sur la notion, sous-nœud archivé), PR #4432.
 - 2026-12-22 : PR #4432 mergée ; `db:migrate` et erreurs des publiés demandés à David.
+- 2026-12-22 : migration déjà poussée par le `db:migrate` d'une autre session (rangement vérifié en prod) ; erreurs des 6
+  publiés écrites par David ; relecture demandée.
