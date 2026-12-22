@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22, correctif écrit._
+_Mis à jour le 2026-12-22, après #4443 : lot fini, journal archivé._
 
-- **État** : correctif, tests et revues faits ; PR ouverte, à merger dès que la CI est verte.
-- **Prochaine action** : après le merge, clore V350 au registre et le lot, archiver ce journal.
-- **En attente de David** : rien.
+- **État** : lot fini. V350 corrigé par #4443, mergée après la 0.169.0 : pas encore en prod.
+- **Prochaine action** : après le prochain `deploy:prod`, barrer V350 au registre et retirer sa ligne d'`ecarts-lots.md`.
+- **En attente de David** : `deploy:prod`.
 - **Pièges** : `/auth/callback` répond 403 avant tout (`GOOGLE_LOGIN_ENABLED = false`) : seul `/auth/confirm` montre le défaut aujourd'hui. `redirect()` appelé hors d'une requête (test unitaire) refuse aussi une adresse absolue du même site ; il compare à l'origine de la requête quand il la connaît : ne pas en conclure un défaut en prod.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-auth-redirection-2`, `fix/ecarts-auth-redirection-2`.
 
@@ -36,3 +36,4 @@ _Mis à jour le 2026-12-22, correctif écrit._
   permis et absence de `next` inchangés.
 - `code-reviewer` : rien à corriger dans le code. `security-auditor` : aucune faille ajoutée ;
   `blob:https://<site>/x` donnait la même 500 → corrigé (protocole et hôte comparés).
+- #4443 mergée, CI verte. Lot clos.
