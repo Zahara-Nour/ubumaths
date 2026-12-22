@@ -1,0 +1,1169 @@
+{
+	"migration": "supabase/migrations/20261222113804_questions_series_corrige_ratios_contenu.sql",
+	"modeles": [
+		{
+			"id": "7f5677fb-9ac5-4059-9822-b8ea11585dbb",
+			"title": "Cours : vrai ou faux sur les grandeurs quotients",
+			"fichier": "7f5677fb.json",
+			"avant": {
+				"variations": [
+					{
+						"hint": "Que veut dire « par heure » ?",
+						"blanks": [
+							{
+								"expectedAnswer": "0"
+							}
+						],
+						"statement": "Une voiture qui roule à ${{v}}~\\unit{km/h}$ parcourt ${{v}}~\\unit{km}$ en une heure.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+						"variables": [
+							{
+								"name": "v",
+								"expression": "50|80|90|110"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"{{solution:html}}$\\unit{km/h}$ se lit « kilomètres **par** heure » : ${{v}}~\\unit{km}$ en $1~\\unit{h}$.",
+								"Une vitesse dit la distance parcourue en une unité de temps."
+							]
+						}
+					},
+					{
+						"hint": "Combien de minutes dans une heure ? Quelle fraction d'heure font $30$ minutes ?",
+						"blanks": [
+							{
+								"expectedAnswer": "1"
+							}
+						],
+						"statement": "$1~\\unit{h}~30~\\unit{min} = 1{,}30~\\unit{h}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+						"variables": [],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"{{solution:html}}Une heure compte $60$ minutes, pas $100$ : $30~\\unit{min}$ est la moitié d'une heure.",
+								"$1~\\unit{h}~30~\\unit{min} = 1{,}5~\\unit{h}$."
+							]
+						}
+					},
+					{
+						"hint": "Essaie avec $120~\\unit{km}$ parcourus à $60~\\unit{km/h}$ : combien de temps faut-il ?",
+						"blanks": [
+							{
+								"expectedAnswer": "1"
+							}
+						],
+						"statement": "Pour trouver la durée d'un trajet, on multiplie la distance par la vitesse.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+						"variables": [],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"{{solution:html}}On **divise** la distance par la vitesse : $t = \\dfrac{d}{v}$.",
+								"Par exemple, $120~\\unit{km}$ à $60~\\unit{km/h}$ prennent $120 \\div 60 = 2~\\unit{h}$."
+							]
+						}
+					},
+					{
+						"hint": "Combien de mètres parcourt-on en une heure à $1~\\unit{m}$ par seconde ?",
+						"blanks": [
+							{
+								"expectedAnswer": "0"
+							}
+						],
+						"statement": "$1~\\unit{m/s} = 3{,}6~\\unit{km/h}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+						"variables": [],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"{{solution:html}}En une heure ($3\\,600~\\unit{s}$), on parcourt $3\\,600~\\unit{m}$, soit $3{,}6~\\unit{km}$.",
+								"Pour passer des $\\unit{m/s}$ aux $\\unit{km/h}$, on multiplie par $3{,}6$."
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"v": "80"
+						},
+						"description": "Réponse Vrai",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"v": "80"
+						},
+						"description": "Erreur : Faux",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {},
+						"description": "Réponse Faux",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {},
+						"description": "Erreur : Vrai",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {},
+						"description": "Réponse Faux",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {},
+						"description": "Erreur : Vrai",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {},
+						"description": "Réponse Vrai",
+						"variationIndex": 3
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {},
+						"description": "Erreur : Faux",
+						"variationIndex": 3
+					}
+				],
+				"description": "Vrai ou faux : le sens de km/h, 1 h 30 min n'est pas 1,30 h, la durée se divise, 1 m/s = 3,6 km/h"
+			},
+			"apres": {
+				"variations": [
+					{
+						"hint": "Que veut dire « par heure » ?",
+						"blanks": [
+							{
+								"expectedAnswer": "0"
+							}
+						],
+						"statement": "Une voiture qui roule à ${{v}}~\\unit{km/h}$ parcourt ${{v}}~\\unit{km}$ en une heure.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+						"variables": [
+							{
+								"name": "v",
+								"expression": "50|80|90|110"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"{{solution:html}}. $\\unit{km/h}$ se lit « kilomètres **par** heure » : ${{v}}~\\unit{km}$ en $1~\\unit{h}$.",
+								"Une vitesse dit la distance parcourue en une unité de temps."
+							]
+						}
+					},
+					{
+						"hint": "Combien de minutes dans une heure ? Quelle fraction d'heure font $30$ minutes ?",
+						"blanks": [
+							{
+								"expectedAnswer": "1"
+							}
+						],
+						"statement": "$1~\\unit{h}~30~\\unit{min} = 1{,}30~\\unit{h}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+						"variables": [],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"{{solution:html}}. Une heure compte $60$ minutes, pas $100$ : $30~\\unit{min}$ est la moitié d'une heure.",
+								"$1~\\unit{h}~30~\\unit{min} = 1{,}5~\\unit{h}$."
+							]
+						}
+					},
+					{
+						"hint": "Essaie avec $120~\\unit{km}$ parcourus à $60~\\unit{km/h}$ : combien de temps faut-il ?",
+						"blanks": [
+							{
+								"expectedAnswer": "1"
+							}
+						],
+						"statement": "Pour trouver la durée d'un trajet, on multiplie la distance par la vitesse.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+						"variables": [],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"{{solution:html}}. On **divise** la distance par la vitesse : $t = \\dfrac{d}{v}$.",
+								"Par exemple, $120~\\unit{km}$ à $60~\\unit{km/h}$ prennent $120 \\div 60 = 2~\\unit{h}$."
+							]
+						}
+					},
+					{
+						"hint": "Combien de mètres parcourt-on en une heure à $1~\\unit{m}$ par seconde ?",
+						"blanks": [
+							{
+								"expectedAnswer": "0"
+							}
+						],
+						"statement": "$1~\\unit{m/s} = 3{,}6~\\unit{km/h}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+						"variables": [],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"{{solution:html}}. En une heure ($3\\,600~\\unit{s}$), on parcourt $3\\,600~\\unit{m}$, soit $3{,}6~\\unit{km}$.",
+								"Pour passer des $\\unit{m/s}$ aux $\\unit{km/h}$, on multiplie par $3{,}6$."
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"v": "80"
+						},
+						"description": "Réponse Vrai",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"v": "80"
+						},
+						"description": "Erreur : Faux",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {},
+						"description": "Réponse Faux",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {},
+						"description": "Erreur : Vrai",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {},
+						"description": "Réponse Faux",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {},
+						"description": "Erreur : Vrai",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {},
+						"description": "Réponse Vrai",
+						"variationIndex": 3
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {},
+						"description": "Erreur : Faux",
+						"variationIndex": 3
+					}
+				],
+				"description": "Vrai ou faux : le sens de km/h, 1 h 30 min n'est pas 1,30 h, la durée se divise, 1 m/s = 3,6 km/h"
+			},
+			"changements": {
+				"ajoutees": [],
+				"corrigees": [1, 2, 3, 4],
+				"specs": false,
+				"description": false,
+				"options": false
+			}
+		},
+		{
+			"id": "b37659eb-c536-4a2e-9583-fb78fbbebfad",
+			"title": "Cours : vrai ou faux sur les ratios",
+			"fichier": "b37659eb.json",
+			"avant": {
+				"variations": [
+					{
+						"hint": "Le rapport de $a$ à $b$ est-il une différence ou un quotient ?",
+						"blanks": [
+							{
+								"expectedAnswer": "0"
+							}
+						],
+						"statement": "Le rapport de ${{eval:a*b}}$ à ${{b}}$ est ${{a}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "2..6"
+							},
+							{
+								"name": "b",
+								"expression": "3..9"
+							}
+						],
+						"conditions": ["a!=b"],
+						"correction": {
+							"steps": [
+								"{{solution:html}}$\\dfrac{ {{eval:a*b}} }{ {{b}} } = {{a}}$ : ${{eval:a*b}}$ est ${{a}}$ fois plus grand que ${{b}}$.",
+								"Le rapport de $a$ à $b$ est le quotient $\\dfrac{a}{b}$."
+							]
+						}
+					},
+					{
+						"hint": "Dans un sirop, « $1$ part de sirop pour $4$ parts d'eau » et « $4$ parts de sirop pour $1$ part d'eau » ont-ils le même goût ?",
+						"blanks": [
+							{
+								"expectedAnswer": "1"
+							}
+						],
+						"statement": "Les ratios ${{a}} : {{b}}$ et ${{b}} : {{a}}$ disent la même chose.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "2..5"
+							},
+							{
+								"name": "b",
+								"expression": "6..9"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"{{solution:html}}L'**ordre** compte : ${{a}} : {{b}}$, c'est ${{a}}$ parts de la première quantité pour ${{b}}$ de la seconde ; ${{b}} : {{a}}$ dit l'inverse.",
+								"Un sirop à ${{a}} : {{b}}$ (sirop : eau) n'a pas le même goût qu'à ${{b}} : {{a}}$."
+							]
+						}
+					},
+					{
+						"hint": "Par quel nombre peut-on diviser les deux nombres du ratio ?",
+						"blanks": [
+							{
+								"expectedAnswer": "0"
+							}
+						],
+						"statement": "${{eval:a*m}} : {{eval:b*m}} = {{a}} : {{b}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "2..5"
+							},
+							{
+								"name": "b",
+								"expression": "3..7"
+							},
+							{
+								"name": "m",
+								"expression": "2..6"
+							}
+						],
+						"conditions": ["a<b", "gcd(a,b)==1"],
+						"correction": {
+							"steps": [
+								"{{solution:html}}On a divisé les deux nombres par ${{m}}$ : ${{eval:a*m}} \\div {{m}} = {{a}}$ et ${{eval:b*m}} \\div {{m}} = {{b}}$.",
+								"Un ratio se simplifie comme une fraction."
+							]
+						}
+					},
+					{
+						"hint": "Combien de parts y a-t-il en tout dans la classe ?",
+						"blanks": [
+							{
+								"expectedAnswer": "1"
+							}
+						],
+						"statement": "Dans une classe, filles et garçons sont dans le ratio ${{a}} : {{b}}$. Les filles sont donc les $\\dfrac{ {{a}} }{ {{b}} }$ de la classe.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "2..4"
+							},
+							{
+								"name": "b",
+								"expression": "3..7"
+							}
+						],
+						"conditions": ["a<b", "gcd(a,b)==1"],
+						"correction": {
+							"steps": [
+								"{{solution:html}}Il y a ${{a}} + {{b}} = {{eval:a+b}}$ parts en tout : les filles sont les $\\dfrac{ {{a}} }{ {{eval:a+b}} }$ de la classe.",
+								"$\\dfrac{ {{a}} }{ {{b}} }$ est le rapport du nombre de filles au nombre de **garçons**, pas à toute la classe."
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "3",
+							"b": "4"
+						},
+						"description": "Réponse Vrai",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "3",
+							"b": "4"
+						},
+						"description": "Erreur : Faux",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "2",
+							"b": "7"
+						},
+						"description": "Réponse Faux",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "2",
+							"b": "7"
+						},
+						"description": "Erreur : Vrai",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "2",
+							"b": "3",
+							"m": "4"
+						},
+						"description": "Réponse Vrai",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "2",
+							"b": "3",
+							"m": "4"
+						},
+						"description": "Erreur : Faux",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "2",
+							"b": "3"
+						},
+						"description": "Réponse Faux",
+						"variationIndex": 3
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "2",
+							"b": "3"
+						},
+						"description": "Erreur : Vrai",
+						"variationIndex": 3
+					}
+				],
+				"description": "Vrai ou faux : le rapport est un quotient, l'ordre d'un ratio compte, un ratio se simplifie, 2 : 3 ne fait pas les 2/3 du total"
+			},
+			"apres": {
+				"variations": [
+					{
+						"hint": "Le rapport de $a$ à $b$ est-il une différence ou un quotient ?",
+						"blanks": [
+							{
+								"expectedAnswer": "0"
+							}
+						],
+						"statement": "Le rapport de ${{eval:a*b}}$ à ${{b}}$ est ${{a}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "2..6"
+							},
+							{
+								"name": "b",
+								"expression": "3..9"
+							}
+						],
+						"conditions": ["a!=b"],
+						"correction": {
+							"steps": [
+								"{{solution:html}}. $\\dfrac{ {{eval:a*b}} }{ {{b}} } = {{a}}$ : ${{eval:a*b}}$ est ${{a}}$ fois plus grand que ${{b}}$.",
+								"Le rapport de $a$ à $b$ est le quotient $\\dfrac{a}{b}$."
+							]
+						}
+					},
+					{
+						"hint": "Dans un sirop, « $1$ part de sirop pour $4$ parts d'eau » et « $4$ parts de sirop pour $1$ part d'eau » ont-ils le même goût ?",
+						"blanks": [
+							{
+								"expectedAnswer": "1"
+							}
+						],
+						"statement": "Les ratios ${{a}} : {{b}}$ et ${{b}} : {{a}}$ disent la même chose.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "2..5"
+							},
+							{
+								"name": "b",
+								"expression": "6..9"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"{{solution:html}}. L'**ordre** compte : ${{a}} : {{b}}$, c'est ${{a}}$ parts de la première quantité pour ${{b}}$ de la seconde ; ${{b}} : {{a}}$ dit l'inverse.",
+								"Un sirop à ${{a}} : {{b}}$ (sirop : eau) n'a pas le même goût qu'à ${{b}} : {{a}}$."
+							]
+						}
+					},
+					{
+						"hint": "Par quel nombre peut-on diviser les deux nombres du ratio ?",
+						"blanks": [
+							{
+								"expectedAnswer": "0"
+							}
+						],
+						"statement": "${{eval:a*m}} : {{eval:b*m}} = {{a}} : {{b}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "2..5"
+							},
+							{
+								"name": "b",
+								"expression": "3..7"
+							},
+							{
+								"name": "m",
+								"expression": "2..6"
+							}
+						],
+						"conditions": ["a<b", "gcd(a,b)==1"],
+						"correction": {
+							"steps": [
+								"{{solution:html}}. On a divisé les deux nombres par ${{m}}$ : ${{eval:a*m}} \\div {{m}} = {{a}}$ et ${{eval:b*m}} \\div {{m}} = {{b}}$.",
+								"Un ratio se simplifie comme une fraction."
+							]
+						}
+					},
+					{
+						"hint": "Combien de parts y a-t-il en tout dans la classe ?",
+						"blanks": [
+							{
+								"expectedAnswer": "1"
+							}
+						],
+						"statement": "Dans une classe, filles et garçons sont dans le ratio ${{a}} : {{b}}$. Les filles sont donc les $\\dfrac{ {{a}} }{ {{b}} }$ de la classe.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "2..4"
+							},
+							{
+								"name": "b",
+								"expression": "3..7"
+							}
+						],
+						"conditions": ["a<b", "gcd(a,b)==1"],
+						"correction": {
+							"steps": [
+								"{{solution:html}}. Il y a ${{a}} + {{b}} = {{eval:a+b}}$ parts en tout : les filles sont les $\\dfrac{ {{a}} }{ {{eval:a+b}} }$ de la classe.",
+								"$\\dfrac{ {{a}} }{ {{b}} }$ est le rapport du nombre de filles au nombre de **garçons**, pas à toute la classe."
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "3",
+							"b": "4"
+						},
+						"description": "Réponse Vrai",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "3",
+							"b": "4"
+						},
+						"description": "Erreur : Faux",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "2",
+							"b": "7"
+						},
+						"description": "Réponse Faux",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "2",
+							"b": "7"
+						},
+						"description": "Erreur : Vrai",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "2",
+							"b": "3",
+							"m": "4"
+						},
+						"description": "Réponse Vrai",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "2",
+							"b": "3",
+							"m": "4"
+						},
+						"description": "Erreur : Faux",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "2",
+							"b": "3"
+						},
+						"description": "Réponse Faux",
+						"variationIndex": 3
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "2",
+							"b": "3"
+						},
+						"description": "Erreur : Vrai",
+						"variationIndex": 3
+					}
+				],
+				"description": "Vrai ou faux : le rapport est un quotient, l'ordre d'un ratio compte, un ratio se simplifie, 2 : 3 ne fait pas les 2/3 du total"
+			},
+			"changements": {
+				"ajoutees": [],
+				"corrigees": [1, 2, 3, 4],
+				"specs": false,
+				"description": false,
+				"options": false
+			}
+		},
+		{
+			"id": "f0171440-9072-4711-be57-aa5387fe55c9",
+			"title": "Cours : vrai ou faux sur les égalités de rapports",
+			"fichier": "f0171440.json",
+			"avant": {
+				"variations": [
+					{
+						"hint": "Essaie avec $\\dfrac{2}{3} = \\dfrac{4}{6}$.",
+						"blanks": [
+							{
+								"expectedAnswer": "0"
+							}
+						],
+						"statement": "Si $\\dfrac{a}{b} = \\dfrac{c}{d}$ (avec $b$ et $d$ non nuls), alors $a \\times d = b \\times c$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+						"variables": [],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"{{solution:html}}C'est l'égalité des produits en croix.",
+								"Par exemple $\\dfrac{2}{3} = \\dfrac{4}{6}$ et $2 \\times 6 = 3 \\times 4 = 12$."
+							]
+						}
+					},
+					{
+						"hint": "Calcule les trois rapports.",
+						"blanks": [
+							{
+								"expectedAnswer": "0"
+							}
+						],
+						"statement": "Les nombres ${{p}}$, ${{q}}$, ${{r}}$ et ${{eval:p*k}}$, ${{eval:q*k}}$, ${{eval:r*k}}$ sont proportionnels.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+						"variables": [
+							{
+								"name": "p",
+								"expression": "2..4"
+							},
+							{
+								"name": "q",
+								"expression": "5..7"
+							},
+							{
+								"name": "r",
+								"expression": "8..11"
+							},
+							{
+								"name": "k",
+								"expression": "2..5"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"{{solution:html}}$\\dfrac{ {{eval:p*k}} }{ {{p}} } = \\dfrac{ {{eval:q*k}} }{ {{q}} } = \\dfrac{ {{eval:r*k}} }{ {{r}} } = {{k}}$ : les rapports sont égaux.",
+								"Les deux suites sont proportionnelles (dans le ratio ${{p}} : {{q}} : {{r}}$)."
+							]
+						}
+					},
+					{
+						"hint": "Essaie avec $\\dfrac{1}{2}$ en ajoutant $2$ en haut et en bas.",
+						"blanks": [
+							{
+								"expectedAnswer": "1"
+							}
+						],
+						"statement": "Si on ajoute le même nombre à $a$ et à $b$, le rapport $\\dfrac{a}{b}$ ne change pas.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+						"variables": [],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"{{solution:html}}Ajouter ne conserve pas un rapport : $\\dfrac{1}{2} = 0{,}5$ mais $\\dfrac{1 + 2}{2 + 2} = \\dfrac{3}{4} = 0{,}75$.",
+								"C'est **multiplier** (ou diviser) les deux par le même nombre qui garde le rapport."
+							]
+						}
+					},
+					{
+						"hint": "Écris l'égalité des produits en croix.",
+						"blanks": [
+							{
+								"expectedAnswer": "1"
+							}
+						],
+						"statement": "Si $\\dfrac{ {{a}} }{ {{b}} } = \\dfrac{ {{c}} }{x}$, alors $x = \\dfrac{ {{a}} \\times {{c}} }{ {{b}} }$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "2..5"
+							},
+							{
+								"name": "b",
+								"expression": "6..9"
+							},
+							{
+								"name": "c",
+								"expression": "3..8"
+							}
+						],
+						"conditions": ["a!=c"],
+						"correction": {
+							"steps": [
+								"{{solution:html}}Les produits en croix donnent ${{a}} \\times x = {{b}} \\times {{c}}$.",
+								"Donc $x = \\dfrac{ {{b}} \\times {{c}} }{ {{a}} }$ : on multiplie ${{b}}$ et ${{c}}$, placés en diagonale, puis on divise par ${{a}}$, le nombre en diagonale de $x$."
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {},
+						"description": "Réponse Vrai",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {},
+						"description": "Erreur : Faux",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"k": "3",
+							"p": "2",
+							"q": "5",
+							"r": "8"
+						},
+						"description": "Réponse Vrai",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"k": "3",
+							"p": "2",
+							"q": "5",
+							"r": "8"
+						},
+						"description": "Erreur : Faux",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {},
+						"description": "Réponse Faux",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {},
+						"description": "Erreur : Vrai",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "4",
+							"b": "6",
+							"c": "5"
+						},
+						"description": "Réponse Faux",
+						"variationIndex": 3
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "4",
+							"b": "6",
+							"c": "5"
+						},
+						"description": "Erreur : Vrai",
+						"variationIndex": 3
+					}
+				],
+				"description": "Vrai ou faux : produits en croix, suites proportionnelles, ajouter ne garde pas le rapport, la bonne diagonale"
+			},
+			"apres": {
+				"variations": [
+					{
+						"hint": "Essaie avec $\\dfrac{2}{3} = \\dfrac{4}{6}$.",
+						"blanks": [
+							{
+								"expectedAnswer": "0"
+							}
+						],
+						"statement": "Si $\\dfrac{a}{b} = \\dfrac{c}{d}$ (avec $b$ et $d$ non nuls), alors $a \\times d = b \\times c$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+						"variables": [],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"{{solution:html}}. C'est l'égalité des produits en croix.",
+								"Par exemple $\\dfrac{2}{3} = \\dfrac{4}{6}$ et $2 \\times 6 = 3 \\times 4 = 12$."
+							]
+						}
+					},
+					{
+						"hint": "Calcule les trois rapports.",
+						"blanks": [
+							{
+								"expectedAnswer": "0"
+							}
+						],
+						"statement": "Les nombres ${{p}}$, ${{q}}$, ${{r}}$ et ${{eval:p*k}}$, ${{eval:q*k}}$, ${{eval:r*k}}$ sont proportionnels.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+						"variables": [
+							{
+								"name": "p",
+								"expression": "2..4"
+							},
+							{
+								"name": "q",
+								"expression": "5..7"
+							},
+							{
+								"name": "r",
+								"expression": "8..11"
+							},
+							{
+								"name": "k",
+								"expression": "2..5"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"{{solution:html}}. $\\dfrac{ {{eval:p*k}} }{ {{p}} } = \\dfrac{ {{eval:q*k}} }{ {{q}} } = \\dfrac{ {{eval:r*k}} }{ {{r}} } = {{k}}$ : les rapports sont égaux.",
+								"Les deux suites sont proportionnelles (dans le ratio ${{p}} : {{q}} : {{r}}$)."
+							]
+						}
+					},
+					{
+						"hint": "Essaie avec $\\dfrac{1}{2}$ en ajoutant $2$ en haut et en bas.",
+						"blanks": [
+							{
+								"expectedAnswer": "1"
+							}
+						],
+						"statement": "Si on ajoute le même nombre à $a$ et à $b$, le rapport $\\dfrac{a}{b}$ ne change pas.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+						"variables": [],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"{{solution:html}}. Ajouter ne conserve pas un rapport : $\\dfrac{1}{2} = 0{,}5$ mais $\\dfrac{1 + 2}{2 + 2} = \\dfrac{3}{4} = 0{,}75$.",
+								"C'est **multiplier** (ou diviser) les deux par le même nombre qui garde le rapport."
+							]
+						}
+					},
+					{
+						"hint": "Écris l'égalité des produits en croix.",
+						"blanks": [
+							{
+								"expectedAnswer": "1"
+							}
+						],
+						"statement": "Si $\\dfrac{ {{a}} }{ {{b}} } = \\dfrac{ {{c}} }{x}$, alors $x = \\dfrac{ {{a}} \\times {{c}} }{ {{b}} }$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "2..5"
+							},
+							{
+								"name": "b",
+								"expression": "6..9"
+							},
+							{
+								"name": "c",
+								"expression": "3..8"
+							}
+						],
+						"conditions": ["a!=c"],
+						"correction": {
+							"steps": [
+								"{{solution:html}}. Les produits en croix donnent ${{a}} \\times x = {{b}} \\times {{c}}$.",
+								"Donc $x = \\dfrac{ {{b}} \\times {{c}} }{ {{a}} }$ : on multiplie ${{b}}$ et ${{c}}$, placés en diagonale, puis on divise par ${{a}}$, le nombre en diagonale de $x$."
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {},
+						"description": "Réponse Vrai",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {},
+						"description": "Erreur : Faux",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"k": "3",
+							"p": "2",
+							"q": "5",
+							"r": "8"
+						},
+						"description": "Réponse Vrai",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"k": "3",
+							"p": "2",
+							"q": "5",
+							"r": "8"
+						},
+						"description": "Erreur : Faux",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {},
+						"description": "Réponse Faux",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {},
+						"description": "Erreur : Vrai",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "4",
+							"b": "6",
+							"c": "5"
+						},
+						"description": "Réponse Faux",
+						"variationIndex": 3
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "4",
+							"b": "6",
+							"c": "5"
+						},
+						"description": "Erreur : Vrai",
+						"variationIndex": 3
+					}
+				],
+				"description": "Vrai ou faux : produits en croix, suites proportionnelles, ajouter ne garde pas le rapport, la bonne diagonale"
+			},
+			"changements": {
+				"ajoutees": [],
+				"corrigees": [1, 2, 3, 4],
+				"specs": false,
+				"description": false,
+				"options": false
+			}
+		}
+	]
+}
