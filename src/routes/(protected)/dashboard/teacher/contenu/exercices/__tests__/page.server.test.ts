@@ -17,6 +17,16 @@ vi.mock('#lib/server/middleware/auth.ts', () => ({
 	})
 }));
 
+// Listes du panneau de filtres : lues en base, hors sujet ici.
+vi.mock('#lib/server/exercise-filter-options.ts', () => ({
+	loadExerciseFilterOptions: vi.fn().mockResolvedValue({
+		nodes: [],
+		themeGroups: [],
+		sourceTypes: [],
+		examPapers: []
+	})
+}));
+
 vi.mock('#lib/server/exercises.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/server/exercises.ts')>()),
 	getTeacherExercises: vi.fn(),
@@ -147,7 +157,7 @@ describe('action deletePreview (L198)', () => {
 	});
 });
 
-describe('load : filtre de catégorie (ADR 0058)', () => {
+describe('load : filtres de l’adresse (ADR 0058)', () => {
 	it('une ancienne adresse ?category=automatisme filtre sur « technique »', async () => {
 		vi.mocked(getTeacherExercises).mockResolvedValue({
 			data: [],
@@ -169,5 +179,31 @@ describe('load : filtre de catégorie (ADR 0058)', () => {
 			category: 'technique'
 		});
 		expect(result.filters.category).toBe('technique');
+	});
+
+	it('une valeur invalide est ignorée, jamais une erreur', async () => {
+		vi.mocked(getTeacherExercises).mockResolvedValue({
+			data: [],
+			error: null,
+			count: 0,
+			page: 1,
+			limit: 50,
+			totalPages: 0
+		} as never);
+		await (load as unknown as (e: unknown) => Promise<unknown>)({
+			locals: {
+				supabase: {},
+				safeGetSession: async () => ({ user: { id: TEACHER_ID } })
+			},
+			url: new URL(
+				'http://localhost/dashboard/teacher/contenu/exercices?level=CE7&nodes=faux&format=mcq'
+			)
+		});
+
+		expect(vi.mocked(getTeacherExercises).mock.lastCall?.[2]).toMatchObject({
+			level: null,
+			nodeIds: [],
+			format: 'mcq'
+		});
 	});
 });
