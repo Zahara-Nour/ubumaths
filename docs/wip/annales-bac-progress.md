@@ -4,11 +4,11 @@
 
 - **État** : PR 5b (filtres de la bibliothèque dans le sélecteur de fiche) mergée le 2026-12-22 (#4431).
   Migration `20261221221812` (5a) **en prod** (vérifié le 2026-12-22). Détail : § « PR 5 — Réalisé ».
-- **Prochaine action** (ordre validé par David le 2026-12-22) : (1) `deploy:prod` quand David le demande ; (2) chantier
-  à part « corrections des fiches » (clos le 2026-12-22 : `docs/archive/wip/corrections-fiches-progress.md`) ; (3) PR 6 (« Pas encore donné à [classe] »).
-- **En attente de David** : `deploy:prod`, à sa demande explicite.
+- **Prochaine action** : PR 6 (« Pas encore donné à [classe] »), phase 0 posée le 2026-12-22, **rien de codé** :
+  § « PR 6 — Pas encore donné à [classe] ». « Corrections des fiches » est clos (`docs/archive/wip/corrections-fiches-progress.md`).
+- **En attente de David** : ses réponses aux Q1 à Q4 de la PR 6 ; `deploy:prod`, à sa demande explicite.
 - **Pièges** : `categories.ts` et `themes.ts` sans import. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Zod de réponse : déclarer toute clé neuve. Corps de commit : lignes ≤ 100 caractères.
-- **Worktree** : aucun (celui de la 5b retiré au merge).
+- **Worktree** : `ubumaths-wt-annales-bac`, branche `feat/annales-bac-pas-encore-donne`.
 
 ## But
 
@@ -675,6 +675,29 @@ Worktree `ubumaths-wt-annales-bac-selecteur`, branche `feat/annales-bac-selecteu
 - Revues : `code-reviewer`, rien de bloquant ; corrigés : « page suivante » prenait les filtres en cours de saisie,
   recherche encore lancée après la fermeture. `security-auditor`, rien de bloquant, aucun accès de plus ; corrigé
   (antérieur) : un caractère nul dans l'adresse aurait donné un 500 (`filters.ts`).
+
+## PR 6 — Pas encore donné à [classe]
+
+Comportements déjà validés : § « Comportements attendus ». Points restés ouverts ci-dessous.
+
+### Phase 0 (2026-12-22) : ce que le code et la prod montrent
+
+- Prod (lecture seule) : 12 distributions de fiches, toutes à une classe et actives, sur 4 classes (17 à 75 exercices
+  par classe) ; 0 exercice donné seul ; 0 exercice publié dans un chapitre ; 14 classes sur 3 années, 8 actives.
+- Une distribution pointe une **version** de la fiche (`worksheet_assignments.worksheet_version_id`) : c'est elle qui
+  dit quels exercices ont été donnés, pas l'état actuel de la fiche.
+- Le tri irait dans `search_exercises` (un paramètre de plus, `SECURITY INVOKER`), panneau commun aux deux pages.
+
+### Questions à David
+
+- **Q1 — ce qui compte comme donné.** Proposé : fiche distribuée à la classe, exercice donné seul à la classe, **et**
+  exercice publié dans un chapitre de la classe (absent des comportements validés).
+- **Q2 — cas de la fiche.** Proposé : un brouillon de distribution ne compte pas ; une distribution programmée plus
+  tard ou terminée compte ; un exercice réservé à un groupe (déclinaison) compte.
+- **Q3 — élèves choisis.** Proposé : donné à quelques élèves seulement = pas encore donné à la classe.
+- **Q4 — classes proposées.** Proposé : les classes actives du prof, une seule à la fois ; une classe inconnue ou d'un
+  autre dans l'adresse est ignorée, et rien n'en est lu.
+- **Question d'accès** : personne ne lit rien de nouveau, si Q1 à Q4 sont validées telles quelles.
 
 ## Corrections des fiches (décision de David, 2026-12-22)
 
