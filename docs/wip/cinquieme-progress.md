@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : les 15 chapitres de 5e ont leurs séries._
+_Mis à jour le 2026-12-22 : les 15 chapitres de 5e ont leurs séries, niveau clos pour les séries._
 
-- **État** : 15 modèles `5` en prod (`draft`), 143 points reliés ; séries des 15 chapitres faites · **Prochaine
-  action** : cinq Préparations de 3e et de 4e à ouvrir par des cartes de cours de 5e (validé par David ; branche
-  `feat/preparations-cours-5e`), puis PR et merge · **En attente de David** : lancer
-  `creer-series-chapitre.ts --publier` sur `3-espace`, `3-vecteurs`, `3-fonctions-affines`, `4-translation`,
-  `4-inverse` · **Pièges** : aucun chapitre de classe lié, donc séries publiées nulle part tant qu’une classe n’est pas
-  liée · **Worktree** : `../ubumaths-wt-preparations-cours-5e`.
+- **État** : 15 modèles `5` en prod (`draft`), 143 points reliés ; séries des 15 chapitres faites ; cinq Préparations de
+  3e et de 4e complétées par six cartes de cours de 5e (en prod, #4465) · **Prochaine action** : aucune pour les
+  séries · **En attente de David** : rien · **Pièges** : aucun chapitre de classe lié, donc séries publiées nulle part
+  tant qu’une classe n’est pas liée · **Worktree** : aucun.
 
 ---
 
