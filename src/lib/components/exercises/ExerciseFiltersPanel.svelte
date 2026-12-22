@@ -5,7 +5,7 @@
 	 *
 	 * Les mêmes filtres pour la bibliothèque du prof et le sélecteur d'une fiche :
 	 * recherche (titre, source, énoncé), Notion, Thèmes, Niveau, Catégorie, Format,
-	 * Source, Correction. Ils se combinent en ET ; Thèmes : OU dans un groupe, ET
+	 * Source, Correction, « Pas encore donné à » une classe. Ils se combinent en ET ; Thèmes : OU dans un groupe, ET
 	 * entre groupes. Le panneau ne fait que remplir `value` ; `onapply` lance la
 	 * recherche, `onclear` retire tout.
 	 */
@@ -97,6 +97,11 @@
 	const centreItems = $derived([
 		{ value: ALL, label: 'Tous' },
 		...centres.map((centre) => ({ value: centre, label: centre }))
+	]);
+
+	const classItems = $derived([
+		{ value: ALL, label: 'Peu importe' },
+		...options.classes.map((c) => ({ value: c.id, label: c.name }))
 	]);
 
 	const hasRealLevel = $derived(value.level !== null && value.level !== NONE);
@@ -250,6 +255,19 @@
 				triggerAriaLabel="Correction : {labelOf(correctionItems, value.correction ?? ALL)}"
 			/>
 		</div>
+
+		{#if options.classes.length > 0}
+			<div class="space-y-2">
+				<Label>Pas encore donné à</Label>
+				<MySelect
+					type="single"
+					value={value.notGivenTo ?? ALL}
+					items={classItems}
+					onValueChange={(next) => (value.notGivenTo = next === ALL ? null : next)}
+					triggerAriaLabel="Pas encore donné à : {labelOf(classItems, value.notGivenTo ?? ALL)}"
+				/>
+			</div>
+		{/if}
 	</div>
 
 	<div class="space-y-2">

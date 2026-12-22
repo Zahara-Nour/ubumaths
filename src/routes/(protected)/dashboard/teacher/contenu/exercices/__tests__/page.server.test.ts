@@ -23,7 +23,8 @@ vi.mock('#lib/server/exercise-filter-options.ts', () => ({
 		nodes: [],
 		themeGroups: [],
 		sourceTypes: [],
-		examPapers: []
+		examPapers: [],
+		classes: [{ id: '30000000-0000-4000-8000-000000000001', name: '1re A' }]
 	})
 }));
 

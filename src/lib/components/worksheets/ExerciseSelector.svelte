@@ -66,6 +66,7 @@
 		EMPTY_EXERCISE_FILTERS,
 		hasActiveExerciseFilters,
 		parseExerciseFilters,
+		withKnownClass,
 		writeExerciseFilters,
 		type ExerciseFilterOptions,
 		type ExerciseFilterState
@@ -139,7 +140,7 @@
 	 */
 	function filtersFromAddress(): ExerciseFilterState {
 		const parsed = parseExerciseFilters(new URL(window.location.href).searchParams);
-		return { ...parsed, tags: [], unranked: false };
+		return withKnownClass({ ...parsed, tags: [], unranked: false }, filterOptions.classes);
 	}
 
 	/** Écrit les filtres dans l'adresse ; ses autres paramètres (`version`…) restent. */
