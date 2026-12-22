@@ -25,7 +25,7 @@
 				}
 			],
 			"correction": {
-				"steps": ["{{solution:html}}La symétrie centrale conserve les longueurs."]
+				"steps": ["{{solution:html}}. La symétrie centrale conserve les longueurs."]
 			},
 			"hint": "Un demi-tour change-t-il la longueur d'un segment ?"
 		},
@@ -40,7 +40,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le symétrique d'une droite par rapport à un point est une droite **parallèle**."
+					"{{solution:html}}. Le symétrique d'une droite par rapport à un point est une droite **parallèle**."
 				]
 			},
 			"hint": "Après un demi-tour, la droite a-t-elle tourné d'un quart de tour ?"
@@ -61,7 +61,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La symétrie centrale conserve les longueurs : le cercle image a le même rayon, ${{r}}$ cm."
+					"{{solution:html}}. La symétrie centrale conserve les longueurs : le cercle image a le même rayon, ${{r}}$ cm."
 				]
 			},
 			"hint": "Le demi-tour agrandit-il la figure ?"
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un angle et son symétrique par rapport à un point ont la même mesure."
+					"{{solution:html}}. Un angle et son symétrique par rapport à un point ont la même mesure."
 				]
 			},
 			"hint": "Un demi-tour ouvre-t-il ou ferme-t-il un angle ?"

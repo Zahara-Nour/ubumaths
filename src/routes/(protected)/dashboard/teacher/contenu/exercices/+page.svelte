@@ -2,8 +2,6 @@
 	import { lore } from '#lib/config/lore.ts';
 	import { SvelteSet } from 'svelte/reactivity';
 	import { Button } from '#lib/components/ui/button/index.ts';
-	import { Input } from '#lib/components/ui/input/index.ts';
-	import { Label } from '#lib/components/ui/label/index.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import * as Table from '#lib/components/ui/table/index.ts';
 	import * as Tooltip from '#lib/components/ui/tooltip/index.ts';
@@ -15,19 +13,20 @@
 	import ImportDialog from '#lib/components/exercises/ImportDialog.svelte';
 	import ExerciseDisplay from '#lib/components/exercises/ExerciseDisplay.svelte';
 	import ConfirmDialog from '#lib/components/ui/confirm-dialog/ConfirmDialog.svelte';
-	import GradeBadgeSelector from '#lib/components/GradeBadgeSelector.svelte';
-	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
-	import MySelect from '#lib/components/MySelect.svelte';
-	import { Send, Pencil, Trash2, Loader2, ArrowUp, ArrowDown, Eye, Globe } from '@lucide/svelte';
-	import type { Exercise, ExerciseCategory } from '#lib/exercises/types.ts';
+	import ExerciseFiltersPanel from '#lib/components/exercises/ExerciseFiltersPanel.svelte';
 	import {
-		EXERCISE_CATEGORIES,
-		exerciseCategoryLabel,
-		exerciseFormatLabel
-	} from '#lib/exercises/types.ts';
+		EMPTY_EXERCISE_FILTERS,
+		hasActiveExerciseFilters,
+		writeExerciseFilters,
+		type ExerciseFilterState
+	} from '#lib/exercises/filters.ts';
+	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
+	import { Send, Pencil, Trash2, Loader2, ArrowUp, ArrowDown, Eye, Globe } from '@lucide/svelte';
+	import type { Exercise } from '#lib/exercises/types.ts';
+	import { exerciseCategoryLabel, exerciseFormatLabel } from '#lib/exercises/types.ts';
 	import type { PageData } from './$types';
-	import type { GradeCode } from '#lib/types/grades.ts';
 	import { formatGradeShort, getMinGradeOrder } from '#lib/utils/grades.ts';
+	import { displayedGrades } from '#lib/exercises/level.ts';
 
 	let { data }: { data: PageData } = $props();
 
@@ -50,15 +49,10 @@
 	let sortOrder = $state<'asc' | 'desc'>(initialData.sortOrder || 'desc');
 	let isLoading = $state(false);
 
-	const CATEGORY_FILTER_ITEMS = [{ value: 'all', label: 'Toutes' }, ...EXERCISE_CATEGORIES];
-
-	// Filter state
-	let searchQuery = $state(initialData.filters.search);
-	let selectedCategory = $state<ExerciseCategory | ''>(
-		(initialData.filters.category as ExerciseCategory) || ''
-	);
-	let selectedGradeLevels = $state<GradeCode[]>((initialData.filters.grades || []) as GradeCode[]);
-	let unrankedOnly = $state(initialData.filters.unranked);
+	// Filtres (ADR 0058 point 9) : lus de l'adresse par le serveur, réécrits dans l'adresse.
+	let filters = $state<ExerciseFilterState>(structuredClone(initialData.filters));
+	/** Filtres de la liste affichée (pas ceux en cours de saisie) : message « aucun résultat ». */
+	let appliedFilters = $state<ExerciseFilterState>(structuredClone(initialData.filters));
 
 	// Delete confirmation
 	let deletingId = $state<string | null>(null);
@@ -172,10 +166,7 @@
 	function buildParams(page = 1): URLSearchParams {
 		const params = new URLSearchParams();
 
-		if (searchQuery) params.set('search', searchQuery);
-		if (selectedCategory) params.set('category', selectedCategory);
-		if (selectedGradeLevels.length > 0) params.set('grades', selectedGradeLevels.join(','));
-		if (unrankedOnly) params.set('non_rangees', '1');
+		writeExerciseFilters(params, filters);
 		// grades sorting is client-side only, don't send to API
 		if (sortBy !== 'updated_at' && sortBy !== 'grades') params.set('sortBy', sortBy);
 		if (sortBy === 'grades') params.set('sortBy', 'grades'); // For URL persistence
@@ -200,8 +191,8 @@
 	 */
 	function sortByGradeLevels(exerciseList: typeof exercises): typeof exercises {
 		return [...exerciseList].sort((a, b) => {
-			const orderA = getMinGradeOrder(a.grades as GradeCode[] | null);
-			const orderB = getMinGradeOrder(b.grades as GradeCode[] | null);
+			const orderA = getMinGradeOrder(displayedGrades(a.level, a.grades));
+			const orderB = getMinGradeOrder(displayedGrades(b.level, b.grades));
 			return sortOrder === 'asc' ? orderA - orderB : orderB - orderA;
 		});
 	}
@@ -213,6 +204,7 @@
 		isLoading = true;
 
 		const params = buildParams(page);
+		const requested = $state.snapshot(filters);
 		// Don't send grades sort to API
 		if (sortBy === 'grades') {
 			params.delete('sortBy');
@@ -231,6 +223,7 @@
 				exercises = result.exercises;
 			}
 			pagination = result.pagination;
+			appliedFilters = requested;
 		} catch (err) {
 			console.error('Error fetching exercises:', err);
 			toaster.error(`Erreur lors du chargement des ${lore.learning.exercise}s`);
@@ -250,10 +243,7 @@
 	 * Clear all filters
 	 */
 	function clearFilters() {
-		searchQuery = '';
-		selectedCategory = '';
-		selectedGradeLevels = [];
-		unrankedOnly = false;
+		filters = structuredClone(EMPTY_EXERCISE_FILTERS);
 		fetchExercises(1);
 	}
 
@@ -319,60 +309,13 @@
 			<Card.Title>Filtres</Card.Title>
 		</Card.Header>
 		<Card.Content>
-			<form
-				onsubmit={(e) => {
-					e.preventDefault();
-					applyFilters();
-				}}
-				class="grid gap-4 md:grid-cols-4"
-			>
-				<!-- Search -->
-				<div class="space-y-2">
-					<Label for="search">Recherche</Label>
-					<Input
-						id="search"
-						type="text"
-						placeholder="Titre ou source..."
-						bind:value={searchQuery}
-					/>
-				</div>
-
-				<!-- Category -->
-				<div class="space-y-2">
-					<Label>Catégorie</Label>
-					<MySelect
-						type="single"
-						value={selectedCategory || 'all'}
-						items={CATEGORY_FILTER_ITEMS}
-						onValueChange={(value) =>
-							(selectedCategory =
-								EXERCISE_CATEGORIES.find((cat) => cat.value === value)?.value ?? '')}
-						triggerAriaLabel="Catégorie : {CATEGORY_FILTER_ITEMS.find(
-							(item) => item.value === (selectedCategory || 'all')
-						)?.label}"
-					/>
-				</div>
-
-				<!-- Grade Level -->
-				<div class="space-y-2">
-					<Label>Niveau</Label>
-					<GradeBadgeSelector bind:value={selectedGradeLevels} placeholder="Tous niveaux" />
-				</div>
-
-				<!-- Non rangées (D41) -->
-				<div class="flex items-end pb-2 md:col-span-4">
-					<MyCheckbox
-						bind:checked={unrankedOnly}
-						label="Seulement les {lore.learning.exercise}s rangées sur aucune notion"
-					/>
-				</div>
-
-				<!-- Actions -->
-				<div class="flex items-end gap-2">
-					<Button type="submit" class="flex-1">{lore.actions.filter}</Button>
-					<Button type="button" variant="outline" onclick={clearFilters}>Effacer</Button>
-				</div>
-			</form>
+			<ExerciseFiltersPanel
+				bind:value={filters}
+				options={data.filterOptions}
+				onapply={applyFilters}
+				onclear={clearFilters}
+				showUnranked
+			/>
 		</Card.Content>
 	</Card.Root>
 
@@ -469,12 +412,20 @@
 					{#if exercises.length === 0}
 						<Table.Row>
 							<Table.Cell colspan={7} class="py-8 text-center text-muted-foreground">
-								Aucune {lore.learning.exercise} trouvée. Créez votre première {lore.learning
-									.exercise} !
+								{#if hasActiveExerciseFilters(appliedFilters) || appliedFilters.search.trim()}
+									<p>Aucune {lore.learning.exercise} ne correspond à ces filtres.</p>
+									<Button variant="outline" class="mt-3" onclick={clearFilters}>
+										Retirer les filtres
+									</Button>
+								{:else}
+									Aucune {lore.learning.exercise} trouvée. Créez votre première {lore.learning
+										.exercise} !
+								{/if}
 							</Table.Cell>
 						</Table.Row>
 					{:else}
 						{#each exercises as exercise (exercise.id)}
+							{@const shownGrades = displayedGrades(exercise.level, exercise.grades)}
 							<Table.Row>
 								<Table.Cell>
 									<MyCheckbox
@@ -517,15 +468,13 @@
 								</Table.Cell>
 								<Table.Cell>
 									<div class="flex flex-wrap gap-1">
-										{#if exercise.grades && exercise.grades.length > 0}
-											{#each exercise.grades.slice(0, 3) as grade (grade)}
-												<Badge variant="secondary" class="text-xs"
-													>{formatGradeShort(grade as GradeCode)}</Badge
-												>
+										{#if shownGrades.length > 0}
+											{#each shownGrades.slice(0, 3) as grade (grade)}
+												<Badge variant="secondary" class="text-xs">{formatGradeShort(grade)}</Badge>
 											{/each}
-											{#if exercise.grades.length > 3}
+											{#if shownGrades.length > 3}
 												<Badge variant="secondary" class="text-xs">
-													+{exercise.grades.length - 3}
+													+{shownGrades.length - 3}
 												</Badge>
 											{/if}
 										{:else}

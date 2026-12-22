@@ -747,7 +747,12 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	'student_has_exercise_access(p_exercise_id uuid)': {
 		categorie: 'predicat-rls',
 		justification:
-			'fiche : délègue à student_has_worksheet_line_access (ligne de la version et de la déclinaison de son affectation, ADR 0050) ; hors fiche : assignation active à auth.uid() ou à sa classe (membre actif)'
+			'fiche : délègue à student_has_worksheet_line_access (ligne de la version et de la déclinaison de son affectation, ADR 0050) ; hors fiche : délègue à student_has_direct_exercise_access'
+	},
+	'student_has_direct_exercise_access(p_exercise_id uuid)': {
+		categorie: 'predicat-rls',
+		justification:
+			'hors fiche seulement : assignation active posée par l’auteur, à auth.uid() ou à sa classe (membre actif) ; ouvre exercise_versions, correction comprise'
 	},
 	'student_has_worksheet_access(p_worksheet_id uuid)': {
 		categorie: 'predicat-rls',
@@ -1001,6 +1006,10 @@ export const DECLENCHEURS_DEFINER_VERIFIES: Record<string, DeclencheurDefinerVer
 	'worksheet_exercises_composition_guard()': {
 		justification:
 			'déclencheur : refuse l’ajout, le retrait et le déplacement d’un exercice d’une version prête hors brouillon (ADR 0050, VF012), cascades permises ; DEFINER pour que la RLS ne fasse pas passer un parent caché pour supprimé ; ne rend rien, ne lit rien pour l’appelant'
+	},
+	'exam_papers_rewrite_sources()': {
+		justification:
+			'déclencheur AFTER UPDATE de exam_papers : réécrit `exercises.source` des exercices du sujet corrigé, et seulement eux, d’après la ligne du sujet (ADR 0058, PR 3) ; DEFINER car l’admin n’écrit pas les exercices du prof ; ne lit rien pour l’appelant ; garde d’appelant admin'
 	},
 	'worksheet_assignment_history_write()': {
 		justification:

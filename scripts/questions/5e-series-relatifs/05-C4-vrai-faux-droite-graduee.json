@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$-{{b}}$ est plus loin de $0$, vers la gauche, que $-{{a}}$.",
+					"{{solution:html}}. $-{{b}}$ est plus loin de $0$, vers la gauche, que $-{{a}}$.",
 					"$-{{a}}$ est donc à droite de $-{{b}}$."
 				]
 			},
@@ -57,7 +57,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$-{{a}}{,}5$ est à ${{a}}{,}5$ unités de $0$, vers la gauche.",
+					"{{solution:html}}. $-{{a}}{,}5$ est à ${{a}}{,}5$ unités de $0$, vers la gauche.",
 					"On dépasse $-{{a}}$ d'une demi-unité : on est entre $-{{a}}$ et $-{{eval:a+1}}$."
 				]
 			},
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$-1{,}5$ est à $1{,}5$ unité de $0$, $-1$ à $1$ unité.",
+					"{{solution:html}}. $-1{,}5$ est à $1{,}5$ unité de $0$, $-1$ à $1$ unité.",
 					"C'est donc $-1$ qui est le plus près de $0$."
 				]
 			},
@@ -96,7 +96,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$-{{a}}$ et ${{a}}$ sont opposés : ils ont la même distance à zéro, ${{a}}$.",
+					"{{solution:html}}. $-{{a}}$ et ${{a}}$ sont opposés : ils ont la même distance à zéro, ${{a}}$.",
 					"$A$ et $B$ sont de part et d'autre de l'origine, à ${{a}}$ unités chacun."
 				]
 			},

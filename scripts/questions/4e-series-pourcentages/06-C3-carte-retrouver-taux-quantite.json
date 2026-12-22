@@ -1,0 +1,34 @@
+{
+	"id": "2f3fb55e-e207-4364-b1d6-3b97642dab2b",
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "4-056"
+	},
+	"title": "Cours : retrouver un taux ou une quantité de départ",
+	"description": "Carte de cours : taux = part ÷ total ; t % valent v, donc le nombre est v ÷ t × 100",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment trouver quel pourcentage d'un total représente une part ? Comment retrouver un nombre dont on connaît $t~\\%$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Le taux** : on divise la part par le total, puis on écrit le quotient en pourcentage. $18$ sur $72$ : $18 \\div 72 = 0{,}25$, soit $25~\\%$.",
+					"**La quantité de départ** : si $t~\\%$ d'un nombre valent $v$, alors $1~\\%$ vaut $v \\div t$ et le nombre vaut $v \\div t \\times 100$.",
+					"Par exemple, si $30~\\%$ d'un nombre valent $12$, alors $1~\\%$ vaut $12 \\div 30 = 0{,}4$ et ce nombre est $40$.",
+					"On peut aussi compléter une égalité : $30 = \\dfrac{3}{100} \\times 1\\,000$, donc $30$ est égal à $3~\\%$ de $1\\,000$."
+				]
+			},
+			"hint": "Que cherches-tu : le taux, ou le nombre entier (les $100~\\%$) ?"
+		}
+	],
+	"testSpecs": []
+}

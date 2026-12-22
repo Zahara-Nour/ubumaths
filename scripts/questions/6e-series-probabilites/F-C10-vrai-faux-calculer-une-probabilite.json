@@ -25,7 +25,7 @@
 				}
 			],
 			"correction": {
-				"steps": ["{{solution:html}}$a$ chances sur $b$ donnent la probabilité $\\dfrac{a}{b}$."]
+				"steps": ["{{solution:html}}. $a$ chances sur $b$ donnent la probabilité $\\dfrac{a}{b}$."]
 			},
 			"hint": "Comment s'écrit « $3$ sur $4$ » ?"
 		},
@@ -40,7 +40,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un dé truqué favorise certaines faces : elles n'ont pas toutes autant de chances.",
+					"{{solution:html}}. Un dé truqué favorise certaines faces : elles n'ont pas toutes autant de chances.",
 					"On ne peut pas dire $\\dfrac{1}{6}$ pour chaque face."
 				]
 			},
@@ -57,7 +57,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une grande part a plus de chances qu'une petite : les issues n'ont pas autant de chances."
+					"{{solution:html}}. Une grande part a plus de chances qu'une petite : les issues n'ont pas autant de chances."
 				]
 			},
 			"hint": "Une grande part et une petite ont-elles la même chance ?"
@@ -72,7 +72,7 @@
 				}
 			],
 			"correction": {
-				"steps": ["{{solution:html}}$\\dfrac{2}{5} = \\dfrac{40}{100} = 40~\\%$."]
+				"steps": ["{{solution:html}}. $\\dfrac{2}{5} = \\dfrac{40}{100} = 40~\\%$."]
 			},
 			"hint": "Écris $\\dfrac{2}{5}$ avec le dénominateur $100$."
 		}

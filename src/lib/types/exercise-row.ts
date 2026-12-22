@@ -34,6 +34,9 @@ export interface ExerciseRow {
 	slug: string | null;
 	title: string | null;
 	source: string | null;
+	/** Absents des lectures qui ne les demandent pas (ADR 0058, sujet d'examen). */
+	exam_paper_id?: string | null;
+	exam_exercise_number?: number | null;
 	topic: string | null;
 	category: string;
 	/** Absent des lectures qui ne le demandent pas : lu `classic`. */
@@ -41,6 +44,8 @@ export interface ExerciseRow {
 	distribution_mode: string;
 	is_public: boolean;
 	grades: string[] | null;
+	/** Absent des lectures qui ne le demandent pas : lu vide (ADR 0058). */
+	extra_grades?: string[] | null;
 	generic_functions: string[] | null;
 	variables: Json;
 	variations: Json | null;
@@ -80,6 +85,8 @@ export function toExercise(row: ExerciseRow, tags: string[] = []): Exercise {
 		slug: row.slug ?? undefined,
 		title: row.title ?? undefined,
 		source: row.source ?? undefined,
+		exam_paper_id: row.exam_paper_id ?? null,
+		exam_exercise_number: row.exam_exercise_number ?? null,
 		topic: row.topic ?? undefined,
 		category: asExerciseCategory(row.category),
 		format: asExerciseFormat(row.format),
@@ -89,6 +96,7 @@ export function toExercise(row: ExerciseRow, tags: string[] = []): Exercise {
 		// A grade the application does not know is dropped rather than smuggled
 		// into `GradeCode[]`.
 		grades: (row.grades ?? []).filter(isGradeCode) as GradeCode[],
+		extra_grades: (row.extra_grades ?? []).filter(isGradeCode),
 		generic_functions: row.generic_functions ?? undefined,
 		variables: asArray<Variable>(row.variables),
 		variations: asArray<ExerciseVariation>(row.variations),

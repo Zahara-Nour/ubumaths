@@ -345,6 +345,9 @@ fin), et la [démonstration](#démonstration-sans-élèves) sonne pareil, sans c
   l'entrée en furie puis de temps en temps), sablier qui pulse et temps en rouge sur les 15
   dernières secondes (`.cz-urgent`), Czar qui bascule (`.cz-fall`) et 28 flocons dorés
   (`.cz-gold-flake`) à la victoire. Rien de tout ça si le système demande moins d'animations.
+- **Cadre du Czar à la fin** (`CzarEnd`) : il porte les proportions du dessin (`aspect-[210/310]`).
+  Sans elles, Safari lui donne une largeur nulle et le Czar déborde sur les boutons, qui ne
+  répondent plus (écart E120).
 
 ## Démonstration sans élèves
 

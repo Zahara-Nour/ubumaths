@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$4\\times{{c}}={{eval:4*c}}$ est le **périmètre** du carré, en $\\unit{cm}$.",
+					"{{solution:html}}. $4\\times{{c}}={{eval:4*c}}$ est le **périmètre** du carré, en $\\unit{cm}$.",
 					"Son aire est ${{c}}\\times{{c}}=\\textcolor{{{color:primary.0}}}{{{eval:c*c}}~\\unit{cm^2}}$."
 				]
 			},
@@ -48,7 +48,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une aire s'exprime dans une **unité d'aire** : $6\\times4=24$, l'aire est $\\textcolor{{{color:primary.0}}}{24~\\unit{cm^2}}$.",
+					"{{solution:html}}. Une aire s'exprime dans une **unité d'aire** : $6\\times4=24$, l'aire est $\\textcolor{{{color:primary.0}}}{24~\\unit{cm^2}}$.",
 					"Le $\\unit{cm}$ est une unité de longueur, celle du périmètre."
 				]
 			},
@@ -65,7 +65,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\mathcal{A}=L\\times\\ell$ : avec une longueur deux fois plus grande, l'aire est $2\\times L\\times\\ell$, elle $\\textcolor{{{color:primary.0}}}{\\text{double}}$.",
+					"{{solution:html}}. $\\mathcal{A}=L\\times\\ell$ : avec une longueur deux fois plus grande, l'aire est $2\\times L\\times\\ell$, elle $\\textcolor{{{color:primary.0}}}{\\text{double}}$.",
 					"Par exemple, $3\\times2=6$ et $6\\times2=12$."
 				]
 			},

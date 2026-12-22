@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le sens de variation se lit sur $m=-3<0$ : $f$ est $\\textcolor{{{color:primary.0}}}{\\text{décroissante}}$.",
+					"{{solution:html}}. Le sens de variation se lit sur $m=-3<0$ : $f$ est $\\textcolor{{{color:primary.0}}}{\\text{décroissante}}$.",
 					"$5$ est l'ordonnée à l'origine : il ne dit rien du sens."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$2x-6=0$ pour $x=3$, et $m=2>0$ : $f(x)$ est $\\textcolor{{{color:primary.0}}}{\\text{négative à gauche}}$ de $3$, positive à droite."
+					"{{solution:html}}. $2x-6=0$ pour $x=3$, et $m=2>0$ : $f(x)$ est $\\textcolor{{{color:primary.0}}}{\\text{négative à gauche}}$ de $3$, positive à droite."
 				]
 			},
 			"hint": "Le sens de variation dépend du signe de m seulement ; le signe de f(x) dépend de x."
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Cela dépend aussi de $p$ : $f(x)=-x-2$ est décroissante et s'annule en $x=\\textcolor{{{color:primary.0}}}{-2}$, à gauche de l'origine."
+					"{{solution:html}}. Cela dépend aussi de $p$ : $f(x)=-x-2$ est décroissante et s'annule en $x=\\textcolor{{{color:primary.0}}}{-2}$, à gauche de l'origine."
 				]
 			},
 			"hint": "Le sens de variation dépend du signe de m seulement ; le signe de f(x) dépend de x."
@@ -75,7 +75,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$f(x)=-x+4$ : $m=\\textcolor{{{color:primary.0}}}{-1}<0$, $f$ est décroissante."
+					"{{solution:html}}. $f(x)=-x+4$ : $m=\\textcolor{{{color:primary.0}}}{-1}<0$, $f$ est décroissante."
 				]
 			},
 			"hint": "Le sens de variation dépend du signe de m seulement ; le signe de f(x) dépend de x."
@@ -91,7 +91,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Croissante ne veut pas dire positive : $f(x)=x-3$ est croissante, mais $\\textcolor{{{color:primary.0}}}{f(0)=-3<0}$."
+					"{{solution:html}}. Croissante ne veut pas dire positive : $f(x)=x-3$ est croissante, mais $\\textcolor{{{color:primary.0}}}{f(0)=-3<0}$."
 				]
 			},
 			"hint": "Le sens de variation dépend du signe de m seulement ; le signe de f(x) dépend de x."

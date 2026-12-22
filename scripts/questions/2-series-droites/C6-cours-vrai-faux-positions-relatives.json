@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Même pente, $\\textcolor{{{color:primary.0}}}{3}$, et ordonnées à l'origine différentes : parallèles (non confondues)."
+					"{{solution:html}}. Même pente, $\\textcolor{{{color:primary.0}}}{3}$, et ordonnées à l'origine différentes : parallèles (non confondues)."
 				]
 			},
 			"hint": "Pour deux équations réduites, compare d'abord les pentes."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les pentes $2$ et $-2$ sont $\\textcolor{{{color:primary.0}}}{\\text{différentes}}$ : les droites sont sécantes, ici au point $(0\\,;5)$."
+					"{{solution:html}}. Les pentes $2$ et $-2$ sont $\\textcolor{{{color:primary.0}}}{\\text{différentes}}$ : les droites sont sécantes, ici au point $(0\\,;5)$."
 				]
 			},
 			"hint": "Pour deux équations réduites, compare d'abord les pentes."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Elles passent par le même point $(0\\,;p)$ ; si leurs pentes sont différentes, elles sont $\\textcolor{{{color:primary.0}}}{\\text{sécantes}}$ en ce point."
+					"{{solution:html}}. Elles passent par le même point $(0\\,;p)$ ; si leurs pentes sont différentes, elles sont $\\textcolor{{{color:primary.0}}}{\\text{sécantes}}$ en ce point."
 				]
 			},
 			"hint": "Pour deux équations réduites, compare d'abord les pentes."
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Vecteurs directeurs $\\begin{pmatrix}1\\\\2\\end{pmatrix}$ et $\\begin{pmatrix}2\\\\4\\end{pmatrix}$ : $1\\times 4-2\\times 2=0$, ils sont $\\textcolor{{{color:primary.0}}}{\\text{colinéaires}}$.",
+					"{{solution:html}}. Vecteurs directeurs $\\begin{pmatrix}1\\\\2\\end{pmatrix}$ et $\\begin{pmatrix}2\\\\4\\end{pmatrix}$ : $1\\times 4-2\\times 2=0$, ils sont $\\textcolor{{{color:primary.0}}}{\\text{colinéaires}}$.",
 					"Les droites sont parallèles, et pas confondues ($2\\times(2x-y+1)=4x-2y+2$, pas $+7$)."
 				]
 			},
@@ -91,7 +91,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Au point d'intersection, les deux ordonnées sont égales : $\\textcolor{{{color:primary.0}}}{x+1=2x}$, d'où $x=1$, puis $y=2$."
+					"{{solution:html}}. Au point d'intersection, les deux ordonnées sont égales : $\\textcolor{{{color:primary.0}}}{x+1=2x}$, d'où $x=1$, puis $y=2$."
 				]
 			},
 			"hint": "Pour deux équations réduites, compare d'abord les pentes."

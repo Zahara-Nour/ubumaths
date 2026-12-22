@@ -1,0 +1,125 @@
+# Chantier `runners-satures` — journal
+
+## Reprendre ici
+
+_Mis à jour le 2026-12-22, après les décisions de David (PR 3 en cours)._
+
+- **État** : PR 1 (#4446) et PR 2 (#4452) mergées : CodeQL une fois par nuit, shards de tests équilibrés, corpus de la liste blanche découpé en 4 fichiers. PR 3 (tests ciblés sur les PR) ouverte en chantier, phase 0 écrite (§ PR 3).
+- **Prochaine action** : PR 3 : mesurer les tests client liés, faire valider les comportements de la phase 0 par David, puis tests d'abord. Le 2026-12-23, vérifier que le CodeQL de 03:47 UTC a abouti (`gh run list --workflow codeql.yml`).
+- **En attente de David** : validation des comportements de la phase 0 de la PR 3 (il a répondu « B » à la question de la suite entière, pas encore aux comportements).
+- **Pièges en cours** : un shard ne finit jamais avant son fichier de test le plus long (un fichier = un processus) ; la durée d'un même fichier varie du simple au double selon le runner, une seule CI ne prouve rien ; `vitest list` ignore `--shard` (voir un découpage : `vitest run --shard=i/n <dossier> -t zzz --reporter=json`) ; `FICHIERS_LOURDS` est relevée à la main dans les logs de la CI ; `main` ne lance déjà que typecheck et build depuis le 2026-11-01 (ne pas y remettre la suite entière à chaque merge).
+- **Worktree / branche** : `../ubumaths-wt-runners-satures`, branche `ci/tests-cibles`.
+
+## La demande (David, 2026-12-22)
+
+« Quand je veux faire un déploiement ça prend encore beaucoup trop de temps », puis : « je travaille avec plusieurs worktrees qui font leur propre CI, ce qui je crois sature les runners ».
+
+## Mesures (2026-12-22)
+
+34 mises en prod depuis le 08/12 (`~/.local/state/durees/mises-en-prod.csv`) :
+
+| Étape                                 | Durée                                          |
+| ------------------------------------- | ---------------------------------------------- |
+| Contrôles du début (`--essai`)        | 12 s                                           |
+| CI de la version                      | médiane 647 s (526 à 1724) ; référence : 420 s |
+| Vercel                                | médiane 214 s (192 s réels sur la v0.168.0)    |
+| Relectures toutes les 30 s (v0.168.0) | ~45 s                                          |
+
+CI de la v0.168.0 (653 s), jobs les plus longs : tests client 1/2 644 s, tests serveur 4/4 577 s, tests client 2/2 553 s, Type Check 531 s (svelte-check 456 s). Les autres finissent avant 385 s.
+
+Tests serveur de la v0.168.0, durée de vitest : shard 1 309 s, shard 2 288 s, shard 3 300 s, **shard 4 488 s** (`recalcul-equivalence` 123 s, trois `answer-complexity-corpus` à 90 s, `lots-ci` 55 s).
+
+Runners, 2 807 jobs du 20 au 22/12 : 21 % ont attendu plus d'une minute, 5 % plus de cinq ; jusqu'à 30 jobs en même temps. Minutes de runner : CI des PR 60 % (tests serveur 3 329 min, client 2 123), CodeQL 15 %, intégration sur PR 12 % (71 PR sur 97 la déclenchent), CI de main 12 %. CodeQL : 82 jobs sur 95 coupés par le délai de 20 min.
+
+Vercel (v0.168.0, 2 cœurs) : clone 19 s, build serveur 51 s, build client 55 s, fonction 32 s, déploiement 11 s.
+
+## Axes (du plus rentable au moins rentable)
+
+1. CodeQL hors des merges → **PR 1**.
+2. Vercel construit pendant la CI de la version (−3 min) : pousser `production` après le tag, les Deployment Checks retiennent la bascule. Non vérifié : CI rouge puis relancée, `vercel-ignore-build.sh`. **Décision de David.**
+3. Tests ciblés sur les PR, suite entière sur la version et la nuit. **Décision de David.**
+4. Filtre `paths` des tests d'intégration sur PR : à examiner.
+5. Shards serveur équilibrés → **PR 1**. (`student-answer-safety.render.test.ts`, rouge sur les v0.161.0 et v0.163.0, était déjà découpé en 12 paquets : rien à faire.)
+6. Type Check : tsgo en CI (revient sur une décision figée) ou sauté sur le commit de version. **Décision de David.**
+7. Tests client en 4 shards : seulement une fois la saturation levée.
+8. `deploy:prod` : relire toutes les 10 s, ne plus attendre le job « CI Summary ».
+
+## PR 1 (2026-12-22)
+
+- `.github/workflows/codeql.yml` : chaque nuit à 03:47 UTC et à la main, délai 60 min ; plus de push.
+- `scripts/lib/shards-equilibres.ts` + `vite.config.ts` (`test.sequence.sequencer`) : fichiers lourds répartis au shard le moins chargé, les autres par empreinte du chemin comme avant. Vérifié par quatre lancements `--shard=i/4` sur `scripts/__tests__` : 88 fichiers, aucun en double, les trois lourds dans trois shards différents.
+- Doc : `docs/pratiques/environnement-de-dev.md`.
+
+## Shards serveur après la PR 1 (CI de #4446)
+
+Durée de vitest : shard 1 466 s, shard 2 377 s, shard 3 369 s, shard 4 475 s. Pas de gain : `student-answer-safety.render.test.ts` a pris 320 s à lui seul dans le shard 1 (182 s sur la v0.168.0), et ce runner était plus lent dans l'ensemble (somme des tests 1 963 s contre 1 630 s). Type Check : 362 s.
+
+## PR 2 (2026-12-22)
+
+- Le test du corpus de la liste blanche sort de `student-answer-safety.render.test.ts` : corps commun `student-answer-safety-corpus.ts`, quatre fichiers `student-answer-safety.corpus-part<N>.test.ts` de 3 paquets chacun (les 12 paquets d'avant, même partage des modèles). En local : 7 fichiers, 164 tests verts, 78 s.
+- `FICHIERS_LOURDS` remise à jour avec les deux relevés.
+
+## Shards serveur après la PR 2 (CI de #4452)
+
+| Shard | Durée de vitest | Fichiers de 12 s et plus | Le reste |
+| ----- | --------------- | ------------------------ | -------- |
+| 1     | 393 s           | 276 s                    | 146 s    |
+| 2     | 337 s           | 315 s                    | 113 s    |
+| 3     | 313 s           | 261 s                    | 102 s    |
+| 4     | 518 s           | 443 s                    | 203 s    |
+
+Plus aucun fichier au-dessus de 132 s (`periodique-non-borne`). Le shard 4 est tombé sur un runner environ 1,5 fois plus lent : les mêmes morceaux de corpus y prennent 87 à 91 s contre 53 à 62 s ailleurs, et ses petits fichiers 203 s contre 102 à 146 s. À contenu égal il aurait fini vers 350 s. Jobs les plus longs de cette CI : tests client 1/2 (10 min 04), tests serveur 4/4 (9 min 22), tests client 2/2 (7 min 51), Type Check (7 min 04).
+
+## Tests liés aux fichiers d'une PR (mesure pour la question des tests ciblés)
+
+`vitest related <fichiers de code de la PR> --project server`, sur les 13 dernières PR mergées au 2026-12-22 (3 109 fichiers de test serveur en tout) :
+
+| PR    | Fichiers de code | Tests serveur liés |
+| ----- | ---------------- | ------------------ |
+| #4443 | 7                | 9                  |
+| #4442 | 9                | 10                 |
+| #4441 | 1                | 0                  |
+| #4440 | 4                | 4                  |
+| #4439 | 28               | 164                |
+| #4438 | 4                | 1                  |
+| #4437 | 1                | 3                  |
+| #4436 | 12               | 3                  |
+| #4435 | 1                | 0                  |
+| #4431 | 13               | 83                 |
+| #4434 | 1                | 0                  |
+| #4433 | 23               | 419                |
+| #4432 | 1                | 0                  |
+
+Au plus 13 % de la suite (#4433), le plus souvent moins de 1 %. Non mesuré : les fichiers lus sans import (JSON de `scripts/questions`, `data/`), que `vitest related` ne suit pas ; les tests client.
+
+## Décisions de David (2026-12-22)
+
+Aux trois recommandations, David a répondu « je te suis » :
+
+1. **Tests ciblés sur les PR : oui, en premier.**
+2. **Vercel pendant la CI de la version : oui, après un essai** des deux points non vérifiés (CI rouge puis relancée, `vercel-ignore-build.sh`) ; amende l'ADR 0021.
+3. **Type Check : sauté sur le commit de version** (pas tsgo), en dernier, avec les tests client en 4 shards ; à condition que le commit de version ne change que le numéro de version (à confirmer dans le script).
+
+Puis, à la question « où tourne la suite entière entre la PR et le déploiement ? », David a répondu **B** : en plus du commit de version, sur `main` toutes les 2 heures si `main` a bougé. (A = commit de version seul ; C = à chaque merge, écarté : c'est la situation d'avant le 2026-11-01.)
+
+## PR 3 : tests ciblés sur les PR (phase 0, comportements proposés, PAS encore validés par David)
+
+**Nominal**
+
+- PR de code : les tests serveur et client ne lancent que les fichiers de test liés par les imports aux fichiers changés (`vitest related`) ; un fichier de test modifié se lance lui-même.
+- Les 4 + 2 jobs restent (checks exigés) : le shard 1 fait le travail, les autres s'arrêtent tout de suite, comme pour une PR de contenu.
+- Inchangé : commit de version et lancement à la main (suite entière), PR de contenu.
+- Suite entière sur `main` toutes les 2 heures si `main` a bougé (décision B).
+
+**Limites**
+
+- Suite entière dès que la PR touche un fichier que les imports ne suivent pas : tout ce qui n'est pas du code sous `src/` ou `scripts/` (JSON, `data/`, `tests/fixtures/`, `package.json`, lockfile, `vite.config.ts`, `.github/`, `supabase/`…).
+- Suite entière, sur ses shards habituels, si plus de 200 fichiers de test sont liés.
+- Aucun test lié : job vert, qui le dit dans son journal.
+- Étiquette `ci-complete` sur la PR : suite entière.
+
+**Erreur**
+
+- Script de ciblage en échec ou dans le doute (diff illisible, pas un commit de merge) : suite entière, jamais zéro test.
+
+**À mesurer avant de coder** : les tests client liés sur les 13 PR du § Tests liés ; s'ils se ciblent mal, ils restent en suite entière.

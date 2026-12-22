@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Elle affirme quelque chose pour **chaque** $x$ : un seul $x$ qui la met en défaut suffit.",
+					"{{solution:html}}. Elle affirme quelque chose pour **chaque** $x$ : un seul $x$ qui la met en défaut suffit.",
 					"« Pour tout réel $x$, $x^2>0$ » est fausse : $x=0$ donne $0^2=0$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Cinq exemples ne disent rien des autres entiers : il faut une démonstration générale.",
+					"{{solution:html}}. Cinq exemples ne disent rien des autres entiers : il faut une démonstration générale.",
 					"$n^2+n+41$ est premier pour $n=0$, $1$, …, $39$, mais pas pour $n=40$."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Elle affirme qu'**au moins un** $x$ convient : il suffit d'en donner un.",
+					"{{solution:html}}. Elle affirme qu'**au moins un** $x$ convient : il suffit d'en donner un.",
 					"« Il existe un entier $n$ tel que $n^2=2n$ » : $n=2$ convient."
 				]
 			},
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le contraire de $x<3$ est $x\\geqslant3$ : il ne faut pas oublier $x=3$.",
+					"{{solution:html}}. Le contraire de $x<3$ est $x\\geqslant3$ : il ne faut pas oublier $x=3$.",
 					"Pour $x=3$, ni $x<3$ ni $x>3$ ne sont vraies."
 				]
 			},

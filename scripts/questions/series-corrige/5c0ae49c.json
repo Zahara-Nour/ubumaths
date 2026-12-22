@@ -1,0 +1,188 @@
+{
+	"id": "5c0ae49c-b5d5-48c2-811e-335785dafdc0",
+	"title": "Cours : signe d'un produit, vrai ou faux",
+	"description": "Vrai ou faux : (x − 2)(x + 3) négatif entre ses racines, produit de deux négatifs, valeurs rangées dans l'ordre croissant, facteur −2 qui change le signe, carré positif ou nul",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Pense à la règle des signes : un produit est positif quand ses facteurs ont le même signe.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "$(x-2)(x+3)$ est positif sur $\\left]-3\\,;2\\right[$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Sur $\\left]-3\\,;2\\right[$, $x+3>0$ et $x-2<0$ : les facteurs ont des signes contraires, le produit est $\\textcolor{{{color:primary.0}}}{\\text{négatif}}$.",
+					"Il est positif à l'extérieur, sur $\\left]-\\infty\\,;-3\\right[$ et sur $\\left]2\\,;+\\infty\\right[$."
+				]
+			}
+		},
+		{
+			"hint": "Pense à la règle des signes : un produit est positif quand ses facteurs ont le même signe.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Un produit de deux facteurs négatifs est positif.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Deux facteurs de même signe donnent un produit $\\textcolor{{{color:primary.0}}}{\\text{positif}}$ : par exemple $(-2)\\times(-3)=6$."
+				]
+			}
+		},
+		{
+			"hint": "Pense à la règle des signes : un produit est positif quand ses facteurs ont le même signe.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Dans un tableau de signes, on range les valeurs qui annulent les facteurs dans l'ordre croissant.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La ligne des $x$ va de $-\\infty$ à $+\\infty$ : les valeurs y sont rangées dans l'$\\textcolor{{{color:primary.0}}}{\\text{ordre croissant}}$, quel que soit l'ordre des facteurs."
+				]
+			}
+		},
+		{
+			"hint": "Pense à la règle des signes : un produit est positif quand ses facteurs ont le même signe.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "$-2(x-1)$ a le même signe que $x-1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le facteur $-2$ est négatif : il $\\textcolor{{{color:primary.0}}}{\\text{change tous les signes}}$. $-2(x-1)$ est du signe contraire de $x-1$ (sauf en $1$, où les deux sont nuls)."
+				]
+			}
+		},
+		{
+			"hint": "Pense à la règle des signes : un produit est positif quand ses facteurs ont le même signe.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$(x-4)^2$ est positif ou nul pour tout réel $x$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Un carré est toujours $\\textcolor{{{color:primary.0}}}{\\text{positif ou nul}}$ ; $(x-4)^2$ s'annule seulement en $4$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 4
+		}
+	]
+}

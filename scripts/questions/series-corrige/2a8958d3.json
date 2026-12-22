@@ -1,0 +1,120 @@
+{
+	"id": "2a8958d3-b5d7-4909-9c9a-30c5f7661074",
+	"title": "Vrai ou faux : le tableau de proportionnalité",
+	"description": "Vrai ou faux : nom et unité des grandeurs, doubler, ajouter 2 ne marche pas",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Comment savoir ce que veut dire un nombre du tableau ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Dans un tableau de proportionnalité, on écrit le nom et l'unité de chaque grandeur.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Chaque ligne porte le **nom** de la grandeur et son **unité**, par exemple « Masse (kg) » : on sait ainsi ce que dit chaque nombre."
+				]
+			}
+		},
+		{
+			"hint": "Relis la définition de deux grandeurs proportionnelles.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Dans un tableau de proportionnalité, si on double un nombre de la première ligne, on double celui du dessous.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Les deux grandeurs sont proportionnelles : si l'une est multipliée par $2$, l'autre est multipliée par $\\textcolor{{{color:primary.0}}}{2}$."
+				]
+			}
+		},
+		{
+			"hint": "Essaie avec des pommes à $3~\\unit{€}$ le kilo.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Dans un tableau de proportionnalité, si on ajoute $2$ à un nombre de la première ligne, on ajoute $2$ au nombre du dessous.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. On n'ajoute pas le même nombre : $1~\\text{kg}$ à $3~\\text{€}$ coûte $3~\\text{€}$ et $3~\\text{kg}$ coûtent $9~\\text{€}$, pas $5~\\text{€}$.",
+					"Ajouter $2~\\text{kg}$, c'est ajouter le prix de $2~\\text{kg}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 2
+		}
+	]
+}

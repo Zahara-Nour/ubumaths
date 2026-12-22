@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On n'ajoute pas les dénominateurs : on écrit d'abord les deux fractions avec un même dénominateur.",
+					"{{solution:html}}. On n'ajoute pas les dénominateurs : on écrit d'abord les deux fractions avec un même dénominateur.",
 					"$\\frac{{{a}}}{{{b}}} + \\frac{{{c}}}{{{d}}} = \\frac{{{eval:a*d}}}{{{eval:b*d}}} + \\frac{{{eval:c*b}}}{{{eval:b*d}}} = \\frac{{{eval:a*d+c*b}}}{{{eval:b*d}}}$."
 				]
 			},
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On a écrit les deux fractions avec le dénominateur ${{eval:b*d}}$, en multipliant numérateur et dénominateur par le même nombre : ${{d}}$ pour la première, ${{b}}$ pour la seconde."
+					"{{solution:html}}. On a écrit les deux fractions avec le dénominateur ${{eval:b*d}}$, en multipliant numérateur et dénominateur par le même nombre : ${{d}}$ pour la première, ${{b}}$ pour la seconde."
 				]
 			},
 			"hint": "$\\frac{{{a}}}{{{b}}} = \\frac{{{eval:a*d}}}{{{eval:b*d}}}$ ? Par combien a-t-on multiplié ?"
@@ -116,7 +116,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On ne soustrait pas les dénominateurs : on écrit d'abord les deux fractions avec un même dénominateur.",
+					"{{solution:html}}. On ne soustrait pas les dénominateurs : on écrit d'abord les deux fractions avec un même dénominateur.",
 					"$\\frac{{{a}}}{{{b}}} - \\frac{{{c}}}{{{d}}} = \\frac{{{eval:a*d}}}{{{eval:b*d}}} - \\frac{{{eval:c*b}}}{{{eval:b*d}}} = \\frac{{{eval:a*d-c*b}}}{{{eval:b*d}}}$."
 				]
 			},

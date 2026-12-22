@@ -39,7 +39,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le reste ${{r}}$ n'est pas la partie décimale : ${{r}}$ unités font ${{eval:10*r}}$ dixièmes, qu'on divise encore par $4$.",
+					"{{solution:html}}. Le reste ${{r}}$ n'est pas la partie décimale : ${{r}}$ unités font ${{eval:10*r}}$ dixièmes, qu'on divise encore par $4$.",
 					"${{n}}\\div4=\\textcolor{{{color:primary.0}}}{{{eval:n/4;d}}}$ ; on vérifie : $4\\times{{eval:n/4;d}}={{n}}$."
 				]
 			},
@@ -56,7 +56,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$7$, c'est $7$ unités, $0$ dixième et $0$ centième : $7=7.00$.",
+					"{{solution:html}}. $7$, c'est $7$ unités, $0$ dixième et $0$ centième : $7=7.00$.",
 					"On continue avec $30$ dixièmes, puis $20$ centièmes : $7\\div4=\\textcolor{{{color:primary.0}}}{1.75}$."
 				]
 			},
@@ -73,7 +73,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}À chaque étape, il reste $1$ : $10\\div3=3.333\\ldots$, les $3$ ne s'arrêtent jamais.",
+					"{{solution:html}}. À chaque étape, il reste $1$ : $10\\div3=3.333\\ldots$, les $3$ ne s'arrêtent jamais.",
 					"On donne une $\\textcolor{{{color:primary.0}}}{\\text{valeur arrondie}}$ : $10\\div3\\approx3.33$ au centième."
 				]
 			},

@@ -1,0 +1,178 @@
+{
+	"migration": "supabase/migrations/20261221215958_questions_4_series_ratios_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "a50d2396-3899-4d4d-bd00-71a5febcbab1",
+			"title": "Cours : les grandeurs quotients",
+			"fichier": "01-C1-carte-grandeurs-quotients.json",
+			"branche": "Proportionnalité",
+			"notion": "Vitesse",
+			"sousNotion": null,
+			"points": ["4-052"]
+		},
+		{
+			"id": "7f5677fb-9ac5-4059-9822-b8ea11585dbb",
+			"title": "Cours : vrai ou faux sur les grandeurs quotients",
+			"fichier": "02-C2-vrai-faux-grandeurs-quotients.json",
+			"branche": "Proportionnalité",
+			"notion": "Vitesse",
+			"sousNotion": null,
+			"points": ["4-052"]
+		},
+		{
+			"id": "08ac941d-91d9-4f87-8a31-a4a51bb39b07",
+			"title": "Méthode : vitesse, distance ou durée, quel calcul ?",
+			"fichier": "03-M1-methode-vitesse-distance-duree.json",
+			"branche": "Proportionnalité",
+			"notion": "Vitesse",
+			"sousNotion": null,
+			"points": ["4-052"]
+		},
+		{
+			"id": "1875f834-c092-4cc4-b2b3-3ad09475612d",
+			"title": "Méthode : les étapes pour convertir des km/h en m/s",
+			"fichier": "04-M2-methode-convertir-km-h.json",
+			"branche": "Proportionnalité",
+			"notion": "Vitesse",
+			"sousNotion": null,
+			"points": ["4-052"]
+		},
+		{
+			"id": "2029a4be-24ef-4a99-9f36-ef8f9f420496",
+			"title": "Distance ou durée avec des heures et des minutes",
+			"fichier": "05-A1-distance-duree-heures-minutes.json",
+			"branche": "Proportionnalité",
+			"notion": "Vitesse",
+			"sousNotion": null,
+			"points": ["4-052"]
+		},
+		{
+			"id": "2ee4e3c9-312b-4d3e-b4c3-ae55024ed4b8",
+			"title": "Convertir des km/h en m/s et des m/s en km/h",
+			"fichier": "06-A2-km-h-et-m-s.json",
+			"branche": "Proportionnalité",
+			"notion": "Vitesse",
+			"sousNotion": null,
+			"points": ["4-052"]
+		},
+		{
+			"id": "1e39a8c5-ddb8-4406-b09f-86ec37cd8eec",
+			"title": "Problème : des grandeurs quotients de la vie courante",
+			"fichier": "07-P1-probleme-grandeurs-quotients.json",
+			"branche": "Proportionnalité",
+			"notion": "Vitesse",
+			"sousNotion": null,
+			"points": ["4-052"]
+		},
+		{
+			"id": "25a41e1b-e993-4951-9599-b2001db0d506",
+			"title": "Cours : rapport et ratio",
+			"fichier": "08-C3-carte-rapport-ratio.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "ratio",
+			"points": ["4-053"]
+		},
+		{
+			"id": "b37659eb-c536-4a2e-9583-fb78fbbebfad",
+			"title": "Cours : vrai ou faux sur les ratios",
+			"fichier": "09-C4-vrai-faux-ratios.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "ratio",
+			"points": ["4-053"]
+		},
+		{
+			"id": "778b50a5-2151-4e76-a0c4-6552bf0a8e9d",
+			"title": "Méthode : comparer, simplifier ou lire un ratio",
+			"fichier": "10-M3-methode-ratio.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "ratio",
+			"points": ["4-053"]
+		},
+		{
+			"id": "67a5fe5a-db10-47fa-a2aa-f19f22eec8c8",
+			"title": "Écrire et simplifier un ratio",
+			"fichier": "11-A3-ecrire-simplifier-ratio.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "ratio",
+			"points": ["4-053"]
+		},
+		{
+			"id": "9092c9f8-f4c2-44f4-9697-ec3793ed3037",
+			"title": "Problème : un ratio dans une recette ou une maquette",
+			"fichier": "12-P3-probleme-ratio.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "ratio",
+			"points": ["4-053"]
+		},
+		{
+			"id": "d69a5d2a-775c-48bc-b8a4-714156cc8ecd",
+			"title": "Cours : égalités de rapports et produit en croix",
+			"fichier": "13-C5-carte-egalites-rapports.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "ratio",
+			"points": ["4-054"]
+		},
+		{
+			"id": "f0171440-9072-4711-be57-aa5387fe55c9",
+			"title": "Cours : vrai ou faux sur les égalités de rapports",
+			"fichier": "14-C6-vrai-faux-egalites-rapports.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "ratio",
+			"points": ["4-054"]
+		},
+		{
+			"id": "dd9dcccb-438d-42a8-9783-bc5ebde74d41",
+			"title": "Méthode : calculer une quatrième proportionnelle par le produit en croix",
+			"fichier": "15-M4-methode-produit-en-croix.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "quatrième proportionnelle",
+			"points": ["4-055"]
+		},
+		{
+			"id": "4e87d171-9481-4042-ae0f-4eab3bf4f251",
+			"title": "Problème : une quatrième proportionnelle en situation",
+			"fichier": "16-P4-probleme-quatrieme-proportionnelle.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "quatrième proportionnelle",
+			"points": ["4-055"]
+		},
+		{
+			"id": "94c1dc44-d305-45e7-a21f-4f9e9e7cd818",
+			"title": "Méthode : les étapes d'un partage proportionnel",
+			"fichier": "17-M5-methode-partage.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "ratio",
+			"points": ["4-059"]
+		},
+		{
+			"id": "75637d68-c444-4dfd-8c56-079e6b998cdc",
+			"title": "Partage proportionnel à l'envers",
+			"fichier": "18-A5-partage-a-l-envers.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "ratio",
+			"points": ["4-059"]
+		},
+		{
+			"id": "dbc728a4-5c55-4466-af03-c44a60334886",
+			"title": "Problème : partager selon un ratio",
+			"fichier": "19-P5-probleme-partage.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "ratio",
+			"points": ["4-059"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

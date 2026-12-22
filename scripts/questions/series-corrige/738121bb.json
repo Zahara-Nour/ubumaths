@@ -1,0 +1,188 @@
+{
+	"id": "738121bb-6e52-4f20-805e-32bb088ca70a",
+	"title": "Cours : maximum et minimum, vrai ou faux",
+	"description": "Vrai ou faux : majorant non atteint, abscisse ≠ maximum, minimum à une borne, f croissante a pour maximum f(b), le maximum dépend de l'intervalle",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Un maximum doit être une valeur atteinte par f, et la plus grande sur l'intervalle étudié.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Vrai ou faux : si $f(x)\\leqslant 7$ pour tout $x$ de $I$, alors $7$ est le maximum de $f$ sur $I$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Il faut aussi que $7$ soit $\\textcolor{{{color:primary.0}}}{\\text{atteint}}$ : un nombre $a$ de $I$ avec $f(a)=7$.",
+					"Par exemple, si $f(x)\\leqslant 5$ partout, on a aussi $f(x)\\leqslant 7$, mais $7$ n'est pas le maximum."
+				]
+			}
+		},
+		{
+			"hint": "Un maximum doit être une valeur atteinte par f, et la plus grande sur l'intervalle étudié.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Vrai ou faux : le maximum de $f$ sur $[-2\\,;5]$ est atteint en $x=3$, donc le maximum vaut $3$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $3$ est l'abscisse où le maximum est atteint ; le maximum, c'est la $\\textcolor{{{color:primary.0}}}{\\text{valeur}}$ $\\textcolor{{{color:primary.0}}}{f(3)}$."
+				]
+			}
+		},
+		{
+			"hint": "Un maximum doit être une valeur atteinte par f, et la plus grande sur l'intervalle étudié.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Vrai ou faux : un minimum peut être atteint à une borne de l'intervalle.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Oui : si $f$ est croissante sur $[a\\,;b]$, son minimum est $f(a)$, atteint à la $\\textcolor{{{color:primary.0}}}{\\text{borne}}$ $a$."
+				]
+			}
+		},
+		{
+			"hint": "Un maximum doit être une valeur atteinte par f, et la plus grande sur l'intervalle étudié.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Vrai ou faux : si $f$ est croissante sur $[a\\,;b]$, alors son maximum sur $[a\\,;b]$ est $f(b)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Pour tout $x$ de $[a\\,;b]$, $x\\leqslant b$, donc $f(x)\\leqslant f(b)$ : le maximum est $\\textcolor{{{color:primary.0}}}{f(b)}$, atteint en $b$."
+				]
+			}
+		},
+		{
+			"hint": "Un maximum doit être une valeur atteinte par f, et la plus grande sur l'intervalle étudié.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Vrai ou faux : le maximum de $f$ sur $[0\\,;2]$ est aussi son maximum sur $[0\\,;10]$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Sur $[0\\,;10]$, $f$ peut prendre des valeurs $\\textcolor{{{color:primary.0}}}{\\text{plus grandes}}$ entre $2$ et $10$ : le maximum dépend de l'intervalle."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 4
+		}
+	]
+}

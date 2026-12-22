@@ -835,6 +835,16 @@ async function newsScene(page: Page, name: string, remember: () => Promise<void>
 }
 
 test.describe('E114 · scènes de fin de séance', () => {
+	// Un Mathou ne porte que ce que l'élève possède : le remplissage ne donne ni lunettes ni béret
+	// à eleve14 (nuit du 2026-12-22) ; achats retirés par l'`afterAll` du fichier
+	test.beforeAll(async () => {
+		await sql(
+			`insert into student_mathou_decorations (student_id, decoration, price_paid)
+			 values ($1, 'round_glasses', 0), ($1, 'beret', 0) on conflict do nothing`,
+			[E14.id]
+		);
+	});
+
 	test('#1747 : réveil d’un Mathou à lunettes et chapeau, ils reviennent en fondu après le bonnet', async ({
 		page
 	}, testInfo) => {

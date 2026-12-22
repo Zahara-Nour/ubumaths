@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une translation conserve les longueurs : le rayon ne change pas.",
+					"{{solution:html}}. Une translation conserve les longueurs : le rayon ne change pas.",
 					"Le centre du cercle image est l'image du centre."
 				]
 			},
@@ -48,7 +48,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une translation conserve les longueurs : $A'M' = AM$ et $M'B' = MB$.",
+					"{{solution:html}}. Une translation conserve les longueurs : $A'M' = AM$ et $M'B' = MB$.",
 					"Comme $AM = MB$, on a $A'M' = M'B'$ : $M'$ est le milieu de $[A'B']$."
 				]
 			},
@@ -70,7 +70,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une translation conserve les aires : le triangle image a une aire de ${{s}}~\\unit{cm^2}$, ni plus ni moins."
+					"{{solution:html}}. Une translation conserve les aires : le triangle image a une aire de ${{s}}~\\unit{cm^2}$, ni plus ni moins."
 				]
 			},
 			"hint": "La figure se déforme-t-elle en glissant ?"

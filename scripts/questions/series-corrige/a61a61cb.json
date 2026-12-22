@@ -1,0 +1,213 @@
+{
+	"id": "a61a61cb-d2de-4c19-81f1-b60d068492e9",
+	"title": "Cours : vrai ou faux sur les chiffres et les rangs d'un décimal",
+	"description": "Vrai ou faux : chiffre des centièmes, zéro à droite, dixièmes et fraction décimale, zéro intercalé (nombres tirés)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Écris le nombre dans le tableau des rangs : unités, dixièmes, centièmes.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Dans le nombre ${{a}}.{{b}}{{c}}$, le chiffre des centièmes est ${{b}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["b!=c"],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Dans ${{a}}.{{b}}{{c}}$ : ${{a}}$ unités, ${{b}}$ dixièmes et $\\textcolor{{{color:primary.0}}}{{{c}}}$ centièmes. ${{b}}$ est le chiffre des **dixièmes**."
+				]
+			}
+		},
+		{
+			"hint": "Écris le nombre dans le tableau des rangs : unités, dixièmes, centièmes.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "${{a}}.{{b}}0={{a}}.{{b}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. ${{a}}.{{b}}0$, c'est ${{a}}$ unités, ${{b}}$ dixièmes et $0$ centième : le zéro à droite de la partie décimale ne change rien."
+				]
+			}
+		},
+		{
+			"hint": "Écris le nombre dans le tableau des rangs : unités, dixièmes, centièmes.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "$0.{{b}}=\\dfrac{ {{b}} }{100}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $0.{{b}}$, c'est ${{b}}$ **dixièmes** : $0.{{b}}=\\textcolor{{{color:primary.0}}}{\\dfrac{ {{b}} }{10}}$. $\\dfrac{ {{b}} }{100}=0.0{{b}}$."
+				]
+			}
+		},
+		{
+			"hint": "Écris le nombre dans le tableau des rangs : unités, dixièmes, centièmes.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "${{a}}.0{{b}}={{a}}.{{b}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. ${{a}}.0{{b}}$ a $0$ dixième et ${{b}}$ centièmes ; ${{a}}.{{b}}$ a ${{b}}$ dixièmes. Le zéro **entre** la virgule et ${{b}}$ compte : $\\textcolor{{{color:primary.0}}}{{{a}}.0{{b}}<{{a}}.{{b}}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "2"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "2"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "7"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "7"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "3"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"b": "3"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "7"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "7"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 3
+		}
+	]
+}

@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Sur peu de lancers, le hasard peut donner $3$, $6$ ou $8$ piles.",
+					"{{solution:html}}. Sur peu de lancers, le hasard peut donner $3$, $6$ ou $8$ piles.",
 					"La probabilité $\\dfrac{1}{2}$ ne dit pas ce qui arrive sur $10$ lancers."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Sur un grand nombre de lancers, la fréquence se rapproche de la probabilité, $\\dfrac{1}{2} = 0{,}5$."
+					"{{solution:html}}. Sur un grand nombre de lancers, la fréquence se rapproche de la probabilité, $\\dfrac{1}{2} = 0{,}5$."
 				]
 			},
 			"hint": "Que devient la fréquence quand on lance très souvent ?"
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La pièce ne se souvient pas des lancers d'avant : pile et face ont toujours une chance sur deux."
+					"{{solution:html}}. La pièce ne se souvient pas des lancers d'avant : pile et face ont toujours une chance sur deux."
 				]
 			},
 			"hint": "La pièce se souvient-elle des lancers d'avant ?"
@@ -75,7 +75,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Sur $20$ lancers, $5$ fois le $6$ : la fréquence du $6$ est $\\dfrac{5}{20} = 0{,}25$."
+					"{{solution:html}}. Sur $20$ lancers, $5$ fois le $6$ : la fréquence du $6$ est $\\dfrac{5}{20} = 0{,}25$."
 				]
 			},
 			"hint": "Pense à un exemple : $5$ fois sur $20$ lancers."

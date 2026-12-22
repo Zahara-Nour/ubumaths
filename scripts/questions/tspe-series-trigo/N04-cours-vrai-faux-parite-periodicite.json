@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les points associés à $x$ et $-x$ ont la **même abscisse** : $\\cos\\left(-x\\right)=\\cos x$. La fonction cosinus est paire. C'est $\\sin\\left(-x\\right)=-\\sin x$."
+					"{{solution:html}}. Les points associés à $x$ et $-x$ ont la **même abscisse** : $\\cos\\left(-x\\right)=\\cos x$. La fonction cosinus est paire. C'est $\\sin\\left(-x\\right)=-\\sin x$."
 				]
 			},
 			"hint": "Sur le cercle, $x$ et $-x$ sont symétriques par rapport à l'axe des abscisses."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\sin\\left(-x\\right)=-\\sin x$ : la fonction sinus est impaire, sa courbe est symétrique par rapport à l'origine."
+					"{{solution:html}}. $\\sin\\left(-x\\right)=-\\sin x$ : la fonction sinus est impaire, sa courbe est symétrique par rapport à l'origine."
 				]
 			},
 			"hint": "Sur le cercle, $x$ et $-x$ sont symétriques par rapport à l'axe des abscisses."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les points associés à $x$ et $x+\\pi$ sont symétriques par rapport à l'origine : $\\cos\\left(x+\\pi\\right)=-\\cos x$. La période de cosinus est $2\\pi$, pas $\\pi$."
+					"{{solution:html}}. Les points associés à $x$ et $x+\\pi$ sont symétriques par rapport à l'origine : $\\cos\\left(x+\\pi\\right)=-\\cos x$. La période de cosinus est $2\\pi$, pas $\\pi$."
 				]
 			},
 			"hint": "Sur le cercle, $x$ et $-x$ sont symétriques par rapport à l'axe des abscisses."
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La fonction sinus est $2\\pi$-périodique : sa courbe est inchangée par la translation de vecteur $2\\pi\\,\\vec{\\imath}$."
+					"{{solution:html}}. La fonction sinus est $2\\pi$-périodique : sa courbe est inchangée par la translation de vecteur $2\\pi\\,\\vec{\\imath}$."
 				]
 			},
 			"hint": "Sur le cercle, $x$ et $-x$ sont symétriques par rapport à l'axe des abscisses."

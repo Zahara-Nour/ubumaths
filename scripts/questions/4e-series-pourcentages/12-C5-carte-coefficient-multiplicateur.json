@@ -1,0 +1,34 @@
+{
+	"id": "dbfa7d50-c81c-489a-8803-95b4e4ef9432",
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "4-058"
+	},
+	"title": "Cours : le coefficient multiplicateur",
+	"description": "Carte de cours : définition du coefficient multiplicateur, hausse et baisse de t %, lire le taux",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que le coefficient multiplicateur d'une évolution ? Comment passe-t-on du taux au coefficient ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"C'est le nombre par lequel on **multiplie** la valeur de départ pour obtenir la valeur d'arrivée : valeur d'arrivée ÷ valeur de départ.",
+					"Augmenter de $t~\\%$, c'est multiplier par $1 + \\dfrac{t}{100}$ : $+ 20~\\%$, c'est $\\times~1{,}2$. Diminuer de $t~\\%$, c'est multiplier par $1 - \\dfrac{t}{100}$ : $- 20~\\%$, c'est $\\times~0{,}8$.",
+					"Coefficient plus grand que $1$ : hausse. Coefficient plus petit que $1$ : baisse.",
+					"Pour lire le taux, on compare à $1$ : $\\times~1{,}07$, c'est $+ 7~\\%$ ; $\\times~0{,}65$, c'est $- 35~\\%$, car $1 - 0{,}65 = 0{,}35$."
+				]
+			},
+			"hint": "Après une baisse de $20~\\%$, quel pourcentage du prix reste-t-il ?"
+		}
+	],
+	"testSpecs": []
+}

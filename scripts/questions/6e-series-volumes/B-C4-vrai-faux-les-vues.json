@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}D'en haut, on voit un carré par pile, que la pile soit haute ou basse.",
+					"{{solution:html}}. D'en haut, on voit un carré par pile, que la pile soit haute ou basse.",
 					"La vue de dessus montre **où** sont les piles, pas leur hauteur."
 				]
 			},
@@ -56,7 +56,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}De face, chaque colonne montre sa pile la plus haute : ${{a}}$, ${{b}}$ et ${{c}}$ cubes, dans A comme dans B.",
+					"{{solution:html}}. De face, chaque colonne montre sa pile la plus haute : ${{a}}$, ${{b}}$ et ${{c}}$ cubes, dans A comme dans B.",
 					"Les hautes piles sont au fond dans A, devant dans B : de face, on ne voit pas la différence."
 				]
 			},
@@ -73,7 +73,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}De face, les piles de derrière se cachent derrière celles de devant.",
+					"{{solution:html}}. De face, les piles de derrière se cachent derrière celles de devant.",
 					"Dans chaque colonne, on voit donc la hauteur de la pile la plus haute."
 				]
 			},
@@ -90,7 +90,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La vue de face ne montre ni les piles cachées derrière, ni combien il y a de rangées.",
+					"{{solution:html}}. La vue de face ne montre ni les piles cachées derrière, ni combien il y a de rangées.",
 					"Deux assemblages de même vue de face peuvent avoir un nombre de cubes différent."
 				]
 			},

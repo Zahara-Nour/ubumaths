@@ -1,0 +1,209 @@
+{
+	"id": "2ef85a28-8332-441b-b131-c5a618e57543",
+	"title": "Cours : vrai ou faux sur la comparaison des relatifs",
+	"description": "Vrai ou faux : −b < −a (b > a), −a,b5 < −a,(b+1) (faux), −a < 0 < b, « le plus grand a la plus grande distance à zéro » (faux)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Lequel est le plus loin de $0$ ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$-{{b}} < -{{a}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..8"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:a+1}}..12"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Les deux nombres sont négatifs : le plus petit a la plus grande distance à zéro.",
+					"${{b}} > {{a}}$, donc $-{{b}} < -{{a}}$."
+				]
+			}
+		},
+		{
+			"hint": "Compare leurs distances à zéro, chiffre par chiffre.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "${{x}} < {{y}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..8"
+				},
+				{
+					"name": "x",
+					"expression": "eval:-(100*a+10*b+5)/100;d"
+				},
+				{
+					"name": "y",
+					"expression": "eval:-(10*a+b+1)/10;d"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Les deux nombres sont négatifs : le plus petit a la plus grande distance à zéro.",
+					"${{eval:-y;d}} > {{eval:-x;d}}$, donc ${{y}} < {{x}}$ : l'affirmation est fausse. On compare les dixièmes, pas le nombre de chiffres."
+				]
+			}
+		},
+		{
+			"hint": "Où sont ces trois nombres sur la droite graduée ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$-{{a}} < 0 < {{b}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..20"
+				},
+				{
+					"name": "b",
+					"expression": "2..20"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Un nombre négatif est plus petit que $0$, et $0$ plus petit qu'un nombre positif."
+				]
+			}
+		},
+		{
+			"hint": "Compare $-7$ et $-3$ sur la droite graduée.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "De deux nombres négatifs, le plus grand est celui qui a la plus grande distance à zéro.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. C'est le contraire : plus un nombre négatif est loin de $0$, plus il est petit.",
+					"Par exemple $-7 < -3$, alors que $7 > 3$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "7"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "7"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "4"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5",
+				"b": "4"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 3
+		}
+	]
+}

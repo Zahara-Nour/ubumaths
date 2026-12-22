@@ -87,6 +87,8 @@ export const exerciseBackupRecordSchema = z.object({
 
 	// Additional metadata
 	grades: z.array(z.string()).nullable(),
+	// « Possible aussi en… » (ADR 0058) : absent des sauvegardes antérieures à la colonne
+	extra_grades: z.array(z.string()).max(18).optional(),
 	topic: z.string().nullable(),
 	is_public: z.boolean(),
 	// « Afficher sur Google » : absent des sauvegardes antérieures à la colonne.

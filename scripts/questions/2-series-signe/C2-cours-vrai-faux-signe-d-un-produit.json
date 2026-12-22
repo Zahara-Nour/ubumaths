@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Sur $\\left]-3\\,;2\\right[$, $x+3>0$ et $x-2<0$ : les facteurs ont des signes contraires, le produit est $\\textcolor{{{color:primary.0}}}{\\text{négatif}}$.",
+					"{{solution:html}}. Sur $\\left]-3\\,;2\\right[$, $x+3>0$ et $x-2<0$ : les facteurs ont des signes contraires, le produit est $\\textcolor{{{color:primary.0}}}{\\text{négatif}}$.",
 					"Il est positif à l'extérieur, sur $\\left]-\\infty\\,;-3\\right[$ et sur $\\left]2\\,;+\\infty\\right[$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Deux facteurs de même signe donnent un produit $\\textcolor{{{color:primary.0}}}{\\text{positif}}$ : par exemple $(-2)\\times(-3)=6$."
+					"{{solution:html}}. Deux facteurs de même signe donnent un produit $\\textcolor{{{color:primary.0}}}{\\text{positif}}$ : par exemple $(-2)\\times(-3)=6$."
 				]
 			},
 			"hint": "Pense à la règle des signes : un produit est positif quand ses facteurs ont le même signe."
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La ligne des $x$ va de $-\\infty$ à $+\\infty$ : les valeurs y sont rangées dans l'$\\textcolor{{{color:primary.0}}}{\\text{ordre croissant}}$, quel que soit l'ordre des facteurs."
+					"{{solution:html}}. La ligne des $x$ va de $-\\infty$ à $+\\infty$ : les valeurs y sont rangées dans l'$\\textcolor{{{color:primary.0}}}{\\text{ordre croissant}}$, quel que soit l'ordre des facteurs."
 				]
 			},
 			"hint": "Pense à la règle des signes : un produit est positif quand ses facteurs ont le même signe."
@@ -75,7 +75,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le facteur $-2$ est négatif : il $\\textcolor{{{color:primary.0}}}{\\text{change tous les signes}}$. $-2(x-1)$ est du signe contraire de $x-1$ (sauf en $1$, où les deux sont nuls)."
+					"{{solution:html}}. Le facteur $-2$ est négatif : il $\\textcolor{{{color:primary.0}}}{\\text{change tous les signes}}$. $-2(x-1)$ est du signe contraire de $x-1$ (sauf en $1$, où les deux sont nuls)."
 				]
 			},
 			"hint": "Pense à la règle des signes : un produit est positif quand ses facteurs ont le même signe."
@@ -91,7 +91,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un carré est toujours $\\textcolor{{{color:primary.0}}}{\\text{positif ou nul}}$ ; $(x-4)^2$ s'annule seulement en $4$."
+					"{{solution:html}}. Un carré est toujours $\\textcolor{{{color:primary.0}}}{\\text{positif ou nul}}$ ; $(x-4)^2$ s'annule seulement en $4$."
 				]
 			},
 			"hint": "Pense à la règle des signes : un produit est positif quand ses facteurs ont le même signe."

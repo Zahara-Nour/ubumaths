@@ -43,6 +43,7 @@ const CHAIN_METHODS = [
 	'lte',
 	'in',
 	'is',
+	'ilike',
 	'not',
 	'or',
 	'contains',

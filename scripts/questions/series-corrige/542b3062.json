@@ -1,0 +1,166 @@
+{
+	"id": "542b3062-5c99-4045-8008-48166d3c193d",
+	"title": "Cours : nombre rationnel, vrai ou faux",
+	"description": "Vrai ou faux : un décimal relatif est rationnel ; a/3, a/7, a/9 ne sont pas décimaux ; b × (−a)/b = −a",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Peux-tu écrire $-{{x}}$ comme un quotient de deux entiers ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$-{{x}}$ est un nombre rationnel.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "X",
+					"expression": "11..99"
+				},
+				{
+					"name": "x",
+					"expression": "eval:X/10;d"
+				}
+			],
+			"conditions": ["mod(X,10)!=0"],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $-{{x}} = \\dfrac{-{{X}}}{10}$ : c'est le quotient de deux entiers relatifs.",
+					"Tout nombre décimal est un nombre rationnel."
+				]
+			}
+		},
+		{
+			"hint": "Pose la division de ${{a}}$ par ${{d}}$.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "$\\dfrac{{{a}}}{{{d}}}$ est un nombre décimal.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3|7|9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": ["gcd(a,d)==1"],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. ${{a}} \\div {{d}} = {{eval:floor(10000*a/d)/10000;d}}\\ldots$ : la division ne s'arrête jamais.",
+					"$\\dfrac{{{a}}}{{{d}}}$ est un nombre rationnel, mais pas un nombre décimal."
+				]
+			}
+		},
+		{
+			"hint": "Que donne $7 \\times \\dfrac{3}{7}$ ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$${{b}} \\times \\dfrac{-{{a}}}{{{b}}} = -{{a}}$$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..12"
+				},
+				{
+					"name": "a",
+					"expression": "1..20"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "a!=b"],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $\\dfrac{-{{a}}}{{{b}}}$ est le nombre qui, multiplié par ${{b}}$, donne $-{{a}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"X": "25",
+				"x": "2.5"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"X": "25",
+				"x": "2.5"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"d": "3"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"d": "3"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "7"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "7"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		}
+	]
+}

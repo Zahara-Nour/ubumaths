@@ -1,0 +1,151 @@
+{
+	"migration": "supabase/migrations/20261222165723_questions_4e_series_pourcentages_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "ae09649f-ffb9-4c82-af3f-1b3edd02c5b4",
+			"title": "Cours : un pourcentage en écriture décimale",
+			"fichier": "01-C1-carte-ecriture-decimale.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["4-056"]
+		},
+		{
+			"id": "f06e81fc-1fcd-41ba-ad7b-cd2b2098f194",
+			"title": "Cours : vrai ou faux sur l'écriture décimale d'un pourcentage",
+			"fichier": "02-C2-vrai-faux-ecriture-decimale.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["4-056"]
+		},
+		{
+			"id": "2c3fb909-09b2-4c5e-ac48-18527a7068d7",
+			"title": "Méthode : le raccourci ou le décimal pour t %",
+			"fichier": "03-M1-methode-raccourci-ou-decimal.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["4-056"]
+		},
+		{
+			"id": "7eed695f-40d2-49c7-8faa-0f1863817be0",
+			"title": "Pourcentages à virgule, au-delà de 100 % et de tête",
+			"fichier": "04-A1-pourcentages-virgule-au-dela-de-100.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["4-056"]
+		},
+		{
+			"id": "6ab980ec-12e1-4604-8164-ca5f3ff3ea8c",
+			"title": "Problème : des pourcentages de la vie courante",
+			"fichier": "05-P1-probleme-pourcentages-vie-courante.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["4-056"]
+		},
+		{
+			"id": "2f3fb55e-e207-4364-b1d6-3b97642dab2b",
+			"title": "Cours : retrouver un taux ou une quantité de départ",
+			"fichier": "06-C3-carte-retrouver-taux-quantite.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["4-056"]
+		},
+		{
+			"id": "b1f7c958-2892-4d11-b34d-fdd58e9bfeff",
+			"title": "Cours : vrai ou faux sur le taux et la quantité de départ",
+			"fichier": "07-C4-vrai-faux-taux-quantite.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["4-056"]
+		},
+		{
+			"id": "b06aa4e5-a564-4cd1-bea2-ea6833625d04",
+			"title": "Méthode : quel calcul pour le taux ou la quantité de départ ?",
+			"fichier": "08-M2-methode-taux-ou-quantite.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["4-056"]
+		},
+		{
+			"id": "c8d4c7e8-0e5b-4e63-8b34-cd1b63c5167c",
+			"title": "Quel pourcentage d'une quantité ?",
+			"fichier": "09-A2-quel-pourcentage.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["4-056"]
+		},
+		{
+			"id": "b193d6e2-30f7-47bc-9fc3-05363b9d8997",
+			"title": "Retrouver une quantité dont on connaît un pourcentage",
+			"fichier": "10-A3-retrouver-une-quantite.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["4-056"]
+		},
+		{
+			"id": "1d61e49e-8c2f-4a49-b1d9-17088a231c54",
+			"title": "Problème : retrouver un prix, un taux ou une capacité",
+			"fichier": "11-P2-probleme-prix-taux-capacite.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["4-056"]
+		},
+		{
+			"id": "dbfa7d50-c81c-489a-8803-95b4e4ef9432",
+			"title": "Cours : le coefficient multiplicateur",
+			"fichier": "12-C5-carte-coefficient-multiplicateur.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["4-058"]
+		},
+		{
+			"id": "0fbe4fd3-889f-4c58-a819-6a51cfbd4962",
+			"title": "Cours : vrai ou faux sur le coefficient multiplicateur",
+			"fichier": "13-C6-vrai-faux-coefficient-multiplicateur.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["4-058"]
+		},
+		{
+			"id": "08eb0cb4-96d4-46b9-85fc-5f47e9e7139a",
+			"title": "Méthode : du taux au coefficient et du coefficient au taux",
+			"fichier": "14-M3-methode-taux-et-coefficient.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["4-057"]
+		},
+		{
+			"id": "348422f6-3aa2-4192-bed6-2d6b59f64e90",
+			"title": "Méthode : calculer une évolution avec le coefficient",
+			"fichier": "15-M4-methode-evolution-coefficient.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["4-080"]
+		},
+		{
+			"id": "1cc70556-3453-4b27-a010-e3db1c5fbbe8",
+			"title": "Problème : TVA, population, soldes et salaire",
+			"fichier": "16-P3-probleme-tva-population-soldes-salaire.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["4-057"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

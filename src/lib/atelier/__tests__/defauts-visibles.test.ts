@@ -88,7 +88,7 @@ describe('les refus de .intégrer parlent la langue de l’élève', () => {
 describe('« … en min » convertit, comme .convertir', () => {
 	it.each([
 		['2,5 h en min', /150.*min/],
-		['12 km + 300 m en m', /12\s*300.*m/],
+		['12 km + 300 m en m', /12\\,300.*m/],
 		['2 h 30 min en min', /150.*min/]
 	])('%s', (input, expected) => {
 		const line = lineOf(input);

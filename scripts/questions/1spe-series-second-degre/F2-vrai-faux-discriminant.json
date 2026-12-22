@@ -22,7 +22,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Vrai : si $\\Delta<0$, la fonction ne s'annule pas ; la parabole ne coupe pas l'axe des abscisses."
+					"{{solution:html}}. Vrai : si $\\Delta<0$, la fonction ne s'annule pas ; la parabole ne coupe pas l'axe des abscisses."
 				]
 			},
 			"hint": "Que vaut $\\sqrt{\\Delta}$ si $\\Delta<0$ ?"
@@ -36,7 +36,7 @@
 				}
 			],
 			"correction": {
-				"steps": ["{{solution:html}}Vrai : $ac<0$, donc $-4ac>0$ et $\\Delta=b^2-4ac>0$."]
+				"steps": ["{{solution:html}}. Vrai : $ac<0$, donc $-4ac>0$ et $\\Delta=b^2-4ac>0$."]
 			},
 			"hint": "Quel est le signe de $-4ac$ ?"
 		},
@@ -50,7 +50,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Faux : si $\\Delta=0$, elle a une seule solution, $x_0=-\\dfrac{b}{2a}$."
+					"{{solution:html}}. Faux : si $\\Delta=0$, elle a une seule solution, $x_0=-\\dfrac{b}{2a}$."
 				]
 			},
 			"hint": "Que donne la formule des solutions quand $\\Delta=0$ ?"

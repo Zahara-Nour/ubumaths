@@ -1,4 +1,5 @@
 {
+	"id": "ec56497d-bc68-44ef-8348-33c1a4f33389",
 	"rangement": {
 		"noeud": "Statistiques > Représenter des données > tableaux",
 		"point": "5-136"
@@ -50,7 +51,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}L'âge le plus fréquent est celui qui a **le plus grand effectif**, pas le plus grand âge.",
+					"{{solution:html}}. L'âge le plus fréquent est celui qui a **le plus grand effectif**, pas le plus grand âge.",
 					"Le plus grand effectif est ${{m}}$ : l'âge le plus fréquent est $\\textcolor{{{color:primary}}}{ {{r}} }$ ans. Les élèves de $14$ ans ne sont que ${{d}}$."
 				]
 			},
@@ -67,7 +68,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}L'angle d'un secteur est proportionnel à l'effectif de sa catégorie.",
+					"{{solution:html}}. L'angle d'un secteur est proportionnel à l'effectif de sa catégorie.",
 					"Le plus grand secteur est donc celui de la catégorie qui a le plus grand effectif."
 				]
 			},
@@ -84,7 +85,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La hausse se lit sur **l'écart** d'une année à la suivante : c'est le segment qui monte le plus, pas le point le plus haut.",
+					"{{solution:html}}. La hausse se lit sur **l'écart** d'une année à la suivante : c'est le segment qui monte le plus, pas le point le plus haut.",
 					"Par exemple, passer de $2$ à $6$ est une hausse de $4$, alors que passer de $9$ à $10$, plus haut sur le graphique, n'est qu'une hausse de $1$."
 				]
 			},

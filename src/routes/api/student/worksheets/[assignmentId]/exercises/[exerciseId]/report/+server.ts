@@ -40,7 +40,7 @@
  */
 
 import { fetchStudentAssignmentView } from '#lib/server/worksheets/student-assignment-view.ts';
-import { WORKSHEET_LINE_VERSION, withLineVersion } from '#lib/server/exercise-versions.ts';
+import { withLineContents } from '#lib/server/worksheets/line-contents.ts';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireRole } from '#lib/server/middleware/auth.ts';
@@ -149,9 +149,7 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 		// Step 3: Find the worksheet_exercise by exercise_id within this worksheet
 		const { data: worksheetLine, error: weError } = await locals.supabase
 			.from('worksheet_exercises')
-			.select(
-				`id, line_id, position, variation_index, exercise:exercises (id, title), ${WORKSHEET_LINE_VERSION}`
-			)
+			.select('id, line_id, position, variation_index, exercise:exercises (id, title)')
 			// La ligne de la version que l'élève lit (ADR 0050, Q30 : un ancien membre garde celle
 			// du jour de son départ)
 			.eq('worksheet_version_id', view.worksheet_version_id)
@@ -163,7 +161,7 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 			throw error(404, 'Exercice non trouve dans ce devoir');
 		}
 		// Contenu : la version de la fiche (ADR 0044), celle que l'élève a vue
-		const worksheetExercise = withLineVersion(worksheetLine);
+		const [worksheetExercise] = await withLineContents([worksheetLine]);
 
 		// Step 4: La version et la graine de la copie de l'élève (ADR 0023), par
 		// le même calcul que l'API élève : la page du prof montre ce qu'il a vu

@@ -195,8 +195,7 @@ aujourd'hui, puisque la détection est éteinte.
 - **Vocabulaire de l'écran** : « deck » partout au lieu de « paquet » (« Nouveau deck », « Total
   Decks », « Retour aux decks », « Gestion des decks SRS »), « templates » et « Template ID » suivi
   d'un identifiant brut, « Prochaine review : il y a 24 jours », « Easy », « Again » ; erreurs « Failed to load decks » en anglais ; « attribué » ici,
-  « assigné » là ; « Ratées » en fin de séance pour « Pas réussi ». Tutoiement et vouvoiement mêlés
-  dans la même séance (« Vérifie ta connexion », « Retournez la carte »). Majuscules en trop
+  « assigné » là ; « Ratées » en fin de séance pour « Pas réussi ». Majuscules en trop
   (« Mes Révisions », « À Réviser »).
 - **Paquets personnels** : on ne peut ni en supprimer un, ni lui ajouter une carte après sa
   création.
@@ -544,6 +543,12 @@ une même notion) : la carte suivante attend son départ. Pour cela, les deux `d
 carte de modèle la notion du modèle (`notionId`, `classification_node_id`), lue par
 `toSessionPayload` (absente ou mal formée : `null`). Voir
 [buddy-palotins.md § Réactions en séance](buddy-palotins.md#reactions-en-seance-2026-11-11).
+
+Au téléphone, l'écusson du Palotin est à côté de « Quitter » (`PalotinSeanceBadge`, écart E122 :
+[buddy-palotins.md § Maison et passages](buddy-palotins.md#maison-et-passages-2026-11-11)).
+Le bouton « Signaler un problème » l'y rejoint (`BugReportSeanceButton`, écart E123, décidé par David
+le 2026-12-22) : en bas à droite, il couvrait « Voir la correction ». Garde :
+`e2e/verifs/signaler-revision-ecran.spec.ts`.
 
 « Quitter », en tête de séance (`BackLink kind="quit"`, [composants-ui.md § BackLink](../pratiques/composants-ui.md#backlink--bouton-retour-obligatoire)), ramène là
 où elle a commencé : la page du paquet, ou le Programme si elle en part (`?depuis=programme`, posé par

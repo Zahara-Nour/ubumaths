@@ -218,6 +218,66 @@ describe('ordinateur : panneau à droite (K3-N2, K3-N4)', () => {
 	});
 });
 
+// E121 : `/automaths/test` pose la série dans un calque fixe (z-50), que les marges du `body`
+// ne bougent pas. Le calque a ici les mêmes styles que dans la page.
+describe('séance plein écran : le calque de la série laisse la place (E121)', () => {
+	const STYLE_ID = 'calque-de-test';
+
+	async function openInSession(width: number, height: number) {
+		await page.viewport(width, height);
+		const style = document.head.appendChild(document.createElement('style'));
+		style.id = STYLE_ID;
+		style.textContent =
+			'.series-fullscreen { position: fixed; inset: 0; z-index: 50; overflow-y: auto; }';
+		const layer = document.body.appendChild(document.createElement('div'));
+		layer.className = 'series-fullscreen';
+		const { container } = await render(QuestionCard, {
+			target: layer,
+			props: { instance: question(CALCULS_ONLY), interactive: true, showCalculator: true }
+		});
+		const open = await waitFor(() =>
+			container.querySelector<HTMLButtonElement>('[data-testid="calculator-button"]')
+		);
+		await userEvent.click(open);
+		await calculatorField();
+		return layer;
+	}
+
+	/** L'élément le plus haut, au centre de `target`, est-il dedans ? */
+	function onTop(target: HTMLElement): boolean {
+		const box = target.getBoundingClientRect();
+		return target.contains(
+			document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)
+		);
+	}
+
+	afterEach(() => {
+		document.getElementById(STYLE_ID)?.remove();
+		document.querySelectorAll('.series-fullscreen').forEach((layer) => layer.remove());
+	});
+
+	it('ordinateur : le panneau se voit, le calque s’arrête à son bord', async () => {
+		const layer = await openInSession(1280, 900);
+		const side = panel() as HTMLElement;
+		expect(onTop(side)).toBe(true);
+		expect(layer.getBoundingClientRect().right).toBeLessThanOrEqual(
+			side.getBoundingClientRect().left
+		);
+	});
+
+	it('téléphone : la barre repliée se voit, le calque garde sa place en bas', async () => {
+		const layer = await openInSession(390, 844);
+		await userEvent.click(buttonByText(panel() as HTMLElement, 'Question') as HTMLElement);
+		const bar = await waitFor(() =>
+			document.querySelector<HTMLElement>('[data-testid="calculatrice-barre"]')
+		);
+		expect(onTop(bar)).toBe(true);
+		expect(parseFloat(getComputedStyle(layer).paddingBottom)).toBeGreaterThanOrEqual(
+			bar.getBoundingClientRect().height
+		);
+	});
+});
+
 describe('aperçu du prof : onglet caché', () => {
 	it('le bouton n’est plus affiché : la calculatrice se cache avec lui', async () => {
 		await page.viewport(1280, 900);

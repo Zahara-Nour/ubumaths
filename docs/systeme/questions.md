@@ -331,7 +331,9 @@ vieux fichiers et adresses en `technique`, la base ne le contenant plus ; lectur
 l'exercice qui le proposent, jamais un thème archivé, et ajoute « Géométrie sans coordonnées » quand
 l'exercice a des nœuds de la branche Géométrie de l'arbre (`nodesUnderBranch` ; la géométrie des complexes et des matrices, elle, propose « avec coordonnées » par la correspondance) sans aucun « avec coordonnées » ; `unmatchedThemeIds` signale
 un thème choisi qu'aucun nœud ne propose ; `initialThemeSelection` coche tous les proposés tant
-qu'aucun thème n'est enregistré ; [exercices.md](exercices.md#modèle-de-données)), la traduction
+qu'aucun thème n'est enregistré ; [exercices.md](exercices.md#modèle-de-données)), les **sujets
+d'examen** (`exam-papers.ts`, sans import : précisions, mois, bornes, `examSourceText` pour l'aperçu
+seulement, le texte enregistré étant écrit par la base), la traduction
 (`translation-status.ts`, `translation-draft.ts` : énoncé, correction et réponses `answers_md`), les images (`services/`) et l'avertissement
 `bare-greek-warnings.ts` (`~2pi~` lu 2 × p × i). `isParameterized` (générateur) dit si un
 exercice a des variables, où qu'elles soient (`shared`, niveaux de guidage, ancienne colonne
@@ -495,7 +497,7 @@ _Vérifié le 2026-12-08._
   « Non classés » (jamais perdu). **Filtre par niveau** (`filterTemplatesByGrade`, appliqué avant le
   rangement) : menu « Niveau » (tous par défaut) et case « et niveaux inférieurs » (décochée au départ),
   qui descend l'arbre des prérequis (`getAccessibleGrades` : la 1re techno passe par la 2de, pas par la
-  1re spé) ; un modèle sans niveau n'apparaît sous aucun niveau. Le niveau et la notion affichée
+  1re spé ; la Tle complémentaires passe par la 1re spé, les maths expertes par la Tle spé) ; un modèle sans niveau n'apparaît sous aucun niveau. Le niveau et la notion affichée
   sont gardés dans l'adresse (`?niveau=4&inferieurs=1&notion=<id>`, sans entrée d'historique ; la
   notion désigne aussi sa branche ; notion inconnue ou absente au niveau choisi → première notion), et
   retenus pour la visite (`sessionStorage`, clé `chiphre_automaths_adresse`) : revenu sur `/automaths/catalogue`
@@ -556,8 +558,8 @@ _Vérifié le 2026-12-08._
   « Ajouter à ma série » —, puis « Dans ma série » qui retire la question entière, répétitions et
   durée comprises). Au-dessus de la carte des deux tuiles, catalogue et Ma série (`TileCard`, phase 0 du
   2026-11-26) : une ligne fine, à gauche les niveaux du modèle (`formatGradeBadge`,
-  `src/lib/utils/grade-badge.ts` : « CM1–CM2 » quand chaque niveau a le précédent pour prérequis direct,
-  sinon « CM1 · 6e »), à droite « ‹ 2/5 › » dès deux variations : les flèches changent l'exemple
+  `src/lib/utils/grade-badge.ts` : « CM1–CM2 » quand chaque niveau a le précédent pour prérequis direct
+  d'une année plus tôt, sinon « CM1 · 6e », et « Term Spé · Term Exp »), à droite « ‹ 2/5 › » dès deux variations : les flèches changent l'exemple
   montré (`variationExample`, graine fixe ; l'aperçu du modèle pour sa propre variation). Dans le
   catalogue, et dans Ma série pour un élève ou un visiteur, elles ne changent jamais la série (Ma série :
   les seules variations choisies défilent). La difficulté (`level`) reste dans l'intitulé, nommée
@@ -1101,6 +1103,17 @@ description, consigne, valeurs communes, options, variation N, réponses attendu
 l'enregistre, et la génération n'est jamais bloquée (pas dans `validateTemplate`). Les specs de test
 sont ignorées ; `\dotsc`, `\dotsb` ne sont pas visés.
 
+**Réponse en tête d'une étape du corrigé : `{{solution:html}}. Une probabilité…`.** `{{solution:html}}`
+devient le texte du bon choix, sans rien autour : `{{solution:html}}Une probabilité…` se lisait
+« FauxUne probabilité… » (V340, 287 modèles publiés corrigés le 2026-12-22 par la migration
+`*_questions_series_corrige_contenu.sql`). Décision de David : des modèles propres, pas de rattrapage au
+rendu. **Garde** (`validators/solution-collee.ts`, lue par `checkTemplate`) : refusé, une étape du corrigé
+(variation N ou valeurs communes) qui commence par `{{solution:html}}` collé à un mot, une formule ou un
+guillemet, ou suivi d'une espace et d'une majuscule (« Vrai Elle… ») ou d'une formule qui ouvre une phrase
+(« Faux $a^0=1$ : … ») ; laissés : seul, suivi d'une ponctuation, d'une espace et d'une minuscule (la
+réponse sujet de la phrase : « {{solution:html}} est un diviseur de 21 ») ou d'une formule qui prolonge la
+réponse (`$= …$`, `$<…$`, `$~\unit{cm}$`, `$\,\%$`, `$\approx …$`).
+
 **Case « programme Python »** (bloc ```python-a-ecrire, outil 49) : `FillBlanksInput` monte
 `PythonCaseInput.svelte`, l'éditeur CodeMirror des exercices Python (`PythonEditor`) prérempli par
 `depart:`, librement modifiable ; « Python se charge… » tant que Pyodide n'est pas prêt (runtime
@@ -1133,7 +1146,7 @@ mise dans un groupe (un `[999em]` en tête de ligne serait sinon l'espacement du
 rendus inertes, bornes de rendu mesurées sur la réponse ENTIÈRE ; au-delà, ou plus de 20 lignes,
 texte inerte. Hauteurs cumulées admises : ~97em au pire (20 lignes profondes, mesure du
 commentaire de `resolutionStudentLatex`) ; le test (`simple-correction-resolution.test.ts`) fige un
-plafond de 120em. Le test du corpus (`student-answer-safety.render.test.ts`) lit de même les réponses des
+plafond de 120em. Le test du corpus (`student-answer-safety.corpus-part<N>.test.ts`) lit de même les réponses des
 specs d'une case « résolution » ligne par ligne. ⚠️ `read-only` n'est posé que sur une case verrouillée :
 `read-only="false"` laisse MathLive en lecture seule. « Aller à la première case vide » vise la
 ligne marquée `data-resolution-focus` (la première vide, sinon la dernière).
@@ -2976,7 +2989,7 @@ _Vérifié le 2026-12-08._
   (`checkTemplate` complet) ; avec `scripts/questions`, il borne aussi la garde de complexité
   (`answer-complexity-corpus.ts`, en 8 morceaux
   `answer-complexity-corpus-part<N>.test.ts` : un seul test dépassait 300 s sur la CI) et le rendu
-  sûr (`student-answer-safety.render.test.ts`). Limite : instantané de la relecture, un modèle
+  sûr (`student-answer-safety.corpus-part<N>.test.ts`, en 4 morceaux). Limite : instantané de la relecture, un modèle
   modifié ensuite dans l'éditeur n'est pas couvert.
 - **Corrections rédigées** : `data/corrections/` (lots), outils `pnpm corrections:generate`,
   `pnpm corrections:check`, `pnpm corrections:import` ; rejoués par

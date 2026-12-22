@@ -1,0 +1,115 @@
+{
+	"id": "2c695c23-74d0-44e4-998c-a048ad7d231b",
+	"title": "Soustraction  $x-a=b$",
+	"grades": ["5"],
+	"level": 2,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b}}",
+					"expectedErrors": [
+						{
+							"label": "b − a",
+							"answer": "{{eval:b-a}}",
+							"message": "Tu as soustrait au lieu d'ajouter : pour défaire « soustraire » un nombre, on l'ajoute aux deux membres."
+						},
+						{
+							"label": "Le second membre recopié",
+							"answer": "{{eval:b}}",
+							"message": "Tu as recopié le second membre : il reste à défaire la soustraction, en ajoutant le nombre retiré à x."
+						},
+						{
+							"label": "−(a + b)",
+							"answer": "{{eval:-(a+b)}}",
+							"message": "Il y a une erreur de signe : x moins un nombre positif donne un nombre positif, donc x est plus grand que ce nombre."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$$x-{{a}}={{b}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 x-{{a}}={{b}}                & \\quad \\lrArr \\quad x={{a}}+{{b}}\\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["17"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "9"
+			},
+			"description": "v0 bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "8",
+				"b": "9"
+			},
+			"description": "soustraction au lieu d'addition",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait au lieu d'ajouter : pour défaire « soustraire » un nombre, on l'ajoute aux deux membres."
+			},
+			"variables": {
+				"a": "8",
+				"b": "9"
+			},
+			"description": "Erreur prévue : b − a",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le second membre : il reste à défaire la soustraction, en ajoutant le nombre retiré à x."
+			},
+			"variables": {
+				"a": "8",
+				"b": "9"
+			},
+			"description": "Erreur prévue : Le second membre recopié",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une erreur de signe : x moins un nombre positif donne un nombre positif, donc x est plus grand que ce nombre."
+			},
+			"variables": {
+				"a": "8",
+				"b": "9"
+			},
+			"description": "Erreur prévue : −(a + b)",
+			"variationIndex": 0
+		}
+	]
+}

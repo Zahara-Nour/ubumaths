@@ -1,0 +1,154 @@
+{
+	"id": "904aef8d-7031-47b3-9340-ba82f38f7282",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "5-095"
+	},
+	"title": "Cours : vrai ou faux sur le graphique cartésien",
+	"description": "Vrai ou faux : l'abscisse sur l'axe horizontal ; l'ordonnée ne se lit pas sur l'axe horizontal ; une colonne a | b donne le point (a ; b), pas (b ; a)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un repère, le point de coordonnées $({{a}} ; {{b}})$ est à ${{a}}$ sur l'axe horizontal.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La première coordonnée, l'abscisse ${{a}}$, se lit sur l'axe horizontal ; la seconde, l'ordonnée ${{b}}$, sur l'axe vertical."
+				]
+			},
+			"hint": "Laquelle des deux coordonnées est l'abscisse ?"
+		},
+		{
+			"statement": "Sur un graphique cartésien, l'ordonnée d'un point se lit sur l'axe horizontal.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. L'ordonnée se lit sur l'axe **vertical** ; c'est l'abscisse qui se lit sur l'axe horizontal."
+				]
+			},
+			"hint": "Sur quel axe lit-on l'abscisse ?"
+		},
+		{
+			"statement": "Le tableau donne la hauteur d'une plante selon son âge.\n\n| Âge (semaines) | ${{a}}$ |\n|---|---|\n| Hauteur (cm) | ${{b}}$ |\n\nCette colonne donne le point de coordonnées $({{b}} ; {{a}})$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "8..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La valeur de départ, l'âge, est l'abscisse ; la valeur obtenue, la hauteur, est l'ordonnée.",
+					"Le point est $({{a}} ; {{b}})$ : l'ordre compte."
+				]
+			},
+			"hint": "Quelle grandeur va sur l'axe horizontal ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

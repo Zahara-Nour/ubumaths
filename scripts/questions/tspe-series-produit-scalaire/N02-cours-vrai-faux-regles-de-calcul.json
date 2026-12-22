@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est la **symétrie** du produit scalaire, vraie dans l'espace comme dans le plan."
+					"{{solution:html}}. C'est la **symétrie** du produit scalaire, vraie dans l'espace comme dans le plan."
 				]
 			},
 			"hint": "Le produit scalaire se calcule comme un produit, mais son résultat est un nombre."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Par **bilinéarité**, les nombres sortent du produit scalaire : $\\left(2\\vec{u}\\right)\\cdot\\left(3\\vec{v}\\right)=2\\times3\\times\\vec{u}\\cdot\\vec{v}=6\\,\\vec{u}\\cdot\\vec{v}$."
+					"{{solution:html}}. Par **bilinéarité**, les nombres sortent du produit scalaire : $\\left(2\\vec{u}\\right)\\cdot\\left(3\\vec{v}\\right)=2\\times3\\times\\vec{u}\\cdot\\vec{v}=6\\,\\vec{u}\\cdot\\vec{v}$."
 				]
 			},
 			"hint": "Le produit scalaire se calcule comme un produit, mais son résultat est un nombre."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Dans un cube $ABCDEFGH$, $\\overrightarrow{AB}\\cdot\\overrightarrow{AE}=0$ alors que ni $\\overrightarrow{AB}$ ni $\\overrightarrow{AE}$ n'est nul : ils sont **orthogonaux**.",
+					"{{solution:html}}. Dans un cube $ABCDEFGH$, $\\overrightarrow{AB}\\cdot\\overrightarrow{AE}=0$ alors que ni $\\overrightarrow{AB}$ ni $\\overrightarrow{AE}$ n'est nul : ils sont **orthogonaux**.",
 					"La règle « produit nul » des réels ne vaut pas pour le produit scalaire."
 				]
 			},
@@ -75,7 +75,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\vec{u}\\cdot\\vec{v}$ est un nombre : on ne peut pas lui ajouter le vecteur $\\vec{w}$.",
+					"{{solution:html}}. $\\vec{u}\\cdot\\vec{v}$ est un nombre : on ne peut pas lui ajouter le vecteur $\\vec{w}$.",
 					"La distributivité donne $\\vec{u}\\cdot\\left(\\vec{v}+\\vec{w}\\right)=\\vec{u}\\cdot\\vec{v}+\\vec{u}\\cdot\\vec{w}$."
 				]
 			},

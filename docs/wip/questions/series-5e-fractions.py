@@ -103,7 +103,7 @@ def choix_fixe(enonce, bloc, reponse, steps, hint, variables=None, conditions=No
 def vrai_faux(affirmation, vrai, steps, hint, variables=None, conditions=None):
     return tirage({'statement': affirmation + VRAI_FAUX, 'variables': [], 'conditions': [],
                    'blanks': [{'expectedAnswer': '0' if vrai else '1'}],
-                   'correction': {'steps': ['{{solution:html}}' + steps[0]] + steps[1:]},
+                   'correction': {'steps': ['{{solution:html}}. ' + steps[0]] + steps[1:]},
                    'hint': hint}, variables, conditions)
 
 

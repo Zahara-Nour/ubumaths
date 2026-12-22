@@ -131,7 +131,7 @@ test('affectation : menu Déclinaison, avertissement, badge, confirmation unique
 	await page.getByRole('option', { name: 'Soutien' }).click();
 	await expect(trackMenu).toHaveText(/Soutien/);
 	await page.screenshot({ path: `${SHOTS_DIR}/formulaire.png`, fullPage: true });
-	await page.getByRole('button', { name: "Creer l'assignation" }).click();
+	await page.getByRole('button', { name: "Créer l'assignation" }).click();
 
 	await expect(editButtons).toHaveCount(2);
 	await expect(soutienBadges).toHaveCount(1);
@@ -140,7 +140,7 @@ test('affectation : menu Déclinaison, avertissement, badge, confirmation unique
 	await editButtons.nth(1).click();
 	await trackMenu.click();
 	await page.getByRole('option', { name: 'Soutien' }).click();
-	await page.getByRole('button', { name: "Mettre a jour l'assignation" }).click();
+	await page.getByRole('button', { name: "Mettre à jour l'assignation" }).click();
 	await expect(page.getByText('Changer la déclinaison ?')).toBeVisible();
 	await page.getByRole('button', { name: 'Changer de déclinaison' }).click();
 

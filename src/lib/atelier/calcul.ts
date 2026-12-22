@@ -76,10 +76,14 @@ export function valueAnswerOf(
  * brut s'affichait).
  */
 function plainApproximate(latex: string): string {
-	return latex
-		.replace(/\{,\}/g, ',')
-		.replace(/~?\{\}\^\{\\circ\}/g, '°')
-		.replace(/~\\(?:mathrm|text)\{([^{}]*)\}/g, ' $1')
-		.replace(/\^2/g, '²')
-		.replace(/\^3/g, '³');
+	return (
+		latex
+			.replace(/\{,\}/g, ',')
+			// Chiffres groupés (`12\,345`, V341) : l'espace fine insécable du texte
+			.replace(/(?<=\d)\\,(?=\d)/g, '\u202f')
+			.replace(/~?\{\}\^\{\\circ\}/g, '°')
+			.replace(/~\\(?:mathrm|text)\{([^{}]*)\}/g, ' $1')
+			.replace(/\^2/g, '²')
+			.replace(/\^3/g, '³')
+	);
 }

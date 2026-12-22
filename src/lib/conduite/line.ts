@@ -242,6 +242,9 @@ import {
 	decimalCommaProse,
 	decimalCommaStep,
 	decimalCommaText,
+	displayLatex,
+	displayStep,
+	displayText,
 	commaRefusal,
 	coupleOrSetRefusal
 } from '#lib/mathAST/cli/core/decimal-comma.ts';
@@ -249,7 +252,7 @@ import { readTypedPart } from '#lib/mathAST/cli/core/door.ts';
 import { namedDerivative } from '#lib/mathAST/cli/core/derivative-name.ts';
 import { cellCitedIn, cellInCalculMessage } from '#lib/atelier/grid.ts';
 import { functionsListing, valuesListing } from '#lib/atelier/listing.ts';
-import { groupNumberText } from '#lib/mathAST/digit-grouping.ts';
+import { groupNumberText, ungroupNumbers } from '#lib/mathAST/digit-grouping.ts';
 
 // =============================================================================
 // Types
@@ -285,6 +288,13 @@ export interface LineSession {
 	 * est la même.
 	 */
 	readonly fullPrecision?: true;
+	/**
+	 * Des réponses aux chiffres NON groupés (`250000`, pas `250 000`) : la
+	 * calculatrice relit la réponse comme une donnée (`Ans`, comparaison exacte /
+	 * approchée) et a ses propres affichages (V341, David, 2026-12-22). Absent :
+	 * chiffres groupés, règle du BIPM (`displayLatex`).
+	 */
+	readonly ungrouped?: true;
 	/**
 	 * Le contexte de calcul tel que l'outil le lit : la calculatrice en degrés y
 	 * relit le corps de ses fonctions en degrés (chantier `calculatrice`, B1).
@@ -2683,6 +2693,68 @@ export function runInput(
 	text: string,
 	provenance: Provenance = 'text'
 ): CalcResult {
+	const line = withoutDigitGroups(session, text);
+	const result = runUngrouped(session, line, provenance);
+	// L'écho reste ce qui a été tapé
+	return line !== text && 'input' in result && result.input === line
+		? { ...result, input: text }
+		: result;
+}
+
+/**
+ * Les commandes où l'espace sépare les arguments (`.binomiale X 10 500`,
+ * `.simuler L M 100`), ou qui lisent des modalités (`.filtrer`) : `10 500` n'y
+ * est pas un nombre (V353, David, 2026-12-22).
+ */
+const SPACED_ARGUMENT_COMMANDS = new Set([
+	'simulate',
+	'frequency',
+	'samples',
+	'draw',
+	'filter',
+	'binomial',
+	'geometric',
+	'uniform',
+	'exponential',
+	'gaussian',
+	'poisson',
+	'student',
+	'chisquared',
+	'fisher',
+	'gamma',
+	'beta',
+	'hypergeometric'
+]);
+
+/**
+ * Les commandes qui se tapent aussi sans mots, un nombre après l'autre
+ * (`.intégrer x 1 100`, `.taylor exp(x) 2 100`) : les
+ * milliers ne s'y lisent qu'avec leurs mots (`.intégrer x de 0 à 1 000`).
+ */
+const WORDS_FOR_GROUPS: ReadonlyMap<string, RegExp> = new Map([
+	['integrate', /\sde\s.*\sà\s/s],
+	['taylor', /\sordre\s/]
+]);
+
+/** Une ligne qui définit : `a = …`, `f(x) = …`, `u_{n+1} = …`. */
+const DEFINITION_LINE = /^\s*\p{L}[\p{L}\d]*(?:_(?:\w|\{[^{}]*\}))?['′]*\s*(?:\([^()]*\))?\s*=/u;
+
+/**
+ * `123 450 + 1` se lit `123450 + 1` (V353). Une définition garde son écriture,
+ * que l'élève réédite et que le parseur lit déjà ; sauf une liste
+ * (`L = 1 000 ; 2 000`), que les commandes de données relisent case par case.
+ */
+function withoutDigitGroups(session: LineSession, text: string): string {
+	const command = /^\.(\S+)/.exec(resolveCommand(text.trim()))?.[1];
+	if (command !== undefined) {
+		const name = catalogCommandOf(session.engine, command)?.name ?? command;
+		if (SPACED_ARGUMENT_COMMANDS.has(name)) return text;
+		return WORDS_FOR_GROUPS.get(name)?.test(text) === false ? text : ungroupNumbers(text);
+	}
+	return DEFINITION_LINE.test(text) && !text.includes(';') ? text : ungroupNumbers(text);
+}
+
+function runUngrouped(session: LineSession, text: string, provenance: Provenance): CalcResult {
 	// `avec x ≠ 0` / `dans ]0;+∞[` (tidy-conditions, § 3) : l'hypothèse est
 	// coupée AVANT tout calcul, la ligne se calcule sans elle, puis la lit
 	const split = provenance === 'text' ? hypothesisOf(session, text) : null;
@@ -2713,6 +2785,7 @@ export function runInput(
 					);
 	return resultWithDegreeSign(
 		resultWithDecimalComma(
+			session,
 			measureLine(
 				session.atelier,
 				line,
@@ -3083,35 +3156,50 @@ function approximatedResult(atelier: CalcHolder, text: string, result: CalcResul
 }
 
 /**
+ * Les écritures d'une réponse : chiffres groupés (V341), sauf pour une session
+ * `ungrouped` (la calculatrice), qui garde la virgule seule.
+ */
+function writersOf(session: LineSession): {
+	readonly text: (written: string) => string;
+	readonly latex: (written: string) => string;
+	readonly step: (written: RenderedStep) => RenderedStep;
+} {
+	return session.ungrouped === true
+		? { text: decimalCommaText, latex: decimalCommaLatex, step: decimalCommaStep }
+		: { text: displayText, latex: displayLatex, step: displayStep };
+}
+
+/**
  * Ce qu'affiche une ligne, décimaux écrits à la française (`0,5`, `0{,}5`).
  *
  * L'arbre (`ast`) et l'écho (`input`) ne sont pas convertis.
  */
-function resultWithDecimalComma(result: CalcResult): CalcResult {
+function resultWithDecimalComma(session: LineSession, result: CalcResult): CalcResult {
+	const { text, latex, step } = writersOf(session);
 	switch (result.kind) {
 		case 'calcul':
 			return {
 				...result,
-				output: decimalCommaText(result.output),
-				...(result.latex !== undefined && { latex: decimalCommaLatex(result.latex) }),
+				output: text(result.output),
+				...(result.latex !== undefined && { latex: latex(result.latex) }),
 				// Le LaTeX promis (`fullPrecision`) : `0{,}9166…`, comme la porte du registre
 				...(result.fullDecimal !== undefined && {
 					fullDecimal: decimalCommaLatex(result.fullDecimal)
 				}),
-				...(result.steps !== undefined && { steps: result.steps.map(decimalCommaStep) }),
-				...alternativeWithDecimalComma(result.alternative),
+				...(result.steps !== undefined && { steps: result.steps.map(step) }),
+				...alternativeWithDecimalComma(result.alternative, latex),
 				...(result.note !== undefined && { note: decimalCommaProse(result.note) })
 			};
 		case 'commande':
 			return {
 				...result,
-				output: decimalCommaText(result.output),
-				...(result.latex !== undefined && { latex: decimalCommaLatex(result.latex) }),
-				...(result.steps !== undefined && { steps: result.steps.map(decimalCommaStep) }),
-				...(result.summary !== undefined && { summary: result.summary.map(decimalCommaStep) }),
+				output: text(result.output),
+				...(result.latex !== undefined && { latex: latex(result.latex) }),
+				...(result.steps !== undefined && { steps: result.steps.map(step) }),
+				...(result.summary !== undefined && { summary: result.summary.map(step) }),
 				...(result.table !== undefined && { table: decimalCommaDeep(result.table) }),
 				...(result.note !== undefined && { note: decimalCommaProse(result.note) }),
-				...alternativeWithDecimalComma(result.alternative)
+				...alternativeWithDecimalComma(result.alternative, latex)
 			};
 		// La commande que cite un refus se relit avec ses virgules
 		// (`decimalCommaInput`) : il les écrit, comme le reste de la ligne
@@ -3129,7 +3217,10 @@ function resultWithDecimalComma(result: CalcResult): CalcResult {
 }
 
 /** L'autre écriture d'une ligne, décimaux à la française comme la ligne elle-même. */
-function alternativeWithDecimalComma(alternative: Alternative | undefined): {
+function alternativeWithDecimalComma(
+	alternative: Alternative | undefined,
+	latex: (written: string) => string
+): {
 	alternative?: Alternative;
 } {
 	return alternative === undefined
@@ -3137,7 +3228,7 @@ function alternativeWithDecimalComma(alternative: Alternative | undefined): {
 		: {
 				alternative: {
 					...alternative,
-					latex: decimalCommaLatex(alternative.latex),
+					latex: latex(alternative.latex),
 					// La note passe à la virgule (`decimalCommaProse`) : la phrase à
 					// retirer aussi, sinon elle ne s'y retrouve plus (revue de E9)
 					...(alternative.outdatedNote !== undefined && {
@@ -3170,20 +3261,24 @@ function latexName(name: string): string {
 export function runReciprocal(session: LineSession, name: string): CalcResult {
 	const { screen } = session.atelier;
 	if (screen === undefined) return { kind: 'refus', message: screenOnly('réciproque') };
-	return resultWithDecimalComma(reciprocalResult(screen, name, undefined, `.réciproque ${name}`));
+	return resultWithDecimalComma(
+		session,
+		reciprocalResult(screen, name, undefined, `.réciproque ${name}`)
+	);
 }
 
 /** Une action, décimaux à la française — même règle que `resultWithDecimalComma`. */
-function outcomeWithDecimalComma(outcome: ActionOutcome): ActionOutcome {
+function outcomeWithDecimalComma(session: LineSession, outcome: ActionOutcome): ActionOutcome {
 	if (!outcome.ok) return outcome;
+	const { text, latex, step } = writersOf(session);
 	return {
 		...outcome,
-		output: decimalCommaText(outcome.output),
-		...(outcome.latex !== undefined && { latex: decimalCommaLatex(outcome.latex) }),
-		...(outcome.steps !== undefined && { steps: outcome.steps.map(decimalCommaStep) }),
-		...(outcome.summary !== undefined && { summary: outcome.summary.map(decimalCommaStep) }),
+		output: text(outcome.output),
+		...(outcome.latex !== undefined && { latex: latex(outcome.latex) }),
+		...(outcome.steps !== undefined && { steps: outcome.steps.map(step) }),
+		...(outcome.summary !== undefined && { summary: outcome.summary.map(step) }),
 		...(outcome.table !== undefined && { table: decimalCommaDeep(outcome.table) }),
-		...alternativeWithDecimalComma(outcome.alternative)
+		...alternativeWithDecimalComma(outcome.alternative, latex)
 	};
 }
 
@@ -3826,7 +3921,7 @@ export function runAction(
 	name: string,
 	argument?: string
 ): ActionOutcome {
-	return outcomeWithDecimalComma(computeAction(session, actionId, name, argument));
+	return outcomeWithDecimalComma(session, computeAction(session, actionId, name, argument));
 }
 
 function computeAction(

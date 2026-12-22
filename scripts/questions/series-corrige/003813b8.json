@@ -1,0 +1,247 @@
+{
+	"id": "003813b8-8c74-4b7b-9c19-d2673fed34ad",
+	"title": "Cours : priorités avec des relatifs, vrai ou faux",
+	"description": "Vrai ou faux : × avant +, ÷ et × de gauche à droite, parenthèse d'abord, − (−b) × c",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Quelle opération est prioritaire ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Pour calculer $(-{{a}}) + {{b}} \\times (-{{c}})$, on commence par $(-{{a}}) + {{b}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La multiplication passe avant l'addition : on commence par ${{b}} \\times (-{{c}})$.",
+					"$$\\begin{align} (-{{a}}) + {{b}} \\times (-{{c}}) &= (-{{a}}) + (-{{eval:b*c}}) \\\\ &= -{{eval:a+b*c}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"hint": "Dans quel sens fait-on une division et une multiplication qui se suivent ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "$(-{{p}}) \\div {{b}} \\times (-{{c}}) = {{k}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "p",
+					"expression": "{{eval:b*c*k}}"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. À priorité égale, on calcule de gauche à droite : d'abord $(-{{p}}) \\div {{b}}$.",
+					"$$\\begin{align} (-{{p}}) \\div {{b}} \\times (-{{c}}) &= (-{{eval:c*k}}) \\times (-{{c}}) \\\\ &= {{eval:c*c*k}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"hint": "Commence par la parenthèse.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$(-{{a}} - {{b}}) \\times {{c}} = -{{eval:(a+b)*c}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. On calcule d'abord la parenthèse : $-{{a}} - {{b}} = -{{eval:a+b}}$.",
+					"Puis $(-{{eval:a+b}}) \\times {{c}} = -{{eval:(a+b)*c}}$ (signes contraires)."
+				]
+			}
+		},
+		{
+			"hint": "Quelle opération est prioritaire ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "${{a}} - (-{{b}}) \\times {{c}} = {{eval:(a+b)*c}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La multiplication passe avant la soustraction : $(-{{b}}) \\times {{c}} = -{{eval:b*c}}$.",
+					"$$\\begin{align} {{a}} - (-{{b}}) \\times {{c}} &= {{a}} - (-{{eval:b*c}}) \\\\ &= {{eval:a+b*c}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "2",
+				"c": "2",
+				"k": "2",
+				"p": "8"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"b": "2",
+				"c": "2",
+				"k": "2",
+				"p": "8"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"c": "2"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"c": "2"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "2"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "2"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 3
+		}
+	]
+}

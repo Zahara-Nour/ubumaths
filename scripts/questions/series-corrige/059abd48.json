@@ -1,0 +1,155 @@
+{
+	"id": "059abd48-238a-48a8-8b09-c8b275965cf7",
+	"title": "Cours : vrai ou faux sur l’écriture d’une formule",
+	"description": "Vrai ou faux : 3n = 3 + n (faux) ; n × n = 2n (faux) ; n + n + n = 3n (vrai) ; 5 × n s’écrit 5n (vrai)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Quel signe est sous-entendu entre $3$ et $n$ ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "$3n$ veut dire $3 + n$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $3n$ veut dire $3 \\times n$ : le signe $\\times$ est sous-entendu devant la lettre.",
+					"Par exemple, pour $n = 5$ : $3n = 3 \\times 5 = 15$, alors que $3 + n = 8$."
+				]
+			}
+		},
+		{
+			"hint": "Essaie avec $n = 5$.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "$n \\times n = 2n$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $n \\times n$ s'écrit $n^2$ : c'est le carré de $n$.",
+					"$2n = n + n$ est le double de $n$. Pour $n = 5$ : $n \\times n = 25$, alors que $2n = 10$."
+				]
+			}
+		},
+		{
+			"hint": "Ajouter trois fois le même nombre, c'est le multiplier par combien ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$n + n + n = 3n$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Ajouter trois fois $n$, c'est multiplier $n$ par $3$ : $n + n + n = 3 \\times n = 3n$."
+				]
+			}
+		},
+		{
+			"hint": "Peut-on supprimer le signe $\\times$ devant une lettre ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$5 \\times n$ s'écrit $5n$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le signe $\\times$ se sous-entend devant une lettre : $5 \\times n = 5n$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 3
+		}
+	]
+}

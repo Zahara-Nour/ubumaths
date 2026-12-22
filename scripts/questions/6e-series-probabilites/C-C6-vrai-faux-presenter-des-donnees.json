@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Chaque personne a donné une réponse, comptée une fois : la somme des effectifs est le nombre de personnes."
+					"{{solution:html}}. Chaque personne a donné une réponse, comptée une fois : la somme des effectifs est le nombre de personnes."
 				]
 			},
 			"hint": "Combien de fois chaque personne est-elle comptée ?"
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}L'en-tête « Pluie (mm) » dit que toutes les mesures de la colonne sont en millimètres."
+					"{{solution:html}}. L'en-tête « Pluie (mm) » dit que toutes les mesures de la colonne sont en millimètres."
 				]
 			},
 			"hint": "Où lit-on l'unité d'une colonne ?"
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}L'effectif d'une catégorie, c'est le nombre de fois où **cette** catégorie apparaît dans les réponses."
+					"{{solution:html}}. L'effectif d'une catégorie, c'est le nombre de fois où **cette** catégorie apparaît dans les réponses."
 				]
 			},
 			"hint": "Que compte-t-on pour le football ?"
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Il manque une réponse : on a oublié de compter un élève.",
+					"{{solution:html}}. Il manque une réponse : on a oublié de compter un élève.",
 					"On recompte avant d'utiliser le tableau."
 				]
 			},

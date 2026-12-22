@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$(-{{n}})^2=(-{{n}})\\times(-{{n}})={{eval:n*n}}$ : le produit de deux négatifs est positif.",
+					"{{solution:html}}. $(-{{n}})^2=(-{{n}})\\times(-{{n}})={{eval:n*n}}$ : le produit de deux négatifs est positif.",
 					"L'image de $-{{n}}$ est ${{eval:n*n}}$ ; une image par la fonction carré n'est jamais négative."
 				]
 			},
@@ -53,7 +53,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}L'image de ${{n}}$ est ${{n}}^2={{eval:n*n}}$ : le point $({{n}}\\,;{{eval:n*n}})$ est sur la courbe.",
+					"{{solution:html}}. L'image de ${{n}}$ est ${{n}}^2={{eval:n*n}}$ : le point $({{n}}\\,;{{eval:n*n}})$ est sur la courbe.",
 					"Un point est sur la courbe quand son ordonnée est l'image de son abscisse."
 				]
 			},
@@ -75,7 +75,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$(-{{n}})^2={{n}}^2={{eval:n*n}}$.",
+					"{{solution:html}}. $(-{{n}})^2={{n}}^2={{eval:n*n}}$.",
 					"Deux nombres opposés ont la même image : la courbe est symétrique par rapport à l'axe des ordonnées."
 				]
 			},
@@ -92,7 +92,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les points $(0\\,;0)$, $(1\\,;1)$ et $(2\\,;4)$ ne sont pas alignés : de $0$ à $1$, on monte de $1$ ; de $1$ à $2$, de $3$.",
+					"{{solution:html}}. Les points $(0\\,;0)$, $(1\\,;1)$ et $(2\\,;4)$ ne sont pas alignés : de $0$ à $1$, on monte de $1$ ; de $1$ à $2$, de $3$.",
 					"La courbe est une **parabole**."
 				]
 			},

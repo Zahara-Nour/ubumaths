@@ -1,0 +1,156 @@
+{
+	"id": "348422f6-3aa2-4192-bed6-2d6b59f64e90",
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "4-080"
+	},
+	"title": "Méthode : calculer une évolution avec le coefficient",
+	"description": "Ranger les étapes d'une baisse de t % ; le premier calcul pour retrouver un taux",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un prix de ${{p}}~\\unit{€}$ baisse de ${{t}}~\\%$. Range les étapes du calcul du nouveau prix.\n\n```ranger\nsigne: aucun\n- On écrit le taux en écriture décimale : ${{t}}~\\% = {{eval:t/100;d}}$.\n- On calcule le coefficient multiplicateur : $1 - {{eval:t/100;d}} = {{eval:1-t/100;d}}$.\n- On multiplie l'ancien prix par ce coefficient : ${{p}} \\times {{eval:1-t/100;d}} = {{eval:p*(100-t)/100;d}}$.\n- On conclut : le nouveau prix est ${{eval:p*(100-t)/100;d}}~\\unit{€}$.\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "40|60|80|120"
+				},
+				{
+					"name": "t",
+					"expression": "15|20|25|30|35"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le taux d'abord, puis le coefficient, puis une seule multiplication.",
+					"Le coefficient est plus petit que $1$ : le nouveau prix est plus petit que l'ancien, comme prévu."
+				]
+			},
+			"hint": "De quoi as-tu besoin pour trouver le coefficient ?"
+		},
+		{
+			"statement": "Un prix passe de ${{a}}~\\unit{€}$ à ${{b}}~\\unit{€}$. Pour trouver le coefficient multiplicateur, puis le pourcentage d'évolution, on commence par calculer…\n\n```choix\n- ${{b}} \\div {{a}}$\n- ${{b}} - {{a}}$, qui est le pourcentage\n- ${{a}} \\div {{b}}$\n- ${{a}} \\times {{b}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "40|50|80"
+				},
+				{
+					"name": "h",
+					"expression": "4|8|12"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+h"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient multiplicateur est la valeur d'**arrivée** divisée par la valeur de **départ** : ${{b}} \\div {{a}} = {{eval:b/a;d}}$. On le compare ensuite à $1$ pour lire le taux.",
+					"${{b}} - {{a}}$ est un écart en euros, pas un pourcentage ; ${{a}} \\div {{b}}$ revient de l'arrivée au départ ; le produit des deux prix n'a pas de sens."
+				]
+			},
+			"hint": "Par quel nombre faut-il multiplier ${{a}}$ pour obtenir ${{b}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"p": "80",
+				"t": "25"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"p": "80",
+				"t": "25"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "80",
+				"t": "25"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "arrivée ÷ départ",
+			"variationIndex": 1,
+			"variables": {
+				"a": "50",
+				"h": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : l'écart lu comme un pourcentage",
+			"variationIndex": 1,
+			"variables": {
+				"a": "50",
+				"h": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : départ ÷ arrivée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "50",
+				"h": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le produit",
+			"variationIndex": 1,
+			"variables": {
+				"a": "50",
+				"h": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

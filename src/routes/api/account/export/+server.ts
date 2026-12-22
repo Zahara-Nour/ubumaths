@@ -218,8 +218,9 @@ export const GET: RequestHandler = async ({ locals }) => {
 				.from('tutor_conversations')
 				.select(
 					// Inférences sur l'élève comprises (niveau d'aide, triche détectée, effort) : le
-					// droit d'accès (art. 15) les couvre.
-					'id, exercise_topic, exercise_statement, exercise_correction, started_at, ended_at, message_count, max_help_level_reached, effort_score, topics_covered, created_at, tutor_messages(role, content, help_method_used, help_level, cheat_detected, created_at)'
+					// droit d'accès (art. 15) les couvre. Pas `exercise_correction` : contenu du prof,
+					// que l'élève ne lit pas avant sa libération.
+					'id, exercise_topic, exercise_statement, started_at, ended_at, message_count, max_help_level_reached, effort_score, topics_covered, created_at, tutor_messages(role, content, help_method_used, help_level, cheat_detected, created_at)'
 				)
 				.eq('student_id', userId)
 				.order('created_at', { ascending: false })

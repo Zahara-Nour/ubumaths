@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Multiplier par $0.1$, c'est diviser par $10$ : le résultat est **plus petit**. Par exemple, $8\\times0.1=\\textcolor{{{color:primary.0}}}{0.8}$."
+					"{{solution:html}}. Multiplier par $0.1$, c'est diviser par $10$ : le résultat est **plus petit**. Par exemple, $8\\times0.1=\\textcolor{{{color:primary.0}}}{0.8}$."
 				]
 			},
 			"hint": "Multiplier par $0.1$, c'est diviser par $10$."
@@ -47,7 +47,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Multiplier par $0.01$, c'est diviser par $100$ : chaque chiffre recule de $2$ rangs. ${{n}}\\times0.01=\\textcolor{{{color:primary.0}}}{{{eval:n/100;d}}}$."
+					"{{solution:html}}. Multiplier par $0.01$, c'est diviser par $100$ : chaque chiffre recule de $2$ rangs. ${{n}}\\times0.01=\\textcolor{{{color:primary.0}}}{{{eval:n/100;d}}}$."
 				]
 			},
 			"hint": "Multiplier par $0.1$, c'est diviser par $10$."
@@ -72,7 +72,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Multiplier par $0.1$, c'est diviser par $10$ : **chaque chiffre** recule d'un rang, le ${{a}}$ des unités devient le ${{a}}$ des dixièmes.",
+					"{{solution:html}}. Multiplier par $0.1$, c'est diviser par $10$ : **chaque chiffre** recule d'un rang, le ${{a}}$ des unités devient le ${{a}}$ des dixièmes.",
 					"${{a}}.{{b}}\\times0.1=\\textcolor{{{color:primary.0}}}{0.{{a}}{{b}}}$."
 				]
 			},

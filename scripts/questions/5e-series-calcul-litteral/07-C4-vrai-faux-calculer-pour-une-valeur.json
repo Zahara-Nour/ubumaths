@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{k}}x$ veut dire ${{k}} \\times x$ : on rétablit le signe $\\times$, on n'écrit pas les chiffres côte à côte.",
+					"{{solution:html}}. ${{k}}x$ veut dire ${{k}} \\times x$ : on rétablit le signe $\\times$, on n'écrit pas les chiffres côte à côte.",
 					"Pour $x = {{a}}$ : ${{k}}x = {{k}} \\times {{a}} = {{eval:k*a}}$."
 				]
 			},
@@ -57,7 +57,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$x^2 = x \\times x$ : c'est le carré de $x$, pas son double.",
+					"{{solution:html}}. $x^2 = x \\times x$ : c'est le carré de $x$, pas son double.",
 					"Pour $x = {{a}}$ : $x^2 = {{a}} \\times {{a}} = {{eval:a*a}}$."
 				]
 			},
@@ -79,7 +79,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On remplace $x$ par ${{a}}$ et on calcule d'abord le produit : $2 \\times {{a}} + 1 = {{eval:2*a}} + 1 = {{eval:2*a+1}}$."
+					"{{solution:html}}. On remplace $x$ par ${{a}}$ et on calcule d'abord le produit : $2 \\times {{a}} + 1 = {{eval:2*a}} + 1 = {{eval:2*a+1}}$."
 				]
 			},
 			"hint": "Remplace $x$ par ${{a}}$, puis respecte les priorités."
@@ -104,7 +104,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le carré passe avant la multiplication : ${{k}}x^2 = {{k}} \\times x^2$.",
+					"{{solution:html}}. Le carré passe avant la multiplication : ${{k}}x^2 = {{k}} \\times x^2$.",
 					"Pour $x = {{a}}$ : ${{k}} \\times {{a}}^2 = {{k}} \\times {{eval:a*a}} = {{eval:k*a*a}}$. ${{eval:(k*a)^2}}$ serait $({{k}} \\times {{a}})^2$, qui vient de $({{k}}x)^2$."
 				]
 			},

@@ -125,8 +125,9 @@ l'historique de l'analyse d'impact.
 - **La finir et la signer** (écart T15) : responsable, délégué et point de vue des familles sont
   encore « à compléter » ; l'identité du responsable manque aussi sur les mentions légales (T14).
 - **Les liens des parents** : les journaux d'exécution de Vercel gardent l'adresse des pages, donc
-  le lien du carnet ou de l'invitation (non vérifié) ; et le lien de l'accord des parents est gardé
-  en clair dans la base, contrairement aux deux autres.
+  le lien du carnet ou de l'invitation (non vérifié). Le lien de l'accord des parents n'est plus
+  cherché que par son empreinte, comme les deux autres ; les codes des demandes créées avant le
+  2026-12-21 restent en clair dans la base jusqu'au retrait de l'ancienne colonne (T52).
 - **Plan d'action** : confirmer la base légale de chaque traitement ; trancher la durée des
   journaux (30 jours aujourd'hui, ou un an comme le demande la loi sur l'économie numérique pour
   identifier un auteur) ; ranger les preuves d'acceptation des contrats des prestataires ;

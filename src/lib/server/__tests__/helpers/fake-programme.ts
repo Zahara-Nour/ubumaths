@@ -76,6 +76,9 @@ export function answerProgramme(table: string, calls: Call[]): Result | undefine
 	if (byIds) rows = rows.filter((p) => byIds.includes(p.id));
 	const byId = argsOf(calls, 'eq', 'id')?.[1];
 	if (byId !== undefined) rows = rows.filter((p) => p.id === byId);
+	const byNodeIds = argsOf(calls, 'in', 'node_id')?.[1] as string[] | undefined;
+	if (byNodeIds) rows = rows.filter((p) => byNodeIds.includes(p.node_id));
+	if (argsOf(calls, 'not', 'grade')) rows = rows.filter((p) => p.grade !== null);
 	const grade = argsOf(calls, 'eq', 'grade')?.[1];
 	if (grade !== undefined) rows = rows.filter((p) => p.grade === grade);
 	if (argsOf(calls, 'is', 'archived_at')) rows = rows.filter((p) => p.archived_at === null);

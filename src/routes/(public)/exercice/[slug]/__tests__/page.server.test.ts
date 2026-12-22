@@ -16,27 +16,33 @@ type ExerciseRow = Database['public']['Tables']['exercises']['Row'] & ExerciseVe
 
 vi.mock('#lib/server/exercises.ts', () => ({
 	getExerciseBySlug: vi.fn(),
-	getExercise: vi.fn()
+	getExercise: vi.fn(),
+	isPrivateExercise: vi.fn(async () => false)
 }));
 vi.mock('#lib/server/exercise-share-tokens.ts', () => ({
 	getExerciseByShareToken: vi.fn()
 }));
 
-const { getExerciseBySlug } = await import('#lib/server/exercises.ts');
+const { getExerciseBySlug, isPrivateExercise } = await import('#lib/server/exercises.ts');
 const { getExerciseByShareToken } = await import('#lib/server/exercise-share-tokens.ts');
 const { load } = await import('../+page.server');
 
-function exerciseRow(overrides: Partial<ExerciseRow> = {}): ExerciseRow & { tags: string[] } {
+function exerciseRow(
+	overrides: Partial<ExerciseRow> = {}
+): ExerciseRow & { tags: string[]; level: null } {
 	return {
 		id: '550e8400-e29b-41d4-a716-446655440003',
 		slug: 'pythagore-zz',
 		title: 'Pythagore',
 		source: null,
 		source_type_id: null,
+		exam_paper_id: null,
+		exam_exercise_number: null,
 		search_text: null,
 		category: 'technique',
 		format: 'classic',
 		grades: null,
+		extra_grades: [],
 		topic: null,
 		created_at: '2026-10-01T08:00:00+00:00',
 		updated_at: '2026-10-02T08:00:00+00:00',
@@ -51,6 +57,7 @@ function exerciseRow(overrides: Partial<ExerciseRow> = {}): ExerciseRow & { tags
 		shared: null,
 		variations: [{ label: 'default', statement_md: 'Q ?', solution_md: 'R' }],
 		tags: [],
+		level: null,
 		...overrides
 	};
 }
@@ -182,6 +189,16 @@ describe('/exercice/[slug] — jeton et adresse', () => {
 		vi.mocked(getExerciseByShareToken).mockResolvedValue({ data: null, error: 'Token invalide' });
 		vi.mocked(getExerciseBySlug).mockResolvedValue({ data: exerciseRow(), error: null });
 		expect((await loadPage('?token=abc')).exercise.id).toBe('550e8400-e29b-41d4-a716-446655440003');
+	});
+
+	it('exercice privé sans jeton valable → 403, sans lire son contenu', async () => {
+		// L'élève qui n'a l'exercice que par une fiche lit la ligne, pas la version : charger le
+		// contenu lèverait (500)
+		vi.mocked(isPrivateExercise).mockResolvedValueOnce(true);
+		vi.mocked(getExerciseBySlug).mockRejectedValue(new Error('sans version lisible'));
+		expect(await loadStatus('')).toBe(403);
+		expect(getExerciseBySlug).not.toHaveBeenCalled();
+		vi.mocked(getExerciseBySlug).mockReset();
 	});
 
 	it('jeton invalide + adresse inconnue → 404', async () => {

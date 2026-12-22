@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On trace le premier côté, puis l'angle au rapporteur, et on reporte le second côté sur le côté de l'angle.",
+					"{{solution:html}}. On trace le premier côté, puis l'angle au rapporteur, et on reporte le second côté sur le côté de l'angle.",
 					"Il ne reste qu'à relier les extrémités."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les angles ne fixent pas la taille : on peut agrandir ou réduire le triangle sans changer ses angles.",
+					"{{solution:html}}. Les angles ne fixent pas la taille : on peut agrandir ou réduire le triangle sans changer ses angles.",
 					"Il faut connaître au moins une longueur."
 				]
 			},
@@ -73,7 +73,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le plus long côté, ${{eval:a+b+d}}$ cm, est plus long que les deux autres réunis : ${{a}} + {{b}} = {{eval:a+b}}$ cm.",
+					"{{solution:html}}. Le plus long côté, ${{eval:a+b+d}}$ cm, est plus long que les deux autres réunis : ${{a}} + {{b}} = {{eval:a+b}}$ cm.",
 					"Les deux arcs de cercle ne se coupent pas : le triangle n'existe pas."
 				]
 			},
@@ -90,7 +90,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$100^\\circ + 90^\\circ = 190^\\circ$ : c'est plus que $180^\\circ$.",
+					"{{solution:html}}. $100^\\circ + 90^\\circ = 190^\\circ$ : c'est plus que $180^\\circ$.",
 					"Les deux autres côtés ne se rencontrent pas : le triangle n'existe pas."
 				]
 			},

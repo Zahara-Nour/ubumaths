@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le croquis sert à **voir** la figure et à y écrire les mesures et les codes.",
+					"{{solution:html}}. Le croquis sert à **voir** la figure et à y écrire les mesures et les codes.",
 					"Il est tracé à main levée, sans instrument : il n'est **pas** en vraie grandeur."
 				]
 			},
@@ -48,7 +48,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On trace un côté à la règle, par exemple celui de ${{eval:a+2}}\\,\\text{cm}$.",
+					"{{solution:html}}. On trace un côté à la règle, par exemple celui de ${{eval:a+2}}\\,\\text{cm}$.",
 					"Le troisième sommet est à ${{a}}\\,\\text{cm}$ d'un bout et à ${{eval:a+1}}\\,\\text{cm}$ de l'autre : il est sur deux **arcs de cercle**, à leur point commun."
 				]
 			},
@@ -65,7 +65,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On trace le côté, puis, au rapporteur, une demi-droite à chaque bout avec l'angle donné.",
+					"{{solution:html}}. On trace le côté, puis, au rapporteur, une demi-droite à chaque bout avec l'angle donné.",
 					"Le troisième sommet est le **point commun** des deux demi-droites."
 				]
 			},

@@ -181,7 +181,10 @@ les `question_templates` publiés (réponses comprises : `/automaths` génère d
 `source_types` (contenu public des programmes, ADR 0020) et le rangement des exercices lisibles
 (`exercise_classifications`) ; la liste des thèmes d'exercice (`exercise_theme_groups`,
 `exercise_themes`, `exercise_theme_nodes`) et les thèmes des exercices lisibles
-(`exercise_theme_links`, ADR 0058, `20261221130337`) ; les liens `question_template_points` des modèles **publiés** (recherche
+(`exercise_theme_links`, ADR 0058, `20261221130337`) ; les sujets d'examen (`exam_papers`, champ calculé
+`exam_paper_label`, `20261221170522`) ; les points du programme des exercices lisibles
+(`exercise_curriculum_points`) et leur niveau calculé (vue `exercise_levels`, ADR 0058,
+`20261221210556`) ; les liens `question_template_points` des modèles **publiés** (recherche
 du catalogue Automaths, `20261118204254` ; brouillons exclus, garde
 `tests/integration/automaths-anon-points-rls.test.ts`) ; les lignes `is_public` de `exercises`, `python_exercises`, `blockly_exercises` ;
 les versions (`exercise_versions`) des exercices publics ; les entrées
@@ -465,6 +468,12 @@ _Vérifié le 2026-12-08._
     `exercise_classifications`, trigger `exercise_theme_links_active_theme` qui refuse un thème
     archivé en 23514), `exercise_theme_nodes` (correspondance dépliée, une ligne par nœud). Détail
     dans [exercices.md](exercices.md#modèle-de-données). _Vérifié le 2026-12-21._
+  - Sujets d'examen (ADR 0058, `20261221170522`) : `exam_papers` (créés par le prof ou l'admin,
+    corrigés et supprimés par l'admin) ; `exercises.exam_paper_id` + `exam_exercise_number` ;
+    **`exercises.source` écrite par la base** quand l'exercice a un sujet (trigger
+    `exercises_exam_source`, et `exam_papers_rewrite_sources` en SECURITY DEFINER quand l'admin
+    corrige un sujet). Détail dans [exercices.md](exercices.md#modèle-de-données). _Vérifié le
+    2026-12-21._
   - `exercises.search_indexed` (« Afficher sur Google », depuis `20261016100000`) : case distincte de
     `is_public`, fausse par défaut ; elle décide seule si un exercice public entre dans le sitemap
     (`src/lib/server/sitemap-exercises.ts`) et perd sa balise `noindex`
@@ -488,6 +497,29 @@ _Vérifié le 2026-12-08._
     `get_exercise_by_share_token` ne rend pas `format` : un exercice ouvert par jeton se lit
     `classic` (sans effet tant que la page publique n'affiche pas le format).
     Test : `tests/integration/exercices-categorie-format.test.ts`. _Vérifié le 2026-12-21._
+  - Niveau calculé ([ADR 0058](../adr/0058-classement-des-exercices.md), `20261221210556`) : vue
+    `exercise_levels` (`security_invoker`), calculée à la lecture, jamais stockée — le premier niveau
+    du parcours (`grade_predecessors`) où tous les points de l'exercice sont vus, à défaut tous ses
+    nœuds (points de leur descendance) ; colonnes `basis`, `computed_grades`, `unlinked_node_ids`,
+    `extra_grades`. `exercises.extra_grades` (« possible aussi en… », `{}` par défaut, CHECK
+    `exercises_extra_grades_valid`) suit les droits de la ligne. La migration ajoute au parcours
+    `T_EXP ← T_SPE` (la ligne `T_EXP ← 1_SPE` reste) et la policy « Read curriculum points of
+    readable exercises » sur `exercise_curriculum_points` (anon + authenticated, même clause que
+    les rangements ; écriture inchangée, prof et admin). Mesure locale : 0,4 ms pour un exercice,
+    36 ms pour 459. Détail : [exercices.md](exercices.md). Test :
+    `tests/integration/exercices-niveau-calcule.test.ts`. _Vérifié le 2026-12-21._
+  - Recherche filtrée ([ADR 0058](../adr/0058-classement-des-exercices.md) point 9,
+    `20261221221812`, `20261222150345`) : fonction `search_exercise_bank(...)` (SECURITY INVOKER, `search_path` vide,
+    `authenticated` et `service_role` seulement) qui reçoit tous les filtres de la banque (notion avec
+    descendance, thèmes OU par groupe et ET entre groupes, niveau affiché lu dans `exercise_levels`,
+    catégorie, format, tags, source, année et centre du sujet, correction, classe à qui l'exercice n'est pas encore donné, mots du titre, de la source
+    et des énoncés de la dernière version) et rend les identifiants de la page avec le total
+    (`count(*) over ()`) ; bornée même par un appel direct (20 nœuds, 20 thèmes, 20 tags, 200
+    caractères ; un nœud ou un thème inconnu est ignoré). Sous la RLS de l'appelant : elle ne rend rien qu'il ne lise déjà. Mesure
+    locale : 4 ms sans filtre, ~50 ms avec niveau ou recherche dans l'énoncé (459 exercices).
+    L'ancienne `search_exercises(...)` (sans la classe) reste le temps que la prod l'appelle, à retirer
+    après le `deploy:prod` de la PR 6 d'`annales-bac`.
+    Test : `tests/integration/exercices-filtres.test.ts`. _Vérifié le 2026-12-22._
 - `exercise_versions` (ADR 0044, `20261125163605`) : les versions successives d'un exercice
   (`number` ≥ 1, unique par exercice ; `note` facultative, 1 à 500 caractères). Elles portent le
   **contenu** (`variations`, `shared`, `generic_functions`, mêmes CHECK que sur `exercises`) ; la
@@ -501,9 +533,12 @@ _Vérifié le 2026-12-08._
   leur v1), avec cinq fonctions mortes qui les lisaient (`get_my|teacher|all_exercise_assignments`,
   `exercise_has_multiple_variations`, `exercise_variation_count`). `get_exercise_by_share_token`
   rend une table explicite : la fiche d'identité et le contenu de la dernière version.
-  Accès : une version se lit exactement quand son exercice se lit (la policy délègue à la RLS
-  d'`exercises`) ; elle s'écrit par le prof auteur de l'exercice. Personne ne gagne d'accès (David,
-  2026-11-25). Fonctions (`20261125183550`, PR 2, toutes avec les droits de l'appelant) :
+  Accès (`20261222131834`) : une version porte la correction, elle se lit donc **moins** que son
+  exercice : par tous si l'exercice est public, par son auteur, et par l'élève à qui il est donné
+  **seul** (`student_has_direct_exercise_access`). ⚠️ L'élève qui n'a l'exercice que par une fiche lit
+  sa fiche d'identité, jamais sa version : zéro ligne, sans erreur. Le serveur la lit pour lui
+  (`worksheets/line-contents.ts`). Elle s'écrit par le prof auteur. Test :
+  `tests/integration/corrections-fiches-base.test.ts`. Fonctions (`20261125183550`, PR 2, toutes avec les droits de l'appelant) :
   `latest_exercise_versions(ids)` rend la dernière version de chaque exercice (une ligne par
   exercice, jamais tronquée par la limite de lignes de PostgREST) ; `create_exercise_version`
   (« Nouvelle version ») recopie la dernière au numéro suivant (`created_by` = l'appelant, ou, sans
@@ -1484,7 +1519,10 @@ _Vérifié le 2026-12-08._
 ### Tuteur et recherche documentaire (RAG)
 
 `tutor_conversations` → `tutor_messages` : l'élève lit et écrit ses conversations, le professeur lit
-celles de tous les élèves. `rag_documents` → `rag_chunks` : documents du professeur ou du système
+celles de tous les élèves. ⚠️ Droit de lecture **par colonne** (`20261222131834`) :
+`exercise_correction` ne se lit par aucun compte (`42501`, `select('*')` compris), et une colonne
+ajoutée demande son `grant select (colonne)`. Même règle pour `worksheet_instances.instance_data`.
+`rag_documents` → `rag_chunks` : documents du professeur ou du système
 (`teacher_id` NULL). Code : `src/lib/server/tutor/`, `src/lib/server/rag/`, `src/routes/api/tutor`.
 
 _Vérifié le 2026-12-08._

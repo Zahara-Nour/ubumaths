@@ -509,9 +509,10 @@ _Vérifié le 2026-12-08._
    Sortie : `supabase/migrations/<horodatage>_questions_<lot>_rangement_tags.sql` (l'heure
    réelle, prise par le script ; réponse à la question d'accès écrite en en-tête ; nœud résolu
    strictement par son chemin, gardes « encore sans nœud ni tag », « niveaux exactement ceux
-   du relevé » et « tags exactement ceux du relevé », tout ou rien, `updated_at` préservé, modèle absent toléré, rollback en
+   du relevé », « tags exactement ceux du relevé » et « statut du relevé », tout ou rien, `updated_at` préservé, modèle absent toléré, rollback en
    commentaire, gardé lui aussi : il ne retire le nœud et ne rend les niveaux que s'ils sont
-   encore ceux posés par la migration, il ne retire que les tags qu'elle a posés) et sa fixture `tests/integration/fixtures/rangement-tags/<même nom>.json`,
+   encore ceux posés par la migration, il ne retire que les tags qu'elle a posés, et il
+   **ne touche pas un modèle dont le statut a changé depuis** : publié, il se défait à la main) et sa fixture `tests/integration/fixtures/rangement-tags/<même nom>.json`,
    rejouée par `tests/integration/migrations-rangement-tags.test.ts` : **aucun test à écrire**.
    Règles : `scripts/lib/migration-rangement.ts`.
    **PR de rangement courte** : si elle ne contient que la migration **ajoutée**, sa fixture
@@ -800,7 +801,7 @@ couvert` dans un **commit** de la PR, pas dans son corps.
   nœud (« il ne peut pas perdre son rangement »), donc l'état « tagué sans nœud » ne se fabrique pas ;
   un modèle tagué à la main est arrêté par la garde « déjà rangé » (test de #2279).
 - Worktree neuf : `pnpm exec svelte-kit sync` avant `question:specs` (`#lib` introuvable).
-- **Réponse attendue trop imbriquée** : la liste blanche des réponses (`student-answer-safety.render.test.ts`,
+- **Réponse attendue trop imbriquée** : la liste blanche des réponses (`student-answer-safety.corpus-part<N>.test.ts`,
   CI) passe chaque `expectedAnswer` du dépôt et plafonne la profondeur des accolades (12) : un `{{if:}}`
   imbriqué sur plus de ~6 cas la dépasse. Calculer la réponse par `eval` (`floor`, indicatrices) et garder les
   `selon` longs pour l'énoncé et le corrigé (2de lot 9 C, #2321).

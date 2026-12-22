@@ -1,0 +1,157 @@
+{
+	"id": "7017fb8b-19b9-4c5a-a449-3dc059d1d5f6",
+	"title": "Cours : vrai ou faux sur la double distributivité",
+	"description": "Vrai ou faux : produits croisés oubliés, (x + 2)(x + 3), quatre produits, signe − devant un produit",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Chaque terme de la première parenthèse multiplie chaque terme de la seconde ; un « $-$ » devant un produit change le signe de tout le produit développé.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "$(x+2)(x+3)=x^2+6$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Il manque les produits croisés $x\\times 3$ et $2\\times x$.",
+					"$(x+2)(x+3)=x^2+3x+2x+6=x^2+5x+6$."
+				]
+			}
+		},
+		{
+			"hint": "Chaque terme de la première parenthèse multiplie chaque terme de la seconde ; un « $-$ » devant un produit change le signe de tout le produit développé.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$(x+2)(x+3)=x^2+5x+6$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $(x+2)(x+3)=x\\times x+x\\times 3+2\\times x+2\\times 3$.",
+					"$=x^2+3x+2x+6=x^2+5x+6$."
+				]
+			}
+		},
+		{
+			"hint": "Chaque terme de la première parenthèse multiplie chaque terme de la seconde ; un « $-$ » devant un produit change le signe de tout le produit développé.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Développer $(a+b)(c+d)$ donne une somme de quatre produits.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $(a+b)(c+d)=ac+ad+bc+bd$ : deux termes multipliés par deux termes, cela fait quatre produits.",
+					"Ensuite, on réduit si c'est possible."
+				]
+			}
+		},
+		{
+			"hint": "Chaque terme de la première parenthèse multiplie chaque terme de la seconde ; un « $-$ » devant un produit change le signe de tout le produit développé.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "$5-(x+1)(x+2)=5-x^2+3x+2$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $(x+1)(x+2)=x^2+3x+2$, et le « $-$ » change le signe de **tous** ses termes.",
+					"$5-(x+1)(x+2)=5-(x^2+3x+2)=5-x^2-3x-2=-x^2-3x+3$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 3
+		}
+	]
+}

@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un rectangle de $4$ carreaux sur $2$ et une bande de $8$ carreaux sur $1$ ont la même aire, $8$ carreaux, mais pas le même périmètre : $12$ et $18$ côtés de carreau.",
+					"{{solution:html}}. Un rectangle de $4$ carreaux sur $2$ et une bande de $8$ carreaux sur $1$ ont la même aire, $8$ carreaux, mais pas le même périmètre : $12$ et $18$ côtés de carreau.",
 					"L'aire et le périmètre ne varient pas ensemble."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les morceaux occupent toujours la même place : l'aire **ne change pas**.",
+					"{{solution:html}}. Les morceaux occupent toujours la même place : l'aire **ne change pas**.",
 					"C'est ainsi qu'on compare deux aires sans mesurer. Le périmètre, lui, peut changer."
 				]
 			},
@@ -65,7 +65,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est la définition de l'unité d'aire : $1~\\unit{{{if:u==0|cm^2|{{if:u==1|dm^2|m^2}}}}}$ est l'aire d'un $\\textcolor{{{color:primary.0}}}{\\text{carré de } 1~\\unit{{{if:u==0|cm|{{if:u==1|dm|m}}}}} \\text{ de côté}}$."
+					"{{solution:html}}. C'est la définition de l'unité d'aire : $1~\\unit{{{if:u==0|cm^2|{{if:u==1|dm^2|m^2}}}}}$ est l'aire d'un $\\textcolor{{{color:primary.0}}}{\\text{carré de } 1~\\unit{{{if:u==0|cm|{{if:u==1|dm|m}}}}} \\text{ de côté}}$."
 				]
 			},
 			"hint": "Une unité d'aire porte le nom d'une unité de longueur : pour quelle figure ?"

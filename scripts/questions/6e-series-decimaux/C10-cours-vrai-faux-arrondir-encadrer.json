@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$5.9<5.96<6.0$ ; le chiffre des centièmes est $6$, donc on prend la borne du dessus : l'arrondi est $\\textcolor{{{color:primary.0}}}{6.0}$, soit $6$."
+					"{{solution:html}}. $5.9<5.96<6.0$ ; le chiffre des centièmes est $6$, donc on prend la borne du dessus : l'arrondi est $\\textcolor{{{color:primary.0}}}{6.0}$, soit $6$."
 				]
 			},
 			"hint": "L'arrondi est la borne de l'encadrement la plus proche du nombre."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$3.4=3.40$ et $3.5=3.50$ : $\\textcolor{{{color:primary.0}}}{3.45}$, $3.41$, $3.499$… sont entre les deux."
+					"{{solution:html}}. $3.4=3.40$ et $3.5=3.50$ : $\\textcolor{{{color:primary.0}}}{3.45}$, $3.41$, $3.499$… sont entre les deux."
 				]
 			},
 			"hint": "L'arrondi est la borne de l'encadrement la plus proche du nombre."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$3.4$ et $3.5$ sont deux dixièmes qui se suivent, et $3.47$ est entre eux."
+					"{{solution:html}}. $3.4$ et $3.5$ sont deux dixièmes qui se suivent, et $3.47$ est entre eux."
 				]
 			},
 			"hint": "L'arrondi est la borne de l'encadrement la plus proche du nombre."

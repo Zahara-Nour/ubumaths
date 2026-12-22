@@ -294,6 +294,8 @@ Le Markdown → Typst lui-même vit dans ubumark : `src/lib/ubumark/generators/t
 - `src/lib/server/worksheets/assignment-classes.ts` — `fetchAssignmentClasses`, `fetchClassesByAssignment`, `formatClassNames` (jonction `worksheet_assignment_classes`).
 - `src/lib/server/worksheets/correction-release.ts` — Libération de la correction : `canAccessCorrections`, `releaseCorrections` (relit la ligne écrite : zéro ligne = refus de la RLS → échec), `revokeCorrections`, `updateCorrectionSettings`, `getCorrectionReleaseStatus`.
 - `src/lib/server/worksheets/correction-visibility.ts` — `isCorrectionVisible`, `getCorrectionVisibilityMap`, `getCorrectionContext` (cascade, voir plus bas). Ne vérifie **pas** l'autorisation : à l'appelant.
+- `src/lib/server/worksheets/line-contents.ts` — `fetchLineContents`, `withLineContents` : le contenu (énoncé **et** correction) des lignes d'une fiche, lu avec le client service pour un élève ou un visiteur. À n'appeler qu'avec des lignes déjà obtenues sous les droits de la personne ; contenu manquant = erreur, jamais une fiche vide. L'appelant n'envoie la correction que si `correction-visibility.ts` l'autorise.
+- `src/lib/server/worksheets/shared-worksheet.ts` — `forVisitor` : la fiche d'un lien sans compte (cahier, cours) sans `solution_md` ni `answers_md`, traductions comprises, sauf sujet d'évaluation passée (`correction_visible`). Les cadres de réponse, mesurés sur la correction, sont résolus ici et partent dans `answer_frame_lines`.
 - `src/lib/server/worksheets/display-number.ts` — `fetchCopyNumbering` : le numéro d'un exercice dans la copie de chaque élève (ordre mélangé compris, `copyDisplayNumbers`), pour les signalements ; `resolveExercisesAtDisplayNumbers` (`[[worksheet:…#3]]`).
 - `src/lib/server/worksheets/assignment-target.ts` — **Ce que vise une distribution** (ADR 0054, points 4-5) : une classe **ou** des élèves choisis. `targetError` (validation précoce du PATCH), `isClassOrStudentsViolation` / `isOneClassViolation` (codes de la base `DG001` et index unique `worksheet_assignment_classes_une_classe`) et leurs messages. Lus par le POST et le PATCH des affectations et les deux routes d'ajout d'élèves (`…/students`, 400 sur une distribution à une classe).
 - `src/lib/server/worksheets/assignment-recipients.ts` — `isStudentOfAssignment` : l'élève est-il destinataire (nommé ou membre actif d'une classe visée) ? Aperçu « vue élève » et corrigé d'après la copie d'un élève.
@@ -345,7 +347,14 @@ Le Markdown → Typst lui-même vit dans ubumark : `src/lib/ubumark/generators/t
 (bouton PDF ; en tête, « Quitter » vers la liste des fiches, ou « Retour aux fiches » quand la fiche
 est en consultation seule, `read_only` — [composants-ui.md § BackLink](../pratiques/composants-ui.md#backlink--bouton-retour-obligatoire)).
 
-_Vérifié le 2026-12-08._
+`ExerciseSelector.svelte` (choisir les exercices d'une fiche, `GET /api/exercises`) et son aperçu
+`ExercisePreview.svelte` montrent le **niveau calculé** de chaque exercice, à défaut ses niveaux
+cochés (`displayedGrades`, ADR 0058 ; détail dans [exercices.md](exercices.md)). Ses
+filtres sont ceux de la bibliothèque (`ExerciseFiltersPanel`, dont « Pas encore donné à » une classe,
+qui cache ce qu'elle a déjà eu), gardés dans l'adresse de la fiche ;
+leurs listes viennent du chargement de la page (`filterOptions`), dont l'arbre sert aussi aux notions.
+
+_Vérifié le 2026-12-21._
 
 ## Le modèle d'une fiche
 
@@ -522,6 +531,10 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
   fiche (`worksheet_exercises.correction_visible`). Une lecture en panne cache la correction, jamais
   ne l'ouvre. Le décompte des élèves touchés par une libération échoue (exception) plutôt que de
   compter un sous-ensemble silencieux d'élèves.
+  Une correction cachée ne part jamais au navigateur : ni par la page de l'élève, ni par un lien sans
+  compte. Un appel direct à la base ne la donne pas non plus (`20261222131834`) : `exercise_versions`
+  est fermée à l'élève qui n'a l'exercice que par une fiche, et les deux fonctions de lien retirent
+  la correction (`without_corrections`), sauf sujet d'évaluation passée par le lien du cahier.
 - **Fiche d'automatismes** : exercices ordinaires dont l'énoncé est une série figée (graine fixe,
   même copie pour la classe), créés par script (sur le modèle de `scripts/create-automatismes-droites-1spe.ts`) —
   [ADR 0011](../adr/0011-fiche-d-automatismes-figee-par-graine.md),
@@ -714,10 +727,19 @@ par élève visé, jamais stocké :
 - **Élèves** : la liste de l'affectation, `GET /api/worksheets/assignments/[id]/students` (membres
   actifs des classes visées, l'archivé exclu, plus les élèves visés nommément ; réservée au créateur
   et à l'admin), triée en français, nom puis prénom, chacun une fois.
-- **Copie** : celle de l'aperçu « copie d'un élève » (`…/preview?studentId=`), au niveau de guidage de
-  l'affectation ; affectation commune (`per_student_copies` faux) : une seule demande, la même copie
-  pour tous.
-- **Rendu** : exactement le PDF de l'élève (énoncés seuls, mêmes cadres, même `worksheetHeader`) ;
+- **Copie** : celle de l'aperçu « copie d'un élève » (`…/preview?studentId=&corrections=toutes`), au
+  niveau de guidage de l'affectation, avec toutes ses corrections, même celles que l'élève ne voit pas
+  encore (`corrections=toutes`, route réservée au créateur et à l'admin, qui les voient déjà dans
+  l'aperçu sans élève) ; affectation commune (`per_student_copies` faux) : une seule demande, la
+  même copie pour tous.
+- **Forme** (V343, décision de David du 2026-12-21) : « Forme à imprimer », comme l'onglet PDF —
+  Énoncés (par défaut), Réponses, Corrigé, Fiche + corrigé (`studentCopyTypst(…, form)`, option
+  `form` de `generateStudentWorksheetTypst`). Chaque forme suit l'ordre mélangé et les valeurs de la
+  copie de l'élève : c'est le corrigé à rendre avec SA copie. Réponses et corrigé d'une copie
+  portent son nom (et sa classe si elle est connue) sous le titre (`namedCorrections` du
+  générateur) ; le corrigé commun garde le titre seul. L'onglet Lot de la page de la fiche, hors
+  affectation, donne à tous la même copie, sans mélange, et son corrigé général lui correspond.
+- **Rendu** : exactement le PDF de l'élève (forme Énoncés : énoncés seuls, mêmes cadres, même `worksheetHeader`) ;
   le nom (« Nom Prénom », jamais saisi) remplit la ligne « Nom » **toujours**, même sur une fiche
   d'exercices sans « Nom de l'élève » (décision de David, 2026-10-15 : l'option ne règle que la
   ligne à remplir du PDF commun) ; la classe, si elle est connue, sinon ligne
@@ -734,7 +756,8 @@ par élève visé, jamais stocké :
   d'en-tête (`renderDocumentPreamble`) ; dans un gabarit qui a sa case `{{instructions}}`, le
   générateur n'applique que `escapeTypst`. Test compilé : `texte-du-prof-typst.test.ts`.
 - **Compilations une à une** : elles partagent le compilateur et ses images (`resetShadow`) ;
-  le dernier choix du sélecteur gagne. Retour : la fiche, ou l'aperçu si l'on en vient
+  le dernier choix du sélecteur gagne (copie comme forme : une préparation de forme dépassée ne
+  réécrit rien, `buildToken`). Retour : la fiche, ou l'aperçu si l'on en vient
   (`?depuis=apercu`, `assignmentCopiesReturn`) ; une affectation d'une autre fiche que celle de
   l'adresse est refusée.
 - **Assemblage** (`assembleStudentCopies`) : un bloc `#[…]` par copie (ses réglages de page ne

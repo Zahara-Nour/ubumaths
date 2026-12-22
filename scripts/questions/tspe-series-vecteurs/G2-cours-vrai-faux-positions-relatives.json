@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Dans un cube, $(AB)$ et $(CG)$ n'ont aucun point commun, mais elles ne sont pas parallèles : elles sont **non coplanaires**."
+					"{{solution:html}}. Dans un cube, $(AB)$ et $(CG)$ n'ont aucun point commun, mais elles ne sont pas parallèles : elles sont **non coplanaires**."
 				]
 			},
 			"hint": "Imagine la situation sur un cube : arêtes, faces, diagonales."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une droite et un plan sont sécants (un point commun) ou parallèles. Sans point commun, la droite est strictement parallèle au plan."
+					"{{solution:html}}. Une droite et un plan sont sécants (un point commun) ou parallèles. Sans point commun, la droite est strictement parallèle au plan."
 				]
 			},
 			"hint": "Imagine la situation sur un cube : arêtes, faces, diagonales."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Deux plans sont parallèles ou sécants ; deux plans sécants se coupent selon une **droite**, jamais en un seul point."
+					"{{solution:html}}. Deux plans sont parallèles ou sécants ; deux plans sécants se coupent selon une **droite**, jamais en un seul point."
 				]
 			},
 			"hint": "Imagine la situation sur un cube : arêtes, faces, diagonales."
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Dans un cube, $(EF)$ et $(EH)$ sont parallèles au plan $(ABC)$, mais elles sont sécantes en $E$."
+					"{{solution:html}}. Dans un cube, $(EF)$ et $(EH)$ sont parallèles au plan $(ABC)$, mais elles sont sécantes en $E$."
 				]
 			},
 			"hint": "Imagine la situation sur un cube : arêtes, faces, diagonales."

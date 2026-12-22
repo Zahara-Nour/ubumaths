@@ -368,11 +368,13 @@ describe('Schéma cible (points → nœuds, références, parcours)', () => {
 			expect(ancestors).not.toContain('1_GEN');
 		});
 
-		it("C20 — T_EXP descend de 1_SPE, et T_SPE n'est PAS dans son parcours", async () => {
+		// Décision de David du 2026-12-21 (annales-bac, PR 4, migration 20261221210556) : les
+		// expertes suivent la Tle spé (elles se suivent en même temps qu'elle), comme `grades.ts`.
+		it('C20 — T_EXP descend de T_SPE et de 1_SPE', async () => {
 			const ancestors = await ancestorsOf('T_EXP');
+			expect(ancestors).toContain('T_SPE');
 			expect(ancestors).toContain('1_SPE');
 			expect(ancestors).toContain('2');
-			expect(ancestors).not.toContain('T_SPE');
 		});
 
 		it('C21 — T_GEN est hors parcours (aucun prédécesseur)', async () => {

@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On ajoute une fois pour passer de l'étape $1$ à l'étape $2$, une deuxième fois pour passer à l'étape $3$… L'étape $1$ est le départ : elle ne compte pas d'ajout.",
+					"{{solution:html}}. On ajoute une fois pour passer de l'étape $1$ à l'étape $2$, une deuxième fois pour passer à l'étape $3$… L'étape $1$ est le départ : elle ne compte pas d'ajout.",
 					"Jusqu'à l'étape ${{n}}$, on ajoute donc $\\textcolor{{{color:primary.0}}}{{{eval:n-1}}}$ fois, pas ${{n}}$ fois."
 				]
 			},
@@ -65,7 +65,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On part des ${{a}}$ allumettes de l'étape $1$ et on ajoute ${{b}}$ allumettes ${{eval:n-1}}$ fois : ${{a}} + {{eval:n-1}} \\times {{b}} = \\textcolor{{{color:primary.0}}}{{{eval:a+(n-1)*b}}}$.",
+					"{{solution:html}}. On part des ${{a}}$ allumettes de l'étape $1$ et on ajoute ${{b}}$ allumettes ${{eval:n-1}}$ fois : ${{a}} + {{eval:n-1}} \\times {{b}} = \\textcolor{{{color:primary.0}}}{{{eval:a+(n-1)*b}}}$.",
 					"${{b}} \\times {{n}} = {{eval:b*n}}$ ferait comme si l'étape $1$ comptait ${{b}}$ allumettes ; elle en compte ${{a}}$."
 				]
 			},
@@ -99,7 +99,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Étape ${{eval:2*n}}$ : ${{a}} + {{eval:2*n-1}} \\times {{b}} = \\textcolor{{{color:primary.0}}}{{{eval:a+(2*n-1)*b}}}$ allumettes, pas ${{eval:2*(a+(n-1)*b)}}$.",
+					"{{solution:html}}. Étape ${{eval:2*n}}$ : ${{a}} + {{eval:2*n-1}} \\times {{b}} = \\textcolor{{{color:primary.0}}}{{{eval:a+(2*n-1)*b}}}$ allumettes, pas ${{eval:2*(a+(n-1)*b)}}$.",
 					"Doubler le numéro de l'étape ne double pas le nombre d'allumettes : les ${{a}}$ allumettes de l'étape $1$ ne sont comptées qu'une fois. Ce serait vrai seulement si l'étape $1$ comptait exactement l'ajout."
 				]
 			},

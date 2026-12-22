@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les diagonales d'un parallélogramme se coupent en leur **milieu**, mais elles n'ont pas en général la même longueur.",
+					"{{solution:html}}. Les diagonales d'un parallélogramme se coupent en leur **milieu**, mais elles n'ont pas en général la même longueur.",
 					"Seul le parallélogramme qui est un **rectangle** a des diagonales de même longueur."
 				]
 			},
@@ -42,7 +42,7 @@
 				}
 			],
 			"correction": {
-				"steps": ["{{solution:html}}Dans le parallélogramme $ABCD$ : $AB = DC$ et $AD = BC$."]
+				"steps": ["{{solution:html}}. Dans le parallélogramme $ABCD$ : $AB = DC$ et $AD = BC$."]
 			},
 			"hint": "Pense aux côtés $[AB]$ et $[DC]$ d'un parallélogramme $ABCD$."
 		},
@@ -57,7 +57,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les diagonales se coupent en leur milieu $O$ : $C$ est le symétrique de $A$ par rapport à $O$, et $D$ celui de $B$.",
+					"{{solution:html}}. Les diagonales se coupent en leur milieu $O$ : $C$ est le symétrique de $A$ par rapport à $O$, et $D$ celui de $B$.",
 					"Le parallélogramme est donc son propre symétrique : $O$ est son **centre de symétrie**."
 				]
 			},
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Ce sont les côtés **opposés** qui ont la même longueur : $AB = DC$, mais $AB$ et $AD$ sont en général différents.",
+					"{{solution:html}}. Ce sont les côtés **opposés** qui ont la même longueur : $AB = DC$, mais $AB$ et $AD$ sont en général différents.",
 					"Un parallélogramme dont deux côtés consécutifs ont la même longueur est un **losange**."
 				]
 			},

@@ -726,6 +726,7 @@
 										bind:open={exerciseSelectorOpen}
 										onSelect={handleAddExercises}
 										selectedIds={existingExerciseIds}
+										filterOptions={data.filterOptions}
 									/>
 								{/if}
 							{/if}

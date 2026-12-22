@@ -51,7 +51,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La multiplication passe avant l'addition, avec des fractions comme avec des entiers.",
+					"{{solution:html}}. La multiplication passe avant l'addition, avec des fractions comme avec des entiers.",
 					"On calcule d'abord $\\dfrac{{{c}}}{{{d}}} \\times \\dfrac{{{f}}}{{{g}}}$."
 				]
 			},
@@ -89,7 +89,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Ce qui est entre parenthèses se calcule en premier : $\\dfrac{{{a}}}{{{b}}} + \\dfrac{{{c}}}{{{b}}} = \\dfrac{{{eval:a+c}}}{{{b}}}$."
+					"{{solution:html}}. Ce qui est entre parenthèses se calcule en premier : $\\dfrac{{{a}}}{{{b}}} + \\dfrac{{{c}}}{{{b}}} = \\dfrac{{{eval:a+c}}}{{{b}}}$."
 				]
 			},
 			"hint": "Quelles sont les priorités opératoires ?"
@@ -130,7 +130,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La division passe avant la soustraction : on calcule d'abord $\\dfrac{{{c}}}{{{d}}} \\div \\dfrac{{{f}}}{{{g}}}$, sans dénominateur commun.",
+					"{{solution:html}}. La division passe avant la soustraction : on calcule d'abord $\\dfrac{{{c}}}{{{d}}} \\div \\dfrac{{{f}}}{{{g}}}$, sans dénominateur commun.",
 					"Le même dénominateur ne sert qu'à la soustraction, à la fin."
 				]
 			},

@@ -30,7 +30,7 @@
  * - les réponses attendues réelles (`expectedAnswer` des modèles,
  *   `expectedAnswer`/`expectedAnswerLatex` des instances générées) et les
  *   réponses des specs : `data/relecture`, `scripts/questions`, fixtures de prod
- *   (test « corpus » de `student-answer-safety.render.test.ts`) ;
+ *   (test « corpus » de `student-answer-safety.corpus-part<N>.test.ts`) ;
  * - les sorties de `toLatex` et de `unitWritingToLatex` (unités) ;
  * - ce que l'élève produit au clavier MathLive 0.110 : clavier virtuel par
  *   défaut (123, symboles, grec) et raccourcis de saisie ;
@@ -131,7 +131,7 @@ const MAX_TOTAL_SEPARATORS = MAX_ROW_SEPARATORS * (MAX_ROW_BREAKS + 1);
  * (accolades, `\left…\right`, colonne, arguments de fraction / racine / accent,
  * AVEC ou SANS accolades). Au-delà, la réponse est montrée en texte inerte.
  *
- * Corpus (test « corpus » de `student-answer-safety.render.test.ts`, > 20 000
+ * Corpus (test « corpus » de `student-answer-safety.corpus-part<N>.test.ts`, > 20 000
  * réponses) : profondeur 7 au plus (plafond 12), 1 `\left` imbriqué au plus
  * (plafond 3), 428 caractères (plafond 1 000). Pire cas admis mesuré : 34em, 84 Ko.
  */

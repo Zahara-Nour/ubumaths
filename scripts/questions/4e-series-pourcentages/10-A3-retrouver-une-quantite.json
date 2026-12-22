@@ -1,0 +1,215 @@
+{
+	"id": "b193d6e2-30f7-47bc-9fc3-05363b9d8997",
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "4-056"
+	},
+	"title": "Retrouver une quantité dont on connaît un pourcentage",
+	"description": "35 % d'un nombre valent 21 : ce nombre ; 12 élèves, soit 40 % de la classe : l'effectif",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{t}}~\\%$ d'un nombre valent ${{v}}$.\n\nCe nombre est $?$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "4|15|35|40|60|75"
+				},
+				{
+					"name": "q",
+					"expression": "20|25|40|50|60|75|80|120"
+				},
+				{
+					"name": "v",
+					"expression": "eval:t*q/100"
+				}
+			],
+			"conditions": ["mod(t*q,100)==0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"label": "t % de v",
+							"answer": "{{eval:v*t/100;d}}",
+							"message": "Tu as calculé ${{t}}~\\%$ de ${{v}}$. Ici, ${{v}}$ est déjà le résultat : on cherche le nombre de départ, plus grand."
+						},
+						{
+							"label": "v × t",
+							"answer": "{{eval:v*t}}",
+							"message": "$1~\\%$ du nombre vaut ${{v}} \\div {{t}}$ : on divise par ${{t}}$, puis on multiplie par $100$."
+						},
+						{
+							"label": "v × 100",
+							"answer": "{{eval:v*100}}",
+							"message": "${{v}}$, ce sont ${{t}}~\\%$ du nombre, pas $1~\\%$ : divise d'abord par ${{t}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{t}}~\\%$ du nombre valent ${{v}}$, donc $1~\\%$ vaut ${{v}} \\div {{t}} = {{eval:q/100;d}}$.",
+					"Le nombre entier, ce sont $100~\\%$ : ${{eval:q/100;d}} \\times 100 = \\textcolor{{{color:primary}}}{ {{q}} }$."
+				]
+			},
+			"hint": "Que vaut $1~\\%$ de ce nombre ?"
+		},
+		{
+			"statement": "Dans une classe, ${{n}}$ élèves viennent à vélo, soit ${{t}}~\\%$ de la classe.\n\nLa classe compte $?$ élèves.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "20|25|40|60|75|80"
+				},
+				{
+					"name": "q",
+					"expression": "20|24|25|28|30|32|35"
+				},
+				{
+					"name": "n",
+					"expression": "eval:t*q/100"
+				}
+			],
+			"conditions": ["mod(t*q,100)==0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"label": "t % de n",
+							"answer": "{{eval:n*t/100;d}}",
+							"message": "Tu as calculé ${{t}}~\\%$ de ${{n}}$ élèves. La classe entière compte **plus** de ${{n}}$ élèves."
+						},
+						{
+							"label": "n × t",
+							"answer": "{{eval:n*t}}",
+							"message": "$1~\\%$ de la classe, c'est ${{n}} \\div {{t}}$ : on divise par ${{t}}$, puis on multiplie par $100$."
+						},
+						{
+							"label": "n × 100",
+							"answer": "{{eval:n*100}}",
+							"message": "${{n}}$ élèves, c'est ${{t}}~\\%$ de la classe, pas $1~\\%$ : divise d'abord par ${{t}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{t}}~\\%$ de la classe, ce sont ${{n}}$ élèves, donc $1~\\%$ correspond à ${{n}} \\div {{t}} = {{eval:q/100;d}}$.",
+					"La classe entière, ce sont $100~\\%$ : ${{eval:q/100;d}} \\times 100 = \\textcolor{{{color:primary}}}{ {{q}} }$ élèves."
+				]
+			},
+			"hint": "La classe entière, c'est quel pourcentage ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste : 60",
+			"variationIndex": 0,
+			"variables": {
+				"t": "35",
+				"q": "60"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : t % de v",
+			"variationIndex": 0,
+			"variables": {
+				"t": "35",
+				"q": "60"
+			},
+			"answers": ["7{,}35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $35~\\%$ de $21$. Ici, $21$ est déjà le résultat : on cherche le nombre de départ, plus grand."
+			}
+		},
+		{
+			"description": "Erreur prévue : v × t",
+			"variationIndex": 0,
+			"variables": {
+				"t": "35",
+				"q": "60"
+			},
+			"answers": ["735"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1~\\%$ du nombre vaut $21 \\div 35$ : on divise par $35$, puis on multiplie par $100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v × 100",
+			"variationIndex": 0,
+			"variables": {
+				"t": "35",
+				"q": "60"
+			},
+			"answers": ["2\\,100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$21$, ce sont $35~\\%$ du nombre, pas $1~\\%$ : divise d'abord par $35$."
+			}
+		},
+		{
+			"description": "Juste : 30",
+			"variationIndex": 1,
+			"variables": {
+				"t": "40",
+				"q": "30"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : t % de n",
+			"variationIndex": 1,
+			"variables": {
+				"t": "40",
+				"q": "30"
+			},
+			"answers": ["4{,}8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $40~\\%$ de $12$ élèves. La classe entière compte **plus** de $12$ élèves."
+			}
+		},
+		{
+			"description": "Erreur prévue : n × t",
+			"variationIndex": 1,
+			"variables": {
+				"t": "40",
+				"q": "30"
+			},
+			"answers": ["480"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1~\\%$ de la classe, c'est $12 \\div 40$ : on divise par $40$, puis on multiplie par $100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : n × 100",
+			"variationIndex": 1,
+			"variables": {
+				"t": "40",
+				"q": "30"
+			},
+			"answers": ["1\\,200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$12$ élèves, c'est $40~\\%$ de la classe, pas $1~\\%$ : divise d'abord par $40$."
+			}
+		}
+	]
+}

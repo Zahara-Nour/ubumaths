@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est la relation de Chasles : aller de $A$ à $B$, puis de $B$ à $C$, c'est aller de $A$ à $C$.",
+					"{{solution:html}}. C'est la relation de Chasles : aller de $A$ à $B$, puis de $B$ à $C$, c'est aller de $A$ à $C$.",
 					"Elle vaut pour tous points, alignés ou non."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les deux vecteurs partent de $A$ : ils ne sont pas bout à bout, la relation de Chasles ne s'applique pas ainsi.",
+					"{{solution:html}}. Les deux vecteurs partent de $A$ : ils ne sont pas bout à bout, la relation de Chasles ne s'applique pas ainsi.",
 					"En revanche, $\\overrightarrow{BA} + \\overrightarrow{AC} = \\overrightarrow{BC}$."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}D'après la relation de Chasles, $\\overrightarrow{AB} + \\overrightarrow{BA} = \\overrightarrow{AA}$.",
+					"{{solution:html}}. D'après la relation de Chasles, $\\overrightarrow{AB} + \\overrightarrow{BA} = \\overrightarrow{AA}$.",
 					"$\\overrightarrow{AA}$ est le vecteur nul : aller de $A$ à $B$ puis revenir, c'est rester en $A$."
 				]
 			},
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La relation de Chasles porte sur les vecteurs, pas sur les longueurs.",
+					"{{solution:html}}. La relation de Chasles porte sur les vecteurs, pas sur les longueurs.",
 					"Pour les longueurs, $AB + BC = AC$ seulement si $B$ est sur le segment $[AC]$ ; sinon $AB + BC > AC$."
 				]
 			},

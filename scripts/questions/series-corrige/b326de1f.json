@@ -1,0 +1,155 @@
+{
+	"id": "b326de1f-ad55-4ca0-a346-75f07a931307",
+	"title": "Vrai ou faux : durées et nombres décimaux",
+	"description": "Vrai ou faux : 1,5 h ≠ 1 h 50 min, 0,5 h = 30 min, 2 h 30 min ≠ 2,30 h, 0,1 h = 6 min",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Que vaut $0{,}5~\\unit{h}$ en minutes ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "$1{,}5~\\unit{h} = 1~\\unit{h}~50~\\unit{min}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $0{,}5~\\unit{h}$, c'est une demi-heure : $30~\\unit{min}$.",
+					"$1{,}5~\\unit{h} = 1~\\unit{h}~30~\\unit{min}$ : les chiffres après la virgule ne sont pas des minutes."
+				]
+			}
+		},
+		{
+			"hint": "Que vaut la moitié d'une heure ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$0{,}5~\\unit{h} = 30~\\unit{min}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $0{,}5~\\unit{h}$, c'est la moitié d'une heure : $60 \\div 2 = 30~\\unit{min}$."
+				]
+			}
+		},
+		{
+			"hint": "Quelle fraction d'heure font $30~\\unit{min}$ ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "$2~\\unit{h}~30~\\unit{min} = 2{,}30~\\unit{h}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $30~\\unit{min}$, c'est une demi-heure : $0{,}5~\\unit{h}$.",
+					"$2~\\unit{h}~30~\\unit{min} = 2{,}5~\\unit{h}$, pas $2{,}30~\\unit{h}$."
+				]
+			}
+		},
+		{
+			"hint": "Partage une heure en dix.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$0{,}1~\\unit{h} = 6~\\unit{min}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $0{,}1~\\unit{h}$, c'est un dixième d'heure : $60 \\div 10 = 6~\\unit{min}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 3
+		}
+	]
+}

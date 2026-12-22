@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$-4x+2y-6=-2\\times(2x-y+3)$ : les deux équations sont $\\textcolor{{{color:primary.0}}}{\\text{équivalentes}}$, elles décrivent la même droite."
+					"{{solution:html}}. $-4x+2y-6=-2\\times(2x-y+3)$ : les deux équations sont $\\textcolor{{{color:primary.0}}}{\\text{équivalentes}}$, elles décrivent la même droite."
 				]
 			},
 			"hint": "Remplace, compare, multiplie : une équation de droite se manipule comme une égalité."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}En multipliant une équation cartésienne par un réel non nul, on en obtient une autre : une droite en a une $\\textcolor{{{color:primary.0}}}{\\text{infinité}}$.",
+					"{{solution:html}}. En multipliant une équation cartésienne par un réel non nul, on en obtient une autre : une droite en a une $\\textcolor{{{color:primary.0}}}{\\text{infinité}}$.",
 					"C'est l'équation **réduite** qui est unique."
 				]
 			},
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$x=3$ est $\\textcolor{{{color:primary.0}}}{\\text{parallèle à l'axe des ordonnées}}$ : elle n'a pas de pente, son équation réduite est $x=3$ elle-même."
+					"{{solution:html}}. $x=3$ est $\\textcolor{{{color:primary.0}}}{\\text{parallèle à l'axe des ordonnées}}$ : elle n'a pas de pente, son équation réduite est $x=3$ elle-même."
 				]
 			},
 			"hint": "Remplace, compare, multiplie : une équation de droite se manipule comme une égalité."
@@ -75,7 +75,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Pour $x=0$ : $y=-2\\times 0+5=\\textcolor{{{color:primary.0}}}{5}$. C'est l'ordonnée à l'origine $p$."
+					"{{solution:html}}. Pour $x=0$ : $y=-2\\times 0+5=\\textcolor{{{color:primary.0}}}{5}$. C'est l'ordonnée à l'origine $p$."
 				]
 			},
 			"hint": "Remplace, compare, multiplie : une équation de droite se manipule comme une égalité."
@@ -91,7 +91,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On remplace $x$ par $1$ : $y=3\\times 1+1=4=y_A$. Les coordonnées de $A$ $\\textcolor{{{color:primary.0}}}{\\text{vérifient}}$ l'équation."
+					"{{solution:html}}. On remplace $x$ par $1$ : $y=3\\times 1+1=4=y_A$. Les coordonnées de $A$ $\\textcolor{{{color:primary.0}}}{\\text{vérifient}}$ l'équation."
 				]
 			},
 			"hint": "Remplace, compare, multiplie : une équation de droite se manipule comme une égalité."

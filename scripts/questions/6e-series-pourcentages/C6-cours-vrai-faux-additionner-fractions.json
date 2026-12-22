@@ -39,7 +39,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On garde le dénominateur : $\\dfrac{{{a}}}{{{d}}} + \\dfrac{{{c}}}{{{d}}} = \\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:a+c}}}{{{d}}}}$.",
+					"{{solution:html}}. On garde le dénominateur : $\\dfrac{{{a}}}{{{d}}} + \\dfrac{{{c}}}{{{d}}} = \\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:a+c}}}{{{d}}}}$.",
 					"${{a}}$ parts plus ${{c}}$ parts de même taille font ${{eval:a+c}}$ parts de cette taille : la taille des parts ne change pas."
 				]
 			},
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\dfrac{{{a}}}{{{b}}} = \\dfrac{{{a}} \\times {{m}}}{{{b}} \\times {{m}}} = \\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:a*m}}}{{{d}}}}$ : on a réécrit $\\dfrac{{{a}}}{{{b}}}$ avec le dénominateur ${{d}}$."
+					"{{solution:html}}. $\\dfrac{{{a}}}{{{b}}} = \\dfrac{{{a}} \\times {{m}}}{{{b}} \\times {{m}}} = \\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:a*m}}}{{{d}}}}$ : on a réécrit $\\dfrac{{{a}}}{{{b}}}$ avec le dénominateur ${{d}}$."
 				]
 			},
 			"hint": "Par combien multiplie-t-on ${{b}}$ pour obtenir ${{d}}$ ?"
@@ -106,7 +106,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{n}} = \\dfrac{{{eval:n*d}}}{{{d}}}$, donc ${{n}} - \\dfrac{{{c}}}{{{d}}} = \\dfrac{{{eval:n*d}}}{{{d}}} - \\dfrac{{{c}}}{{{d}}} = \\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:n*d-c}}}{{{d}}}}$."
+					"{{solution:html}}. ${{n}} = \\dfrac{{{eval:n*d}}}{{{d}}}$, donc ${{n}} - \\dfrac{{{c}}}{{{d}}} = \\dfrac{{{eval:n*d}}}{{{d}}} - \\dfrac{{{c}}}{{{d}}} = \\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:n*d-c}}}{{{d}}}}$."
 				]
 			},
 			"hint": "Écris ${{n}}$ avec le dénominateur ${{d}}$."

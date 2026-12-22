@@ -206,9 +206,22 @@ All request bodies and query parameters are validated using Zod schemas. Invalid
 							schema: { type: 'integer', default: 50, maximum: 100 }
 						},
 						{
-							name: 'difficulty',
+							name: 'level',
 							in: 'query',
-							schema: { $ref: '#/components/schemas/Difficulty' }
+							description: 'Niveau (code), ou `none` : sans niveau',
+							schema: { type: 'string' }
+						},
+						{
+							name: 'category',
+							in: 'query',
+							description: 'Catégorie',
+							schema: { type: 'string' }
+						},
+						{
+							name: 'source',
+							in: 'query',
+							description: 'Type de source (UUID), ou `none` : sans source',
+							schema: { type: 'string' }
 						},
 						{
 							name: 'search',

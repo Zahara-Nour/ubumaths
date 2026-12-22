@@ -34,7 +34,7 @@ type Cas = readonly [id: string, input: string, tidied: string, evaluated: strin
 // Constantes
 
 const CAS: readonly Cas[] = [
-	['type-01', '12000[m]', '12000[m]', '12000[m]', '12000~\\mathrm{m}'],
+	['type-01', '12000[m]', '12000[m]', '12000[m]', '12\\,000~\\mathrm{m}'],
 	['type-02', '3600[s]', '3600[s]', '3600[s]', '3600~\\mathrm{s}'],
 	['type-03', '0.5[km]', '0.5[km]', '0.5[km]', '0{,}5~\\mathrm{km}'],
 	['type-04', '12[km]+500[m]', '12.5[km]', '12.5[km]', '12{,}5~\\mathrm{km}'],
@@ -44,7 +44,7 @@ const CAS: readonly Cas[] = [
 	['type-08', '5[km]+3[m]', '5003[m]', '5003[m]', '5003~\\mathrm{m}'],
 	['type-09', '1[km]-999[m]', '1[m]', '1[m]', '1~\\mathrm{m}'],
 	['type-10', '1[m]+1[km]', '1001[m]', '1001[m]', '1001~\\mathrm{m}'],
-	['type-11', '3[km]+1[mm]', '3000001[mm]', '3000001[mm]', '3000001~\\mathrm{mm}'],
+	['type-11', '3[km]+1[mm]', '3000001[mm]', '3000001[mm]', '3\\,000\\,001~\\mathrm{mm}'],
 	['type-12', '1[kg]-999.5[g]', '0.5[g]', '0.5[g]', '0{,}5~\\mathrm{g}'],
 	['type-13', '1[Ko]+1[o]', '1001[o]', '1001[o]', '1001~\\mathrm{o}'],
 	['type-14', '7[mm]*5[cm]', '3.5[cm^2]', '3.5[cm^2]', '3{,}5~\\mathrm{cm}^{2}'],
@@ -97,7 +97,7 @@ describe('l’unité du résultat : la même règle dans tidy, {{eval}} et l’A
 	it('type-23 : f(4) avec f(x) = 3000[m]·x, comme 3000[m]·4', () => {
 		const calcul = session();
 		runInput(calcul, 'f(x)=3000[m]*x');
-		expect(latexOf(runInput(calcul, 'f(4)'))).toBe('12000~\\mathrm{m}');
+		expect(latexOf(runInput(calcul, 'f(4)'))).toBe('12\\,000~\\mathrm{m}');
 	});
 
 	it('type-24 : la forme montrée (moteur pédagogique, `auto`) garde l’unité tapée', () => {

@@ -1,0 +1,445 @@
+{
+	"id": "1dd4d0ea-26d6-40a8-b804-e4dbf412c710",
+	"title": "Convertir des vitesses",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*1000}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*100}}",
+							"message": "$1~\\unit{km} = 1\\,000~\\unit{m}$, pas $100~\\unit{m}$ : on multiplie par $1\\,000$.",
+							"label": "Multiplié par 100"
+						},
+						{
+							"answer": "{{eval:a/1000}}",
+							"message": "Un mètre est plus **petit** qu'un kilomètre : il y a plus de mètres que de kilomètres, on multiplie par $1\\,000$.",
+							"label": "Divisé par 1 000"
+						},
+						{
+							"answer": "{{a}}",
+							"message": "Les heures ne changent pas, mais les kilomètres deviennent des mètres : $1~\\unit{km} = 1\\,000~\\unit{m}$.",
+							"label": "Nombre recopié"
+						}
+					]
+				}
+			],
+			"statement": "Complète.\n\n${{a}}~\\unit{km.h^{-1}} = ?~\\unit{m.h^{-1}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}~\\unit{km.h^{-1}} = \\dfrac{{{a}}~\\unit{km}}{1~\\unit{h}} = \\dfrac{{{eval:a*1000}}~\\unit{m}}{1~\\unit{h}} = {{eval:a*1000}}~\\unit{m.h^{-1}}$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/3600}}"
+				}
+			],
+			"statement": "Complète.\n\n${{a}}~\\unit{km.h^{-1}} = ?~\\unit{km.s^{-1}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3600|7200"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}~\\unit{km.h^{-1}} = \\dfrac{{{a}}~\\unit{km}}{1~\\unit{h}} = \\dfrac{{{a}}~\\unit{km}}{3600~\\unit{s}} = {{eval:a/3600}}~\\unit{km.s^{-1}}$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*1000}}",
+							"message": "Un kilomètre est plus **grand** qu'un mètre : il y a moins de kilomètres que de mètres, on divise par $1\\,000$.",
+							"label": "Multiplié par 1 000"
+						},
+						{
+							"answer": "{{eval:a/100}}",
+							"message": "$1~\\unit{km} = 1\\,000~\\unit{m}$, pas $100~\\unit{m}$ : on divise par $1\\,000$.",
+							"label": "Divisé par 100"
+						},
+						{
+							"answer": "{{a}}",
+							"message": "Les secondes ne changent pas, mais les mètres deviennent des kilomètres : on divise par $1\\,000$.",
+							"label": "Nombre recopié"
+						}
+					]
+				}
+			],
+			"statement": "Complète.\n\n${{a}}~\\unit{m.s^{-1}} = ?~\\unit{km.s^{-1}}$",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "1..9"
+				},
+				{
+					"name": "a",
+					"expression": "eval:a1*1000"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}~\\unit{m.s^{-1}} = \\dfrac{{{a}}~\\unit{m}}{1~\\unit{s}} = \\dfrac{{{a1}}~\\unit{km}}{1~\\unit{s}} = {{a1}}~\\unit{km.s^{-1}}$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*3600}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*60}}",
+							"message": "Tu as trouvé des mètres par **minute** : une heure compte $60$ minutes de $60$ secondes, soit $3\\,600~\\unit{s}$.",
+							"label": "Multiplié par 60"
+						},
+						{
+							"answer": "{{eval:a*1000}}",
+							"message": "On ne change pas les mètres, mais les secondes : une heure compte $3\\,600$ secondes.",
+							"label": "Multiplié par 1 000"
+						},
+						{
+							"answer": "\\frac{{{a}}}{3600}",
+							"message": "Une heure est plus **longue** qu'une seconde : on parcourt plus de mètres en une heure, on multiplie par $3\\,600$.",
+							"label": "Divisé par 3 600"
+						}
+					]
+				}
+			],
+			"statement": "Complète.\n\n${{a}}~\\unit{m.s^{-1}} = ?~\\unit{m.h^{-1}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}~\\unit{m.s^{-1}} = \\dfrac{{{a}}~\\unit{m}}{1~\\unit{s}} = \\dfrac{{{a}} \\times 3600~\\unit{m}}{3600~\\unit{s}} = \\dfrac{{{eval:a*3600}}~\\unit{m}}{1~\\unit{h}} = {{eval:a*3600}}~\\unit{m.h^{-1}}$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a1}}"
+				}
+			],
+			"statement": "Complète.\n\n${{a}}~\\unit{m.s^{-1}} = ?~\\unit{m.ms^{-1}}$",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "1..9"
+				},
+				{
+					"name": "a",
+					"expression": "eval:a1*1000"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}~\\unit{m.s^{-1}} = \\dfrac{{{a}}~\\unit{m}}{1~\\unit{s}} = \\dfrac{{{a}}~\\unit{m}}{1000~\\unit{ms}} = \\dfrac{{{a1}}~\\unit{m}}{1~\\unit{ms}} = {{a1}}~\\unit{m.ms^{-1}}$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*1000}}"
+				}
+			],
+			"statement": "Complète.\n\n${{a}}~\\unit{m.ms^{-1}} = ?~\\unit{m.s^{-1}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}~\\unit{m.ms^{-1}} = \\dfrac{{{a}}~\\unit{m}}{1~\\unit{ms}} = \\dfrac{{{a}}~\\unit{m}}{0.001~\\unit{s}} = {{eval:a*1000}}~\\unit{m.s^{-1}}$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["7\\,000"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "7 km/h = 7 000 m/h",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7000"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["spaces"]
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "7000 sans espace",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["700"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "×100",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7200"
+			},
+			"description": "7 200 km/h = 2 km/s",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["7200"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7200"
+			},
+			"description": "heure non convertie",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a1": "7"
+			},
+			"description": "7 000 m/s = 7 km/s",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["7000"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a1": "7"
+			},
+			"description": "sens de conversion inversé",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["7\\,200"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2"
+			},
+			"description": "2 m/s = 7 200 m/h",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2"
+			},
+			"description": "×60 seulement",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a1": "7"
+			},
+			"description": "7 000 m/s = 7 m/ms",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["7000"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a1": "7"
+			},
+			"description": "inchangé",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["9\\,000"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9"
+			},
+			"description": "9 m/ms = 9 000 m/s",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "9"
+			},
+			"description": "inchangé",
+			"variationIndex": 5
+		},
+		{
+			"description": "Erreur prévue : v0, multiplié par 100",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["700"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1~\\unit{km} = 1\\,000~\\unit{m}$, pas $100~\\unit{m}$ : on multiplie par $1\\,000$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, divisé par 1 000",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["0{,}007"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un mètre est plus **petit** qu'un kilomètre : il y a plus de mètres que de kilomètres, on multiplie par $1\\,000$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, nombre recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les heures ne changent pas, mais les kilomètres deviennent des mètres : $1~\\unit{km} = 1\\,000~\\unit{m}$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, multiplié par 1 000",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "3",
+				"a": "3000"
+			},
+			"answers": ["3\\,000\\,000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un kilomètre est plus **grand** qu'un mètre : il y a moins de kilomètres que de mètres, on divise par $1\\,000$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, divisé par 100",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "3",
+				"a": "3000"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1~\\unit{km} = 1\\,000~\\unit{m}$, pas $100~\\unit{m}$ : on divise par $1\\,000$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, nombre recopié",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "3",
+				"a": "3000"
+			},
+			"answers": ["3\\,000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les secondes ne changent pas, mais les mètres deviennent des kilomètres : on divise par $1\\,000$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3, multiplié par 60",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé des mètres par **minute** : une heure compte $60$ minutes de $60$ secondes, soit $3\\,600~\\unit{s}$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3, multiplié par 1 000",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["2\\,000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne change pas les mètres, mais les secondes : une heure compte $3\\,600$ secondes."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3, divisé par 3 600",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["\\frac{1}{1800}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une heure est plus **longue** qu'une seconde : on parcourt plus de mètres en une heure, on multiplie par $3\\,600$."
+			}
+		}
+	]
+}

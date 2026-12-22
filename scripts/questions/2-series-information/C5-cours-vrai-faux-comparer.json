@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La différence dit « combien de plus » : $a$ vaut $3$ **de plus** que $b$.",
+					"{{solution:html}}. La différence dit « combien de plus » : $a$ vaut $3$ **de plus** que $b$.",
 					"Par exemple $a=5$ et $b=2$ : $a-b=3$, mais $\\dfrac{a}{b}=2{,}5$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Pour $b>0$, $\\dfrac{a}{b}<1$ équivaut à $a<b$ : ici $\\textcolor{{{color:primary.0}}}{a=0{,}8\\,b<b}$."
+					"{{solution:html}}. Pour $b>0$, $\\dfrac{a}{b}<1$ équivaut à $a<b$ : ici $\\textcolor{{{color:primary.0}}}{a=0{,}8\\,b<b}$."
 				]
 			},
 			"hint": "La différence dit « combien de plus », le rapport « combien de fois plus »."
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Il faut $b>0$. Avec $a=-6$ et $b=-3$ : $\\dfrac{a}{b}=2>1$, et pourtant $a<b$.",
+					"{{solution:html}}. Il faut $b>0$. Avec $a=-6$ et $b=-3$ : $\\dfrac{a}{b}=2>1$, et pourtant $a<b$.",
 					"On ne compare par le rapport que des nombres strictement positifs."
 				]
 			},
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$a=1{,}5\\,b=b+0{,}5\\,b$ : $a$ dépasse $b$ de $\\textcolor{{{color:primary.0}}}{50\\,\\%}$ de $b$."
+					"{{solution:html}}. $a=1{,}5\\,b=b+0{,}5\\,b$ : $a$ dépasse $b$ de $\\textcolor{{{color:primary.0}}}{50\\,\\%}$ de $b$."
 				]
 			},
 			"hint": "La différence dit « combien de plus », le rapport « combien de fois plus »."
@@ -92,7 +92,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Ajouter $b$ aux deux membres de $a-b<0$ donne $\\textcolor{{{color:primary.0}}}{a<b}$."
+					"{{solution:html}}. Ajouter $b$ aux deux membres de $a-b<0$ donne $\\textcolor{{{color:primary.0}}}{a<b}$."
 				]
 			},
 			"hint": "La différence dit « combien de plus », le rapport « combien de fois plus »."

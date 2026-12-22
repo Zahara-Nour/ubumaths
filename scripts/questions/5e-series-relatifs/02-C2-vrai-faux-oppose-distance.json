@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un nombre et son opposé ont la même distance à zéro et des signes contraires.",
+					"{{solution:html}}. Un nombre et son opposé ont la même distance à zéro et des signes contraires.",
 					"L'opposé de $-{{a}}$ est donc ${{a}}$."
 				]
 			},
@@ -48,7 +48,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}« Strictement positif » veut dire « positif et différent de $0$ ».",
+					"{{solution:html}}. « Strictement positif » veut dire « positif et différent de $0$ ».",
 					"$0$ est positif et négatif, mais il n'est ni strictement positif, ni strictement négatif."
 				]
 			},
@@ -70,7 +70,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une distance n'est jamais négative.",
+					"{{solution:html}}. Une distance n'est jamais négative.",
 					"$-{{a}}$ est à ${{a}}$ unités de zéro : sa distance à zéro est ${{a}}$."
 				]
 			},
@@ -92,7 +92,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}L'opposé ne change que le signe.",
+					"{{solution:html}}. L'opposé ne change que le signe.",
 					"Par exemple, ${{a}}$ et $-{{a}}$ sont tous les deux à ${{a}}$ unités de zéro."
 				]
 			},

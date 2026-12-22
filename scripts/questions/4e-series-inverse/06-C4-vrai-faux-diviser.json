@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Diviser par $\\dfrac{{{c}}}{{{d}}}$, c'est multiplier par son inverse, $\\dfrac{{{d}}}{{{c}}}$."
+					"{{solution:html}}. Diviser par $\\dfrac{{{c}}}{{{d}}}$, c'est multiplier par son inverse, $\\dfrac{{{d}}}{{{c}}}$."
 				]
 			},
 			"hint": "Par quoi multiplie-t-on quand on divise par une fraction ?"
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On renverse la fraction **par laquelle on divise**, $\\dfrac{{{c}}}{{{d}}}$, pas la première.",
+					"{{solution:html}}. On renverse la fraction **par laquelle on divise**, $\\dfrac{{{c}}}{{{d}}}$, pas la première.",
 					"$\\dfrac{{{a}}}{{{b}}} \\div \\dfrac{{{c}}}{{{d}}} = \\dfrac{{{a}}}{{{b}}} \\times \\dfrac{{{d}}}{{{c}}}$."
 				]
 			},
@@ -98,7 +98,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}L'inverse de $\\dfrac{1}{{{n}}}$ est ${{n}}$ : diviser par $\\dfrac{1}{{{n}}}$, c'est multiplier par ${{n}}$."
+					"{{solution:html}}. L'inverse de $\\dfrac{1}{{{n}}}$ est ${{n}}$ : diviser par $\\dfrac{1}{{{n}}}$, c'est multiplier par ${{n}}$."
 				]
 			},
 			"hint": "Quel est l'inverse de $\\dfrac{1}{{{n}}}$ ?"
@@ -131,7 +131,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le quotient de deux nombres **négatifs** est **positif**, comme pour un produit."
+					"{{solution:html}}. Le quotient de deux nombres **négatifs** est **positif**, comme pour un produit."
 				]
 			},
 			"hint": "Quelle est la règle des signes pour un quotient ?"

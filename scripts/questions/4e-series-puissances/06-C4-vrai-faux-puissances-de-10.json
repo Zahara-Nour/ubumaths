@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$10^{ {{n}} }$ est le produit de ${{n}}$ facteurs égaux à $10$ : $1$ suivi de ${{n}}$ zéros, soit ${{eval:10^n}}$.",
+					"{{solution:html}}. $10^{ {{n}} }$ est le produit de ${{n}}$ facteurs égaux à $10$ : $1$ suivi de ${{n}}$ zéros, soit ${{eval:10^n}}$.",
 					"${{eval:10*n}}$, c'est $10 \\times {{n}}$."
 				]
 			},
@@ -53,7 +53,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$10^{ {{eval:3*k}} }$ s'écrit $1$ suivi de ${{eval:3*k}}$ zéros : ${{eval:10^(3*k)}}$.",
+					"{{solution:html}}. $10^{ {{eval:3*k}} }$ s'écrit $1$ suivi de ${{eval:3*k}}$ zéros : ${{eval:10^(3*k)}}$.",
 					"C'est un {{if:k==1|millier|{{if:k==2|million|milliard}}}}."
 				]
 			},
@@ -70,7 +70,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Par convention, $10^0 = 1$ (comme toute puissance d'exposant $0$ d'un nombre non nul).",
+					"{{solution:html}}. Par convention, $10^0 = 1$ (comme toute puissance d'exposant $0$ d'un nombre non nul).",
 					"On le retrouve : $10^2 = 100$, $10^1 = 10$, $10^0 = 1$ : on divise par $10$ à chaque fois."
 				]
 			},

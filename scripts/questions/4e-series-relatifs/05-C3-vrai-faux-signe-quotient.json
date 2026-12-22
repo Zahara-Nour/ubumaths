@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Deux nombres de même signe ont un quotient **positif** : $(-12) \\div (-3) = 4$."
+					"{{solution:html}}. Deux nombres de même signe ont un quotient **positif** : $(-12) \\div (-3) = 4$."
 				]
 			},
 			"hint": "Essaie avec $(-12) \\div (-3)$."
@@ -55,7 +55,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$-{{p}}$ et ${{b}}$ sont de signes contraires : le quotient est **négatif**.",
+					"{{solution:html}}. $-{{p}}$ et ${{b}}$ sont de signes contraires : le quotient est **négatif**.",
 					"$(-{{p}}) \\div {{b}} = -{{a}}$"
 				]
 			},
@@ -72,7 +72,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Même signe : positif ; signes contraires : négatif, pour le produit comme pour le quotient."
+					"{{solution:html}}. Même signe : positif ; signes contraires : négatif, pour le produit comme pour le quotient."
 				]
 			},
 			"hint": "Compare $(-12) \\times 3$ et $(-12) \\div 3$."

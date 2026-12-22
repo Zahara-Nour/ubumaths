@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$3n$ veut dire $3 \\times n$ : le signe $\\times$ est sous-entendu devant la lettre.",
+					"{{solution:html}}. $3n$ veut dire $3 \\times n$ : le signe $\\times$ est sous-entendu devant la lettre.",
 					"Par exemple, pour $n = 5$ : $3n = 3 \\times 5 = 15$, alors que $3 + n = 8$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$n \\times n$ s'écrit $n^2$ : c'est le carré de $n$.",
+					"{{solution:html}}. $n \\times n$ s'écrit $n^2$ : c'est le carré de $n$.",
 					"$2n = n + n$ est le double de $n$. Pour $n = 5$ : $n \\times n = 25$, alors que $2n = 10$."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Ajouter trois fois $n$, c'est multiplier $n$ par $3$ : $n + n + n = 3 \\times n = 3n$."
+					"{{solution:html}}. Ajouter trois fois $n$, c'est multiplier $n$ par $3$ : $n + n + n = 3 \\times n = 3n$."
 				]
 			},
 			"hint": "Ajouter trois fois le même nombre, c'est le multiplier par combien ?"
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le signe $\\times$ se sous-entend devant une lettre : $5 \\times n = 5n$."
+					"{{solution:html}}. Le signe $\\times$ se sous-entend devant une lettre : $5 \\times n = 5n$."
 				]
 			},
 			"hint": "Peut-on supprimer le signe $\\times$ devant une lettre ?"

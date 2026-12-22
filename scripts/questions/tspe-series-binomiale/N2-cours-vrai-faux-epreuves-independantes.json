@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une issue est un couple (numéro, côté) : $6\\times2=12$ couples."
+					"{{solution:html}}. Une issue est un couple (numéro, côté) : $6\\times2=12$ couples."
 				]
 			},
 			"hint": "Une issue est une liste ; des épreuves sont indépendantes si chacune se déroule de la même façon quel que soit le résultat des autres."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Sans remise, la composition de l'urne change : la probabilité de tirer rouge au second tirage dépend du premier ($\\dfrac{2}{4}$ ou $\\dfrac{3}{4}$). Les tirages ne sont pas indépendants."
+					"{{solution:html}}. Sans remise, la composition de l'urne change : la probabilité de tirer rouge au second tirage dépend du premier ($\\dfrac{2}{4}$ ou $\\dfrac{3}{4}$). Les tirages ne sont pas indépendants."
 				]
 			},
 			"hint": "Une issue est une liste ; des épreuves sont indépendantes si chacune se déroule de la même façon quel que soit le résultat des autres."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les lancers sont indépendants : $\\dfrac{1}{2}\\times\\dfrac{1}{2}\\times\\dfrac{1}{2}=\\dfrac{1}{8}$. On multiplie, on n'ajoute pas."
+					"{{solution:html}}. Les lancers sont indépendants : $\\dfrac{1}{2}\\times\\dfrac{1}{2}\\times\\dfrac{1}{2}=\\dfrac{1}{8}$. On multiplie, on n'ajoute pas."
 				]
 			},
 			"hint": "Une issue est une liste ; des épreuves sont indépendantes si chacune se déroule de la même façon quel que soit le résultat des autres."
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le produit cartésien de deux ensembles de $6$ éléments a $6\\times6=36$ couples, pas $6+6=12$."
+					"{{solution:html}}. Le produit cartésien de deux ensembles de $6$ éléments a $6\\times6=36$ couples, pas $6+6=12$."
 				]
 			},
 			"hint": "Une issue est une liste ; des épreuves sont indépendantes si chacune se déroule de la même façon quel que soit le résultat des autres."

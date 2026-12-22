@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est la définition : même quantité $\\textcolor{{{color:primary.0}}}{\\text{ajoutée}}$ à pas constant. Elle se modélise par une suite arithmétique $u(n)=u(0)+nr$."
+					"{{solution:html}}. C'est la définition : même quantité $\\textcolor{{{color:primary.0}}}{\\text{ajoutée}}$ à pas constant. Elle se modélise par une suite arithmétique $u(n)=u(0)+nr$."
 				]
 			},
 			"hint": "Une croissance linéaire, c'est ajouter toujours la même quantité, à pas constant."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Doubler, c'est $\\textcolor{{{color:primary.0}}}{\\text{multiplier}}$ par $2$ : la quantité ajoutée grandit chaque année ($100$, $200$, $400$, …). Ce n'est pas une croissance linéaire."
+					"{{solution:html}}. Doubler, c'est $\\textcolor{{{color:primary.0}}}{\\text{multiplier}}$ par $2$ : la quantité ajoutée grandit chaque année ($100$, $200$, $400$, …). Ce n'est pas une croissance linéaire."
 				]
 			},
 			"hint": "Une croissance linéaire, c'est ajouter toujours la même quantité, à pas constant."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On ajoute la même quantité à chaque pas : d'un point au suivant, on monte toujours autant. Les points sont $\\textcolor{{{color:primary.0}}}{\\text{alignés}}$, sur une droite."
+					"{{solution:html}}. On ajoute la même quantité à chaque pas : d'un point au suivant, on monte toujours autant. Les points sont $\\textcolor{{{color:primary.0}}}{\\text{alignés}}$, sur une droite."
 				]
 			},
 			"hint": "Une croissance linéaire, c'est ajouter toujours la même quantité, à pas constant."
@@ -79,7 +79,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On ajoute ${{r}}$ chaque année : en $10$ ans, $10\\times {{r}}=\\textcolor{{{color:primary.0}}}{{{eval:10*r}}}$."
+					"{{solution:html}}. On ajoute ${{r}}$ chaque année : en $10$ ans, $10\\times {{r}}=\\textcolor{{{color:primary.0}}}{{{eval:10*r}}}$."
 				]
 			},
 			"hint": "Une croissance linéaire, c'est ajouter toujours la même quantité, à pas constant."

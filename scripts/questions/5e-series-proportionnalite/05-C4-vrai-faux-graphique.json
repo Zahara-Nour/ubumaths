@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Il faut aussi que la droite passe par l'**origine** du repère : un taxi avec prise en charge donne des points alignés, mais pas avec l'origine."
+					"{{solution:html}}. Il faut aussi que la droite passe par l'**origine** du repère : un taxi avec prise en charge donne des points alignés, mais pas avec l'origine."
 				]
 			},
 			"hint": "Pense au taxi : $3~\\unit{€}$ de prise en charge, puis $2~\\unit{€}$ par kilomètre."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Pour $0~\\unit{kg}$, on paie $0~\\unit{€}$ : le point $(0 ; 0)$, l'origine, est sur la droite."
+					"{{solution:html}}. Pour $0~\\unit{kg}$, on paie $0~\\unit{€}$ : le point $(0 ; 0)$, l'origine, est sur la droite."
 				]
 			},
 			"hint": "Combien paie-t-on pour $0~\\unit{kg}$ ?"
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est la façon de reconnaître la proportionnalité sur un graphique : des points alignés **avec** l'origine."
+					"{{solution:html}}. C'est la façon de reconnaître la proportionnalité sur un graphique : des points alignés **avec** l'origine."
 				]
 			},
 			"hint": "Que vaut la 2e grandeur quand la 1re vaut $0$ ?"

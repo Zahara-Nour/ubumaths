@@ -1,0 +1,156 @@
+{
+	"id": "95ed5571-69b9-4bd3-aa5e-f705647c9a89",
+	"title": "Cours : vrai ou faux sur les droites remarquables des triangles particuliers",
+	"description": "Vrai ou faux : isocèle (hauteur et milieu), rectangle (hauteur = côté), centre du cercle circonscrit d'un triangle rectangle, triangle quelconque",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Pense à l'axe de symétrie du triangle isocèle.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Dans un triangle $ABC$ isocèle en $A$, la hauteur issue de $A$ passe par le milieu de $[BC]$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Dans un triangle isocèle en $A$, la hauteur issue de $A$ est aussi la médiane issue de $A$ : elle passe par le milieu de $[BC]$."
+				]
+			}
+		},
+		{
+			"hint": "Quelle droite passe par $B$ et est perpendiculaire à $(AC)$ ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Dans un triangle $ABC$ rectangle en $A$, la hauteur issue de $B$ est la droite $(BA)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $(BA)$ passe par $B$ et elle est perpendiculaire à $(AC)$, puisque l'angle en $A$ est droit.",
+					"C'est donc la hauteur issue de $B$."
+				]
+			}
+		},
+		{
+			"hint": "Le centre est à la même distance des trois sommets.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Le centre du cercle circonscrit d'un triangle rectangle est le sommet de l'angle droit.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le centre du cercle circonscrit d'un triangle rectangle est le **milieu de l'hypoténuse**.",
+					"Le sommet de l'angle droit est sur le cercle, pas en son centre."
+				]
+			}
+		},
+		{
+			"hint": "Trace un triangle quelconque à main levée et ses deux droites.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Dans n'importe quel triangle $ABC$, la hauteur issue de $A$ est aussi la médiane issue de $A$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. C'est vrai seulement si le triangle est isocèle en $A$.",
+					"Dans un triangle quelconque, le pied de la hauteur n'est pas le milieu de $[BC]$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 3
+		}
+	]
+}

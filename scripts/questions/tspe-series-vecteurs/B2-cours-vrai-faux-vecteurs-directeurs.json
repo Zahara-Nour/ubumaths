@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Si $\\vec{u}$ dirige une droite, $2\\vec{u}$, $-\\vec{u}$, $\\dfrac{1}{3}\\vec{u}$… la dirigent aussi : tout vecteur **non nul colinéaire** à $\\vec{u}$ convient."
+					"{{solution:html}}. Si $\\vec{u}$ dirige une droite, $2\\vec{u}$, $-\\vec{u}$, $\\dfrac{1}{3}\\vec{u}$… la dirigent aussi : tout vecteur **non nul colinéaire** à $\\vec{u}$ convient."
 				]
 			},
 			"hint": "Deux vecteurs sont colinéaires quand l'un est un multiple de l'autre."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$3\\vec{u}$ est non nul et colinéaire à $\\vec{u}$ : il a la même direction."
+					"{{solution:html}}. $3\\vec{u}$ est non nul et colinéaire à $\\vec{u}$ : il a la même direction."
 				]
 			},
 			"hint": "Deux vecteurs sont colinéaires quand l'un est un multiple de l'autre."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Deux droites sont parallèles si et seulement si elles ont la même direction : leurs vecteurs directeurs sont colinéaires."
+					"{{solution:html}}. Deux droites sont parallèles si et seulement si elles ont la même direction : leurs vecteurs directeurs sont colinéaires."
 				]
 			},
 			"hint": "Deux vecteurs sont colinéaires quand l'un est un multiple de l'autre."
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\vec{0}=0\\times\\vec{u}$ pour tout vecteur $\\vec{u}$ : il est colinéaire à $\\vec{u}$.",
+					"{{solution:html}}. $\\vec{0}=0\\times\\vec{u}$ pour tout vecteur $\\vec{u}$ : il est colinéaire à $\\vec{u}$.",
 					"C'est pourquoi un vecteur directeur doit être **non nul**."
 				]
 			},

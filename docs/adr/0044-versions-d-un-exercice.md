@@ -72,7 +72,9 @@ rédaction là où elle sert, et proposer la nouvelle.
   version.
 - Migration : une table des versions et une version par ligne de fiche. Accès (David, 2026-11-25) :
   une version se lit exactement quand son exercice se lit, s'écrit quand il s'écrit ; personne ne
-  gagne de lecture.
+  gagne de lecture. **Amendé** le 2026-12-22 (David, chantier `corrections-fiches`) : une version
+  porte la correction, l'élève qui n'a l'exercice que par une fiche ne la lit plus ; le serveur la
+  lit pour lui.
 
 ## Écarté
 

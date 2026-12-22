@@ -19,6 +19,7 @@
 
 import type { Variable, ResolvedVariable, DocumentNode } from '#lib/ubumark/index.ts';
 import type { GradeCode } from '#lib/types/grades.ts';
+import type { ExerciseLevel } from '#lib/exercises/level.ts';
 import type { ContentLocale, TranslatedLocale } from '#lib/types/locale.ts';
 import type { CapitalPairs, GenericFunctionConfig } from '#lib/mathAST/parser/types.ts';
 
@@ -321,8 +322,12 @@ export interface Exercise {
 	/** Titre traduit (`exercises.translations`) ; le français reste dans `title` */
 	translations?: ExerciseTitleTranslations | null;
 
-	/** Source reference (e.g., book name, author) */
+	/** Source reference (e.g., book name, author) ; écrite par la base quand l'exercice a un sujet d'examen */
 	source?: string;
+
+	/** Sujet d'examen (ADR 0058) et numéro de l'exercice dans ce sujet ; absents ensemble */
+	exam_paper_id?: string | null;
+	exam_exercise_number?: number | null;
 
 	/** Exercise category */
 	category: ExerciseCategory;
@@ -371,6 +376,18 @@ export interface Exercise {
 	// Additional metadata
 	/** Applicable grade levels (e.g., ['3', '2', '1_SPE']) - uses GradeCode from unified system */
 	grades?: GradeCode[];
+
+	/**
+	 * « Possible aussi en… » (ADR 0058) : niveaux ajoutés à la main au niveau calculé.
+	 * @default []
+	 */
+	extra_grades?: GradeCode[];
+
+	/**
+	 * Niveau calculé (vue `exercise_levels`), joint par les lectures serveur ;
+	 * absent ou `null` : non lu. Les badges passent par `displayedGrades`.
+	 */
+	level?: ExerciseLevel | null;
 
 	/** Topic category (e.g., 'Algèbre', 'Géométrie') */
 	topic?: string;
@@ -1206,6 +1223,8 @@ export interface ExerciseExportV2 {
 
 	// Additional metadata
 	grades?: GradeCode[];
+	/** « Possible aussi en… » (ADR 0058) ; absent des exports antérieurs. */
+	extra_grades?: GradeCode[];
 	topic?: string;
 
 	// Variations system

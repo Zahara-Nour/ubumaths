@@ -1,0 +1,153 @@
+{
+	"id": "ead812f4-3814-4577-81d1-0b3600fbb904",
+	"title": "Cours : vrai ou faux sur la parité et la périodicité de sinus et cosinus",
+	"description": "Vrai ou faux : cos(−x) = cos x, symétrie de la courbe de sin, cos(x + π) = −cos x, tracé sur une période puis translation",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Sur le cercle, $x$ et $-x$ sont symétriques par rapport à l'axe des abscisses.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Pour tout réel $x$, $\\cos\\left(-x\\right)=-\\cos x$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Les points associés à $x$ et $-x$ ont la **même abscisse** : $\\cos\\left(-x\\right)=\\cos x$. La fonction cosinus est paire. C'est $\\sin\\left(-x\\right)=-\\sin x$."
+				]
+			}
+		},
+		{
+			"hint": "Sur le cercle, $x$ et $-x$ sont symétriques par rapport à l'axe des abscisses.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "La courbe de la fonction sinus est symétrique par rapport à l'origine du repère.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $\\sin\\left(-x\\right)=-\\sin x$ : la fonction sinus est impaire, sa courbe est symétrique par rapport à l'origine."
+				]
+			}
+		},
+		{
+			"hint": "Sur le cercle, $x$ et $-x$ sont symétriques par rapport à l'axe des abscisses.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Pour tout réel $x$, $\\cos\\left(x+\\pi\\right)=\\cos x$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Les points associés à $x$ et $x+\\pi$ sont symétriques par rapport à l'origine : $\\cos\\left(x+\\pi\\right)=-\\cos x$. La période de cosinus est $2\\pi$, pas $\\pi$."
+				]
+			}
+		},
+		{
+			"hint": "Sur le cercle, $x$ et $-x$ sont symétriques par rapport à l'axe des abscisses.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Pour tracer la courbe de sinus sur $\\mathbb{R}$, il suffit de la tracer sur un intervalle de longueur $2\\pi$, puis de la reproduire par translations.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La fonction sinus est $2\\pi$-périodique : sa courbe est inchangée par la translation de vecteur $2\\pi\\,\\vec{\\imath}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 3
+		}
+	]
+}

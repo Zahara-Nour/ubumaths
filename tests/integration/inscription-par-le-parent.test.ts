@@ -34,6 +34,7 @@ import {
 } from '#lib/server/child-registration.ts';
 import { CHILD_ACCOUNT_DOMAIN, normalizeLoginIdentifier } from '#lib/utils/child-account.ts';
 import { hasValidConsent } from '#lib/utils/consent.ts';
+import { consentTokenHash } from '#lib/server/parental-consent-requests.ts';
 
 // ============================================================================
 // HELPERS
@@ -182,7 +183,7 @@ describe('inscription par le parent', () => {
 			service
 				.from('parental_consents')
 				.select('parent_email, status, email_count')
-				.eq('consent_token', demande!.token)
+				.eq('consent_token_hash', consentTokenHash(demande!.token))
 				.single();
 
 		expect((await lire()).data).toEqual({

@@ -77,6 +77,9 @@ const ALLOWED_SERVICE_ROLE_PATHS = [
 	// Style d'une fiche (lot 4b, D11) : l'élève destinataire reçoit la mise en page
 	// du style de l'auteur ; il n'a aucun droit sur les tables des styles
 	'lib/server/worksheets/worksheet-styles.ts',
+	// Contenu des lignes d'une fiche (énoncé et correction), pour des lignes déjà obtenues avec
+	// les droits de la personne ; la correction ne sort qu'une fois libérée
+	'lib/server/worksheets/line-contents.ts',
 	// La Descente de la Vistule : le serveur seul écrit les Bêtes (aucun droit INSERT à
 	// l'élève) ; identifiant de la session vérifié par `assertSessionStudent`
 	'lib/server/descente/spawn.ts',

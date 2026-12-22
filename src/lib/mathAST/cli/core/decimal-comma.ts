@@ -19,6 +19,7 @@
  */
 
 import type { RenderedStep } from '#lib/mathAST/common/step-renderer-base.ts';
+import { groupDecimalDigits, groupIntegerDigits } from '#lib/mathAST/digit-grouping.ts';
 
 // =============================================================================
 // Constantes
@@ -63,6 +64,71 @@ export function decimalCommaText(text: string): string {
 /** Du LaTeX affiché : `1.25` → `1{,}25`. */
 export function decimalCommaLatex(latex: string): string {
 	return separatorsToSemicolons(latex).replace(DECIMAL_POINT, '{,}');
+}
+
+/**
+ * Un nombre d'une RÉPONSE, encore dans la langue interne : partie entière, et
+ * décimales après le POINT (ou `{,}` que le LaTeX du moteur écrit déjà). La
+ * virgule y sépare toujours (`root(2,12345)` : deux arguments, revue de V341),
+ * d'où le groupement AVANT le passage à la virgule. Ni collé à une lettre
+ * (`u12345`), à un `#` (code couleur), à `^` ou `_` (exposant, indice : `x^12345`
+ * n'est pas une quantité), ni à un chiffre déjà vu ; en LaTeX, ni dans `^{…}`
+ * ou `_{…}`.
+ */
+const ANSWER_NUMBER = /(?<![\p{L}#\d^_]|[\^_]\{)(\d+)(?:(\.|\{,\})(\d+))?(?!\d)/gu;
+
+/**
+ * Le même nombre dans un TEXTE, qui peut être déjà en français : une commande
+ * écrit `p ≈ 0,00055`. Une virgule entre deux chiffres y est décimale, sauf
+ * derrière un argument (`root(2,12345)`, `gcd(12,123456)` : un nombre qui suit
+ * `(` ou `,`), où elle sépare.
+ */
+const TEXT_ANSWER_NUMBER = /(?<![\p{L}#\d^_])(\d+)(?:(\.|(?<![(,]\d+),)(\d+))?(?!\d)/gu;
+
+/** L'espace fine du texte : insécable, « 123 450 » ne se coupe pas en fin de ligne. */
+const TEXT_THIN_SPACE = '\u202f';
+
+/** Les chiffres groupés par trois, règle unique de `digit-grouping.ts` (BIPM). */
+function groupedNumbers(text: string, separator: string, pattern = ANSWER_NUMBER): string {
+	return text.replace(
+		pattern,
+		(_, integer: string, point: string | undefined, decimals: string | undefined) =>
+			groupIntegerDigits(integer, separator) +
+			(point === undefined || decimals === undefined
+				? ''
+				: point + groupDecimalDigits(decimals, separator))
+	);
+}
+
+/**
+ * Le texte d'une réponse montrée (V341) : la virgule, et les chiffres groupés
+ * (`123450` → `123 450`, espace fine insécable). Pour l'AFFICHAGE seulement :
+ * ce que l'élève réédite ou que la calculatrice relit reste `decimalCommaText`.
+ * Même ordre que `decimalCommaText`, le groupement entre les deux étapes.
+ */
+export function displayText(text: string): string {
+	return groupedNumbers(separatorsToSemicolons(text), TEXT_THIN_SPACE, TEXT_ANSWER_NUMBER).replace(
+		DECIMAL_POINT,
+		','
+	);
+}
+
+/**
+ * Le LaTeX d'une réponse montrée (V341) : `1000.123456` → `1000{,}123\,456`,
+ * comme les formules des énoncés (`toLocaleDecimal`). Pour l'AFFICHAGE
+ * seulement, comme `displayText`.
+ */
+export function displayLatex(latex: string): string {
+	return groupedNumbers(separatorsToSemicolons(latex), '\\,').replace(DECIMAL_POINT, '{,}');
+}
+
+/**
+ * Le LaTeX d'un nombre déjà à la française (`250000`, `0{,}1171875`), chiffres
+ * groupés, rien d'autre de changé : la calculatrice, qui groupe au moment
+ * d'afficher (V354). Une virgule nue y sépare, comme dans `displayLatex`.
+ */
+export function groupedLatex(latex: string): string {
+	return groupedNumbers(latex, '\\,');
 }
 
 /**
@@ -371,5 +437,21 @@ export function decimalCommaStep(step: RenderedStep): RenderedStep {
 		...(step.text !== undefined && { text: decimalCommaText(step.text) }),
 		...(step.signTable !== undefined && { signTable: decimalCommaDeep(step.signTable) }),
 		...(step.subSteps !== undefined && { subSteps: step.subSteps.map(decimalCommaStep) })
+	};
+}
+
+/**
+ * Une étape d'une réponse montrée (V341) : comme `decimalCommaStep`, la formule
+ * et le texte groupés en plus (`displayLatex`, `displayText`).
+ */
+export function displayStep(step: RenderedStep): RenderedStep {
+	const converted = decimalCommaStep(step);
+	return {
+		...converted,
+		...(step.expressionLatex !== undefined && {
+			expressionLatex: displayLatex(step.expressionLatex)
+		}),
+		...(step.text !== undefined && { text: displayText(step.text) }),
+		...(step.subSteps !== undefined && { subSteps: step.subSteps.map(displayStep) })
 	};
 }

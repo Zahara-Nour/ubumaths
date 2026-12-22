@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Deux signes ne se suivent jamais : on met le nombre négatif entre parenthèses.",
+					"{{solution:html}}. Deux signes ne se suivent jamais : on met le nombre négatif entre parenthèses.",
 					"On écrit ${{a}} + (-{{b}})$, ou plus simplement ${{a}} - {{b}}$."
 				]
 			},
@@ -61,7 +61,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Soustraire $-{{b}}$, c'est ajouter son opposé ${{b}}$.",
+					"{{solution:html}}. Soustraire $-{{b}}$, c'est ajouter son opposé ${{b}}$.",
 					"« $-$ $(-{{b}})$ » s'écrit donc « $+$ ${{b}}$ »."
 				]
 			},
@@ -87,7 +87,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Ajouter $-{{b}}$, c'est soustraire ${{b}}$.",
+					"{{solution:html}}. Ajouter $-{{b}}$, c'est soustraire ${{b}}$.",
 					"C'est l'écriture simplifiée : « $+$ $(-{{b}})$ » s'écrit « $-$ ${{b}}$ »."
 				]
 			},
@@ -113,7 +113,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}En tête du calcul, $-{{a}}$ n'est précédé d'aucun signe.",
+					"{{solution:html}}. En tête du calcul, $-{{a}}$ n'est précédé d'aucun signe.",
 					"On peut écrire $-{{a}} + {{b}}$."
 				]
 			},

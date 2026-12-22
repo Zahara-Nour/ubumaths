@@ -1,0 +1,313 @@
+{
+	"id": "1d61e49e-8c2f-4a49-b1d9-17088a231c54",
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "4-056"
+	},
+	"title": "Problème : retrouver un prix, un taux ou une capacité",
+	"description": "Le prix avant les soldes, le taux de « oui » d'un sondage, la capacité d'un réservoir",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pendant les soldes, un manteau coûte ${{r}}~\\unit{€}$ de moins : c'est une réduction de ${{t}}~\\%$.\n\nAvant les soldes, ce manteau coûtait $?~\\unit{€}$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "10|15|20|25|30"
+				},
+				{
+					"name": "x",
+					"expression": "20|40|50|60|80|90|120|150|200"
+				},
+				{
+					"name": "r",
+					"expression": "eval:t*x/100"
+				}
+			],
+			"conditions": ["mod(t*x,100)==0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{x}}",
+					"expectedErrors": [
+						{
+							"label": "t % de la réduction",
+							"answer": "{{eval:r*t/100;d}}",
+							"message": "Tu as calculé ${{t}}~\\%$ de la réduction. Les ${{t}}~\\%$ portent sur le **prix**, qu'on cherche."
+						},
+						{
+							"label": "Taux ajouté",
+							"answer": "{{eval:r+t}}",
+							"message": "On n'ajoute pas des euros et un pourcentage : ${{r}}~\\unit{€}$, ce sont ${{t}}~\\%$ du prix."
+						},
+						{
+							"label": "Prix payé",
+							"answer": "{{eval:x-r}}",
+							"message": "C'est le prix **après** la réduction. La question demande le prix avant les soldes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{t}}~\\%$ du prix valent ${{r}}~\\unit{€}$, donc $1~\\%$ vaut ${{r}} \\div {{t}} = {{eval:x/100;d}}~\\unit{€}$.",
+					"Le prix avant les soldes : ${{eval:x/100;d}} \\times 100 = \\textcolor{{{color:primary}}}{ {{x}} }~\\unit{€}$."
+				]
+			},
+			"hint": "De quel nombre ${{r}}$ représente-t-il ${{t}}~\\%$ ?"
+		},
+		{
+			"statement": "Lors d'un sondage, ${{p}}$ personnes sur ${{n}}$ ont répondu « oui ».\n\nLe « oui » représente $?~\\%$ des réponses.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "12|16|18|24|32|36|45|62|64|68"
+				},
+				{
+					"name": "n",
+					"expression": "200|250|400|500"
+				},
+				{
+					"name": "p",
+					"expression": "eval:t*n/100"
+				}
+			],
+			"conditions": ["mod(t*n,100)==0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"label": "Quotient inversé",
+							"answer": "{{if:mod(1000000,t)==0|{{eval:10000/t;d}}|{{eval:n-p}}}}",
+							"message": "{{if:mod(1000000,t)==0|Quotient inversé : on divise les « oui » par le nombre de personnes interrogées, et non le contraire.|C'est le nombre de personnes qui n'ont pas répondu « oui ».}}"
+						},
+						{
+							"label": "Pas multiplié par 100",
+							"answer": "{{eval:t/100;d}}",
+							"message": "Le quotient est juste, mais il reste à l'écrire en pourcentage : multiplie-le par $100$."
+						},
+						{
+							"label": "Nombre de « oui » recopié",
+							"answer": "{{p}}",
+							"message": "${{p}}$ est un nombre de personnes sur ${{n}}$, pas sur $100$ : ce n'est pas un pourcentage."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise les « oui » par le total : ${{p}} \\div {{n}} = {{eval:t/100;d}}$.",
+					"${{eval:t/100;d}} = \\dfrac{ {{t}} }{100}$ : le « oui » représente $\\textcolor{{{color:primary}}}{ {{t}} }~\\%$ des réponses."
+				]
+			},
+			"hint": "Quelle fraction des personnes interrogées a répondu « oui » ?"
+		},
+		{
+			"statement": "Un réservoir rempli à ${{t}}~\\%$ contient ${{v}}~\\unit{L}$.\n\nPlein, il contient $?~\\unit{L}$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "15|20|30|35|60|70|75"
+				},
+				{
+					"name": "q",
+					"expression": "40|50|60|80|120"
+				},
+				{
+					"name": "v",
+					"expression": "eval:t*q/100"
+				}
+			],
+			"conditions": ["mod(t*q,100)==0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"label": "t % de v",
+							"answer": "{{eval:v*t/100;d}}",
+							"message": "Tu as calculé ${{t}}~\\%$ de ${{v}}~\\unit{L}$. Plein, le réservoir contient **plus** de ${{v}}~\\unit{L}$."
+						},
+						{
+							"label": "v × t",
+							"answer": "{{eval:v*t}}",
+							"message": "$1~\\%$ de la capacité, c'est ${{v}} \\div {{t}}$ : on divise par ${{t}}$, puis on multiplie par $100$."
+						},
+						{
+							"label": "Ce qui manque",
+							"answer": "{{eval:q-v}}",
+							"message": "C'est ce qui **manque** pour le remplir. La question demande tout ce qu'il contient quand il est plein."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{t}}~\\%$ de la capacité, ce sont ${{v}}~\\unit{L}$, donc $1~\\%$ vaut ${{v}} \\div {{t}} = {{eval:q/100;d}}~\\unit{L}$.",
+					"Plein, c'est $100~\\%$ : ${{eval:q/100;d}} \\times 100 = \\textcolor{{{color:primary}}}{ {{q}} }~\\unit{L}$."
+				]
+			},
+			"hint": "Un réservoir plein, c'est quel pourcentage de sa capacité ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste : 80",
+			"variationIndex": 0,
+			"variables": {
+				"t": "30",
+				"x": "80"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : t % de la réduction",
+			"variationIndex": 0,
+			"variables": {
+				"t": "30",
+				"x": "80"
+			},
+			"answers": ["7{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $30~\\%$ de la réduction. Les $30~\\%$ portent sur le **prix**, qu'on cherche."
+			}
+		},
+		{
+			"description": "Erreur prévue : taux ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"t": "30",
+				"x": "80"
+			},
+			"answers": ["54"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'ajoute pas des euros et un pourcentage : $24~\\unit{€}$, ce sont $30~\\%$ du prix."
+			}
+		},
+		{
+			"description": "Erreur prévue : prix payé",
+			"variationIndex": 0,
+			"variables": {
+				"t": "30",
+				"x": "80"
+			},
+			"answers": ["56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le prix **après** la réduction. La question demande le prix avant les soldes."
+			}
+		},
+		{
+			"description": "Juste : 64",
+			"variationIndex": 1,
+			"variables": {
+				"t": "64",
+				"n": "250"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : quotient inversé",
+			"variationIndex": 1,
+			"variables": {
+				"t": "64",
+				"n": "250"
+			},
+			"answers": ["156{,}25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quotient inversé : on divise les « oui » par le nombre de personnes interrogées, et non le contraire."
+			}
+		},
+		{
+			"description": "Erreur prévue : pas multiplié par 100",
+			"variationIndex": 1,
+			"variables": {
+				"t": "64",
+				"n": "250"
+			},
+			"answers": ["0{,}64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient est juste, mais il reste à l'écrire en pourcentage : multiplie-le par $100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : nombre de « oui » recopié",
+			"variationIndex": 1,
+			"variables": {
+				"t": "64",
+				"n": "250"
+			},
+			"answers": ["160"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$160$ est un nombre de personnes sur $250$, pas sur $100$ : ce n'est pas un pourcentage."
+			}
+		},
+		{
+			"description": "Juste : 60",
+			"variationIndex": 2,
+			"variables": {
+				"t": "35",
+				"q": "60"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : t % de v",
+			"variationIndex": 2,
+			"variables": {
+				"t": "35",
+				"q": "60"
+			},
+			"answers": ["7{,}35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $35~\\%$ de $21~\\unit{L}$. Plein, le réservoir contient **plus** de $21~\\unit{L}$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v × t",
+			"variationIndex": 2,
+			"variables": {
+				"t": "35",
+				"q": "60"
+			},
+			"answers": ["735"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1~\\%$ de la capacité, c'est $21 \\div 35$ : on divise par $35$, puis on multiplie par $100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : ce qui manque",
+			"variationIndex": 2,
+			"variables": {
+				"t": "35",
+				"q": "60"
+			},
+			"answers": ["39"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce qui **manque** pour le remplir. La question demande tout ce qu'il contient quand il est plein."
+			}
+		}
+	]
+}

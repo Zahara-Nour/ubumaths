@@ -529,6 +529,21 @@ Pièges propres à ces modèles :
   dans les tests de seed (`ARCHIVES_DEPUIS`, `RERATTACHES_DEPUIS`). Son nom contient `rangement` pour rester dans les
   exclusions de la CI des PR (`scripts/ci-integration-exclusions.sh`).
 
+- **Nœud archivé** : un sous-nœud de l'arbre peut être archivé (`classification_nodes.archived_at`) ; `migration-rangement.ts`
+  le dit « introuvable dans l'arbre » et refuse tout le lot. Lire `archived_at` des nœuds du découpage dès la page de
+  composition (Équations de 5e, 2026-12-22 : « mettre en équation », archivé depuis le 2026-10-10 ; 5 modèles et
+  2 séries passés sur la notion après la création des brouillons).
+- Brouillons créés en prod, puis fichiers du lot corrigés sur `main` par une autre session (garde neuve de
+  `checkTemplate`, V340) : `publier-lot` refuse les brouillons restés à l'ancien contenu. Simuler
+  `create-questions --dir … --mettre-a-jour` (seuls ceux-là « à mettre à jour »), puis David lance
+  `--mettre-a-jour --publier && publier-lot … --publier` (Équations de 5e, 2026-12-22).
+
+- `pnpm voir` d'une page en local : une erreur de console « 403 » sur `va.vercel-scripts.com` (statistiques de Vercel,
+  bloquées hors prod) est sans rapport avec les séries ; lire `consoleErrors` et `failedRequests` dans le `.json` de la
+  capture avant de conclure. Migration de rangement : le `db:migrate` d'une autre session peut la pousser avec la sienne ;
+  répondre à sa question (`SendMessage`), puis vérifier `schema_migrations` et le rangement (Notion de fonction de 5e,
+  2026-12-22).
+
 ## 5. Le fichier des séries
 
 `scripts/series/chapitres/<GRADE>-<chapitre-court>.json`. La forme est donnée par `chapitreFichierSchema`

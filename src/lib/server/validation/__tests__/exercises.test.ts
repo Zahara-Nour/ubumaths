@@ -173,75 +173,73 @@ describe('exercise validation schemas', () => {
 			const result = updateExerciseSchema.safeParse({});
 			expect(result.success).toBe(true);
 		});
+
+		it('une mise à jour qui ne parle pas des niveaux ne les vide pas', () => {
+			const result = updateExerciseSchema.safeParse({ title: 'Titre' });
+			expect(result.success && 'grades' in result.data).toBe(false);
+		});
+
+		it('une création sans niveaux les écrit vides (le défaut vit dans la création)', () => {
+			const result = createExerciseSchema.safeParse({
+				category: 'application',
+				variations: [{ label: 'guided', statement_md: 'É', solution_md: 'S' }]
+			});
+			expect(result.success && result.data.grades).toEqual([]);
+		});
+
+		it('la réponse garde le niveau calculé et « possible aussi en… »', () => {
+			const level = { basis: 'nodes', computed: ['1_SPE'], extra: ['T_EXP'], unlinkedNodeIds: [] };
+			const result = exerciseResponseSchema.safeParse({
+				id: '550e8400-e29b-41d4-a716-446655440003',
+				category: 'application',
+				is_public: false,
+				search_indexed: false,
+				created_by: '550e8400-e29b-41d4-a716-446655440001',
+				created_at: '2026-12-21T00:00:00+00:00',
+				updated_at: '2026-12-21T00:00:00+00:00',
+				extra_grades: ['T_EXP'],
+				level
+			});
+			expect(result.success && result.data).toMatchObject({ extra_grades: ['T_EXP'], level });
+		});
+
+		it('« possible aussi en… » : niveaux connus, sans doublon', () => {
+			expect(updateExerciseSchema.safeParse({ extra_grades: ['T_EXP', '2'] }).success).toBe(true);
+			expect(updateExerciseSchema.safeParse({ extra_grades: [] }).success).toBe(true);
+			expect(updateExerciseSchema.safeParse({ extra_grades: ['1re'] }).success).toBe(false);
+			expect(updateExerciseSchema.safeParse({ extra_grades: ['2', '2'] }).success).toBe(false);
+		});
 	});
 
 	// ============================================================================
 	// QUERY SCHEMAS
 	// ============================================================================
 
+	// Pagination seulement : les filtres passent par `parseExerciseFilters`, qui ignore une
+	// valeur invalide au lieu de refuser la requête (ADR 0058 point 9).
 	describe('listExercisesQuerySchema', () => {
-		it('should accept valid query parameters', () => {
-			const data = {
-				page: 2,
-				limit: 25,
-				category: 'technique',
-				grades: '6eme,5eme',
-				topic: 'Algebra',
-				tags: 'equations,linear',
-				search: 'solve for x'
-			};
-
-			const result = listExercisesQuerySchema.safeParse(data);
-			expect(result.success).toBe(true);
+		it('sans paramètre : première page de 50', () => {
+			expect(listExercisesQuerySchema.parse({})).toEqual({ page: 1, limit: 50 });
 		});
 
-		it('should use default pagination', () => {
-			const result = listExercisesQuerySchema.safeParse({});
-			expect(result.success).toBe(true);
-			if (result.success) {
-				expect(result.data.page).toBe(1);
-				expect(result.data.limit).toBe(50);
+		it('convertit les nombres de l’adresse', () => {
+			expect(listExercisesQuerySchema.parse({ page: '3', limit: '10' })).toEqual({
+				page: 3,
+				limit: 10
+			});
+		});
+
+		it('un filtre invalide ne fait pas refuser la requête', () => {
+			const query = { category: 'invalid_cat', level: 'inconnu', search: 'a'.repeat(201) };
+			expect(listExercisesQuerySchema.parse(query)).toEqual({ page: 1, limit: 50 });
+		});
+
+		it('refuse une page ou une limite hors bornes', () => {
+			for (const query of [{ page: '0' }, { page: '1001' }, { limit: '0' }, { limit: '101' }]) {
+				expect(listExercisesQuerySchema.safeParse(query).success).toBe(false);
 			}
-		});
-
-		it('should coerce string numbers', () => {
-			const data = {
-				page: '3',
-				limit: '10',
-				category: 'technique'
-			};
-
-			const result = listExercisesQuerySchema.safeParse(data);
-			expect(result.success).toBe(true);
-			if (result.success) {
-				expect(typeof result.data.page).toBe('number');
-				expect(typeof result.data.limit).toBe('number');
-				expect(result.data.category).toBe('technique');
-			}
-		});
-
-		it('should reject invalid category', () => {
-			const data = {
-				category: 'invalid_cat'
-			};
-
-			const result = listExercisesQuerySchema.safeParse(data);
-			expect(result.success).toBe(false);
-		});
-
-		it('should reject search exceeding max length', () => {
-			const data = {
-				search: 'a'.repeat(201)
-			};
-
-			const result = listExercisesQuerySchema.safeParse(data);
-			expect(result.success).toBe(false);
 		});
 	});
-
-	// ============================================================================
-	// ASSIGNMENT SCHEMAS
-	// ============================================================================
 
 	describe('bulkAssignSchema', () => {
 		it('should accept assignment with students', () => {
@@ -766,6 +764,24 @@ describe('exercise validation schemas', () => {
 	});
 
 	describe('exerciseListResponseSchema', () => {
+		it('un exercice sans correction ne fait pas échouer la liste', () => {
+			const exercise = {
+				id: '550e8400-e29b-41d4-a716-446655440000',
+				category: 'technique',
+				variations: [{ label: 'guided', statement_md: 'Calculer.' }],
+				is_public: false,
+				search_indexed: false,
+				created_by: '550e8400-e29b-41d4-a716-446655440001',
+				created_at: '2026-12-22T10:00:00+00:00',
+				updated_at: '2026-12-22T10:00:00+00:00'
+			};
+			const result = exerciseListResponseSchema.safeParse({
+				exercises: [exercise],
+				pagination: { page: 1, limit: 20, total: 1, totalPages: 1 }
+			});
+			expect(result.success).toBe(true);
+		});
+
 		it('should accept paginated response', () => {
 			const data = {
 				exercises: [
@@ -825,5 +841,43 @@ describe('ressources : adresse http(s) seulement (écriture)', () => {
 
 	it('accepte https', () => {
 		expect(createExerciseSchema.safeParse(withUrl('https://example.org/cours')).success).toBe(true);
+	});
+});
+
+describe('sujet d’examen d’un exercice (ADR 0058, PR 3)', () => {
+	const PAPER = '11111111-1111-4111-8111-111111111111';
+
+	it('sujet et numéro ensemble, ou retirés ensemble', () => {
+		expect(
+			updateExerciseSchema.safeParse({ exam_paper_id: PAPER, exam_exercise_number: 2 }).success
+		).toBe(true);
+		expect(
+			updateExerciseSchema.safeParse({ exam_paper_id: null, exam_exercise_number: null }).success
+		).toBe(true);
+		expect(updateExerciseSchema.safeParse({ title: 'Sans sujet' }).success).toBe(true);
+	});
+
+	it.each([
+		['sujet sans numéro', { exam_paper_id: PAPER }],
+		['numéro sans sujet', { exam_exercise_number: 2 }],
+		['sujet et numéro retiré', { exam_paper_id: PAPER, exam_exercise_number: null }],
+		['numéro 0', { exam_paper_id: PAPER, exam_exercise_number: 0 }],
+		['numéro 21', { exam_paper_id: PAPER, exam_exercise_number: 21 }],
+		['numéro décimal', { exam_paper_id: PAPER, exam_exercise_number: 1.5 }],
+		['sujet sans UUID', { exam_paper_id: 'bac-2025', exam_exercise_number: 1 }]
+	])('refuse : %s', (_name, body) => {
+		expect(updateExerciseSchema.safeParse(body).success).toBe(false);
+	});
+
+	it('à la création aussi, un sujet demande son numéro', () => {
+		const base = {
+			category: 'application',
+			variations: [{ label: 'guided', statement_md: 'É', solution_md: 'C' }]
+		};
+		expect(createExerciseSchema.safeParse({ ...base, exam_paper_id: PAPER }).success).toBe(false);
+		expect(
+			createExerciseSchema.safeParse({ ...base, exam_paper_id: PAPER, exam_exercise_number: 1 })
+				.success
+		).toBe(true);
 	});
 });

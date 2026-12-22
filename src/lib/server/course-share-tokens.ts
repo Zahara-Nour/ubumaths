@@ -21,6 +21,7 @@
  * @module server/course-share-tokens
  */
 
+import { forVisitor } from '#lib/server/worksheets/shared-worksheet.ts';
 import { z } from 'zod';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
@@ -597,8 +598,10 @@ export async function resolveCourseWorksheetByShareToken(
 	}
 	// Branche des notions, pour le titre imprimé (ADR 0041) : lue dans l'arbre, public
 	const { classifications } = parsed.data;
-	if (!classifications) return parsed.data;
-	return { ...parsed.data, classifications: await withBranches(supabase, classifications) };
+	// Par le lien du cours, jamais de correction
+	const worksheet = await forVisitor(parsed.data);
+	if (!classifications) return worksheet;
+	return { ...worksheet, classifications: await withBranches(supabase, classifications) };
 }
 
 /**

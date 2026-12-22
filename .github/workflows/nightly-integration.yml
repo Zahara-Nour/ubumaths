@@ -95,7 +95,9 @@ on:
       - 'src/lib/journal/**'
       - 'src/lib/server/**'
       # Versions d'exercices (versions-exercices-lectures.test.ts) : import, slug, tuteur
+      - 'src/lib/exercises/exam-papers.ts'
       - 'src/lib/exercises/categories.ts'
+      - 'src/lib/exercises/level.ts'
       - 'src/lib/exercises/markdown-frontmatter.ts'
       - 'src/lib/exercises/slug-generator.ts'
       - 'src/lib/config/personalities.ts'
@@ -202,6 +204,7 @@ on:
       - 'src/routes/*/dashboard/teacher/contenu/worksheets/templates/*page.server.ts'
       - 'src/routes/*/dashboard/teacher/contenu/worksheets/templates/*/*page.server.ts'
       - 'src/routes/*/dashboard/teacher/programme/*page.server.ts'
+      - 'src/routes/*/dashboard/teacher/consent/*page.server.ts'
       - 'src/routes/*/dashboard/teacher/cours/*/*/*page.server.ts'
       - 'src/routes/*/dashboard/teacher/cours/*/*page.server.ts'
       - 'src/routes/*/dashboard/teacher/contenu/templates/*/*page.server.ts'
@@ -266,6 +269,7 @@ on:
       - 'src/routes/api/worksheets/*/sections/*server.ts'
       - 'src/routes/api/worksheets/*/versions/*server.ts'
       - 'src/routes/api/worksheets/*/versions/*/*server.ts'
+      - 'src/routes/*/exercice/*/*page.server.ts'
 concurrency:
   # Un nouveau push sur la même branche (ou la même PR) annule le run en cours.
   group: ${{ github.workflow }}-${{ github.ref }}

@@ -1,0 +1,34 @@
+{
+	"id": "ebf5f9ed-c9f3-4eea-b436-34cf9d2d57c2",
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax = b",
+		"point": "5-126"
+	},
+	"title": "Cours : résoudre ax = c (carte)",
+	"description": "Carte de cours : 3x = 3 × x ; l'opération inverse de la multiplication et de la division ; une solution en fraction",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment résoudre une équation comme $3x = 12$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$3x$ veut dire $3 \\times x$ : on cherche le nombre qu'on multiplie par $3$ pour obtenir $12$.",
+					"L'opération inverse de « multiplier par $3$ » est « diviser par $3$ » : $x = 12 \\div 3$, donc $x = 4$.",
+					"De même, $x \\div 5 = 2$ : l'opération inverse de « diviser par $5$ » est « multiplier par $5$ » : $x = 2 \\times 5 = 10$.",
+					"Quand la division ne tombe pas juste, la solution est un quotient : $3x = 7$, donc $x = \\dfrac{7}{3}$, car $3 \\times \\dfrac{7}{3} = 7$."
+				]
+			},
+			"hint": "Quelle opération défait « multiplier par $3$ » ?"
+		}
+	],
+	"testSpecs": []
+}

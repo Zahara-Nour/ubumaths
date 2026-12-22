@@ -76,13 +76,13 @@ def choix_fixe(enonce, options, bonne, steps, hint):
     bloc = '\n\n```choix\nmelanger: non\n' + ''.join('- ' + l + '\n' for l in options) + '```'
     return {'statement': enonce + bloc, 'variables': [], 'conditions': [],
             'blanks': [{'expectedAnswer': str(bonne)}],
-            'correction': {'steps': ['{{solution:html}}' + steps[0]] + steps[1:]}, 'hint': hint}
+            'correction': {'steps': ['{{solution:html}}. ' + steps[0]] + steps[1:]}, 'hint': hint}
 
 
 def vrai_faux(affirmation, vrai, steps, hint):
     return {'statement': affirmation + VRAI_FAUX, 'variables': [], 'conditions': [],
             'blanks': [{'expectedAnswer': '0' if vrai else '1'}],
-            'correction': {'steps': ['{{solution:html}}' + steps[0]] + steps[1:]}, 'hint': hint}
+            'correction': {'steps': ['{{solution:html}}. ' + steps[0]] + steps[1:]}, 'hint': hint}
 
 
 def ranger(enonce, etapes, steps, hint):

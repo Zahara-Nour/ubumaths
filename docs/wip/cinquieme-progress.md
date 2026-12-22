@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21, chapitre 11 (Calcul littéral) fini._
+_Mis à jour le 2026-12-22, chapitre 14 (Notion de fonction) fini._
 
 - **État** : 15 modèles `5` en prod (`draft`), 143 points reliés (vérifié, 0 sans modèle) · **Prochaine action** :
-  `/series-chapitre 5` (premier chapitre non coché : 12, Statistiques et probabilités) · **En attente de David** : rien · **Pièges en cours** :
+  `/series-chapitre 5` (premier chapitre non coché : 15, Volumes) · **En attente de David** : rien · **Pièges en cours** :
   modèles sans chapitre de classe lié : leurs séries ne sont publiées nulle part tant qu’une classe n’est pas liée
   · **Worktree / branche** : aucun (journal sur `main`).
 
@@ -178,9 +178,9 @@ par le prof auteur du modèle (policies lues en prod) ; personne ne gagne ni ne 
 | 9   | Parallélogrammes                      | ✅ 28 séries, `5-parallelogrammes.json`       | `series-5e-parallelogrammes` |
 | 10  | Carrés et cubes                       | ✅ 14 séries, `5-puissances.json`             | `series-5e-puissances`       |
 | 11  | Calcul littéral                       | ✅ 36 séries, `5-calcul-litteral.json`        | `series-5e-calcul-litteral`  |
-| 12  | Statistiques et probabilités          | à faire                                       | `series-5e-statistiques`     |
-| 13  | Équations                             | à faire                                       | `series-5e-equations`        |
-| 14  | Notion de fonction                    | à faire                                       | `series-5e-fonctions`        |
+| 12  | Statistiques et probabilités          | ✅ 33 séries, `5-statistiques.json`           | `series-5e-statistiques`     |
+| 13  | Équations                             | ✅ 15 séries, `5-equations.json`              | `series-5e-equations`        |
+| 14  | Notion de fonction                    | ✅ 25 séries, `5-fonctions.json`              | `series-5e-fonctions`        |
 | 15  | Volumes                               | à faire                                       | `series-5e-volumes`          |
 
 ## Préparations à revoir
@@ -200,3 +200,9 @@ Une ligne par chapitre fait : prérequis retenus (6e, CM2), niveaux antérieurs 
 | 9. Parallélogrammes (2026-12-20)                      | « Quadrilatères usuels et aires avant la 5e » : 273dce6f (v0, CM1), 20907b18 (v1, CM1), 5c13d53e (v2, CM2), 1cc0d48a (carte), fdd849f5 (v7), 57720668 (v1), f8606374 (v0)                                                                              | rien : les prérequis de CM et de 6e existent (figures usuelles par leurs côtés et angles, aire du rectangle, relations entre unités d'aire)                             |
 | 10. Carrés et cubes (2026-12-20)                      | « Multiplier et calculer une aire avant la 5e » : 50a9d91c ×2 (CM), 7caa084f (v6, v9, v11 ; CM1), 819df2a9 (v0), 1cc0d48a (carte), 6243c462 (v0, v1 ; CM2), 650dcfc6 (v3)                                                                              | rien : les prérequis de CM et de 6e existent (tables, produit de deux facteurs, multiplier par 10, 100, 1 000, aire du carré, volume en petits cubes)                   |
 | 11. Calcul littéral (2026-12-21)                      | « Formules, distributivité et motifs avant la 5e » : 6aef6255 (v0), 0d55c1de (v0), 533bb8d0 (v0), 26d4c7c5, 98f54315 (v1, CM2), 5a9211c9 (carte), 3ffa86cd (CM2), 39bafe0e (v0)                                                                        | rien : formules d'aire et de périmètre (6e), distributivité, programme de calcul et motif évolutif (CM2, 6e) existent                                                   |
+| 12. Statistiques et probabilités (2026-12-21)         | « Lire des données et calculer une probabilité en 6e » : c382e240 (v0), 9d601156 (v0), d8a1484c (v0), 4e196673, c1da3261 (carte), 101cd4bd ×2 (v0, v2), 4290259a (v1)                                                                                  | rien : lire un tableau, un diagramme, une courbe et calculer une probabilité simple existent (CM2, 6e) ; les cartes de lecture de 6e ouvrent le bloc                    |
+| 13. Équations (2026-12-22)                            | « Égalités à trou et choix du calcul avant la 5e » : 6661b9ae (CM2), 818d5e6b ×2 (v0, v2 ; CM2, 6e), 9e0a8c36 ×2 (v0, v3)                                                                                                                              | rien : addition à trou, égalité à deux membres et choix du calcul existent (CM2, 6e) ; aucun Cours d'égalité à trou avant la 5e (les cartes de 5e ouvrent le bloc)      |
+| 14. Notion de fonction (2026-12-22)                   | « Lire un tableau, une courbe et appliquer une formule avant la 5e » : 8435e844 (carte), c382e240, 4e196673, d88cabf0 (CM2), a434bd68 (CM1), 98f54315 (CM2), 6aef6255                                                                                  | rien : lire un tableau et une courbe, placer des points, exécuter un programme de calcul et appliquer une formule existent (CM1, CM2, 6e)                               |
+
+- 2026-12-22 : chapitre 13 (Équations) fait : 15 séries (14 du bloc + 1 de Préparation), 15 modèles neufs, 6 publiés complétés (erreurs prévues), `scripts/series/chapitres/5-equations.json` ; Préparation de 4e « Équations » complétée de 3 cartes ; journal archivé (`docs/archive/wip/series-5e-equations-progress.md`).
+- 2026-12-22 : chapitre 14 (Notion de fonction) fait : 25 séries (24 du bloc + 1 de Préparation), 19 modèles neufs, 3 publiés complétés (erreurs prévues, consigne de 832df844 corrigée, V355), `scripts/series/chapitres/5-fonctions.json` ; rien à compléter dans les Préparations de 4e ; journal archivé (`docs/archive/wip/series-5e-fonctions-progress.md`).

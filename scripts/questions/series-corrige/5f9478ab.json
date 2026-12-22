@@ -1,0 +1,121 @@
+{
+	"id": "5f9478ab-56bb-4b5c-9fee-5a595b1f3271",
+	"title": "Cours : vrai ou faux sur la distance entre deux points",
+	"description": "Vrai ou faux : [AB] est un segment et AB une longueur, AC + CB = AB quand C est sur [AB], pas pour tout point C",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Les crochets désignent un objet qu'on trace, pas un nombre.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "La notation $[AB]$ désigne la longueur du segment qui relie $A$ et $B$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $[AB]$ désigne le **segment** lui-même ; sa longueur, la distance entre $A$ et $B$, se note $AB$, sans crochets."
+				]
+			}
+		},
+		{
+			"hint": "Le segment $[AB]$ est le plus court chemin de $A$ à $B$.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Si $AC+CB=AB$, alors le point $C$ est sur le segment $[AB]$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Si $C$ n'était pas sur $[AB]$, le chemin de $A$ à $B$ qui passe par $C$ serait plus long que le segment : $AC+CB$ serait plus grand que $AB$.",
+					"Comme $AC+CB=AB$, le point $C$ est sur le segment $[AB]$."
+				]
+			}
+		},
+		{
+			"hint": "Le segment $[AB]$ est le plus court chemin de $A$ à $B$.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Pour n'importe quel point $C$, on a $AC+CB=AB$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. C'est vrai seulement quand $C$ est sur le segment $[AB]$.",
+					"Si $C$ n'est pas sur $[AB]$, le chemin qui passe par $C$ est plus long : $AC+CB$ est plus grand que $AB$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 2
+		}
+	]
+}

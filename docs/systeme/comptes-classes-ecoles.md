@@ -454,7 +454,9 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   (`BACKUP_FORMAT = 'chiphre-backup'`, 50 Mo au plus, plafond par table dans `MAX_RECORDS`).
   Quatre tables : `exercises`, `exercise_templates`, `exercise_favorites`, `exercise_share_tokens`.
   Le titre anglais (`exercises.translations`) est sauvegardé et restauré ; une sauvegarde antérieure
-  à la colonne ne l'efface pas à la restauration. Les versions d'un exercice (ADR 0044) suivent
+  à la colonne ne l'efface pas à la restauration. De même pour « possible aussi en… »
+  (`exercises.extra_grades`, ADR 0058) : sauvegardé (JSON et SQL), restauré, gardé en place quand
+  la sauvegarde ne le porte pas. Les versions d'un exercice (ADR 0044) suivent
   dans `versions` (export JSON et SQL) ; le contenu de premier niveau est celui de la dernière (il
   ne s'écrit jamais sur la ligne d'`exercises`, qui n'a plus de colonnes de contenu). À la
   restauration, chaque version est écrite par numéro (une version plus récente que la sauvegarde

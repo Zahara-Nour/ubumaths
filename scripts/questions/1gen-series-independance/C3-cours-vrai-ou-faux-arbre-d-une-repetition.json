@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} Chaque niveau double le nombre de chemins : $2\\times2\\times2=\\textcolor{{{color:primary.0}}}{8}$."
+					"{{solution:html}}. Chaque niveau double le nombre de chemins : $2\\times2\\times2=\\textcolor{{{color:primary.0}}}{8}$."
 				]
 			},
 			"hint": "Dessine l'arbre : deux branches à chaque niveau, p sur le succès, 1 − p sur l'échec."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} Chaque niveau double le nombre de chemins : $2^4=\\textcolor{{{color:primary.0}}}{16}$."
+					"{{solution:html}}. Chaque niveau double le nombre de chemins : $2^4=\\textcolor{{{color:primary.0}}}{16}$."
 				]
 			},
 			"hint": "Dessine l'arbre : deux branches à chaque niveau, p sur le succès, 1 − p sur l'échec."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} Un seul chemin, $S\\,S\\,S$ : on $\\textcolor{{{color:primary.0}}}{\\text{multiplie}}$ les probabilités de ses branches, $\\textcolor{{{color:primary.0}}}{p\\times p\\times p=p^3}$.",
+					"{{solution:html}}. Un seul chemin, $S\\,S\\,S$ : on $\\textcolor{{{color:primary.0}}}{\\text{multiplie}}$ les probabilités de ses branches, $\\textcolor{{{color:primary.0}}}{p\\times p\\times p=p^3}$.",
 					"$3p$ peut même dépasser $1$ : ce n'est pas une probabilité."
 				]
 			},
@@ -75,7 +75,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} $S\\,\\overline{S}\\,\\overline{S}$, $\\overline{S}\\,S\\,\\overline{S}$ et $\\overline{S}\\,\\overline{S}\\,S$ ont chacun la probabilité $\\textcolor{{{color:primary.0}}}{p\\,(1-p)^2}$ : l'ordre des facteurs ne change pas le produit."
+					"{{solution:html}}. $S\\,\\overline{S}\\,\\overline{S}$, $\\overline{S}\\,S\\,\\overline{S}$ et $\\overline{S}\\,\\overline{S}\\,S$ ont chacun la probabilité $\\textcolor{{{color:primary.0}}}{p\\,(1-p)^2}$ : l'ordre des facteurs ne change pas le produit."
 				]
 			},
 			"hint": "Dessine l'arbre : deux branches à chaque niveau, p sur le succès, 1 − p sur l'échec."
@@ -91,7 +91,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} Aucun succès : un seul chemin, quatre échecs, de probabilité $\\textcolor{{{color:primary.0}}}{(1-p)^4}$.",
+					"{{solution:html}}. Aucun succès : un seul chemin, quatre échecs, de probabilité $\\textcolor{{{color:primary.0}}}{(1-p)^4}$.",
 					"$1-p^4$ est la probabilité de ne pas avoir que des succès."
 				]
 			},
@@ -108,7 +108,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} Les épreuves sont $\\textcolor{{{color:primary.0}}}{\\text{identiques}}$ : le succès a toujours la probabilité $p$ ; elles sont indépendantes : le résultat d'avant ne la change pas."
+					"{{solution:html}}. Les épreuves sont $\\textcolor{{{color:primary.0}}}{\\text{identiques}}$ : le succès a toujours la probabilité $p$ ; elles sont indépendantes : le résultat d'avant ne la change pas."
 				]
 			},
 			"hint": "Dessine l'arbre : deux branches à chaque niveau, p sur le succès, 1 − p sur l'échec."

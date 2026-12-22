@@ -1,0 +1,170 @@
+{
+	"id": "7f5677fb-9ac5-4059-9822-b8ea11585dbb",
+	"rangement": {
+		"noeud": "Proportionnalité > Vitesse",
+		"point": "4-052"
+	},
+	"title": "Cours : vrai ou faux sur les grandeurs quotients",
+	"description": "Vrai ou faux : le sens de km/h, 1 h 30 min n'est pas 1,30 h, la durée se divise, 1 m/s = 3,6 km/h",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une voiture qui roule à ${{v}}~\\unit{km/h}$ parcourt ${{v}}~\\unit{km}$ en une heure.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "50|80|90|110"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $\\unit{km/h}$ se lit « kilomètres **par** heure » : ${{v}}~\\unit{km}$ en $1~\\unit{h}$.",
+					"Une vitesse dit la distance parcourue en une unité de temps."
+				]
+			},
+			"hint": "Que veut dire « par heure » ?"
+		},
+		{
+			"statement": "$1~\\unit{h}~30~\\unit{min} = 1{,}30~\\unit{h}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Une heure compte $60$ minutes, pas $100$ : $30~\\unit{min}$ est la moitié d'une heure.",
+					"$1~\\unit{h}~30~\\unit{min} = 1{,}5~\\unit{h}$."
+				]
+			},
+			"hint": "Combien de minutes dans une heure ? Quelle fraction d'heure font $30$ minutes ?"
+		},
+		{
+			"statement": "Pour trouver la durée d'un trajet, on multiplie la distance par la vitesse.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. On **divise** la distance par la vitesse : $t = \\dfrac{d}{v}$.",
+					"Par exemple, $120~\\unit{km}$ à $60~\\unit{km/h}$ prennent $120 \\div 60 = 2~\\unit{h}$."
+				]
+			},
+			"hint": "Essaie avec $120~\\unit{km}$ parcourus à $60~\\unit{km/h}$ : combien de temps faut-il ?"
+		},
+		{
+			"statement": "$1~\\unit{m/s} = 3{,}6~\\unit{km/h}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. En une heure ($3\\,600~\\unit{s}$), on parcourt $3\\,600~\\unit{m}$, soit $3{,}6~\\unit{km}$.",
+					"Pour passer des $\\unit{m/s}$ aux $\\unit{km/h}$, on multiplie par $3{,}6$."
+				]
+			},
+			"hint": "Combien de mètres parcourt-on en une heure à $1~\\unit{m}$ par seconde ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"v": "80"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"v": "80"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$(2k+1)+(2m+1)=2k+2m+2=2(k+m+1)$, avec $k+m+1$ entier.",
+					"{{solution:html}}. $(2k+1)+(2m+1)=2k+2m+2=2(k+m+1)$, avec $k+m+1$ entier.",
 					"La somme de deux impairs est **paire** : $3+5=8$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$2k\\times m=2(km)$, avec $km$ entier.",
+					"{{solution:html}}. $2k\\times m=2(km)$, avec $km$ entier.",
 					"Par exemple $4\\times7=28$."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$n$ et $n+1$ sont consécutifs : l'un des deux est pair.",
+					"{{solution:html}}. $n$ et $n+1$ sont consécutifs : l'un des deux est pair.",
 					"Le produit d'un pair par un entier est pair."
 				]
 			},
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est la définition : $n$ est impair s'il existe un entier $k$ tel que $n=2k+1$.",
+					"{{solution:html}}. C'est la définition : $n$ est impair s'il existe un entier $k$ tel que $n=2k+1$.",
 					"Par exemple $k=4$ donne $9$."
 				]
 			},
@@ -94,7 +94,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Contre-exemple : pour $n=2$, $3n=6$ est pair.",
+					"{{solution:html}}. Contre-exemple : pour $n=2$, $3n=6$ est pair.",
 					"$3n$ a la parité de $n$ : pair si $n$ est pair."
 				]
 			},

@@ -39,7 +39,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On calcule d'abord la parenthèse, puis on multiplie : la **dernière** opération est une multiplication, c'est donc un **produit**."
+					"{{solution:html}}. On calcule d'abord la parenthèse, puis on multiplie : la **dernière** opération est une multiplication, c'est donc un **produit**."
 				]
 			},
 			"hint": "Quelle est la dernière opération effectuée ?"
@@ -68,7 +68,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On multiplie d'abord, puis on additionne : la **dernière** opération est une addition, c'est donc une **somme**."
+					"{{solution:html}}. On multiplie d'abord, puis on additionne : la **dernière** opération est une addition, c'est donc une **somme**."
 				]
 			},
 			"hint": "Quelle est la dernière opération effectuée ?"
@@ -97,7 +97,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La somme est le diviseur : il faut des parenthèses, ${{a}} \\div ({{b}} + {{c}})$.",
+					"{{solution:html}}. La somme est le diviseur : il faut des parenthèses, ${{a}} \\div ({{b}} + {{c}})$.",
 					"${{a}} \\div {{b}} + {{c}}$ est une somme : la division se ferait d'abord."
 				]
 			},

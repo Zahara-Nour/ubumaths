@@ -23,6 +23,7 @@ import {
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import type { Database } from '#lib/types/database.ts';
+import { newConsentLink } from '#lib/server/parental-consent-requests.ts';
 
 // ============================================================================
 // CONSTANTS
@@ -177,14 +178,15 @@ describe('champs de consentement verrouillés pour l’élève', () => {
 
 	it('le lien envoyé au parent accorde toujours le consentement', async () => {
 		await reinitialiser(eleveId);
-		const { data: demande, error: errDemande } = await service
-			.from('parental_consents')
-			.insert({ student_id: eleveId, parent_email: 'parent.zz-profil@example.com' })
-			.select('consent_token')
-			.single();
+		const lien = newConsentLink();
+		const { error: errDemande } = await service.from('parental_consents').insert({
+			student_id: eleveId,
+			parent_email: 'parent.zz-profil@example.com',
+			consent_token_hash: lien.hash
+		});
 		expect(errDemande).toBeNull();
 		const { data, error } = await service.rpc('grant_parental_consent', {
-			p_token: demande!.consent_token,
+			p_token: lien.token,
 			p_ip: '198.51.100.8',
 			p_user_agent: 'Firefox réel'
 		});

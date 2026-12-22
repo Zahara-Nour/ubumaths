@@ -36,6 +36,8 @@
 		Tags
 	} from '@lucide/svelte';
 	import { templatePreviewReturn } from '#lib/navigation/return-links.ts';
+	import { formatGradeForDisplay } from '#lib/utils/grades.ts';
+	import type { GradeCode } from '#lib/types/grades.ts';
 	import { worksheetReturnHref } from '#lib/worksheets/exercise-edit-link.ts';
 	import { generateExerciseTypst } from '#lib/exercises/typst/exercise-typst-generator.ts';
 	import { getTypstService, PRIORITY } from '#lib/typst/service/index.ts';
@@ -156,6 +158,8 @@
 				'DELETE'
 			);
 			if (!ok) taggedSet = { ...taggedSet, [pointId]: true };
+			// Les points font le niveau calculé (ADR 0058) : relu après chaque changement
+			else await refreshAll();
 		} else {
 			taggedSet = { ...taggedSet, [pointId]: true };
 			const ok = await tagApi('/api/teacher/curriculum/exercise-tags', 'POST', {
@@ -166,7 +170,7 @@
 				const next = { ...taggedSet };
 				delete next[pointId];
 				taggedSet = next;
-			}
+			} else await refreshAll();
 		}
 	}
 
@@ -633,6 +637,9 @@
 			userId={data.user?.id}
 			{initialVariation}
 			onvariationchange={handleVariationChange}
+			examPapers={data.examPapers}
+			sourceTypes={data.sourceTypes}
+			notions={data.notions}
 		/>
 	{/key}
 
@@ -703,12 +710,14 @@
 				</p>
 			{:else if data.curriculumByGrade.length === 0}
 				<p class="text-sm text-muted-foreground">
-					Aucun point du programme de ses niveaux sur les notions où elle est rangée.
+					Aucun point du programme sur les notions où elle est rangée.
 				</p>
 			{/if}
 			{#each data.curriculumByGrade as { grade, tree } (grade)}
 				{#if data.curriculumByGrade.length > 1}
-					<p class="text-sm font-semibold text-muted-foreground">Niveau {grade}</p>
+					<p class="text-sm font-semibold text-muted-foreground">
+						{formatGradeForDisplay(grade as GradeCode)}
+					</p>
 				{/if}
 				<div class="space-y-1">
 					{#each tree as branch (branch.id)}

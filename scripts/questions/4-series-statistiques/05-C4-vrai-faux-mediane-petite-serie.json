@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La médiane est la valeur du milieu de la série **rangée** : sans ranger, le milieu de la liste ne veut rien dire.",
+					"{{solution:html}}. La médiane est la valeur du milieu de la série **rangée** : sans ranger, le milieu de la liste ne veut rien dire.",
 					"On range, on compte, puis on cherche le milieu."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Avec un effectif pair, la médiane est la moyenne des deux valeurs du milieu.",
+					"{{solution:html}}. Avec un effectif pair, la médiane est la moyenne des deux valeurs du milieu.",
 					"Par exemple, pour $3$ ; $5$ ; $8$ ; $10$, la médiane est $\\dfrac{5 + 8}{2} = 6{,}5$, qui n'est pas une valeur de la série."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Pour $2$ ; $3$ ; $10$, la médiane est $3$ et la moyenne est $\\dfrac{2 + 3 + 10}{3} = 5$.",
+					"{{solution:html}}. Pour $2$ ; $3$ ; $10$, la médiane est $3$ et la moyenne est $\\dfrac{2 + 3 + 10}{3} = 5$.",
 					"La médiane est la valeur du milieu ; la moyenne tient compte de la taille de chaque valeur."
 				]
 			},

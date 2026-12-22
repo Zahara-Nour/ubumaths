@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La bissectrice partage l'angle en deux angles de même mesure, la moitié de l'angle : ${{eval:2*h}}\\div2=\\textcolor{{{color:primary.0}}}{{{h}}}$."
+					"{{solution:html}}. La bissectrice partage l'angle en deux angles de même mesure, la moitié de l'angle : ${{eval:2*h}}\\div2=\\textcolor{{{color:primary.0}}}{{{h}}}$."
 				]
 			},
 			"hint": "La bissectrice partage l'angle en deux angles de même mesure."
@@ -47,7 +47,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Il faut en plus qu'elle partage l'angle en deux angles **de même mesure**.",
+					"{{solution:html}}. Il faut en plus qu'elle partage l'angle en deux angles **de même mesure**.",
 					"Une demi-droite qui part du sommet peut couper l'angle en deux parts inégales."
 				]
 			},
@@ -64,7 +64,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est la définition : la bissectrice part du sommet et partage l'angle en deux angles **de même mesure**."
+					"{{solution:html}}. C'est la définition : la bissectrice part du sommet et partage l'angle en deux angles **de même mesure**."
 				]
 			},
 			"hint": "Relis la définition de la bissectrice."

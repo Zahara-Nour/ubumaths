@@ -1,0 +1,154 @@
+{
+	"id": "3c733c7f-7515-4e03-9ff9-cbf7a50c926e",
+	"title": "Cours : vrai ou faux sur une formule P(n)",
+	"description": "Vrai ou faux : sens de P(k), P(k) n'est pas un produit, frais payés une fois",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Comment se lit $P({{k}})$ ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$P(n)$ est le prix, en euros, de $n$ places de cinéma. Alors $P({{k}})$ est le prix de ${{k}}$ places.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $P({{k}})$ est la valeur de $P$ quand $n = {{k}}$ : c'est le prix de ${{k}}$ places."
+				]
+			}
+		},
+		{
+			"hint": "Comment se lit $P({{k}})$ ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "$P(n)$ est le prix, en euros, de $n$ places de cinéma. Alors $P({{k}})$ veut dire $P \\times {{k}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $P({{k}})$ se lit « $P$ de ${{k}}$ » : c'est le prix de ${{k}}$ places, la valeur de $P$ pour $n = {{k}}$.",
+					"Ce n'est pas une multiplication : $P$ n'est pas un nombre."
+				]
+			}
+		},
+		{
+			"hint": "Combien de fois paie-t-on les frais ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Une place coûte ${{a}}~\\unit{€}$, et on paie ${{b}}~\\unit{€}$ de frais une seule fois. Le prix de $n$ places est $P(n) = {{eval:a+b}}n$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "6..12"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Les frais se paient une seule fois : ils s'ajoutent, sans être multipliés par $n$.",
+					"Le prix est $P(n) = {{a}}n + {{b}}$. Avec $P(n) = {{eval:a+b}}n$, on paierait les frais à chaque place."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "3"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "4"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "4"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "2"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "8",
+				"b": "2"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 2
+		}
+	]
+}

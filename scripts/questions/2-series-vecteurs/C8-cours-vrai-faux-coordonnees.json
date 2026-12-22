@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le coefficient de $\\vec{i}$ est $3$, celui de $\\vec{j}$ est $-1$ : $\\textcolor{{{color:primary.0}}}{\\vec{u}\\begin{pmatrix}3\\\\-1\\end{pmatrix}}$."
+					"{{solution:html}}. Le coefficient de $\\vec{i}$ est $3$, celui de $\\vec{j}$ est $-1$ : $\\textcolor{{{color:primary.0}}}{\\vec{u}\\begin{pmatrix}3\\\\-1\\end{pmatrix}}$."
 				]
 			},
 			"hint": "Les coordonnées de x i + y j sont (x ; y) : le coefficient de i d'abord, celui de j ensuite."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\vec{u}=0\\vec{i}+2\\vec{j}$ : $\\textcolor{{{color:primary.0}}}{\\vec{u}\\begin{pmatrix}0\\\\2\\end{pmatrix}}$."
+					"{{solution:html}}. $\\vec{u}=0\\vec{i}+2\\vec{j}$ : $\\textcolor{{{color:primary.0}}}{\\vec{u}\\begin{pmatrix}0\\\\2\\end{pmatrix}}$."
 				]
 			},
 			"hint": "Les coordonnées de x i + y j sont (x ; y) : le coefficient de i d'abord, celui de j ensuite."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les coordonnées décrivent le déplacement : même déplacement, $\\textcolor{{{color:primary.0}}}{\\text{mêmes coordonnées}}$."
+					"{{solution:html}}. Les coordonnées décrivent le déplacement : même déplacement, $\\textcolor{{{color:primary.0}}}{\\text{mêmes coordonnées}}$."
 				]
 			},
 			"hint": "Les coordonnées de x i + y j sont (x ; y) : le coefficient de i d'abord, celui de j ensuite."
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Tous les représentants d'un vecteur décrivent le même déplacement : ils ont $\\textcolor{{{color:primary.0}}}{\\text{les mêmes coordonnées}}$."
+					"{{solution:html}}. Tous les représentants d'un vecteur décrivent le même déplacement : ils ont $\\textcolor{{{color:primary.0}}}{\\text{les mêmes coordonnées}}$."
 				]
 			},
 			"hint": "Les coordonnées de x i + y j sont (x ; y) : le coefficient de i d'abord, celui de j ensuite."
@@ -90,7 +90,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Il faut aussi $\\|\\vec{i}\\|=\\|\\vec{j}\\|=\\textcolor{{{color:primary.0}}}{1}$ : perpendiculaires ne suffit pas."
+					"{{solution:html}}. Il faut aussi $\\|\\vec{i}\\|=\\|\\vec{j}\\|=\\textcolor{{{color:primary.0}}}{1}$ : perpendiculaires ne suffit pas."
 				]
 			},
 			"hint": "Les coordonnées de x i + y j sont (x ; y) : le coefficient de i d'abord, celui de j ensuite."

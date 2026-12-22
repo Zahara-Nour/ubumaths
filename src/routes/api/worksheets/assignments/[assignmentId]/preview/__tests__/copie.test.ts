@@ -29,6 +29,9 @@ import {
 const currentUser = vi.hoisted(() => ({ id: '' }));
 
 // Fiche sans déclinaison ni exclusion : toutes les lignes, numérotées par leur rang (ADR 0050)
+vi.mock('#lib/server/serviceRoleClient.ts', async () =>
+	(await import('#lib/server/worksheets/__tests__/table-mock.ts')).serviceClientMock()
+);
 vi.mock('#lib/server/worksheets/student-assignment-view.ts', async () =>
 	(
 		await import('#lib/server/worksheets/__tests__/student-assignment-view-mock.ts')

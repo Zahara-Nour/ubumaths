@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le plan coupe les quatre arêtes perpendiculaires à la face : la section a les mêmes dimensions que la face."
+					"{{solution:html}}. Le plan coupe les quatre arêtes perpendiculaires à la face : la section a les mêmes dimensions que la face."
 				]
 			},
 			"hint": "Imagine la coupe d'un coup de couteau : une tranche de cake, une rondelle de saucisson."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est un **disque** de même rayon que la base.",
+					"{{solution:html}}. C'est un **disque** de même rayon que la base.",
 					"En perspective, on le dessine en ellipse, mais en vraie grandeur c'est un disque."
 				]
 			},
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Deux côtés de la section sont des segments de la surface parallèles à l'axe, de la longueur de la hauteur ; les deux autres sont sur les bases."
+					"{{solution:html}}. Deux côtés de la section sont des segments de la surface parallèles à l'axe, de la longueur de la hauteur ; les deux autres sont sur les bases."
 				]
 			},
 			"hint": "Imagine la coupe d'un coup de couteau : une tranche de cake, une rondelle de saucisson."
@@ -75,7 +75,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est vrai seulement si le plan passe par l'axe.",
+					"{{solution:html}}. C'est vrai seulement si le plan passe par l'axe.",
 					"Plus le plan s'éloigne de l'axe, plus le rectangle est étroit."
 				]
 			},

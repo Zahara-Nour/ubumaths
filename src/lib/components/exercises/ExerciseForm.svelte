@@ -10,10 +10,13 @@
 	import VariationEditor from './VariationEditor.svelte';
 	import BareGreekWarning from './BareGreekWarning.svelte';
 	import ExerciseVisibilityFields from './ExerciseVisibilityFields.svelte';
+	import ExamSourceField from './ExamSourceField.svelte';
+	import type { ExamPaperOption } from '#lib/exercises/exam-papers.ts';
 	import { hasEnglishStatement } from '#lib/exercises/translation-draft.ts';
 	import LaTeXImportDialog from './LaTeXImportDialog.svelte';
 	import GenericFunctionInput from './GenericFunctionInput.svelte';
-	import GradeBadgeSelector from '#lib/components/GradeBadgeSelector.svelte';
+	import ExerciseLevelField from './ExerciseLevelField.svelte';
+	import ExerciseLevelWarning from './ExerciseLevelWarning.svelte';
 	import TagBadgeSelector from '#lib/components/TagBadgeSelector.svelte';
 	import MySelect from '#lib/components/MySelect.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
@@ -48,6 +51,12 @@
 		initialVariation?: string;
 		/** Callback when variation tab changes */
 		onvariationchange?: (label: string) => void;
+		/** Sujets d'examen à proposer (ADR 0058) ; absents : la source reste un texte libre */
+		examPapers?: ExamPaperOption[];
+		/** Examens (Bac, Concours…) pour créer un sujet */
+		sourceTypes?: { id: string; name: string }[];
+		/** Notions de l'exercice : nomment celles qui n'ont aucun point (niveau calculé) */
+		notions?: { node_id: string; label: string }[];
 	}
 
 	let {
@@ -57,7 +66,10 @@
 		supabase,
 		userId,
 		initialVariation,
-		onvariationchange
+		onvariationchange,
+		examPapers = undefined,
+		sourceTypes = [],
+		notions = []
 	}: Props = $props();
 
 	// Snapshot of the initial exercise prop for $state initializers below.
@@ -71,6 +83,10 @@
 	let englishTitle = $state(typeof storedEnglishTitle === 'string' ? storedEnglishTitle : '');
 	let slug = $state(initialExercise?.slug || '');
 	let source = $state(initialExercise?.source || '');
+	// svelte-ignore state_referenced_locally
+	let papers = $state<ExamPaperOption[]>(examPapers ?? []);
+	let examPaperId = $state<string | null>(initialExercise?.exam_paper_id ?? null);
+	let examExerciseNumber = $state<number | null>(initialExercise?.exam_exercise_number ?? null);
 	// La page passe la ligne brute : une catégorie inconnue se lit `technique`
 	// (ADR 0058), sinon le menu resterait vide et l'API refuserait l'enregistrement
 	let category = $state<ExerciseCategory | ''>(
@@ -81,7 +97,10 @@
 	let topic = $state(initialExercise?.topic || '');
 	// Aperçus des versions : sens de `AB` selon le thème saisi (Q-J), comme à l'affichage
 	provideCapitalPairs(() => exerciseCapitalPairs(topic));
-	let gradeLevels = $state<GradeCode[]>((initialExercise?.grades as GradeCode[]) || []);
+	// Niveau calculé (ADR 0058) : lu, jamais saisi ; « Possible aussi en… » à la main.
+	// Les niveaux cochés (`grades`) ne sont plus envoyés : la base les garde tels quels.
+	let extraGrades = $state<GradeCode[]>(initialExercise?.extra_grades ?? []);
+	let level = $derived(exercise?.level ?? null);
 	let resources = $state<ExerciseResource[]>(
 		(initialExercise?.resources as unknown as ExerciseResource[]) || []
 	);
@@ -395,6 +414,11 @@
 			errors.category = 'La catégorie est requise';
 		}
 
+		if (examPaperId && !examExerciseNumber) {
+			errors.examExerciseNumber = 'Donne le numéro de l’exercice dans son sujet';
+			toaster.error(errors.examExerciseNumber);
+		}
+
 		// Validate slug format if provided
 		if (slug.trim()) {
 			const slugRegex = /^[a-z0-9][a-z0-9-]*[a-z0-9]$/;
@@ -442,11 +466,18 @@
 			translations: englishTitle.trim() ? { en: { title: englishTitle.trim() } } : null,
 			slug: slug.trim() || null,
 			source: source.trim() || null,
+			// Avec un sujet, la base réécrit `source` d'après lui
+			...(examPapers
+				? {
+						exam_paper_id: examPaperId,
+						exam_exercise_number: examPaperId ? examExerciseNumber : null
+					}
+				: {}),
 			category: category as ExerciseCategory,
 			format,
 			tags,
 			topic: topic.trim() || null,
-			grades: gradeLevels,
+			extra_grades: extraGrades,
 			resources: (resources.length > 0 ? resources : null) as ExerciseInsert['resources'],
 			generic_functions: genericFunctions.length > 0 ? genericFunctions : null,
 			is_public: isPublic,
@@ -545,6 +576,12 @@
 </div>
 
 <form bind:this={formElement} onsubmit={handleSubmit} class="space-y-6 pb-20">
+	<!-- Pas de niveau calculé (ADR 0058) : visible même métadonnées repliées -->
+	<ExerciseLevelWarning
+		{level}
+		notionLabel={(id) => notions.find((n) => n.node_id === id)?.label}
+	/>
+
 	<!-- Metadata (collapsible, closed by default when editing) -->
 	<Collapsible.Root bind:open={metadataOpen}>
 		<Card.Root>
@@ -593,16 +630,29 @@
 								Imprimé dans les fiches en anglais ; vide, c’est le titre français.
 							</p>
 						</div>
-						<div class="space-y-2">
-							<Label for="source">Source</Label>
-							<Input
-								id="source"
-								type="text"
-								placeholder="Ex: Livre de 3eme, p. 42"
-								bind:value={source}
-							/>
-						</div>
+						{#if !examPapers}
+							<div class="space-y-2">
+								<Label for="source">Source</Label>
+								<Input
+									id="source"
+									type="text"
+									placeholder="Ex: Livre de 3eme, p. 42"
+									bind:value={source}
+								/>
+							</div>
+						{/if}
 					</div>
+
+					{#if examPapers}
+						<ExamSourceField
+							bind:papers
+							{sourceTypes}
+							bind:paperId={examPaperId}
+							bind:exerciseNumber={examExerciseNumber}
+							bind:source
+							onchange={markDirty}
+						/>
+					{/if}
 
 					<!-- Catégorie, format, slug et thème -->
 					<div class="grid gap-4 md:grid-cols-4">
@@ -671,10 +721,7 @@
 							/>
 						</div>
 
-						<div class="space-y-2">
-							<Label>Niveaux</Label>
-							<GradeBadgeSelector bind:value={gradeLevels} placeholder="Ajouter des niveaux" />
-						</div>
+						<ExerciseLevelField {level} saved={!!exercise?.id} bind:extraGrades />
 					</div>
 
 					<!-- Visibilité : publique, puis « Afficher sur Google » -->

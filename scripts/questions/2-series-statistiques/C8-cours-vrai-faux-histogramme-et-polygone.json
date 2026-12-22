@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les classes ont la même largeur : la hauteur est $\\textcolor{{{color:primary.0}}}{\\text{proportionnelle à l'effectif}}$, donc le plus haut rectangle a le plus grand effectif."
+					"{{solution:html}}. Les classes ont la même largeur : la hauteur est $\\textcolor{{{color:primary.0}}}{\\text{proportionnelle à l'effectif}}$, donc le plus haut rectangle a le plus grand effectif."
 				]
 			},
 			"hint": "Fréquence cumulée : la proportion des valeurs inférieures à une borne. Que fait-elle quand la borne augmente ?"
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On ajoute à chaque classe une fréquence positive ou nulle : les fréquences cumulées $\\textcolor{{{color:primary.0}}}{\\text{ne diminuent jamais}}$."
+					"{{solution:html}}. On ajoute à chaque classe une fréquence positive ou nulle : les fréquences cumulées $\\textcolor{{{color:primary.0}}}{\\text{ne diminuent jamais}}$."
 				]
 			},
 			"hint": "Fréquence cumulée : la proportion des valeurs inférieures à une borne. Que fait-elle quand la borne augmente ?"
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}À la fin de la dernière classe, on a cumulé $\\textcolor{{{color:primary.0}}}{\\text{toutes les valeurs}}$ : la fréquence cumulée vaut $\\textcolor{{{color:primary.0}}}{1}$."
+					"{{solution:html}}. À la fin de la dernière classe, on a cumulé $\\textcolor{{{color:primary.0}}}{\\text{toutes les valeurs}}$ : la fréquence cumulée vaut $\\textcolor{{{color:primary.0}}}{1}$."
 				]
 			},
 			"hint": "Fréquence cumulée : la proportion des valeurs inférieures à une borne. Que fait-elle quand la borne augmente ?"
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On la place à la $\\textcolor{{{color:primary.0}}}{\\text{borne supérieure}}$ de la classe : c'est la proportion des valeurs inférieures à cette borne."
+					"{{solution:html}}. On la place à la $\\textcolor{{{color:primary.0}}}{\\text{borne supérieure}}$ de la classe : c'est la proportion des valeurs inférieures à cette borne."
 				]
 			},
 			"hint": "Fréquence cumulée : la proportion des valeurs inférieures à une borne. Que fait-elle quand la borne augmente ?"
@@ -90,7 +90,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La moitié des valeurs est inférieure à l'abscisse du point d'ordonnée $\\textcolor{{{color:primary.0}}}{0{,}5}$ : c'est une estimation de la médiane."
+					"{{solution:html}}. La moitié des valeurs est inférieure à l'abscisse du point d'ordonnée $\\textcolor{{{color:primary.0}}}{0{,}5}$ : c'est une estimation de la médiane."
 				]
 			},
 			"hint": "Fréquence cumulée : la proportion des valeurs inférieures à une borne. Que fait-elle quand la borne augmente ?"

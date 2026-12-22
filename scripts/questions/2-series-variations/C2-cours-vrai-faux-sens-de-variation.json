@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$1$ et $4$ sont dans $[0\\,;5]$, avec $1<4$ : comme $f$ y est croissante, $\\textcolor{{{color:primary.0}}}{f(1)\\leqslant f(4)}$."
+					"{{solution:html}}. $1$ et $4$ sont dans $[0\\,;5]$, avec $1<4$ : comme $f$ y est croissante, $\\textcolor{{{color:primary.0}}}{f(1)\\leqslant f(4)}$."
 				]
 			},
 			"hint": "Reviens à la définition : « pour tous a < b de l'intervalle ». Deux valeurs suffisent-elles ?"
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Deux valeurs $\\textcolor{{{color:primary.0}}}{\\text{ne suffisent pas}}$ : $f$ peut descendre puis remonter entre $0$ et $3$.",
+					"{{solution:html}}. Deux valeurs $\\textcolor{{{color:primary.0}}}{\\text{ne suffisent pas}}$ : $f$ peut descendre puis remonter entre $0$ et $3$.",
 					"La définition demande $f(a)\\leqslant f(b)$ pour **tous** $a<b$ de l'intervalle."
 				]
 			},
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une flèche vers le bas signifie que $f$ est $\\textcolor{{{color:primary.0}}}{\\text{décroissante}}$ : ses valeurs diminuent, mais elles peuvent rester positives (de $10$ à $3$, par exemple)."
+					"{{solution:html}}. Une flèche vers le bas signifie que $f$ est $\\textcolor{{{color:primary.0}}}{\\text{décroissante}}$ : ses valeurs diminuent, mais elles peuvent rester positives (de $10$ à $3$, par exemple)."
 				]
 			},
 			"hint": "Reviens à la définition : « pour tous a < b de l'intervalle ». Deux valeurs suffisent-elles ?"
@@ -75,7 +75,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La courbe monte jusqu'en $2$, puis continue de monter à partir de $2$ : elle $\\textcolor{{{color:primary.0}}}{\\text{monte sur tout}}$ $[0\\,;5]$."
+					"{{solution:html}}. La courbe monte jusqu'en $2$, puis continue de monter à partir de $2$ : elle $\\textcolor{{{color:primary.0}}}{\\text{monte sur tout}}$ $[0\\,;5]$."
 				]
 			},
 			"hint": "Reviens à la définition : « pour tous a < b de l'intervalle ». Deux valeurs suffisent-elles ?"
@@ -91,7 +91,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un tableau ne donne que quelques valeurs : il permet de $\\textcolor{{{color:primary.0}}}{\\text{conjecturer}}$ le sens de variation, pas de le prouver.",
+					"{{solution:html}}. Un tableau ne donne que quelques valeurs : il permet de $\\textcolor{{{color:primary.0}}}{\\text{conjecturer}}$ le sens de variation, pas de le prouver.",
 					"Entre deux lignes du tableau, la fonction peut changer de sens."
 				]
 			},

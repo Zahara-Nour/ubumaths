@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Dans la notation d'un angle, la lettre du **sommet** est toujours **au milieu** : le sommet de $\\widehat{ABC}$ est $\\textcolor{{{color:primary.0}}}{B}$."
+					"{{solution:html}}. Dans la notation d'un angle, la lettre du **sommet** est toujours **au milieu** : le sommet de $\\widehat{ABC}$ est $\\textcolor{{{color:primary.0}}}{B}$."
 				]
 			},
 			"hint": "Où est écrite la lettre du sommet dans la notation d'un angle ?"
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un angle **obtus** mesure entre $90^\\circ$ et $180^\\circ$ : il est plus grand qu'un angle droit, mais plus petit qu'un angle plat."
+					"{{solution:html}}. Un angle **obtus** mesure entre $90^\\circ$ et $180^\\circ$ : il est plus grand qu'un angle droit, mais plus petit qu'un angle plat."
 				]
 			},
 			"hint": "Compare un angle obtus à l'angle droit et à l'angle plat."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Deux angles sont **supplémentaires** quand la somme de leurs mesures est $180^\\circ$, où qu'ils soient.",
+					"{{solution:html}}. Deux angles sont **supplémentaires** quand la somme de leurs mesures est $180^\\circ$, où qu'ils soient.",
 					"Ils peuvent être adjacents, mais aussi éloignés, par exemple deux angles de deux figures différentes."
 				]
 			},

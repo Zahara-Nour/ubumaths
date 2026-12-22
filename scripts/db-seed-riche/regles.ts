@@ -40,6 +40,7 @@ export const COPIE: readonly string[] = [
 	'tags',
 	'resource_tags',
 	'source_types',
+	'exam_papers',
 	// Dictionnaire
 	'dictionary_entries',
 	'dictionary_entry_versions',

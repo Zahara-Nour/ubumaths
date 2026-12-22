@@ -4,16 +4,10 @@
  * @module server/exercises
  */
 
-import { searchTextPattern } from '#lib/server/exercise-search.ts';
+import type { ExerciseFilterState } from '#lib/exercises/filters.ts';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
-import type {
-	Exercise,
-	DistributionMode,
-	ExerciseCategory,
-	InstanceGenerationResult
-} from '#lib/exercises/types.ts';
-import type { GradeCode } from '#lib/types/grades.ts';
+import type { Exercise, DistributionMode, InstanceGenerationResult } from '#lib/exercises/types.ts';
 import type { Variable } from '#lib/ubumark/index.ts';
 import {
 	generateExerciseInstance,
@@ -27,12 +21,12 @@ import {
 	consistentSearchIndexed
 } from '#lib/server/exercise-search-indexed.ts';
 import {
-	fetchResourceIdsByAnyTag,
 	fetchResourceTagNames,
 	fetchTagNamesForResources,
 	syncResourceTags
 } from '#lib/server/resource-tags.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { fetchExerciseLevel, fetchExerciseLevels } from '#lib/server/exercise-levels.ts';
 import {
 	createFirstVersion,
 	saveExerciseWithVersion,
@@ -53,18 +47,10 @@ type ExerciseUpdate = Database['public']['Tables']['exercises']['Update'] &
 	Partial<ExerciseVersionContent>;
 
 /**
- * Filters for listing exercises
+ * Filtres de la banque d'exercices (ADR 0058 point 9) : ceux de l'adresse, lus par
+ * `parseExerciseFilters`. Le tri se fait en base (`search_exercise_bank`).
  */
-export interface ExerciseFilters {
-	category?: ExerciseCategory;
-	tags?: string[];
-	topic?: string;
-	grades?: GradeCode[];
-	search?: string; // Full-text search on title and source
-	parameterized?: boolean; // Filter for exercises with/without variables
-	/** Seulement les exercices rangés sur aucune notion (D41, liste du prof) */
-	unranked?: boolean;
-}
+export type ExerciseFilters = Partial<ExerciseFilterState>;
 
 /**
  * Pagination options
@@ -72,7 +58,7 @@ export interface ExerciseFilters {
 export interface PaginationOptions {
 	page?: number; // Default: 1
 	limit?: number; // Default: 50, max: 100
-	sortBy?: 'title' | 'updated_at'; // Default: 'updated_at'
+	sortBy?: 'title' | 'updated_at' | 'created_at'; // Default: 'updated_at'
 	sortOrder?: 'asc' | 'desc'; // Default: 'desc' (most recent first)
 }
 
@@ -129,6 +115,75 @@ function validateVariables(
 // QUERY OPERATIONS
 // ============================================================================
 
+/** Page de résultats d'une recherche filtrée. */
+interface ExerciseSearchPage {
+	ids: string[];
+	count: number;
+}
+
+/**
+ * Identifiants de la page et total, triés en base par `search_exercise_bank` (ADR 0058 point 9) :
+ * la fonction tourne sous la RLS de l'appelant, elle ne rend que ce qu'il peut lire.
+ */
+export async function searchExerciseIds(
+	supabase: SupabaseClient<Database>,
+	filters: ExerciseFilters,
+	options: { onlyMine: boolean; limit: number; offset: number; sortBy: string; ascending: boolean }
+): Promise<{ data: ExerciseSearchPage; error: null } | { data: null; error: Error }> {
+	const args = {
+		p_only_mine: options.onlyMine,
+		p_search: filters.search?.trim() || undefined,
+		p_category: filters.category ?? undefined,
+		p_format: filters.format ?? undefined,
+		p_tags: filters.tags?.length ? filters.tags : undefined,
+		p_node_ids: filters.nodeIds?.length ? filters.nodeIds : undefined,
+		p_theme_ids: filters.themeIds?.length ? filters.themeIds : undefined,
+		p_level: filters.level ?? undefined,
+		p_new_only: filters.newOnly ?? false,
+		p_source_type: filters.sourceType ?? undefined,
+		p_year: filters.year ?? undefined,
+		p_centre: filters.centre?.trim() || undefined,
+		p_correction: filters.correction ?? undefined,
+		p_unranked: filters.unranked ?? false,
+		p_not_given_to: filters.notGivenTo ?? undefined,
+		p_sort: options.sortBy,
+		p_ascending: options.ascending
+	};
+	const { data, error } = await supabase.rpc('search_exercise_bank', {
+		...args,
+		p_limit: options.limit,
+		p_offset: options.offset
+	});
+	if (error) {
+		logger.error('Recherche filtrée des exercices impossible', { message: error.message });
+		return { data: null, error: new Error(error.message) };
+	}
+	const rows = data ?? [];
+	if (rows.length > 0 || options.offset === 0) {
+		return {
+			data: { ids: rows.map((row) => row.exercise_id), count: Number(rows[0]?.total_count ?? 0) },
+			error: null
+		};
+	}
+	// Page au-delà de la fin (dernier exercice de la page supprimé, adresse périmée) : le total
+	// se relit sur la première ligne, sinon la liste dirait « aucun résultat » et perdrait sa pagination.
+	const first = await supabase.rpc('search_exercise_bank', { ...args, p_limit: 1, p_offset: 0 });
+	if (first.error) {
+		logger.error('Recherche filtrée des exercices impossible', { message: first.error.message });
+		return { data: null, error: new Error(first.error.message) };
+	}
+	return { data: { ids: [], count: Number(first.data?.[0]?.total_count ?? 0) }, error: null };
+}
+
+/** Remet les lignes dans l'ordre des identifiants (celui de la recherche). */
+function inSearchOrder<T extends { id: string }>(rows: T[], ids: string[]): T[] {
+	const byId = new Map(rows.map((row) => [row.id, row]));
+	return ids.flatMap((id) => {
+		const row = byId.get(id);
+		return row ? [row] : [];
+	});
+}
+
 /**
  * Get exercises with filters and pagination
  *
@@ -146,57 +201,26 @@ export async function getExercises(
 	const limit = Math.min(100, Math.max(1, pagination.limit || 50));
 	const offset = (page - 1) * limit;
 
+	const search = await searchExerciseIds(supabase, filters, {
+		onlyMine: false,
+		limit,
+		offset,
+		sortBy: pagination.sortBy || 'created_at',
+		ascending: pagination.sortOrder === 'asc'
+	});
+	if (search.error) {
+		return { data: null, error: search.error, count: 0 };
+	}
+	const { ids, count } = search.data;
+	if (ids.length === 0) {
+		return { data: [], error: null, count, page, limit, totalPages: Math.ceil(count / limit) };
+	}
+
 	// Les tags sont lus séparément, en une requête groupée (voir plus bas).
 	// `exercise_tags` n'existe plus, et une jointure PostgREST vers une table
 	// supprimée est une CHAÎNE : ni le typecheck ni le compilateur ne peuvent la
 	// valider. C'est ce qui a fait passer ce bug jusqu'en production.
-	let query = supabase
-		.from('exercises')
-		.select('*', { count: 'exact' })
-		.order('created_at', { ascending: false });
-
-	// Apply filters
-	if (filters.category) {
-		query = query.eq('category', filters.category);
-	}
-
-	if (filters.tags && filters.tags.length > 0) {
-		// Filtrage via `resource_tags` (remplace le .contains sur l'ancienne colonne).
-		const ids = await fetchResourceIdsByAnyTag(supabase, 'exercise', filters.tags);
-		if (ids.length === 0) {
-			return { data: [], error: null, count: 0, page, limit, totalPages: 0 };
-		}
-		query = query.in('id', ids);
-	}
-
-	if (filters.topic) {
-		query = query.eq('topic', filters.topic);
-	}
-
-	if (filters.grades && filters.grades.length > 0) {
-		query = query.overlaps('grades', filters.grades);
-	}
-
-	if (filters.search) {
-		// Titre ou source qui CONTIENT le texte, sans majuscules ni accents (L222)
-		query = query.ilike('search_text', searchTextPattern(filters.search));
-	}
-
-	if (filters.parameterized !== undefined) {
-		// Filter for parameterized exercises (have variables)
-		if (filters.parameterized) {
-			// Has variables (array not empty)
-			query = query.not('variables', 'is', null).neq('variables', '[]');
-		} else {
-			// No variables (null or empty array)
-			query = query.or('variables.is.null,variables.eq.[]');
-		}
-	}
-
-	// Apply pagination
-	query = query.range(offset, offset + limit - 1);
-
-	const { data, error, count } = await query;
+	const { data, error } = await supabase.from('exercises').select('*').in('id', ids);
 
 	if (error) {
 		logger.error('Error fetching exercises:', error);
@@ -204,26 +228,27 @@ export async function getExercises(
 	}
 
 	// Lecture groupée : une requête pour toute la page, pas une par ligne.
-	const tagsByExercise = await fetchTagNamesForResources(
-		supabase,
-		'exercise',
-		(data ?? []).map((row) => (row as { id: string }).id)
-	);
+	const [tagsByExercise, levels] = await Promise.all([
+		fetchTagNamesForResources(supabase, 'exercise', ids),
+		// Niveau calculé (ADR 0058) : les badges le lisent, à défaut `grades`.
+		fetchExerciseLevels(supabase, ids)
+	]);
 
 	// Contenu : la DERNIÈRE version de chaque exercice (hors fiche, ADR 0044).
-	const withContent = await withLatestVersions(supabase, data ?? []);
+	const withContent = await withLatestVersions(supabase, inSearchOrder(data ?? [], ids));
 	const enriched = withContent.map((row) => ({
 		...row,
-		tags: tagsByExercise.get(row.id) ?? []
+		tags: tagsByExercise.get(row.id) ?? [],
+		level: levels.get(row.id) ?? null
 	}));
 
 	return {
 		data: enriched,
 		error: null,
-		count: count || 0,
+		count,
 		page,
 		limit,
-		totalPages: count ? Math.ceil(count / limit) : 0
+		totalPages: Math.ceil(count / limit)
 	};
 }
 
@@ -241,10 +266,35 @@ export async function getExercise(supabase: SupabaseClient<Database>, id: string
 		return { data: null, error };
 	}
 
-	const tags = await fetchResourceTagNames(supabase, 'exercise', id).catch(() => []);
+	const [tags, level] = await Promise.all([
+		fetchResourceTagNames(supabase, 'exercise', id).catch(() => []),
+		// Niveau calculé (ADR 0058) : les badges le lisent, à défaut `grades`.
+		fetchExerciseLevel(supabase, id)
+	]);
 	// Contenu : la DERNIÈRE version (hors fiche, ADR 0044).
 	const withContent = await withLatestVersion(supabase, data);
-	return { data: { ...withContent, tags }, error: null };
+	return { data: { ...withContent, tags, level }, error: null };
+}
+
+/**
+ * L'adresse (slug ou identifiant) désigne-t-elle un exercice privé que ce compte peut lire ?
+ *
+ * À demander avant `getExerciseBySlug` : l'élève qui n'a l'exercice que par une fiche lit sa ligne,
+ * pas sa version, et charger le contenu échouerait.
+ */
+export async function isPrivateExercise(
+	supabase: SupabaseClient<Database>,
+	slugOrId: string,
+	column: 'slug' | 'id'
+): Promise<boolean> {
+	const { data, error } = await supabase
+		.from('exercises')
+		.select('id')
+		.eq(column, slugOrId)
+		.eq('is_public', false)
+		.limit(1);
+	if (error) throw new Error(`Exercice illisible : ${error.message}`);
+	return data.length > 0;
 }
 
 /**
@@ -261,10 +311,14 @@ export async function getExerciseBySlug(supabase: SupabaseClient<Database>, slug
 		return { data: null, error };
 	}
 
-	const tags = await fetchResourceTagNames(supabase, 'exercise', data.id).catch(() => []);
+	const [tags, level] = await Promise.all([
+		fetchResourceTagNames(supabase, 'exercise', data.id).catch(() => []),
+		// Niveau calculé (ADR 0058) : les badges le lisent, à défaut `grades`.
+		fetchExerciseLevel(supabase, data.id)
+	]);
 	// Contenu : la DERNIÈRE version (hors fiche, ADR 0044).
 	const withContent = await withLatestVersion(supabase, data);
-	return { data: { ...withContent, tags }, error: null };
+	return { data: { ...withContent, tags, level }, error: null };
 }
 
 /**
@@ -476,7 +530,9 @@ export async function updateExercise(
 			.eq('id', id)
 			.single();
 		if (rowError) throw rowError;
-		data = { ...withVersionContent(row, version), tags: existing.tags ?? [] };
+		// « Possible aussi en… » peut avoir changé : niveau relu (ADR 0058)
+		const level = await fetchExerciseLevel(supabase, id);
+		data = { ...withVersionContent(row, version), tags: existing.tags ?? [], level };
 	} catch (e) {
 		logger.error('Error updating exercise:', e);
 		// Erreur PostgREST : un objet, pas une `Error` ; son `code` est gardé (23514, P0002…)
@@ -686,61 +742,29 @@ export async function getTeacherExercises(
 	const sortBy = pagination.sortBy || 'updated_at';
 	const sortOrder = pagination.sortOrder || 'desc';
 
-	// Idem : lecture groupée des tags après la requête principale.
+	// « Les miens » : la fonction lit `auth.uid()`, qui est `teacherId` (session du prof).
+	const search = await searchExerciseIds(supabase, filters, {
+		onlyMine: true,
+		limit,
+		offset,
+		sortBy,
+		ascending: sortOrder === 'asc'
+	});
+	if (search.error) {
+		return { data: null, error: search.error, count: 0 };
+	}
+	const { ids, count } = search.data;
+	const totalPages = Math.ceil(count / limit);
+	if (ids.length === 0) {
+		return { data: [], error: null, count, page, limit, totalPages, sortBy, sortOrder };
+	}
+
 	// Rangements lus avec la ligne : la liste marque les exercices non rangés (D41).
-	let query = supabase
+	const { data, error } = await supabase
 		.from('exercises')
-		.select('*, exercise_classifications(node_id)', { count: 'exact' })
+		.select('*, exercise_classifications(node_id)')
 		.eq('created_by', teacherId)
-		.order(sortBy, { ascending: sortOrder === 'asc' });
-
-	if (filters.unranked) {
-		// Ressource jointe vide (jointure à gauche) : aucun rangement.
-		query = query.filter('exercise_classifications', 'is', null);
-	}
-
-	// Apply filters (same as getExercises)
-	if (filters.category) {
-		query = query.eq('category', filters.category);
-	}
-
-	if (filters.tags && filters.tags.length > 0) {
-		// Filtrage via `resource_tags` (remplace le .contains sur l'ancienne colonne).
-		const ids = await fetchResourceIdsByAnyTag(supabase, 'exercise', filters.tags);
-		if (ids.length === 0) {
-			return { data: [], error: null, count: 0, page, limit, totalPages: 0 };
-		}
-		query = query.in('id', ids);
-	}
-
-	if (filters.topic) {
-		query = query.eq('topic', filters.topic);
-	}
-
-	if (filters.grades && filters.grades.length > 0) {
-		query = query.overlaps('grades', filters.grades);
-	}
-
-	if (filters.search) {
-		// Titre ou source qui CONTIENT le texte, sans majuscules ni accents (L222)
-		query = query.ilike('search_text', searchTextPattern(filters.search));
-	}
-
-	if (filters.parameterized !== undefined) {
-		// Filter for parameterized exercises (have variables)
-		if (filters.parameterized) {
-			// Has variables (array not empty)
-			query = query.not('variables', 'is', null).neq('variables', '[]');
-		} else {
-			// No variables (null or empty array)
-			query = query.or('variables.is.null,variables.eq.[]');
-		}
-	}
-
-	// Apply pagination
-	query = query.range(offset, offset + limit - 1);
-
-	const { data, error, count } = await query;
+		.in('id', ids);
 
 	if (error) {
 		logger.error('Error fetching teacher exercises:', error);
@@ -748,11 +772,11 @@ export async function getTeacherExercises(
 	}
 
 	// Lecture groupée : une requête pour toute la page, pas une par ligne.
-	const tagsByExercise = await fetchTagNamesForResources(
-		supabase,
-		'exercise',
-		(data ?? []).map((row) => (row as { id: string }).id)
-	);
+	const [tagsByExercise, levels] = await Promise.all([
+		fetchTagNamesForResources(supabase, 'exercise', ids),
+		// Niveau calculé (ADR 0058) : les badges le lisent, à défaut `grades`.
+		fetchExerciseLevels(supabase, ids)
+	]);
 
 	// `ranked` remplace la liste des rangements, que l'écran n'a pas à recevoir.
 	const rows = (data ?? []).map(({ exercise_classifications: placements, ...row }) => ({
@@ -760,19 +784,20 @@ export async function getTeacherExercises(
 		ranked: placements.length > 0
 	}));
 	// Contenu : la DERNIÈRE version de chaque exercice (hors fiche, ADR 0044).
-	const withContent = await withLatestVersions(supabase, rows);
+	const withContent = await withLatestVersions(supabase, inSearchOrder(rows, ids));
 	const enriched = withContent.map((row) => ({
 		...row,
-		tags: tagsByExercise.get(row.id) ?? []
+		tags: tagsByExercise.get(row.id) ?? [],
+		level: levels.get(row.id) ?? null
 	}));
 
 	return {
 		data: enriched,
 		error: null,
-		count: count || 0,
+		count,
 		page,
 		limit,
-		totalPages: count ? Math.ceil(count / limit) : 0,
+		totalPages,
 		sortBy,
 		sortOrder
 	};

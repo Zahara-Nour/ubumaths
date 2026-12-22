@@ -42,7 +42,7 @@
 
 import { fetchStudentAssignmentView } from '#lib/server/worksheets/student-assignment-view.ts';
 import { fetchStudentTrackLabels, keepTrackLines } from '#lib/server/worksheets/track-labels.ts';
-import { WORKSHEET_LINE_VERSION, withLineVersion } from '#lib/server/exercise-versions.ts';
+import { withLineContents } from '#lib/server/worksheets/line-contents.ts';
 import { worksheetVersionTotalPoints } from '#lib/server/worksheets/worksheet-version.ts';
 import { exerciseCapitalPairs } from '#lib/questions/capital-pairs.ts';
 import { error } from '@sveltejs/kit';
@@ -225,8 +225,7 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 					variables,
 					resources,
 					topic
-				),
-				${WORKSHEET_LINE_VERSION}
+				)
 			`
 			)
 			// La version de la fiche que lit l'élève (ADR 0050, Q30) ; la RLS ne lui montre de toute
@@ -242,9 +241,10 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 		// (« 3+ », trous ; ADR 0050 point 10). La RLS montre à l'élève les lignes de toutes ses
 		// affectations de la version (F2) : la copie ne garde que celles de celle-ci.
 		const trackLabels = await fetchStudentTrackLabels(locals.supabase, assignmentId);
-		// Contenu : la version choisie par la fiche (ADR 0044), pas la dernière
-		const worksheetExercises = keepTrackLines(worksheetLines ?? [], trackLabels).map((line) =>
-			withLineVersion(line)
+		// Contenu : la version choisie par la fiche (ADR 0044), pas la dernière. Lue par le serveur,
+		// pour les seules lignes que la RLS vient de rendre : elle porte la correction
+		const worksheetExercises = await withLineContents(
+			keepTrackLines(worksheetLines ?? [], trackLabels)
 		);
 
 		// Fetch worksheet sections

@@ -1121,7 +1121,8 @@ Ce que lit un visiteur sans compte, par trois portes seulement :
   « Je vérifie que j'ai compris » (type, notion, groupe et partie de la série). Jamais : exercices
   notés, quiz, révisions, progression.
 - `/cours/[token]/fiche/[id]` — RPC `get_course_worksheet_by_share_token` : fiche publiée dans un
-  chapitre visible **et** distribuée à la classe ; PDF `reader`, sans correction, dans le style de
+  chapitre visible **et** distribuée à la classe ; PDF `reader`, sans correction (retirée par le
+  serveur, `forVisitor`, elle n'arrive pas au navigateur), dans le style de
   la fiche (lot 4b : `style_id`, mise en page d'un style de l'auteur), avec son niveau, sa
   catégorie, sa case « titre libre » et ses notions (ADR 0041 : `publicWorksheetSchema` les garde,
   sinon le PDF du lien ne serait pas celui de la classe ; voir [fiches-et-pdf.md](fiches-et-pdf.md)).

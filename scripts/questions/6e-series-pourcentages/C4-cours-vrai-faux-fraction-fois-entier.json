@@ -39,7 +39,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On multiplie seulement le **numérateur** : $\\dfrac{{{a}}}{{{b}}} \\times {{n}} = \\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:a*n}}}{{{b}}}}$.",
+					"{{solution:html}}. On multiplie seulement le **numérateur** : $\\dfrac{{{a}}}{{{b}}} \\times {{n}} = \\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:a*n}}}{{{b}}}}$.",
 					"En multipliant aussi le dénominateur, on retrouve $\\dfrac{{{a}}}{{{b}}}$ : le nombre n'a pas été multiplié."
 				]
 			},
@@ -65,7 +65,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{n}} \\times \\dfrac{1}{{{b}}}$, ce sont ${{n}}$ fois $\\dfrac{1}{{{b}}}$ : $\\textcolor{{{color:primary.0}}}{\\dfrac{{{n}}}{{{b}}}}$."
+					"{{solution:html}}. ${{n}} \\times \\dfrac{1}{{{b}}}$, ce sont ${{n}}$ fois $\\dfrac{1}{{{b}}}$ : $\\textcolor{{{color:primary.0}}}{\\dfrac{{{n}}}{{{b}}}}$."
 				]
 			},
 			"hint": "Combien de fois prend-on $\\dfrac{1}{{{b}}}$ ?"
@@ -94,7 +94,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Dans une multiplication, on peut $\\textcolor{{{color:primary.0}}}{\\text{échanger}}$ les facteurs : le résultat est le même."
+					"{{solution:html}}. Dans une multiplication, on peut $\\textcolor{{{color:primary.0}}}{\\text{échanger}}$ les facteurs : le résultat est le même."
 				]
 			},
 			"hint": "L'ordre des facteurs compte-t-il dans une multiplication ?"

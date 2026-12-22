@@ -1,0 +1,155 @@
+{
+	"id": "0ae13fa4-0ebc-4c9d-97d4-cab0a0075278",
+	"title": "Cours : approcher f(a + h) par la tangente",
+	"description": "f(a + h) ≈ f(a) + f′(a)h ; fonction affine tangente.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Remplace $x$ par $a+h$ dans l'équation de la tangente.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Soit $f$ une fonction dérivable en $a$. Pour $h$ proche de $0$ :\n\n```choix\n- $f(a+h)\\approx f(a)+f'(a)h$\n- $f(a+h)\\approx f(a)+f'(a)$\n- $f(a+h)\\approx f'(a)h$\n- $f(a+h)\\approx f(a)+h$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Près de $a$, la courbe est proche de sa tangente $y=f(a)+f'(a)(x-a)$.",
+					"En $x=a+h$ : $f(a+h)\\approx f(a)+f'(a)h$."
+				]
+			}
+		},
+		{
+			"hint": "Sa courbe est la tangente à la courbe de $f$ au point d'abscisse $a$.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "La fonction affine tangente à $f$ en $a$ est :\n\n```choix\n- $x\\mapsto f(a)+f'(a)(x-a)$\n- $x\\mapsto f'(a)x+f(a)$\n- $x\\mapsto f(a)(x-a)+f'(a)$\n- $x\\mapsto f'(a)(x-a)$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"C'est la fonction dont la droite est la tangente en $a$ : $x\\mapsto f(a)+f'(a)(x-a)$."
+				]
+			}
+		},
+		{
+			"hint": "Près du point de contact, la courbe s'écarte-t-elle beaucoup de sa tangente ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Vrai ou faux : l'approximation $f(a+h)\\approx f(a)+f'(a)h$ est d'autant meilleure que $h$ est proche de $0$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Plus on est près de $a$, plus la courbe se confond avec sa tangente."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Bonne réponse",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		}
+	]
+}

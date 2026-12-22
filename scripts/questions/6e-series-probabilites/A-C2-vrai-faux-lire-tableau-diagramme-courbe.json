@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le disque entier représente le **total** : ici, tous les élèves interrogés.",
+					"{{solution:html}}. Le disque entier représente le **total** : ici, tous les élèves interrogés.",
 					"Chaque part représente une partie de ce total."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une graduation vaut $1\\,000 \\div 10 = 100$.",
+					"{{solution:html}}. Une graduation vaut $1\\,000 \\div 10 = 100$.",
 					"On divise l'écart entre les nombres écrits par le nombre d'intervalles."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le disque entier, c'est $100~\\%$ ; un quart : $100 \\div 4 = 25~\\%$."
+					"{{solution:html}}. Le disque entier, c'est $100~\\%$ ; un quart : $100 \\div 4 = 25~\\%$."
 				]
 			},
 			"hint": "Le disque entier, c'est $100~\\%$."
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}L'axe horizontal porte les catégories (les mois, les sports…).",
+					"{{solution:html}}. L'axe horizontal porte les catégories (les mois, les sports…).",
 					"La hauteur d'une barre se lit sur l'axe **vertical**."
 				]
 			},
