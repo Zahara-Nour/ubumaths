@@ -1,18 +1,16 @@
 ---
 title: Lot d'écarts console-saisie-milliers (V353)
 date: 2026-12-22
-status: PR ouverte
+status: clos
 ---
 
 # Lot `console-saisie-milliers`
 
 ## Reprendre ici
 
-- **État** : phase 0 validée, code, tests, doc et relecture faits ; PR ouverte, à merger dès que
-  la CI est verte (`pnpm pr:merger`).
-- **Prochaine action** : après le merge, clore le lot (barrer V353 au registre,
-  `ecarts-lots.md`, archiver ce journal).
-- **En attente de David** : rien.
+- **État** : lot clos, #4451 mergée (2026-12-22).
+- **Prochaine action** : aucune.
+- **En attente de David** : `deploy:prod`, puis barrer V353 au registre.
 - **Pièges** : la calculatrice passe par la même conduite (`runInput`) et ôte déjà les espaces
   elle-même (`THOUSANDS`, `THOUSANDS_BEFORE_FRACTION`, `src/lib/calculator/calculs.ts`) ; le lot
   `calculatrice-milliers` (V354) travaille sur ce fichier en même temps. Dans une commande de loi
