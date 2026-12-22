@@ -2,17 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : rangement en prod, relecture des brouillons._
+_Mis à jour le 2026-12-22 : chantier clos, journal archivé._
 
-- **État** : lot et rangement mergés (#4422, #4426) ; erreurs prévues des 5 modèles publiés écrites en prod ;
-  migration de rangement appliquée (19 brouillons rangés et tagués, vérifié en prod) · **Prochaine action** :
-  après la relecture, `publier-lot --publier` par David, puis fichier des séries dans un worktree neuf
-  `series-4e-ratios-fichier` · **En attente de David** : relecture des 19 brouillons dans
-  `/dev/modeles?noeud=4&statut=draft` · **Pièges** : `{{eval}}` sans espace des milliers · **Worktree** : aucun.
+- **État** : clos. 19 modèles neufs publiés ; 5 publiés complétés (erreurs prévues) ; 18 séries écrites en prod et
+  rattachées au modèle de chapitre (0 chapitre de classe lié pour l'instant), fichier `4-ratios.json` (#4434) ·
+  **Prochaine action** : aucune · **En attente de David** : rien · **Worktree** : aucun.
 
 ---
 
-Skill `series-chapitre`, niveau `4`, chapitre 12 du journal d'année ([quatrieme-progress.md](quatrieme-progress.md)).
+Skill `series-chapitre`, niveau `4`, chapitre 12 du journal d'année ([quatrieme-progress.md](../../wip/quatrieme-progress.md)).
 
 ## Chapitre (prod, lecture seule, 2026-12-21)
 
@@ -42,7 +40,7 @@ les trois nœuds.
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-21)
 
-Données : [`questions/series-4e-ratios-composition.py`](questions/series-4e-ratios-composition.py).
+Données : [`questions/series-4e-ratios-composition.py`](../../wip/questions/series-4e-ratios-composition.py).
 Page unique : https://claude.ai/artifact/MCneK2Ta4QsNF9U3KK9NR3
 
 | Partie              | Groupe                    | Notion                         | Types                                       |
@@ -173,3 +171,8 @@ David) :
   (19 rangés), test d'intégration `migrations-rangement-tags` vert.
 - 2026-12-22 : #4426 mergée ; `db:migrate` par David (part aussi `recherche_exercices_filtres` du chantier
   annales-bac, additive, session prévenue) ; rangement des 19 brouillons vérifié en prod (nœuds et points).
+- 2026-12-22 : relecture validée par David ; `publier-lot --publier` : 19/19 publiés. Fichier des séries généré
+  (`questions/series-4e-ratios-fichier.py`) : simulation 18 prêtes ; essai local (modèle « Ratios 4e (essai) », 6
+  empruntés absents en local ôtés de la copie) : 18 enregistrées, rattachées, publiées, relance sans écriture, page du
+  chapitre sans erreur de console. `--publier` en prod par David : 18 séries, 18 rattachements, 0 chapitre lié ; vérifié
+  en prod (aucune série sans notion ni partie, Préparation dans sa section). PR #4434 mergée. Chantier clos.

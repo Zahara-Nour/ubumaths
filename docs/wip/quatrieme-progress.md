@@ -162,23 +162,23 @@ Contrôle : 7 + 6 + 4 + 5 + 4 + 7 + 6 + 5 + 9 + 4 + 4 + 5 + 4 + 8 + 4 = 82 point
 
 ## Chapitres de l'année
 
-| #   | Chapitre                      | Séries   | Chantier                    |
-| --- | ----------------------------- | -------- | --------------------------- |
-| 1   | Relatifs                      | ✅ 20    | `series-4e-relatifs`        |
-| 2   | Multiplier des fractions      | ✅ 15    | `series-4e-fractions`       |
-| 3   | Translation                   | ✅ 13    | `series-4e-translation`     |
-| 4   | Inverse et division           | ✅ 14    | `series-4e-inverse`         |
-| 5   | Puissances                    | ✅ 12    | `series-4e-puissances`      |
-| 6   | Programmes de calcul          | ✅ 16    | `series-4e-programmes`      |
-| 7   | Pythagore et racine carrée    | ✅ 16    | `series-4e-pythagore`       |
-| 8   | Développer et factoriser      | ✅ 16    | `series-4e-calcul-litteral` |
-| 9   | Statistiques                  | ✅ 18    | `series-4e-statistiques`    |
-| 10  | Équations                     | ✅ 19    | `series-4e-equations`       |
-| 11  | Droite des milieux et cercle  | ✅ 14    | `series-4e-milieux`         |
-| 12  | Ratios et grandeurs quotients | en cours | `series-4e-ratios`          |
-| 13  | Pourcentages                  | à faire  | `series-4e-pourcentages`    |
-| 14  | Probabilités                  | à faire  | `series-4e-probabilites`    |
-| 15  | Pyramides et cônes            | à faire  | `series-4e-espace`          |
+| #   | Chapitre                      | Séries  | Chantier                    |
+| --- | ----------------------------- | ------- | --------------------------- |
+| 1   | Relatifs                      | ✅ 20   | `series-4e-relatifs`        |
+| 2   | Multiplier des fractions      | ✅ 15   | `series-4e-fractions`       |
+| 3   | Translation                   | ✅ 13   | `series-4e-translation`     |
+| 4   | Inverse et division           | ✅ 14   | `series-4e-inverse`         |
+| 5   | Puissances                    | ✅ 12   | `series-4e-puissances`      |
+| 6   | Programmes de calcul          | ✅ 16   | `series-4e-programmes`      |
+| 7   | Pythagore et racine carrée    | ✅ 16   | `series-4e-pythagore`       |
+| 8   | Développer et factoriser      | ✅ 16   | `series-4e-calcul-litteral` |
+| 9   | Statistiques                  | ✅ 18   | `series-4e-statistiques`    |
+| 10  | Équations                     | ✅ 19   | `series-4e-equations`       |
+| 11  | Droite des milieux et cercle  | ✅ 14   | `series-4e-milieux`         |
+| 12  | Ratios et grandeurs quotients | ✅ 18   | `series-4e-ratios`          |
+| 13  | Pourcentages                  | à faire | `series-4e-pourcentages`    |
+| 14  | Probabilités                  | à faire | `series-4e-probabilites`    |
+| 15  | Pyramides et cônes            | à faire | `series-4e-espace`          |
 
 ## Préparations à revoir
 
@@ -195,6 +195,7 @@ Contrôle : 7 + 6 + 4 + 5 + 4 + 7 + 6 + 5 + 9 + 4 + 4 + 5 + 4 + 8 + 4 = 82 point
 | 9 · Statistiques (`4-statistiques.json`)                | 5e : « Moyenne et fréquences en 5e » : cartes de 5e 2c4bb8ea (moyenne) et 4a53c856 (effectif et fréquence) en tête, puis 6 questions de 5e | rien : Cours de 5e ajouté le 2026-12-21 (chapitre 12 de 5e)                                                                                                           |
 | 10 · Équations (`4-equations.json`)                     | 5e : « Équations et égalités à trou de 5e » (5 questions de 5e, sans Cours)                                                                | aucun Cours de 5e d'équations : en ajouter un en tête quand il existera                                                                                               |
 | 11 · Droite des milieux et cercle (`4-milieux.json`)    | 6e et 5e : « Milieu, cercle circonscrit et rectangle » (3 cartes de Cours de 6e et 5e en tête, 5 questions de 6e et 5e)                    | rien ne manque pour le chapitre                                                                                                                                       |
+| 12 · Ratios et grandeurs quotients (`4-ratios.json`)    | 6e et 5e : « Coefficient, quotients et « par » en 5e » (3 cartes de Cours de 6e et 5e en tête, 5 questions de 6e et 5e)                    | rien ne manque pour le chapitre                                                                                                                                       |
 
 ## Remarques pour les chapitres suivants
 
