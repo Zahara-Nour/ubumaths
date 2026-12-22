@@ -2879,8 +2879,9 @@ approchée quand le bouton ≈ l'affiche (le « = » de tête tombe). Une dériv
 (`.dériver f` → `f′(x) = 2x`) copie la formule seule, `2x`, sans son nom ; sa condition
 (`, pour t > 0`) reste (`DERIVATIVE_HEADING`, demande de David du 2026-11-30). Pas de bouton sur un
 refus ni sur une définition ; une ligne sans formule (`.stats`) copie son texte. Un nombre groupé
-à l'écran (`123 450`, V341) se copie sans espace, `123450` (`GROUPED_DIGITS`) : la console refuse
-encore `123 450 + 1` (V353).
+à l'écran (`123 450`, V341) se copie sans espace, `123450` (`GROUPED_DIGITS`), pour se coller
+aussi dans un tableur ou en Python ; la console lit les deux écritures (V353,
+[ecriture-des-nombres.md](ecriture-des-nombres.md#ce-que-lélève-tape)).
 
 - Le texte vient du **LaTeX** de la ligne (`readableText`, `copy-text.ts`), jamais de `Entry.text`,
   souvent la sortie du terminal (`.résoudre` y met toute sa trace) ; la conversion de MathLive

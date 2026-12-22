@@ -111,11 +111,30 @@ Restent **sans** espaces, parce qu'on les relit ou les réédite :
   l'approché, copie dans une réponse). Elle groupe **à l'affichage** (V354, David, 2026-12-22),
   ligne tapée et cases de données comprises : `calculatorMarkup` pour une formule, `answerText`
   pour une phrase (`src/lib/calculator/markup.ts`) ;
-- **la réponse copiée** (« Copier ») : `123450`, la console refusant encore `123 450 + 1` (V353) ;
-  une ligne sans formule (`.stats`) se copie elle aussi aux chiffres collés.
+- **la réponse copiée** (« Copier ») : `123450`, qui se colle aussi dans un tableur ou en Python
+  (V353, David, 2026-12-22) ; une ligne sans formule (`.stats`) se copie elle aussi aux chiffres collés.
 
 La carte d'une valeur (`valueAnswerOf`) écrit ses lignes en texte avec l'espace fine insécable, sans
 `\,`.
+
+## Ce que l'élève tape
+
+Dans une ligne de l'Atelier, de la calculatrice (Calculs) ou de `pnpm math`, un nombre **groupé** se lit comme
+un seul nombre (V353, David, 2026-12-22) : `123 450 + 1` → 123 451, `0,123 456 + 1` → 1,123 456.
+La règle est `ungroupNumbers` (`digit-grouping.ts`), appelée à l'entrée de la conduite
+(`runInput`) :
+
+- un à trois chiffres, puis des groupes d'exactement trois ; après la virgule, des groupes de
+  trois depuis la virgule, à partir de cinq chiffres (`0,123 45`) ;
+- espace simple, insécable, fine (celle des réponses affichées) ou `\,` ;
+- `2 345` se lit donc 2345, pas 2 × 345 ; `2 3`, `12 34`, `1 2345`, `x^2 345` restent refusés.
+
+Exceptions (`withoutDigitGroups`, `src/lib/conduite/line.ts`) : les commandes où l'espace sépare
+les arguments (`.binomiale X 10 500`, `.simuler`, `.tirer`…) ou qui lisent des modalités
+(`.filtrer`) ; `.intégrer` et `.taylor` tapées sans leurs mots (`.intégrer x 1 100` va
+de 1 à 100, mais `.intégrer x de 0 à 1 000` lit 1000) ; une définition garde l'écriture tapée (`a = 123 450`), sauf une liste
+(`L = 1 000 ; 2 000`), rangée sans espace. Le champ mathématique ne met en fraction que le dernier
+groupe de `1 000 000/4` : `calcTextOf` remet le nombre entier au numérateur.
 
 ## Pour l'auteur d'un énoncé
 

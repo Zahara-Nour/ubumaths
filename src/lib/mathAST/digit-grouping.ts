@@ -52,3 +52,29 @@ export function groupNumberText(text: string, separator: string): string {
 			(decimals === undefined ? '' : `,${groupDecimalDigits(decimals, separator)}`)
 	);
 }
+
+/** Une espace entre deux groupes : simple, insécable, fine, ou celle du LaTeX (`\,`, `~`). */
+const GROUP_SPACE = String.raw`(?:[ \u00a0\u2009\u202f~]|\\,)`;
+
+/**
+ * Un nombre tapé en groupes : un à trois chiffres puis des groupes de trois
+ * (`123 450`), et des décimales groupées depuis la virgule, au moins cinq
+ * (`0,123 45`). Ni derrière une lettre, une puissance ou un indice (`x^2 345`),
+ * ni voisin d'un autre nombre (`1 2 345`, `12 345 6`).
+ */
+const GROUPED_NUMBER = new RegExp(
+	String.raw`(?<![\p{L}\d,.^_])(?<!\d${GROUP_SPACE})` +
+		String.raw`(?:\d{1,3}(?:${GROUP_SPACE}\d{3})+|\d+)` +
+		String.raw`(?:(?:,|\{,\}|\.)(?:\d{3}(?:(?:${GROUP_SPACE}\d{3})+(?:${GROUP_SPACE}\d{1,2})?|${GROUP_SPACE}\d{2})|\d+))?` +
+		String.raw`(?!\d|${GROUP_SPACE}\d|[,.]\d)`,
+	'gu'
+);
+
+/**
+ * Le sens inverse, à la SAISIE (V353) : les nombres groupés d'une ligne,
+ * réécrits sans espace (`123 450 + 1` → `123450 + 1`). À ne pas appliquer là où
+ * l'espace sépare deux nombres (`.binomiale X 10 500`).
+ */
+export function ungroupNumbers(text: string): string {
+	return text.replace(GROUPED_NUMBER, (number) => number.replace(new RegExp(GROUP_SPACE, 'g'), ''));
+}

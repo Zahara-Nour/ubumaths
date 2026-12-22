@@ -222,7 +222,7 @@
 	{:else}
 		<!-- Classes Tabs -->
 		<Tabs.Root value={data.classes[0]?.id}>
-			<Tabs.List class="mb-4">
+			<Tabs.List class="mb-4 flex-wrap justify-start">
 				{#each data.classes as classItem (classItem.id)}
 					<Tabs.Trigger value={classItem.id}>
 						{classItem.name}
@@ -327,7 +327,7 @@
 										</div>
 
 										<!-- Parent Email & Actions -->
-										<div class="flex flex-1 items-center justify-end gap-2">
+										<div class="flex flex-1 flex-wrap items-center justify-end gap-2">
 											{#if editingEmails[student.id] !== undefined}
 												<!-- Edit Mode -->
 												<form

@@ -262,10 +262,13 @@ _Vérifié le 2026-12-08._
     `wordBroken`) ; `3 parmi 10` passe. Les refus du registre qui citent du LaTeX sont redits
     sans lui (`studentRefusal` : « « 80 » est écrit après une lettre… », pas de `\cdot`).
   - Lus avant la conduite (lot `calc-saisie`, 2026-12-07), hors commande en mots : les espaces de
-    milliers (`1 000 000/4` → 250 000, `THOUSANDS` ; au clavier, le champ ne met en fraction que
+    milliers (`1 000 000/4` → 250 000, `ungroupNumbers` ; au clavier, le champ ne met en fraction que
     le dernier groupe, `1\,000\,\frac{000}{4}`, et la fraction reprend tout le nombre,
-    `THOUSANDS_BEFORE_FRACTION`) ; « 20 % de 80 » → 16, « de » après un pourcentage lu ×
-    (`PERCENT_OF`). Une commande garde ses espaces, qui séparent ses arguments.
+    `THOUSANDS_BEFORE_FRACTION`, dans `calcTextOf`) ; « 20 % de 80 » → 16, « de » après un pourcentage lu ×
+    (`PERCENT_OF`). Les espaces de milliers sont lus par
+    `ungroupNumbers`, la même règle que la conduite, qui les lit aussi derrière une commande quand
+    l'espace n'y sépare pas les arguments (V353, 2026-12-22 ;
+    [ecriture-des-nombres.md](ecriture-des-nombres.md#ce-que-lélève-tape)).
   - Refusés avant la conduite (même lot) : `0^0` tapé → « 0⁰ n'est pas défini. »
     (`ZERO_POWER_ZERO` ; la conduite garde 0⁰ = 1 en interne, loi binomiale avec p = 0).
   - Une probabilité sans déclarer X (outil 118, David, 2026-12-07) : `binomiale(10 ; 0,5 ; 3)` =
