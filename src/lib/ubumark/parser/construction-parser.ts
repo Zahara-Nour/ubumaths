@@ -2158,6 +2158,12 @@ function epureErrors(spec: ConstructionSpec, grid: boolean): string[] {
 		const count = `${traces.length} trait${traces.length > 1 ? 's' : ''}`;
 		errors.push(`gestes: ${epure.budget}, mais la solution a ${count}`);
 	}
+	// Le point à placer prend une place dans la réponse, bornée à 20 objets
+	if (epure.budget === EPURE_MAX_GESTURES && spec.checks.some((c) => c.kind === 'point')) {
+		errors.push(
+			`gestes: ${epure.budget} : avec un point à placer, ${EPURE_MAX_GESTURES - 1} gestes au plus`
+		);
+	}
 	const needed = traces
 		.map((t): ConstructionTool => (t.kind === 'cercle' ? 'compas' : t.kind))
 		.find((tool) => !spec.tools.includes(tool));

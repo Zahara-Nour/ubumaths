@@ -387,7 +387,43 @@ describe('épure : refusée à l’écriture', () => {
 	});
 });
 
+describe('épure : bornes et réponses forgées (revue)', () => {
+	it('un repère de rapporteur : faux, même bien placé', () => {
+		const at = { x: 1 + 3 * Math.cos(Math.PI / 4), y: 1 + 3 * Math.sin(Math.PI / 4) };
+		const forged: DrawnObject[] = [
+			{ kind: 'repere', vx: 1, vy: 1, ax: 6, ay: 1, r: 3, deg: 45, sens: 1 },
+			droite({ x: 1, y: 1 }, at)
+		];
+		const body = BISSECTRICE.body.map((l) => (l.startsWith('B =') ? 'B = point(1, 7)' : l));
+		expect(judge(epure({ ...BISSECTRICE, body }), forged)).toEqual({ status: 'incorrect' });
+	});
+
+	it('20 gestes et un point à placer : refusé, avec la raison', () => {
+		const tracer = Array.from({ length: 20 }, (_, i) => `t${i} = droite(A, B)`);
+		expect(errorsOf(epure({ ...MILIEU, tracer }))).toContain('19 gestes au plus');
+		expect(errorsOf(epure({ ...MILIEU, tracer: tracer.slice(1) }))).toBe('');
+	});
+
+	it('un nom déjà pris, dans la figure ou dans la solution', () => {
+		const pris = epure({ ...MEDIATRICE, tracer: ['A = droite(A, B)'] });
+		expect(() => assertEpure(pris)).toThrow('Ligne 4 : le nom A est déjà pris');
+		const double = epure({ ...MEDIATRICE, tracer: ['x = droite(A, B)', 'x = droite(B, A)'] });
+		expect(() => assertEpure(double)).toThrow('Ligne 5 : le nom x est déjà pris');
+	});
+});
+
 describe('épure : corrigé', () => {
+	it('triangle : les cercles de l’auteur, pas ses côtés (C peut être de l’autre côté)', () => {
+		const source = epure(EQUILATERAL);
+		const [step] = correctionSteps(
+			{ source, construction: readConstructionHeader(source).spec, grid: false },
+			null,
+			constructionPositions(source),
+			constructionShapes(source)
+		);
+		expect(step.epure?.map((o) => o.kind)).toEqual(['cercle', 'cercle']);
+	});
+
 	it('le corrigé porte la solution de l’auteur', () => {
 		const source = epure(MEDIATRICE);
 		const [step] = correctionSteps(

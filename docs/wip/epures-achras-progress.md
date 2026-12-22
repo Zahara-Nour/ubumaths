@@ -4,10 +4,12 @@
 
 _Mis à jour le 2026-12-22, aucune PR encore._
 
-- **État** : étape 1 (le bloc), **phase 0 tranchée par David le 2026-12-22** (§ Réponses de David) ; rien codé.
-- **Prochaine action** : tests rouges de l'étape 1 (§ Découpage de l'étape 1, validé), puis code.
+- **État** : étape 1 (le bloc) codée, revue Opus passée, constats corrigés ; D4 tranchée
+  (ouverture libre du compas admise pour la perpendiculaire et la parallèle des épures).
+- **Prochaine action** : ouvrir la PR de l'étape 1, la merger CI verte ; puis étape 2 (les modèles
+  du lot 1), après la mise en prod du bloc par David.
 - **En attente de David** : rien.
-- **Pièges** : la clé `solution:` existe déjà (`solution: oui`, corrigé des automatismes) : autre
+- **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; la clé `solution:` existe déjà (`solution: oui`, corrigé des automatismes) : autre
   nom pour les gestes de l'auteur ; points cachés comptés comme points de départ par le juge ; instruction imbriquée
   (`perpendiculaire(A, droite(O, A))`) : la droite attendue lue est l'intérieure (§ Les deux
   vérifications) — à corriger avant le lot 2 ; la case `figure` reste dans les jeux de classe
@@ -161,3 +163,16 @@ Toutes le 2026-12-22 (Q2 de sa main, les autres en validant mes recommandations)
 **Réponses de David (2026-12-22)** : D1, le budget n'est **pas** montré pendant la recherche en
 série, seulement après Valider (la récréation l'affichera) · D2, l'outil Report est permis, 1 geste ·
 D3, les points cachés ne servent pas de départ, dans les épures seulement.
+
+## Revue de l'étape 1 (2026-12-22)
+
+Syntaxe retenue : `gestes: 3` et une ligne `tracer: c = cercle(A, passant=B)` par trait ;
+`tracer: P = intersection(c, d, 1)` nomme un croisement et ne compte pas.
+
+- **D4 (David, 2026-12-22)** : dans une épure, la perpendiculaire et la parallèle admettent un compas
+  piqué en un point construit et ouvert **au hasard** : ses croisements avec une droite construite sont
+  construits. Pas pour le triangle. Garde : un croisement libre posé pile sur la droite cherchée ne
+  compte pas (sinon un point placé à l'œil passerait).
+- Corrigés : deux triangles au corrigé (C de l'autre côté), tests du corrigé PDF, rapporteur forgé,
+  20 gestes avec un point à placer (19 au plus), nom de `tracer:` déjà pris.
+- Pas fait : regarder un PDF compilé (seul le code Typst est testé).

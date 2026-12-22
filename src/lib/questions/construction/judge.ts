@@ -544,10 +544,14 @@ export function judgeConstruction(
 	const epure = shapes?.epure;
 	if (!epure) return judgeFigure(checks, points, answer, shapes, expected, source);
 	// Épure : seuls les points visibles sont un départ (D3) ; juste mais trop longue, un message
+	const objects = parseConstructionAnswer(answer) ?? [];
+	// Rapporteur ou règle graduée : jamais dans la palette d'une épure, réponse forgée
+	if (objects.some((o) => o.kind === 'repere' || o.kind === 'regle'))
+		return { status: 'incorrect' };
 	const starts = startingPoints(points, shapes.visiblePoints);
 	const verdict = judgeFigure(checks, starts, answer, shapes, expected, source);
 	if (verdict.status !== 'correct') return verdict;
-	const count = countGestures(parseConstructionAnswer(answer) ?? []);
+	const count = countGestures(objects);
 	return count > epure.budget
 		? { status: 'correct', feedback: tooManyGesturesFeedback(count, epure.budget) }
 		: verdict;

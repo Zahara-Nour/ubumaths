@@ -257,6 +257,17 @@ function expectedLine(scene: FigureScene): SimpleCorrectionLine | null {
  * comme l'élève le tracerait, par les points nommés qui le portent
  */
 export function resolveEpure(figureSource: string, { budget, steps }: EpureSpec): ResolvedEpure {
+	// Un nom repris redéfinirait un objet de la figure en silence
+	const taken = new Set(
+		figureSource.split('\n').flatMap((l) => /^\s*([A-Za-z][A-Za-z0-9_]*)\s*=/.exec(l)?.[1] ?? [])
+	);
+	for (const { name, line } of steps) {
+		if (taken.has(name)) {
+			const error = `Ligne ${line} : le nom ${name} est déjà pris`;
+			return { budget, solution: [], crossings: [], error };
+		}
+		taken.add(name);
+	}
 	const script = steps.map((s) => `${s.name} = ${s.expression}`);
 	const node = parseFigureContent([figureSource, ...script].join('\n'));
 	const { scene, errors } = buildFigureScene(node);

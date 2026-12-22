@@ -77,7 +77,12 @@ function epureSolutionOf(figure: CorrectionFigure): readonly DrawnObject[] | nul
 	if (!figure.construction.epure) return null;
 	try {
 		const epure = constructionShapes(figure.source).epure;
-		return epure && !epure.error ? epure.solution : null;
+		if (!epure || epure.error) return null;
+		// Triangle : C peut être de l'autre côté de (AB) que celui de l'auteur ; ses côtés sont
+		// la réponse, dessinée à part (sinon deux triangles) ; les cercles valent des deux côtés
+		return figure.construction.checks.some((c) => c.kind === 'triangle')
+			? epure.solution.filter((o) => o.kind !== 'segment')
+			: epure.solution;
 	} catch {
 		return null;
 	}
