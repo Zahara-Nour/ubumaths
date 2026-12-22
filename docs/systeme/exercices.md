@@ -9,6 +9,8 @@ couvre:
   - src/lib/server/exercise-themes.ts
   - src/lib/server/exam-papers.ts
   - src/lib/server/exercise-levels.ts
+  - src/lib/server/exercise-filter-options.ts
+  - src/lib/exercises/filters.ts
   - src/lib/exercises/level.ts
   - 'src/routes/api/exam-papers/**'
   - 'src/lib/types/exercise-*.ts'
@@ -97,6 +99,18 @@ Corvées ») :
    complementaires », « Fonctions generiques ».
 5. « Créer la Corvée », puis « Mettre à jour » à chaque retouche (ou Ctrl+S).
 
+**Le prof — retrouver un exercice** (« Banque de Corvées », carte « Filtres ») : les filtres se
+combinent, puis « Tamiser ». **Recherche** (titre, source ou énoncé, sans tenir compte des accents ni
+des majuscules) ; **Notion** (taper un mot propose les notions avec leur chemin, « Parcourir
+l'arbre » les choisit une à une ; une notion compte aussi ses sous-notions, deux notions = les deux à
+la fois) ; **Thèmes** (cochés dans leur groupe : deux thèmes d'un même groupe = l'un ou l'autre, deux
+groupes = les deux) ; **Niveau** (les exercices faisables à ce niveau, ceux de ce niveau même en
+tête ; « Seulement ce qui est nouveau à ce niveau » écarte ceux d'avant ; « Sans niveau » montre ceux
+qu'il faut encore relier au programme) ; **Catégorie**, **Format** ; **Source** (Bac, Concours…,
+puis l'année et le centre du sujet, ou « Sans source ») ; **Correction** (« Sans correction » : la
+liste des exercices dont un niveau de guidage n'a pas de solution). L'adresse de la page garde les
+filtres : la recharger ou l'envoyer redonne la même liste. Sans résultat, « Retirer les filtres ».
+
 **Le prof — la page d'un exercice** (icône « Modifier » de la liste) :
 
 - **La barre des versions**, au-dessus du formulaire : quelle version on regarde, combien de fiches
@@ -110,8 +124,8 @@ Corvées ») :
   exercice qui n'a encore aucun thème les reçoit tous **cochés d'avance, mais pas enregistrés** : le
   prof décoche ce qui n'est qu'un outil utilisé une fois, puis « Enregistrer les thèmes ». « Tous les
   thèmes » déplie la liste entière, groupe par groupe. Un thème coché qu'aucune notion ne propose est
-  signalé (« aucune de ses notions ne renvoie à ce thème »), pas refusé. Les thèmes ne servent pas
-  encore à chercher : les filtres de la Banque viendront avec le chantier `annales-bac`.
+  signalé (« aucune de ses notions ne renvoie à ce thème »), pas refusé. Ils servent à retrouver
+  l'exercice dans la Banque (filtre « Thèmes »).
 - **« Source »**, dans « Métadonnées » : l'année puis le **sujet d'examen** de cette année, et le
   numéro de l'exercice (1 par défaut) ; l'aperçu montre le texte qui sera enregistré. « Aucun (texte
   libre) » rend le champ de texte. « Nouveau sujet » crée un sujet : examen, année, mois, centre et
@@ -138,10 +152,8 @@ Corvées ») :
 
 ![La barre des versions d'un exercice : version affichée, nombre de fiches, « Nouvelle version », et les fiches qui l'utilisent](images/exercice-versions.webp)
 
-Dans la liste : filtres (recherche : titre ou source qui contient le texte tapé, sans majuscules
-ni accents, « equation » trouve « Équation » ; colonne générée `exercises.search_text` repliée
-par `search_fold`, pendant TypeScript `foldForSearch` dans `exercise-search.ts`, L222 ; catégorie, niveau, « Seulement les Corvées rangées sur aucune
-notion »), « Prévisualiser », **« Importer »** et, en cochant des lignes, **« Exporter »** (JSON
+Dans la liste : les filtres ci-dessus, « Seulement les Corvées rangées sur aucune notion »,
+« Prévisualiser », **« Importer »** et, en cochant des lignes, **« Exporter »** (JSON
 pour réimporter, Markdown pour lire). Un exercice importé arrive privé ; un doublon est ignoré,
 copié ou remplacé, au choix. « Passer à la trappe » supprime l'exercice, après confirmation ;
 c'est refusé s'il est dans une version prête d'une fiche publiée, et le refus nomme les fiches.
@@ -370,7 +382,7 @@ redirige (308) vers l'onglet Modèles de chapitres. Le hub n'a pas de garde à l
 
 | Page (`dashboard/teacher/contenu/exercices/`) | Rôle                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `+page`                                       | Liste (`getTeacherExercises` au chargement, `/api/teacher/exercises` pour filtrer ; `?non_rangees=1` ne garde que les exercices sans notion, chaque ligne non rangée porte « Non rangée »), aperçu (`ExerciseDisplay mode="template"`), export / import groupés, suppression (action de formulaire).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `+page`                                       | Liste (`getTeacherExercises` au chargement, `/api/teacher/exercises` pour filtrer ; filtres de `ExerciseFiltersPanel`, voir « Filtres de la banque » ; chaque ligne non rangée porte « Non rangée »), aperçu (`ExerciseDisplay mode="template"`), export / import groupés, suppression (action de formulaire).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `new/`                                        | `ExerciseForm` → `POST /api/exercises`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `[id]/`                                       | Édition d'**une version** (ADR 0044, détail plus bas) (`ExerciseForm` → `PUT /api/exercises/[id]` avec `version_id`), énoncé et correction rendus, JSON, PDF (Typst, `generateExerciseTypst`), liens de partage, **notions** (ajouter, retirer, étoile = principale ; la première ajoutée l'est, retirer la principale passe l'étoile à la suivante ; retirer une notion dont dépend un point coché est refusé en nommant le point), points du programme (ceux de ses notions, groupés par niveau : les niveaux de ces points et des points déjà cochés, et non plus les niveaux cochés de l'exercice ; non rangé → aucun, l'écran le dit ; cocher ou décocher relit la page, pour le niveau calculé). Boutons « Ajouter au cahier de texte » (`AddExerciseToJournalDialog`, mon-travail PR 8) et « Donner à des élèves ». Réservée à l'auteur (403 sinon). |
 | `[id]/assign/`                                | « Donner » à des élèves choisis (`POST/GET /api/exercises/[id]/assign`, suppression par `/api/exercises/assignments/[assignmentId]`) ; liste toutes les affectations, classes comprises.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
@@ -444,10 +456,36 @@ l'exercice. Ses utilisateurs : liste et aperçus du prof, page publique, page é
 
 **Badges de niveau** (bibliothèque du prof, sélecteur et aperçu de l'éditeur de fiche, page élève,
 page publique, ligne « Niveaux » du PDF d'un exercice) : `displayedGrades(exercise.level,
-exercise.grades)`, le niveau calculé (à défaut les niveaux cochés) plus l'exception ; le tri « Niveau » de la bibliothèque aussi. Le filtre
-Niveau lit encore `grades` (il change avec les autres filtres, PR 5). Le schéma de réponse de
+exercise.grades)`, le niveau calculé (à défaut les niveaux cochés) plus l'exception ; le tri « Niveau » de la bibliothèque et
+le filtre Niveau aussi (ce dernier en base, même règle). Le schéma de réponse de
 `GET /api/exercises` déclare `level` et `extra_grades`, sinon Zod les retirerait. _Vérifié le
 2026-12-21._
+
+**Filtres de la banque** ([ADR 0058](../adr/0058-classement-des-exercices.md) point 9, chantier
+`annales-bac`, PR 5) :
+
+- `src/lib/exercises/filters.ts` — l'état des filtres (`ExerciseFilterState`), lu de l'adresse par
+  `parseExerciseFilters` (paramètres `FILTER_PARAMS` ; une valeur invalide est **ignorée**, jamais
+  un 400 ; l'ancien `grades=` donne le niveau, `category=automatisme` la catégorie technique) et
+  réécrit par `writeExerciseFilters` ; `searchNodes` (recherche par mots dans l'arbre, avec chemin),
+  `examYearsOf` / `examCentresOf`.
+- `src/lib/server/exercises.ts` — `searchExerciseIds` appelle la fonction SQL `search_exercises`
+  (tout le tri en base, sous la RLS de l'appelant, détail dans
+  [base-de-donnees.md](base-de-donnees.md)) ; `getExercises` (tous les exercices lisibles, sélecteur
+  de fiche) et `getTeacherExercises` (`p_only_mine`) relisent ensuite les lignes de la page et les
+  remettent dans l'ordre de la recherche.
+- `src/lib/server/exercise-filter-options.ts` — les listes du panneau : arbre, thèmes non archivés
+  par groupe, types de source, sujets d'examen (type, année, centre).
+- `ExerciseFiltersPanel.svelte`, `NodeFilterField.svelte` — le panneau, prévu pour la bibliothèque
+  et le sélecteur de fiche (ce dernier l'adopte en PR 5b).
+
+Règles : ET entre filtres ; Notion avec descendance, ET entre nœuds ; Thèmes OU dans un groupe, ET
+entre groupes ; Niveau = possible au niveau choisi (lui ou un niveau d'avant, `grade_ancestors`),
+exact en tête, « nouveau » = exact, `none` = aucun niveau affiché ; Source = type du sujet, sinon de
+l'exercice, `none` = ni type, ni sujet, ni texte ; Correction `without` = une variante sans
+`solution_md` (ni la sienne ni celle de `shared`) ; recherche = titre, source et `statement_md` de
+la dernière version. Tests : `tests/integration/exercices-filtres.test.ts`,
+`src/lib/exercises/__tests__/filters.test.ts`. _Vérifié le 2026-12-21._
 
 **Page publique** `(public)/exercice/[slug]` : cherche par jeton (`?token=`), puis par slug, puis
 par identifiant si le paramètre est un UUID. Le jeton prime : valide mais pour un autre exercice
