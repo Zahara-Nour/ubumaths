@@ -24,6 +24,12 @@ import { TestData } from '../helpers/database/test-data-factory';
 import { DEFAULT_TEMPLATE_IDS } from '../../src/lib/typst/templates/default-templates';
 import { GET as studentWorksheet } from '../../src/routes/api/student/worksheets/[assignmentId]/+server';
 
+// Le serveur lit le contenu des lignes avec le client service : celui de la base de test
+vi.mock('#lib/server/serviceRoleClient.ts', async () => {
+	const helpers = await import('../helpers/database/trigger-test-helpers');
+	return { createServiceRoleClient: helpers.createServiceRoleClient };
+});
+
 // ============================================================================
 // CONSTANTES
 // ============================================================================

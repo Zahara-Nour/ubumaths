@@ -28,6 +28,17 @@ import {
 const currentStudent = vi.hoisted(() => ({ id: '' }));
 
 // Fiche sans déclinaison ni exclusion : toutes les lignes, numérotées par leur rang (ADR 0050)
+const serverReads = vi.hoisted(() => ({ fail: false }));
+vi.mock('#lib/server/serviceRoleClient.ts', async () => {
+	const { serviceClientMock } = await import('#lib/server/worksheets/__tests__/table-mock.ts');
+	const { createServiceRoleClient } = serviceClientMock();
+	return {
+		createServiceRoleClient: () => {
+			if (serverReads.fail) throw new Error('client service en panne');
+			return createServiceRoleClient();
+		}
+	};
+});
 vi.mock('#lib/server/worksheets/student-assignment-view.ts', async () =>
 	(
 		await import('#lib/server/worksheets/__tests__/student-assignment-view-mock.ts')
@@ -207,6 +218,26 @@ describe('API élève : la copie suit l’affectation', () => {
 		const view = await fetchCopy(supabase('guided', false), STUDENTS[0]);
 		expect(view.exercises[0].statement).toMatch(/^Guidé/);
 		expect(JSON.stringify(view)).not.toContain('PERIME');
+	});
+
+	it('la lecture faite avec les droits de l’élève ne demande pas la version (elle porte la correction)', async () => {
+		const mock = supabase('guided', false);
+		await fetchCopy(mock, STUDENTS[0]);
+		const reads = mock.selects.filter((s) => s.table === 'worksheet_exercises');
+		// 1re lecture : l'élève ; 2e : le serveur, pour ces seules lignes
+		expect(reads).toHaveLength(2);
+		expect(reads[0].columns).not.toContain('exercise_versions');
+		expect(reads[1].columns).toContain('exercise_versions');
+	});
+
+	it('contenu illisible : une erreur, jamais une fiche vide', async () => {
+		const mock = supabase('guided', false);
+		serverReads.fail = true;
+		try {
+			await expect(fetchCopy(mock, STUDENTS[0])).rejects.toMatchObject({ status: 500 });
+		} finally {
+			serverReads.fail = false;
+		}
 	});
 
 	it('niveau autonome : TOUS les élèves reçoivent la version autonome', async () => {

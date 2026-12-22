@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 écrite le 2026-12-22, **rien codé**. Origine : `annales-bac-progress.md` § « Corrections des fiches ».
-- **Prochaine action** : réponses de David à Q1 et aux comportements ci-dessous, puis PR 1 (tests d'abord).
-- **En attente de David** : Q1 (liens sans compte) et validation des comportements B1 à B8.
+- **État** : phase 0 **validée par David le 2026-12-22** (B1 à B8, et Q1 : liens sans compte inclus). PR 1 en cours.
+- **Prochaine action** : PR 1 (lecture par le serveur, aucun accès retiré), tests d'abord.
+- **En attente de David** : rien ; après la PR 1, `deploy:prod` à sa demande, avant la PR 2.
 - **Pièges** : la migration de la PR 2 retire un accès dont le code en prod dépend : `deploy:prod` de la PR 1 **avant**
   `db:migrate`. Une version illisible ne donne pas d'erreur (RLS), seulement un contenu absent.
-- **Worktree** : aucun (à ouvrir : `ubumaths-wt-corrections-fiches`).
+- **Worktree** : `ubumaths-wt-corrections-fiches`, branche `feat/corrections-fiches`.
 
 ## Constat (code et prod en lecture seule, 2026-12-22)
 
@@ -26,13 +26,18 @@
 - **Cadres de réponse** : leur hauteur s'estime d'après la correction. La route élève la calcule déjà côté serveur ; pour
   les liens sans compte, le calcul se fait dans le navigateur et doit passer au serveur.
 
+- **Tuteur (trouvé en codant la PR 1)** : `tutor_conversations.exercise_correction` recopiait la correction dans une ligne
+  que l'élève lit en entier (650 lignes sur 651 en prod). L'acceptation T18 (2026-10-13) supposait la correction déjà
+  dans le navigateur, faux avant libération. PR 1 : plus écrite, plus dans l'export de compte. PR 2 : anciennes lignes
+  à fermer à la lecture de l'élève, sans les effacer.
+
 ## Question d'accès
 
 - **Qui ne pourra plus lire** : l'élève, le contenu brut (énoncé et correction) d'un exercice qu'il n'a que par une fiche.
   Il lit l'énoncé par la page, et la correction quand elle est libérée. Avec Q1 : le porteur d'un lien, la correction.
 - **Qui pourra lire de plus** : personne.
 
-## Comportements attendus (à valider)
+## Comportements attendus (validés par David le 2026-12-22)
 
 - **B1** Fiche distribuée, correction non libérée ou coupée : l'élève voit l'énoncé ; ni la page ni la base ne donnent la correction.
 - **B2** Correction libérée : l'élève la voit sur la page et dans son PDF, comme aujourd'hui.
@@ -43,7 +48,7 @@
 - **B7** Sujet d'évaluation passée (cahier) : énoncé et correction, inchangé.
 - **B8** Panne de lecture : une erreur, jamais une fiche vide ni une correction montrée par défaut.
 
-## Question à David
+## Question à David (réponse le 2026-12-22 : oui)
 
 - **Q1** Traiter aussi les liens sans compte (cours et cahier) dans ce chantier ? Proposé : **oui**. La correction n'est
   plus transmise, sauf sujet d'évaluation passée (B7) ; le PDF garde les mêmes cadres de réponse.

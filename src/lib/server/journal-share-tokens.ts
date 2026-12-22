@@ -13,6 +13,7 @@
  * @module server/journal-share-tokens
  */
 
+import { forVisitor } from '#lib/server/worksheets/shared-worksheet.ts';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 import { generateShareTokenString } from '#lib/server/exercise-share-tokens.ts';
@@ -299,7 +300,9 @@ export async function resolveWorksheetByShareToken(
 		return null;
 	}
 
-	const worksheet = (data as PublicWorksheet | null) ?? null;
+	const payload = (data as PublicWorksheet | null) ?? null;
+	// Sans correction, sauf sujet d'évaluation passée
+	const worksheet = payload && (await forVisitor(payload));
 	// Branche des notions, pour le titre imprimé (ADR 0041) : lue dans l'arbre, public
 	if (!worksheet?.classifications) return worksheet;
 	return { ...worksheet, classifications: await withBranches(supabase, worksheet.classifications) };

@@ -1,6 +1,6 @@
 /**
- * Le PDF ouvert par un lien de partage a les cadres du prof (ADR 0030, lot 4)
- * ===========================================================================
+ * Le PDF ouvert par un lien de partage a les cadres du prof, sans la correction
+ * =============================================================================
  *
  * Décision de David (2026-10-16) : le visiteur d'un cahier de texte ou d'un
  * cours partagé imprime les mêmes cadres de réponse que le prof. Les RPC
@@ -10,6 +10,9 @@
  * à travers la lecture serveur (`resolve…ByShareToken`, dont un schéma Zod
  * qui retirerait une clé non déclarée), jusqu'au Typst que compose la page
  * publique (`PdfPreview` : `buildWorksheetCopy` puis `generateWorksheetTypst`).
+ *
+ * La correction, elle, ne part pas au navigateur (2026-12-22) : les cadres, qui se mesurent sur
+ * elle, sont résolus par le serveur et arrivent tout calculés dans `answer_frame_lines`.
  */
 import { describe, expect, it, vi } from 'vitest';
 import { resolveWorksheetByShareToken } from '../journal-share-tokens';
@@ -17,7 +20,12 @@ import { resolveCourseWorksheetByShareToken } from '../course-share-tokens';
 import { buildWorksheetCopy } from '#lib/worksheets/worksheet-copy.ts';
 import { generateWorksheetTypst } from '#lib/typst/generators/worksheet-generator.ts';
 import { answerFrameLinesToCm } from '#lib/worksheets/document/answer-frame-lines.ts';
+import { tableMock, versionedLine } from '#lib/server/worksheets/__tests__/table-mock.ts';
 import type { WorksheetWithRelations } from '#lib/types/worksheets.ts';
+
+vi.mock('#lib/server/serviceRoleClient.ts', async () =>
+	(await import('#lib/server/worksheets/__tests__/table-mock.ts')).serviceClientMock()
+);
 
 // ============================================================================
 // CONSTANTES
@@ -36,7 +44,11 @@ const CONTENT = {
 		{
 			label: 'guided',
 			statement_md: '1. QUESTIONUN\n2. QUESTIONDEUX',
-			solution_md: '1. $3$\n2. $4$'
+			solution_md: `1. SECRET $3$\n2. SECRET ${'une justification bien longue '.repeat(20)}`,
+			answers_md: 'SECRET 3 et 4',
+			translations: {
+				en: { statement_md: '1. ONE\n2. TWO', solution_md: 'SECRET', answers_md: 'SECRET' }
+			}
 		}
 	],
 	generic_functions: null
@@ -49,6 +61,7 @@ const EXERCISE_LINES = { exercise: 7 };
 function exerciseRow(id: string, position: number, lines: unknown) {
 	return {
 		id,
+		line_id: id,
 		worksheet_id: WORKSHEET_ID,
 		exercise_id: CONTENT.id,
 		section_id: null,
@@ -99,7 +112,14 @@ function frames(typst: string): number[] {
 }
 
 /** Un client dont la RPC rend `payload` */
-function client(payload: unknown) {
+function client(payload: ReturnType<typeof rpcPayload>) {
+	// Le contenu que lit le serveur (client service)
+	tableMock({
+		worksheet_exercises: {
+			data: payload.exercises.map((line) => versionedLine({ id: line.id }, CONTENT)),
+			error: null
+		}
+	});
 	return { rpc: vi.fn().mockResolvedValue({ data: payload, error: null }) } as never;
 }
 
@@ -129,7 +149,32 @@ const OPEN = [
 // ============================================================================
 
 describe.each(OPEN)('PDF ouvert par le lien du %s', (_, resolve) => {
-	it('la lecture serveur garde `answer_frame_lines` de chaque exercice', async () => {
+	it('la correction ne part pas, l’énoncé et ses traductions restent', async () => {
+		const shared = await resolve(
+			client(rpcPayload({ answers_on_sheet: true })),
+			TOKEN,
+			WORKSHEET_ID
+		);
+		const text = JSON.stringify(shared);
+		expect(text).not.toContain('SECRET');
+		expect(text).toContain('QUESTIONUN');
+		expect(text).toContain('1. ONE');
+	});
+
+	it('mêmes cadres quand la base ne donne déjà plus la correction', async () => {
+		const payload = rpcPayload({ answers_on_sheet: true });
+		const teacher = frames(pdf(payload as unknown as WorksheetWithRelations));
+		const bare = structuredClone(payload);
+		for (const line of bare.exercises) {
+			line.exercise.variations = [
+				{ label: 'guided', statement_md: CONTENT.variations[0].statement_md }
+			] as never;
+		}
+		const shared = await resolve(client(bare), TOKEN, WORKSHEET_ID);
+		expect(frames(pdf(shared as unknown as WorksheetWithRelations))).toEqual(teacher);
+	});
+
+	it('`answer_frame_lines` arrive résolu : réglage du prof, sinon taille du corrigé', async () => {
 		const shared = await resolve(
 			client(rpcPayload({ answers_on_sheet: true })),
 			TOKEN,
@@ -139,7 +184,7 @@ describe.each(OPEN)('PDF ouvert par le lien du %s', (_, resolve) => {
 
 		expect(exercises.map((exercise) => exercise.answer_frame_lines)).toEqual([
 			QUESTION_LINES,
-			null
+			{ questions: [3, 8] }
 		]);
 	});
 
@@ -151,11 +196,11 @@ describe.each(OPEN)('PDF ouvert par le lien du %s', (_, resolve) => {
 		const teacher = frames(pdf(payload as unknown as WorksheetWithRelations));
 
 		expect(visitor).toEqual(teacher);
-		// Exercice 1 : question 1 sans cadre, question 2 au plafond ; exercice 2 : auto (3 lignes)
+		// Exercice 1 : question 1 sans cadre, question 2 au plafond ; exercice 2 : auto (3 et 8 lignes)
 		expect(visitor).toEqual([
 			answerFrameLinesToCm(25),
 			answerFrameLinesToCm(3),
-			answerFrameLinesToCm(3)
+			answerFrameLinesToCm(8)
 		]);
 	});
 
@@ -172,5 +217,13 @@ describe.each(OPEN)('PDF ouvert par le lien du %s', (_, resolve) => {
 	it('sans « réponses sur le sujet » : aucun cadre, même avec des lignes réglées', async () => {
 		const shared = await resolve(client(rpcPayload({})), TOKEN, WORKSHEET_ID);
 		expect(frames(pdf(shared as unknown as WorksheetWithRelations))).toEqual([]);
+	});
+});
+
+describe('sujet d’évaluation passée, par le lien du cahier', () => {
+	it('la base a ouvert la correction : elle part avec la fiche', async () => {
+		const payload = { ...rpcPayload({ answers_on_sheet: true }), correction_visible: true };
+		const shared = await resolveWorksheetByShareToken(client(payload), TOKEN, WORKSHEET_ID);
+		expect(shared).toEqual(payload);
 	});
 });
