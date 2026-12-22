@@ -85,7 +85,7 @@ une évaluation, une série, un chapitre ou un document par son titre ou ses tag
 **L'élève, le prof** (et tout compte connecté) :
 
 - **Signaler un problème** : le bouton rond en bas à droite, sur n'importe quelle page du tableau
-  de bord. Un titre de 5 caractères au moins, une description de 20 caractères au moins, puis
+  de bord (en révision au téléphone ou à la tablette, il est en haut, à côté de « Quitter »). Un titre de 5 caractères au moins, une description de 20 caractères au moins, puis
   « Envoyer ».
 - **Suivre ses signalements** : « Mes Signalements » (menu de l'élève ; le prof n'a pas ce lien,
   mais la page s'ouvre pour lui aussi). Chacun montre son état (en attente, pris en compte, en
@@ -377,7 +377,9 @@ _Vérifié le 2026-12-08._
 - **Saisie** : `BugReportFAB` (bouton flottant, affiché si `fab_enabled`) et `BugReportDialog`,
   posés dans le layout du tableau de bord pour tous les rôles ; `FreezeReportPrompt` après un gel. Le dialogue
   envoie catégorie, gravité, titre, description, URL, user-agent, taille d'écran et
-  `getFreezeDetectionContext()`. La capture est un **fichier choisi** par l'utilisateur
+  `getFreezeDetectionContext()`. En révision, au téléphone et sur écran tactile, le bouton flottant
+  s'efface : `BugReportSeanceButton` le remplace dans la ligne « Quitter », et les deux se parlent
+  par `seance-report.svelte.ts` (E123). La capture est un **fichier choisi** par l'utilisateur
   (JPEG, PNG, GIF, WebP) : aucune capture automatique de l'écran.
 - **Qui est admin pour ces routes** (L178, 2026-12-19) : le vrai compte admin **et le prof en mode
   administration**. `GET` et `PATCH`, ouverts aussi à l'auteur, lisent `adminContext(locals)` ;

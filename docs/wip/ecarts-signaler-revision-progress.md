@@ -1,16 +1,16 @@
 ---
 title: Lot d'écarts signaler-revision
 date: 2026-12-22
-status: en cours (phase 0)
+status: en cours (PR)
 ---
 
 # Lot d'écarts `signaler-revision`
 
 ## Reprendre ici
 
-- **État** : E123 vérifié et reproduit par un test rouge ; rien de corrigé.
-- **Prochaine action** : après la réponse de David, corriger, puis rendre le test vert.
-- **En attente de David** : phase 0 ci-dessous, choix A, B ou C.
+- **État** : solution A codée, revue sans défaut, tests verts ; PR ouverte.
+- **Prochaine action** : merger quand la CI est verte (`pnpm pr:merger`), puis clore le lot.
+- **En attente de David** : rien.
 - **Pièges** : deux pages de révision (paquet et chapitre) ; le bouton est monté par
   `src/routes/(protected)/dashboard/+layout.svelte`, pas par la séance.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-signaler-revision`, `fix/ecarts-signaler-revision`.
@@ -21,7 +21,7 @@ status: en cours (phase 0)
 à droite) couvre « Voir la correction » quand la carte finit au bas de l'écran. Dès l'arrivée, à
 393 × 659, il couvre aussi la fin de la phrase sous la carte.
 
-## Phase 0 (question posée le 2026-12-22, sans réponse)
+## Phase 0 (A retenu par David le 2026-12-22)
 
 Au téléphone et à la tablette, en révision (paquet et chapitre) ; l'ordinateur ne change pas.
 
@@ -34,3 +34,5 @@ Au téléphone et à la tablette, en révision (paquet et chapitre) ; l'ordinate
 
 - `e2e/verifs/signaler-revision-ecran.spec.ts` : rouge le 2026-12-22 sur le code d'avant
   (« Voir la correction » couvert).
+  Vert après, page « chapitre » comprise.
+- `BugReportSeanceButton.svelte.test.ts` : téléphone, séance quittée, ordinateur, bouton désactivé.
