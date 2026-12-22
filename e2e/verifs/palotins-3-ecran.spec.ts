@@ -46,8 +46,8 @@ test.afterAll(() => {
 	if (lockHeld) releaseLock('eleves-10-15');
 });
 
-test.beforeEach(({}, testInfo) => {
-	test.skip(testInfo.project.name !== 'ordi-chrome', 'téléphone simulé sous Chrome seul');
+test.beforeEach(() => {
+	test.skip(test.info().project.name !== 'ordi-chrome', 'téléphone simulé sous Chrome seul');
 });
 
 // Functions
