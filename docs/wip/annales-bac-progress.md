@@ -779,6 +779,8 @@ Comportements déjà validés : § « Comportements attendus ». Points restés 
 - Bilan d'une séance (`curriculum-coverage.ts`) : les points d'un exercice suivent la règle des modèles (niveau de la
   classe, plus sa liste d'automatismes) ; avant, tous comptaient. 4 tests rouges sans le correctif.
 - « Aucun niveau commun » ne peut plus venir que des notions : bandeau de l'éditeur simplifié.
+- Revues : `code-reviewer`, rien de bloquant (commentaire de `level.ts` corrigé). `security-auditor`, rien de bloquant,
+  aucun accès de plus, `db:migrate` permis ; ancienne et nouvelle règles comparées en prod : 0 écart sur 487 exercices.
 
 ## Corrections des fiches (décision de David, 2026-12-22)
 

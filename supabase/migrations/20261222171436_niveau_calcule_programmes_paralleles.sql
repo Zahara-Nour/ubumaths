@@ -20,7 +20,9 @@
 -- n'a encore de point du programme (2026-12-22) : aucun niveau affiché ne change.
 --
 -- ROLLBACK : rejouer le `create view public.exercise_levels` de la migration
---   20261221210556 en `create or replace view`.
+--   20261221210556 en `create or replace view`, AVEC sa clause
+--   `with (security_invoker = true)` : sans elle, l'option est remise à zéro et la
+--   vue contourne la RLS.
 -- ============================================================================
 
 create or replace view public.exercise_levels
