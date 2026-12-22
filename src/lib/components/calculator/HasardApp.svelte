@@ -35,6 +35,7 @@
 		type Simulation,
 		type UrnColor
 	} from '#lib/calculator/hasard.ts';
+	import { answerText } from '#lib/calculator/markup.ts';
 	import { buildRunningFrequencyScene } from '#lib/ubumark/utils/simulation-scene.ts';
 	import type { RandomSource } from '#lib/utils/random.ts';
 
@@ -195,7 +196,8 @@
 		<!-- Seul le dernier tirage est annoncé ; {#key} le fait relire même s'il est égal au précédent -->
 		<p class="sr-only" aria-live="polite">
 			{#if draws.length > 0}
-				{#key draws[0].id}<span>{draws[0].value} ({draws[0].source})</span>{/key}
+				{#key draws[0].id}<span>{answerText(draws[0].value)} ({answerText(draws[0].source)})</span
+					>{/key}
 			{/if}
 		</p>
 		<div>
@@ -204,8 +206,10 @@
 					{#each draws as draw, index (draw.id)}
 						<!-- La valeur dans un span : `main li` impose sa taille (app.css) -->
 						<li class={index === 0 ? '' : 'text-muted-foreground'}>
-							<span class={index === 0 ? 'text-3xl font-semibold' : ''}>{draw.value}</span>
-							<span class="text-xs text-muted-foreground">{draw.source}</span>
+							<span class={index === 0 ? 'text-3xl font-semibold' : ''}
+								>{answerText(draw.value)}</span
+							>
+							<span class="text-xs text-muted-foreground">{answerText(draw.source)}</span>
 						</li>
 					{/each}
 				</ol>

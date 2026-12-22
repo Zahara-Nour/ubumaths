@@ -95,7 +95,10 @@ describe('calc-affichage', () => {
 
 	it('V354 : ligne tapée et réponse groupées, la ligne reprise et Ans gardent leurs chiffres collés', async () => {
 		const field = await openCalculs();
-		await userEvent.keyboard('12345*100{Enter}');
+		await userEvent.keyboard('12345*100');
+		await vi.waitFor(() => expect(field.value).toMatch(/^12345.*100$/));
+		const typed = field.value;
+		await userEvent.keyboard('{Enter}');
 		const history = await waitFor(() =>
 			document.querySelector('[aria-label="Historique des calculs"]')
 		);
@@ -106,11 +109,13 @@ describe('calc-affichage', () => {
 			return holder.innerHTML;
 		};
 		await vi.waitFor(() => expect(history.innerHTML).toContain(written('1\\,234\\,500')));
-		const typed = history.querySelector('.text-lg');
-		expect(typed?.querySelector('.ML__latex')?.textContent).not.toBe('');
+		expect(history.innerHTML).toContain(written(typed.replace('12345', '12\\,345')));
+
+		await userEvent.keyboard('Ans+1{Enter}');
+		await vi.waitFor(() => expect(history.innerHTML).toContain(written('1\\,234\\,501')));
 
 		await userEvent.click(button(document.body, 'Reprendre le calcul'));
-		await vi.waitFor(() => expect(field.value).toContain('12345'));
+		await vi.waitFor(() => expect(field.value).toBe(typed));
 	});
 
 	it('V237 : la loi d’un tableau dit « −2 » avec le signe moins', async () => {

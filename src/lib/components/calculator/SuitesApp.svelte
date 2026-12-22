@@ -709,7 +709,9 @@
 					{@render toolAnswer(thresholdOutcome, 'Seuil')}
 				</div>
 				{#if thresholdOutcome.kind === 'answer' && thresholdOutcome.note !== undefined}
-					<span class="block pl-15.5 text-xs text-muted-foreground">{thresholdOutcome.note}</span>
+					<span class="block pl-15.5 text-xs text-muted-foreground"
+						>{answerText(thresholdOutcome.note)}</span
+					>
 				{/if}
 				<div class="flex flex-wrap items-center gap-1.5">
 					<span class="w-14 shrink-0 text-xs text-muted-foreground">Somme</span>

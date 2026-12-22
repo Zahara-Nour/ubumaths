@@ -1,17 +1,18 @@
 ---
 title: Lot d'écarts calculatrice-milliers — groupement des chiffres dans la calculatrice
 date: 2026-12-22
-status: phase 0 posée, attend David
+status: en cours
 ---
 
 # Lot `calculatrice-milliers` (V354)
 
 ## Reprendre ici
 
-- **État** : écart vérifié (toujours vrai), phase 0 posée à David le 2026-12-22. Rien de codé.
-- **Prochaine action** : à la réponse de David, tests rouges (`markup.test.ts`), puis le
-  groupement dans `src/lib/calculator/markup.ts`.
-- **En attente de David** : les deux questions de la phase 0 (a) et (b) ci-dessous.
+- **État** : codé, testé, revu (`code-reviewer`), vu à l'écran le 2026-12-22 ; PR à merger une
+  fois la CI verte (`pnpm pr:merger`).
+- **Prochaine action** : après le merge, clore le lot (barrer V354, `ecarts-lots.md`, archiver ce
+  journal).
+- **En attente de David** : rien (le `deploy:prod` livrera la correction).
 - **Pièges** : ne pas grouper à la source (conduite) : la calculatrice relit la réponse (`Ans`,
   comparaison exacte / approchée), d'où la session `ungrouped` de `lineSessionOf`
   (`calculs.ts`). « Copier » envoie `choice.latex`, pas ce qui est affiché.
@@ -41,7 +42,8 @@ Où passe l'affichage :
   `CalculatorGrid` (cases de données) ;
 - **phrases** : `withMinusSigns` (`CalculsApp`, `ProbabilitesApp`) ; `outcome.text` de
   `SuitesApp` sort brut ;
-- **Hasard** groupe déjà (`groupNumberText`, `hasard.ts`).
+- **Hasard** groupe déjà ses effectifs (`groupNumberText`, `hasard.ts`), pas ses tirages (vu à la
+  revue).
 
 « Copier dans la réponse » et `Ans` lisent la donnée (`choice.latex`, réponse de la conduite),
 pas l'affichage.
@@ -69,3 +71,16 @@ Questions à David :
   groupé aussi (un seul endroit dans le code, et la calculatrice sait lire `1 000 000/4` depuis
   V232). L'Atelier, lui, laisse la ligne tapée telle quelle.
 - (b) La copie et `Ans` restent sans espace (point 3) : d'accord ?
+
+## Décision (David, 2026-12-22)
+
+Affichages validés ; (a) la saisie validée et les cases de données sont groupées aussi ; (b) la
+copie et `Ans` restent sans espace.
+
+## Réalisation (2026-12-22)
+
+- `calculatorMarkup` groupe les formules (`groupedLatex`, `decimal-comma.ts`), `answerText` les
+  phrases (`displayText`, puis le signe moins). La conduite reste `ungrouped`.
+- Revue (Sonnet) : trois affichages oubliés, corrigés : note du seuil (Suites), note du tableau
+  (Fonctions), tirages (Hasard). Test de la ligne tapée et d'`Ans` renforcé.
+- Écran (Chrome, 390 et 1000 px) : Calculs, `tabuler f`, tableau de Fonctions, Statistiques.
