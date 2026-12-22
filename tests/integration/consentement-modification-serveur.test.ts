@@ -170,6 +170,23 @@ describe('accord des parents : demande modifiée par le serveur seul (T54)', () 
 		});
 	});
 
+	it('droit UPDATE : aucun pour les rôles de l’API, gardé par le serveur', async () => {
+		const pg = await connectPostgresClient();
+		try {
+			const { rows } = await pg.query(
+				`select r as role, has_any_column_privilege(r, 'public.parental_consents', 'UPDATE') as modifie
+				 from unnest(array['anon', 'authenticated', 'service_role']) r order by r`
+			);
+			expect(rows).toEqual([
+				{ role: 'anon', modifie: false },
+				{ role: 'authenticated', modifie: false },
+				{ role: 'service_role', modifie: true }
+			]);
+		} finally {
+			await pg.end();
+		}
+	});
+
 	it('la garde refuse encore si le droit UPDATE était rendu (seconde barrière)', async () => {
 		const { id } = await poser(enClasse, 'granted');
 		const pg = await connectPostgresClient();
