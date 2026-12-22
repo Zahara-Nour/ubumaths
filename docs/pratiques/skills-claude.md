@@ -26,7 +26,7 @@ qu'il fait et quand le taper.
 
 Exemple : après un `/clear`, David tape `/reprendre doc-en-clair`. Claude ne relit pas tout le
 journal du chantier, seulement son bloc « Reprendre ici », vérifie qu'il dit vrai (worktrees,
-PR), et résume en cinq lignes l'état et la prochaine action, puis attend le go.
+PR), résume en cinq lignes l'état et la prochaine action, puis enchaîne si rien n'attend David.
 
 ### Comment s'en servir
 
@@ -53,10 +53,11 @@ PR), et résume en cinq lignes l'état et la prochaine action, puis attend le go
 - **Une seule porte par sorte de travail** : `/prendre-lot` pour tous les écarts (depuis le
   2026-12-04), `/prendre-outil` pour les outils manquants ; deux sessions ne prennent pas le même
   travail.
-- **Les skills légers tournent sur un modèle moins cher** (`reprendre`, `relancer`,
-  `menage-contexte` en Sonnet, `exporter-session` en Haiku) ; c'est pourquoi `reprendre` attend
-  toujours le go avant d'enchaîner.
-- **La production reste à David** : aucun skill n'y écrit seul ; `trier-nuit`, lancé par une
+- **Les skills légers tournent sur un modèle moins cher** (`relancer`,
+  `menage-contexte` en Sonnet, `exporter-session` en Haiku). Pas `reprendre` : elle enchaîne sur
+  le travail, qui se ferait alors sur ce modèle.
+- **La production reste à David** : aucun skill n'y écrit seul, sauf `db:migrate` aux 4 conditions
+  de `CLAUDE.md` ; `trier-nuit`, lancé par une
   tâche planifiée, ne merge jamais.
 
 ### Ce qu'on pourrait améliorer
@@ -219,9 +220,10 @@ au modèle de chapitre et les publie dans les chapitres de classe qui lui sont l
 `docs/wip/<sujet>-progress.md` (d'après l'argument, sinon le worktree ou la branche, sinon elle te
 liste les chantiers actifs) et n'en lit **que le bloc « Reprendre ici »**, puis te dit en 5 lignes
 l'état, la prochaine action et ce qui t'attend. Un journal sans bloc en reçoit un au passage.
-Elle tourne en **Sonnet** (`model: sonnet` dans son en-tête) : le changement ne vaut que pour
-ce tour, ton message suivant repart sur le modèle de la session. C'est pourquoi elle attend
-toujours ton go au lieu d'enchaîner sur la prochaine action.
+Si rien ne t'attend et que le bloc dit vrai, elle enchaîne sur la prochaine action sans demander
+ton go ; sinon elle pose la question et s'arrête. Elle tourne sur le modèle de la session : un
+`model: sonnet` dans son en-tête vaudrait jusqu'à ton message suivant, donc aussi pour le travail
+enchaîné (décision du 2026-12-22).
 
 Le but est d'économiser des tokens : une session qui s'étire sur plusieurs PR relit tout son
 historique à chaque message. Après chaque merge, la session met le bloc à jour et te propose
@@ -234,7 +236,7 @@ compte survit au `/clear` : travail du chantier commité et poussé (worktree et
 sans pousser les commits d'une autre session), PR et CI notées, serveurs de la session arrêtés,
 bloc « Reprendre ici » relu et réécrit s'il ment (un seul titre, numéros de PR vérifiés), journal
 commité. Puis elle te donne les deux lignes à taper, `/clear` et `/reprendre <sujet>` : Claude ne
-peut pas lancer lui-même ces commandes de l'interface. En **Sonnet**, comme `reprendre`.
+peut pas lancer lui-même ces commandes de l'interface. En **Sonnet**.
 Créée le 2026-10-29.
 
 ---
@@ -301,7 +303,7 @@ devait revenir.
 projets marqués clos, les chemins cités qui ont disparu, puis lit les deux fichiers et te propose
 une liste numérotée : archiver, fusionner, raccourcir, déplacer. **Elle ne touche à rien avant ta
 réponse**, ne supprime jamais une mémoire sans ton « oui » sur ce fichier, et ne retire jamais une
-règle de `CLAUDE.md` (elle en déplace seulement le détail ou le pourquoi). Comme `reprendre`, elle
+règle de `CLAUDE.md` (elle en déplace seulement le détail ou le pourquoi). Elle
 tourne en **Sonnet** pour ce tour ; l'application se fait au tour suivant.
 
 ---
