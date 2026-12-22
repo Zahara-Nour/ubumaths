@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : PR 3 (sujet d'examen, #4414) **mergée et migrée en prod** le 2026-12-21 (`20261221170522`, poussée avec 3 migrations d'autres sessions sur décision de David : consentement, séries 4e milieux, séries 5e statistiques). Vérifié en lecture seule : `exam_papers` avec RLS et 4 policies, trigger DEFINER en `public, pg_temp`, 2 colonnes sur `exercises`, 2 triggers, anon sans INSERT, 0 sujet. Le code de #4399, #4403, #4406, #4414 n'est pas encore en prod (prochain `deploy:prod`, demandé par David seul).
-- **Prochaine action** : PR 4 (niveau calculé), worktree neuf `ubumaths-wt-annales-bac-niveau` depuis `origin/main` (§ « Découpage en PR », 4). Phase 0 courte, comportements déjà validés.
-- **En attente de David** : rien.
-- **Pièges** : `categories.ts` et `themes.ts` sans import (partagés serveur / page). Une table neuve se classe dans `scripts/db-seed-riche/regles.ts` (sinon CI rouge). `exercises.source_type_id` et `source_types` existent déjà (écrits par le seul script de l'épreuve anticipée, lus nulle part dans `src/`). `extern/` ignoré par git : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Corrigés retirés exprès : ne pas les re-télécharger.
-- **Worktree** : aucun (le prochain part d'`origin/main`).
+- **État** : PR 4 (niveau calculé) mergée le 2026-12-21 (#4425). Migration `20261221210556_niveau_calcule_exercices.sql` appliquée en prod le 2026-12-21 (vue lue : 487 exercices, 352 avec niveau, 11 non reliés, 124 sans base). Détail : § « PR 4 — Réalisé ».
+- **Prochaine action** : PR 5 (filtres de la bibliothèque et du sélecteur ; le filtre Niveau et la recherche lisent encore `grades`). Nouveau worktree depuis `origin/main`.
+- **En attente de David** : rien (le `deploy:prod` reste à sa demande ; la base est prête pour le code de `main`).
+- **Pièges** : `categories.ts` et `themes.ts` sans import. Une table neuve se classe dans `scripts/db-seed-riche/regles.ts`. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Aucun exercice n'a de point du programme en prod : niveau par les nœuds partout. Zod de réponse : déclarer toute clé neuve. Une vue mêlée aux tables dans un `from(union)` des tests casse le cliquet des types (« excessively deep »).
+- **Worktree** : aucun (celui de la PR 4 retiré au merge).
 
 ## But
 
@@ -521,3 +521,75 @@ centre, jour) ne suffisent pas à distinguer tous les sujets.
   `DECLENCHEURS_DEFINER_VERIFIES` (M1), centre sans caractère de contrôle ni bidi (F1). Avis : `db:migrate` permis
   une fois B1 corrigé. Laissé (F2, F3, F4) : numéro déjà pris révélé par le 409 (seul le prof écrit), renommer un
   examen ne réécrit pas les textes, `created_at` lisible.
+
+## PR 4 — niveau calculé
+
+Worktree `ubumaths-wt-annales-bac-niveau`, branche `feat/annales-bac-niveau` (depuis `origin/main`, 2026-12-21).
+
+### Phase 0 (2026-12-21) : mesure en prod (lecture seule)
+
+Règle appliquée aux 363 exercices rangés (aucun n'a encore de point du programme : tous passent par le repli sur
+les nœuds). Un niveau G est **possible** si chaque nœud de l'exercice porte, dans sa descendance, un point vu au plus
+tard en G (G lui-même ou un niveau qui le précède dans la filière) ; le niveau calculé = les niveaux possibles les
+plus tôt. Filière supposée : collège → 2nde → 1re spé → Tle spé → expertes ; 1re spé → Tle complémentaires ;
+2nde → 1re générale → Tle générale ; 2nde → 1re techno → Tle techno.
+
+| Niveau coché | Niveau calculé (nombre d'exercices)                                                                                   |
+| ------------ | --------------------------------------------------------------------------------------------------------------------- |
+| 1re spé      | 1re spé 89 · 1re spé + 1re techno 73 · 1re gén + 1re spé + 1re techno 27 · 1re gén + 1re spé 12 · 2nde 13 · sans 11 … |
+| 2nde         | 2nde 26 · 3e 14 · 4e 3 · 5e 1                                                                                         |
+| Tle spé      | Tle spé + Tle comp 49 · Tle spé 5 · Tle comp 2 · 1re spé 1 · expertes 1                                               |
+
+- **Plusieurs niveaux parallèles à la fois : ~180 exercices sur 363** (un nœud comme « Dérivation » porte des points de
+  1re spé et de 1re techno).
+- `grades.ts` dit autre chose sur deux chemins : Tle complémentaires après 1re **générale**, expertes après 1re spé
+  (sans Tle spé). Le dictionnaire s'en sert.
+- 11 exercices de 1re spé sans niveau : un de leurs nœuds n'a aucun point (« hors programme ou pas encore relié »).
+
+### Questions à David
+
+- **Q1 — chemins entre niveaux.** Proposé : la filière ci-dessus (Tle comp après 1re spé, expertes après Tle spé),
+  écrite pour le niveau calculé seulement, sans toucher `grades.ts` (le dictionnaire) ; l'écart de `grades.ts` va au
+  registre. Ou corriger `grades.ts` pour tous ?
+- **Q1 tranchée (David, 2026-12-21) : corriger les deux liens de `grades.ts` pour tout le site.** Tle complémentaires
+  après 1re spé, expertes après Tle spé. Effets : lexique (un élève de Tle comp voit les mots de 1re spé et plus ceux
+  de la seule 1re générale, 7 mots ; un élève d'expertes voit les 50 mots de Tle spé), catalogue des modèles « avec
+  niveaux inférieurs », entraînement libre ; badge : « Term Spé · Term Exp » reste sans tiret (même année). La base a
+  sa propre copie, `grade_predecessors` (lue par `grade_ancestors`) : Tle comp y suit déjà la 1re spé ; il lui manque
+  expertes après Tle spé → ligne ajoutée par la migration de la PR (additive, la ligne expertes ← 1re spé reste).
+- **Q2, Q3, Q4 tranchées (David, 2026-12-21) : recommandations validées.** Q2 : le niveau calculé est une liste
+  (« 1re spé · 1re techno »), l'exercice paraît sous chacun. Q3 : la page d'édition montre le niveau calculé (et d'où il
+  vient) et « Possible aussi en… », la case « Niveaux » disparaît ; les badges lisent le niveau calculé, à défaut
+  `grades` ; le filtre Niveau change en PR 5. Q4 : bandeau sur la page d'édition (nœud sans point : « hors programme
+  ou pas encore relié » ; « aucun niveau commun ») ; la liste des signalés vient avec la PR 5.
+- **Q2 — niveaux parallèles.** Proposé : le niveau calculé est **une liste** (« 1re spé · 1re techno »), un exercice
+  apparaît dans le filtre de chacun. Ou un seul niveau, voie générale d'abord ?
+- **Q3 — portée de la PR.** Proposé : sur la page d'édition, la case « Niveaux » cède la place au niveau calculé (lu,
+  avec d'où il vient : points ou nœuds) et à « Possible aussi en… » ; les badges de niveau (bibliothèque, sélecteur,
+  aperçu, page élève, page publique, PDF) lisent le niveau calculé, **à défaut `grades`** (les 124 non rangés gardent
+  leur niveau jusqu'à la PR 7) ; le filtre Niveau de la bibliothèque change avec les autres filtres (PR 5).
+- **Q4 — signalement.** Proposé : un bandeau sur la page d'édition (« Hors programme ou pas encore relié : le nœud X
+  n'a aucun point du programme » ; « aucun niveau commun » si les nœuds ne se rejoignent dans aucune filière). La
+  liste des exercices signalés vient avec les filtres (PR 5 : Niveau « non calculé »).
+
+### Réalisé (2026-12-21)
+
+- Migration `20261221210556_niveau_calcule_exercices.sql` (additive) : `exercises.extra_grades` (CHECK codes
+  connus), `grade_predecessors` + T_EXP ← T_SPE, policy « Read curriculum points of readable exercises » (anon +
+  authenticated, calquée sur les rangements) + `grant select` à anon, vue `exercise_levels` (`security_invoker`,
+  calcul par exercice en `lateral` : 0,4 ms pour un, 36 ms pour 459 en local ; une première version en CTE globales
+  prenait 174 ms pour un seul). Points archivés exclus. Base locale : 11 exercices signalés « pas encore relié »,
+  comme la mesure de la phase 0.
+- Test `tests/integration/exercices-niveau-calcule.test.ts` (17, rouges sans la migration : vue absente).
+- Code : `src/lib/exercises/level.ts` (`displayedGrades` = niveau calculé, à défaut `grades`, plus l'exception),
+  `src/lib/server/exercise-levels.ts` (lecture groupée), badges (bibliothèque et son tri, sélecteur, aperçu, page
+  élève, page publique, PDF d'un exercice), éditeur (`ExerciseLevelField`, `ExerciseLevelWarning` au-dessus des
+  métadonnées repliées), points proposés d'après les niveaux des points des nœuds (arbres lus ensemble), relecture
+  de la page après chaque coche de point. `extra_grades` dans l'export, l'import et la sauvegarde admin.
+- Piège corrigé au passage : `grades` avait un `.default([])` sous `.partial()` ; une mise à jour sans `grades`
+  les aurait vidés. Défaut déplacé dans la création.
+- Vérifié à l'écran (`pnpm voir`, base locale) : bandeau « Hors programme ou pas encore relié » avec le nom de la
+  notion ; champ « Niveau » « 1ère Spé · 1ère techno, d'après ses notions » ; bibliothèque. PUT `extra_grades`
+  de bout en bout : écrit, `grades` intact, `level` rendu.
+- Reste pour la PR 5 : le filtre Niveau (`overlaps('grades')`) et la page de recherche lisent encore `grades` ;
+  un exercice créé depuis la PR 4 a `grades = []` et n'apparaît donc dans aucun filtre de niveau.

@@ -1,0 +1,249 @@
+{
+	"id": "dd9dcccb-438d-42a8-9783-bc5ebde74d41",
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > quatrième proportionnelle",
+		"point": "4-055"
+	},
+	"title": "Méthode : calculer une quatrième proportionnelle par le produit en croix",
+	"description": "Ranger les étapes du produit en croix, choisir la bonne diagonale, savoir quand le produit en croix sert",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On cherche $x$ tel que $\\dfrac{ {{a}} }{ {{b}} } = \\dfrac{ {{c}} }{x}$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On écrit l'égalité des rapports : $\\dfrac{ {{a}} }{ {{b}} } = \\dfrac{ {{c}} }{x}$.\n- On égale les produits en croix : ${{a}} \\times x = {{b}} \\times {{c}}$.\n- On isole $x$ : $x = \\dfrac{ {{b}} \\times {{c}} }{ {{a}} }$.\n- On calcule : $x = {{eval:b*c/a;d}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|4|5"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "c",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["a!=b"],
+			"correction": {
+				"steps": [
+					"Le produit en croix part de l'égalité des rapports, la transforme en égalité de produits, puis isole l'inconnue.",
+					"Le calcul vient en dernier."
+				]
+			},
+			"hint": "Quelle étape fait disparaître les fractions ?"
+		},
+		{
+			"statement": "Ce tableau est un tableau de proportionnalité.\n\n| ${{a}}$ | ${{b}}$ |\n|---|---|\n| ${{c}}$ | $x$ |\n\nLe nombre manquant $x$ est…\n\n```choix\n- $\\dfrac{ {{b}} \\times {{c}} }{ {{a}} }$\n- $\\dfrac{ {{a}} \\times {{c}} }{ {{b}} }$\n- ${{a}} \\times {{b}} \\times {{c}}$\n- ${{b}} + {{c}} - {{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..7"
+				},
+				{
+					"name": "b",
+					"expression": "8..13"
+				},
+				{
+					"name": "c",
+					"expression": "4..9"
+				}
+			],
+			"conditions": ["a!=c"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Produits en croix : ${{a}} \\times x = {{b}} \\times {{c}}$ : on multiplie les deux nombres placés en diagonale, ${{b}}$ et ${{c}}$, puis on divise par ${{a}}$, le nombre en diagonale de $x$.",
+					"Additionner ne respecte pas la proportionnalité ; multiplier les trois donne un nombre bien trop grand."
+				]
+			},
+			"hint": "Quel nombre est en diagonale de $x$ ?"
+		},
+		{
+			"statement": "${{n}}$ cahiers coûtent ${{eval:n*p/100;d}}~€$. Pour trouver le prix de ${{s}}$ cahiers, le plus sûr est…\n\n```choix\n- le produit en croix (ou le prix d'un cahier) : aucun coefficient simple ne relie ${{n}}$ et ${{s}}$\n- d'ajouter ${{eval:s-n}}~€$ au prix\n- de multiplier le prix par ${{s}}$\n- rien : il manque une donnée\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3|4|6|7"
+				},
+				{
+					"name": "s",
+					"expression": "5|10|11"
+				},
+				{
+					"name": "p",
+					"expression": "125|150|175|250"
+				}
+			],
+			"conditions": ["gcd(n,s)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{s}}$ n'est pas un multiple simple de ${{n}}$ : le produit en croix donne directement $\\dfrac{ {{eval:n*p/100;d}} \\times {{s}} }{ {{n}} }$.",
+					"Ajouter l'écart ne respecte pas la proportionnalité ; multiplier par ${{s}}$ donne le prix de ${{eval:s*n}}$ cahiers."
+				]
+			},
+			"hint": "Le nombre de cahiers est-il multiplié par un nombre entier ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "5"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "5"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "5"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "b × c ÷ a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "10",
+				"c": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a × c ÷ b",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "10",
+				"c": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a × b × c",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "10",
+				"c": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : b + c − a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "10",
+				"c": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Produit en croix",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"s": "5",
+				"p": "150"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ajouter",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"s": "5",
+				"p": "150"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplier",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"s": "5",
+				"p": "150"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : il manque",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"s": "5",
+				"p": "150"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

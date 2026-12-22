@@ -1,0 +1,324 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > mettre en équation",
+		"point": "5-044"
+	},
+	"title": "Problème : une addition à trou mise en équation",
+	"description": "Problème d'addition à trou (billes, âge, planche) : choisir l'équation x + b = c, puis la résoudre (erreurs : c + b, c, b)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Léa avait des billes. Elle en gagne ${{b}}$ et en a maintenant ${{c}}$. On note $x$ le nombre de billes qu'elle avait au départ. Quelle équation traduit ce problème ?\n\n```choix\n- $x + {{b}} = {{c}}$\n- $x = {{c}} + {{b}}$\n- $x - {{b}} = {{c}}$\n- ${{b}}x = {{c}}$\n```\n\nAu départ, Léa avait $?$ billes.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..15"
+				},
+				{
+					"name": "s",
+					"expression": "5..30"
+				},
+				{
+					"name": "c",
+					"expression": "eval:s+b"
+				}
+			],
+			"conditions": ["s!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				},
+				{
+					"expectedAnswer": "{{eval:c-b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c+b}}",
+							"message": "Tu as ajouté au lieu de soustraire : pour défaire « ajouter », on soustrait. Vérifie ta réponse dans l'énoncé.",
+							"label": "c + b"
+						},
+						{
+							"answer": "{{eval:c}}",
+							"message": "C'est le nombre d'arrivée de l'énoncé : il reste à défaire ce qui a été ajouté.",
+							"label": "c"
+						},
+						{
+							"answer": "{{eval:b}}",
+							"message": "C'est le nombre ajouté dans l'énoncé, pas l'inconnue : vérifie ta réponse dans l'énoncé.",
+							"label": "b"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ce qui se passe : on part de $x$, on ajoute ${{b}}$, on obtient ${{c}}$ : $x + {{b}} = {{c}}$.",
+					"On défait « ajouter ${{b}}$ » : $x = {{c}} - {{b}} = \\textcolor{{{color:primary}}}{{{eval:c-b}}}$.",
+					"Vérification : ${{eval:c-b}} + {{b}} = {{c}}$."
+				]
+			},
+			"hint": "Elle avait $x$ billes, puis elle en gagne : quelle opération ?"
+		},
+		{
+			"statement": "Dans ${{b}}$ ans, Tom aura ${{c}}$ ans. On note $x$ l'âge de Tom aujourd'hui. Quelle équation traduit ce problème ?\n\n```choix\n- $x + {{b}} = {{c}}$\n- $x = {{c}} + {{b}}$\n- $x - {{b}} = {{c}}$\n- ${{b}}x = {{c}}$\n```\n\nAujourd'hui, Tom a $?$ ans.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "s",
+					"expression": "10..15"
+				},
+				{
+					"name": "c",
+					"expression": "eval:s+b"
+				}
+			],
+			"conditions": ["s!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				},
+				{
+					"expectedAnswer": "{{eval:c-b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c+b}}",
+							"message": "Tu as ajouté au lieu de soustraire : pour défaire « ajouter », on soustrait. Vérifie ta réponse dans l'énoncé.",
+							"label": "c + b"
+						},
+						{
+							"answer": "{{eval:c}}",
+							"message": "C'est le nombre d'arrivée de l'énoncé : il reste à défaire ce qui a été ajouté.",
+							"label": "c"
+						},
+						{
+							"answer": "{{eval:b}}",
+							"message": "C'est le nombre ajouté dans l'énoncé, pas l'inconnue : vérifie ta réponse dans l'énoncé.",
+							"label": "b"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ce qui se passe : on part de $x$, on ajoute ${{b}}$, on obtient ${{c}}$ : $x + {{b}} = {{c}}$.",
+					"On défait « ajouter ${{b}}$ » : $x = {{c}} - {{b}} = \\textcolor{{{color:primary}}}{{{eval:c-b}}}$.",
+					"Vérification : dans ${{b}}$ ans, Tom aura ${{eval:c-b}} + {{b}} = {{c}}$ ans."
+				]
+			},
+			"hint": "Que devient l'âge de Tom dans ${{b}}$ ans ?"
+		},
+		{
+			"statement": "Une planche mesure ${{c}}~\\unit{cm}$. On la scie en deux morceaux ; l'un mesure ${{b}}~\\unit{cm}$. On note $x$ la longueur, en $\\unit{cm}$, de l'autre morceau. Quelle équation traduit ce problème ?\n\n```choix\n- $x + {{b}} = {{c}}$\n- $x = {{c}} + {{b}}$\n- $x - {{b}} = {{c}}$\n- ${{b}}x = {{c}}$\n```\n\nL'autre morceau mesure $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "20..60"
+				},
+				{
+					"name": "s",
+					"expression": "30..90"
+				},
+				{
+					"name": "c",
+					"expression": "eval:s+b"
+				}
+			],
+			"conditions": ["s!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				},
+				{
+					"expectedAnswer": "{{eval:c-b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c+b}}",
+							"message": "Tu as ajouté au lieu de soustraire : pour défaire « ajouter », on soustrait. Vérifie ta réponse dans l'énoncé.",
+							"label": "c + b"
+						},
+						{
+							"answer": "{{eval:c}}",
+							"message": "C'est le nombre d'arrivée de l'énoncé : il reste à défaire ce qui a été ajouté.",
+							"label": "c"
+						},
+						{
+							"answer": "{{eval:b}}",
+							"message": "C'est le nombre ajouté dans l'énoncé, pas l'inconnue : vérifie ta réponse dans l'énoncé.",
+							"label": "b"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ce qui se passe : on part de $x$, on ajoute ${{b}}$, on obtient ${{c}}$ : $x + {{b}} = {{c}}$.",
+					"On défait « ajouter ${{b}}$ » : $x = {{c}} - {{b}} = \\textcolor{{{color:primary}}}{{{eval:c-b}}}$~\\unit{cm}.",
+					"Vérification : les deux morceaux bout à bout, ${{eval:c-b}} + {{b}} = {{c}}$ : la planche entière."
+				]
+			},
+			"hint": "Que redonnent les deux morceaux mis bout à bout ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "9",
+				"s": "17"
+			},
+			"answers": ["0", "17"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : c + b",
+			"variationIndex": 0,
+			"variables": {
+				"b": "9",
+				"s": "17"
+			},
+			"answers": ["0", "35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté au lieu de soustraire : pour défaire « ajouter », on soustrait. Vérifie ta réponse dans l'énoncé."
+			}
+		},
+		{
+			"description": "Erreur : c",
+			"variationIndex": 0,
+			"variables": {
+				"b": "9",
+				"s": "17"
+			},
+			"answers": ["0", "26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre d'arrivée de l'énoncé : il reste à défaire ce qui a été ajouté."
+			}
+		},
+		{
+			"description": "Erreur : b",
+			"variationIndex": 0,
+			"variables": {
+				"b": "9",
+				"s": "17"
+			},
+			"answers": ["0", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre ajouté dans l'énoncé, pas l'inconnue : vérifie ta réponse dans l'énoncé."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "6",
+				"s": "10"
+			},
+			"answers": ["0", "10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : c + b",
+			"variationIndex": 1,
+			"variables": {
+				"b": "6",
+				"s": "10"
+			},
+			"answers": ["0", "22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté au lieu de soustraire : pour défaire « ajouter », on soustrait. Vérifie ta réponse dans l'énoncé."
+			}
+		},
+		{
+			"description": "Erreur : c",
+			"variationIndex": 1,
+			"variables": {
+				"b": "6",
+				"s": "10"
+			},
+			"answers": ["0", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre d'arrivée de l'énoncé : il reste à défaire ce qui a été ajouté."
+			}
+		},
+		{
+			"description": "Erreur : b",
+			"variationIndex": 1,
+			"variables": {
+				"b": "6",
+				"s": "10"
+			},
+			"answers": ["0", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre ajouté dans l'énoncé, pas l'inconnue : vérifie ta réponse dans l'énoncé."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "40",
+				"s": "56"
+			},
+			"answers": ["0", "56"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : c + b",
+			"variationIndex": 2,
+			"variables": {
+				"b": "40",
+				"s": "56"
+			},
+			"answers": ["0", "136"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté au lieu de soustraire : pour défaire « ajouter », on soustrait. Vérifie ta réponse dans l'énoncé."
+			}
+		},
+		{
+			"description": "Erreur : c",
+			"variationIndex": 2,
+			"variables": {
+				"b": "40",
+				"s": "56"
+			},
+			"answers": ["0", "96"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre d'arrivée de l'énoncé : il reste à défaire ce qui a été ajouté."
+			}
+		},
+		{
+			"description": "Erreur : b",
+			"variationIndex": 2,
+			"variables": {
+				"b": "40",
+				"s": "56"
+			},
+			"answers": ["0", "40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre ajouté dans l'énoncé, pas l'inconnue : vérifie ta réponse dans l'énoncé."
+			}
+		}
+	]
+}

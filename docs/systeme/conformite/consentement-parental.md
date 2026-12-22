@@ -58,8 +58,20 @@ verifie: 2026-12-08
 > remise). Seul le serveur change l'empreinte d'une demande (client service) : la garde Q76 la
 > refuse aux rôles de l'API, sinon un lien reçu pour un élève pourrait être déplacé sur la demande
 > d'un autre. Les demandes créées avant ont reçu l'empreinte de leur code : leurs liens marchent
-> encore. L'ancienne colonne en clair `consent_token` n'est plus lue ; elle sera retirée après la
-> mise en prod. Preuve : `tests/integration/consentement-jeton-empreinte.test.ts`.
+> encore. L'ancienne colonne en clair `consent_token` est retirée (migration
+> `20261221204718_consentement_jeton_retrait_clair`). Preuve : `tests/integration/consentement-jeton-empreinte.test.ts`.
+>
+> **Demande créée par le serveur seul** (T53, 2026-12-21) : qui crée la demande choisit
+> l'empreinte, donc connaîtrait le lien qui l'accorde. Le serveur crée la demande par le client
+> service, après avoir vérifié l'accès à l'élève (`updateParentEmail` de la page prof,
+> `/api/consent/send-email`, `createParentRequest`) ; la garde Q76 refuse la création aux rôles de
+> l'API (prof, admin, anonyme). Limite : le prof choisit toujours l'adresse du
+> parent ; en mettant la sienne, il recevrait le lien. T53 protège donc la **preuve** (l'accord
+> forgé laisse une trace : envoi Brevo, adresse enregistrée), pas l'issue : le prof peut de toute
+> façon écrire `profiles.consent_granted_at` ou dispenser l'élève. Après l'accord, `send-email`
+> refuse toute nouvelle demande (409), comme `updateParentEmail`. Preuve :
+> `tests/integration/consentement-creation-serveur.test.ts`,
+> `src/routes/api/consent/send-email/__tests__/compteur-envois.test.ts`.
 
 > **Domaine fictif (2026-10-21)** : `sendEmail` (`src/lib/server/email/brevo.ts`) refuse toute
 > adresse `@eleves.chiph.re` (compte d'un enfant inscrit par son parent, voir
@@ -241,8 +253,9 @@ _Vérifié le 2026-12-08._
    - `consent_status` enum, `parental_consents`, consent fields of `profiles`, `parent_email` of
      `pending_students`
 
-RLS actuelle de `parental_consents` (baseline, puis `20260620090000`) : le professeur lit, crée et
-modifie les demandes de ses élèves ; l'admin a tous les droits.
+RLS actuelle de `parental_consents` (baseline, puis `20260620090000`) : le professeur lit et
+modifie les demandes de ses élèves ; l'admin a tous les droits. La création par l'API est refusée
+à tous par la garde Q76 (T53) : seul le serveur crée une demande (client service).
 
 ### Database Schema
 
@@ -259,7 +272,6 @@ parental_consents (new)
 ├── parent_name: TEXT (optional)
 ├── status: consent_status (pending/granted/expired)
 ├── consent_token_hash: TEXT (empreinte SHA-256 du code du lien ; le code n'est pas gardé, T52)
-├── consent_token: UUID (ancien code en clair, plus lu ; retiré après la mise en prod)
 ├── expires_at: TIMESTAMPTZ (default NOW + 7 days)
 ├── consent_given_at: TIMESTAMPTZ
 ├── consent_ip: INET

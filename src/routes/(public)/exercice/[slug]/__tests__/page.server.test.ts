@@ -26,7 +26,9 @@ const { getExerciseBySlug } = await import('#lib/server/exercises.ts');
 const { getExerciseByShareToken } = await import('#lib/server/exercise-share-tokens.ts');
 const { load } = await import('../+page.server');
 
-function exerciseRow(overrides: Partial<ExerciseRow> = {}): ExerciseRow & { tags: string[] } {
+function exerciseRow(
+	overrides: Partial<ExerciseRow> = {}
+): ExerciseRow & { tags: string[]; level: null } {
 	return {
 		id: '550e8400-e29b-41d4-a716-446655440003',
 		slug: 'pythagore-zz',
@@ -39,6 +41,7 @@ function exerciseRow(overrides: Partial<ExerciseRow> = {}): ExerciseRow & { tags
 		category: 'technique',
 		format: 'classic',
 		grades: null,
+		extra_grades: [],
 		topic: null,
 		created_at: '2026-10-01T08:00:00+00:00',
 		updated_at: '2026-10-02T08:00:00+00:00',
@@ -53,6 +56,7 @@ function exerciseRow(overrides: Partial<ExerciseRow> = {}): ExerciseRow & { tags
 		shared: null,
 		variations: [{ label: 'default', statement_md: 'Q ?', solution_md: 'R' }],
 		tags: [],
+		level: null,
 		...overrides
 	};
 }

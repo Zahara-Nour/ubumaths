@@ -1,0 +1,158 @@
+{
+	"id": "94c1dc44-d305-45e7-a21f-4f9e9e7cd818",
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > ratio",
+		"point": "4-059"
+	},
+	"title": "Méthode : les étapes d'un partage proportionnel",
+	"description": "Ranger les étapes d'un partage proportionnel ; la première part du ratio 2 : 3 est les 2/5 du total",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On partage ${{N}}~€$ entre Inès et Tom dans le ratio ${{a}} : {{b}}$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On compte les parts : ${{a}} + {{b}} = {{eval:a+b}}$ parts.\n- On calcule une part : ${{N}} \\div {{eval:a+b}} = {{eval:N/(a+b)}}~€$.\n- Inès reçoit ${{a}}$ parts : ${{a}} \\times {{eval:N/(a+b)}} = {{eval:a*N/(a+b)}}~€$.\n- Tom reçoit ${{b}}$ parts : ${{b}} \\times {{eval:N/(a+b)}} = {{eval:b*N/(a+b)}}~€$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "u",
+					"expression": "5..20"
+				},
+				{
+					"name": "N",
+					"expression": "eval:(a+b)*u"
+				}
+			],
+			"conditions": ["a!=b"],
+			"correction": {
+				"steps": [
+					"Partager dans le ratio ${{a}} : {{b}}$, c'est faire ${{eval:a+b}}$ parts égales.",
+					"On calcule la valeur d'une part avant la part de chacun."
+				]
+			},
+			"hint": "Que faut-il connaître avant de calculer la part d'Inès ?"
+		},
+		{
+			"statement": "On partage ${{eval:5*u}}~€$ dans le ratio $2 : 3$. La première part vaut…\n\n```choix\n- les $\\dfrac{2}{5}$ de ${{eval:5*u}}~€$\n- les $\\dfrac{2}{3}$ de ${{eval:5*u}}~€$\n- ${{eval:5*u}} \\div 2$\n- ${{eval:5*u}} - 3$\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "4..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a $2 + 3 = 5$ parts : la première en reçoit $2$, soit les $\\dfrac{2}{5}$ du total.",
+					"$\\dfrac{2}{3}$ compare les deux parts entre elles, pas une part au total ; diviser par $2$ partage en deux parts égales."
+				]
+			},
+			"hint": "Combien de parts y a-t-il en tout ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"u": "10",
+				"N": "50"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"u": "10",
+				"N": "50"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"u": "10",
+				"N": "50"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "2/5 du total",
+			"variationIndex": 1,
+			"variables": {
+				"u": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 2/3 du total",
+			"variationIndex": 1,
+			"variables": {
+				"u": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : moitié",
+			"variationIndex": 1,
+			"variables": {
+				"u": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : moins 3",
+			"variationIndex": 1,
+			"variables": {
+				"u": "10"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -33,6 +33,7 @@ import {
 	syncResourceTags
 } from '#lib/server/resource-tags.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { fetchExerciseLevel, fetchExerciseLevels } from '#lib/server/exercise-levels.ts';
 import {
 	createFirstVersion,
 	saveExerciseWithVersion,
@@ -204,17 +205,19 @@ export async function getExercises(
 	}
 
 	// Lecture groupée : une requête pour toute la page, pas une par ligne.
-	const tagsByExercise = await fetchTagNamesForResources(
-		supabase,
-		'exercise',
-		(data ?? []).map((row) => (row as { id: string }).id)
-	);
+	const ids = (data ?? []).map((row) => (row as { id: string }).id);
+	const [tagsByExercise, levels] = await Promise.all([
+		fetchTagNamesForResources(supabase, 'exercise', ids),
+		// Niveau calculé (ADR 0058) : les badges le lisent, à défaut `grades`.
+		fetchExerciseLevels(supabase, ids)
+	]);
 
 	// Contenu : la DERNIÈRE version de chaque exercice (hors fiche, ADR 0044).
 	const withContent = await withLatestVersions(supabase, data ?? []);
 	const enriched = withContent.map((row) => ({
 		...row,
-		tags: tagsByExercise.get(row.id) ?? []
+		tags: tagsByExercise.get(row.id) ?? [],
+		level: levels.get(row.id) ?? null
 	}));
 
 	return {
@@ -241,10 +244,14 @@ export async function getExercise(supabase: SupabaseClient<Database>, id: string
 		return { data: null, error };
 	}
 
-	const tags = await fetchResourceTagNames(supabase, 'exercise', id).catch(() => []);
+	const [tags, level] = await Promise.all([
+		fetchResourceTagNames(supabase, 'exercise', id).catch(() => []),
+		// Niveau calculé (ADR 0058) : les badges le lisent, à défaut `grades`.
+		fetchExerciseLevel(supabase, id)
+	]);
 	// Contenu : la DERNIÈRE version (hors fiche, ADR 0044).
 	const withContent = await withLatestVersion(supabase, data);
-	return { data: { ...withContent, tags }, error: null };
+	return { data: { ...withContent, tags, level }, error: null };
 }
 
 /**
@@ -261,10 +268,14 @@ export async function getExerciseBySlug(supabase: SupabaseClient<Database>, slug
 		return { data: null, error };
 	}
 
-	const tags = await fetchResourceTagNames(supabase, 'exercise', data.id).catch(() => []);
+	const [tags, level] = await Promise.all([
+		fetchResourceTagNames(supabase, 'exercise', data.id).catch(() => []),
+		// Niveau calculé (ADR 0058) : les badges le lisent, à défaut `grades`.
+		fetchExerciseLevel(supabase, data.id)
+	]);
 	// Contenu : la DERNIÈRE version (hors fiche, ADR 0044).
 	const withContent = await withLatestVersion(supabase, data);
-	return { data: { ...withContent, tags }, error: null };
+	return { data: { ...withContent, tags, level }, error: null };
 }
 
 /**
@@ -476,7 +487,9 @@ export async function updateExercise(
 			.eq('id', id)
 			.single();
 		if (rowError) throw rowError;
-		data = { ...withVersionContent(row, version), tags: existing.tags ?? [] };
+		// « Possible aussi en… » peut avoir changé : niveau relu (ADR 0058)
+		const level = await fetchExerciseLevel(supabase, id);
+		data = { ...withVersionContent(row, version), tags: existing.tags ?? [], level };
 	} catch (e) {
 		logger.error('Error updating exercise:', e);
 		// Erreur PostgREST : un objet, pas une `Error` ; son `code` est gardé (23514, P0002…)
@@ -748,11 +761,12 @@ export async function getTeacherExercises(
 	}
 
 	// Lecture groupée : une requête pour toute la page, pas une par ligne.
-	const tagsByExercise = await fetchTagNamesForResources(
-		supabase,
-		'exercise',
-		(data ?? []).map((row) => (row as { id: string }).id)
-	);
+	const ids = (data ?? []).map((row) => (row as { id: string }).id);
+	const [tagsByExercise, levels] = await Promise.all([
+		fetchTagNamesForResources(supabase, 'exercise', ids),
+		// Niveau calculé (ADR 0058) : les badges le lisent, à défaut `grades`.
+		fetchExerciseLevels(supabase, ids)
+	]);
 
 	// `ranked` remplace la liste des rangements, que l'écran n'a pas à recevoir.
 	const rows = (data ?? []).map(({ exercise_classifications: placements, ...row }) => ({
@@ -763,7 +777,8 @@ export async function getTeacherExercises(
 	const withContent = await withLatestVersions(supabase, rows);
 	const enriched = withContent.map((row) => ({
 		...row,
-		tags: tagsByExercise.get(row.id) ?? []
+		tags: tagsByExercise.get(row.id) ?? [],
+		level: levels.get(row.id) ?? null
 	}));
 
 	return {

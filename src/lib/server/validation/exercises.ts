@@ -261,12 +261,19 @@ const exerciseBaseSchema = z.object({
 		.default([])
 		.optional()
 		.nullable(),
+	// Pas de `.default()` (cf. `is_public`) : sous `.partial()`, une mise à jour qui ne
+	// parle pas des niveaux les viderait ; l'éditeur ne les envoie plus (ADR 0058).
 	grades: z
 		.array(z.string().trim().min(1).max(20))
 		.max(7, '7 niveaux au maximum')
 		.optional()
-		.nullable()
-		.default([]),
+		.nullable(),
+	// « Possible aussi en… » (ADR 0058) : niveaux ajoutés au niveau calculé, à la main
+	extra_grades: z
+		.array(gradeCodeSchema)
+		.max(18, '18 niveaux au maximum')
+		.refine((list) => new Set(list).size === list.length, 'Niveau en double')
+		.optional(),
 	topic: z.string().trim().max(100, 'Notion trop longue').optional().nullable(),
 	source: z.string().trim().max(200, 'Source trop longue').optional().nullable(),
 	// Sujet d'examen (ADR 0058) : avec lui, la base écrit `source` ; les deux vont ensemble
@@ -361,7 +368,8 @@ export const createExerciseSchema = exerciseBaseSchema
 	.transform((data) => ({
 		...data,
 		is_public: data.is_public ?? false,
-		search_indexed: data.search_indexed ?? false
+		search_indexed: data.search_indexed ?? false,
+		grades: data.grades ?? []
 	}));
 
 /**
@@ -622,6 +630,14 @@ const exerciseVariationResponseSchema = z.object({
 	variables: z.array(z.unknown()).optional()
 });
 
+/** Niveau calculé joint à un exercice (`ExerciseLevel`, ADR 0058). */
+const exerciseLevelResponseSchema = z.object({
+	basis: z.enum(['points', 'nodes']).nullable(),
+	computed: z.array(gradeCodeSchema),
+	extra: z.array(gradeCodeSchema),
+	unlinkedNodeIds: z.array(z.string().uuid())
+});
+
 /**
  * Single exercise response schema
  * Note: statement_md/solution_md are now in variations (single source of truth)
@@ -634,6 +650,9 @@ export const exerciseResponseSchema = z.object({
 	format: z.string().optional().transform(asExerciseFormat),
 	tags: z.array(z.string()).optional(),
 	grades: z.array(gradeCodeSchema).optional(),
+	extra_grades: z.array(gradeCodeSchema).optional(),
+	// Niveau calculé (ADR 0058) : sans la clé, le schéma le retire et le badge retombe sur `grades`
+	level: exerciseLevelResponseSchema.nullable().optional(),
 	topic: z.string().nullable().optional(),
 	source: z.string().nullable().optional(),
 	title: z.string().nullable().optional(),

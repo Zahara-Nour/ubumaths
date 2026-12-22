@@ -1,0 +1,59 @@
+{
+	"id": "2c695c23-74d0-44e4-998c-a048ad7d231b",
+	"title": "Soustraction  $x-a=b$",
+	"grades": ["5"],
+	"level": 2,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b}}"
+				}
+			],
+			"statement": "Résous cette équation.\n\n$$x-{{a}}={{b}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 x-{{a}}={{b}}                & \\quad \\lrArr \\quad x={{a}}+{{b}}\\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["17"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "9"
+			},
+			"description": "v0 bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "8",
+				"b": "9"
+			},
+			"description": "soustraction au lieu d'addition",
+			"variationIndex": 0
+		}
+	]
+}

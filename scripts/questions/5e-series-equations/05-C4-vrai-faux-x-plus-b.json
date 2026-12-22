@@ -1,0 +1,125 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = c",
+		"point": "5-045"
+	},
+	"title": "Cours : vrai ou faux sur x + b = c",
+	"description": "Vrai ou faux : soustraire pour défaire une addition, ajouter pour défaire une soustraction, une solution négative",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$x + 8 = 15$, donc $x = 15 + 8$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On défait « ajouter $8$ » en soustrayant $8$ : $x = 15 - 8 = 7$.",
+					"Vérification : $7 + 8 = 15$ ; avec $23$, on aurait $23 + 8 = 31$."
+				]
+			},
+			"hint": "Quelle opération défait « ajouter $8$ » ?"
+		},
+		{
+			"statement": "$x - 6 = 10$, donc $x = 10 + 6$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On défait « soustraire $6$ » en ajoutant $6$ : $x = 16$.",
+					"Vérification : $16 - 6 = 10$."
+				]
+			},
+			"hint": "Quelle opération défait « soustraire $6$ » ?"
+		},
+		{
+			"statement": "L'équation $9 + x = 4$ n'a pas de solution.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$x = 4 - 9 = -5$ : la solution est un nombre négatif.",
+					"Vérification : $9 + (-5) = 4$."
+				]
+			},
+			"hint": "Pense aux nombres relatifs : que vaut $4 - 9$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

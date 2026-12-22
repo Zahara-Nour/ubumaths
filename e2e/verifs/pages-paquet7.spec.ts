@@ -734,7 +734,8 @@ async function creerEleveAConsentement(): Promise<{
 		[c.id, u.id]
 	);
 	await sql(
-		`insert into public.parental_consents (student_id, parent_email, status, email_count) values ($1, $2, 'pending', 0)`,
+		`insert into public.parental_consents (student_id, parent_email, status, email_count, consent_token_hash)
+		 values ($1, $2, 'pending', 0, encode(extensions.digest(gen_random_uuid()::text, 'sha256'), 'hex'))`,
 		[u.id, parent]
 	);
 	return { classe, eleveId: u.id, parent, nom };

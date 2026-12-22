@@ -519,14 +519,19 @@ test('#1581 — exercice rangé : « Points de programme » ne montre que les po
 	await open(page, `/dashboard/teacher/contenu/exercices/${ranked}`);
 	const card = page.locator('[data-slot="card"]', { hasText: 'Points de programme' }).last();
 	await expect(card).toBeVisible();
+	// Un bloc par niveau qui a des points sur ses notions (f3d2e1bec0, ADR 0058), plus seulement les
+	// niveaux cochés : on lit celui de la 5e
+	const fifth = card
+		.locator('p', { hasText: /^\s*5ème\s*$/ })
+		.locator('xpath=following-sibling::div[1]');
 	// Seule la branche de la notion où il est rangé
-	const branches = card
+	const branches = fifth
 		.locator('button', { hasText: /^\s*\S/ })
 		.filter({ hasText: equationPoint.branch });
 	await expect(branches).toHaveCount(1);
 	await branches.first().click();
-	await card.getByRole('button', { name: /Équations : premier degré/ }).click();
-	const box = checkboxOf(card, equationPoint);
+	await fifth.getByRole('button', { name: /Équations : premier degré/ }).click();
+	const box = checkboxOf(fifth, equationPoint);
 	await expect(box).toBeVisible();
 	const otherBranches = await card.locator('button').allTextContents();
 	expect(
@@ -542,11 +547,11 @@ test('#1581 — exercice rangé : « Points de programme » ne montre que les po
 		)
 		.toBe(1);
 	await open(page, `/dashboard/teacher/contenu/exercices/${ranked}`);
-	await card
+	await fifth
 		.getByRole('button', { name: new RegExp(`^${escapeRegExp(equationPoint.branch)}`) })
 		.click();
-	await card.getByRole('button', { name: /Équations : premier degré/ }).click();
-	await expect(checkboxOf(card, equationPoint)).toBeChecked();
+	await fifth.getByRole('button', { name: /Équations : premier degré/ }).click();
+	await expect(checkboxOf(fifth, equationPoint)).toBeChecked();
 
 	// Non rangé
 	await open(page, `/dashboard/teacher/contenu/exercices/${unranked}`);

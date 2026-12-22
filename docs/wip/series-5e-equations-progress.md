@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : composition validée, phase 0 du lot proposée._
+_Mis à jour le 2026-12-21 : PR du lot #4420 mergée, brouillons demandés._
 
-- **État** : découpage et composition validés (« je valide », 4 recommandations suivies) ; phase 0 du lot proposée
-  (15 modèles neufs, erreurs prévues de 6 publiés) · **Prochaine action** : selon la réponse de David, ouvrir le worktree
-  `../ubumaths-wt-series-5e-equations` et écrire le générateur du lot · **En attente de David** : « oui » sur la phase 0 ·
-  **Pièges** : aucun encore · **Worktree** : aucun (journal sur `main`).
+- **État** : lot mergé (#4420) ; worktree de rangement ouvert ; simulation `create-questions` : 15 à créer ·
+  **Prochaine action** : après la création, `migration-rangement.ts --nom 5_series_equations`, PR du rangement,
+  `db:migrate` et `update-published-questions --lot equations-erreurs-5 --publier` par David, puis relecture ·
+  **En attente de David** : création des 15 brouillons en prod (commande dans le message) · **Pièges** : aucun ·
+  **Worktree** : `../ubumaths-wt-series-5e-equations-rangement` (branche `feat/series-5e-equations-rangement`).
 
 ---
 
@@ -126,3 +127,33 @@ tirages (aucune n'égale la bonne réponse, deux erreurs d'une case jamais égal
 
 Une erreur qui égale la bonne réponse ou une autre erreur sur un tirage est gardée par un `{{if}}` qui la remplace par
 une autre vraie erreur (`b − a` de `60274461` ne peut pas égaler `a + b` ; `c` de `91d67722` peut égaler `(b + c)/a`).
+
+### Réponse de David (2026-12-21)
+
+« oui » : phase 0 validée telle quelle.
+
+## Lot écrit (2026-12-21)
+
+- Générateurs : `questions/series-5e-equations.py` → 15 modèles dans `scripts/questions/5e-series-equations/` ;
+  `questions/series-5e-equations-erreurs.py` → les 6 publiés exportés de la prod (`scripts/questions/5e-series-equations-publies/`)
+  complétés dans `scripts/questions/5e-series-equations-erreurs/` (24 specs ajoutées ; contrôle contre l'export : seuls
+  `expectedErrors` et `testSpecs` changent), lot `equations-erreurs-5` dans `update-published-questions.ts`. (Noms en texte
+  jusqu'au merge de #4420 : le pre-push refuse un lien vers un fichier absent de `main`.)
+- `question:specs` : 21 fichiers importables, specs vertes, aucun avertissement. Erreurs vérifiées sur tous les tirages
+  (`soucis : 0`). Simulation contre la prod : 15 à créer, 0 homonyme ; `update-published-questions --lot equations-erreurs-5` :
+  6 cibles prêtes, preuves rouges sur le contenu actuel.
+- Base locale : 15 brouillons (copie) ; aperçus admin (`pnpm voir`) de A1, A2, P1, P2, M3, C2 : rendu correct, 0 erreur de
+  console.
+- **Écarts à la phase 0** :
+  - A2 : tirages avec c > a + 1 (et non c > a) : pour c = a + 1, « c − a » et le quotient entier valent tous deux 1.
+  - A2 : `acceptDecimal: true` (une fraction à écriture décimale finie, 3/2, s'accepte aussi en 1,5).
+  - `91d67722` : l'erreur « le numérateur seul » (c) porte deux gardes (c égal à (b + c)/a ou à (2b + c)/a, 22 tirages
+    sur 245) ; `8ad66c77` : « dénominateurs additionnés » gardée quand b = c (35 tirages) ; `1a6ff542` : « b ÷ a » gardée
+    quand le quotient est un décimal illimité (24 tirages sur 64), « a + b » quand a = b = 2.
+
+## Journal
+
+- 2026-12-21 : chapitre retrouvé, 5 points relevés, 24 modèles de 5e passés à `question:specs` ; page unique créée.
+- 2026-12-21 : découpage et composition validés (« je valide », 4 recommandations) ; phase 0 proposée.
+- 2026-12-21 : phase 0 validée (« oui ») ; lot écrit, essai local, PR #4420.
+- 2026-12-21 : PR #4420 mergée ; worktree de rangement ouvert, brouillons demandés à David.

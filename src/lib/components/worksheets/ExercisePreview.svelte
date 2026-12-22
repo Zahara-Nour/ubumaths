@@ -26,7 +26,7 @@
 	import { Separator } from '#lib/components/ui/separator/index.ts';
 	import { Variable, Eye, EyeOff, GraduationCap, Tag } from '@lucide/svelte';
 	import { formatGradeShort } from '#lib/utils/grades.ts';
-	import type { GradeCode } from '#lib/types/grades.ts';
+	import { displayedGrades } from '#lib/exercises/level.ts';
 	import ExerciseDisplay from '#lib/components/exercises/ExerciseDisplay.svelte';
 	import type { Exercise } from '#lib/exercises/types.ts';
 	import { getExerciseContentSafe, exerciseCategoryLabel } from '#lib/exercises/types.ts';
@@ -41,6 +41,9 @@
 
 	// Get content from variations (single source of truth)
 	let content = $derived(getExerciseContentSafe(exercise));
+
+	// Niveau calculé, à défaut les niveaux cochés (ADR 0058)
+	let shownGrades = $derived(displayedGrades(exercise.level, exercise.grades));
 
 	// Local state for solution toggle
 	let showSolution = $state(false);
@@ -79,16 +82,16 @@
 			{/if}
 
 			<!-- Grade levels -->
-			{#if exercise.grades && exercise.grades.length > 0}
+			{#if shownGrades.length > 0}
 				<div class="flex items-center gap-1">
 					<GraduationCap class="h-4 w-4 text-muted-foreground" />
-					{#each exercise.grades.slice(0, 3) as grade (grade)}
+					{#each shownGrades.slice(0, 3) as grade (grade)}
 						<Badge variant="outline" class="text-xs">
-							{formatGradeShort(grade as GradeCode)}
+							{formatGradeShort(grade)}
 						</Badge>
 					{/each}
-					{#if exercise.grades.length > 3}
-						<span class="text-xs text-muted-foreground">+{exercise.grades.length - 3}</span>
+					{#if shownGrades.length > 3}
+						<span class="text-xs text-muted-foreground">+{shownGrades.length - 3}</span>
 					{/if}
 				</div>
 			{/if}

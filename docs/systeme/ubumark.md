@@ -3772,6 +3772,8 @@ _Vérifié le 2026-12-08._
    limites par bloc (`FIGURE_LIMITS`, `COURBE_LIMITS`) : au-delà, cadre neutre.
 10. **Langue du document** : décimaux « 0,3 » en français, « 0.3 » en anglais, à l'écran
     (`content-locale.ts`) comme au PDF (option `language` de `generateTypst`, `toLocaleDecimal`).
+    Conventions de la virgule et du point partout sur le site : [ecriture-des-nombres.md](ecriture-des-nombres.md) ;
+    en français, une virgule nue entre deux chiffres d'une formule (`0,05`) est décimale (ADR 0059).
     Espaces fines de groupement dès 5 chiffres, chaque côté de la virgule à part (`1024`,
     `30\,000`, `0{,}123\,45` ; règle du BIPM, `mathAST/digit-grouping.ts`) ; dès 4 pour une
     question réglée « Espaces dès 4 chiffres » (`content-digit-grouping.ts`). Même règle pour les nombres

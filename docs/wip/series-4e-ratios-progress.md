@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : composition validée, phase 0 du lot proposée._
+_Mis à jour le 2026-12-21 : brouillons créés en prod, PR de rangement ouverte._
 
-- **État** : découpage et composition validés (« oui ») ; phase 0 du lot proposée (19 neufs, 5 publiés à compléter)
-  · **Prochaine action** : à la validation, worktree `series-4e-ratios`, générateurs `questions/series-4e-ratios.py`
-  et `-erreurs.py`, specs, simulation, essai local, PR du lot · **En attente de David** : validation 3 (phase 0
-  ci-dessous) · **Pièges** : aucun · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : lot mergé ; 19 brouillons créés en prod par David (ids dans les fichiers) ; migration de rangement
+  écrite · **Prochaine action** : PR de rangement verte → merge → `db:migrate` par David ; relecture dans
+  `/dev/modeles` · **En attente de David** : `update-published-questions --lot ratios-erreurs-4 --publier` (depuis le
+  dépôt principal) ; `db:migrate` après le merge · **Pièges** : `{{eval}}`
+  sans espace des milliers · **Worktree / branche** : `ubumaths-wt-series-4e-ratios-rangement`,
+  `feat/series-4e-ratios-rangement`.
 
 ---
 
@@ -156,3 +158,17 @@ David) :
 - 2026-12-21 : composition validée par David (« oui »), recommandations comprises (**1.** deux parties ; **2.**
   Préparation de 5e et 6e, `ae994710` en Problèmes, `niveauxAcceptes: ["5"]` ; **3.** erreurs prévues des cinq publiés
   de 4e repris, dans le même lot). Phase 0 du lot proposée.
+- 2026-12-21 : phase 0 validée par David (« oui »). Worktree `series-4e-ratios`. Générateurs `questions/series-4e-ratios.py`
+  (19 modèles, erreurs vérifiées sur tous les tirages) et `questions/series-4e-ratios-erreurs.py` (5 publiés ; seuls
+  `expectedErrors` et specs ajoutées changent, contrôlé par script). Écarts de tirage à la phase 0, sans changer les
+  erreurs : A3 v1 écarte les tirages où deux erreurs tombent sur le même nombre ; A5 v1 prend b − a ≥ 3 (au lieu de 2,
+  l'écart doublé égalait l'écart multiplié) ; P1 v0 parle de villages (populations < 1 000, sans espace des milliers
+  sinon) ; P5 v1 prime < 1 000. Erreurs gardées par `{{if}}` (repli sur une autre vraie erreur) : `342cff76` v1
+  (k = 2, c = k), `21c79ea0` v0 (q = p·k²) et v1, `0c5f6039` v1 (N ÷ 3 non décimal ou égal à une part) et v2.
+  `1dd4d0ea` garde sans erreur ses variations 2, 5 et 6 (écartées des séries). Specs : 19/19 modèles verts, 5/5 publiés
+  verts. Simulations : `create-questions` 19 à créer, 0 refus ; `update-published-questions --lot ratios-erreurs-4`
+  5 cibles. Essai local : aperçus (choix tirés, ranger, tableau, 2 et 3 cases, carte) sans erreur de console.
+- 2026-12-21 : PR #4422 mergée (conflit de la liste des lots résolu en gardant `equations-erreurs-5`). Worktree
+  `series-4e-ratios-rangement` ouvert ; simulation `create-questions` : 19 à créer.
+- 2026-12-21 : 19 brouillons créés en prod par David. Migration `20261221215958_questions_4_series_ratios_rangement_tags`
+  (19 rangés), test d'intégration `migrations-rangement-tags` vert.

@@ -7,18 +7,20 @@
  * place du parent tant que la demande était en attente. Le carnet et les invitations ne gardent
  * que l'empreinte (SHA-256) de leur lien ; l'accord des parents fait désormais pareil.
  *
- * Ce que le fichier prouve (ROUGE avant la migration `consentement_jeton_empreinte`) :
- *   1. une demande créée comme avant (sans empreinte) reçoit l'empreinte de son code : les
- *      liens déjà envoyés, et ceux de l'ancien code pendant la mise en prod, marchent encore ;
+ * Ce que le fichier prouve (PR 1, migration `consentement_jeton_empreinte` ; PR 2, migration
+ * `consentement_jeton_retrait_clair`, qui retire le code en clair et réserve la création au
+ * serveur, T53) :
+ *   1. le code en clair n'est plus gardé du tout : la colonne n'existe plus, et une demande
+ *      sans empreinte est refusée ;
  *   2. une demande créée avec la seule empreinte (ce que fait le serveur) s'ouvre et
  *      s'accorde par son lien ;
- *   3. le code gardé en clair n'ouvre plus rien quand l'empreinte est celle d'un autre code ;
- *   4. le serveur change l'empreinte au renvoi du lien : l'ancien lien est refusé, le
+ *   3. le serveur change l'empreinte au renvoi du lien : l'ancien lien est refusé, le
  *      nouveau accorde ;
- *   5. le prof, lui, ne la change pas (garde Q76 : un lien reçu pour un élève ne se
+ *   4. le prof, lui, ne la change pas (garde Q76 : un lien reçu pour un élève ne se
  *      déplace pas sur la demande d'un autre) ;
- *   6. l'ancien code du serveur, client du prof, crée encore une demande sans empreinte ;
- *   7. une empreinte mal formée est refusée.
+ *   5. ni le prof ni l'admin ne créent de demande par l'API (T53) : celui qui crée la
+ *      demande choisit l'empreinte, donc connaîtrait le lien qui l'accorde ;
+ *   6. une empreinte mal formée est refusée.
  *
  * @vitest-environment node
  */
@@ -92,6 +94,7 @@ async function accorder(token: string): Promise<{ success: boolean; error?: stri
 describe('accord des parents : lien gardé en empreinte (T52)', () => {
 	let studentId: string;
 	let prof: SupabaseClient<Database>;
+	let admin: SupabaseClient<Database>;
 
 	beforeAll(async () => {
 		await cleanupAllTestData();
@@ -104,6 +107,8 @@ describe('accord des parents : lien gardé en empreinte (T52)', () => {
 			.insert({ class_id: klass.id, student_id: studentId, status: 'active' });
 		expect(error, 'le décor n’a pas pu être posé').toBeNull();
 		prof = await clientFor(teacher.email);
+		const administrateur = await TestData.profile().withRole('admin').create();
+		admin = await clientFor(administrateur.email);
 	});
 
 	afterAll(async () => {
@@ -111,22 +116,24 @@ describe('accord des parents : lien gardé en empreinte (T52)', () => {
 		await cleanupAllTestData();
 	});
 
-	it('une demande créée sans empreinte reçoit celle de son code, et son lien accorde', async () => {
-		// Insertion de l'ancien code : sans empreinte (les types d'aujourd'hui l'exigent, d'où le SQL).
+	it('le code du lien n’est plus gardé en clair : la colonne n’existe plus', async () => {
 		const pg = await getPostgresClient();
-		const { rows } = await pg.query<{
-			id: string;
-			consent_token: string;
-			consent_token_hash: string;
-		}>(
-			`insert into public.parental_consents (student_id, parent_email)
-			 values ($1, $2) returning id, consent_token, consent_token_hash`,
-			[studentId, PARENT_EMAIL]
+		const { rows } = await pg.query<{ column_name: string }>(
+			`select column_name from information_schema.columns
+			 where table_schema = 'public' and table_name = 'parental_consents'
+			   and column_name like 'consent_token%'`
 		);
-		const [ligne] = rows;
-		expect(ligne.consent_token_hash).toBe(empreinte(ligne.consent_token));
-		expect(await accorder(ligne.consent_token)).toMatchObject({ success: true });
-		await service.from('parental_consents').delete().eq('id', ligne.id);
+		expect(rows.map((r) => r.column_name)).toEqual(['consent_token_hash']);
+	});
+
+	it('une demande sans empreinte est refusée (plus de calcul depuis un code en clair)', async () => {
+		type Insert = Database['public']['Tables']['parental_consents']['Insert'];
+		const sansEmpreinte = {
+			student_id: studentId,
+			parent_email: PARENT_EMAIL
+		} as unknown as Insert;
+		const { error } = await service.from('parental_consents').insert(sansEmpreinte);
+		expect(error?.code).toBe('23502');
 	});
 
 	it('une demande créée avec la seule empreinte s’ouvre et s’accorde par son lien', async () => {
@@ -146,34 +153,11 @@ describe('accord des parents : lien gardé en empreinte (T52)', () => {
 		await service.from('parental_consents').delete().eq('id', data!.id);
 	});
 
-	it('le code gardé en clair n’ouvre plus rien', async () => {
-		const token = randomUUID();
-		const { data, error } = await service
-			.from('parental_consents')
-			.insert({
-				student_id: studentId,
-				parent_email: PARENT_EMAIL,
-				consent_token_hash: empreinte(token)
-			})
-			.select('id, consent_token')
-			.single();
-		expect(error).toBeNull();
-		expect(data!.consent_token).not.toBe(token);
-		expect(await ouvrir(data!.consent_token)).toMatchObject({
-			success: false,
-			error: 'TOKEN_NOT_FOUND'
-		});
-		expect(await accorder(data!.consent_token)).toMatchObject({
-			success: false,
-			error: 'TOKEN_NOT_FOUND'
-		});
-		await service.from('parental_consents').delete().eq('id', data!.id);
-	});
-
 	it('renvoi du lien par le serveur : l’ancien lien est refusé, le nouveau accorde', async () => {
 		const ancien = randomUUID();
 		const nouveau = randomUUID();
-		const { data: demande, error } = await prof
+		// Demande créée par le serveur (client service, T53).
+		const { data: demande, error } = await service
 			.from('parental_consents')
 			.insert({
 				student_id: studentId,
@@ -200,7 +184,7 @@ describe('accord des parents : lien gardé en empreinte (T52)', () => {
 
 	it('le prof ne change pas l’empreinte d’une demande (lien déplacé d’un élève à un autre)', async () => {
 		const lien = randomUUID();
-		const { data: demande, error } = await prof
+		const { data: demande, error } = await service
 			.from('parental_consents')
 			.insert({
 				student_id: studentId,
@@ -221,24 +205,23 @@ describe('accord des parents : lien gardé en empreinte (T52)', () => {
 		await service.from('parental_consents').delete().eq('id', demande!.id);
 	});
 
-	it('l’ancien code du serveur (client du prof, sans empreinte) crée encore une demande', async () => {
-		// Entre le db:migrate et le deploy:prod : insertion sans empreinte, que les types
-		// d'aujourd'hui refusent, d'où la conversion.
-		type Insert = Database['public']['Tables']['parental_consents']['Insert'];
-		const ancienneInsertion = {
-			student_id: studentId,
-			parent_email: PARENT_EMAIL,
-			status: 'pending',
-			email_count: 0
-		} as unknown as Insert;
-		const { data, error } = await prof
+	it.each([
+		['le prof', () => prof],
+		['l’admin', () => admin]
+	])('%s ne crée pas de demande par l’API, même en attente (T53)', async (_qui, client) => {
+		const lien = randomUUID();
+		const { data, error } = await client()
 			.from('parental_consents')
-			.insert(ancienneInsertion)
-			.select('id, consent_token, consent_token_hash')
-			.single();
-		expect(error).toBeNull();
-		expect(data?.consent_token_hash).toBe(empreinte(data!.consent_token));
-		await service.from('parental_consents').delete().eq('id', data!.id);
+			.insert({
+				student_id: studentId,
+				parent_email: PARENT_EMAIL,
+				status: 'pending',
+				consent_token_hash: empreinte(lien)
+			})
+			.select('id');
+		expect(error?.code).toBe('42501');
+		expect(data).toBeNull();
+		expect(await accorder(lien)).toMatchObject({ success: false, error: 'TOKEN_NOT_FOUND' });
 	});
 
 	it('une empreinte mal formée est refusée', async () => {

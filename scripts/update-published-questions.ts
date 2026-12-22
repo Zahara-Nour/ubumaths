@@ -55,7 +55,7 @@
  *          programmes-erreurs-4, proportionnalite-erreurs-5, parallelogrammes-erreurs-5,
  *          pythagore-erreurs-4, calcul-litteral-erreurs-4, puissances-erreurs-5,
  *          calcul-litteral-erreurs-5, statistiques-erreurs-4, statistiques-erreurs-5,
- *          equations-erreurs-4, milieux-erreurs-4
+ *          equations-erreurs-4, milieux-erreurs-4, equations-erreurs-5, ratios-erreurs-4
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1440,10 +1440,31 @@ const EQUATIONS_ERREURS_4: readonly string[] = [
 
 /** Chantier `series-4e-milieux` : erreurs prévues ajoutées aux modèles publiés de 4e repris dans les séries du
  *  chapitre « Démontrer avec les milieux : droite des milieux et cercle circonscrit » ; rien d'autre ne change */
+/** Chantier `series-5e-equations` : erreurs prévues ajoutées aux modèles publiés de 5e repris dans les séries du
+ *  chapitre « Trouver le nombre inconnu : les équations » ; rien d'autre ne change */
+const EQUATIONS_ERREURS_5: readonly string[] = [
+	'2c695c23-74d0-44e4-998c-a048ad7d231b', // 5 « Soustraction x − a = b »
+	'60274461-d74e-4f9d-bde0-64059d17d7c7', // 5 « Soustraction x − a = b » (b négatif)
+	'91d67722-87da-4afd-a5e8-bda65c28ed84', // 5 « Addition » (fractions)
+	'8ad66c77-ecb1-44bb-86f6-321248445615', // 5 « Soustraction » (fractions)
+	'1a6ff542-94c6-4f90-a4cc-e67f9af3cc59', // 5 « Division x ÷ a = b »
+	'59ac62a2-3539-44f4-af7f-7c03cb4617f0' // 5 « Compléter une multiplication à trou »
+];
+
 const MILIEUX_ERREURS_4: readonly string[] = [
 	'75713f0c-f3d9-4c89-af22-9d6f3a4f5ee0', // 4 « Triangle inscrit dans un demi-cercle »
 	'bdcc75c5-697a-44ae-824a-41ed7dd8ba81', // 4 « Droite des milieux »
 	'f7d802ae-0dfa-4bd9-ad31-44bfd9f68254' // 4 « Centre du cercle circonscrit »
+];
+
+/** Chantier `series-4e-ratios` : erreurs prévues ajoutées aux modèles publiés de 4e repris dans les séries du
+ *  chapitre « Comparer par un rapport : ratios et grandeurs quotients » ; rien d'autre ne change */
+const RATIOS_ERREURS_4: readonly string[] = [
+	'6b44d220-2485-4d2c-aa35-70e74abec66e', // 4 « Calculer une vitesse moyenne »
+	'1dd4d0ea-26d6-40a8-b804-e4dbf412c710', // 4 « Convertir des vitesses »
+	'342cff76-193d-4610-be08-e99faca5e9e3', // 4 « Comparer avec un rapport »
+	'21c79ea0-cb67-445b-b515-a698de63425e', // 4 « Égalités de rapports »
+	'0c5f6039-2a38-4418-b08b-3c890a784f90' // 4 « Partage proportionnel »
 ];
 
 /** Chantier `series-1gen-independance` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
@@ -1915,6 +1936,14 @@ const LOTS: Record<string, Lot> = {
 	'milieux-erreurs-4': {
 		dossier: 'scripts/questions/4e-series-milieux-erreurs',
 		cibles: MILIEUX_ERREURS_4
+	},
+	'ratios-erreurs-4': {
+		dossier: 'scripts/questions/4e-series-ratios-erreurs',
+		cibles: RATIOS_ERREURS_4
+	},
+	'equations-erreurs-5': {
+		dossier: 'scripts/questions/5e-series-equations-erreurs',
+		cibles: EQUATIONS_ERREURS_5
 	},
 	'ecarts-modeles-contenu': {
 		dossier: 'scripts/questions/ecarts-modeles-contenu',

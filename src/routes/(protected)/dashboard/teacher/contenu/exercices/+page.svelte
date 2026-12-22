@@ -28,6 +28,7 @@
 	import type { PageData } from './$types';
 	import type { GradeCode } from '#lib/types/grades.ts';
 	import { formatGradeShort, getMinGradeOrder } from '#lib/utils/grades.ts';
+	import { displayedGrades } from '#lib/exercises/level.ts';
 
 	let { data }: { data: PageData } = $props();
 
@@ -200,8 +201,8 @@
 	 */
 	function sortByGradeLevels(exerciseList: typeof exercises): typeof exercises {
 		return [...exerciseList].sort((a, b) => {
-			const orderA = getMinGradeOrder(a.grades as GradeCode[] | null);
-			const orderB = getMinGradeOrder(b.grades as GradeCode[] | null);
+			const orderA = getMinGradeOrder(displayedGrades(a.level, a.grades));
+			const orderB = getMinGradeOrder(displayedGrades(b.level, b.grades));
 			return sortOrder === 'asc' ? orderA - orderB : orderB - orderA;
 		});
 	}
@@ -475,6 +476,7 @@
 						</Table.Row>
 					{:else}
 						{#each exercises as exercise (exercise.id)}
+							{@const shownGrades = displayedGrades(exercise.level, exercise.grades)}
 							<Table.Row>
 								<Table.Cell>
 									<MyCheckbox
@@ -517,15 +519,13 @@
 								</Table.Cell>
 								<Table.Cell>
 									<div class="flex flex-wrap gap-1">
-										{#if exercise.grades && exercise.grades.length > 0}
-											{#each exercise.grades.slice(0, 3) as grade (grade)}
-												<Badge variant="secondary" class="text-xs"
-													>{formatGradeShort(grade as GradeCode)}</Badge
-												>
+										{#if shownGrades.length > 0}
+											{#each shownGrades.slice(0, 3) as grade (grade)}
+												<Badge variant="secondary" class="text-xs">{formatGradeShort(grade)}</Badge>
 											{/each}
-											{#if exercise.grades.length > 3}
+											{#if shownGrades.length > 3}
 												<Badge variant="secondary" class="text-xs">
-													+{exercise.grades.length - 3}
+													+{shownGrades.length - 3}
 												</Badge>
 											{/if}
 										{:else}
