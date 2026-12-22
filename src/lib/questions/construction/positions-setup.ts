@@ -13,6 +13,8 @@ import { isCircle, isPointElement, type GeoElement } from '#lib/geometry-core/ty
 import { geoToNumber } from '#lib/geometry-core/compute/to-number.ts';
 import { circleToSVG } from '#lib/geometry-core/rendering/svg-primitives.ts';
 import { createTransformer } from '#lib/geometry-core/viewport/viewport.ts';
+import type { DrawnObject } from './answer';
+import type { ResolvedEpure } from './epure';
 import type { Trait } from './instruments';
 import { ConstructionAuthorError, type Position } from './judge';
 import { registerConstructionPositions, type ConstructionGeometry } from './positions';
@@ -23,7 +25,8 @@ import type { FigureHeader } from '#lib/ubumark/types/figure.ts';
 import {
 	centeredCircleOf,
 	regionCircles,
-	type ConstructionCheck
+	type ConstructionCheck,
+	type EpureSpec
 } from '#lib/ubumark/types/construction.ts';
 
 /** Position de chaque point NOMMÉ d'une scène (le nom affiché : A, B…) */
@@ -249,6 +252,52 @@ function expectedLine(scene: FigureScene): SimpleCorrectionLine | null {
 	return { a, b };
 }
 
+/**
+ * La solution d'une épure (`tracer: …`), calculée dans une figure à part : chaque trait
+ * comme l'élève le tracerait, par les points nommés qui le portent
+ */
+export function resolveEpure(figureSource: string, { budget, steps }: EpureSpec): ResolvedEpure {
+	const script = steps.map((s) => `${s.name} = ${s.expression}`);
+	const node = parseFigureContent([figureSource, ...script].join('\n'));
+	const { scene, errors } = buildFigureScene(node);
+	// Les lignes `tracer:` sont calculées après la figure : une erreur dit la ligne de l'auteur
+	const figureLines = figureSource.split('\n').length;
+	const messages = [...node.errors, ...errors].map((e) =>
+		e.message.replace(/^Ligne (\d+)/, (text, line: string) => {
+			const step = steps[Number(line) - figureLines - 1];
+			return step ? `Ligne ${step.line}` : text;
+		})
+	);
+	const positions = scene ? allNamedPointPositions(scene) : new Map<string, Position>();
+	let missing: string | null = null;
+	const at = (name: string): Position => {
+		const position = positions.get(name);
+		if (!position) missing ??= name;
+		return position ?? { x: 0, y: 0 };
+	};
+	const crossings = steps.flatMap((s) => (s.trace ? [] : [{ name: s.name, at: at(s.name) }]));
+	const solution = steps.flatMap(({ trace }): DrawnObject[] => {
+		if (!trace) return [];
+		if (trace.kind === 'cercle') {
+			const [c, p] = [at(trace.center), at(trace.through)];
+			return [{ kind: 'cercle', cx: c.x, cy: c.y, x: p.x, y: p.y }];
+		}
+		if (trace.kind === 'report') {
+			const [c, a, b] = [at(trace.center), at(trace.from), at(trace.to)];
+			return [{ kind: 'report', cx: c.x, cy: c.y, ax: a.x, ay: a.y, bx: b.x, by: b.y }];
+		}
+		const [p, q] = trace.points.map(at);
+		return [{ kind: trace.kind, x1: p.x, y1: p.y, x2: q.x, y2: q.y }];
+	});
+	const error =
+		messages.length > 0
+			? `la solution ne se calcule pas (${messages.join(' ; ')})`
+			: missing
+				? `le point ${missing} n’existe pas`
+				: null;
+	return { budget, solution: error ? [] : solution, crossings, error };
+}
+
 function resolveGeometry(source: string): ConstructionGeometry {
 	const { figureSource, spec } = readConstructionHeader(source);
 	const node = parseFigureContent(figureSource);
@@ -260,7 +309,11 @@ function resolveGeometry(source: string): ConstructionGeometry {
 	}
 	return {
 		points: allNamedPointPositions(scene),
-		shapes: { ...figureShapes(scene, node.header), tools: spec.tools },
+		shapes: {
+			...figureShapes(scene, node.header),
+			tools: spec.tools,
+			...(spec.epure && { epure: resolveEpure(figureSource, spec.epure) })
+		},
 		expected: expectedPoints(figureSource, spec.checks)
 	};
 }

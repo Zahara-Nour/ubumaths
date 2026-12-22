@@ -274,3 +274,60 @@ describe('défis écartés du tirage', () => {
 		expect(challengeKindsOf(QUESTION)).toEqual([]);
 	});
 });
+
+describe('épures écartées du tirage (chantier `epures-achras`, réponse Q2 de David)', () => {
+	const figure = (id: string, titre: string, lignes: string[]) =>
+		({
+			id,
+			title: titre,
+			status: 'published',
+			grades: ['6'],
+			level: 1,
+			variations: [
+				{
+					statement: templateMarkdown(
+						[
+							'Trace la médiatrice.',
+							'',
+							'```figure-a-completer',
+							'fenetre: 0 ; 10 ; 0 ; 8',
+							'verifier: droite m = mediatrice(A, B)',
+							...lignes,
+							'---',
+							'A = point(3, 3)',
+							'B = point(7, 4)',
+							'```'
+						].join('\n')
+					)
+				}
+			]
+		}) as QuestionTemplate;
+	const EPURE = figure('00000000-0000-4000-8000-00000000000e', 'E', [
+		'gestes: 3',
+		'tracer: c1 = cercle(A, passant=B)',
+		'tracer: c2 = cercle(B, passant=A)',
+		'tracer: P = intersection(c1, c2, 1)',
+		'tracer: Q = intersection(c1, c2, 2)',
+		'tracer: m = droite(P, Q)'
+	]);
+	const ORDINAIRE = figure('00000000-0000-4000-8000-00000000000f', 'F', []);
+	const bornes = { min: 2, max: 2, maxRounds: 2, logLabel: '[test]' };
+
+	it('l’épure est écartée, la figure sans budget reste', () => {
+		const tirage = drawGameQuestions(
+			[ligne(EPURE), ligne(ORDINAIRE)],
+			[EPURE, ORDINAIRE],
+			cryptoRandomInt,
+			bornes
+		);
+		expect(tirage.questions.length).toBeGreaterThan(0);
+		expect(tirage.questions.every((q) => q.templateId === ORDINAIRE.id)).toBe(true);
+		expect(tirage.skippedChallenges).toEqual(['epure']);
+	});
+
+	it('une série d’épures seules dit pourquoi', () => {
+		const tirage = drawGameQuestions([ligne(EPURE)], [EPURE], cryptoRandomInt, bornes);
+		expect(tirage.questions).toEqual([]);
+		expect(noQuestionMessage(tirage)).toContain('que des défis (épure)');
+	});
+});

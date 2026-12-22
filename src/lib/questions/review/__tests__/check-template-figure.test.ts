@@ -445,3 +445,36 @@ describe('checkTemplate — région à colorier (outil n° 82)', () => {
 		expect(report.passed).toBe(false);
 	});
 });
+
+describe('checkTemplate — épure (gestes: et solution de l’auteur)', () => {
+	const epure = (yb: string) =>
+		withFigure(figureTemplate(yb, { verifier: 'droite m = mediatrice(A, B)' }), [
+			['fenetre: 0 ; 10 ; 0 ; 6', 'fenetre: -3 ; 14 ; -8 ; 12'],
+			[
+				'outils: droite',
+				[
+					'gestes: 3',
+					'tracer: c1 = cercle(A, passant=B)',
+					'tracer: c2 = cercle(B, passant=A)',
+					'tracer: P = intersection(c1, c2, 1)',
+					'tracer: Q = intersection(c1, c2, 2)',
+					'tracer: m = droite(P, Q)'
+				].join('\n')
+			]
+		]);
+
+	it('solution juste à chaque tirage : importable', () => {
+		const report = checkTemplate(epure('n'), { instances: 10 });
+		expect(report.generation.failures).toEqual([]);
+		expect(report.figures).toEqual({ checked: 10, failures: [] });
+	});
+
+	it('solution infaisable à certains tirages seulement : NON importable', () => {
+		// n = 4 : B = (8, 10), un croisement sort de la fenêtre
+		const report = checkTemplate(epure('eval:3*n-2'), { instances: 20 });
+		expect(report.figures.failures.length).toBeGreaterThan(0);
+		expect(report.figures.failures.length).toBeLessThan(20);
+		expect(report.figures.failures[0].errors[0]).toContain('fenêtre');
+		expect(report.passed).toBe(false);
+	});
+});

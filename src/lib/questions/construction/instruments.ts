@@ -444,7 +444,8 @@ function isSupported(
 	isBuilt: (p: Position) => boolean,
 	traits: readonly Trait[],
 	marks: readonly DrawnRepere[],
-	eyeballed: readonly EyeballedArc[] = []
+	eyeballed: readonly EyeballedArc[] = [],
+	noSquare = false
 ): boolean {
 	if (
 		object.kind === 'point' ||
@@ -495,7 +496,7 @@ function isSupported(
 	const start = isBuilt(p);
 	if (start && isBuilt(q)) return true;
 	if (isAngleSide(p, q, isBuilt, traits, marks)) return true;
-	if (object.kind !== 'droite') return false;
+	if (object.kind !== 'droite' || noSquare) return false;
 	const eps = EPSILON * scaleOf(p, q);
 	return traits.some((t) => {
 		if (!isStraight(t) || (!start && !isOnSomeTrait(p, [t]))) return false;
@@ -609,6 +610,11 @@ export interface ConstructionOptions {
 	 * (`graduationPoints`). Absente : les graduations ne construisent rien.
 	 */
 	rulerLength?: number;
+	/**
+	 * Épure (règle et compas seuls) : une droite posée comme à l'équerre
+	 * (`perpendicularThrough`) n'est pas construite
+	 */
+	noSquare?: boolean;
 }
 
 export function constructionOf(
@@ -636,7 +642,8 @@ export function constructionOf(
 		objects.forEach((object, index) => {
 			if (built.has(index)) return;
 			const trait = traitOf(object);
-			if (!trait || !isSupported(object, isBuilt, traits, marks, eyeballed)) return;
+			if (!trait || !isSupported(object, isBuilt, traits, marks, eyeballed, options.noSquare))
+				return;
 			built.add(index);
 			traits.push(trait);
 			crossings = intersectionsOf(traits);

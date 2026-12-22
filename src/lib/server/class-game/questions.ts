@@ -64,11 +64,14 @@ export interface DrawnGameQuestion {
 	instance: QuestionInstance;
 }
 
+/** Un défi écarté du tirage : un bloc de défi, ou une épure (figure à budget de gestes) */
+type ChallengeKind = BuildKind | 'epure';
+
 /** Questions de la partie, et ce qui a été écarté (pour dire au prof pourquoi rien ne part) */
 export interface GameDraw {
 	questions: DrawnGameQuestion[];
 	/** Blocs de défi des questions écartées */
-	skippedChallenges: BuildKind[];
+	skippedChallenges: ChallengeKind[];
 	/**
 	 * Une question écartée pour une autre raison : carte de cours, case Python, modèle absent,
 	 * génération en échec, geste qui livrerait la réponse
@@ -171,11 +174,15 @@ function shuffled<T>(values: readonly T[], randomInt: (max: number) => number): 
 	return result;
 }
 
-/** Blocs de défi dont la question a une case (`CHALLENGE_KINDS`), sans doublon */
-export function challengeKindsOf(instance: QuestionInstance): BuildKind[] {
-	const kinds = new Set<BuildKind>();
+/**
+ * Défis dont la question a une case, sans doublon : blocs de `CHALLENGE_KINDS`, et épures
+ * (une figure à compléter à budget ; sans budget, elle reste dans les jeux)
+ */
+export function challengeKindsOf(instance: QuestionInstance): ChallengeKind[] {
+	const kinds = new Set<ChallengeKind>();
 	for (const blank of instance.blanks ?? []) {
 		if (blank.construire && CHALLENGE_KINDS.has(blank.construire)) kinds.add(blank.construire);
+		if (blank.construction?.epure) kinds.add('epure');
 	}
 	return [...kinds];
 }
@@ -186,7 +193,9 @@ export function challengeKindsOf(instance: QuestionInstance): BuildKind[] {
  */
 export function noQuestionMessage(draw: Omit<GameDraw, 'questions'>): string {
 	if (draw.skippedChallenges.length === 0 || draw.skippedOthers) return NO_QUESTION;
-	const names = draw.skippedChallenges.map(buildKindName).join(', ');
+	const names = draw.skippedChallenges
+		.map((kind) => (kind === 'epure' ? 'épure' : buildKindName(kind)))
+		.join(', ');
 	return `Cette série n'a que des défis (${names}), trop longs pour un jeu de classe : choisis une autre série`;
 }
 
@@ -206,7 +215,7 @@ export function drawGameQuestions(
 	bounds: { min: number; max: number; maxRounds: number; logLabel: string }
 ): GameDraw {
 	const questions: DrawnGameQuestion[] = [];
-	const skipped = new Set<BuildKind>();
+	const skipped = new Set<ChallengeKind>();
 	let skippedOthers = false;
 	// Questions d'un tour complet : un tour plus court a perdu des lignes en amont (carte de
 	// cours, case Python, modèle absent, génération en échec)

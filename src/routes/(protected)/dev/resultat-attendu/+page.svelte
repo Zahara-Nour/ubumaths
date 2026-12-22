@@ -80,6 +80,52 @@
 			].join('\n')
 		},
 		{
+			title: 'Épure : parallèle au compas',
+			statement: [
+				'Trace la parallèle à (KL) passant par A.',
+				'',
+				'```figure-a-completer',
+				'fenetre: 0 ; 10 ; 0 ; 8',
+				'verifier: droite q = parallele(A, d)',
+				'gestes: 3',
+				'tracer: c = cercle(A, rayon=distance(K, L))',
+				'tracer: k = cercle(L, rayon=distance(K, A))',
+				'tracer: P = intersection(c, k, 1)',
+				'tracer: q = droite(A, P)',
+				'---',
+				'K = point(2, 2)',
+				'L = point(6, 3)',
+				'd = droite(K, L)',
+				'A = point(3, 5)',
+				'```'
+			].join('\n')
+		},
+		{
+			title: 'Épure : bissectrice',
+			statement: [
+				'Trace la bissectrice de l’angle AOB.',
+				'',
+				'```figure-a-completer',
+				'fenetre: 0 ; 10 ; 0 ; 8',
+				'verifier: droite d = bissectrice(A, O, B)',
+				'gestes: 4',
+				'tracer: c = cercle(O, passant=A)',
+				'tracer: P = intersection(c, v, 2)',
+				'tracer: k = cercle(A, passant=O)',
+				'tracer: m = cercle(P, passant=O)',
+				'tracer: Q = intersection(k, m, 1)',
+				'tracer: R = intersection(k, m, 2)',
+				'tracer: d = droite(Q, R)',
+				'---',
+				'O = point(1, 1)',
+				'A = point(6, 1)',
+				'B = point(4, 7)',
+				'u = demidroite(O, A)',
+				'v = demidroite(O, B)',
+				'```'
+			].join('\n')
+		},
+		{
 			title: 'Monnaie à construire',
 			statement: 'Paie le ballon à 35 €.\n\n```monnaie\nconstruire: 35\n```'
 		},

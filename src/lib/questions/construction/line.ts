@@ -390,7 +390,7 @@ function throughLineSupportError(
 	}
 	if (shapes.grid) return null;
 	if (!guide || !guide.visible) {
-		return `${line} n’est pas tracée (l’élève ne peut pas y poser l’équerre)`;
+		return `${line} n’est pas tracée (l’élève ne peut pas s’en servir)`;
 	}
 	if (!shapes.visiblePoints.has(point)) {
 		return `${point} n’est pas visible (l’élève ne peut pas y glisser l’équerre)`;
@@ -573,6 +573,7 @@ export function judgeLines(
 		shapes && !shapes.grid
 			? constructionOf(objects, basePointsOf(points, shapes.segments), figureTraits, {
 					arcsOnSides: withBissectrice,
+					noSquare: shapes.epure !== undefined,
 					...(withRuler && { rulerLength: rulerLengthOf(shapes.window) })
 				})
 			: null;

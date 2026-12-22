@@ -1529,7 +1529,9 @@ function constructionBlankResult(
 		construction.source
 	);
 	if (status === 'empty') return { isCorrect: false, status: 'empty' };
-	if (status === 'correct') return { isCorrect: true, status: 'correct' };
+	// Épure juste mais trop longue : juste, avec son message
+	if (status === 'correct')
+		return { isCorrect: true, status: 'correct', ...(feedback && { feedback }) };
 	return feedback ? { isCorrect: false, feedback } : { isCorrect: false };
 }
 
@@ -2521,6 +2523,10 @@ function aggregateOrderedBlanks(
 		}
 	} else if (worstStatus === 'unoptimal_form') {
 		result.feedback = allViolations[0]?.feedback ?? results[partialChoice]?.feedback;
+	} else {
+		// Épure juste mais trop longue (chantier `epures-achras`) : « on peut en 4 »
+		const epureFeedback = results.find((r, i) => cases[i]?.construction && r.feedback)?.feedback;
+		if (epureFeedback) result.feedback = epureFeedback;
 	}
 
 	return result;

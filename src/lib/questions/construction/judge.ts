@@ -37,7 +37,8 @@ import {
 	serializeConstructionAnswer,
 	splitMeasuredAnswer,
 	splitMeasuredAnswers,
-	type DrawnLine
+	type DrawnLine,
+	type DrawnObject
 } from './answer';
 import {
 	PointAuthorError,
@@ -93,6 +94,13 @@ import {
 	assertSegmentLength,
 	judgeSegmentLength
 } from './segment-length';
+import {
+	EpureAuthorError,
+	assertEpure,
+	countGestures,
+	startingPoints,
+	tooManyGesturesFeedback
+} from './epure';
 import { SegmentSumAuthorError, assertSegmentSum, judgeSegmentSum } from './segment-sum';
 
 export {
@@ -114,6 +122,7 @@ export interface Position {
 
 export interface ConstructionVerdict {
 	status: 'correct' | 'incorrect' | 'empty';
+	/** Pourquoi c'est faux ; ou, sur une épure juste, qu'on peut faire plus court */
 	feedback?: string;
 }
 
@@ -231,7 +240,8 @@ export function asAuthorError(error: unknown): unknown {
 		error instanceof SegmentLengthAuthorError ||
 		error instanceof SegmentSumAuthorError ||
 		error instanceof SegmentMeasureAuthorError ||
-		error instanceof TriangleMeasureAuthorError
+		error instanceof TriangleMeasureAuthorError ||
+		error instanceof EpureAuthorError
 	) {
 		return new ConstructionAuthorError(error.message);
 	}
@@ -290,6 +300,35 @@ export function assertConstructionChecks(
 	expected?: ExpectedPoints,
 	source?: string
 ): void {
+	// Épure (chantier `epures-achras`) : la vérification est faisable, puis la solution de
+	// l'auteur passe au juge de l'élève
+	if (shapes?.epure) {
+		const { epure, ...plain } = shapes;
+		assertConstructionChecks(checks, points, plain, expected, source);
+		try {
+			assertEpure(epure, shapes.window);
+		} catch (error) {
+			throw asAuthorError(error);
+		}
+		const answer = serializeConstructionAnswer([
+			...epure.solution,
+			...solutionMarks(checks, expected)
+		]);
+		const { status, feedback } = judgeConstruction(
+			checks,
+			points,
+			answer,
+			shapes,
+			expected,
+			source
+		);
+		if (status !== 'correct') {
+			throw new ConstructionAuthorError(
+				`tracer: la solution n’est pas juste${feedback ? ` (${feedback})` : ''}`
+			);
+		}
+		return;
+	}
 	// Outil 111 : papier triangulaire ou hexagonal, seulement des points et des symétriques
 	assertLatticePaper(checks, shapes);
 	// Figure composée (outil n° 45) : chaque étape sur sa figure, points construits compris
@@ -495,6 +534,41 @@ export function assertConstructionChecks(
  * attendus (`expected`).
  */
 export function judgeConstruction(
+	checks: readonly ConstructionCheck[],
+	points: ReadonlyMap<string, Position>,
+	answer: string,
+	shapes?: FigureShapes,
+	expected?: ExpectedPoints,
+	source?: string
+): ConstructionVerdict {
+	const epure = shapes?.epure;
+	if (!epure) return judgeFigure(checks, points, answer, shapes, expected, source);
+	// Épure : seuls les points visibles sont un départ (D3) ; juste mais trop longue, un message
+	const starts = startingPoints(points, shapes.visiblePoints);
+	const verdict = judgeFigure(checks, starts, answer, shapes, expected, source);
+	if (verdict.status !== 'correct') return verdict;
+	const count = countGestures(parseConstructionAnswer(answer) ?? []);
+	return count > epure.budget
+		? { status: 'correct', feedback: tooManyGesturesFeedback(count, epure.budget) }
+		: verdict;
+}
+
+/**
+ * Les points à placer d'une épure (`point M = milieu(A, B)`), posés après les traits de
+ * l'auteur : le juge vérifie qu'ils sont à un croisement construit
+ */
+function solutionMarks(
+	checks: readonly ConstructionCheck[],
+	expected: ExpectedPoints | undefined
+): DrawnObject[] {
+	return checks.flatMap((check): DrawnObject[] => {
+		const at = check.kind === 'point' ? expected?.positions.get(check.name) : undefined;
+		return at ? [{ kind: 'point', x: at.x, y: at.y }] : [];
+	});
+}
+
+/** `judgeConstruction`, sans le compte des gestes d'une épure */
+function judgeFigure(
 	allChecks: readonly ConstructionCheck[],
 	points: ReadonlyMap<string, Position>,
 	answer: string,

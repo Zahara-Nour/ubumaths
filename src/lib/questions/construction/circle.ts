@@ -436,7 +436,8 @@ export function judgeCircles(
 	const construction = constructionOf(
 		objects,
 		basePointsOf(points, shapes?.segments ?? []),
-		shapes?.traits ?? []
+		shapes?.traits ?? [],
+		{ noSquare: shapes?.epure !== undefined }
 	);
 	// Compas ou Report (lot 9, revue) : un report juste est un cercle juste
 	const circles = objects.map(circleOf);

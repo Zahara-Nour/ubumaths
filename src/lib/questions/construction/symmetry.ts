@@ -47,6 +47,7 @@ import {
 	paperName
 } from '#lib/ubumark/utils/figure-lattice.ts';
 import type { DrawnCircle, DrawnLine, DrawnObject, DrawnRay } from './answer';
+import type { ResolvedEpure } from './epure';
 import { isInFrame, lineCrossesFrame, type Trait } from './instruments';
 import type { ConstructionVerdict, Position } from './judge';
 import {
@@ -155,6 +156,8 @@ export interface FigureShapes {
 	 * graduée marque le milieu seulement si elle y est) ; absente : inconnue
 	 */
 	readonly tools?: readonly ConstructionTool[];
+	/** Épure (`gestes:`, chantier `epures-achras`) : budget et solution ; absente : figure ordinaire */
+	readonly epure?: ResolvedEpure;
 }
 
 /** Erreur de l'AUTEUR, levée sous le nom de la classe du juge par l'appelant */
