@@ -11,7 +11,7 @@ _Mis à jour le 2026-12-22 : chantier clos, journal archivé._
 
 ---
 
-Skill `series-chapitre`, niveau `5`, chapitre 14 du [journal d'année](cinquieme-progress.md).
+Skill `series-chapitre`, niveau `5`, chapitre 14 du [journal d'année](../../wip/cinquieme-progress.md).
 
 ## Chapitre (prod, lecture seule, 2026-12-22)
 
