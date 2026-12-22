@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : découpage et composition validés, phase 0 du lot proposée._
+_Mis à jour le 2026-12-22 : 29 brouillons créés en prod, PR du lot et du rangement ouverte._
 
-- **État** : validations 1 et 2 faites (« oui » aux 4 questions) ; phase 0 écrite (29 neufs, 7 publiés à compléter)
-  · **Prochaine action** : après le « oui » de David, worktree `series-5e-volumes`, générateur du lot · **En attente
-  de David** : validation de la phase 0 · **Pièges** : aucun chapitre de classe lié ; « disque » est sous « Aires » ;
-  réponses gardées sous 10 000 · **Worktree** : aucun (à ouvrir au premier fichier hors `docs/`).
+- **État** : 29 brouillons en prod (ids dans les fichiers) ; une seule PR (lot, erreurs, ids, migration de rangement)
+  · **Prochaine action** : une fois mergée, `db:migrate` par David, vérifier le rangement en prod, relecture
+  (`/dev/modeles?noeud=5&statut=draft`), publication, puis fichier des séries (worktree `series-5e-volumes-fichier`) ·
+  **En attente de David** : `update-published-questions --lot volumes-erreurs-5 --publier` (depuis le dépôt principal
+  une fois la PR mergée), puis `db:migrate` · **Pièges** : `pr:merger` retire le worktree · **Worktree** :
+  `../ubumaths-wt-series-5e-volumes` jusqu'au merge.
 
 ---
 
@@ -159,7 +161,33 @@ Une erreur qui égale la bonne réponse ou une autre erreur sur un tirage (`a = 
 gardée par un `{{if}}` qui la remplace par une autre vraie erreur, ou le tirage est écarté dans un modèle neuf.
 `355bd41a` v3 et v5, hors séries, reçoivent les erreurs de v2 et v4 pour ne pas laisser le modèle à moitié complété.
 
+### Réponse de David (2026-12-22)
+
+« oui » : phase 0 validée, avec l'ajout (355bd41a v3 et v5 complétées aussi).
+
+## Lot écrit (2026-12-22)
+
+- `questions/series-5e-volumes.py` → 29 modèles dans `scripts/questions/5e-series-volumes/` ;
+  `questions/series-5e-volumes-erreurs.py` → les 7 publiés (export `5e-series-volumes-publies/`) complétés dans
+  `5e-series-volumes-erreurs/`, lot `volumes-erreurs-5` d'`update-published-questions.ts`.
+- Erreurs vérifiées sur tous les tirages (`soucis : 0`) ; `question:specs` : 36 fichiers importables, specs vertes, aucun
+  avertissement. Simulation prod : 29 à créer, 0 homonyme ; 7 cibles prêtes, preuves rouges sur le contenu actuel.
+- Base locale : 29 brouillons ; toutes les variations relues à l'écran (0 erreur de console).
+- Repris après relecture : M5 (« repérer la hauteur » pouvait se placer avant « calculer l'aire »), tente plus large que
+  haute, correction des deux verres.
+- Écarts à la phase 0 : P1 v0, tirages limités à L + l = 5, 8 ou 10 (V ÷ (L + l) reste décimal) ; `9dea9199` v0,
+  « B seul » partout au lieu du tiers (la pyramide est de 4e) ; P4 v0, « 2 × k » seulement pour k = 3 ; P4 v2,
+  « diamètre pris pour rayon » partout.
+
+## Création et rangement en prod (2026-12-22)
+
+- `create-questions --publier` par David : 29 brouillons (ids sur la branche du lot).
+- Migration `20261222171707_questions_5_series_volumes_rangement_tags.sql` : 29 rangés, 0 refus ;
+  `migrations-rangement-tags` vert (1 009 passés, rollback compris).
+
 ## Journal
 
 - 2026-12-22 : chapitre retrouvé, 9 points relevés, inventaire ; page unique créée ; validation demandée.
 - 2026-12-22 : découpage et composition validés (« oui », 4 recommandations) ; phase 0 proposée.
+- 2026-12-22 : phase 0 validée (« oui ») ; lot écrit et essayé en local.
+- 2026-12-22 : 29 brouillons créés par David ; migration de rangement écrite, PR ouverte.

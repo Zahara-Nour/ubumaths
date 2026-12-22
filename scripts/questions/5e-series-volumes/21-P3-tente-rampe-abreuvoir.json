@@ -1,0 +1,340 @@
+{
+	"id": "f461dade-ebfa-4215-ba6c-0c2cf43852dc",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > prisme et cylindre",
+		"point": "5-108"
+	},
+	"title": "Problème : tente, rampe et abreuvoir",
+	"description": "Prismes couchés en situation : volume d'une tente, béton d'une rampe (longueur de la pente en trop), contenance d'un abreuvoir en litres",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une tente a la forme d'un prisme droit couché. Le triangle de l'entrée a une base de ${{b}}~\\unit{m}$ et une hauteur de ${{h}}~\\unit{m}$. La tente mesure ${{L}}~\\unit{m}$ de long.\n\n```solide\nforme: prisme triangle {{b}} {{h}} {{L}}\ncotes: m\n```\n\nLe volume de la tente est $?~\\unit{m^3}$.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..4"
+				},
+				{
+					"name": "h",
+					"expression": "2..3"
+				},
+				{
+					"name": "L",
+					"expression": "4..7"
+				}
+			],
+			"conditions": ["b>h"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b*h/2*L;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*h*L;d}}",
+							"message": "Tu as oublié la moitié : l'aire d'un triangle est base $\\times$ hauteur $\\div 2$.",
+							"label": "Moitié oubliée"
+						},
+						{
+							"answer": "{{eval:b*h/2;d}}",
+							"message": "C'est l'aire du triangle : multiplie-la par la longueur de la tente.",
+							"label": "Aire de la base seule"
+						},
+						{
+							"answer": "{{eval:(b+h)/2*L;d}}",
+							"message": "Tu as additionné la base et la hauteur du triangle : pour une aire, on les multiplie.",
+							"label": "Somme au lieu du produit"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Volume d'un prisme droit** : aire de la base $\\times$ hauteur. La base est le triangle de l'entrée.",
+					"Aire du triangle : $\\dfrac{{{b}} \\times {{h}}}{2} = {{eval:b*h/2;d}}~\\unit{m^2}$.",
+					"Volume : ${{eval:b*h/2;d}} \\times {{L}} = \\textcolor{{{color:primary}}}{{{eval:b*h/2*L;d}}}~\\unit{m^3}$."
+				]
+			},
+			"hint": "La base du prisme est le triangle de l'entrée : quelle est son aire ?"
+		},
+		{
+			"statement": "On coule une rampe en béton. Vue de côté, c'est un triangle rectangle : ${{a}}~\\unit{dm}$ de long au sol, ${{h}}~\\unit{dm}$ de haut, et une pente de ${{p}}~\\unit{dm}$. La rampe mesure ${{l}}~\\unit{dm}$ de large.\n\n```solide\nforme: prisme triangle-rectangle {{a}} {{h}} {{l}}\n```\n\nIl faut $?~\\unit{dm^3}$ de béton.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..2"
+				},
+				{
+					"name": "a",
+					"expression": "eval:12*k"
+				},
+				{
+					"name": "h",
+					"expression": "eval:5*k"
+				},
+				{
+					"name": "p",
+					"expression": "eval:13*k"
+				},
+				{
+					"name": "l",
+					"expression": "8..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*h/2*l;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*h*l;d}}",
+							"message": "Tu as oublié la moitié : l'aire d'un triangle est base $\\times$ hauteur $\\div 2$.",
+							"label": "Moitié oubliée"
+						},
+						{
+							"answer": "{{eval:p*h/2*l;d}}",
+							"message": "Tu as utilisé la longueur de la pente : l'aire se calcule avec les deux côtés de l'angle droit.",
+							"label": "Pente utilisée"
+						},
+						{
+							"answer": "{{eval:a*h/2;d}}",
+							"message": "C'est l'aire du triangle : multiplie-la par la largeur de la rampe.",
+							"label": "Aire de la base seule"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Volume d'un prisme droit** : aire de la base $\\times$ hauteur. La base est le triangle rectangle ; la hauteur du prisme est la largeur de la rampe.",
+					"Les côtés de l'angle droit mesurent ${{a}}~\\unit{dm}$ et ${{h}}~\\unit{dm}$ : $\\dfrac{{{a}} \\times {{h}}}{2} = {{eval:a*h/2}}~\\unit{dm^2}$. La pente ne sert pas.",
+					"Volume : ${{eval:a*h/2}} \\times {{l}} = \\textcolor{{{color:primary}}}{{{eval:a*h/2*l}}}~\\unit{dm^3}$."
+				]
+			},
+			"hint": "Quels sont les deux côtés de l'angle droit ? L'une des longueurs données ne sert pas."
+		},
+		{
+			"statement": "Un abreuvoir a la forme d'un prisme droit couché. Vu de face, c'est un triangle de ${{b}}~\\unit{cm}$ de large et ${{h}}~\\unit{cm}$ de profondeur. L'abreuvoir mesure ${{L}}~\\unit{m}$ de long.\n\nPlein, il contient $?~\\unit{L}$ d'eau.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "3..6"
+				},
+				{
+					"name": "w",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:10*u"
+				},
+				{
+					"name": "h",
+					"expression": "eval:10*w"
+				},
+				{
+					"name": "L",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b*h*L/20;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*h*L/10;d}}",
+							"message": "Tu as oublié la moitié : l'aire d'un triangle est base $\\times$ hauteur $\\div 2$.",
+							"label": "Moitié oubliée"
+						},
+						{
+							"answer": "{{eval:b*h*L/2000;d}}",
+							"message": "Les longueurs ne sont pas dans la même unité : l'abreuvoir est long de plusieurs mètres, le triangle est en centimètres.",
+							"label": "Mètres non convertis"
+						},
+						{
+							"answer": "{{eval:b*h*L/2;d}}",
+							"message": "Tu as divisé des centimètres cubes par 100 : $1~\\unit{L} = 1\\,000~\\unit{cm^3}$.",
+							"label": "Divisé par 100"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit tout en $\\unit{dm}$, car $1~\\unit{L} = 1~\\unit{dm^3}$ : ${{eval:b/10}}~\\unit{dm}$, ${{eval:h/10}}~\\unit{dm}$ et ${{eval:10*L}}~\\unit{dm}$.",
+					"Aire du triangle : $\\dfrac{{{eval:b/10}} \\times {{eval:h/10}}}{2} = {{eval:b*h/200;d}}~\\unit{dm^2}$.",
+					"Volume : ${{eval:b*h/200;d}} \\times {{eval:10*L}} = {{eval:b*h*L/20}}~\\unit{dm^3}$, soit $\\textcolor{{{color:primary}}}{{{eval:b*h*L/20}}}~\\unit{L}$."
+				]
+			},
+			"hint": "$1~\\unit{L} = 1~\\unit{dm^3}$ : écris d'abord les trois longueurs en $\\unit{dm}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"h": "2",
+				"L": "6"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Moitié oubliée (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"h": "2",
+				"L": "6"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la moitié : l'aire d'un triangle est base $\\times$ hauteur $\\div 2$."
+			}
+		},
+		{
+			"description": "Erreur : Aire de la base seule (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"h": "2",
+				"L": "6"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire du triangle : multiplie-la par la longueur de la tente."
+			}
+		},
+		{
+			"description": "Erreur : Somme au lieu du produit (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"h": "2",
+				"L": "6"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné la base et la hauteur du triangle : pour une aire, on les multiplie."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"l": "8"
+			},
+			"answers": ["960"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Moitié oubliée (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"l": "8"
+			},
+			"answers": ["1920"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la moitié : l'aire d'un triangle est base $\\times$ hauteur $\\div 2$."
+			}
+		},
+		{
+			"description": "Erreur : Pente utilisée (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"l": "8"
+			},
+			"answers": ["1040"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la longueur de la pente : l'aire se calcule avec les deux côtés de l'angle droit."
+			}
+		},
+		{
+			"description": "Erreur : Aire de la base seule (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"l": "8"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire du triangle : multiplie-la par la largeur de la rampe."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "5",
+				"w": "2",
+				"L": "2"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Moitié oubliée (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"u": "5",
+				"w": "2",
+				"L": "2"
+			},
+			"answers": ["200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la moitié : l'aire d'un triangle est base $\\times$ hauteur $\\div 2$."
+			}
+		},
+		{
+			"description": "Erreur : Mètres non convertis (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"u": "5",
+				"w": "2",
+				"L": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les longueurs ne sont pas dans la même unité : l'abreuvoir est long de plusieurs mètres, le triangle est en centimètres."
+			}
+		},
+		{
+			"description": "Erreur : Divisé par 100 (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"u": "5",
+				"w": "2",
+				"L": "2"
+			},
+			"answers": ["1000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé des centimètres cubes par 100 : $1~\\unit{L} = 1\\,000~\\unit{cm^3}$."
+			}
+		}
+	]
+}

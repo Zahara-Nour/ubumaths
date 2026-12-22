@@ -1,0 +1,34 @@
+{
+	"id": "5ea63820-9533-4d3b-8f4e-0db86b9d74bf",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > cube et pavé",
+		"point": "5-050"
+	},
+	"title": "Cours : le volume du pavé droit et du cube",
+	"description": "Carte de cours : longueur × largeur × hauteur ; a × a × a = a³ ; la même unité pour les trois longueurs",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calculer le volume d'un **pavé droit** ? Et celui d'un **cube** ?\n\n```solide\nforme: pave 4 2 3\ncotes: cm\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Pavé droit** : volume $=$ longueur $\\times$ largeur $\\times$ hauteur.",
+					"Ici : $4 \\times 2 \\times 3 = 24$, soit $24~\\unit{cm^3}$ : on peut y ranger $24$ cubes de $1~\\unit{cm}$ d'arête.",
+					"**Cube** d'arête $a$ : volume $= a \\times a \\times a = a^3$.",
+					"Les trois longueurs doivent être dans la **même unité** : des $\\unit{cm}$ donnent des $\\unit{cm^3}$."
+				]
+			},
+			"hint": "Combien de cubes de $1~\\unit{cm}$ d'arête dans une couche ? Et combien de couches ?"
+		}
+	],
+	"testSpecs": []
+}

@@ -1,0 +1,112 @@
+{
+	"id": "61885468-762b-4f80-9e1d-99e003b50b3a",
+	"rangement": {
+		"noeud": "Géométrie > Solides > perspective cavalière",
+		"point": "5-048"
+	},
+	"title": "Méthode : dessiner un solide en perspective cavalière",
+	"description": "Étapes à ranger pour dessiner un pavé ; choisir la face tracée en vraie grandeur pour un prisme",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On dessine un pavé droit en perspective cavalière. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Tracer la face de devant en vraie grandeur : un rectangle\n- Tracer, à partir de ses sommets, quatre segments parallèles et de même longueur vers l'arrière\n- Relier les extrémités de ces segments pour obtenir la face de derrière\n- Repasser en pointillés les arêtes cachées\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On part de la face de devant, la seule qu'on dessine en vraie grandeur avec celle de derrière. Puis viennent les arêtes qui partent vers l'arrière, la face de derrière, et enfin les arêtes cachées."
+				]
+			},
+			"hint": "Quelle face peut-on dessiner sans la déformer ?"
+		},
+		{
+			"statement": "On dessine en perspective cavalière un prisme droit dont une base est face à nous. On trace en vraie grandeur…\n\n```choix\n- la base qui est face à nous\n- une face latérale, avec ses angles droits\n- toutes les faces du prisme\n- la face du dessous, sur laquelle le prisme est posé\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"En perspective cavalière, seules les faces placées **face à nous** (devant et derrière) gardent leur vraie forme.",
+					"Les faces latérales et la face du dessous partent vers l'arrière : elles sont déformées."
+				]
+			},
+			"hint": "Quelles faces ne sont pas déformées sur le dessin ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "La base face à nous",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : une face latérale",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : toutes les faces",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : la face du dessous",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

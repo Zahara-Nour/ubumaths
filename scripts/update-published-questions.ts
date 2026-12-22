@@ -56,7 +56,7 @@
  *          pythagore-erreurs-4, calcul-litteral-erreurs-4, puissances-erreurs-5,
  *          calcul-litteral-erreurs-5, statistiques-erreurs-4, statistiques-erreurs-5,
  *          equations-erreurs-4, milieux-erreurs-4, equations-erreurs-5, ratios-erreurs-4,
- *          fonctions-erreurs-5, pourcentages-erreurs-4
+ *          fonctions-erreurs-5, pourcentages-erreurs-4, volumes-erreurs-5
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1460,6 +1460,16 @@ const FONCTIONS_ERREURS_5: readonly string[] = [
 	'b9e88a6e-40ea-43fa-b763-ad0c12c16d5f' // 5 « Entrées et sorties d'un programme »
 ];
 
+const VOLUMES_ERREURS_5: readonly string[] = [
+	'0761124d-6ca7-47bd-bd16-eaa31d47025f', // 5 « Volume d'un cube ou d'un pavé droit »
+	'b79d4cb7-d138-4be0-86e5-57131c8e265d', // 5 « Convertir dans une autre unité »
+	'355bd41a-1589-4c25-be09-5f062bada81a', // 5 « Convertir dans une autre unité »
+	'9dea9199-078b-4458-8ef5-2f160174d5e1', // 5 « Volume d'un prisme droit »
+	'8db109a5-ea7a-41e6-9a6d-62caed1160de', // 5 « Aire d'un disque : valeur exacte »
+	'28d7ad74-09ae-4e39-a4da-1a2ab2261af6', // 5 « Aire d'un disque avec π ≈ 3,14 »
+	'55b26d32-b3dd-40cc-b294-a63938cc5325' // 5 « Volume d'un cylindre avec π ≈ 3,14 »
+];
+
 const MILIEUX_ERREURS_4: readonly string[] = [
 	'75713f0c-f3d9-4c89-af22-9d6f3a4f5ee0', // 4 « Triangle inscrit dans un demi-cercle »
 	'bdcc75c5-697a-44ae-824a-41ed7dd8ba81', // 4 « Droite des milieux »
@@ -1967,6 +1977,10 @@ const LOTS: Record<string, Lot> = {
 	'fonctions-erreurs-5': {
 		dossier: 'scripts/questions/5e-series-fonctions-erreurs',
 		cibles: FONCTIONS_ERREURS_5
+	},
+	'volumes-erreurs-5': {
+		dossier: 'scripts/questions/5e-series-volumes-erreurs',
+		cibles: VOLUMES_ERREURS_5
 	},
 	'ecarts-modeles-contenu': {
 		dossier: 'scripts/questions/ecarts-modeles-contenu',
