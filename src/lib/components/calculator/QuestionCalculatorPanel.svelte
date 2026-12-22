@@ -415,9 +415,10 @@
 	</div>
 
 	{#if bar}
-		<!-- Barre repliée (téléphone) : la dernière ligne ; toucher la remonte -->
+		<!-- Barre repliée (téléphone) : la dernière ligne ; toucher la remonte. z-50 comme le
+		     plein écran : par-dessus le calque d'une séance (`.series-fullscreen`, E121) -->
 		<div
-			class="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] shadow-[0_-2px_8px_rgb(0_0_0/0.08)]"
+			class="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] shadow-[0_-2px_8px_rgb(0_0_0/0.08)]"
 			data-testid="calculatrice-barre"
 		>
 			{#if choosing}
@@ -489,6 +490,15 @@
 	}
 	:global(body.calculatrice-barre) {
 		padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+	}
+	/* En séance, la série est un calque fixe (`/automaths/test`) : les marges du `body` ne la
+	   bougent pas, c'est le calque qui laisse la place (E121). En bas, il garde aussi celle
+	   du clavier de maths (`--keyboard-space`) */
+	:global(body.calculatrice-panneau .series-fullscreen) {
+		right: 24rem;
+	}
+	:global(body.calculatrice-barre .series-fullscreen) {
+		padding-bottom: calc(4rem + env(safe-area-inset-bottom) + var(--keyboard-space, 0px));
 	}
 	:global(body.calculatrice-ouverte [data-sous-calculatrice]) {
 		display: none;

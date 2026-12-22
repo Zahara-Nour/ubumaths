@@ -8,7 +8,8 @@ import sys
 
 P1, P2 = 'Résoudre une équation', 'Mettre en équation'
 G1, G2, G3, G4 = 'Inconnue et solution', 'Résoudre x + b = c', 'Résoudre ax = c', 'Traduire un problème par une équation'
-EQ, AXBC, AXB, MEQ = 'Équations : premier degré', 'ax + b = c', 'ax = b', 'mettre en équation'
+# « mettre en équation » est archivé en prod (2026-10-10) : la partie 2 prend la notion (rangement, 2026-12-22)
+EQ, AXBC, AXB, MEQ = 'Équations : premier degré', 'ax + b = c', 'ax = b', 'Équations : premier degré'
 CARTES = set()
 S = [
  # ── Partie 1 ─────────────────────────────────────────────────────────────────────────────
@@ -57,7 +58,7 @@ S = [
   note="4 questions : modéliser puis résoudre, les deux types du BO."),
  dict(p=P2, g=None, r=MEQ, t='Bilan', m=[('1cd9dc60', 1), ('d4668b2d', 1)], ecrire=[
   ('C8', 1, ''), ('M3', 1, ''), ('P1', 1, ''), ('P2', 1, '')],
-  note="6 questions. Notion : « mettre en équation », celle du seul groupe."),
+  note="6 questions. Notion : « Équations : premier degré » (le sous-nœud « mettre en équation » est archivé)."),
 ]
 
 PREPARATION = [
