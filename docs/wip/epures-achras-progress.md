@@ -2,12 +2,18 @@
 
 ## Reprendre ici
 
-- **État** : chantier ouvert le 2026-12-21. Étape 1 (le bloc), **phase 0 posée à David**, rien codé.
-- **Prochaine action** : réponses de David aux questions de phase 0 (§ Phase 0 de l'étape 1) ; relevé et deux vérifications faits.
-- **En attente de David** : Q1, Q3 à Q6, Q8 ; Q2 bis (les constructions ordinaires restent-elles dans les jeux de classe ?).
-- **Pièges** : la case `figure` n'est pas dans `CHALLENGE_KINDS` (une construction courte doit
-  rester dans les jeux de classe) : il faudra un marqueur « épure » (Q2) ; le juge rend déjà
-  faux un point « placé à l'œil ».
+_Mis à jour le 2026-12-22, aucune PR encore._
+
+- **État** : étape 1 (le bloc), **phase 0 tranchée par David le 2026-12-22** (§ Réponses de David) ; rien codé.
+- **Prochaine action** : proposer à David le découpage de l'étape 1 en comportements
+  (nominal / limite / erreur, en français) : réglage `gestes: N` de `figure-a-completer`,
+  solution portée par l'épure passée au juge à l'écriture, règle et compas seuls, épure hors
+  jeux de classe ; lot 1 = classiques. Attendre sa validation, puis tests rouges.
+- **En attente de David** : validation de ce découpage (pas encore écrit).
+- **Pièges** : points cachés comptés comme points de départ par le juge ; instruction imbriquée
+  (`perpendiculaire(A, droite(O, A))`) : la droite attendue lue est l'intérieure (§ Les deux
+  vérifications) — à corriger avant le lot 2 ; la case `figure` reste dans les jeux de classe
+  (seule l'épure en sort).
 - **Worktree** : `../ubumaths-wt-epures-achras`, branche `feat/epures-achras`.
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 3 de
@@ -108,6 +114,17 @@ Questions posées à David le 2026-12-21 (voir la conversation) :
 
 Réponses de David :
 
-- **Q2** (2026-12-22) : une épure est **écartée des jeux de classe** : trop longue pour un jeu où
-  la rapidité compte. Reste ouvert (Q2 bis) : les constructions ordinaires (sans budget) y
-  restent-elles, comme aujourd'hui ?
+Toutes le 2026-12-22 (Q2 de sa main, les autres en validant mes recommandations) :
+
+- **Q1** : un réglage du bloc existant `figure-a-completer` (ex. `gestes: 4`), pas de nouveau bloc.
+- **Q2** : une épure est **écartée des jeux de classe** (trop longue, la rapidité y compte).
+- **Q2 bis** : les constructions ordinaires (sans budget) **restent** dans les jeux de classe.
+- **Q3** : un geste = un trait encore là à la fin (droite, cercle, report) ; un trait effacé ne compte pas.
+- **Q4** : en série, juste mais trop long = juste, avec « construite en 5 gestes, on peut en 4 » ;
+  dans le défi (récréation), tenir le budget fait la réussite.
+- **Q5** : épure = règle et compas seuls ; l'équerre reste aux figures ordinaires (6e).
+- **Q6** : lot 1 = classiques (médiatrice, milieu, bissectrice, perpendiculaire et parallèle au
+  compas, triangle équilatéral) écrits avec leur solution ; lot 2 = constructions libres
+  (tangente, centre d'un cercle, carré…), après correction des deux pièges.
+- **Q8** : oui, l'épure porte sa solution écrite par l'auteur : passée au juge à l'écriture
+  (preuve de faisabilité), son nombre de traits = budget, elle sert de corrigé.
