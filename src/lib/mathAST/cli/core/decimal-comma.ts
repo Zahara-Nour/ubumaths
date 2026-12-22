@@ -123,6 +123,15 @@ export function displayLatex(latex: string): string {
 }
 
 /**
+ * Le LaTeX d'un nombre déjà à la française (`250000`, `0{,}1171875`), chiffres
+ * groupés, rien d'autre de changé : la calculatrice, qui groupe au moment
+ * d'afficher (V354). Une virgule nue y sépare, comme dans `displayLatex`.
+ */
+export function groupedLatex(latex: string): string {
+	return groupedNumbers(latex, '\\,');
+}
+
+/**
  * Une phrase (titre, explication, indication) : la virgule seule.
  *
  * Pas de point-virgule ici : dans « on divise par 0.5, l'égalité… » la

@@ -218,8 +218,8 @@ _Vérifié le 2026-12-08._
   (`bareHolderOf`, `fullPrecision: true`, `ungrouped: true`, `readContext` pour l'unité d'angle ;
   voir « Les noms » plus bas) : la même ligne y reçoit la même réponse que dans l'Atelier et
   `pnpm math` (ADR 0049, complément du 2026-12-05), aux chiffres non groupés : l'Atelier écrit
-  `250 000`, la calculatrice reçoit `250000`, qu'elle relit (`Ans`, exacte / approchée) ; son
-  propre groupement est l'écart V354. **La calculatrice ne calcule rien elle-même** : elle
+  `250 000`, la calculatrice reçoit `250000`, qu'elle relit (`Ans`, exacte / approchée) et ne
+  groupe qu'au moment d'afficher (V354, voir « Affichage »). **La calculatrice ne calcule rien elle-même** : elle
   refuse avant ce qu'elle n'a pas et habille la réponse après.
   - Chaque ligne passe d'abord par l'aperçu (`previewInput`) : une ligne qui rangerait autre chose
     qu'une valeur, une fonction ou (avec Suites) une suite est refusée (« Cette ligne ne se garde pas dans cette
@@ -292,6 +292,11 @@ _Vérifié le 2026-12-08._
     frappe du chiffre suivant (`tidyDecimalCommas` de `NaturalField`, V236). Une réponse en texte
     (`tabuler f`, phrase et moments d'une loi) écrit le signe moins « − » au lieu du trait d'union
     du registre ; entre deux lettres, le trait d'union reste (`withMinusSigns`, V237).
+    Les chiffres sont groupés par trois dès 5 chiffres, de chaque côté de la virgule
+    ([ecriture-des-nombres.md](ecriture-des-nombres.md)), dans **toutes les applications** : la
+    réponse, mais aussi la ligne tapée une fois validée et les cases de données (V354, David,
+    2026-12-22). `calculatorMarkup` le fait pour les formules, `answerText` (avec le signe moins)
+    pour les phrases. Le champ, `Ans`, une ligne reprise et la copie gardent `250000`.
   - Habillage (`significant.ts`) : exacte `=` / `≈` approchée à 7 chiffres significatifs, lue sur
     `fullDecimal` sans flottant ; notation scientifique à partir de 10¹⁰ et sous 10⁻⁴ ; en degrés,
     une exacte qui garde cos / sin / tan ou une réciproque n'est montrée qu'en approchée. Au

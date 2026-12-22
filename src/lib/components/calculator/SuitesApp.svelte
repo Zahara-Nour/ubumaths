@@ -37,7 +37,7 @@
 	import { provideGrapheurStore } from '#lib/stores/grapheur-context.ts';
 	import { CURVE_COLORS, curveColorValue } from '#lib/grapheur/colors.ts';
 	import type { CoordinateTransformer } from '#lib/grapheur/viewport.ts';
-	import { calculatorMarkup } from '#lib/calculator/markup.ts';
+	import { answerText, calculatorMarkup } from '#lib/calculator/markup.ts';
 	import type { CalculsEngine } from '#lib/calculator/calculs.ts';
 	import {
 		cloudsOf,
@@ -431,7 +431,7 @@
 	{:else if outcome.kind === 'answer'}
 		<span class="flex flex-wrap items-baseline gap-x-1.5" role="status" aria-label={label}>
 			{#if outcome.text !== undefined}
-				<span>{outcome.text}</span>
+				<span>{answerText(outcome.text)}</span>
 			{:else}
 				{#if outcome.exact !== undefined}{@render math(outcome.exact)}{/if}
 				{#if outcome.approx !== undefined}
@@ -709,7 +709,9 @@
 					{@render toolAnswer(thresholdOutcome, 'Seuil')}
 				</div>
 				{#if thresholdOutcome.kind === 'answer' && thresholdOutcome.note !== undefined}
-					<span class="block pl-15.5 text-xs text-muted-foreground">{thresholdOutcome.note}</span>
+					<span class="block pl-15.5 text-xs text-muted-foreground"
+						>{answerText(thresholdOutcome.note)}</span
+					>
 				{/if}
 				<div class="flex flex-wrap items-center gap-1.5">
 					<span class="w-14 shrink-0 text-xs text-muted-foreground">Somme</span>

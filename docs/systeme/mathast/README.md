@@ -756,6 +756,7 @@ avec le nombre tapé ; `UNEXPECTED_COMMA` pour toute autre virgule hors fonction
 (il valait f(1.5)). Le français (virgule décimale, « ; ») est traduit AVANT le parseur : la porte du registre et
 l'atelier (`decimalCommaInput`, `cli/core/decimal-comma.ts` ; `readTyped` pour une ligne entière, `readTypedPart` pour un morceau que l'atelier a déjà substitué, `cli/core/door.ts`), la lecture LaTeX (MathLive écrit `{,}`), les bornes des domaines d'élève.
 À la sortie, `decimalCommaLatex` / `decimalCommaText` remettent la virgule ; `displayLatex` / `displayText` / `displayStep` groupent en plus les chiffres d'une réponse montrée (V341, règle de `digit-grouping.ts`, voir [ecriture-des-nombres.md](../ecriture-des-nombres.md#ce-que-répondent-les-outils)).
+`groupedLatex` ne fait que grouper, sur un LaTeX déjà à la virgule : c'est l'affichage de la calculatrice (V354).
 Pour relire à l'identique un texte écrit avant, `parser/custom/legacy-decimal-commas.ts`
 (`legacyDecimalCommas`) applique la règle de l'ancien tokenizer — virgule collée entre deux entiers
 décimale, sauf directement dans un appel de fonction connue ou une matrice : l'atelier pour ses

@@ -34,7 +34,7 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import NaturalField from '#lib/components/atelier/NaturalField.svelte';
 	import CalculatorKeyboard from './CalculatorKeyboard.svelte';
-	import { calculatorMarkup, withMinusSigns } from '#lib/calculator/markup.ts';
+	import { answerText, calculatorMarkup } from '#lib/calculator/markup.ts';
 	import {
 		runCalculsLine,
 		type CalculsEngine,
@@ -379,7 +379,7 @@
 								<span class="block text-right text-lg font-semibold">
 									{#if text !== undefined}
 										<span class="font-mono text-base font-normal whitespace-pre-wrap"
-											>{withMinusSigns(text)}</span
+											>{answerText(text)}</span
 										>
 									{:else}
 										{#if exact !== undefined}{@render math(exact)}{/if}
@@ -397,7 +397,9 @@
 									{/if}
 								</span>
 								{#if note !== undefined}
-									<span class="block text-right text-sm text-muted-foreground">{note}</span>
+									<span class="block text-right text-sm text-muted-foreground"
+										>{answerText(note)}</span
+									>
 								{/if}
 							{:else if line.outcome.kind === 'stored'}
 								<span class="block text-right text-sm text-muted-foreground"
