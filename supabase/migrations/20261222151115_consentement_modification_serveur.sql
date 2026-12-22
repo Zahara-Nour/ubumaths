@@ -1,9 +1,10 @@
--- Accord des parents : une demande n'est modifiée que par le serveur (T54)
--- =======================================================================
+-- Accord des parents : une demande n'est modifiée ou supprimée que par le serveur (T54)
+-- ====================================================================================
 --
 -- L'adresse d'une demande accordée est celle où part le lien « Mot de passe oublié » de
 -- l'enfant. Par PostgREST direct, le prof ou l'admin pouvait la réécrire, ou rouvrir une
--- demande fermée ; la garde Q76 ne protégeait que la preuve et l'empreinte du lien.
+-- demande fermée ; la garde Q76 ne protégeait que la preuve et l'empreinte du lien. L'admin
+-- pouvait aussi supprimer une demande, donc effacer la preuve d'un accord.
 --
 -- À pousser (db:migrate) seulement APRÈS le deploy:prod qui livre la PR #4449 : avant, la page
 -- du prof modifie encore la demande avec le client de l'utilisateur, refusé désormais.
@@ -12,27 +13,29 @@
 --   - les rôles de l'API (authenticated, anon) n'ont plus le droit UPDATE sur la table : 42501
 --     pour toute ligne, élève hors classe compris (un trigger ne joue que sur les lignes que la
 --     policy laisse passer) ;
+--   - ils n'ont plus non plus le droit DELETE. Pas de garde en plus ici : un trigger BEFORE
+--     DELETE jouerait aussi pour la cascade de la suppression d'un compte ;
 --   - la garde Q76 refuse aussi toute modification, si ce droit était rendu un jour ;
 --   - grant_parental_consent verrouille la demande avant de la lire et refuse une demande
 --     fermée : un clic du parent pendant la fermeture accordait l'ancienne demande.
 --
 -- Question d'accès (validée par David le 2026-12-22) : personne ne gagne rien. Le prof et
--- l'admin perdent la modification directe d'une demande ; la page du prof garde les mêmes
--- gestes, faits par le serveur. La lecture ne change pas.
+-- l'admin perdent la modification directe d'une demande, et l'admin sa suppression ; la page
+-- du prof garde les mêmes gestes, faits par le serveur. La lecture ne change pas.
 --
 -- Additive : aucune donnée, table, colonne ni policy supprimée.
 --
 -- ROLLBACK :
---   grant update on public.parental_consents to authenticated, anon;
+--   grant update, delete on public.parental_consents to authenticated, anon;
 --   recréer guard_parental_consent_proof telle que dans
 --   20261221204718_consentement_jeton_retrait_clair.sql et grant_parental_consent telle que
 --   dans 20261221163158_consentement_jeton_empreinte.sql.
 
 -- ---------------------------------------------------------------------------
--- 1. Plus de modification par les rôles de l'API
+-- 1. Plus de modification ni de suppression par les rôles de l'API
 -- ---------------------------------------------------------------------------
 
-revoke update on public.parental_consents from authenticated, anon;
+revoke update, delete on public.parental_consents from authenticated, anon;
 
 -- ---------------------------------------------------------------------------
 -- 2. La garde Q76 : seconde barrière

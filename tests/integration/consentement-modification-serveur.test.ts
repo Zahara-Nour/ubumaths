@@ -10,8 +10,10 @@
  *   1. ni le prof ni l'admin ne modifient une demande par l'API, quel que soit le champ, le
  *      statut ou la classe de l'élève : 42501, ligne intacte ;
  *      Deux barrières : le droit UPDATE retiré, et la garde Q76 ;
- *   2. le serveur (client service) la modifie toujours ;
- *   3. le lien d'une demande fermée n'accorde rien, même si le parent clique PENDANT la
+ *   2. ni l'un ni l'autre ne la suppriment par l'API (l'admin effaçait une preuve d'accord) ;
+ *      la suppression du compte de l'élève emporte toujours ses demandes ;
+ *   3. le serveur (client service) la modifie toujours ;
+ *   4. le lien d'une demande fermée n'accorde rien, même si le parent clique PENDANT la
  *      fermeture (la fonction lisait la demande sans la verrouiller).
  *
  * @vitest-environment node
@@ -163,6 +165,14 @@ describe('accord des parents : demande modifiée par le serveur seul (T54)', () 
 			expect(await lire(id)).toEqual(avant);
 		});
 
+		it('ne peut pas supprimer une demande accordée', async () => {
+			const { id } = await poser(eleve(), 'granted');
+			const avant = await lire(id);
+			const { error } = await client().from('parental_consents').delete().eq('id', id).select('id');
+			expect(error?.code).toBe('42501');
+			expect(await lire(id)).toEqual(avant);
+		});
+
 		it('lit toujours la demande (témoin)', async () => {
 			const { id } = await poser(eleve(), 'pending');
 			const { data } = await client().from('parental_consents').select('id').eq('id', id);
@@ -170,21 +180,36 @@ describe('accord des parents : demande modifiée par le serveur seul (T54)', () 
 		});
 	});
 
-	it('droit UPDATE : aucun pour les rôles de l’API, gardé par le serveur', async () => {
-		const pg = await connectPostgresClient();
-		try {
-			const { rows } = await pg.query(
-				`select r as role, has_any_column_privilege(r, 'public.parental_consents', 'UPDATE') as modifie
-				 from unnest(array['anon', 'authenticated', 'service_role']) r order by r`
-			);
-			expect(rows).toEqual([
-				{ role: 'anon', modifie: false },
-				{ role: 'authenticated', modifie: false },
-				{ role: 'service_role', modifie: true }
-			]);
-		} finally {
-			await pg.end();
+	it.each(['UPDATE', 'DELETE', 'TRUNCATE'])(
+		'droit %s : aucun pour les rôles de l’API, gardé par le serveur',
+		async (droit) => {
+			// UPDATE peut aussi être accordé colonne par colonne ; DELETE et TRUNCATE, non.
+			const fonction = droit === 'UPDATE' ? 'has_any_column_privilege' : 'has_table_privilege';
+			const pg = await connectPostgresClient();
+			try {
+				const { rows } = await pg.query(
+					`select r as role, ${fonction}(r, 'public.parental_consents', $1) as permis
+					 from unnest(array['anon', 'authenticated', 'service_role']) r order by r`,
+					[droit]
+				);
+				expect(rows).toEqual([
+					{ role: 'anon', permis: false },
+					{ role: 'authenticated', permis: false },
+					{ role: 'service_role', permis: true }
+				]);
+			} finally {
+				await pg.end();
+			}
 		}
+	);
+
+	it('supprimer le compte de l’élève emporte toujours ses demandes', async () => {
+		const partant = (await TestData.profile().withRole('student').create()).id;
+		const { id } = await poser(partant, 'granted');
+		const { error } = await service.auth.admin.deleteUser(partant);
+		expect(error).toBeNull();
+		const { data } = await service.from('parental_consents').select('id').eq('id', id);
+		expect(data).toEqual([]);
 	});
 
 	it('la garde refuse encore si le droit UPDATE était rendu (seconde barrière)', async () => {

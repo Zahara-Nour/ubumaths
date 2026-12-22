@@ -269,8 +269,8 @@ _Vérifié le 2026-12-08._
      `pending_students`
 
 RLS actuelle de `parental_consents` (baseline, puis `20260620090000`) : le professeur lit
-les demandes de ses élèves, l'admin les lit et peut les supprimer. La modification par l'API est
-refusée à tous (T54). La création par l'API est refusée
+les demandes de ses élèves, l'admin les lit toutes. La modification et la suppression par l'API
+sont refusées à tous (T54) ; la suppression d'un compte emporte ses demandes par cascade. La création par l'API est refusée
 à tous par la garde Q76 (T53) : seul le serveur crée une demande (client service).
 
 ### Database Schema

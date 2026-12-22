@@ -4,7 +4,7 @@
 
 - **État** : PR 1 (#4449, T55) mergée le 2026-12-22. PR 2 (T54, migration `20261222151115`) prête sur `fix/ecarts-consentement-gardes-2`.
 - **Prochaine action** : après le `deploy:prod` de la PR 1, merger la PR 2, puis `db:migrate`, puis barrer T54 et T55 et clore le lot.
-- **En attente de David** : `deploy:prod` de la PR 1 ; la suppression directe par l'admin (question ci-dessous).
+- **En attente de David** : `deploy:prod` de la PR 1, rien d'autre.
 - **Pièges** : la migration refuse des écritures que le code en prod fait encore avec le client du prof ; elle ne part qu'après le `deploy:prod` de la PR 1.
 - **Worktree** : `../ubumaths-wt-ecarts-consentement-gardes`, branche `fix/ecarts-consentement-gardes-2`.
 
@@ -35,7 +35,7 @@ Découpage si la proposition est retenue :
 - La garde refuse tout UPDATE aux rôles de l'API. Un trigger ne joue que sur les lignes que la policy laisse passer : le prof, sur un élève hors classe, aurait zéro ligne et non 42501. Un `revoke update` rend le refus uniforme (garde conservée en seconde barrière).
 - `grant_parental_consent` lit sans `FOR UPDATE` puis écrit sans condition de statut : un clic du parent pendant la fermeture accorde l'ancienne demande. À corriger dans la même migration.
 - `tests/integration/securite-points-mineurs.test.ts` (« le professeur change toujours l'e-mail du parent d'une demande en attente ») affirme le trou T54 : à inverser. Voir aussi `anon-preparation.test.ts` (UPDATE de `parent_email`).
-- **Question à David** : l'admin peut aussi **supprimer** une demande directement dans la base (policy « Admins can manage all consents »), donc effacer une preuve d'accord. Le lui retirer aussi ? Aucun code de l'appli ne le fait ; la suppression d'un compte passe par une cascade, qui n'en dépend pas.
+- **Tranché par David le 2026-12-22 (oui)** : l'admin perd aussi la suppression directe (`revoke delete`, dans la migration de la PR 2). Avant, il pouvait **supprimer** une demande directement dans la base (policy « Admins can manage all consents »), donc effacer une preuve d'accord. Aucun code de l'appli ne le fait ; la suppression d'un compte passe par une cascade, qui n'en dépend pas.
 
 ## Journal
 
