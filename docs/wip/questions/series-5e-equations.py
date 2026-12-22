@@ -28,7 +28,7 @@ VRAI_FAUX = '\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```'
 N_EQ = 'Algèbre > Équations : premier degré'
 N_XBC = 'Algèbre > Équations : premier degré > ax + b = c'
 N_AX = 'Algèbre > Équations : premier degré > ax = b'
-N_MEQ = 'Algèbre > Équations : premier degré > mettre en équation'
+N_MEQ = 'Algèbre > Équations : premier degré'  # sous-nœud « mettre en équation » archivé (2026-10-10)
 PRIM = r'\textcolor{{{color:primary}}}'
 
 
