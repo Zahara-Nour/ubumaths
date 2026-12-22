@@ -490,7 +490,7 @@ test('#1379 — page des templates : un template créé apparaît dans « Style 
 	await page.goto('/dashboard/teacher/contenu/worksheets/templates/new');
 	await page.waitForLoadState('networkidle');
 	await page.getByLabel('Nom du template').fill('Verifs mon style');
-	await page.getByRole('button', { name: 'Creer le template' }).click();
+	await page.getByRole('button', { name: 'Créer le template' }).click();
 	await page.waitForURL(/\/worksheets\/templates\/[0-9a-f-]{36}$/);
 
 	// Il apparaît dans le menu « Style » d'une fiche

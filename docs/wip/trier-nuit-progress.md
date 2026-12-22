@@ -6,13 +6,14 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21, tri de la nuit du 2026-12-21 mergé (#4377)._
+_Mis à jour le 2026-12-22, tri de la nuit du 2026-12-22 (PR `test/verifs-nuit-2026-12-22`, à merger par David)._
 
-- **État** : nuit du 2026-12-21 triée : 34 rouges nouveaux, neuf tests. Six tests recalés sur des changements voulus ou un artefact (#1630, #2551, #2643, #2980, Grand Prix démo, sons du Czar sous Firefox), #1579 lit la classe en base, #2986 vert après remise de la base locale (nuit du 20 arrêtée en plein `mathoux-decorations`). Czar démo WebKit = E120.
-- **Prochaine action** : nuit du 2026-12-22 : les sept tests touchés verts sur les six navigateurs (sauf Czar démo WebKit, E120) ; `chapitres` #1394 sur iPhone (rouge les 12, 15, 19 ; toujours rouge le 21, déjà connu).
-- **En attente de David** : rien. #1748 (E113), E107 et E120 restent rouges : à ne pas retrier.
-- **Pièges en cours** : une nuit arrêtée (« délai dépassé ») saute les `afterAll` : la base locale garde le décor du test interrompu ; regarder les dates en base (`purchased_at`, `age_declared_at`) avant de classer. Le décor bouge aussi par les captures de la doc : compter en base, jamais en dur. WebKit interdit de jour.
-- **Worktree / branche** : aucun (celui du 2026-12-21 retiré par `pr:merger`) ; la nuit suivante crée `../ubumaths-wt-trier-nuit-<date>`.
+- **État** : nuit du 2026-12-22 triée : 29 rouges nouveaux, neuf tests. Huit tests recalés ou corrigés (affectations, #1341, #1379, #1581, #2977, #3012 2048, #1747, #2550), un vrai défaut laissé rouge : E122 (le Palotin couvre « Voir la correction » au téléphone, en prod depuis 0.167.0).
+- **Prochaine action** : nuit du 2026-12-23 : les huit tests verts sur les cinq navigateurs, #2550 sur iPhone surtout (corrigé sans WebKit, prouvé sous Chrome à la même taille).
+- **En attente de David** : merger la PR ; E122 touche les élèves en prod, à prendre tôt.
+- **Rouges à ne pas retrier** : #1748 (E113), E107, E120, #2720 sur iPhone (E122), `chapitres` #1394 sur iPhone.
+- **Pièges en cours** : une nuit arrêtée (« délai dépassé ») saute les `afterAll` : la base locale garde le décor du test interrompu ; regarder les dates en base (`purchased_at`, `age_declared_at`) avant de classer ; un test écrit entre-temps peut dépendre de ce décor sali (#1747). Le décor bouge aussi par les captures de la doc : compter en base, jamais en dur. WebKit interdit de jour : rejouer un rouge iPhone sous Chrome avec `test.use({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true })`.
+- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-22` · `test/verifs-nuit-2026-12-22` (retirés par `pr:merger`).
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
 que la tâche de nuit ouvre quand il y a des rouges nouveaux (skill `/trier-nuit`, décision de
@@ -28,6 +29,43 @@ navigateurs. Le tri s'ouvre désormais quel que soit le nombre (#3833).
 Rouges connus, à ne pas retrier (au 2026-12-06) : #2866 #2536 #2492 sous Firefox (plantage du
 Firefox de Playwright 1.65, corrigé par Playwright 1.66) ; #2978 sous Firefox (E88) ; #2634
 Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `editeur-apercu`).
+
+## Nuit du 2026-12-22
+
+_Main joué : 5ee9ff3d55. 29 rouges nouveaux (neuf tests), 0 preuve cassée. La nuit a ouvert le tri.
+Rejoué sur 380f819e43 (Chrome, Firefox, Android ; WebKit jamais de jour), PR
+`test/verifs-nuit-2026-12-22`._
+
+- **affectations-declinaison › menu Déclinaison**, **figures › #1341**, **fiches › #1379 page des
+  templates**, **base-locale-paquet9 › #2977 tournois et styles** (cinq navigateurs, deux essais) :
+  **défaut du test, changement voulu** b7b945e665 (V337, accents des libellés du prof : « Créer
+  l'assignation », « Créer le tag », « Créer le template », « Terminés », « Templates par défaut »).
+  Libellés recalés, attendus inchangés ; de même « Terminés 4 » dans #2986, sauté cette nuit (non
+  rejoué). Verts sur Chrome, Firefox, Android. Un accent oublié par V337 au passage : V352.
+- **programme › #1581 exercice rangé** (cinq navigateurs, deux essais) : **défaut du test,
+  changement voulu** f3d2e1bec0 (ADR 0058 : « Points de programme » montre un bloc par niveau qui a
+  des points sur les notions de l'exercice, plus d'après les niveaux cochés). « Algèbre » y paraît
+  quatre fois (5e, 4e, 3e, 2de, comme en base). Le test lit le bloc de la 5e ; « aucune autre
+  branche » reste vérifié sur toute la carte. Vert sur Chrome, Firefox, Android.
+- **mathoux-palotin-ecran › #1747 réveil** (Chrome, deux essais ; vert le 21) : **défaut du test,
+  décor**. Il fait porter lunettes rondes et béret à eleve14, qui ne les possède pas (clé étrangère
+  `student_mathoux_glasses_fkey`). Écrit le 20, il ne passait que grâce aux achats laissés par la
+  nuit du 20 arrêtée, retirés au tri du 21. Le groupe pose désormais ces deux achats, retirés par
+  l'`afterAll`. Groupe E114 vert sur Chrome.
+- **base-locale-paquet9 › #3012 2048** (Firefox, deux essais ; rouge aussi le 14) : **défaut du
+  test, artefact du navigateur**. L'erreur relevée est celle de `/python?file=…`, pas de 2048 : la
+  trace montre cette page en chargement après la connexion, puis ses modules coupés par le `goto`
+  vers `/games/2048`. Une erreur de module de Firefox qui nomme une autre page que celle regardée
+  est écartée ; la même sur la page regardée reste une erreur. Vert sur Chrome, Firefox, Android.
+- **seances-paquet6 › #2550 Flash-cards et Course aux nombres** (iPhone, deux essais ; rouge aussi
+  du 16 au 18, sauté les 19 et 21) : **défaut du test**. Le centrage du champ (correctif de la nuit
+  du 16) ne suffit pas : l'en-tête collant de la Course descend à 353 px sur un écran de 659, plus
+  bas que le centre. Le champ est amené aux deux tiers. Sous Chrome à 393 × 659, l'ancien rougit de
+  la même façon, le nouveau est vert ; vert aussi sur Chrome, Firefox, Android.
+- **suivi-paquet8 › #2720 carte de cours sur les suites** (iPhone, deux essais) : **vrai défaut,
+  E122**. Depuis V346 (#4410, z-50 en séance), l'écusson du Palotin couvre « Voir la correction » en
+  bas de la carte : le bouton ne se touche plus. Reproduit sous Chrome à 393 × 659 ; en prod depuis
+  0.167.0. Test laissé rouge. (Le verso en miroir sur la capture : artefact WebKit connu, E108.)
 
 ## Nuit du 2026-12-21
 
