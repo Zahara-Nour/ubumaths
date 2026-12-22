@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : rangement mergé (#4458), migration en attente._
+_Mis à jour le 2026-12-22 : 16 brouillons rangés en prod, relecture en attente._
 
-- **État** : 16 brouillons en prod, `4f599434` complété en prod, migration de rangement sur `main` (#4458) ·
-  **Prochaine action** : après `db:migrate`, vérifier en prod (lecture seule) nœuds et points des 16 brouillons ;
-  relecture par David dans `/dev/modeles`, corrections, publication (`publier-lot`), puis fichier des séries dans un
-  worktree neuf (`series-4e-pourcentages-fichier`, sur le modèle de `questions/series-4e-ratios-fichier.py`) ·
-  **En attente de David** : `pnpm db:migrate` (seule migration en attente :
-  `20261222165723_questions_4e_series_pourcentages_rangement_tags`), puis la relecture · **Pièges** : une correction
-  se fait dans le générateur, puis `create-questions --mettre-a-jour` (jamais un titre changé) · **Worktree** : aucun.
+- **État** : 16 brouillons rangés et tagués en prod (vérifié) ; `4f599434` complété en prod · **Prochaine action** :
+  après la relecture, corrections s'il y en a, puis publication par David (`publier-lot.ts`, lot
+  `scripts/questions/4e-series-pourcentages`) ; ensuite fichier des séries dans un worktree neuf
+  (`series-4e-pourcentages-fichier`, sur le modèle de `questions/series-4e-ratios-fichier.py`) · **En attente de
+  David** : relire les 16 brouillons, `/dev/modeles?noeud=4&statut=draft` (ce sont les seuls brouillons de 4e) ·
+  **Pièges** : une correction se fait dans le générateur (qui garde les ids), puis `create-questions --publier
+--mettre-a-jour` ; jamais un titre changé · **Worktree** : aucun.
 
 ---
 
@@ -164,3 +164,5 @@ David) :
   `migrations-rangement-tags` vert.
 - 2026-12-22 : PR #4458 mergée. `4f599434` complété en prod par David (relu conforme). `migration list --linked` : la
   migration de rangement est la seule en attente.
+- 2026-12-22 : `db:migrate` par David ; rangement des 16 brouillons vérifié en prod (11 sur « calculs de
+  pourcentages », 5 sur « variations en pourcentage », un point chacun). Relecture demandée.
