@@ -1,23 +1,20 @@
 ---
 title: Lot d'écarts calculatrice-milliers — groupement des chiffres dans la calculatrice
 date: 2026-12-22
-status: en cours
+status: clos
 ---
 
 # Lot `calculatrice-milliers` (V354)
 
 ## Reprendre ici
 
-- **État** : codé, testé, revu (`code-reviewer`), vu à l'écran le 2026-12-22 ; PR à merger une
-  fois la CI verte (`pnpm pr:merger`).
-- **Prochaine action** : après le merge, clore le lot (barrer V354, `ecarts-lots.md`, archiver ce
-  journal).
-- **En attente de David** : rien (le `deploy:prod` livrera la correction).
+- **État** : lot clos. #4453 mergée le 2026-12-22 ; V354 attend le `deploy:prod`.
+- **Prochaine action** : aucune. Après la mise en prod, barrer V354 au registre.
+- **En attente de David** : le `deploy:prod`.
 - **Pièges** : ne pas grouper à la source (conduite) : la calculatrice relit la réponse (`Ans`,
   comparaison exacte / approchée), d'où la session `ungrouped` de `lineSessionOf`
   (`calculs.ts`). « Copier » envoie `choice.latex`, pas ce qui est affiché.
-- **Worktree** : `../ubumaths-wt-ecarts-calculatrice-milliers`, branche
-  `fix/ecarts-calculatrice-milliers`.
+- **Worktree** : retiré au merge.
 
 ## Écart
 
@@ -84,3 +81,4 @@ copie et `Ans` restent sans espace.
 - Revue (Sonnet) : trois affichages oubliés, corrigés : note du seuil (Suites), note du tableau
   (Fonctions), tirages (Hasard). Test de la ligne tapée et d'`Ans` renforcé.
 - Écran (Chrome, 390 et 1000 px) : Calculs, `tabuler f`, tableau de Fonctions, Statistiques.
+- Hors lot, inscrit au registre : V357 (`2^20` tapé s'affiche « 2²0 »).
