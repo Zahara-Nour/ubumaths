@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : V340 corrigé dans le contenu + garde `checkTemplate` (`validators/solution-collee.ts`) ; migration `20261222111945_questions_series_corrige_contenu.sql` (286 modèles) ; PR à ouvrir.
-- **Prochaine action** : PR, CI, merge (à la main : diff > 20 000 lignes), puis `pnpm db:migrate` depuis `main` (David d'accord, 2026-12-22).
-- **En attente de David** : les 3 brouillons de la prod (4e ratios : 7f5677fb, b37659eb, f0171440 ; sources corrigées, base non touchée) : `create-questions --mettre-a-jour` du lot `4e-series-ratios` avant de les publier.
-- **Pièges** : migration de 6 Mo, garde = contenu exact relevé en prod le 2026-12-22 ; un modèle retouché d'ici là la fait échouer en entier → la régénérer (`migration-contenu.ts --dir scripts/questions/series-corrige`). `db:migrate` pousse TOUTES les migrations en attente : regarder la liste avant.
-- **Worktree** : `../ubumaths-wt-ecarts-series-corrige`, branche `fix/ecarts-series-corrige`.
+- **État** : #4430 mergée et migrée (286 modèles). 2e PR (3 ratios de 4e publiés entre-temps) : branche `fix/ecarts-series-corrige-ratios`.
+- **Prochaine action** : merger la 2e PR, `db:migrate`, vérifier en prod (0 publié refusé par la garde), puis clore le lot (registre, `ecarts-lots.md`, archive).
+- **En attente de David** : 4 brouillons de 5e équations (e2df5822, dcaf2d65, a12a2a11, 3031dc6b) encore collés : `create-questions --mettre-a-jour` du lot `5e-series-equations` avant publication.
+- **Pièges** : une session de séries sans la garde (branche antérieure à #4430) peut encore publier du collé ; relire la prod avant de clore. `db:migrate` pousse tout : `migration list --linked` d'abord.
+- **Worktree** : `../ubumaths-wt-ecarts-series-corrige`.
 
 ## Écarts du lot
 
@@ -26,3 +26,4 @@
 - **Après merge de `origin/main`** (59 commits) : 7 sources neuves (`4e-series-ratios`, `5e-series-equations`) et leurs 2 générateurs, encore collés → corrigés ; la prod n'a pas bougé (287 publiés, 3 brouillons : les ratios de 4e).
 - **Garde** (David : « fais les 2 », 2026-12-22) : `checkTemplate` refuse une étape qui commence par `{{solution:html}}` collé (mot, formule, guillemet) ou suivi d'une espace et d'une majuscule. **Piège trouvé par la garde** : « Trouver un diviseur » (71621ba5) écrit `{{solution:html}} est un diviseur de …` (réponse sujet de la phrase, correct) ; ma 1re règle y avait mis un point → rendu, retiré du lot, migration régénérée (286 modèles) ; espace + minuscule ou formule laissé par la garde. Balayage de `scripts/`, `data/`, `tests/` : 0 étape refusée. Tests : garde 8 verts, `review/` + publication 1428 verts, intégration 758 verts, `check:incremental` 0.
 - **Revue** (`code-reviewer`, Sonnet) : aucun bloquant. Mineur 1 corrigé : la garde laissait passer `{{solution:html}} $a^0=1$ : …` (espace + formule qui ouvre une phrase) ; refusé désormais, sauf formule qui prolonge la réponse (`=`, `<`, `>`, `~`, `\,`, `\unit`, `\%`, `\approx`, `\text`). Mineur 2 (unité collée `{{solution:html}}%` refusée) : aucun cas, laissé. Balayage : 0 refus ; tests 1430 verts.
+- **#4430 mergée, `db:migrate` passé** (2026-12-22, seule migration en attente) : en prod, 1083 étapes en `{{solution:html}}. `, 71621ba5 intact. **Restaient** : les 3 ratios de 4e, publiés par leur session après mon relevé (contenu collé) → 2e migration `20261222113804_questions_series_corrige_ratios_contenu.sql` (lot `scripts/questions/series-corrige-ratios/`) ; 4 brouillons de 5e équations créés à 11 h 29 depuis des fichiers encore collés (e2df5822, dcaf2d65, a12a2a11, 3031dc6b) → `create-questions --mettre-a-jour` du lot `5e-series-equations` par David avant publication (sources corrigées sur `main`).
