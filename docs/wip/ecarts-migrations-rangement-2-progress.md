@@ -2,8 +2,10 @@
 
 ## Reprendre ici
 
-- **État** : lot pris le 2026-12-22, garde du statut en cours d'écriture (tests d'abord).
-- **Prochaine action** : tests rouges, générateur, revue, PR, puis clore L234 au registre.
+- **État** : L234 corrigé sur la branche, testé (86 tests unitaires, 999 d'intégration) et relu
+  (`code-reviewer`, rien de bloquant).
+- **Prochaine action** : PR, merge ; puis barrer L234 au registre, « fait » dans `ecarts-lots.md`,
+  journal archivé. Rien à migrer.
 - **En attente de David** : rien.
 - **Pièges** : les migrations déjà jouées ne changent pas ; leurs fixtures n'ont pas de `statut`.
 - **Worktree** : `../ubumaths-wt-ecarts-migrations-rangement-2`, branche `fix/ecarts-migrations-rangement-2`.
@@ -17,3 +19,5 @@
   migration (nœud, niveaux, statut, tags) ». Le générateur ne la tenait pas pour le statut.
 - Les niveaux ajoutés suivent la même garde : sinon le rollback laisserait le tag et retirerait
   le niveau, donc un point d'un niveau que le modèle n'a plus.
+- Revue : le rollback verrouille aussi les modèles (`for update`) avant de lire leur statut, sinon
+  une publication validée entre deux instructions le laisserait à moitié défait.

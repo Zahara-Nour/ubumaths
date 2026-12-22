@@ -56,6 +56,8 @@ interface Etat {
 	tags: string[];
 	/** id du modèle → niveaux */
 	grades: Map<string, string[]>;
+	/** id du modèle → statut */
+	statuts: Map<string, string>;
 	/** Dates de modification distinctes des modèles du lot */
 	dates: string[];
 	/** État du trigger `updated_at` : `O` = actif */
@@ -132,6 +134,12 @@ async function poserEtatProd(pg: Client, cas: Cas): Promise<void> {
 		timestamp: AVANT
 	});
 	await sansHorodatage(pg, async () => {
+		for (const m of [...cas.niveaux, ...cas.tags]) {
+			await pg.query('update public.question_templates set status = $2 where id = $1', [
+				m.id,
+				m.statut
+			]);
+		}
 		for (const m of cas.niveaux) {
 			await pg.query(
 				`update public.question_templates
@@ -172,8 +180,14 @@ async function lireEtat(pg: Client, cas: Cas): Promise<Etat> {
 	const ids = idsDe(cas);
 	const chemins = new Map<string, string>();
 	for (const [id, node] of await readNodePaths(pg)) chemins.set(id, node.path);
-	const q = await pg.query<{ id: string; node: string | null; grades: string[]; updated_at: Date }>(
-		`select id, classification_node_id as node, grades, updated_at
+	const q = await pg.query<{
+		id: string;
+		node: string | null;
+		grades: string[];
+		status: string;
+		updated_at: Date;
+	}>(
+		`select id, classification_node_id as node, grades, status, updated_at
 		   from public.question_templates where id = any($1::uuid[])`,
 		[ids]
 	);
@@ -190,6 +204,7 @@ async function lireEtat(pg: Client, cas: Cas): Promise<Etat> {
 		noeuds: new Map(q.rows.map((r) => [r.id, chemins.get(r.node ?? '') ?? '∅'])),
 		tags: t.rows.map((r) => `${r.template_id}§${r.code}`).sort(),
 		grades: new Map(q.rows.map((r) => [r.id, r.grades])),
+		statuts: new Map(q.rows.map((r) => [r.id, r.status])),
 		dates: [...new Set(q.rows.map((r) => r.updated_at.toISOString()))],
 		trigger: g.rows[0]?.tgenabled ?? '∅'
 	};
@@ -578,6 +593,7 @@ function casSynthetique(a: Emplacement, b: Emplacement, deux?: Paire): Cas {
 			id: SYNTHETIQUES[5],
 			title: 'Second tag',
 			fichier: '06.json',
+			statut: 'published',
 			noeud: deux.chemin,
 			avant: [deux.premier],
 			ajoutes: [deux.second]
@@ -588,6 +604,7 @@ function casSynthetique(a: Emplacement, b: Emplacement, deux?: Paire): Cas {
 			id: SYNTHETIQUES[3],
 			title: 'Quotient',
 			fichier: '04.json',
+			statut: 'published',
 			avant: ['CM2'],
 			apres: ['CM2', '6']
 		}
@@ -683,6 +700,54 @@ describe('cas synthétique (générateur)', () => {
 			await expect(pg.query(readFileSync(cas.migration, 'utf-8'))).rejects.toThrow(
 				/modèles plus en brouillon depuis le relevé : 1/
 			);
+		});
+	});
+
+	it.each([
+		['à taguer', () => cas.tags[0]],
+		['qui gagne un niveau', () => cas.niveaux[0]]
+	])('un modèle %s dont le statut a changé depuis le relevé fait échouer (L234)', async (_, le) => {
+		await enTransaction(pg, async () => {
+			await poserEtatProd(pg, cas);
+			await pg.query(`update public.question_templates set status = 'draft' where id = $1`, [
+				le().id
+			]);
+			await expect(pg.query(readFileSync(cas.migration, 'utf-8'))).rejects.toThrow(
+				new RegExp(`statut de ${le().id.slice(0, 8)} changé depuis le relevé : draft`)
+			);
+		});
+	});
+
+	it('rollback : un modèle dont le statut a changé depuis la migration garde nœud, tags et niveaux ; les autres sont défaits (L234)', async () => {
+		await enTransaction(pg, async () => {
+			await poserEtatProd(pg, cas);
+			await pg.query(readFileSync(cas.migration, 'utf-8'));
+			const publie = cas.ranges[0].id;
+			const changes = [publie, cas.tags[0].id, cas.niveaux[0].id];
+			await pg.query(
+				`update public.question_templates
+				    set status = case status when 'draft' then 'published' else 'draft' end
+				  where id = any($1::uuid[])`,
+				[changes]
+			);
+			const avant = await lireEtat(pg, cas);
+			await pg.query(extractRollback(cas.migration));
+			const apres = await lireEtat(pg, cas);
+			const tagsDe = (e: Etat) => e.tags.filter((t) => changes.some((id) => t.startsWith(id)));
+			expect(tagsDe(avant)).toHaveLength(3);
+			expect(tagsDe(apres)).toEqual(tagsDe(avant));
+			expect(changes.map((id) => apres.noeuds.get(id))).toEqual(
+				changes.map((id) => avant.noeuds.get(id))
+			);
+			expect(changes.map((id) => apres.grades.get(id))).toEqual(
+				changes.map((id) => avant.grades.get(id))
+			);
+			expect(apres.statuts).toEqual(avant.statuts);
+			// Témoin : les modèles encore en brouillon sont bien défaits
+			const autres = cas.ranges.filter((m) => m.id !== publie);
+			expect(autres.map((m) => apres.noeuds.get(m.id))).toEqual(autres.map(() => '∅'));
+			expect(apres.tags).toEqual(tagsDe(apres));
+			expect(apres.trigger).toBe('O');
 		});
 	});
 
