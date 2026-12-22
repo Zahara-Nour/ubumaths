@@ -1,0 +1,147 @@
+name: Suite entière de main
+
+# La suite de tests entière (serveur et client) sur main, toutes les 2 heures.
+#
+# Depuis le 2026-12-22, une PR de code ne lance que les tests liés aux fichiers qu'elle
+# change (quality.yml, sortie `cible` de la porte de la CI) : les tests des PR prenaient
+# 60 % des minutes de runner et saturaient la file, jusqu'à ralentir les mises en prod.
+# Ce que le ciblage laisse passer (un test qui parcourt un dossier entier, un fichier lu
+# sans import ni nom) est attrapé ici au plus 2 heures après le merge, au lieu de l'être
+# pendant `pnpm deploy:prod`, dont le commit de version garde sa CI complète.
+#
+# Ne tourne que si du code a changé depuis le dernier commit dont la suite entière est
+# connue (scripts/ci-suite-entiere-utile.sh) : au plus 12 passages par jour.
+#
+# ⚠️ Workflow À PART, et noms de jobs à lui : `pnpm deploy:prod` lit le dernier run de
+# quality.yml et le check « CI Summary » du commit de version. Un run planifié dans
+# quality.yml, tombé sur ce commit, passerait pour sa CI.
+# Les deux jobs de tests recopient ceux de quality.yml (`test-server`, `test-client`) :
+# une retouche là-bas se reporte ici.
+#
+# Un rouge : GitHub écrit à la dernière personne qui a modifié la ligne `cron`.
+
+on:
+  schedule:
+    # Toutes les 2 heures, à la minute 23 (hors des heures pleines de GitHub). UTC.
+    - cron: '23 */2 * * *'
+  workflow_dispatch: # à la main : tourne toujours, même sans code changé
+
+# Un seul passage à la fois ; un passage en cours n'est jamais coupé (son verdict sert
+# de référence au suivant).
+concurrency:
+  group: suite-entiere-main
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  utile:
+    name: Du code a-t-il changé ?
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      utile: ${{ steps.utile.outputs.utile }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          # Assez d'historique pour retrouver le commit du dernier verdict et le dernier
+          # commit de version ; introuvables → la suite tourne (dans le doute).
+          fetch-depth: 400
+
+      - name: Du code a-t-il changé depuis le dernier verdict ?
+        id: utile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "Lancement à la main : la suite entière tourne."
+            echo "utile=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Le dernier passage qui a rendu un verdict (vert ou rouge), hors celui-ci. Un
+          # passage vert sans tests (aucun code changé) compte aussi : son commit a le
+          # même code que celui qu'il a pris pour référence.
+          verdict="$(gh run list --repo "${{ github.repository }}" --workflow suite-entiere-main.yml \
+            --branch main --limit 30 --json databaseId,headSha,conclusion \
+            --jq '[.[] | select(.databaseId != ${{ github.run_id }}) | select(.conclusion == "success" or .conclusion == "failure")] | .[0].headSha // ""' || true)"
+          echo "Commit du dernier verdict : ${verdict:-aucun}"
+          bash scripts/ci-suite-entiere-utile.sh "$verdict" >> "$GITHUB_OUTPUT" || echo "utile=true" >> "$GITHUB_OUTPUT"
+
+  serveur:
+    name: Suite entière, tests serveur (shard ${{ matrix.shard }}/4)
+    needs: utile
+    if: needs.utile.outputs.utile == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Create CI env (placeholders)
+        run: cp .github/ci.env .env
+
+      - name: Run server tests (shard ${{ matrix.shard }}/4)
+        run: pnpm exec vitest run --project server --shard=${{ matrix.shard }}/4
+
+  client:
+    name: Suite entière, tests client (shard ${{ matrix.shard }}/2)
+    needs: utile
+    if: needs.utile.outputs.utile == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    # Même image que le job `test-client` de quality.yml (raisons là-bas) : monter les
+    # deux tags ensemble.
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.0-noble
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Create CI env (placeholders)
+        run: cp .github/ci.env .env
+
+      - name: Chromium (fourni par l'image)
+        run: pnpm exec playwright install chromium
+
+      - name: Run client tests
+        env:
+          # GC de Chromium forcé après chaque fichier de test : voir quality.yml.
+          VITEST_CHROMIUM_GC_DISK_THRESHOLD_GB: '100000'
+        run: pnpm exec vitest run --project client --shard=${{ matrix.shard }}/2

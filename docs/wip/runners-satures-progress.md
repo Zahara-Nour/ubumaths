@@ -102,7 +102,7 @@ Aux trois recommandations, David a répondu « je te suis » :
 
 Puis, à la question « où tourne la suite entière entre la PR et le déploiement ? », David a répondu **B** : en plus du commit de version, sur `main` toutes les 2 heures si `main` a bougé. (A = commit de version seul ; C = à chaque merge, écarté : c'est la situation d'avant le 2026-11-01.)
 
-## PR 3 : tests ciblés sur les PR (phase 0, comportements proposés, PAS encore validés par David)
+## PR 3 : tests ciblés sur les PR (phase 0 validée par David le 2026-12-22, seuil de 200 par projet)
 
 **Nominal**
 
@@ -141,3 +141,13 @@ Par l'API de vitest (`createVitest` avec `related`, puis `getRelevantTestSpecifi
 | #4433 | 23               | 0              | 226               |
 
 #4441, #4435, #4434, #4432 : aucun fichier de code de ce type. Les tests client se ciblent donc aussi : 0 test sur 9 PR de 13, au plus un tiers de la suite (#4433). Un composant très partagé (#4440 : 2 `.svelte`, 112 tests) reste sous le seuil de 200.
+
+### Réalisation de la PR 3 (2026-12-22)
+
+- `scripts/ci-nature-changement.sh` : deuxième sortie `cible` (porte de la CI) ; `CI_COMPLETE=true` = étiquette `ci-complete`, lue par l'API dans `quality.yml`.
+- `scripts/ci-tests-lies.ts` + `scripts/lib/tests-cibles.ts` : tests liés par les imports (API de vitest) **et** tests qui écrivent le nom d'un fichier changé (`git grep`). Ce second lien n'était pas dans la phase 0 : 163 tests serveur lisent des fichiers ou lancent des scripts sans les importer (`spawnSync`, `readFileSync`), que `related` ne voit pas.
+- `scripts/ci-lancer-tests-cibles.sh` : shard 1 lance, les autres s'arrêtent ; TOUT ou échec → suite entière.
+- `.github/workflows/suite-entiere-main.yml` + `scripts/ci-suite-entiere-utile.sh` : décision B. Workflow à part parce que `deploy-prod.sh` lit le dernier run de `quality.yml` et le check « CI Summary » du commit (lignes 264 à 277) : un run planifié dans `quality.yml` aurait pu passer pour la CI du commit de version. « Main a bougé » = du code a changé (les commits de doc ne comptent pas).
+- Écart avec la phase 0 : les shards 2 à 4 ne s'arrêtent pas « tout de suite » mais après l'installation (~1 min 30), parce que le nombre de tests liés ne se connaît qu'avec vitest installé.
+- Vérifié en local sur de vraies PR : #4443 serveur 9 tests, #4440 client 112, #4433 serveur TOUT, #4441 aucun. Cette PR touche `.github/` : sa propre CI tourne en suite entière, le chemin ciblé se verra sur la première PR de code suivante.
+- Non vérifiable avant le merge : le `cron` (GitHub ne lance un workflow planifié que depuis `main`). À lancer à la main après le merge (`gh workflow run suite-entiere-main.yml`).
