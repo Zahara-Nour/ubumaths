@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V352 · L236 · M81 · C71 · D62 · T55 · E122
+Derniers numéros : V354 · L236 · M81 · C71 · D62 · T55 · E122
 
 ## Écarts
 
@@ -786,3 +786,5 @@ Derniers numéros : V352 · L236 · M81 · C71 · D62 · T55 · E122
 - T55 · RGPD · conformite · accord des parents : le prof n'a pas de droit UPDATE sur les demandes (parental_consents) des élèves hors classe (policy « Teachers can update consents for their students » liée à class_members) ; pour eux, closePendingConsentRequest et la mise à jour de last_email_sent_at (/api/consent/send-email) touchent zéro ligne : changer l'adresse du parent rend 409. Défaut de fonctionnement, sans risque. Relevé par l'audit de la PR 2 du lot consentement-jeton, 2026-12-21 · preuve : à la main · à faire
 - E122 · vérification à l'écran · palotins · Séance d'entraînement (/automaths/test, mode typing) au téléphone : l'écusson du Palotin (PalotinPresence, fixed right-6 bottom-20, z-50 en séance depuis 2b2e8e8dcd et cff60eafd3, V346, #4410) couvre le bouton rond « Voir la correction » de la carte quand elle finit au bas de l'écran : le bouton ne se touche plus et la carte ne défile pas. En prod depuis 0.167.0. Il mord aussi sur le bouton « haut de page » de la Course aux nombres (vu sur la capture). Trouvé par la nuit du 2026-12-22 (#2720 carte de cours sur les suites, suivi-paquet8.spec.ts, iphone), reproduit seul sous Chrome à 393 × 659 (test.use viewport, isMobile, hasTouch) · preuve : à la main · à faire
 - V352 · bug visible · fiches · Page d'un template de fiche (/dashboard/teacher/contenu/worksheets/templates/[id]) : le message après « Sauvegarder » dit « Template mis a jour » sans accent (+page.server.ts, oublié par V337) ; e2e/verifs/fiches.spec.ts (#1379) attend ce texte, à changer avec. Relevé par le tri de la nuit du 2026-12-22 · preuve : à la main · à faire
+- V353 · bug visible · Atelier (console) · un nombre écrit avec des espaces de milliers est refusé dans une ligne de la console (123 450 + 1 → « Nombre « 450 » écrit après un facteur »), alors que la calculatrice l'accepte depuis V232 et que la console affiche ses réponses groupées depuis V341 ; la copie d'une réponse reste sans espace pour cette raison · preuve : à la main · à faire
+- V354 · bug visible · calculatrice · les réponses de la calculatrice ne groupent pas les chiffres (1 000 000/4 → 250000, binomiale(10;0,5;3) → 0,1171875) ; la conduite les rend non groupées à la calculatrice (session ungrouped, V341) car elle relit la réponse (Ans, comparaison exacte/approchée) et chaque application a son propre affichage · preuve : à la main · à faire
