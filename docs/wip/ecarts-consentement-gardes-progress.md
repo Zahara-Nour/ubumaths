@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-- **État** : PR 1 (#4449, T55) mergée le 2026-12-22. PR 2 (T54, migration `20261222151115`) prête sur `fix/ecarts-consentement-gardes-2`.
-- **Prochaine action** : après le `deploy:prod` de la PR 1, merger la PR 2, puis `db:migrate`, puis barrer T54 et T55 et clore le lot.
-- **En attente de David** : `deploy:prod` de la PR 1 ; jeton du MCP Supabase à renouveler (« Unauthorized » le 2026-12-22), pour relire en prod, avant `db:migrate`, les droits de `parental_consents`, les policies DELETE/ALL de `profiles` et `cron.job`.
-- **Pièges** : la migration refuse des écritures que le code en prod fait encore avec le client du prof ; elle ne part qu'après le `deploy:prod` de la PR 1.
+- **État** : PR 1 (#4449, T55) en prod le 2026-12-22 (v0.170.0). PR 2 (#4454, T54, migration `20261222151115`) ouverte, CI verte, pas mergée.
+- **Prochaine action** : relire en prod, par le MCP Supabase, les droits de `parental_consents`, les policies DELETE/ALL de `profiles` et `cron.job` ; puis merger la PR 2, `db:migrate`, barrer T54 et T55 et clore le lot.
+- **En attente de David** : jeton du MCP Supabase à renouveler (« Unauthorized » le 2026-12-22, encore après le `deploy:prod`), puis session à relancer.
+- **Pièges** : ne pas merger la PR 2 avant cette relecture : une fois sur `main`, sa migration part au prochain `db:migrate` de n'importe quelle session.
 - **Worktree** : `../ubumaths-wt-ecarts-consentement-gardes`, branche `fix/ecarts-consentement-gardes-2`.
 
 ## Écarts (vérifiés par lecture du code le 2026-12-22, toujours vrais)
