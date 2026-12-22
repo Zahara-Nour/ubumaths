@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : lot mergé (#4461), 29 brouillons rangés en prod, relecture à faire._
+_Mis à jour le 2026-12-22 : 29 modèles publiés, fichier des 30 séries prêt, essai local bon._
 
-- **État** : 29 brouillons en prod, rangés (nœud et point vérifiés) ; erreurs prévues des 7 modèles publiés écrites
-  et relues en prod · **Prochaine action** : après publication, fichier des séries (worktree
-  `series-5e-volumes-fichier`), simulation, essai local, écriture en prod, PR, clôture · **En attente de David** :
-  relecture (`/dev/modeles?noeud=5&statut=draft`), puis
-  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/5e-series-volumes --publier` depuis le dépôt
-  principal · **Pièges** : `b79d4cb7` et `355bd41a` ont le même titre (essai local) · **Worktree** : aucun.
+- **État** : 29 modèles publiés en prod ; `5-volumes.json` commité sur la branche `feat/series-5e-volumes-fichier`
+  (30 séries, 131 items) ; simulation prod : 30 prêtes, 0 refus ; essai local : 30 enregistrées et rattachées,
+  relance sans écriture, page du chapitre relue, 0 erreur de console · **Prochaine action** : après l'écriture,
+  vérifier en prod (30 séries, 30 rattachements), commiter les ids, PR, merge, clôture · **En attente de David** :
+  `creer-series-chapitre.ts --fichier …/5-volumes.json --publier` (chemins absolus du worktree) · **Worktree** :
+  `../ubumaths-wt-series-5e-volumes-fichier`.
 
 ---
 
