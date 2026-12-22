@@ -10,7 +10,7 @@ _Mis à jour le 2026-12-22, tri de la nuit du 2026-12-22 (PR #4428, mergée)._
 
 - **État** : nuit du 2026-12-22 triée : 29 rouges nouveaux, neuf tests. Huit tests recalés ou corrigés (affectations, #1341, #1379, #1581, #2977, #3012 2048, #1747, #2550), un vrai défaut laissé rouge : E122 (le Palotin couvre « Voir la correction » au téléphone, en prod depuis 0.167.0).
 - **Prochaine action** : nuit du 2026-12-23 : les huit tests verts sur les cinq navigateurs, #2550 sur iPhone surtout (corrigé sans WebKit, prouvé sous Chrome à la même taille).
-- **En attente de David** : décider quand prendre E122, qui touche les élèves en prod (à prendre tôt, rangé dans aucun lot).
+- **En attente de David** : rien. E122 est pris par le lot `palotins-3` (journal `ecarts-palotins-3`).
 - **Rouges à ne pas retrier** : #1748 (E113), E107, E120, #2720 sur iPhone (E122), `chapitres` #1394 sur iPhone.
 - **Pièges en cours** : une nuit arrêtée (« délai dépassé ») saute les `afterAll` : la base locale garde le décor du test interrompu ; regarder les dates en base (`purchased_at`, `age_declared_at`) avant de classer ; un test écrit entre-temps peut dépendre de ce décor sali (#1747). Le décor bouge aussi par les captures de la doc : compter en base, jamais en dur. WebKit interdit de jour : rejouer un rouge iPhone sous Chrome avec `test.use({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true })`.
 - **Worktree / branche** : aucun (retirés après le merge de #4428).
