@@ -114,8 +114,12 @@ describe('V185 — k parmi n', () => {
 	it('3 parmi 10 = 120', () => {
 		expect(answer(atelier(), '3 parmi 10')).toBe('120');
 	});
+	it('3 parmi 1 000 : les milliers se lisent (V353)', () => {
+		expect(answer(atelier(), '3 parmi 1 000')).toBe(answer(atelier(), '3 parmi 1000'));
+		expect(answer(atelier(), '3 parmi 1 000')).toBe('166\u202f167\u202f000');
+	});
 	// Revue : seulement deux entiers seuls, sinon un refus qui dit quoi écrire
-	it.each(['3 parmi 10^2', '2 parmi 2n', '3 parmi 1 000', '2^3 parmi 10', 'x_3 parmi 10'])(
+	it.each(['3 parmi 10^2', '2 parmi 2n', '3 parmi 1 00', '2^3 parmi 10', 'x_3 parmi 10'])(
 		'%s : refusé',
 		(line) => {
 			expect(answer(atelier(), line)).toBe(

@@ -252,7 +252,7 @@ import { readTypedPart } from '#lib/mathAST/cli/core/door.ts';
 import { namedDerivative } from '#lib/mathAST/cli/core/derivative-name.ts';
 import { cellCitedIn, cellInCalculMessage } from '#lib/atelier/grid.ts';
 import { functionsListing, valuesListing } from '#lib/atelier/listing.ts';
-import { groupNumberText } from '#lib/mathAST/digit-grouping.ts';
+import { groupNumberText, ungroupNumbers } from '#lib/mathAST/digit-grouping.ts';
 
 // =============================================================================
 // Types
@@ -2693,6 +2693,57 @@ export function runInput(
 	text: string,
 	provenance: Provenance = 'text'
 ): CalcResult {
+	const line = withoutDigitGroups(session, text);
+	const result = runUngrouped(session, line, provenance);
+	// L'écho reste ce qui a été tapé
+	return line !== text && 'input' in result && result.input === line
+		? { ...result, input: text }
+		: result;
+}
+
+/**
+ * Les commandes où l'espace sépare les arguments (`.binomiale X 10 500`,
+ * `.simuler L M 100`), ou qui lisent des modalités (`.filtrer`) : `10 500` n'y
+ * est pas un nombre (V353, David, 2026-12-22).
+ */
+const SPACED_ARGUMENT_COMMANDS = new Set([
+	'simulate',
+	'frequency',
+	'samples',
+	'draw',
+	'filter',
+	'binomial',
+	'geometric',
+	'uniform',
+	'exponential',
+	'gaussian',
+	'poisson',
+	'student',
+	'chisquared',
+	'fisher',
+	'gamma',
+	'beta',
+	'hypergeometric'
+]);
+
+/** Une ligne qui définit : `a = …`, `f(x) = …`, `u_{n+1} = …`. */
+const DEFINITION_LINE = /^\s*\p{L}[\p{L}\d]*(?:_(?:\w|\{[^{}]*\}))?['′]*\s*(?:\([^()]*\))?\s*=/u;
+
+/**
+ * `123 450 + 1` se lit `123450 + 1` (V353). Une définition garde son écriture,
+ * que l'élève réédite et que le parseur lit déjà ; sauf une liste
+ * (`L = 1 000 ; 2 000`), que les commandes de données relisent case par case.
+ */
+function withoutDigitGroups(session: LineSession, text: string): string {
+	const command = /^\s*\.(\S+)/.exec(text)?.[1];
+	if (command !== undefined) {
+		const name = catalogCommandOf(session.engine, command)?.name ?? command;
+		return SPACED_ARGUMENT_COMMANDS.has(name) ? text : ungroupNumbers(text);
+	}
+	return DEFINITION_LINE.test(text) && !text.includes(';') ? text : ungroupNumbers(text);
+}
+
+function runUngrouped(session: LineSession, text: string, provenance: Provenance): CalcResult {
 	// `avec x ≠ 0` / `dans ]0;+∞[` (tidy-conditions, § 3) : l'hypothèse est
 	// coupée AVANT tout calcul, la ligne se calcule sans elle, puis la lit
 	const split = provenance === 'text' ? hypothesisOf(session, text) : null;
