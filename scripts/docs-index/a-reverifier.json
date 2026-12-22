@@ -24,17 +24,17 @@
 		{
 			"doc": "systeme/cours-et-chapitres.md",
 			"verifie": "2026-12-08",
-			"count": 127
+			"count": 128
+		},
+		{
+			"doc": "systeme/fiches-et-pdf.md",
+			"verifie": "2026-12-08",
+			"count": 101
 		},
 		{
 			"doc": "systeme/jeux-et-economie.md",
 			"verifie": "2026-12-08",
 			"count": 96
-		},
-		{
-			"doc": "systeme/fiches-et-pdf.md",
-			"verifie": "2026-12-08",
-			"count": 94
 		},
 		{
 			"doc": "systeme/geometrie/README.md",
@@ -192,6 +192,16 @@
 			"count": 8
 		},
 		{
+			"doc": "systeme/calculatrice.md",
+			"verifie": "2026-12-08",
+			"count": 7
+		},
+		{
+			"doc": "pratiques/couvrir-un-niveau.md",
+			"verifie": "2026-12-08",
+			"count": 6
+		},
+		{
 			"doc": "systeme/coquille-et-caches.md",
 			"verifie": "2026-12-08",
 			"count": 6
@@ -205,16 +215,6 @@
 			"doc": "systeme/page-erreur.md",
 			"verifie": "2026-12-08",
 			"count": 6
-		},
-		{
-			"doc": "pratiques/couvrir-un-niveau.md",
-			"verifie": "2026-12-08",
-			"count": 5
-		},
-		{
-			"doc": "systeme/calculatrice.md",
-			"verifie": "2026-12-08",
-			"count": 5
 		},
 		{
 			"doc": "systeme/python/architecture.md",
@@ -307,6 +307,11 @@
 			"count": 2
 		},
 		{
+			"doc": "systeme/bataille-czar.md",
+			"verifie": "2026-12-19",
+			"count": 2
+		},
+		{
 			"doc": "systeme/conformite/registre-sous-traitants.md",
 			"verifie": "2026-12-08",
 			"count": 2
@@ -323,6 +328,11 @@
 		},
 		{
 			"doc": "systeme/pnpm-math.md",
+			"verifie": "2026-12-08",
+			"count": 2
+		},
+		{
+			"doc": "systeme/tuteur-ia.md",
 			"verifie": "2026-12-08",
 			"count": 2
 		},
@@ -362,11 +372,6 @@
 			"count": 1
 		},
 		{
-			"doc": "systeme/bataille-czar.md",
-			"verifie": "2026-12-19",
-			"count": 1
-		},
-		{
 			"doc": "systeme/conduite.md",
 			"verifie": "2026-12-08",
 			"count": 1
@@ -383,11 +388,6 @@
 		},
 		{
 			"doc": "systeme/python/store.md",
-			"verifie": "2026-12-08",
-			"count": 1
-		},
-		{
-			"doc": "systeme/tuteur-ia.md",
 			"verifie": "2026-12-08",
 			"count": 1
 		}

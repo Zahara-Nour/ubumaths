@@ -2,6 +2,38 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.169.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.168.0...v0.169.0) (2026-12-22)
+
+### ✨ Features
+
+- **fiches:** la correction non libérée ne part plus au navigateur ([593deff](https://github.com/Zahara-Nour/ubumaths/commit/593defff8b3dc5b95297bcb96aa63bd8150c3f32))
+- **series:** fichier des séries des équations de 5e ([41de474](https://github.com/Zahara-Nour/ubumaths/commit/41de4745f24e61453ca1e570ba026b590bd220f9))
+- **series:** ids de prod des 15 séries des équations de 5e ([f65146f](https://github.com/Zahara-Nour/ubumaths/commit/f65146f1aceee788167757c3af901ec8c0196325))
+- **series:** préparation de 4e équations complétée, chantier 5e équations clos ([e6c5b42](https://github.com/Zahara-Nour/ubumaths/commit/e6c5b42cef8843b4c94e94b622caff675a594d3a))
+
+### 🐛 Bug Fixes
+
+- **calculatrice:** panneau et barre visibles en séance plein écran (E121) ([bfb4448](https://github.com/Zahara-Nour/ubumaths/commit/bfb4448de0496e8ab1266c32966cd94e15286f26))
+- **czar:** fin de bataille, le Czar ne couvre plus les boutons sous Safari (E120) ([7172634](https://github.com/Zahara-Nour/ubumaths/commit/7172634c986f3f4938ea25f6d8388fc31fd6c51f))
+- **fiches:** lien sans compte, valeurs tirées gardées sans la correction ([4280eea](https://github.com/Zahara-Nour/ubumaths/commit/4280eea893578d8675fee61c7eb5a90cc087f5c6))
+- **migrations:** rangement, statut du relevé gardé à l'aller et au rollback (L234) ([c928e3e](https://github.com/Zahara-Nour/ubumaths/commit/c928e3e856fb5b0cbed426763146a07a814b758d))
+
+### 📚 Documentation
+
+- **ecarts:** lot calc-plein-ecran fini, E121 clos ([#4440](https://github.com/Zahara-Nour/ubumaths/issues/4440)) ([c48b20e](https://github.com/Zahara-Nour/ubumaths/commit/c48b20e8397fbe7c109385a53eb70bb664a17ec1))
+- **ecarts:** lot migrations-rangement-2 fini, L234 barré ([#4438](https://github.com/Zahara-Nour/ubumaths/issues/4438)) ([8b69efa](https://github.com/Zahara-Nour/ubumaths/commit/8b69efa10984a60440b647cb4dd52134b490157a))
+- **ecarts:** lot modele-developper clos sans code (l233) ([4c53836](https://github.com/Zahara-Nour/ubumaths/commit/4c53836db5c73ccee754a2ff3da16a81e9f490ba))
+- **ecarts:** lot verifs-czar-webkit fini (E120, [#4437](https://github.com/Zahara-Nour/ubumaths/issues/4437)), journal archivé ([eeaecba](https://github.com/Zahara-Nour/ubumaths/commit/eeaecba757404c6ca1d5945b1d567b4795a3e6fa))
+- **ecarts:** palotins-3 en prod (0.168.0) ([93e61b0](https://github.com/Zahara-Nour/ubumaths/commit/93e61b0c06bb4eb0ab48e48f4d78e0dd3d94e434))
+- **ecarts:** variables d'un exercice lisibles avant la correction (L237) ([396a495](https://github.com/Zahara-Nour/ubumaths/commit/396a49559fde82482be2108141226cd9feb83b8b))
+- **systeme:** lecture du contenu d'une fiche par le serveur, export du tuteur ([3ddcd18](https://github.com/Zahara-Nour/ubumaths/commit/3ddcd18511195bf85729d46396adcf7a60e7a91b))
+- **wip:** corrections-fiches, PR 1 mergée ([#4439](https://github.com/Zahara-Nour/ubumaths/issues/4439)) ([ddf9d8b](https://github.com/Zahara-Nour/ubumaths/commit/ddf9d8b0c6524f98511db88d36450cdca9fa8070))
+- **wip:** ecarts-lots, lots modele-developper, verifs-czar-webkit, migrations-rangement-2, auth-redirection-2, calc-plein-ecran pris ([99053c2](https://github.com/Zahara-Nour/ubumaths/commit/99053c2dfe467b0da5a083aa2519b1482af89593))
+- **wip:** ecarts-lots, T54, T55, V352 et E123 rangés ([c414a1f](https://github.com/Zahara-Nour/ubumaths/commit/c414a1f401ea7465364169c10a4bc3cae7b773ef))
+- **wip:** ecarts-migrations-rangement-2, journal ouvert ([7db1b0e](https://github.com/Zahara-Nour/ubumaths/commit/7db1b0e7767f43e8d757a25d4654c6e82acd39d8))
+- **wip:** journal du lot calc-plein-ecran ([1b3bab0](https://github.com/Zahara-Nour/ubumaths/commit/1b3bab015e0dae994251c3e9cc17b684657a718e))
+- **wip:** lien du journal archivé des équations de 5e ([536e62d](https://github.com/Zahara-Nour/ubumaths/commit/536e62da6094baacf73584b4b9442bee5f8a20a6))
+
 ## [0.168.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.167.0...v0.168.0) (2026-12-22)
 
 ### ✨ Features
