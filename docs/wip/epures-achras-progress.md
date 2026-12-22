@@ -2,19 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22, aucune PR encore._
+_Mis à jour le 2026-12-22, PR #4459 (étape 1)._
 
-- **État** : étape 1 (le bloc) codée, revue Opus passée, constats corrigés ; D4 tranchée
-  (ouverture libre du compas admise pour la perpendiculaire et la parallèle des épures).
-- **Prochaine action** : ouvrir la PR de l'étape 1, la merger CI verte ; puis étape 2 (les modèles
-  du lot 1), après la mise en prod du bloc par David.
-- **En attente de David** : rien.
+- **État** : étape 1 (le bloc : `gestes:`, `tracer:`) livrée par la PR #4459, D1 à D4 tranchées.
+  L'étape 3 (épures hors des jeux de classe) est dans la même PR.
+- **Prochaine action** : étape 2, les modèles du lot 1 (médiatrice, milieu, bissectrice,
+  perpendiculaire, parallèle, triangle équilatéral) : proposer à David les niveaux et les variations.
+- **En attente de David** : mise en prod du bloc (`pnpm deploy:prod`) avant de publier un modèle.
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; la clé `solution:` existe déjà (`solution: oui`, corrigé des automatismes) : autre
   nom pour les gestes de l'auteur ; points cachés comptés comme points de départ par le juge ; instruction imbriquée
   (`perpendiculaire(A, droite(O, A))`) : la droite attendue lue est l'intérieure (§ Les deux
   vérifications) — à corriger avant le lot 2 ; la case `figure` reste dans les jeux de classe
   (seule l'épure en sort).
-- **Worktree** : `../ubumaths-wt-epures-achras`, branche `feat/epures-achras`.
+- **Worktree** : retiré au merge de #4459 ; en ouvrir un neuf pour l'étape 2.
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 3 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
