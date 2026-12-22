@@ -9,6 +9,7 @@
  * Ce que le fichier prouve (migration `consentement_modification_serveur`) :
  *   1. ni le prof ni l'admin ne modifient une demande par l'API, quel que soit le champ, le
  *      statut ou la classe de l'élève : 42501, ligne intacte ;
+ *      Deux barrières : le droit UPDATE retiré, et la garde Q76 ;
  *   2. le serveur (client service) la modifie toujours ;
  *   3. le lien d'une demande fermée n'accorde rien, même si le parent clique PENDANT la
  *      fermeture (la fonction lisait la demande sans la verrouiller).
@@ -82,6 +83,7 @@ async function accorder(token: string) {
 describe('accord des parents : demande modifiée par le serveur seul (T54)', () => {
 	let enClasse: string;
 	let horsClasse: string;
+	let profId: string;
 	let prof: SupabaseClient<Database>;
 	let admin: SupabaseClient<Database>;
 
@@ -93,6 +95,7 @@ describe('accord des parents : demande modifiée par le serveur seul (T54)', () 
 				student_id: studentId,
 				parent_email: ADRESSE,
 				status,
+				email_count: 3,
 				expires_at: expiresAt,
 				consent_given_at: status === 'granted' ? new Date().toISOString() : null,
 				consent_token_hash: lien.hash
@@ -117,6 +120,7 @@ describe('accord des parents : demande modifiée par le serveur seul (T54)', () 
 			.from('class_members')
 			.insert({ class_id: klass.id, student_id: enClasse, status: 'active' });
 		expect(error, 'le décor n’a pas pu être posé').toBeNull();
+		profId = teacher.id;
 		prof = await clientFor(teacher.email);
 		admin = await clientFor(adminProfile.email);
 	});
@@ -166,6 +170,31 @@ describe('accord des parents : demande modifiée par le serveur seul (T54)', () 
 		});
 	});
 
+	it('la garde refuse encore si le droit UPDATE était rendu (seconde barrière)', async () => {
+		const { id } = await poser(enClasse, 'granted');
+		const pg = await connectPostgresClient();
+		await pg.query('begin');
+		try {
+			await pg.query('grant update on public.parental_consents to authenticated');
+			await pg.query(`select set_config('request.jwt.claims', $1, true)`, [
+				JSON.stringify({ sub: profId, role: 'authenticated' })
+			]);
+			await pg.query('set local role authenticated');
+			await expect(
+				pg.query(
+					`update public.parental_consents set parent_email = 'b.zz@example.com' where id = $1`,
+					[id]
+				)
+			).rejects.toMatchObject({
+				code: '42501',
+				message: expect.stringContaining('modifiée que par le serveur')
+			});
+		} finally {
+			await pg.query('rollback');
+			await pg.end();
+		}
+	});
+
 	it('le serveur modifie toujours une demande', async () => {
 		const { id } = await poser(enClasse, 'expired');
 		const { data, error } = await service
@@ -186,7 +215,7 @@ describe('accord des parents : demande modifiée par le serveur seul (T54)', () 
 	it('le parent clique pendant la fermeture : la demande reste fermée', async () => {
 		const { id, token } = await poser(enClasse, 'pending');
 		const pg = await connectPostgresClient();
-		let clic: ReturnType<typeof accorder>;
+		let clic: ReturnType<typeof accorder> | undefined;
 		await pg.query('begin');
 		try {
 			await pg.query(
@@ -200,7 +229,7 @@ describe('accord des parents : demande modifiée par le serveur seul (T54)', () 
 					async () =>
 						(
 							await pg.query(
-								`select count(*)::int as n from pg_locks where not granted and pid <> pg_backend_pid()`
+								`select count(*)::int as n from pg_locks l where not l.granted and pg_backend_pid() = any(pg_blocking_pids(l.pid))`
 							)
 						).rows[0].n,
 					{ timeout: 5000 }
@@ -209,6 +238,8 @@ describe('accord des parents : demande modifiée par le serveur seul (T54)', () 
 		} finally {
 			await pg.query('commit');
 			await pg.end();
+			// Attente en échec : ne pas laisser le clic courir pendant le test suivant.
+			await clic?.catch(() => {});
 		}
 		expect(await clic).toMatchObject({ success: false, error: 'TOKEN_EXPIRED' });
 		expect(await lire(id)).toMatchObject({ status: 'expired', consent_given_at: null });

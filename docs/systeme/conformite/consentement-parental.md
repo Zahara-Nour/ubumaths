@@ -45,7 +45,7 @@ verifie: 2026-12-08
 > n'est jamais réécrite vers une autre adresse : son lien, peut-être déjà reçu à l'ancienne,
 > l'accorderait à la nouvelle sans confirmation. `closePendingConsentRequest`
 > (`src/lib/server/parental-consent-requests.ts`) la ferme (`expired` **et** `expires_at` =
-> maintenant : `grant_parental_consent` ne regarde que l'échéance) et une nouvelle demande, à
+> maintenant : `grant_parental_consent` refuse l'un ou l'autre) et une nouvelle demande, à
 > jeton neuf, est créée — par `updateParentEmail` comme par le renvoi `/api/consent/send-email`
 > (`consentRequestPlan` : même adresse → même demande, autre adresse → `replace`). Preuve :
 > `tests/integration/consentement-changement-adresse.test.ts`.
