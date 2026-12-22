@@ -20,7 +20,7 @@ describe('« Signaler un problème » en révision', () => {
 	it('au téléphone : seulement dans l’en-tête, et il ouvre le dialogue', async () => {
 		await screen.viewport(393, 659);
 		const onclick = vi.fn();
-		render(BugReportFAB, { onclick });
+		await render(BugReportFAB, { onclick });
 		await render(BugReportSeanceButton);
 		await vi.waitFor(() => expect(isFixed()).toBe(false));
 		expect(button().elements()).toHaveLength(1);
@@ -30,7 +30,7 @@ describe('« Signaler un problème » en révision', () => {
 
 	it('au téléphone, séance quittée : le bouton revient en bas à droite', async () => {
 		await screen.viewport(393, 659);
-		render(BugReportFAB, { onclick: vi.fn() });
+		await render(BugReportFAB, { onclick: vi.fn() });
 		const header = await render(BugReportSeanceButton);
 		await vi.waitFor(() => expect(isFixed()).toBe(false));
 		await header.unmount();
@@ -40,7 +40,7 @@ describe('« Signaler un problème » en révision', () => {
 
 	it('sur ordinateur : seulement en bas à droite', async () => {
 		await screen.viewport(1280, 720);
-		render(BugReportFAB, { onclick: vi.fn() });
+		await render(BugReportFAB, { onclick: vi.fn() });
 		await render(BugReportSeanceButton);
 		await expect.element(button()).toBeVisible();
 		expect(button().elements()).toHaveLength(1);
