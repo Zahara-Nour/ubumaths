@@ -2,13 +2,7 @@
 
 ## Reprendre ici
 
-- **État** : L234 corrigé sur la branche, testé (86 tests unitaires, 999 d'intégration) et relu
-  (`code-reviewer`, rien de bloquant).
-- **Prochaine action** : PR, merge ; puis barrer L234 au registre, « fait » dans `ecarts-lots.md`,
-  journal archivé. Rien à migrer.
-- **En attente de David** : rien.
-- **Pièges** : les migrations déjà jouées ne changent pas ; leurs fixtures n'ont pas de `statut`.
-- **Worktree** : `../ubumaths-wt-ecarts-migrations-rangement-2`, branche `fix/ecarts-migrations-rangement-2`.
+- **État** : lot fini, #4438 mergée le 2026-12-22 ; L234 barré au registre. Rien à migrer.
 
 ## Vérification de l'écart (2026-12-22)
 
