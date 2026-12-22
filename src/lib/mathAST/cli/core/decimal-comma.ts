@@ -67,24 +67,36 @@ export function decimalCommaLatex(latex: string): string {
 }
 
 /**
- * Un nombre d'une RÉPONSE, déjà à la virgule : partie entière, et décimales
- * après `,` (texte) ou `{,}` (LaTeX). Ni collé à une lettre (`u12345`), ni à
- * un `#` (code couleur `#225588`), ni à un chiffre déjà vu.
+ * Un nombre d'une RÉPONSE, encore dans la langue interne : partie entière, et
+ * décimales après le POINT (ou `{,}` que le LaTeX du moteur écrit déjà). La
+ * virgule y sépare toujours (`root(2,12345)` : deux arguments, revue de V341),
+ * d'où le groupement AVANT le passage à la virgule. Ni collé à une lettre
+ * (`u12345`), à un `#` (code couleur), à `^` ou `_` (exposant, indice : `x^12345`
+ * n'est pas une quantité), ni à un chiffre déjà vu ; en LaTeX, ni dans `^{…}`
+ * ou `_{…}`.
  */
-const ANSWER_NUMBER = /(?<![\p{L}#\d])(\d+)(?:(\{,\}|,)(\d+))?(?!\d)/gu;
+const ANSWER_NUMBER = /(?<![\p{L}#\d^_]|[\^_]\{)(\d+)(?:(\.|\{,\})(\d+))?(?!\d)/gu;
+
+/**
+ * Le même nombre dans un TEXTE, qui peut être déjà en français : une commande
+ * écrit `p ≈ 0,00055`. Une virgule entre deux chiffres y est décimale, sauf
+ * derrière un argument (`root(2,12345)`, `gcd(12,123456)` : un nombre qui suit
+ * `(` ou `,`), où elle sépare.
+ */
+const TEXT_ANSWER_NUMBER = /(?<![\p{L}#\d^_])(\d+)(?:(\.|(?<![(,]\d+),)(\d+))?(?!\d)/gu;
 
 /** L'espace fine du texte : insécable, « 123 450 » ne se coupe pas en fin de ligne. */
 const TEXT_THIN_SPACE = '\u202f';
 
 /** Les chiffres groupés par trois, règle unique de `digit-grouping.ts` (BIPM). */
-function groupedNumbers(text: string, separator: string): string {
+function groupedNumbers(text: string, separator: string, pattern = ANSWER_NUMBER): string {
 	return text.replace(
-		ANSWER_NUMBER,
-		(_, integer: string, comma: string | undefined, decimals: string | undefined) =>
+		pattern,
+		(_, integer: string, point: string | undefined, decimals: string | undefined) =>
 			groupIntegerDigits(integer, separator) +
-			(comma === undefined || decimals === undefined
+			(point === undefined || decimals === undefined
 				? ''
-				: comma + groupDecimalDigits(decimals, separator))
+				: point + groupDecimalDigits(decimals, separator))
 	);
 }
 
@@ -92,9 +104,13 @@ function groupedNumbers(text: string, separator: string): string {
  * Le texte d'une réponse montrée (V341) : la virgule, et les chiffres groupés
  * (`123450` → `123 450`, espace fine insécable). Pour l'AFFICHAGE seulement :
  * ce que l'élève réédite ou que la calculatrice relit reste `decimalCommaText`.
+ * Même ordre que `decimalCommaText`, le groupement entre les deux étapes.
  */
 export function displayText(text: string): string {
-	return groupedNumbers(decimalCommaText(text), TEXT_THIN_SPACE);
+	return groupedNumbers(separatorsToSemicolons(text), TEXT_THIN_SPACE, TEXT_ANSWER_NUMBER).replace(
+		DECIMAL_POINT,
+		','
+	);
 }
 
 /**
@@ -103,7 +119,7 @@ export function displayText(text: string): string {
  * seulement, comme `displayText`.
  */
 export function displayLatex(latex: string): string {
-	return groupedNumbers(decimalCommaLatex(latex), '\\,');
+	return groupedNumbers(separatorsToSemicolons(latex), '\\,').replace(DECIMAL_POINT, '{,}');
 }
 
 /**

@@ -701,5 +701,6 @@ export function answerToCopy(entry: Entry, showingAlternative: boolean): CopiedA
 		return text === null ? { text: latex, latex, asLatex: true } : { text, latex };
 	}
 	if (entry.result === undefined || entry.text.trim() === '') return null;
-	return { text: entry.text };
+	// Une ligne sans formule : ses nombres groupés (U+202F, V341) se copient collés
+	return { text: entry.text.replace(/(?<=\d)\u202f(?=\d)/g, '') };
 }

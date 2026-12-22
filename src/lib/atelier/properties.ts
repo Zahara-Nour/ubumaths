@@ -78,7 +78,9 @@ function valueRows(atelier: Atelier, object: ValueObject): PropertyRow[] {
 	if (answer !== null && answer.decimalLatex !== undefined) {
 		// Un décimal exact (`3,4`, que le calcul tient pour 17/5) se dit en décimal
 		const decimal = answer.decimalLatex;
-		rows.push(mathRow('Valeur', decimal, decimal.replace(/\{,\}/g, ',')));
+		// Chiffres groupés (`12\,345{,}5`, V341) : l'espace fine insécable du texte
+		const text = decimal.replace(/\{,\}/g, ',').replace(/(?<=\d)\\,(?=\d)/g, '\u202f');
+		rows.push(mathRow('Valeur', decimal, text));
 	} else if (answer !== null) {
 		const text = plainUnit(answer.ast === undefined ? answer.text : plainText(answer.ast));
 		rows.push({

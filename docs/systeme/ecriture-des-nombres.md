@@ -96,6 +96,12 @@ Les deux groupent par `digit-grouping.ts` : la règle est écrite une fois. `dis
 par `\,`, `displayText` par l'espace fine insécable (U+202F) : « 123 450 » ne se coupe pas en fin
 de ligne.
 
+Le groupement se fait **avant** le passage à la virgule, sur l'écriture du moteur, où le point est
+décimal et la virgule séparatrice : `root(2,12345)` reste deux arguments (`root(2,12 345)`). Un
+texte de commande déjà en français (`p ≈ 0,00055`) garde sa virgule décimale (`0,000 55`), sauf
+derrière une parenthèse ou une virgule (un argument). Un exposant ou un indice (`x^12345`,
+`u_{12345}`) n'est pas groupé : ce n'est pas une quantité.
+
 Restent **sans** espaces, parce qu'on les relit ou les réédite :
 
 - `decimalCommaLatex` / `decimalCommaText` : la virgule seule, pour ce que l'élève réédite (champ
@@ -103,7 +109,11 @@ Restent **sans** espaces, parce qu'on les relit ou les réédite :
 - la valeur à pleine précision (`fullDecimal`), relue par la calculatrice ;
 - **la calculatrice** : sa session est `ungrouped` (elle relit la réponse pour `Ans` et pour
   comparer l'exact et l'approché ; chaque application a son affichage) ; son groupement est V354 ;
-- **la réponse copiée** (« Copier ») : `123450`, la console refusant encore `123 450 + 1` (V353).
+- **la réponse copiée** (« Copier ») : `123450`, la console refusant encore `123 450 + 1` (V353) ;
+  une ligne sans formule (`.stats`) se copie elle aussi aux chiffres collés.
+
+La carte d'une valeur (`valueAnswerOf`) écrit ses lignes en texte avec l'espace fine insécable, sans
+`\,`.
 
 ## Pour l'auteur d'un énoncé
 
