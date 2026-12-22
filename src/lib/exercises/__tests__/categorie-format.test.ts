@@ -14,11 +14,8 @@ import {
 	exerciseFormatLabel
 } from '../types.ts';
 import { asExerciseCategory, asExerciseFormat } from '#lib/types/exercise-row.ts';
-import {
-	createExerciseSchema,
-	exerciseResponseSchema,
-	listExercisesQuerySchema
-} from '#lib/server/validation/exercises.ts';
+import { createExerciseSchema, exerciseResponseSchema } from '#lib/server/validation/exercises.ts';
+import { parseExerciseFilters } from '../filters.ts';
 import { validateExerciseExport } from '../validation.ts';
 
 describe('liste des catégories', () => {
@@ -53,9 +50,13 @@ describe('lecture de la catégorie en base', () => {
 });
 
 describe('filtre par catégorie', () => {
-	it('le paramètre d’adresse refuse « automatisme »', () => {
-		expect(listExercisesQuerySchema.safeParse({ category: 'automatisme' }).success).toBe(false);
-		expect(listExercisesQuerySchema.safeParse({ category: 'technique' }).success).toBe(true);
+	// ADR 0058 point 9 : une ancienne adresse marche encore, une valeur inconnue est ignorée
+	it('l’adresse convertit « automatisme » en « technique » et ignore une valeur inconnue', () => {
+		const category = (value: string) =>
+			parseExerciseFilters(new URLSearchParams({ category: value })).category;
+		expect(category('technique')).toBe('technique');
+		expect(category('automatisme')).toBe('technique');
+		expect(category('tache_complexe')).toBeNull();
 	});
 });
 
