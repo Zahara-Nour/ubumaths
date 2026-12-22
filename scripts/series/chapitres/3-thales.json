@@ -390,6 +390,12 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : égalités de rapports et produit en croix",
+					"templateId": "d69a5d2a-775c-48bc-b8a4-714156cc8ecd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Calculer une quatrième proportionnelle",
 					"templateId": "44a3062b-4e55-44e8-b40d-ac7218b58cb7",
 					"quantity": 3,
