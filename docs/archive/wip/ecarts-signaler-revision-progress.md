@@ -1,19 +1,19 @@
 ---
 title: Lot d'écarts signaler-revision
 date: 2026-12-22
-status: en cours (PR)
+status: fini (#4448, 2026-12-22)
 ---
 
 # Lot d'écarts `signaler-revision`
 
 ## Reprendre ici
 
-- **État** : solution A codée, revue sans défaut, tests verts ; PR ouverte.
-- **Prochaine action** : merger quand la CI est verte (`pnpm pr:merger`), puis clore le lot.
-- **En attente de David** : rien.
+- **État** : lot fini, #4448 mergé le 2026-12-22 ; E123 barré au registre.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien. En prod au prochain `deploy:prod`.
 - **Pièges** : deux pages de révision (paquet et chapitre) ; le bouton est monté par
   `src/routes/(protected)/dashboard/+layout.svelte`, pas par la séance.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-signaler-revision`, `fix/ecarts-signaler-revision`.
+- **Worktree / branche** : retirés.
 
 ## Écart
 
