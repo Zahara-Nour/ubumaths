@@ -542,6 +542,16 @@ Pièges propres à ces modèles :
   répondre à sa question (`SendMessage`), puis vérifier `schema_migrations` et le rangement (Notion de fonction de 5e,
   2026-12-22).
 
+- Capture Playwright pleine page de beaucoup d'aperçus : plafonnée à 16384 px, l'image recommence au début sans erreur ;
+  capturer par tranches. Test d'intégration filtré par `-t` : tout « skipped » passe pour un vert ; rejouer le fichier
+  entier et lire le nombre de tests passés (Volumes de 5e, 2026-12-22).
+- Étapes à ranger : deux étapes sans dépendance (« repérer la hauteur », « calculer l'aire de la base ») se permutent et
+  l'élève qui a raison est refusé ; vérifier que chaque étape a besoin de la précédente. Lot, erreurs prévues, ids et
+  migration de rangement tiennent en une seule PR quand les brouillons sont créés avant son ouverture (Volumes de 5e).
+- Dernier chapitre d'un niveau : relire **toutes** les lignes « quand elle existera » des niveaux suivants, pas seulement
+  celle du chapitre ; les cartes publiées par les chapitres précédents y restaient en attente (5e, 2026-12-22 : cinq
+  Préparations de 3e et de 4e).
+
 ## 5. Le fichier des séries
 
 `scripts/series/chapitres/<GRADE>-<chapitre-court>.json`. La forme est donnée par `chapitreFichierSchema`

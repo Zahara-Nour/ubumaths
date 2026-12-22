@@ -2,18 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : 29 modèles publiés, fichier des 30 séries prêt, essai local bon._
+_Clos le 2026-12-22._
 
-- **État** : 29 modèles publiés en prod ; `5-volumes.json` commité sur la branche `feat/series-5e-volumes-fichier`
-  (30 séries, 131 items) ; simulation prod : 30 prêtes, 0 refus ; essai local : 30 enregistrées et rattachées,
-  relance sans écriture, page du chapitre relue, 0 erreur de console · **Prochaine action** : après l'écriture,
-  vérifier en prod (30 séries, 30 rattachements), commiter les ids, PR, merge, clôture · **En attente de David** :
-  `creer-series-chapitre.ts --fichier …/5-volumes.json --publier` (chemins absolus du worktree) · **Worktree** :
-  `../ubumaths-wt-series-5e-volumes-fichier`.
+- **État** : chapitre fini : 30 séries en prod (29 du bloc + 1 de Préparation, 131 items) rattachées au modèle, vérifiées
+  en lecture seule ; 29 modèles neufs publiés, 7 publiés complétés (erreurs prévues) ; PR #4461 (lot et rangement) et
+  #4464 (fichier des séries) mergées · **Prochaine action** : aucune · **Worktree** : aucun.
 
 ---
 
-Skill `series-chapitre`, niveau `5`, chapitre 15 (le dernier) du [journal d'année](cinquieme-progress.md).
+Skill `series-chapitre`, niveau `5`, chapitre 15 (le dernier) du [journal d'année](../../wip/cinquieme-progress.md).
 
 ## Chapitre (prod, lecture seule, 2026-12-22)
 
@@ -47,7 +44,7 @@ Skill `series-chapitre`, niveau `5`, chapitre 15 (le dernier) du [journal d'ann�
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-22)
 
-Données : [`questions/series-5e-volumes-composition.py`](questions/series-5e-volumes-composition.py) (totaux par
+Données : [`questions/series-5e-volumes-composition.py`](../../wip/questions/series-5e-volumes-composition.py) (totaux par
 script : **29 séries typées + 1 de Préparation, 114 questions + 9 cartes** dans le bloc, Préparation 8 items, **29
 modèles à écrire**, 7 publiés à compléter). Page à cocher : https://claude.ai/artifact/Vit6xTvMKdVSMP7XTMsxiG
 
