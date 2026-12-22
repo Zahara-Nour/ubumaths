@@ -1,17 +1,17 @@
 ---
 title: Lot d'écarts atelier-milliers — groupement des chiffres dans l'Atelier
 date: 2026-12-21
-status: revue puis PR
+status: clos
 ---
 
 # Lot `atelier-milliers` (V341)
 
 ## Reprendre ici
 
-- **État** : code fini, tests verts (13 212 sur Atelier, conduite, terminal, calculatrice),
-  types tenus, vu à l'écran ; revue `code-reviewer` puis PR.
-- **Prochaine action** : PR, CI, merge ; puis clore le lot (V341 barré, journal archivé).
-- **En attente de David** : rien.
+- **État** : lot clos. #4433 mergée (2026-12-22), V341 barré. V353 et V354 rangés en lots
+  (`console-saisie-milliers`, `calculatrice-milliers`).
+- **Prochaine action** : aucune.
+- **En attente de David** : rien (le `deploy:prod` livrera #4433).
 - **Pièges** : la console refuse un nombre groupé tapé (`123 450 + 1` → « Nombre « 450 » écrit
   après un facteur ») ; la copie de la réponse (`copy-text.ts`, `answerToCopy`) doit donc rester
   sans espaces, ou la saisie apprendre à les lire.
@@ -82,3 +82,10 @@ groupée dans la console V353 (lots `calculatrice-milliers`, `console-saisie-mil
 - `tabuler.test.ts` (« ≈ 2,9 ») rouge une fois dans le passage complet, vert seul et au passage
   suivant : rouge de charge.
 - Chrome, serveur 5176 : `12345*10` → 123 450, `0,123456+1000` → 1000,123 456, `1234*1` → 1234.
+
+## Clôture (2026-12-22)
+
+Revue `code-reviewer` (Sonnet) : virgule d'argument lue décimale (`root(2,12345)` →
+`root(2,123 45)`), `\,` dans le texte des cartes de valeur, exposants et indices groupés, copie
+d'une ligne de texte : tous corrigés et testés. Groupement avant la virgule (écriture du moteur) ;
+dans un texte déjà en français, virgule décimale sauf derrière `(` ou `,`. #4433 mergée, CI verte.
