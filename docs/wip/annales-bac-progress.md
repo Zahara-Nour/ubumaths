@@ -4,10 +4,9 @@
 
 - **État** : PR 5b (filtres de la bibliothèque dans le sélecteur de fiche) mergée le 2026-12-22 (#4431).
   Migration `20261221221812` (5a) **en prod** (vérifié le 2026-12-22). Détail : § « PR 5 — Réalisé ».
-- **Prochaine action** : PR 6 (« Pas encore donné à [classe] ») codée et vérifiée, **pas poussée**. (1) Revues
-  `code-reviewer` et `security-auditor` lancées le 2026-12-22 : sans résultat noté au § « PR 6 — Réalisé », les relancer ;
-  (2) corriger, pousser, ouvrir la PR, `pnpm check:migrations --pr <n>`, `pnpm pr:merger <n>` ; (3) `db:migrate` après le
-  merge si l'audit n'a rien de bloquant. Ensuite PR 7 (données des exercices existants).
+- **Prochaine action** : PR 6 (« Pas encore donné à [classe] ») : revues faites, rien de bloquant. PR ouverte →
+  `pnpm pr:merger <n>` ; après le merge, `db:migrate` de `20261222150345` (autonome : conditions remplies), depuis la
+  branche mergée. Ensuite PR 7 (données des exercices existants : `topic` → thèmes et sources, points du programme).
 - **En attente de David** : `deploy:prod`, à sa demande explicite.
 - **Pièges** : `categories.ts` et `themes.ts` sans import. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Zod de réponse : déclarer toute clé neuve. Corps de commit : lignes ≤ 100 caractères.
 - **Worktree** : `ubumaths-wt-annales-bac`, branche `feat/annales-bac-pas-encore-donne`.
@@ -714,6 +713,11 @@ Comportements déjà validés : § « Comportements attendus ». Points restés 
   publié dans un chapitre encore caché compte.
 - Tests : `exercices-filtres.test.ts` (10 cas neufs, rouges sans la migration), adresse, sélecteur,
   `e2e/verifs/selecteur-exercices-filtres.spec.ts` (fiche et bibliothèque). Mesure locale : 6 à 12 ms.
+
+- Revues : `code-reviewer`, rien de bloquant ; ajouté : test du chargement avec une classe inconnue. `security-auditor`,
+  rien de bloquant, aucun accès de plus, `db:migrate` permis ; ajouté : test d'un élève sur **sa** classe (fiche
+  programmée, brouillon, chapitre caché, publication programmée, témoin). Connu : une distribution créée par l'admin
+  ne se voit pas du prof (policies d'avant), elle resterait « pas encore donnée ».
 
 ## Corrections des fiches (décision de David, 2026-12-22)
 

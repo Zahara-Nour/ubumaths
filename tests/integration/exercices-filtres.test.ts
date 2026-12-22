@@ -799,6 +799,46 @@ describe('filtres de la banque d’exercices', () => {
 			expect(await search({ p_not_given_to: crypto.randomUUID() })).toEqual([id]);
 		});
 
+		it('un élève de la classe n’apprend rien de ce qui est à venir ou caché', async () => {
+			const classId = await schoolClass();
+			await insert('class_members', { class_id: classId, student_id: studentId });
+			const planned = await withContent({ isPublic: true });
+			const draft = await withContent({ isPublic: true });
+			const later = new Date(Date.now() + 7 * 86_400_000).toISOString();
+			await worksheet([planned], { classId, availableFrom: later });
+			await worksheet([draft], { classId, status: 'draft' });
+			// Chapitre caché, et publication programmée (posée à l'insertion : une mise à jour la
+			// ramènerait à maintenant)
+			const inHidden = await withContent({ isPublic: true });
+			const scheduled = await withContent({ isPublic: true });
+			const hiddenChapter = await insert('class_chapters', {
+				class_id: classId,
+				title: 'Caché',
+				is_visible: false
+			});
+			const openChapter = await insert('class_chapters', {
+				class_id: classId,
+				title: 'Ouvert',
+				is_visible: true
+			});
+			await insert('chapter_exercises', {
+				chapter_id: hiddenChapter,
+				exercise_id: inHidden,
+				published_at: new Date().toISOString()
+			});
+			await insert('chapter_exercises', {
+				chapter_id: openChapter,
+				exercise_id: scheduled,
+				published_at: later
+			});
+			// Témoin : une fiche déjà ouverte à l'élève est bien cachée
+			const open = await withContent({ isPublic: true });
+			await worksheet([open], { classId });
+			const ids = await search({ p_not_given_to: classId }, student);
+			expect(ids.sort()).toEqual([planned, draft, inHidden, scheduled].sort());
+			expect(await search({ p_not_given_to: classId })).toEqual([draft]);
+		});
+
 		it('un élève n’apprend rien d’une classe qui n’est pas la sienne', async () => {
 			const classId = await schoolClass();
 			const id = await withContent({ isPublic: true });

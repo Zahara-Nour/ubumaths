@@ -208,3 +208,30 @@ describe('load : filtres de l’adresse (ADR 0058)', () => {
 		});
 	});
 });
+
+describe('load : « Pas encore donné à »', () => {
+	const KNOWN = '30000000-0000-4000-8000-000000000001';
+
+	async function loadedFilters(classId: string) {
+		vi.mocked(getTeacherExercises).mockResolvedValue({
+			data: [],
+			error: null,
+			count: 0,
+			page: 1,
+			limit: 50,
+			totalPages: 0,
+			sortBy: 'updated_at',
+			sortOrder: 'desc'
+		});
+		const result = await (load as (event: unknown) => Promise<unknown>)({
+			locals: { supabase: {}, safeGetSession: async () => ({ user: { id: 'prof' } }) },
+			url: new URL(`http://localhost/exercices?not_given_to=${classId}`)
+		});
+		return (result as { filters: { notGivenTo: string | null } }).filters;
+	}
+
+	it('garde une classe proposée, retire une classe absente de la liste', async () => {
+		expect((await loadedFilters(KNOWN)).notGivenTo).toBe(KNOWN);
+		expect((await loadedFilters(EXERCISE_ID)).notGivenTo).toBeNull();
+	});
+});
