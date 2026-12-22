@@ -1,0 +1,525 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Faire évoluer une quantité : les pourcentages",
+		"id": "15d159d6-b864-4c51-a3ca-3b0a578f899d"
+	},
+	"grade": "4",
+	"niveauxPreparation": ["5"],
+	"series": [
+		{
+			"title": "4e · Pourcentage d'une quantité · Cours",
+			"series_type": "course",
+			"notion": "calculs de pourcentages",
+			"notion_node_id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"group_name": "Pourcentage d'une quantité",
+			"part_name": "Calculer avec des pourcentages",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : un pourcentage en écriture décimale",
+					"templateId": "ae09649f-ffb9-4c82-af3f-1b3edd02c5b4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'écriture décimale d'un pourcentage",
+					"templateId": "f06e81fc-1fcd-41ba-ad7b-cd2b2098f194",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Pourcentage d'une quantité · Méthodes",
+			"series_type": "methods",
+			"notion": "calculs de pourcentages",
+			"notion_node_id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"group_name": "Pourcentage d'une quantité",
+			"part_name": "Calculer avec des pourcentages",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Reconnaître les calculs qui donnent p % de N",
+					"templateId": "723c3b0b-1fce-4c9b-8f50-bed8d03a0849",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Méthode : le raccourci ou le décimal pour t %",
+					"templateId": "2c3fb909-09b2-4c5e-ac48-18527a7068d7",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Pourcentage d'une quantité · Applications",
+			"series_type": "applications",
+			"notion": "calculs de pourcentages",
+			"notion_node_id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"group_name": "Pourcentage d'une quantité",
+			"part_name": "Calculer avec des pourcentages",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer avec des pourcentages",
+					"templateId": "4f599434-9927-4420-bf62-f8047ca65bec",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Comparer des pourcentages de quantités",
+					"templateId": "5c9f9111-64c4-4742-91b1-90c0b6ccf31d",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Pourcentages à virgule, au-delà de 100 % et de tête",
+					"templateId": "7eed695f-40d2-49c7-8faa-0f1863817be0",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Pourcentage d'une quantité · Problèmes",
+			"series_type": "problems",
+			"notion": "calculs de pourcentages",
+			"notion_node_id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"group_name": "Pourcentage d'une quantité",
+			"part_name": "Calculer avec des pourcentages",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : des pourcentages de la vie courante",
+					"templateId": "6ab980ec-12e1-4604-8164-ca5f3ff3ea8c",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Retrouver le taux ou la quantité · Cours",
+			"series_type": "course",
+			"notion": "calculs de pourcentages",
+			"notion_node_id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"group_name": "Retrouver le taux ou la quantité",
+			"part_name": "Calculer avec des pourcentages",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : retrouver un taux ou une quantité de départ",
+					"templateId": "2f3fb55e-e207-4364-b1d6-3b97642dab2b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le taux et la quantité de départ",
+					"templateId": "b1f7c958-2892-4d11-b34d-fdd58e9bfeff",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Retrouver le taux ou la quantité · Méthodes",
+			"series_type": "methods",
+			"notion": "calculs de pourcentages",
+			"notion_node_id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"group_name": "Retrouver le taux ou la quantité",
+			"part_name": "Calculer avec des pourcentages",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quel calcul pour le taux ou la quantité de départ ?",
+					"templateId": "b06aa4e5-a564-4cd1-bea2-ea6833625d04",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Retrouver le taux ou la quantité · Applications",
+			"series_type": "applications",
+			"notion": "calculs de pourcentages",
+			"notion_node_id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"group_name": "Retrouver le taux ou la quantité",
+			"part_name": "Calculer avec des pourcentages",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer avec des pourcentages",
+					"templateId": "4f599434-9927-4420-bf62-f8047ca65bec",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Quel pourcentage d'une quantité ?",
+					"templateId": "c8d4c7e8-0e5b-4e63-8b34-cd1b63c5167c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Retrouver une quantité dont on connaît un pourcentage",
+					"templateId": "b193d6e2-30f7-47bc-9fc3-05363b9d8997",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Retrouver le taux ou la quantité · Problèmes",
+			"series_type": "problems",
+			"notion": "calculs de pourcentages",
+			"notion_node_id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"group_name": "Retrouver le taux ou la quantité",
+			"part_name": "Calculer avec des pourcentages",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : retrouver un prix, un taux ou une capacité",
+					"templateId": "1d61e49e-8c2f-4a49-b1d9-17088a231c54",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Calculer avec des pourcentages · Bilan",
+			"series_type": "review",
+			"notion": "calculs de pourcentages",
+			"notion_node_id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"group_name": null,
+			"part_name": "Calculer avec des pourcentages",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Reconnaître les calculs qui donnent p % de N",
+					"templateId": "723c3b0b-1fce-4c9b-8f50-bed8d03a0849",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Calculer avec des pourcentages",
+					"templateId": "4f599434-9927-4420-bf62-f8047ca65bec",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Comparer des pourcentages de quantités",
+					"templateId": "5c9f9111-64c4-4742-91b1-90c0b6ccf31d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'écriture décimale d'un pourcentage",
+					"templateId": "f06e81fc-1fcd-41ba-ad7b-cd2b2098f194",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : le raccourci ou le décimal pour t %",
+					"templateId": "2c3fb909-09b2-4c5e-ac48-18527a7068d7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Pourcentages à virgule, au-delà de 100 % et de tête",
+					"templateId": "7eed695f-40d2-49c7-8faa-0f1863817be0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : des pourcentages de la vie courante",
+					"templateId": "6ab980ec-12e1-4604-8164-ca5f3ff3ea8c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le taux et la quantité de départ",
+					"templateId": "b1f7c958-2892-4d11-b34d-fdd58e9bfeff",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel calcul pour le taux ou la quantité de départ ?",
+					"templateId": "b06aa4e5-a564-4cd1-bea2-ea6833625d04",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Quel pourcentage d'une quantité ?",
+					"templateId": "c8d4c7e8-0e5b-4e63-8b34-cd1b63c5167c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Retrouver une quantité dont on connaît un pourcentage",
+					"templateId": "b193d6e2-30f7-47bc-9fc3-05363b9d8997",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : retrouver un prix, un taux ou une capacité",
+					"templateId": "1d61e49e-8c2f-4a49-b1d9-17088a231c54",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Traduire une évolution · Cours",
+			"series_type": "course",
+			"notion": "variations en pourcentage",
+			"notion_node_id": "4eb20dcf-a706-4d5b-a639-45816d694ef2",
+			"group_name": "Traduire une évolution",
+			"part_name": "Le coefficient multiplicateur",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Le coefficient multiplicateur",
+					"templateId": "d727be44-bd71-4697-ba1e-c56167b8ac63",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Cours : le coefficient multiplicateur",
+					"templateId": "dbfa7d50-c81c-489a-8803-95b4e4ef9432",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le coefficient multiplicateur",
+					"templateId": "0fbe4fd3-889f-4c58-a819-6a51cfbd4962",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Traduire une évolution · Méthodes",
+			"series_type": "methods",
+			"notion": "variations en pourcentage",
+			"notion_node_id": "4eb20dcf-a706-4d5b-a639-45816d694ef2",
+			"group_name": "Traduire une évolution",
+			"part_name": "Le coefficient multiplicateur",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : du taux au coefficient et du coefficient au taux",
+					"templateId": "08eb0cb4-96d4-46b9-85fc-5f47e9e7139a",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Traduire une évolution · Applications",
+			"series_type": "applications",
+			"notion": "variations en pourcentage",
+			"notion_node_id": "4eb20dcf-a706-4d5b-a639-45816d694ef2",
+			"group_name": "Traduire une évolution",
+			"part_name": "Le coefficient multiplicateur",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Augmentation et coefficient multiplicateur",
+					"templateId": "ccb51039-cf8d-4edf-8d8e-9288e8fa11e2",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 2, 5, 6, 7]
+				},
+				{
+					"modele": "Diminution et coefficient multiplicateur",
+					"templateId": "76f5f143-14c0-4181-8e8c-525aa4f99292",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 2, 5, 6]
+				}
+			]
+		},
+		{
+			"title": "4e · Calculer une évolution · Méthodes",
+			"series_type": "methods",
+			"notion": "variations en pourcentage",
+			"notion_node_id": "4eb20dcf-a706-4d5b-a639-45816d694ef2",
+			"group_name": "Calculer une évolution",
+			"part_name": "Le coefficient multiplicateur",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : calculer une évolution avec le coefficient",
+					"templateId": "348422f6-3aa2-4192-bed6-2d6b59f64e90",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Calculer une évolution · Applications",
+			"series_type": "applications",
+			"notion": "variations en pourcentage",
+			"notion_node_id": "4eb20dcf-a706-4d5b-a639-45816d694ef2",
+			"group_name": "Calculer une évolution",
+			"part_name": "Le coefficient multiplicateur",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Augmentation et coefficient multiplicateur",
+					"templateId": "ccb51039-cf8d-4edf-8d8e-9288e8fa11e2",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [1, 3, 4]
+				},
+				{
+					"modele": "Diminution et coefficient multiplicateur",
+					"templateId": "76f5f143-14c0-4181-8e8c-525aa4f99292",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [1, 3, 4]
+				},
+				{
+					"modele": "Le coefficient multiplicateur",
+					"templateId": "d727be44-bd71-4697-ba1e-c56167b8ac63",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		},
+		{
+			"title": "4e · Calculer une évolution · Problèmes",
+			"series_type": "problems",
+			"notion": "variations en pourcentage",
+			"notion_node_id": "4eb20dcf-a706-4d5b-a639-45816d694ef2",
+			"group_name": "Calculer une évolution",
+			"part_name": "Le coefficient multiplicateur",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : TVA, population, soldes et salaire",
+					"templateId": "1cc70556-3453-4b27-a010-e3db1c5fbbe8",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Le coefficient multiplicateur · Bilan",
+			"series_type": "review",
+			"notion": "variations en pourcentage",
+			"notion_node_id": "4eb20dcf-a706-4d5b-a639-45816d694ef2",
+			"group_name": null,
+			"part_name": "Le coefficient multiplicateur",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Le coefficient multiplicateur",
+					"templateId": "d727be44-bd71-4697-ba1e-c56167b8ac63",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Augmentation et coefficient multiplicateur",
+					"templateId": "ccb51039-cf8d-4edf-8d8e-9288e8fa11e2",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5, 6, 7]
+				},
+				{
+					"modele": "Diminution et coefficient multiplicateur",
+					"templateId": "76f5f143-14c0-4181-8e8c-525aa4f99292",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5, 6]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le coefficient multiplicateur",
+					"templateId": "0fbe4fd3-889f-4c58-a819-6a51cfbd4962",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : du taux au coefficient et du coefficient au taux",
+					"templateId": "08eb0cb4-96d4-46b9-85fc-5f47e9e7139a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer une évolution avec le coefficient",
+					"templateId": "348422f6-3aa2-4192-bed6-2d6b59f64e90",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : TVA, population, soldes et salaire",
+					"templateId": "1cc70556-3453-4b27-a010-e3db1c5fbbe8",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Préparation · Appliquer un pourcentage en 5e",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : appliquer un pourcentage quelconque",
+					"templateId": "ad17d4e6-68d0-4bf0-861c-8feb65ccffed",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : exprimer une proportion quelconque en pourcentage",
+					"templateId": "60f64b55-6ceb-4d9e-9b67-b0649270795b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer 1 % d'une quantité",
+					"templateId": "950cfa36-7eb8-44ba-9912-21c5e42d3bd9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Appliquer un pourcentage quelconque",
+					"templateId": "dfc918af-fb5d-46f9-ae7e-d9e431758008",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Exprimer une proportion en pourcentage",
+					"templateId": "ade95ae4-5374-4bb3-b31b-02b61e3c1ccc",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Utiliser un pourcentage : réduction",
+					"templateId": "ef08a256-64ee-49d4-aad7-d87a8a9d7d02",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Problème : une augmentation en pourcentage",
+					"templateId": "5a6e1af9-7528-416e-852d-93c977b6b7fb",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		}
+	]
+}

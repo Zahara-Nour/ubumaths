@@ -2,17 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : « Ana et Léo » corrigé sur `main` (#4462), brouillon à mettre à jour en prod._
+_Mis à jour le 2026-12-23 : relecture validée par David, fichier des 17 séries prêt sur la branche._
 
-- **État** : 16 brouillons rangés et tagués en prod ; `4f599434` complété en prod ; P1 v0 (Ana et Léo) corrigée dans le
-  générateur et le JSON, PR #4462 mergée · **Prochaine action** : mise à
-  jour du brouillon en prod par David → relecture → publication (`publier-lot.ts`, lot
-  `scripts/questions/4e-series-pourcentages`) ; ensuite fichier des séries dans un worktree neuf
-  (`series-4e-pourcentages-fichier`, sur le modèle de `questions/series-4e-ratios-fichier.py`) · **En attente de
-  David** : depuis le dépôt principal, `pnpm tsx scripts/create-questions.ts --dir
-scripts/questions/4e-series-pourcentages --publier --mettre-a-jour` (1 modèle change) ; puis relire
-  `/dev/modeles?noeud=4&statut=draft` (seuls brouillons de 4e) · **Pièges** : une correction se fait dans le
-  générateur (qui garde les ids) ; jamais un titre changé · **Worktree** : aucun.
+- **État** : 16 brouillons relus et validés (simulation de publication : 16 passent) ; fichier
+  `scripts/series/chapitres/4-pourcentages.json` généré par `questions/series-4e-pourcentages-fichier.py` ; essai
+  local bon (17 enregistrées, rattachées, publiées ; relance sans écriture ; page sans erreur de console) ; en prod la
+  simulation ne refuse que les brouillons pas encore publiés
+- **Prochaine action** : après les commandes de David, vérifier en prod (17 séries, 17 rattachements, notion et
+  partie), commiter le fichier avec ses ids, PR, merge, puis clôture (skill § 6)
+- **En attente de David** : `publier-lot.ts --dir scripts/questions/4e-series-pourcentages --publier`, puis
+  `creer-series-chapitre.ts --fichier <worktree>/scripts/series/chapitres/4-pourcentages.json --publier`
+- **Pièges** : le script écrit les ids dans le fichier du worktree : ne pas le régénérer après la publication
+- **Worktree** : `ubumaths-wt-series-4e-pourcentages-fichier` (branche `feat/series-4e-pourcentages-fichier`)
 
 ---
 
@@ -172,3 +173,5 @@ David) :
   David à la recommandation) ; la somme de Léo vaut a − 10, a + 10 ou a. Salaire de 1 400 à 1 900 € gardé. M1, C4, M2,
   A3, P2 et P1 v0 regardés à l'écran, toutes leurs variations : rendu bon. Une capture de P2 v0 sans ses nombres (prise
   avant le rendu des formules) : quatre reprises correctes, sous Safari et Chrome.
+- 2026-12-23 : relecture des 16 brouillons validée par David. Fichier des séries généré (17 séries, 86 questions et 5
+  cartes) ; essai local (modèle « Pourcentages 4e (essai) », 4 modèles de 5e absents en local ôtés de la copie) bon.
