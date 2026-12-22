@@ -19,6 +19,7 @@
  */
 
 import type { RenderedStep } from '#lib/mathAST/common/step-renderer-base.ts';
+import { groupDecimalDigits, groupIntegerDigits } from '#lib/mathAST/digit-grouping.ts';
 
 // =============================================================================
 // Constantes
@@ -63,6 +64,46 @@ export function decimalCommaText(text: string): string {
 /** Du LaTeX affiché : `1.25` → `1{,}25`. */
 export function decimalCommaLatex(latex: string): string {
 	return separatorsToSemicolons(latex).replace(DECIMAL_POINT, '{,}');
+}
+
+/**
+ * Un nombre d'une RÉPONSE, déjà à la virgule : partie entière, et décimales
+ * après `,` (texte) ou `{,}` (LaTeX). Ni collé à une lettre (`u12345`), ni à
+ * un `#` (code couleur `#225588`), ni à un chiffre déjà vu.
+ */
+const ANSWER_NUMBER = /(?<![\p{L}#\d])(\d+)(?:(\{,\}|,)(\d+))?(?!\d)/gu;
+
+/** L'espace fine du texte : insécable, « 123 450 » ne se coupe pas en fin de ligne. */
+const TEXT_THIN_SPACE = '\u202f';
+
+/** Les chiffres groupés par trois, règle unique de `digit-grouping.ts` (BIPM). */
+function groupedNumbers(text: string, separator: string): string {
+	return text.replace(
+		ANSWER_NUMBER,
+		(_, integer: string, comma: string | undefined, decimals: string | undefined) =>
+			groupIntegerDigits(integer, separator) +
+			(comma === undefined || decimals === undefined
+				? ''
+				: comma + groupDecimalDigits(decimals, separator))
+	);
+}
+
+/**
+ * Le texte d'une réponse montrée (V341) : la virgule, et les chiffres groupés
+ * (`123450` → `123 450`, espace fine insécable). Pour l'AFFICHAGE seulement :
+ * ce que l'élève réédite ou que la calculatrice relit reste `decimalCommaText`.
+ */
+export function displayText(text: string): string {
+	return groupedNumbers(decimalCommaText(text), TEXT_THIN_SPACE);
+}
+
+/**
+ * Le LaTeX d'une réponse montrée (V341) : `1000.123456` → `1000{,}123\,456`,
+ * comme les formules des énoncés (`toLocaleDecimal`). Pour l'AFFICHAGE
+ * seulement, comme `displayText`.
+ */
+export function displayLatex(latex: string): string {
+	return groupedNumbers(decimalCommaLatex(latex), '\\,');
 }
 
 /**
@@ -371,5 +412,21 @@ export function decimalCommaStep(step: RenderedStep): RenderedStep {
 		...(step.text !== undefined && { text: decimalCommaText(step.text) }),
 		...(step.signTable !== undefined && { signTable: decimalCommaDeep(step.signTable) }),
 		...(step.subSteps !== undefined && { subSteps: step.subSteps.map(decimalCommaStep) })
+	};
+}
+
+/**
+ * Une étape d'une réponse montrée (V341) : comme `decimalCommaStep`, la formule
+ * et le texte groupés en plus (`displayLatex`, `displayText`).
+ */
+export function displayStep(step: RenderedStep): RenderedStep {
+	const converted = decimalCommaStep(step);
+	return {
+		...converted,
+		...(step.expressionLatex !== undefined && {
+			expressionLatex: displayLatex(step.expressionLatex)
+		}),
+		...(step.text !== undefined && { text: displayText(step.text) }),
+		...(step.subSteps !== undefined && { subSteps: step.subSteps.map(displayStep) })
 	};
 }

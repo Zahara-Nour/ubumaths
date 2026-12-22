@@ -241,7 +241,9 @@ import {
 	decimalCommaLatex,
 	decimalCommaProse,
 	decimalCommaStep,
-	decimalCommaText,
+	displayLatex,
+	displayStep,
+	displayText,
 	commaRefusal,
 	coupleOrSetRefusal
 } from '#lib/mathAST/cli/core/decimal-comma.ts';
@@ -3092,23 +3094,23 @@ function resultWithDecimalComma(result: CalcResult): CalcResult {
 		case 'calcul':
 			return {
 				...result,
-				output: decimalCommaText(result.output),
-				...(result.latex !== undefined && { latex: decimalCommaLatex(result.latex) }),
+				output: displayText(result.output),
+				...(result.latex !== undefined && { latex: displayLatex(result.latex) }),
 				// Le LaTeX promis (`fullPrecision`) : `0{,}9166…`, comme la porte du registre
 				...(result.fullDecimal !== undefined && {
 					fullDecimal: decimalCommaLatex(result.fullDecimal)
 				}),
-				...(result.steps !== undefined && { steps: result.steps.map(decimalCommaStep) }),
+				...(result.steps !== undefined && { steps: result.steps.map(displayStep) }),
 				...alternativeWithDecimalComma(result.alternative),
 				...(result.note !== undefined && { note: decimalCommaProse(result.note) })
 			};
 		case 'commande':
 			return {
 				...result,
-				output: decimalCommaText(result.output),
-				...(result.latex !== undefined && { latex: decimalCommaLatex(result.latex) }),
-				...(result.steps !== undefined && { steps: result.steps.map(decimalCommaStep) }),
-				...(result.summary !== undefined && { summary: result.summary.map(decimalCommaStep) }),
+				output: displayText(result.output),
+				...(result.latex !== undefined && { latex: displayLatex(result.latex) }),
+				...(result.steps !== undefined && { steps: result.steps.map(displayStep) }),
+				...(result.summary !== undefined && { summary: result.summary.map(displayStep) }),
 				...(result.table !== undefined && { table: decimalCommaDeep(result.table) }),
 				...(result.note !== undefined && { note: decimalCommaProse(result.note) }),
 				...alternativeWithDecimalComma(result.alternative)
@@ -3137,7 +3139,7 @@ function alternativeWithDecimalComma(alternative: Alternative | undefined): {
 		: {
 				alternative: {
 					...alternative,
-					latex: decimalCommaLatex(alternative.latex),
+					latex: displayLatex(alternative.latex),
 					// La note passe à la virgule (`decimalCommaProse`) : la phrase à
 					// retirer aussi, sinon elle ne s'y retrouve plus (revue de E9)
 					...(alternative.outdatedNote !== undefined && {
@@ -3178,10 +3180,10 @@ function outcomeWithDecimalComma(outcome: ActionOutcome): ActionOutcome {
 	if (!outcome.ok) return outcome;
 	return {
 		...outcome,
-		output: decimalCommaText(outcome.output),
-		...(outcome.latex !== undefined && { latex: decimalCommaLatex(outcome.latex) }),
-		...(outcome.steps !== undefined && { steps: outcome.steps.map(decimalCommaStep) }),
-		...(outcome.summary !== undefined && { summary: outcome.summary.map(decimalCommaStep) }),
+		output: displayText(outcome.output),
+		...(outcome.latex !== undefined && { latex: displayLatex(outcome.latex) }),
+		...(outcome.steps !== undefined && { steps: outcome.steps.map(displayStep) }),
+		...(outcome.summary !== undefined && { summary: outcome.summary.map(displayStep) }),
 		...(outcome.table !== undefined && { table: decimalCommaDeep(outcome.table) }),
 		...alternativeWithDecimalComma(outcome.alternative)
 	};

@@ -8,9 +8,11 @@ status: phase 0, attend David
 
 ## Reprendre ici
 
-- **État** : phase 0 posée à David (§ Phase 0), rien codé.
-- **Prochaine action** : la réponse de David reçue, tests rouges puis correction.
-- **En attente de David** : les trois points de la phase 0.
+- **État** : phase 0 tranchée (§ Décision) ; code en cours, commit de travail (66 tests rouges,
+  dont 22 de la calculatrice : § Calculatrice).
+- **Prochaine action** : selon la réponse de David sur la calculatrice, la brancher ou l'exclure,
+  puis mettre à jour les tests qui attendaient l'ancien affichage.
+- **En attente de David** : la calculatrice (§ Calculatrice).
 - **Pièges** : la console refuse un nombre groupé tapé (`123 450 + 1` → « Nombre « 450 » écrit
   après un facteur ») ; la copie de la réponse (`copy-text.ts`, `answerToCopy`) doit donc rester
   sans espaces, ou la saisie apprendre à les lire.
@@ -51,3 +53,22 @@ Questions à David :
 
 - (a) La calculatrice et `pnpm math` suivent-ils aussi (même conduite), ou l'Atelier seul ?
 - (b) La copie reste sans espace (point 3) : d'accord ?
+
+## Décision (David, 2026-12-22)
+
+Recommandation acceptée : les fonctions d'écriture de la conduite groupent les chiffres
+(`displayLatex`, `displayText`, `displayStep` dans `mathAST/cli/core/decimal-comma.ts`, règle de
+`digit-grouping.ts`) ; `.simuler` groupe ses effectifs ; la copie reste sans espace ; doc de
+référence `ecriture-des-nombres.md` complétée ; écart neuf au registre pour la saisie groupée.
+
+Écart à la recommandation, vu en codant : `decimalCommaLatex` reste sans groupement, car elle
+remplit aussi des champs que l'élève réédite (`mathfield.ts`, `formula.ts`). Les fonctions
+`display*` ne servent qu'aux réponses (réponse, autre écriture, étapes, actions). `fullDecimal`
+reste sans espace.
+
+## Calculatrice (2026-12-22)
+
+La calculatrice relit la réponse de la conduite comme une donnée (25 lectures de
+`result.latex` / `result.output` dans `src/lib/calculator/`) et a ses propres affichages par
+application. Groupée à la source, elle montre « 250 000 = 250000 » (la comparaison exacte /
+approchée de `dressed` ne se reconnaît plus). Question posée à David.

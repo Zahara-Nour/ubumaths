@@ -309,6 +309,9 @@ const SUBSCRIPTS: Readonly<Record<string, string>> = {
 /** Ce qui ouvre : un signe moins qui suit est un opposé (`(−2`, `]−∞`, `{−1`). */
 const OPENERS = new Set(['(', '[', ']', '{']);
 
+/** L'espace fine entre deux chiffres d'un nombre groupé à l'affichage (`123\,450`, V341). */
+const GROUPED_DIGITS = /(?<=\d)\\,(?=\d)/g;
+
 /**
  * Le nom d'une dérivée nommée en tête de réponse, `f'\left( x \right) = ` —
  * `f''`, `u_1'`, `u_{12}'`, `f^{(4)}` compris (`derivativeHeading`, `.dériver f`).
@@ -688,7 +691,12 @@ export function answerToCopy(entry: Entry, showingAlternative: boolean): CopiedA
 		showingAlternative && entry.alternative !== undefined ? entry.alternative.latex : entry.latex;
 	if (shown !== undefined) {
 		// `.dériver f` affiche `f′(x) = 2x` ; on copie la formule, `2x` (David, 2026-11-30)
-		const latex = shown.replace(/^\s*=\s*/, '').replace(DERIVATIVE_HEADING, '');
+		// Les chiffres groupés à l'affichage (`123\,450`, V341) se copient collés : la
+		// console refuse `123 450 + 1`, la copie doit pouvoir se recoller
+		const latex = shown
+			.replace(/^\s*=\s*/, '')
+			.replace(DERIVATIVE_HEADING, '')
+			.replace(GROUPED_DIGITS, '');
 		const text = readableText(latex);
 		return text === null ? { text: latex, latex, asLatex: true } : { text, latex };
 	}
