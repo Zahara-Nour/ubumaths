@@ -1,7 +1,7 @@
 """Écrit les 19 modèles neufs du chantier series-5e-fonctions (5e, « Relier deux grandeurs : la notion de fonction »)
 dans le dossier donné (scripts/questions/5e-series-fonctions).
 
-Phase 0 validée par David le 2026-12-22 : docs/wip/series-5e-fonctions-progress.md, section
+Phase 0 validée par David le 2026-12-22 : docs/archive/wip/series-5e-fonctions-progress.md, section
 « Lot des modèles : phase 0 ».
 
 Formes (comme le lot series-5e-equations) :

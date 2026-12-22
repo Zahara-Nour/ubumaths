@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : 19 brouillons rangés en prod, relecture demandée._
+_Mis à jour le 2026-12-22 : chantier clos, journal archivé._
 
-- **État** : PR #4447 (lot) et #4450 (rangement) mergées ; 19 brouillons créés et rangés en prod (migration
-  `20261222150041` appliquée, vérifié) ; 3 publiés complétés (`fonctions-erreurs-5`, consigne de 832df844 corrigée) ·
-  **Prochaine action** : à la validation de la relecture, `publier-lot` par David, puis le fichier des séries (worktree
-  `series-5e-fonctions-fichier`) · **En attente de David** : relecture des 19 brouillons dans `/dev/modeles`
-  (niveau 5, brouillons) · **Pièges** : Bilan « Graphiques » rangé sur « Généralités sur les fonctions » ; barrer V355
-  (corrigé en prod) · **Worktree** : aucun (les deux retirés par `pr:merger`).
+- **État** : fini ; 25 séries en prod (24 du bloc + 1 de Préparation), rattachées au modèle de chapitre ; 19 modèles
+  neufs publiés ; 3 publiés complétés ; V355 clos · **Prochaine action** : aucune (chapitre suivant :
+  `/series-chapitre 5`, ch. 15 Volumes) · **En attente de David** : rien · **Pièges** : séries publiées dans aucune
+  classe tant qu'aucun chapitre de classe n'est lié au modèle · **Worktree** : aucun.
 
 ---
 
@@ -45,7 +43,7 @@ Skill `series-chapitre`, niveau `5`, chapitre 14 du [journal d'année](cinquieme
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-22)
 
-Données : [`questions/series-5e-fonctions-composition.py`](questions/series-5e-fonctions-composition.py) (totaux par
+Données : [`questions/series-5e-fonctions-composition.py`](../../wip/questions/series-5e-fonctions-composition.py) (totaux par
 script : **24 séries typées + 1 de Préparation, 86 questions + 7 cartes** dans le bloc, Préparation 7 items, **19
 modèles à écrire**). Page à cocher : https://claude.ai/artifact/L1DVPWHjWatum9286xuemu.
 
@@ -167,6 +165,19 @@ qu'au bout de k min elle **atteint** s ; à corriger par le lot de reprise (éca
   `db:migrate` de la session annales-bac (avec sa `20261222150345`) ; vérifié en prod : 19 brouillons avec nœud et
   point.
 
+## Publication et fichier des séries (2026-12-22)
+
+- Relecture validée (« je valide ») ; `publier-lot --publier` par David : 19/19 publiés.
+- Fichier `scripts/series/chapitres/5-fonctions.json` (générateur `questions/series-5e-fonctions-fichier.py`) : 25 séries,
+  100 items (86 questions + 7 cartes du bloc, 7 de Préparation) ; simulation prod 25 prêtes, 0 chapitre lié.
+- Essai local : modèle « Fonctions 5e (essai) » (`5e5e…d1`), chapitre `5e5e…d2` ; 4 modèles absents en local
+  (18f9ad8a, 7be2717d, 8435e844, a3422df8) ôtés de la copie, d'où 24 séries ; enregistrées, rattachées, publiées ;
+  relance sans écriture ; page prof vue (seule erreur de console : script Vercel bloqué en local, 403).
+- `--publier` par David : 25 enregistrées et rattachées ; vérifié en prod (24 typées, aucune sans notion ni partie ;
+  Préparation dans sa section). PR #4457 mergée.
+- V355 clos (consigne de 832df844 v0 vérifiée en prod).
+- Préparations des niveaux suivants : rien à compléter (la ligne de 4e « Programmes de calcul » est déjà faite).
+
 ## Journal
 
 - 2026-12-22 : chapitre retrouvé, 11 points relevés, inventaire ; page unique créée (23 modèles existants).
@@ -174,3 +185,4 @@ qu'au bout de k min elle **atteint** s ; à corriger par le lot de reprise (éca
 - 2026-12-22 : phase 0 validée (« oui ») ; lot écrit, essai local, PR #4447.
 - 2026-12-22 : PR #4447 mergée ; brouillons créés et 3 publiés complétés par David ; rangement (PR #4450) mergé et
   appliqué en prod ; relecture demandée.
+- 2026-12-22 : relecture validée, 19 publiés ; 25 séries créées en prod (PR #4457) ; V355 clos ; chantier clos.
