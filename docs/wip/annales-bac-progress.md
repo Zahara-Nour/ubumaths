@@ -5,7 +5,7 @@
 - **État** : PR 6 (« Pas encore donné à [classe] ») mergée le 2026-12-22 (#4455), migration `20261222150345` **en prod**
   (appliquée par David le 2026-12-22). Le filtre arrivera sur le site au prochain `deploy:prod`.
 - **Prochaine action** : finir les questions, puis PR du calcul du niveau (Q2), puis lot 7a (Terminale), § « PR 7 ».
-- **En attente de David** : Q4 et Q5 de la phase 0 de la PR 7 (une par une) ; `deploy:prod`, à sa demande explicite.
+- **En attente de David** : Q5 (découpage) de la phase 0 de la PR 7 (une par une) ; `deploy:prod`, à sa demande explicite.
 - **Pièges** : `categories.ts` et `themes.ts` sans import. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Zod de réponse : déclarer toute clé neuve. Corps de commit : lignes ≤ 100 caractères.
 - **Worktree** : aucun (celui de la PR 6 retiré au merge).
 
@@ -760,6 +760,13 @@ Comportements déjà validés : § « Comportements attendus ». Points restés 
   `tableur`) ; catégorie, énoncé, figures et correction comparés et recalculés, écarts **signalés à David en une liste,
   jamais modifiés**. Un énoncé qui se révèle modifié : le dire avant de le relier. Suède 2024 J1 ex. 2 (modifié) : texte
   libre, l'original importé à côté. Concours général : texte libre.
+
+- **Q4 : validée**, `slug` inchangé ; « modifié » passe dans la source de Suède. Titres (par `slug`) :
+  `bac-ry32qua5` Deux suites pour approcher √2 · `bac-kjd4ypz6` Une espèce menacée sur une île · `bac-2vufdae2` Une
+  exponentielle sur x − 1 · `bac-sgwsgy5r` Services au volley-ball · `bac-4brapqpg` Une dose de médicament toutes les
+  heures · `fonctions-bepaa898` Une exponentielle de racine carrée · `bac-bqsrzwav` Une courbe et ses deux tangentes ·
+  `concours-general-accqmnrt` Une suite avec racine carrée · `suites-stjrxpea` Une ville qui s'agrandit ·
+  `probabilites-zemf53fp` Jeunes et abonnés au cinéma · `second-degre-b3jwq5qf` Position d'une parabole et d'une droite.
 
 ## Corrections des fiches (décision de David, 2026-12-22)
 
