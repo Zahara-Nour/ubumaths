@@ -29,7 +29,7 @@
 		{
 			"doc": "systeme/jeux-et-economie.md",
 			"verifie": "2026-12-08",
-			"count": 95
+			"count": 96
 		},
 		{
 			"doc": "systeme/fiches-et-pdf.md",
@@ -94,7 +94,7 @@
 		{
 			"doc": "systeme/outils-prof.md",
 			"verifie": "2026-12-08",
-			"count": 23
+			"count": 25
 		},
 		{
 			"doc": "systeme/messagerie-et-moderation.md",
@@ -112,6 +112,11 @@
 			"count": 16
 		},
 		{
+			"doc": "pratiques/tests.md",
+			"verifie": "2026-12-08",
+			"count": 14
+		},
+		{
 			"doc": "systeme/conformite/rgpd.md",
 			"verifie": "2026-12-08",
 			"count": 14
@@ -120,11 +125,6 @@
 			"doc": "systeme/univers-chiphre.md",
 			"verifie": "2026-12-08",
 			"count": 14
-		},
-		{
-			"doc": "pratiques/tests.md",
-			"verifie": "2026-12-08",
-			"count": 13
 		},
 		{
 			"doc": "systeme/geometrie/constructions.md",

@@ -1,0 +1,36 @@
+{
+	"id": "25a41e1b-e993-4951-9599-b2001db0d506",
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > ratio",
+		"point": "4-053"
+	},
+	"title": "Cours : rapport et ratio",
+	"description": "Carte de cours : rapport de deux nombres, ratio, ordre, simplification, part du total, ratio de trois nombres",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que le rapport de deux nombres ? Qu'est-ce qu'un ratio ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le **rapport** de $a$ à $b$ est le quotient $\\dfrac{a}{b}$ : il dit combien de fois $a$ contient $b$. Le rapport de $12$ à $4$ est $3$ : $12$ est $3$ fois plus grand que $4$.",
+					"Un **ratio** $a : b$ compare deux quantités : « $2 : 3$ » veut dire « $2$ parts pour $3$ parts ».",
+					"L'**ordre** compte : $2 : 3$ n'est pas $3 : 2$.",
+					"Un ratio se **simplifie** comme une fraction, en divisant les deux nombres par le même nombre : $12 : 18 = 2 : 3$.",
+					"Dans le ratio $2 : 3$, il y a $2 + 3 = 5$ parts : la première quantité est les $\\dfrac{2}{5}$ du total (et non les $\\dfrac{2}{3}$).",
+					"Un ratio peut comparer trois quantités : $1 : 2 : 3$."
+				]
+			},
+			"hint": "Que veut dire « $2$ parts pour $3$ parts » ?"
+		}
+	],
+	"testSpecs": []
+}

@@ -1,0 +1,146 @@
+/**
+ * Accord des parents : la demande est créée par le serveur seul (T53)
+ * ===================================================================
+ *
+ * Qui crée la demande choisit l'empreinte du lien, donc connaîtrait le lien qui l'accorde.
+ * La garde Q76 refuse toute création aux rôles de l'API ; l'action « Modifier l'adresse du
+ * parent » de la page prof crée la demande par le client service, après avoir vérifié
+ * l'accès à l'élève.
+ *
+ * Ce que le fichier prouve, avec la vraie action et la vraie base de test :
+ *   1. sans demande, l'action du prof crée une demande en attente à l'adresse donnée ;
+ *   2. demande en attente à une autre adresse : l'ancienne est fermée, une nouvelle est créée ;
+ *   3. le prof, par son propre client, ne crée toujours rien (42501).
+ *
+ * @vitest-environment node
+ */
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import {
+	createServiceRoleClient,
+	cleanupAllTestData
+} from '../helpers/database/trigger-test-helpers';
+import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
+import { TestData } from '../helpers/database/test-data-factory';
+import type { Database } from '#lib/types/database.ts';
+import { newConsentLink } from '#lib/server/parental-consent-requests.ts';
+
+// Le client service des modules serveur lit process.env (qui peut viser la prod via .env) :
+// on le branche explicitement sur la base LOCALE de test.
+vi.mock('#lib/server/serviceRoleClient.ts', async () => {
+	const helpers = await import('../helpers/database/trigger-test-helpers');
+	return { createServiceRoleClient: helpers.createServiceRoleClient };
+});
+
+// La session est hors sujet : le prof est celui du décor.
+const { prof: profConnecte } = vi.hoisted(() => ({ prof: { id: '' } }));
+vi.mock('#lib/server/middleware/auth.ts', () => ({
+	requireRole: vi.fn(async () => ({ user: { id: profConnecte.id } })),
+	requireRoles: vi.fn()
+}));
+
+const { actions } =
+	await import('../../src/routes/(protected)/dashboard/teacher/consent/+page.server');
+
+// ============================================================================
+// CONSTANTS
+// ============================================================================
+
+const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
+const ANON_KEY =
+	process.env.SUPABASE_TEST_ANON_KEY ||
+	'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5OTZ9.CRXP1A7WOeoJeXxjNni43kdQwgnWNReilDMblYTn_I0';
+
+const service = createServiceRoleClient();
+
+// ============================================================================
+// HELPERS
+// ============================================================================
+
+async function clientFor(email: string): Promise<SupabaseClient<Database>> {
+	const client = createClient<Database>(SUPABASE_URL, ANON_KEY, {
+		auth: { persistSession: false, autoRefreshToken: false }
+	});
+	const { error } = await client.auth.signInWithPassword({
+		email,
+		password: DEFAULT_TEST_PASSWORD
+	});
+	if (error) throw new Error(`connexion impossible pour ${email} : ${error.message}`);
+	return client;
+}
+
+async function demandes(studentId: string) {
+	const { data, error } = await service
+		.from('parental_consents')
+		.select('id, status, parent_email')
+		.eq('student_id', studentId)
+		.order('created_at', { ascending: true });
+	if (error) throw new Error(error.message);
+	return data;
+}
+
+// ============================================================================
+// TESTS
+// ============================================================================
+
+describe('accord des parents : demande créée par le serveur seul (T53)', () => {
+	let studentId: string;
+	let prof: SupabaseClient<Database>;
+
+	async function changerAdresse(parentEmail: string) {
+		const form = new FormData();
+		form.set('studentId', studentId);
+		form.set('parentEmail', parentEmail);
+		return actions.updateParentEmail({
+			request: new Request('http://localhost/dashboard/teacher/consent', {
+				method: 'POST',
+				body: form
+			}),
+			locals: { supabase: prof }
+		} as never);
+	}
+
+	beforeAll(async () => {
+		await cleanupAllTestData();
+		const teacher = await TestData.profile().withRole('teacher').create();
+		profConnecte.id = teacher.id;
+		const klass = await TestData.class().withName('3e consentement serveur ZZ').create();
+		const eleve = await TestData.profile().withRole('student').create();
+		studentId = eleve.id;
+		const { error } = await service
+			.from('class_members')
+			.insert({ class_id: klass.id, student_id: studentId, status: 'active' });
+		expect(error, 'le décor n’a pas pu être posé').toBeNull();
+		prof = await clientFor(teacher.email);
+	});
+
+	afterAll(async () => {
+		await service.from('parental_consents').delete().eq('student_id', studentId);
+		await cleanupAllTestData();
+	});
+
+	it('sans demande, l’action du prof crée une demande en attente', async () => {
+		expect(await changerAdresse('a.zz-serveur@example.com')).toEqual({ success: true });
+		expect(await demandes(studentId)).toMatchObject([
+			{ status: 'pending', parent_email: 'a.zz-serveur@example.com' }
+		]);
+	});
+
+	it('autre adresse : l’ancienne demande est fermée, une nouvelle est créée', async () => {
+		expect(await changerAdresse('b.zz-serveur@example.com')).toEqual({ success: true });
+		expect(await demandes(studentId)).toMatchObject([
+			{ status: 'expired', parent_email: 'a.zz-serveur@example.com' },
+			{ status: 'pending', parent_email: 'b.zz-serveur@example.com' }
+		]);
+	});
+
+	it('le prof, par son propre client, ne crée toujours rien', async () => {
+		const { error } = await prof.from('parental_consents').insert({
+			student_id: studentId,
+			parent_email: 'c.zz-serveur@example.com',
+			consent_token_hash: newConsentLink().hash
+		});
+		expect(error?.code).toBe('42501');
+		expect(await demandes(studentId)).toHaveLength(2);
+	});
+});

@@ -345,7 +345,12 @@ Le Markdown → Typst lui-même vit dans ubumark : `src/lib/ubumark/generators/t
 (bouton PDF ; en tête, « Quitter » vers la liste des fiches, ou « Retour aux fiches » quand la fiche
 est en consultation seule, `read_only` — [composants-ui.md § BackLink](../pratiques/composants-ui.md#backlink--bouton-retour-obligatoire)).
 
-_Vérifié le 2026-12-08._
+`ExerciseSelector.svelte` (choisir les exercices d'une fiche, `GET /api/exercises`) et son aperçu
+`ExercisePreview.svelte` montrent le **niveau calculé** de chaque exercice, à défaut ses niveaux
+cochés (`displayedGrades`, ADR 0058 ; détail dans [exercices.md](exercices.md)). Le filtre Niveau
+du sélecteur lit encore les niveaux cochés.
+
+_Vérifié le 2026-12-21._
 
 ## Le modèle d'une fiche
 

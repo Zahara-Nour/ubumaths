@@ -932,7 +932,8 @@ export function planEchanges(c: ContexteEchanges) {
 				parent_email: `parent.eleve${nn}@example.test`,
 				parent_name: `Parent de l’élève ${nn}`,
 				status: etat === 2 ? 'expired' : 'pending',
-				consent_token: jeton,
+				// Le code du lien n'est jamais gardé, seulement son empreinte (T52).
+				consent_token_hash: empreinte(jeton),
 				created_at: iso(envoye),
 				expires_at: iso(etat === 2 ? t0 - JOUR : envoye + 30 * JOUR),
 				last_email_sent_at: iso(envoye),
@@ -1350,7 +1351,7 @@ export const ECRITURE_ECHANGES: readonly {
 	{ partie: 'echanges', table: 'marketplace_trades' },
 	{ partie: 'cartesBloquees', table: 'marketplace_locked_cards', unique: ['card_instance_id'] },
 	{ partie: 'discussionsEchange', table: 'marketplace_chat_messages' },
-	{ partie: 'consentements', table: 'parental_consents', unique: ['consent_token'] },
+	{ partie: 'consentements', table: 'parental_consents', unique: ['consent_token_hash'] },
 	{ partie: 'parents', table: 'parent_contacts', unique: ['student_id', 'email_hash'] },
 	{ partie: 'liensParents', table: 'parent_carnet_links', unique: ['token_hash'] },
 	{ partie: 'envoisParents', table: 'parent_notifications', tableaux: ['reasons'] },

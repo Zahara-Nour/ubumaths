@@ -91,6 +91,7 @@ export function exerciseToExportV2(exercise: Exercise): ExerciseExportV2 {
 		statement_md: content.statement_md,
 		solution_md: content.solution_md,
 		grades: exercise.grades,
+		extra_grades: exercise.extra_grades,
 		topic: exercise.topic,
 		variations: variations,
 		shared: shared,

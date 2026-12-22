@@ -182,7 +182,9 @@ les `question_templates` publiés (réponses comprises : `/automaths` génère d
 (`exercise_classifications`) ; la liste des thèmes d'exercice (`exercise_theme_groups`,
 `exercise_themes`, `exercise_theme_nodes`) et les thèmes des exercices lisibles
 (`exercise_theme_links`, ADR 0058, `20261221130337`) ; les sujets d'examen (`exam_papers`, champ calculé
-`exam_paper_label`, `20261221170522`) ; les liens `question_template_points` des modèles **publiés** (recherche
+`exam_paper_label`, `20261221170522`) ; les points du programme des exercices lisibles
+(`exercise_curriculum_points`) et leur niveau calculé (vue `exercise_levels`, ADR 0058,
+`20261221210556`) ; les liens `question_template_points` des modèles **publiés** (recherche
 du catalogue Automaths, `20261118204254` ; brouillons exclus, garde
 `tests/integration/automaths-anon-points-rls.test.ts`) ; les lignes `is_public` de `exercises`, `python_exercises`, `blockly_exercises` ;
 les versions (`exercise_versions`) des exercices publics ; les entrées
@@ -495,6 +497,27 @@ _Vérifié le 2026-12-08._
     `get_exercise_by_share_token` ne rend pas `format` : un exercice ouvert par jeton se lit
     `classic` (sans effet tant que la page publique n'affiche pas le format).
     Test : `tests/integration/exercices-categorie-format.test.ts`. _Vérifié le 2026-12-21._
+  - Niveau calculé ([ADR 0058](../adr/0058-classement-des-exercices.md), `20261221210556`) : vue
+    `exercise_levels` (`security_invoker`), calculée à la lecture, jamais stockée — le premier niveau
+    du parcours (`grade_predecessors`) où tous les points de l'exercice sont vus, à défaut tous ses
+    nœuds (points de leur descendance) ; colonnes `basis`, `computed_grades`, `unlinked_node_ids`,
+    `extra_grades`. `exercises.extra_grades` (« possible aussi en… », `{}` par défaut, CHECK
+    `exercises_extra_grades_valid`) suit les droits de la ligne. La migration ajoute au parcours
+    `T_EXP ← T_SPE` (la ligne `T_EXP ← 1_SPE` reste) et la policy « Read curriculum points of
+    readable exercises » sur `exercise_curriculum_points` (anon + authenticated, même clause que
+    les rangements ; écriture inchangée, prof et admin). Mesure locale : 0,4 ms pour un exercice,
+    36 ms pour 459. Détail : [exercices.md](exercices.md). Test :
+    `tests/integration/exercices-niveau-calcule.test.ts`. _Vérifié le 2026-12-21._
+  - Recherche filtrée ([ADR 0058](../adr/0058-classement-des-exercices.md) point 9,
+    `20261221221812`) : fonction `search_exercises(...)` (SECURITY INVOKER, `search_path` vide,
+    `authenticated` et `service_role` seulement) qui reçoit tous les filtres de la banque (notion avec
+    descendance, thèmes OU par groupe et ET entre groupes, niveau affiché lu dans `exercise_levels`,
+    catégorie, format, tags, source, année et centre du sujet, correction, mots du titre, de la source
+    et des énoncés de la dernière version) et rend les identifiants de la page avec le total
+    (`count(*) over ()`) ; bornée même par un appel direct (20 nœuds, 20 thèmes, 20 tags, 200
+    caractères ; un nœud ou un thème inconnu est ignoré). Sous la RLS de l'appelant : elle ne rend rien qu'il ne lise déjà. Mesure
+    locale : 4 ms sans filtre, ~50 ms avec niveau ou recherche dans l'énoncé (459 exercices).
+    Test : `tests/integration/exercices-filtres.test.ts`. _Vérifié le 2026-12-21._
 - `exercise_versions` (ADR 0044, `20261125163605`) : les versions successives d'un exercice
   (`number` ≥ 1, unique par exercice ; `note` facultative, 1 à 500 caractères). Elles portent le
   **contenu** (`variations`, `shared`, `generic_functions`, mêmes CHECK que sur `exercises`) ; la

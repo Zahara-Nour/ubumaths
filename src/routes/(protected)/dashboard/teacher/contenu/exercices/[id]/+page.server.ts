@@ -23,34 +23,42 @@ import { listExamPapers, listSourceTypes } from '#lib/server/exam-papers.ts';
 import { GEOMETRY_BRANCH_NAME, nodesUnderBranch, proposeThemes } from '#lib/exercises/themes.ts';
 import type { ExerciseNotionView } from '#lib/types/exercise-notion-view.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { GRADE_CODES, type GradeCode } from '#lib/types/grades.ts';
 
 const logger = createServerLogger(
 	'(protected)/dashboard/teacher/contenu/exercices/[id]/+page.server'
 );
 
 /**
- * Niveaux dont on montre les points : ceux de l'exercice, puis ceux de ses
- * points déjà tagués (un niveau retiré de l'exercice garde ses tags, qu'il
- * faut pouvoir retirer).
+ * Niveaux dont on montre les points (ADR 0058) : ceux des points que l'exercice
+ * peut prendre (posés sur ses nœuds ou leur notion), puis ceux de ses points déjà
+ * tagués (un nœud retiré de l'exercice laisse ses tags, qu'il faut pouvoir
+ * retirer). Plus d'après les niveaux cochés : le niveau se calcule depuis les points.
  */
 async function gradesToShow(
 	supabase: App.Locals['supabase'],
-	exerciseGrades: string[],
+	allowedNodeIds: string[],
 	taggedPointIds: string[]
-): Promise<string[]> {
-	if (taggedPointIds.length === 0) return exerciseGrades;
-	const { data, error: pointsError } = await supabase
-		.from('curriculum_points')
-		.select('id, grade')
-		.in('id', taggedPointIds);
+): Promise<GradeCode[]> {
+	const [byNode, byTag] = await Promise.all([
+		allowedNodeIds.length === 0
+			? { data: [], error: null }
+			: supabase
+					.from('curriculum_points')
+					.select('grade')
+					.in('node_id', allowedNodeIds)
+					.not('grade', 'is', null),
+		taggedPointIds.length === 0
+			? { data: [], error: null }
+			: supabase.from('curriculum_points').select('grade').in('id', taggedPointIds)
+	]);
+	const pointsError = byNode.error ?? byTag.error;
 	if (pointsError) {
 		logger.error('Lecture impossible :', pointsError);
 		throw error(500, 'Impossible de charger les données');
 	}
-	const extra = (data ?? [])
-		.map((p) => p.grade)
-		.filter((g): g is string => g !== null && !exerciseGrades.includes(g));
-	return [...exerciseGrades, ...[...new Set(extra)].sort()];
+	const found = new Set([...(byNode.data ?? []), ...(byTag.data ?? [])].map((p) => p.grade));
+	return GRADE_CODES.filter((g) => found.has(g));
 }
 
 const worksheetIdSchema = z.string().uuid();
@@ -181,18 +189,17 @@ export const load: PageServerLoad = async ({ locals, params, fetch, url }) => {
 	// peut prendre ; un archivé déjà tagué reste visible pour pouvoir le retirer.
 	const curriculumByGrade: { grade: string; tree: ProgrammeBranch[] }[] = [];
 	if (!exerciseUnranked) {
-		const grades = await gradesToShow(
-			locals.supabase,
-			(result.data.grades ?? []) as string[],
-			taggedPointIds
-		);
 		const allowed = taggableNodeIds(placementNodes.filter((n) => placementIds.includes(n.id)));
+		const grades = await gradesToShow(locals.supabase, [...allowed], taggedPointIds);
 		const tagged = new Set(taggedPointIds);
-		for (const g of grades) {
-			const full = await getProgrammeTreeKeeping(locals.supabase, g, taggedPointIds);
-			const tree = filterTreePoints(full, (p) => allowed.has(p.node_id) || tagged.has(p.id));
+		// Un arbre par niveau, lus ensemble (jusqu'à 9 niveaux pour un nœud large)
+		const trees = await Promise.all(
+			grades.map((g) => getProgrammeTreeKeeping(locals.supabase, g, taggedPointIds))
+		);
+		grades.forEach((g, i) => {
+			const tree = filterTreePoints(trees[i], (p) => allowed.has(p.node_id) || tagged.has(p.id));
 			if (tree.length > 0) curriculumByGrade.push({ grade: g, tree });
-		}
+		});
 	}
 
 	return {

@@ -258,9 +258,13 @@ async function openSeries(page: Page, url: string): Promise<void> {
 /** Tape au vrai clavier dans la case de réponse de `scope` (case texte ou MathLive). */
 async function typeInto(page: Page, scope: Locator, typed: string): Promise<void> {
 	const field = scope.locator('input:not([type=hidden]):not([type=radio]), math-field').first();
-	// Au centre de l'écran : posé en haut, le champ passait sous l'en-tête collant de la Course
-	// aux nombres (iPhone, nuit du 2026-12-16)
-	await field.evaluate((element) => element.scrollIntoView({ block: 'center' }));
+	// Aux deux tiers de l'écran : en haut (nuit du 2026-12-16) ou au centre (nuit du 2026-12-22),
+	// le champ passait sous l'en-tête collant de la Course aux nombres, qui prend la moitié haute
+	// d'un iPhone
+	await field.evaluate((element) => {
+		(element as HTMLElement).style.scrollMarginTop = '65vh';
+		element.scrollIntoView({ block: 'start' });
+	});
 	await field.click();
 	await page.keyboard.type(typed, { delay: 60 });
 }

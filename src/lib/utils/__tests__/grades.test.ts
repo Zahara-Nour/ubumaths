@@ -113,14 +113,14 @@ describe('getAccessibleGrades', () => {
 			expect(result).toContain('CP');
 		});
 
-		it('should return T_COMP with general track prerequisites', () => {
+		it('T_COMP : élèves de 1re spé qui arrêtent la spécialité en Terminale', () => {
 			const result = getAccessibleGrades('T_COMP');
 			expect(result).toHaveLength(12);
 			expect(result[0]).toBe('T_COMP');
-			expect(result).toContain('1_GEN');
+			expect(result).toContain('1_SPE');
 			expect(result).toContain('2');
-			// Should NOT contain SPE track grades
-			expect(result).not.toContain('1_SPE');
+			// Ni la 1re générale ni la Tle spé
+			expect(result).not.toContain('1_GEN');
 			expect(result).not.toContain('T_SPE');
 		});
 	});
@@ -145,12 +145,14 @@ describe('getAccessibleGrades', () => {
 			expect(result).not.toContain('T_GEN');
 		});
 
-		it('should return T_EXP with SPE maths prerequisites', () => {
+		it('T_EXP : se suit avec la Tle spé, qui la précède donc', () => {
 			const result = getAccessibleGrades('T_EXP');
-			expect(result).toHaveLength(12);
+			expect(result).toHaveLength(13);
 			expect(result[0]).toBe('T_EXP');
+			expect(result).toContain('T_SPE');
 			expect(result).toContain('1_SPE');
 			expect(result).toContain('2');
+			expect(result).not.toContain('T_COMP');
 		});
 	});
 
@@ -215,10 +217,10 @@ describe('getReachableGrades', () => {
 		expect(result.length).toBe(18);
 	});
 
-	it('should return limited grades from Terminale (endpoint)', () => {
-		const result = getReachableGrades('T_SPE');
-		// T_SPE is an endpoint, only returns itself
-		expect(result).toEqual(['T_SPE']);
+	it("de la Tle spé, on ne peut aller qu'aux maths expertes (suivies en même temps)", () => {
+		expect(getReachableGrades('T_SPE')).toEqual(['T_SPE', 'T_EXP']);
+		// T_GEN est un bout de chaîne : lui seul
+		expect(getReachableGrades('T_GEN')).toEqual(['T_GEN']);
 	});
 
 	it('should show multiple paths from 2nde (branching point)', () => {
@@ -839,8 +841,8 @@ describe('getNextGrade', () => {
 	});
 
 	describe('terminale grades (endpoints)', () => {
-		it('should return null for T_SPE', () => {
-			expect(getNextGrade('T_SPE')).toBe(null);
+		it('T_SPE est suivie des maths expertes', () => {
+			expect(getNextGrade('T_SPE')).toBe('T_EXP');
 		});
 
 		it('should return null for T_GEN', () => {
@@ -921,12 +923,12 @@ describe('getPreviousGrade', () => {
 			expect(getPreviousGrade('T_SPE')).toBe('1_SPE');
 		});
 
-		it('should return 1_SPE for T_EXP', () => {
-			expect(getPreviousGrade('T_EXP')).toBe('1_SPE');
+		it('should return T_SPE for T_EXP', () => {
+			expect(getPreviousGrade('T_EXP')).toBe('T_SPE');
 		});
 
-		it('should return 1_GEN for T_COMP', () => {
-			expect(getPreviousGrade('T_COMP')).toBe('1_GEN');
+		it('should return 1_SPE for T_COMP', () => {
+			expect(getPreviousGrade('T_COMP')).toBe('1_SPE');
 		});
 	});
 });

@@ -1,0 +1,71 @@
+{
+	"id": "1875f834-c092-4cc4-b2b3-3ad09475612d",
+	"rangement": {
+		"noeud": "Proportionnalité > Vitesse",
+		"point": "4-052"
+	},
+	"title": "Méthode : les étapes pour convertir des km/h en m/s",
+	"description": "Ranger les étapes d'une conversion de km/h en m/s : kilomètres en mètres, heures en secondes, distance en une seconde",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut convertir ${{v}}~\\unit{km/h}$ en $\\unit{m/s}$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- En $1~\\unit{h}$, on parcourt ${{v}}~\\unit{km}$.\n- En $1~\\unit{h}$, on parcourt ${{v}}\\,000~\\unit{m}$.\n- $1~\\unit{h} = 3\\,600~\\unit{s}$ : en $3\\,600~\\unit{s}$, on parcourt ${{v}}\\,000~\\unit{m}$.\n- En $1~\\unit{s}$, on parcourt ${{v}}\\,000 \\div 3\\,600 = {{eval:v/3.6}}~\\unit{m}$ : ${{v}}~\\unit{km/h} = {{eval:v/3.6}}~\\unit{m/s}$.\n```",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "18|36|54|72|90|108"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On change une unité à la fois : d'abord les kilomètres en mètres, puis les heures en secondes.",
+					"On termine en divisant par le nombre de secondes, pour trouver la distance parcourue en **une** seconde."
+				]
+			},
+			"hint": "Que dit ${{v}}~\\unit{km/h}$, en une phrase ? Quelle unité change en premier ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"v": "54"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"v": "54"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"v": "54"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -2,6 +2,45 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.167.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.166.0...v0.167.0) (2026-12-21)
+
+### ✨ Features
+
+- **questions:** lot des équations de 5e, 15 modèles neufs et erreurs de 6 publiés ([6bbccb2](https://github.com/Zahara-Nour/ubumaths/commit/6bbccb2ee68c52d9c4cc58aee50f7d4f46281c84))
+- **series:** 33 séries de statistiques et probabilités de 5e, journal archivé ([184c1e0](https://github.com/Zahara-Nour/ubumaths/commit/184c1e0c5393aacfbb3d346f3515f7ce6857d3a4))
+- **series:** carte de 4e sur la droite des milieux en tête de la Préparation de Thalès (3e) ([acafe70](https://github.com/Zahara-Nour/ubumaths/commit/acafe70b16f81f3eae5fb9e2b730edc30608a211))
+- **series:** cartes de 5e en tête de la Préparation des statistiques de 4e ([51066f7](https://github.com/Zahara-Nour/ubumaths/commit/51066f7cb19c799be130e5d8f3b34164027f5d95))
+- **series:** fichier des 14 séries de 4e, droite des milieux et cercle circonscrit (sans ids) ([d5af3e1](https://github.com/Zahara-Nour/ubumaths/commit/d5af3e1d7dc63648bef317e3b87e7eb13e2b6650))
+- **series:** générateur du fichier des séries de 4e, droite des milieux et cercle circonscrit ([953e706](https://github.com/Zahara-Nour/ubumaths/commit/953e706632d1584000f2a570d274b9937fba34ed))
+- **series:** ids de prod des 14 séries de 4e, droite des milieux et cercle circonscrit ([c001818](https://github.com/Zahara-Nour/ubumaths/commit/c001818c810c1eb3f1ad7d8bfe40ddc0fbc7dfbf))
+
+### 🐛 Bug Fixes
+
+- **consentement:** demande créée par le serveur seul, refus après l'accord (T53, PR 2a) ([622f335](https://github.com/Zahara-Nour/ubumaths/commit/622f33525f735efd3100ceba94c5cb9e261eaa56))
+- **ecarts:** pouvoirs de 2048 dans le cadre, fenêtres de l'organisation centrées, M81 retiré ([499d2a1](https://github.com/Zahara-Nour/ubumaths/commit/499d2a175dec7908fc37079b9450f3f5057fdb74))
+- **revisions:** fin de séance et consigne au tutoiement (V349) ([5f2069a](https://github.com/Zahara-Nour/ubumaths/commit/5f2069a392a4c4884a3bee92c6c17d14de5ebc4b))
+
+### 📚 Documentation
+
+- **ecarts:** ajout de t54 et t55 au registre (audit consentement-jeton pr 2) ([cae1d2a](https://github.com/Zahara-Nour/ubumaths/commit/cae1d2a20ee5d18396088aeffb94f18af341751a))
+- **srs:** la séance de révision tutoie l'élève (V349) ([78ab3fe](https://github.com/Zahara-Nour/ubumaths/commit/78ab3feadab0494a943af62537e58d6d4993b22d))
+- **wip:** ecarts-consentement-jeton, PR 1 en prod (v0.166.0) ([983cd9a](https://github.com/Zahara-Nour/ubumaths/commit/983cd9a70188cb10888600f6c6b81018d471055d))
+- **wip:** ecarts-lots, E121 et L236 rangés ([ecada82](https://github.com/Zahara-Nour/ubumaths/commit/ecada82bfc90fa7da5d6cd25595a2f7dd62f2dfb))
+- **wip:** ecarts-lots, lot divers-5 fini ([#4419](https://github.com/Zahara-Nour/ubumaths/issues/4419)) ([67f819f](https://github.com/Zahara-Nour/ubumaths/commit/67f819f325a13e03a8ce66ad2426739ab282d71c))
+- **wip:** ecarts-lots, lots series-corrige, formules-virgule, atelier-milliers, divers-5 pris ([997a701](https://github.com/Zahara-Nour/ubumaths/commit/997a701e5f53bc461b6306db236d99b337ab9bc5))
+- **wip:** équations de 5e, composition validée, phase 0 du lot ([a4da7c3](https://github.com/Zahara-Nour/ubumaths/commit/a4da7c3c092c2a9766166c719c60e7f581c75938))
+- **wip:** équations de 5e, découpage et composition proposés ([5b1ed69](https://github.com/Zahara-Nour/ubumaths/commit/5b1ed69624395d5b675b883f87a6a160396f5644))
+- **wip:** équations de 5e, lot écrit, PR 4420 ([bd28318](https://github.com/Zahara-Nour/ubumaths/commit/bd2831839de10ef1139e1c5cce8858ea42179605))
+- **wip:** équations de 5e, lot mergé, brouillons demandés ([e05453a](https://github.com/Zahara-Nour/ubumaths/commit/e05453aee33b7e5b368ffd154c1eae8b6c52991f))
+- **wip:** équations de 5e, reprendre ici ([cde40c8](https://github.com/Zahara-Nour/ubumaths/commit/cde40c8fb1df223a49885fa3e52c400b69fea58d))
+- **wip:** lien du journal archivé vers le journal d'année ([4cf0044](https://github.com/Zahara-Nour/ubumaths/commit/4cf0044d5c5d10011e9d54bb0e2ebb48c2c949df))
+- **wip:** ratios 4e, composition validée, phase 0 du lot ([9c49284](https://github.com/Zahara-Nour/ubumaths/commit/9c49284a38a56fea0b6d1ad780a4386dfa5ad9d4))
+- **wip:** ratios 4e, découpage et composition proposés ([72d1f78](https://github.com/Zahara-Nour/ubumaths/commit/72d1f7878e936c753ad5fc275b2a66db445c31ac))
+- **wip:** series-4e-milieux fini, journal archivé, chapitre 11 coché ([1f42555](https://github.com/Zahara-Nour/ubumaths/commit/1f42555a7f56a6faa1acaa21699d711ecb10a64f))
+- **wip:** statistiques 5e, générateur du fichier des séries, essai local ([b144bc6](https://github.com/Zahara-Nour/ubumaths/commit/b144bc6a351fb960e9cc843f3487344d5d1d83c4))
+- **wip:** statistiques 5e, Préparation de 4e complétée ([00a2aca](https://github.com/Zahara-Nour/ubumaths/commit/00a2aca42769a3cd12efa45524382d504472b1fc))
+- **wip:** troisième, carte de la droite des milieux dans la Préparation de Thalès ([f9a4361](https://github.com/Zahara-Nour/ubumaths/commit/f9a43619a05d8c9ca65a51209885bf022aaf3a1c))
+
 ## [0.166.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.165.0...v0.166.0) (2026-12-21)
 
 ### ✨ Features

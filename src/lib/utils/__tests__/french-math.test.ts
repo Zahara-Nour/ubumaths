@@ -177,6 +177,54 @@ describe('toFrenchDecimal', () => {
 			expect(toFrenchDecimal(once)).toBe(once);
 		});
 	});
+
+	// V345 (décision de David du 2026-12-21, docs/systeme/ecriture-des-nombres.md) :
+	// en français, « ; » sépare ; une virgule NUE entre deux chiffres est décimale.
+	// Laissée nue, LaTeX la traite en ponctuation (« 0, 05 ») et la partie décimale
+	// était groupée comme un entier (« 0, 12 345 »).
+	describe('virgule nue entre deux chiffres (français)', () => {
+		it('devient la virgule LaTeX {,}', () => {
+			expect(toFrenchDecimal('h(x)=-0,05x^2+1,8x+2')).toBe('h(x)=-0{,}05x^2+1{,}8x+2');
+			expect(toFrenchDecimal('1,08^n')).toBe('1{,}08^n');
+		});
+
+		it('groupe les décimales depuis la gauche', () => {
+			expect(toFrenchDecimal('0,12345')).toBe('0{,}123\\,45');
+			expect(toFrenchDecimal('30723,13162')).toBe('30\\,723{,}131\\,62');
+		});
+
+		it('est stable si réappliqué', () => {
+			const once = toFrenchDecimal('0,12345');
+			expect(toFrenchDecimal(once)).toBe(once);
+		});
+
+		it('ne touche ni une virgule suivie d’une espace, ni l’espace fine, ni le point-virgule', () => {
+			expect(toFrenchDecimal('f\\left( 1, 2 \\right)')).toBe('f\\left( 1, 2 \\right)');
+			expect(toFrenchDecimal('3\\,500')).toBe('3\\,500');
+			expect(toFrenchDecimal('[0;1]')).toBe('[0;1]');
+			expect(toFrenchDecimal('\\{1;2;3\\}')).toBe('\\{1;2;3\\}');
+		});
+
+		it('ne touche pas une virgule entre lettres', () => {
+			expect(toFrenchDecimal('f(x,y)+u_{n,k}')).toBe('f(x,y)+u_{n,k}');
+		});
+
+		it('laisse le texte \\text{…} tel quel', () => {
+			expect(toFrenchDecimal('\\text{les nombres 2,3 et 4}+0,5')).toBe(
+				'\\text{les nombres 2,3 et 4}+0{,}5'
+			);
+		});
+
+		// Accepté (ADR 0059) : une liste écrite à la virgule s'affiche serrée ; on l'écrit au « ; ».
+		it('rend serrée une liste écrite à la virgule', () => {
+			expect(toFrenchDecimal('\\{1,2,3\\}')).toBe('\\{1{,}2{,}3\\}');
+			expect(toFrenchDecimal('(1,6)')).toBe('(1{,}6)');
+		});
+
+		it('reste nue dans un document en anglais (1,000 = mille)', () => {
+			expect(toLocaleDecimal('1,000', 'en')).toBe('1,000');
+		});
+	});
 });
 
 // Couleurs des corrections (`\textcolor{#FF5722}{…}`) : les chiffres d'un code couleur

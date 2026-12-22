@@ -957,7 +957,7 @@
      ======================================== -->
 <dialog
 	bind:this={yearDialog}
-	class="rounded-lg border border-border bg-card p-0 shadow-xl backdrop:bg-black/50"
+	class="m-auto rounded-lg border border-border bg-card p-0 shadow-xl backdrop:bg-black/50"
 >
 	<div class="w-full max-w-lg min-w-[500px]">
 		<div class="border-b border-border px-6 pt-6 pb-4">
@@ -1081,7 +1081,7 @@
      ======================================== -->
 <dialog
 	bind:this={periodDialog}
-	class="rounded-lg border border-border bg-card p-0 shadow-xl backdrop:bg-black/50"
+	class="m-auto rounded-lg border border-border bg-card p-0 shadow-xl backdrop:bg-black/50"
 >
 	<div class="w-full max-w-lg min-w-[500px]">
 		<div class="border-b border-border px-6 pt-6 pb-4">
@@ -1208,7 +1208,7 @@
      ======================================== -->
 <dialog
 	bind:this={holidayDialog}
-	class="rounded-lg border border-border bg-card p-0 shadow-xl backdrop:bg-black/50"
+	class="m-auto rounded-lg border border-border bg-card p-0 shadow-xl backdrop:bg-black/50"
 >
 	<div class="w-full max-w-lg min-w-[500px]">
 		<div class="border-b border-border px-6 pt-6 pb-4">
@@ -1292,7 +1292,7 @@
      ======================================== -->
 <dialog
 	bind:this={duplicateDialog}
-	class="rounded-lg border border-border bg-card p-0 shadow-xl backdrop:bg-black/50"
+	class="m-auto rounded-lg border border-border bg-card p-0 shadow-xl backdrop:bg-black/50"
 >
 	<div class="w-full max-w-2xl min-w-[600px]">
 		<div class="border-b border-border px-6 pt-6 pb-4">
