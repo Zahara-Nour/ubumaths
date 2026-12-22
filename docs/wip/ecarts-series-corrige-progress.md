@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : #4430 mergée et migrée (286 modèles). 2e PR (3 ratios de 4e publiés entre-temps) : branche `fix/ecarts-series-corrige-ratios`.
-- **Prochaine action** : merger la 2e PR, `db:migrate`, vérifier en prod (0 publié refusé par la garde), puis clore le lot (registre, `ecarts-lots.md`, archive).
-- **En attente de David** : 4 brouillons de 5e équations (e2df5822, dcaf2d65, a12a2a11, 3031dc6b) encore collés : `create-questions --mettre-a-jour` du lot `5e-series-equations` avant publication.
-- **Pièges** : une session de séries sans la garde (branche antérieure à #4430) peut encore publier du collé ; relire la prod avant de clore. `db:migrate` pousse tout : `migration list --linked` d'abord.
-- **Worktree** : `../ubumaths-wt-ecarts-series-corrige`.
+- **État** : #4430 mergée et migrée (286 modèles) ; #4435 (3 ratios de 4e) mergée, migration `20261222113804` **pas encore poussée**.
+- **Prochaine action** : `db:migrate` quand la migration `20261222113015_questions_5_series_equations_rangement_tags.sql` (session `series-5e-equations-rangement`) est passée ou que David dit de pousser les deux ; puis relire la prod (0 publié refusé par la garde) et clore le lot (registre, `ecarts-lots.md`, archive).
+- **En attente de David** : (1) go pour `db:migrate` à côté de la migration de la session 5e équations ; (2) 4 brouillons de 5e équations collés : la session `series-5e-equations-rangement` merge `origin/main` puis `create-questions --mettre-a-jour` depuis son worktree (les fichiers de `main` n'ont pas les id).
+- **Pièges** : `db:migrate` pousse tout : `migration list --linked` d'abord.
+- **Worktree** : retiré ; clôture depuis le dépôt principal (doc).
 
 ## Écarts du lot
 
