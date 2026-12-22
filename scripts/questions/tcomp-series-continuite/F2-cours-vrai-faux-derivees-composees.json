@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Faux : $\\left(\\mathrm{e}^{u}\\right)'=u'\\mathrm{e}^{u}$ avec $u(x)=3x$, donc la dérivée est $3\\,\\mathrm{e}^{3x}$."
+					"{{solution:html}}. Faux : $\\left(\\mathrm{e}^{u}\\right)'=u'\\mathrm{e}^{u}$ avec $u(x)=3x$, donc la dérivée est $3\\,\\mathrm{e}^{3x}$."
 				]
 			},
 			"hint": "La dérivée de la fonction intérieure apparaît toujours en facteur."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Faux : $\\left(u^2\\right)'=2u'u$ avec $u'(x)=2$, donc la dérivée est $2\\times2(2x+1)=4(2x+1)$."
+					"{{solution:html}}. Faux : $\\left(u^2\\right)'=2u'u$ avec $u'(x)=2$, donc la dérivée est $2\\times2(2x+1)=4(2x+1)$."
 				]
 			},
 			"hint": "La dérivée de la fonction intérieure apparaît toujours en facteur."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Vrai : $u(x)=x^2$, $u'(x)=2x$, et $\\left(\\mathrm{e}^{u}\\right)'=u'\\mathrm{e}^{u}=2x\\,\\mathrm{e}^{x^2}$."
+					"{{solution:html}}. Vrai : $u(x)=x^2$, $u'(x)=2x$, et $\\left(\\mathrm{e}^{u}\\right)'=u'\\mathrm{e}^{u}=2x\\,\\mathrm{e}^{x^2}$."
 				]
 			},
 			"hint": "La dérivée de la fonction intérieure apparaît toujours en facteur."

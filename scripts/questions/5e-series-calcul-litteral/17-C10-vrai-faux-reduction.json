@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{a}}x$ est un terme en $x$ et ${{b}}$ un nombre : ils ne s'additionnent pas.",
+					"{{solution:html}}. ${{a}}x$ est un terme en $x$ et ${{b}}$ un nombre : ils ne s'additionnent pas.",
 					"${{a}}x + {{b}}$ ne se réduit pas. Pour $x = 2$, par exemple, ${{a}} \\times 2 + {{b}} = {{eval:2*a+b}}$, mais ${{eval:a+b}} \\times 2 = {{eval:2*(a+b)}}$."
 				]
 			},
@@ -52,7 +52,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$x + x$ est une somme : deux fois $x$, donc $x + x = 2x$.",
+					"{{solution:html}}. $x + x$ est une somme : deux fois $x$, donc $x + x = 2x$.",
 					"$x^2 = x \\times x$ est un produit. Pour $x = 3$, $x + x = 6$ mais $x^2 = 9$."
 				]
 			},
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$x = 1x$, donc ${{a}}x - x = {{a}}x - 1x$.",
+					"{{solution:html}}. $x = 1x$, donc ${{a}}x - x = {{a}}x - 1x$.",
 					"On soustrait les nombres devant $x$ : ${{a}} - 1 = {{eval:a-1}}$, donc ${{a}}x - x = {{eval:a-1}}x$."
 				]
 			},
@@ -100,7 +100,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Dans un produit, on multiplie les nombres entre eux : ${{a}} \\times {{b}} = {{eval:a*b}}$.",
+					"{{solution:html}}. Dans un produit, on multiplie les nombres entre eux : ${{a}} \\times {{b}} = {{eval:a*b}}$.",
 					"Donc ${{a}}x \\times {{b}} = {{eval:a*b}}x$."
 				]
 			},

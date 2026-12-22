@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le contraire de « multiplier par ${{a}}$ », c'est « diviser par ${{a}}$ ».",
+					"{{solution:html}}. Le contraire de « multiplier par ${{a}}$ », c'est « diviser par ${{a}}$ ».",
 					"Soustraire ${{a}}$ défait l'étape « ajouter ${{a}}$ »."
 				]
 			},
@@ -48,7 +48,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On part du résultat : la dernière étape faite est la première à défaire.",
+					"{{solution:html}}. On part du résultat : la dernière étape faite est la première à défaire.",
 					"On remonte les étapes dans l'ordre inverse, de la dernière à la première."
 				]
 			},
@@ -70,7 +70,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Ajouter ${{a}}$ annule une soustraction de ${{a}}$ : c'est l'opération réciproque."
+					"{{solution:html}}. Ajouter ${{a}}$ annule une soustraction de ${{a}}$ : c'est l'opération réciproque."
 				]
 			},
 			"hint": "Que faut-il faire pour revenir au nombre d'avant ?"

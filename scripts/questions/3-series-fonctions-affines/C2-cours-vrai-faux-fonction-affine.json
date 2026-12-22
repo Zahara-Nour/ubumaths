@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$5-2x=-2x+5$ : c'est la forme $ax+b$ avec $a=-2$ et $b=5$.",
+					"{{solution:html}}. $5-2x=-2x+5$ : c'est la forme $ax+b$ avec $a=-2$ et $b=5$.",
 					"L'ordre d'écriture ne compte pas : $f$ est affine."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$x^2=x\\times x$ : on ne multiplie pas $x$ par un nombre fixé.",
+					"{{solution:html}}. $x^2=x\\times x$ : on ne multiplie pas $x$ par un nombre fixé.",
 					"$g$ n'est pas affine (sa courbe n'est pas une droite)."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une fonction linéaire s'écrit $f(x)=ax$, c'est-à-dire $f(x)=ax+0$.",
+					"{{solution:html}}. Une fonction linéaire s'écrit $f(x)=ax$, c'est-à-dire $f(x)=ax+0$.",
 					"C'est une fonction affine, avec $b=0$."
 				]
 			},
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Dans $\\dfrac{3}{x}$, on **divise** par $x$ : ce n'est pas $x$ multiplié par un nombre fixé.",
+					"{{solution:html}}. Dans $\\dfrac{3}{x}$, on **divise** par $x$ : ce n'est pas $x$ multiplié par un nombre fixé.",
 					"$h$ n'est pas affine."
 				]
 			},

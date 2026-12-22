@@ -38,7 +38,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$.",
+					"{{solution:html}}. $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$.",
 					"Contre-exemple : $\\dfrac{x}{x}=1$ a pour dérivée $0$, alors que $\\dfrac{1}{1}=1$."
 				]
 			},

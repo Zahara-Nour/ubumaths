@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$(-3)^2=(-3)\\times(-3)=\\textcolor{{{color:primary.0}}}{9}$ : un carré n'est jamais négatif.",
+					"{{solution:html}}. $(-3)^2=(-3)\\times(-3)=\\textcolor{{{color:primary.0}}}{9}$ : un carré n'est jamais négatif.",
 					"Le piège : $-3^2$, sans parenthèses, vaut $-(3^2)=-9$ ; c'est ce que donne la calculatrice si on oublie les parenthèses."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Contre-exemple : $-3<1$, mais $(-3)^2=9$ et $1^2=1$ : $\\textcolor{{{color:primary.0}}}{9>1}$.",
+					"{{solution:html}}. Contre-exemple : $-3<1$, mais $(-3)^2=9$ et $1^2=1$ : $\\textcolor{{{color:primary.0}}}{9>1}$.",
 					"La fonction carré n'est croissante que sur $\\left[0\\,;+\\infty\\right[$ : sur $\\left]-\\infty\\,;0\\right]$, elle $\\textcolor{{{color:primary.0}}}{\\text{renverse l'ordre}}$."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Sur $\\left]-\\infty\\,;0\\right]$, la parabole descend jusqu'à l'origine : par exemple $-3<-1$ et $\\textcolor{{{color:primary.0}}}{(-3)^2=9>(-1)^2=1}$."
+					"{{solution:html}}. Sur $\\left]-\\infty\\,;0\\right]$, la parabole descend jusqu'à l'origine : par exemple $-3<-1$ et $\\textcolor{{{color:primary.0}}}{(-3)^2=9>(-1)^2=1}$."
 				]
 			},
 			"hint": "Teste l'affirmation sur quelques nombres, négatifs ou compris entre $0$ et $1$, ou pense à la parabole."
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Contre-exemple : $\\textcolor{{{color:primary.0}}}{0{,}5^2=0{,}25<0{,}5}$.",
+					"{{solution:html}}. Contre-exemple : $\\textcolor{{{color:primary.0}}}{0{,}5^2=0{,}25<0{,}5}$.",
 					"Sur $\\left]0\\,;1\\right[$, $x^2<x$ : élever au carré un nombre entre $0$ et $1$ le rend plus petit."
 				]
 			},
@@ -93,7 +93,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Pour tout réel $x$, $\\textcolor{{{color:primary.0}}}{(-x)^2=x^2}$ : par exemple $(-4)^2=4^2=16$. C'est pourquoi la parabole est symétrique par rapport à l'axe des ordonnées."
+					"{{solution:html}}. Pour tout réel $x$, $\\textcolor{{{color:primary.0}}}{(-x)^2=x^2}$ : par exemple $(-4)^2=4^2=16$. C'est pourquoi la parabole est symétrique par rapport à l'axe des ordonnées."
 				]
 			},
 			"hint": "Teste l'affirmation sur quelques nombres, négatifs ou compris entre $0$ et $1$, ou pense à la parabole."

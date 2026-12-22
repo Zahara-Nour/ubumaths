@@ -21,7 +21,7 @@
 				}
 			],
 			"correction": {
-				"steps": ["{{solution:html}} La dérivée d'une somme est la somme des dérivées."]
+				"steps": ["{{solution:html}}. La dérivée d'une somme est la somme des dérivées."]
 			},
 			"hint": "Teste avec $u(x)=x^2$ et $v(x)=x$."
 		},
@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} Un facteur constant se garde : $(ku)'=ku'$. Exemple : $(5x^2)'=10x$."
+					"{{solution:html}}. Un facteur constant se garde : $(ku)'=ku'$. Exemple : $(5x^2)'=10x$."
 				]
 			},
 			"hint": "Teste avec $k=5$ et $u(x)=x^2$."
@@ -50,7 +50,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} $(uv)'=u'v+uv'$.",
+					"{{solution:html}}. $(uv)'=u'v+uv'$.",
 					"Contre-exemple : $u(x)=v(x)=x$ ; $(x^2)'=2x$, alors que $u'v'=1$."
 				]
 			},

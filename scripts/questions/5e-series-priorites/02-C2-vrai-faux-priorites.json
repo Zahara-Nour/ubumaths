@@ -39,7 +39,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On fait d'abord la multiplication, puis l'addition.",
+					"{{solution:html}}. On fait d'abord la multiplication, puis l'addition.",
 					"$${{a}} + {{b}} \\times {{c}} = {{a}} + {{eval:b*c}} = {{eval:a+b*c}}$$"
 				]
 			},
@@ -69,7 +69,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}À priorité égale, on calcule de gauche à droite.",
+					"{{solution:html}}. À priorité égale, on calcule de gauche à droite.",
 					"$${{a}} - {{b}} - {{c}} = {{eval:a-b}} - {{c}} = {{eval:a-b-c}}$$"
 				]
 			},
@@ -103,7 +103,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}À priorité égale, on calcule de gauche à droite.",
+					"{{solution:html}}. À priorité égale, on calcule de gauche à droite.",
 					"$${{a}} \\div {{b}} \\times {{c}} = {{k}} \\times {{c}} = {{eval:k*c}}$$"
 				]
 			},
@@ -133,7 +133,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On calcule d'abord la parenthèse.",
+					"{{solution:html}}. On calcule d'abord la parenthèse.",
 					"À gauche : ${{a}} \\times ({{b}} + {{c}}) = {{a}} \\times {{eval:b+c}} = {{eval:a*(b+c)}}$. À droite : ${{a}} \\times {{b}} + {{c}} = {{eval:a*b}} + {{c}} = {{eval:a*b+c}}$."
 				]
 			},

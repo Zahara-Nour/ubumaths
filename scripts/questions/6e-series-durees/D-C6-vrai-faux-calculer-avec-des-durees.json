@@ -39,7 +39,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{eval:b+c}}~\\unit{min}$, c'est plus d'une heure : on échange $60~\\unit{min}$ contre $1~\\unit{h}$.",
+					"{{solution:html}}. ${{eval:b+c}}~\\unit{min}$, c'est plus d'une heure : on échange $60~\\unit{min}$ contre $1~\\unit{h}$.",
 					"${{a}}~\\unit{h}~{{b}}~\\unit{min} + {{c}}~\\unit{min} = \\textcolor{{{color:primary.0}}}{{{eval:a+1}}~\\unit{h}~{{eval:b+c-60}}~\\unit{min}}$."
 				]
 			},
@@ -56,7 +56,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$1 + 1 = 2~\\unit{h}$ et $45 + 45 = 90~\\unit{min}$, soit $1~\\unit{h}~30~\\unit{min}$.",
+					"{{solution:html}}. $1 + 1 = 2~\\unit{h}$ et $45 + 45 = 90~\\unit{min}$, soit $1~\\unit{h}~30~\\unit{min}$.",
 					"En tout : $2~\\unit{h} + 1~\\unit{h}~30~\\unit{min} = 3~\\unit{h}~30~\\unit{min}$."
 				]
 			},
@@ -73,7 +73,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On échange $1~\\unit{h}$ contre $60~\\unit{min}$ : $3~\\unit{h} = 2~\\unit{h}~60~\\unit{min}$.",
+					"{{solution:html}}. On échange $1~\\unit{h}$ contre $60~\\unit{min}$ : $3~\\unit{h} = 2~\\unit{h}~60~\\unit{min}$.",
 					"$2~\\unit{h}~60~\\unit{min} - 1~\\unit{h}~20~\\unit{min} = 1~\\unit{h}~40~\\unit{min}$."
 				]
 			},
@@ -107,7 +107,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}En échangeant $1~\\unit{h}$, on obtient $60~\\unit{min}$, pas $100$ : ${{a}}~\\unit{h}~{{b}}~\\unit{min} = {{eval:a-1}}~\\unit{h}~{{eval:b+60}}~\\unit{min}$.",
+					"{{solution:html}}. En échangeant $1~\\unit{h}$, on obtient $60~\\unit{min}$, pas $100$ : ${{a}}~\\unit{h}~{{b}}~\\unit{min} = {{eval:a-1}}~\\unit{h}~{{eval:b+60}}~\\unit{min}$.",
 					"${{a}}~\\unit{h}~{{b}}~\\unit{min} - {{c}}~\\unit{h}~{{d}}~\\unit{min} = \\textcolor{{{color:primary.0}}}{{{eval:a-c-1}}~\\unit{h}~{{eval:b+60-d}}~\\unit{min}}$."
 				]
 			},

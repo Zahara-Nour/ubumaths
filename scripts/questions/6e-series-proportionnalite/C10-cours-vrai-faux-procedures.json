@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$5$ cahiers, c'est $2$ cahiers et $3$ cahiers : leur prix est la $\\textcolor{{{color:primary.0}}}{\\text{somme}}$ des deux prix."
+					"{{solution:html}}. $5$ cahiers, c'est $2$ cahiers et $3$ cahiers : leur prix est la $\\textcolor{{{color:primary.0}}}{\\text{somme}}$ des deux prix."
 				]
 			},
 			"hint": "Combien font $2$ cahiers et $3$ cahiers ?"
@@ -51,7 +51,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$2$ cahiers de plus coûtent le prix de $2$ cahiers, ici $2 \\times {{p}} = {{eval:2*p}}~\\text{€}$, pas $2~\\text{€}$.",
+					"{{solution:html}}. $2$ cahiers de plus coûtent le prix de $2$ cahiers, ici $2 \\times {{p}} = {{eval:2*p}}~\\text{€}$, pas $2~\\text{€}$.",
 					"${{eval:n+2}}$ cahiers coûtent $\\textcolor{{{color:primary.0}}}{{{eval:(n+2)*p}}~\\text{€}}$."
 				]
 			},
@@ -68,7 +68,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On cherche d'abord la valeur pour $\\textcolor{{{color:primary.0}}}{1}$ (le prix d'un cahier), puis on la multiplie par la quantité voulue."
+					"{{solution:html}}. On cherche d'abord la valeur pour $\\textcolor{{{color:primary.0}}}{1}$ (le prix d'un cahier), puis on la multiplie par la quantité voulue."
 				]
 			},
 			"hint": "Que veut dire « l'unité » ici ?"

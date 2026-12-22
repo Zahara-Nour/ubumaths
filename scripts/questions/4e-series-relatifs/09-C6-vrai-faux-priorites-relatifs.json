@@ -39,7 +39,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La multiplication passe avant l'addition : on commence par ${{b}} \\times (-{{c}})$.",
+					"{{solution:html}}. La multiplication passe avant l'addition : on commence par ${{b}} \\times (-{{c}})$.",
 					"$$\\begin{align} (-{{a}}) + {{b}} \\times (-{{c}}) &= (-{{a}}) + (-{{eval:b*c}}) \\\\ &= -{{eval:a+b*c}} \\end{align}$$"
 				]
 			},
@@ -73,7 +73,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}À priorité égale, on calcule de gauche à droite : d'abord $(-{{p}}) \\div {{b}}$.",
+					"{{solution:html}}. À priorité égale, on calcule de gauche à droite : d'abord $(-{{p}}) \\div {{b}}$.",
 					"$$\\begin{align} (-{{p}}) \\div {{b}} \\times (-{{c}}) &= (-{{eval:c*k}}) \\times (-{{c}}) \\\\ &= {{eval:c*c*k}} \\end{align}$$"
 				]
 			},
@@ -103,7 +103,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On calcule d'abord la parenthèse : $-{{a}} - {{b}} = -{{eval:a+b}}$.",
+					"{{solution:html}}. On calcule d'abord la parenthèse : $-{{a}} - {{b}} = -{{eval:a+b}}$.",
 					"Puis $(-{{eval:a+b}}) \\times {{c}} = -{{eval:(a+b)*c}}$ (signes contraires)."
 				]
 			},
@@ -133,7 +133,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La multiplication passe avant la soustraction : $(-{{b}}) \\times {{c}} = -{{eval:b*c}}$.",
+					"{{solution:html}}. La multiplication passe avant la soustraction : $(-{{b}}) \\times {{c}} = -{{eval:b*c}}$.",
 					"$$\\begin{align} {{a}} - (-{{b}}) \\times {{c}} &= {{a}} - (-{{eval:b*c}}) \\\\ &= {{eval:a+b*c}} \\end{align}$$"
 				]
 			},

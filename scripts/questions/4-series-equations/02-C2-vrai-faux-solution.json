@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$2 \\times 3 + 1 = 6 + 1 = 7$ : le membre de gauche vaut $7$, comme le membre de droite.",
+					"{{solution:html}}. $2 \\times 3 + 1 = 6 + 1 = 7$ : le membre de gauche vaut $7$, comme le membre de droite.",
 					"L'égalité est vraie pour $x = 3$ : $3$ est solution."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Il faut calculer les **deux** membres, puis les comparer : quand $x$ figure des deux côtés ($3x - 4 = 2x + 1$), le membre de droite change aussi avec $x$."
+					"{{solution:html}}. Il faut calculer les **deux** membres, puis les comparer : quand $x$ figure des deux côtés ($3x - 4 = 2x + 1$), le membre de droite change aussi avec $x$."
 				]
 			},
 			"hint": "Que se passe-t-il si $x$ figure aussi dans le membre de droite ?"
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$(-2) \\times (-2) = 4$ : le produit de deux nombres négatifs est positif.",
+					"{{solution:html}}. $(-2) \\times (-2) = 4$ : le produit de deux nombres négatifs est positif.",
 					"L'égalité est vraie pour $x = -2$ : $-2$ est solution, comme $2$."
 				]
 			},

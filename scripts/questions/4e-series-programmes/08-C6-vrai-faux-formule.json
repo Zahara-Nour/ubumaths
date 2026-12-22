@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$P({{k}})$ est la valeur de $P$ quand $n = {{k}}$ : c'est le prix de ${{k}}$ places."
+					"{{solution:html}}. $P({{k}})$ est la valeur de $P$ quand $n = {{k}}$ : c'est le prix de ${{k}}$ places."
 				]
 			},
 			"hint": "Comment se lit $P({{k}})$ ?"
@@ -52,7 +52,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$P({{k}})$ se lit « $P$ de ${{k}}$ » : c'est le prix de ${{k}}$ places, la valeur de $P$ pour $n = {{k}}$.",
+					"{{solution:html}}. $P({{k}})$ se lit « $P$ de ${{k}}$ » : c'est le prix de ${{k}}$ places, la valeur de $P$ pour $n = {{k}}$.",
 					"Ce n'est pas une multiplication : $P$ n'est pas un nombre."
 				]
 			},
@@ -78,7 +78,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les frais se paient une seule fois : ils s'ajoutent, sans être multipliés par $n$.",
+					"{{solution:html}}. Les frais se paient une seule fois : ils s'ajoutent, sans être multipliés par $n$.",
 					"Le prix est $P(n) = {{a}}n + {{b}}$. Avec $P(n) = {{eval:a+b}}n$, on paierait les frais à chaque place."
 				]
 			},

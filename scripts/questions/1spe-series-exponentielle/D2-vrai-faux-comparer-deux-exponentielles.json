@@ -22,7 +22,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Vrai : la fonction exponentielle est strictement croissante sur $\\mathbb{R}$, elle conserve l'ordre."
+					"{{solution:html}}. Vrai : la fonction exponentielle est strictement croissante sur $\\mathbb{R}$, elle conserve l'ordre."
 				]
 			},
 			"hint": "Pense au sens de variation de la fonction exponentielle."
@@ -37,7 +37,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Vrai : la fonction exponentielle est strictement croissante, donc deux réels distincts ont des images distinctes."
+					"{{solution:html}}. Vrai : la fonction exponentielle est strictement croissante, donc deux réels distincts ont des images distinctes."
 				]
 			},
 			"hint": "Deux réels différents peuvent-ils avoir la même exponentielle ?"
@@ -52,7 +52,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Faux : la fonction exponentielle est strictement croissante, donc $\\mathrm{e}^{a}<\\mathrm{e}^{b}$ équivaut à $a<b$. Par exemple $\\mathrm{e}^{1}<\\mathrm{e}^{2}$ et $1<2$."
+					"{{solution:html}}. Faux : la fonction exponentielle est strictement croissante, donc $\\mathrm{e}^{a}<\\mathrm{e}^{b}$ équivaut à $a<b$. Par exemple $\\mathrm{e}^{1}<\\mathrm{e}^{2}$ et $1<2$."
 				]
 			},
 			"hint": "Essaie avec $a=1$ et $b=2$."

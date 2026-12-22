@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$AB$ est la norme de $\\overrightarrow{AB}\\begin{pmatrix}x_B-x_A\\\\y_B-y_A\\end{pmatrix}$ : $\\textcolor{{{color:primary.0}}}{\\text{Pythagore}}$."
+					"{{solution:html}}. $AB$ est la norme de $\\overrightarrow{AB}\\begin{pmatrix}x_B-x_A\\\\y_B-y_A\\end{pmatrix}$ : $\\textcolor{{{color:primary.0}}}{\\text{Pythagore}}$."
 				]
 			},
 			"hint": "La distance : Pythagore dans un repère orthonormé. Le milieu : la moyenne des coordonnées."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On n'ajoute pas les écarts : $\\textcolor{{{color:primary.0}}}{AB=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}}$.",
+					"{{solution:html}}. On n'ajoute pas les écarts : $\\textcolor{{{color:primary.0}}}{AB=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}}$.",
 					"Ta formule peut même donner une longueur négative."
 				]
 			},
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est la moyenne : $\\textcolor{{{color:primary.0}}}{\\left(\\dfrac{x_A+x_B}{2}\\,;\\,\\dfrac{y_A+y_B}{2}\\right)}$.",
+					"{{solution:html}}. C'est la moyenne : $\\textcolor{{{color:primary.0}}}{\\left(\\dfrac{x_A+x_B}{2}\\,;\\,\\dfrac{y_A+y_B}{2}\\right)}$.",
 					"$\\dfrac{x_B-x_A}{2}$ est la moitié de l'écart, pas une abscisse."
 				]
 			},
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un quadrilatère est un parallélogramme si et seulement si $\\textcolor{{{color:primary.0}}}{\\text{ses diagonales ont le même milieu}}$."
+					"{{solution:html}}. Un quadrilatère est un parallélogramme si et seulement si $\\textcolor{{{color:primary.0}}}{\\text{ses diagonales ont le même milieu}}$."
 				]
 			},
 			"hint": "La distance : Pythagore dans un repère orthonormé. Le milieu : la moyenne des coordonnées."
@@ -92,7 +92,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une distance ne dépend pas de l'ordre : $(x_A-x_B)^2=(x_B-x_A)^2$. En revanche $\\overrightarrow{BA}=\\textcolor{{{color:primary.0}}}{-\\overrightarrow{AB}}$."
+					"{{solution:html}}. Une distance ne dépend pas de l'ordre : $(x_A-x_B)^2=(x_B-x_A)^2$. En revanche $\\overrightarrow{BA}=\\textcolor{{{color:primary.0}}}{-\\overrightarrow{AB}}$."
 				]
 			},
 			"hint": "La distance : Pythagore dans un repère orthonormé. Le milieu : la moyenne des coordonnées."

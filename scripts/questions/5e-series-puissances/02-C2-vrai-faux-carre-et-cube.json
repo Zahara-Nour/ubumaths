@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{a}}^2$ est le produit de deux facteurs égaux à ${{a}}$, pas le double de ${{a}}$.",
+					"{{solution:html}}. ${{a}}^2$ est le produit de deux facteurs égaux à ${{a}}$, pas le double de ${{a}}$.",
 					"${{a}}^2 = {{a}} \\times {{a}} = {{eval:a*a}}$."
 				]
 			},
@@ -53,7 +53,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le cube d'un nombre est le produit de trois facteurs égaux à ce nombre.",
+					"{{solution:html}}. Le cube d'un nombre est le produit de trois facteurs égaux à ce nombre.",
 					"${{a}}^3 = {{a}} \\times {{a}} \\times {{a}} = {{eval:a^3}}$."
 				]
 			},
@@ -70,7 +70,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$10^3$ est le produit de trois facteurs égaux à $10$, pas $10 \\times 3$.",
+					"{{solution:html}}. $10^3$ est le produit de trois facteurs égaux à $10$, pas $10 \\times 3$.",
 					"$10^3 = 10 \\times 10 \\times 10 = 1\\,000$."
 				]
 			},
@@ -87,7 +87,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$1^2$ est le produit de deux facteurs égaux à $1$.",
+					"{{solution:html}}. $1^2$ est le produit de deux facteurs égaux à $1$.",
 					"$1^2 = 1 \\times 1 = 1$."
 				]
 			},

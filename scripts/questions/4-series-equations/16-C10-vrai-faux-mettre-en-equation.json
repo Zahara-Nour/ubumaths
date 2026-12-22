@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}« $x$ est le nombre de séances » : sans cette phrase, on ne sait pas ce que l'équation calcule, ni ce que veut dire sa solution."
+					"{{solution:html}}. « $x$ est le nombre de séances » : sans cette phrase, on ne sait pas ce que l'équation calcule, ni ce que veut dire sa solution."
 				]
 			},
 			"hint": "Comment savoir ce que la solution veut dire ?"
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un nombre de séances est un nombre entier : $7{,}5$ ne convient pas au problème.",
+					"{{solution:html}}. Un nombre de séances est un nombre entier : $7{,}5$ ne convient pas au problème.",
 					"Il faut revoir l'équation, ou conclure qu'aucun nombre de séances ne répond à la question."
 				]
 			},
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On vérifie avec les données de l'énoncé, pas seulement dans l'équation : si l'équation est fausse, sa solution l'est aussi pour le problème."
+					"{{solution:html}}. On vérifie avec les données de l'énoncé, pas seulement dans l'équation : si l'équation est fausse, sa solution l'est aussi pour le problème."
 				]
 			},
 			"hint": "Que se passe-t-il si l'équation a été mal écrite ?"

@@ -1,0 +1,217 @@
+{
+	"id": "32dbb772-7ef2-43dd-86ce-5024c6ccf641",
+	"title": "Cours : vrai ou faux sur les parenthèses et les doubles signes",
+	"description": "Vrai ou faux : a + −b sans parenthèses (faux) ; a − (−b) = a + b ; a + (−b) = a − b ; parenthèses indispensables dans (−a) + b (faux)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Deux signes peuvent-ils se suivre ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "On peut écrire ${{a}} + {-}{{b}}$, sans parenthèses.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Deux signes ne se suivent jamais : on met le nombre négatif entre parenthèses.",
+					"On écrit ${{a}} + (-{{b}})$, ou plus simplement ${{a}} - {{b}}$."
+				]
+			}
+		},
+		{
+			"hint": "Quel est l'opposé de $-{{b}}$ ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "${{a}} - (-{{b}}) = {{a}} + {{b}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Soustraire $-{{b}}$, c'est ajouter son opposé ${{b}}$.",
+					"« $-$ $(-{{b}})$ » s'écrit donc « $+$ ${{b}}$ »."
+				]
+			}
+		},
+		{
+			"hint": "Ajouter un nombre négatif, cela revient à quoi ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "${{a}} + (-{{b}}) = {{a}} - {{b}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Ajouter $-{{b}}$, c'est soustraire ${{b}}$.",
+					"C'est l'écriture simplifiée : « $+$ $(-{{b}})$ » s'écrit « $-$ ${{b}}$ »."
+				]
+			}
+		},
+		{
+			"hint": "Les parenthèses servent-elles à séparer deux signes, ici ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Dans $(-{{a}}) + {{b}}$, les parenthèses sont indispensables.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. En tête du calcul, $-{{a}}$ n'est précédé d'aucun signe.",
+					"On peut écrire $-{{a}} + {{b}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "6"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "6"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "5"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "8",
+				"b": "5"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "9"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "9"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 3
+		}
+	]
+}

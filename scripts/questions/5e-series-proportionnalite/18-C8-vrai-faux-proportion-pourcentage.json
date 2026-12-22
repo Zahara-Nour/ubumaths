@@ -51,7 +51,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\frac{{{n}}}{{{t}}} = \\frac{{{a}}}{{{b}}} = \\frac{{{p}}}{100}$ : c'est ${{p}}~\\%$, pas ${{n}}~\\%$.",
+					"{{solution:html}}. $\\frac{{{n}}}{{{t}}} = \\frac{{{a}}}{{{b}}} = \\frac{{{p}}}{100}$ : c'est ${{p}}~\\%$, pas ${{n}}~\\%$.",
 					"${{n}}~\\%$, ce serait ${{n}}$ sur $100$."
 				]
 			},
@@ -93,7 +93,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\frac{{{n}}}{{{t}}} = \\frac{{{a}}}{{{b}}}$ (on divise par ${{k}}$), et $\\frac{{{a}}}{{{b}}} = \\frac{{{p}}}{100}$ : c'est ${{p}}~\\%$."
+					"{{solution:html}}. $\\frac{{{n}}}{{{t}}} = \\frac{{{a}}}{{{b}}}$ (on divise par ${{k}}$), et $\\frac{{{a}}}{{{b}}} = \\frac{{{p}}}{100}$ : c'est ${{p}}~\\%$."
 				]
 			},
 			"hint": "Simplifie $\\frac{{{n}}}{{{t}}}$, puis écris la fraction sur $100$."

@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{eval:b*q}}<{{a}}<{{eval:b*q+b}}$, donc $\\frac{{{eval:b*q}}}{{{b}}}<\\frac{{{a}}}{{{b}}}<\\frac{{{eval:b*q+b}}}{{{b}}}$.",
+					"{{solution:html}}. ${{eval:b*q}}<{{a}}<{{eval:b*q+b}}$, donc $\\frac{{{eval:b*q}}}{{{b}}}<\\frac{{{a}}}{{{b}}}<\\frac{{{eval:b*q+b}}}{{{b}}}$.",
 					"Soit $\\textcolor{{{color:primary.0}}}{{{q}}}<\\frac{{{a}}}{{{b}}}<\\textcolor{{{color:primary.0}}}{{{eval:q+1}}}$."
 				]
 			},
@@ -69,7 +69,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On partage l'unité en $\\textcolor{{{color:primary.0}}}{{{b}}}$ parts égales : c'est le **dénominateur**.",
+					"{{solution:html}}. On partage l'unité en $\\textcolor{{{color:primary.0}}}{{{b}}}$ parts égales : c'est le **dénominateur**.",
 					"Puis on compte ${{a}}$ parts depuis $0$."
 				]
 			},
@@ -95,7 +95,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\frac{{{eval:b*q}}}{{{b}}}={{eval:b*q}}\\div{{b}}=\\textcolor{{{color:primary.0}}}{{{q}}}$.",
+					"{{solution:html}}. $\\frac{{{eval:b*q}}}{{{b}}}={{eval:b*q}}\\div{{b}}=\\textcolor{{{color:primary.0}}}{{{q}}}$.",
 					"Ce sont deux écritures du même nombre : un seul point."
 				]
 			},

@@ -1,0 +1,122 @@
+{
+	"id": "cd6f36e3-3145-4aae-95cf-a0551d51c111",
+	"title": "Cours : vrai ou faux sur l'opposé d'une expression",
+	"description": "Vrai ou faux : −(5 − 4x) = −5 + 4x, −(x + 3) = −x − 3, opposé de 2x − 7",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Prendre l'opposé d'une somme, c'est changer le signe de chacun de ses termes.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$-(5-4x)=-5+4x$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le signe « $-$ » devant la parenthèse change le signe de **chacun** de ses termes.",
+					"$-(5-4x)=-5+4x$."
+				]
+			}
+		},
+		{
+			"hint": "Prendre l'opposé d'une somme, c'est changer le signe de chacun de ses termes.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "$-(x+3)=-x+3$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le signe « $-$ » change le signe de **tous** les termes de la parenthèse, pas seulement du premier.",
+					"$-(x+3)=-x-3$."
+				]
+			}
+		},
+		{
+			"hint": "Prendre l'opposé d'une somme, c'est changer le signe de chacun de ses termes.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "L'opposé de $2x-7$ est $-2x+7$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. L'opposé de $2x-7$ est $-(2x-7)=-2x+7$.",
+					"Vérification : $(2x-7)+(-2x+7)=0$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		}
+	]
+}

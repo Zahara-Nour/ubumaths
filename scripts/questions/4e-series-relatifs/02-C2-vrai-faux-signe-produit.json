@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Deux nombres de même signe ont un produit **positif** : $(-2) \\times (-5) = 10$."
+					"{{solution:html}}. Deux nombres de même signe ont un produit **positif** : $(-2) \\times (-5) = 10$."
 				]
 			},
 			"hint": "Essaie avec $(-2) \\times (-5)$."
@@ -51,7 +51,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Dans les deux produits, un seul facteur est négatif : les deux sont négatifs.",
+					"{{solution:html}}. Dans les deux produits, un seul facteur est négatif : les deux sont négatifs.",
 					"Les distances à zéro sont les mêmes : $(-{{a}}) \\times {{b}} = {{a}} \\times (-{{b}}) = -{{eval:a*b}}$."
 				]
 			},
@@ -81,7 +81,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Il y a **trois** facteurs négatifs : un nombre impair, donc le produit est **négatif**.",
+					"{{solution:html}}. Il y a **trois** facteurs négatifs : un nombre impair, donc le produit est **négatif**.",
 					"$(-{{a}}) \\times (-{{b}}) \\times (-{{c}}) = -{{eval:a*b*c}}$"
 				]
 			},
@@ -98,7 +98,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Multiplier par $-1$ change le signe et garde la distance à zéro : $(-1) \\times 7 = -7$ et $(-1) \\times (-7) = 7$."
+					"{{solution:html}}. Multiplier par $-1$ change le signe et garde la distance à zéro : $(-1) \\times 7 = -7$ et $(-1) \\times (-7) = 7$."
 				]
 			},
 			"hint": "Essaie avec $a = 7$, puis avec $a = -7$."

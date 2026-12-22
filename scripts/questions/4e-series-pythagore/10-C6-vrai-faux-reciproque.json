@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$BC^2 = AB^2 + AC^2$ : d'après la **réciproque** du théorème de Pythagore, le triangle est rectangle.",
+					"{{solution:html}}. $BC^2 = AB^2 + AC^2$ : d'après la **réciproque** du théorème de Pythagore, le triangle est rectangle.",
 					"L'angle droit est en $A$, le sommet opposé au plus long côté $[BC]$."
 				]
 			},
@@ -109,7 +109,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$BC^2 \neq AB^2 + AC^2$ : d'après la **contraposée** du théorème de Pythagore, le triangle n'est pas rectangle.",
+					"{{solution:html}}. $BC^2 \neq AB^2 + AC^2$ : d'après la **contraposée** du théorème de Pythagore, le triangle n'est pas rectangle.",
 					"S'il était rectangle, ce serait en $A$, et on aurait $BC^2 = AB^2 + AC^2$."
 				]
 			},
@@ -126,7 +126,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le plus long côté d'un triangle rectangle est l'hypoténuse, opposée à l'angle droit.",
+					"{{solution:html}}. Le plus long côté d'un triangle rectangle est l'hypoténuse, opposée à l'angle droit.",
 					"Pour tester un triangle, on met donc à part le carré du plus long côté."
 				]
 			},

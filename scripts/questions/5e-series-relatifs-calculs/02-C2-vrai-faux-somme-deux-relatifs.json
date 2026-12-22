@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Deux nombres de même signe : on ajoute leurs distances à zéro et on garde ce signe.",
+					"{{solution:html}}. Deux nombres de même signe : on ajoute leurs distances à zéro et on garde ce signe.",
 					"Par exemple $(-{{a}}) + (-{{b}}) = -{{eval:a+b}}$."
 				]
 			},
@@ -61,7 +61,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La somme a le signe du nombre qui a la plus grande distance à zéro.",
+					"{{solution:html}}. La somme a le signe du nombre qui a la plus grande distance à zéro.",
 					"Par exemple $(-{{a}}) + {{b}} = {{eval:b-a}}$, qui est positif."
 				]
 			},
@@ -87,7 +87,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$-{{a}}$ et ${{b}}$ sont de signes contraires : la somme prend le signe de celui qui est le plus loin de zéro.",
+					"{{solution:html}}. $-{{a}}$ et ${{b}}$ sont de signes contraires : la somme prend le signe de celui qui est le plus loin de zéro.",
 					"$(-{{a}}) + {{b}} = {{eval:b-a}}$."
 				]
 			},
@@ -113,7 +113,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Deux nombres négatifs ont une somme négative.",
+					"{{solution:html}}. Deux nombres négatifs ont une somme négative.",
 					"$(-{{a}}) + (-{{b}}) = -{{eval:a+b}}$, alors que ${{a}} + {{b}} = {{eval:a+b}}$."
 				]
 			},

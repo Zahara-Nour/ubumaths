@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La somme des angles vaut $180^\\circ$ dans **tout** triangle, petit ou grand.",
+					"{{solution:html}}. La somme des angles vaut $180^\\circ$ dans **tout** triangle, petit ou grand.",
 					"Agrandir un triangle allonge ses côtés, mais ne change pas ses angles."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Deux angles obtus mesurent chacun plus de $90^\\circ$ : ensemble, plus de $180^\\circ$.",
+					"{{solution:html}}. Deux angles obtus mesurent chacun plus de $90^\\circ$ : ensemble, plus de $180^\\circ$.",
 					"Or les **trois** angles d'un triangle font $180^\\circ$ en tout : c'est impossible."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Par exemple $50^\\circ$, $60^\\circ$ et $70^\\circ$ : chacun est aigu, et leur somme est bien $180^\\circ$.",
+					"{{solution:html}}. Par exemple $50^\\circ$, $60^\\circ$ et $70^\\circ$ : chacun est aigu, et leur somme est bien $180^\\circ$.",
 					"Un triangle équilatéral a trois angles de $60^\\circ$ : ils sont aigus."
 				]
 			},

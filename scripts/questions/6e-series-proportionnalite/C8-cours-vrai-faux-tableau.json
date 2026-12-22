@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Chaque ligne porte le **nom** de la grandeur et son **unité**, par exemple « Masse (kg) » : on sait ainsi ce que dit chaque nombre."
+					"{{solution:html}}. Chaque ligne porte le **nom** de la grandeur et son **unité**, par exemple « Masse (kg) » : on sait ainsi ce que dit chaque nombre."
 				]
 			},
 			"hint": "Comment savoir ce que veut dire un nombre du tableau ?"
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les deux grandeurs sont proportionnelles : si l'une est multipliée par $2$, l'autre est multipliée par $\\textcolor{{{color:primary.0}}}{2}$."
+					"{{solution:html}}. Les deux grandeurs sont proportionnelles : si l'une est multipliée par $2$, l'autre est multipliée par $\\textcolor{{{color:primary.0}}}{2}$."
 				]
 			},
 			"hint": "Relis la définition de deux grandeurs proportionnelles."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On n'ajoute pas le même nombre : $1~\\text{kg}$ à $3~\\text{€}$ coûte $3~\\text{€}$ et $3~\\text{kg}$ coûtent $9~\\text{€}$, pas $5~\\text{€}$.",
+					"{{solution:html}}. On n'ajoute pas le même nombre : $1~\\text{kg}$ à $3~\\text{€}$ coûte $3~\\text{€}$ et $3~\\text{kg}$ coûtent $9~\\text{€}$, pas $5~\\text{€}$.",
 					"Ajouter $2~\\text{kg}$, c'est ajouter le prix de $2~\\text{kg}$."
 				]
 			},

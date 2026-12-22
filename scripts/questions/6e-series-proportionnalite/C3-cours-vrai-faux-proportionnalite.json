@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}« Le kilo » veut dire « pour $1~\\text{kg}$ » : $1~\\text{kg}$ coûte $\\textcolor{{{color:primary.0}}}{{{p}}~\\text{€}}$."
+					"{{solution:html}}. « Le kilo » veut dire « pour $1~\\text{kg}$ » : $1~\\text{kg}$ coûte $\\textcolor{{{color:primary.0}}}{{{p}}~\\text{€}}$."
 				]
 			},
 			"hint": "Le kilo, c'est combien de kilogrammes ?"
@@ -47,7 +47,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Quand on achète $2~\\text{kg}$ de plus, on paie le prix de $2~\\text{kg}$ de plus : $2$ fois le prix d'un kilo, pas $2~\\text{€}$.",
+					"{{solution:html}}. Quand on achète $2~\\text{kg}$ de plus, on paie le prix de $2~\\text{kg}$ de plus : $2$ fois le prix d'un kilo, pas $2~\\text{€}$.",
 					"La proportionnalité marche avec la **multiplication** : on n'ajoute pas le même nombre aux deux grandeurs."
 				]
 			},
@@ -64,7 +64,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est la définition : quand l'une des grandeurs est multipliée par $3$, l'autre est multipliée par $\\textcolor{{{color:primary.0}}}{3}$."
+					"{{solution:html}}. C'est la définition : quand l'une des grandeurs est multipliée par $3$, l'autre est multipliée par $\\textcolor{{{color:primary.0}}}{3}$."
 				]
 			},
 			"hint": "Relis la définition de deux grandeurs proportionnelles."

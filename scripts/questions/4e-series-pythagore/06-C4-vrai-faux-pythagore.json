@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}L'hypoténuse est le côté **opposé** à l'angle droit, ici l'angle de sommet ${{if:s==0|A|}}{{if:s==1|B|}}{{if:s==2|C|}}$ : c'est ${{if:s==0|[BC]|}}{{if:s==1|[AC]|}}{{if:s==2|[AB]|}}$.",
+					"{{solution:html}}. L'hypoténuse est le côté **opposé** à l'angle droit, ici l'angle de sommet ${{if:s==0|A|}}{{if:s==1|B|}}{{if:s==2|C|}}$ : c'est ${{if:s==0|[BC]|}}{{if:s==1|[AC]|}}{{if:s==2|[AB]|}}$.",
 					"C'est le seul côté qui ne passe pas par ${{if:s==0|A|}}{{if:s==1|B|}}{{if:s==2|C|}}$."
 				]
 			},
@@ -48,7 +48,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le théorème de Pythagore porte sur les **carrés** des longueurs : $BC^2 = AB^2 + AC^2$.",
+					"{{solution:html}}. Le théorème de Pythagore porte sur les **carrés** des longueurs : $BC^2 = AB^2 + AC^2$.",
 					"D'ailleurs, dans un triangle, un côté est toujours plus court que la somme des deux autres."
 				]
 			},
@@ -65,7 +65,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$BC^2 = AB^2 + AC^2$ : $BC^2$ est plus grand que $AB^2$ et que $AC^2$, donc $BC$ est le plus long côté.",
+					"{{solution:html}}. $BC^2 = AB^2 + AC^2$ : $BC^2$ est plus grand que $AB^2$ et que $AC^2$, donc $BC$ est le plus long côté.",
 					"L'hypoténuse, opposée à l'angle droit, est toujours le plus long côté."
 				]
 			},
@@ -82,7 +82,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le théorème de Pythagore ne s'applique qu'à un triangle **rectangle** en $A$.",
+					"{{solution:html}}. Le théorème de Pythagore ne s'applique qu'à un triangle **rectangle** en $A$.",
 					"Dans un triangle équilatéral de côté $2$, par exemple, $BC^2 = 4$ alors que $AB^2 + AC^2 = 8$."
 				]
 			},

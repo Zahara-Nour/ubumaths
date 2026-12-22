@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est « arrivée moins départ » : $\\textcolor{{{color:primary.0}}}{\\overrightarrow{AB}\\begin{pmatrix}x_B-x_A\\\\y_B-y_A\\end{pmatrix}}$.",
+					"{{solution:html}}. C'est « arrivée moins départ » : $\\textcolor{{{color:primary.0}}}{\\overrightarrow{AB}\\begin{pmatrix}x_B-x_A\\\\y_B-y_A\\end{pmatrix}}$.",
 					"$\\begin{pmatrix}x_A-x_B\\\\y_A-y_B\\end{pmatrix}$ sont les coordonnées de $\\overrightarrow{BA}$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On multiplie $\\textcolor{{{color:primary.0}}}{\\text{chaque coordonnée}}$ par $3$."
+					"{{solution:html}}. On multiplie $\\textcolor{{{color:primary.0}}}{\\text{chaque coordonnée}}$ par $3$."
 				]
 			},
 			"hint": "Arrivée moins départ ; et la norme se calcule par Pythagore, en base orthonormée seulement."
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Par le théorème de Pythagore : $\\textcolor{{{color:primary.0}}}{\\|\\vec{u}\\|=\\sqrt{x^2+y^2}}$.",
+					"{{solution:html}}. Par le théorème de Pythagore : $\\textcolor{{{color:primary.0}}}{\\|\\vec{u}\\|=\\sqrt{x^2+y^2}}$.",
 					"Par exemple $\\vec{u}\\begin{pmatrix}3\\\\4\\end{pmatrix}$ : $\\|\\vec{u}\\|=5$, pas $7$."
 				]
 			},
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Elle vient du théorème de Pythagore : il faut $\\vec{i}\\perp\\vec{j}$ et $\\|\\vec{i}\\|=\\|\\vec{j}\\|=1$, une base $\\textcolor{{{color:primary.0}}}{\\text{orthonormée}}$."
+					"{{solution:html}}. Elle vient du théorème de Pythagore : il faut $\\vec{i}\\perp\\vec{j}$ et $\\|\\vec{i}\\|=\\|\\vec{j}\\|=1$, une base $\\textcolor{{{color:primary.0}}}{\\text{orthonormée}}$."
 				]
 			},
 			"hint": "Arrivée moins départ ; et la norme se calcule par Pythagore, en base orthonormée seulement."
@@ -92,7 +92,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$2+(-2)=0$ et $-1+1=0$ : $\\vec{u}+\\vec{v}\\textcolor{{{color:primary.0}}}{\\begin{pmatrix}0\\\\0\\end{pmatrix}}$, c'est le vecteur nul ($\\vec{v}=-\\vec{u}$)."
+					"{{solution:html}}. $2+(-2)=0$ et $-1+1=0$ : $\\vec{u}+\\vec{v}\\textcolor{{{color:primary.0}}}{\\begin{pmatrix}0\\\\0\\end{pmatrix}}$, c'est le vecteur nul ($\\vec{v}=-\\vec{u}$)."
 				]
 			},
 			"hint": "Arrivée moins départ ; et la norme se calcule par Pythagore, en base orthonormée seulement."

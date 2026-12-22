@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Des quotients tous égaux : on obtient chaque prix en multipliant la masse par le même nombre, ${{k}}$. C'est la proportionnalité, de coefficient ${{k}}$."
+					"{{solution:html}}. Des quotients tous égaux : on obtient chaque prix en multipliant la masse par le même nombre, ${{k}}$. C'est la proportionnalité, de coefficient ${{k}}$."
 				]
 			},
 			"hint": "Que veut dire « le quotient vaut ${{k}}$ » pour passer de la masse au prix ?"
@@ -56,7 +56,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les quotients ne sont pas égaux : ${{eval:f+u}} \\div 1 = {{eval:f+u}}$, mais ${{eval:f+2*u}} \\div 2 \ne {{eval:f+u}}$.",
+					"{{solution:html}}. Les quotients ne sont pas égaux : ${{eval:f+u}} \\div 1 = {{eval:f+u}}$, mais ${{eval:f+2*u}} \\div 2 \ne {{eval:f+u}}$.",
 					"Des écarts égaux ne suffisent pas : il y a un prix fixe de ${{f}}~\\unit{€}$ (l'abonnement)."
 				]
 			},
@@ -73,7 +73,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Pour la proportionnalité, il faut que **tous** les quotients soient égaux : un seul différent suffit pour dire non."
+					"{{solution:html}}. Pour la proportionnalité, il faut que **tous** les quotients soient égaux : un seul différent suffit pour dire non."
 				]
 			},
 			"hint": "Faut-il que tous les quotients soient égaux, ou seulement la plupart ?"

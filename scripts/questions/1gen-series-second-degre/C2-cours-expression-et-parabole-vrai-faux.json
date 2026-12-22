@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$a={{a}}<0$ : la parabole est tournée $\\textcolor{{{color:primary.0}}}{\\text{vers le bas}}$."
+					"{{solution:html}}. $a={{a}}<0$ : la parabole est tournée $\\textcolor{{{color:primary.0}}}{\\text{vers le bas}}$."
 				]
 			},
 			"hint": "Regarde le signe de a, la valeur en 0, ou les valeurs qui annulent les facteurs."
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$a={{a}}>0$ : la parabole est tournée $\\textcolor{{{color:primary.0}}}{\\text{vers le haut}}$. Le signe de $c$ ne change pas son orientation."
+					"{{solution:html}}. $a={{a}}>0$ : la parabole est tournée $\\textcolor{{{color:primary.0}}}{\\text{vers le haut}}$. Le signe de $c$ ne change pas son orientation."
 				]
 			},
 			"hint": "Regarde le signe de a, la valeur en 0, ou les valeurs qui annulent les facteurs."
@@ -85,7 +85,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$f(0)={{a}}\\times0^2+{{c}}=\\textcolor{{{color:primary.0}}}{ {{c}} }$ : la courbe passe par $(0\\,;{{c}})$."
+					"{{solution:html}}. $f(0)={{a}}\\times0^2+{{c}}=\\textcolor{{{color:primary.0}}}{ {{c}} }$ : la courbe passe par $(0\\,;{{c}})$."
 				]
 			},
 			"hint": "Regarde le signe de a, la valeur en 0, ou les valeurs qui annulent les facteurs."
@@ -110,7 +110,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$f(0)={{a}}\\times0^2+{{c}}={{c}}$ : la courbe coupe l'axe des ordonnées en $\\textcolor{{{color:primary.0}}}{(0\\,;{{c}})}$, pas en $(0\\,;{{a}})$."
+					"{{solution:html}}. $f(0)={{a}}\\times0^2+{{c}}={{c}}$ : la courbe coupe l'axe des ordonnées en $\\textcolor{{{color:primary.0}}}{(0\\,;{{c}})}$, pas en $(0\\,;{{a}})$."
 				]
 			},
 			"hint": "Regarde le signe de a, la valeur en 0, ou les valeurs qui annulent les facteurs."
@@ -139,7 +139,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$x-{{u}}=0$ pour $x={{u}}$ et $x+{{w}}=0$ pour $x=-{{w}}$ : la courbe coupe l'axe des abscisses en $\\textcolor{{{color:primary.0}}}{{{u}}}$ et $\\textcolor{{{color:primary.0}}}{-{{w}}}$."
+					"{{solution:html}}. $x-{{u}}=0$ pour $x={{u}}$ et $x+{{w}}=0$ pour $x=-{{w}}$ : la courbe coupe l'axe des abscisses en $\\textcolor{{{color:primary.0}}}{{{u}}}$ et $\\textcolor{{{color:primary.0}}}{-{{w}}}$."
 				]
 			},
 			"hint": "Regarde le signe de a, la valeur en 0, ou les valeurs qui annulent les facteurs."
@@ -168,7 +168,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Piège des signes : $x-{{u}}$ s'annule en $\\textcolor{{{color:primary.0}}}{{{u}}}$, et $x+{{w}}$ en $\\textcolor{{{color:primary.0}}}{-{{w}}}$."
+					"{{solution:html}}. Piège des signes : $x-{{u}}$ s'annule en $\\textcolor{{{color:primary.0}}}{{{u}}}$, et $x+{{w}}$ en $\\textcolor{{{color:primary.0}}}{-{{w}}}$."
 				]
 			},
 			"hint": "Regarde le signe de a, la valeur en 0, ou les valeurs qui annulent les facteurs."

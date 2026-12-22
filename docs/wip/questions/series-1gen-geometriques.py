@@ -87,7 +87,7 @@ def vrai_faux(affirmation, vrai, steps, hint, variables=None, conditions=None):
     return {'statement': affirmation + VRAI_FAUX, 'variables': variables or [],
             'conditions': conditions or [],
             'blanks': [{'expectedAnswer': '0' if vrai else '1'}],
-            'correction': {'steps': ['{{solution:html}}' + steps[0]] + steps[1:]}, 'hint': hint}
+            'correction': {'steps': ['{{solution:html}}. ' + steps[0]] + steps[1:]}, 'hint': hint}
 
 
 def ranger(enonce, etapes, steps, hint):
@@ -205,7 +205,7 @@ def oui_non(enonce, oui, steps, hint, variables=None, conditions=None):
     return {'statement': enonce + OUI_NON, 'variables': variables or [],
             'conditions': conditions or [],
             'blanks': [{'expectedAnswer': '0' if oui else '1'}],
-            'correction': {'steps': ['{{solution:html}}' + steps[0]] + steps[1:]}, 'hint': hint}
+            'correction': {'steps': ['{{solution:html}}. ' + steps[0]] + steps[1:]}, 'hint': hint}
 
 
 def specs_oui_non(vi, oui, variables=None):

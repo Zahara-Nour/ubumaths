@@ -1,0 +1,146 @@
+{
+	"id": "cd7e3ed5-924a-4896-85e1-9f8ee72aa13f",
+	"title": "Cours : vrai ou faux sur la factorisation avec k(a + b)",
+	"description": "Vrai ou faux : factoriser transforme une somme en produit (vrai) ; kx + k × a = k(x + a) (vrai) ; kx + k = kx (faux, k(x + 1))",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Que devient $3x + 6$ quand on le factorise ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Factoriser, c'est transformer une somme en produit.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Factoriser transforme une **somme**, comme $3x + 6$, en un **produit**, comme $3(x + 2)$.",
+					"L'inverse, d'un produit vers une somme, c'est **développer**."
+				]
+			}
+		},
+		{
+			"hint": "Développe ${{k}}(x + {{a}})$ et compare.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "${{k}}x + {{k}} \\times {{a}} = {{k}}(x + {{a}})$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. ${{k}}$ est un facteur commun aux deux termes : ${{k}} \\times x$ et ${{k}} \\times {{a}}$.",
+					"Donc ${{k}}x + {{k}} \\times {{a}} = {{k}}(x + {{a}})$ ; en développant, on retrouve bien ${{k}}x + {{eval:k*a}}$."
+				]
+			}
+		},
+		{
+			"hint": "Écris ${{k}}$ comme ${{k}} \\times 1$.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "${{k}}x + {{k}} = {{k}}x$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. ${{k}} = {{k}} \\times 1$ : ${{k}}x + {{k}} = {{k}} \\times x + {{k}} \\times 1 = {{k}}(x + 1)$.",
+					"Le terme ${{k}}$ ne disparaît pas : ${{k}}x$ ne vaut pas ${{k}}x + {{k}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"k": "4"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"k": "4"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "3"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 2
+		}
+	]
+}

@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La hauteur issue de $A$ est perpendiculaire à $(BC)$ ; elle ne passe pas en général par le milieu de $[BC]$.",
+					"{{solution:html}}. La hauteur issue de $A$ est perpendiculaire à $(BC)$ ; elle ne passe pas en général par le milieu de $[BC]$.",
 					"C'est la **médiane** issue de $A$ qui passe par le milieu de $[BC]$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est la définition : la hauteur issue de $A$ passe par $A$ et elle est perpendiculaire à $(BC)$."
+					"{{solution:html}}. C'est la définition : la hauteur issue de $A$ passe par $A$ et elle est perpendiculaire à $(BC)$."
 				]
 			},
 			"hint": "Relis la définition de la hauteur."
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les trois hauteurs d'un triangle sont **concourantes** : elles passent par un même point."
+					"{{solution:html}}. Les trois hauteurs d'un triangle sont **concourantes** : elles passent par un même point."
 				]
 			},
 			"hint": "Trace les trois hauteurs d'un triangle à main levée."
@@ -75,7 +75,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Dans un triangle qui a un angle obtus, le pied de deux des hauteurs est sur le **prolongement** d'un côté : ces hauteurs sortent du triangle."
+					"{{solution:html}}. Dans un triangle qui a un angle obtus, le pied de deux des hauteurs est sur le **prolongement** d'un côté : ces hauteurs sortent du triangle."
 				]
 			},
 			"hint": "Pense à un triangle qui a un angle obtus."

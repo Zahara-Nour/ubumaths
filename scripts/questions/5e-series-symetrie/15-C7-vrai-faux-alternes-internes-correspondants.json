@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Des angles alternes-internes sont de part et d'autre de la sécante (« alternes »), entre les deux droites (« internes »)."
+					"{{solution:html}}. Des angles alternes-internes sont de part et d'autre de la sécante (« alternes »), entre les deux droites (« internes »)."
 				]
 			},
 			"hint": "Que veut dire le mot « alternes » ?"
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est la propriété des angles correspondants et des droites parallèles."
+					"{{solution:html}}. C'est la propriété des angles correspondants et des droites parallèles."
 				]
 			},
 			"hint": "Pense à la propriété des droites parallèles coupées par une sécante."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est la réciproque de la propriété : deux angles alternes-internes égaux prouvent que les droites sont parallèles."
+					"{{solution:html}}. C'est la réciproque de la propriété : deux angles alternes-internes égaux prouvent que les droites sont parallèles."
 				]
 			},
 			"hint": "Lis la phrase dans les deux sens : laquelle est la réciproque ?"
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Ils n'ont la même mesure que si les deux droites sont **parallèles**.",
+					"{{solution:html}}. Ils n'ont la même mesure que si les deux droites sont **parallèles**.",
 					"Si les droites se coupent, les angles alternes-internes sont différents."
 				]
 			},

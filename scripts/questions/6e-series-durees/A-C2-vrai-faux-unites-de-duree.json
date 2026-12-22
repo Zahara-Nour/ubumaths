@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une année **bissextile** compte $366$ jours : elle revient tous les $4$ ans.",
+					"{{solution:html}}. Une année **bissextile** compte $366$ jours : elle revient tous les $4$ ans.",
 					"Les autres années comptent $365$ jours."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$1~\\text{siècle} = 100~\\text{ans}$, et $1~\\text{millénaire} = 1\\,000~\\text{ans}$."
+					"{{solution:html}}. $1~\\text{siècle} = 100~\\text{ans}$, et $1~\\text{millénaire} = 1\\,000~\\text{ans}$."
 				]
 			},
 			"hint": "Le XXIe siècle a commencé en 2001."
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une heure dure $60$ minutes.",
+					"{{solution:html}}. Une heure dure $60$ minutes.",
 					"Les durées se comptent par $60$, pas par $100$ comme les nombres décimaux."
 				]
 			},
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un quart d'heure, c'est $60 \\div 4 = 15~\\unit{min}$.",
+					"{{solution:html}}. Un quart d'heure, c'est $60 \\div 4 = 15~\\unit{min}$.",
 					"Trois quarts d'heure : $3 \\times 15 = 45~\\unit{min}$."
 				]
 			},

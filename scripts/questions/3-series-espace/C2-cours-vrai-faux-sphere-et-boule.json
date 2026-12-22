@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La sphère ne contient que les points situés à $5~\\unit{cm}$ de $O$.",
+					"{{solution:html}}. La sphère ne contient que les points situés à $5~\\unit{cm}$ de $O$.",
 					"$M$, à $2~\\unit{cm}$ de $O$, est dans la **boule**, pas sur la sphère."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un grand cercle a pour centre le centre de la sphère, et ses points sont sur la sphère : son rayon est celui de la sphère."
+					"{{solution:html}}. Un grand cercle a pour centre le centre de la sphère, et ses points sont sur la sphère : son rayon est celui de la sphère."
 				]
 			},
 			"hint": "La sphère est une surface ; un grand cercle a pour centre le centre de la sphère."
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Sur la Terre, le parallèle de latitude $45^{\\circ}$ Nord est un cercle tracé sur la sphère, mais son centre n'est pas le centre de la Terre.",
+					"{{solution:html}}. Sur la Terre, le parallèle de latitude $45^{\\circ}$ Nord est un cercle tracé sur la sphère, mais son centre n'est pas le centre de la Terre.",
 					"Il est plus petit que l'équateur : ce n'est pas un grand cercle."
 				]
 			},
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un diamètre passe par le centre $O$ : il est fait de deux rayons bout à bout."
+					"{{solution:html}}. Un diamètre passe par le centre $O$ : il est fait de deux rayons bout à bout."
 				]
 			},
 			"hint": "La sphère est une surface ; un grand cercle a pour centre le centre de la sphère."

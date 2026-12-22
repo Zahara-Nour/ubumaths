@@ -25,7 +25,7 @@
 				}
 			],
 			"correction": {
-				"steps": ["{{solution:html}}$7^2 = 7 \\times 7 = 49$."]
+				"steps": ["{{solution:html}}. $7^2 = 7 \\times 7 = 49$."]
 			},
 			"hint": "Écris $7^2$ comme un produit."
 		},
@@ -40,7 +40,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$12^2 = 12 \\times 12 = 144$.",
+					"{{solution:html}}. $12^2 = 12 \\times 12 = 144$.",
 					"$124$ n'est pas le carré d'un entier."
 				]
 			},
@@ -62,7 +62,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le carré n'est pas le double.",
+					"{{solution:html}}. Le carré n'est pas le double.",
 					"${{a}}^2 = {{a}} \\times {{a}} = {{eval:a*a}}$, et ${{eval:2*a}} = {{a}} \\times 2$."
 				]
 			},
@@ -78,7 +78,7 @@
 				}
 			],
 			"correction": {
-				"steps": ["{{solution:html}}$11^2 = 11 \\times 11 = 121$."]
+				"steps": ["{{solution:html}}. $11^2 = 11 \\times 11 = 121$."]
 			},
 			"hint": "Écris $11^2$ comme un produit."
 		}

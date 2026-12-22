@@ -34,7 +34,7 @@
 				}
 			],
 			"correction": {
-				"steps": ["{{solution:html}}$-{{x}}$ et ${{x}}$ sont **opposés** : leur somme est nulle."]
+				"steps": ["{{solution:html}}. $-{{x}}$ et ${{x}}$ sont **opposés** : leur somme est nulle."]
 			},
 			"hint": "Que vaut la somme de deux nombres opposés ?"
 		},
@@ -53,7 +53,7 @@
 				}
 			],
 			"correction": {
-				"steps": ["{{solution:html}}$-{{a}} + {{a}} = 0$ : $-{{a}}$ et ${{a}}$ sont opposés."]
+				"steps": ["{{solution:html}}. $-{{a}} + {{a}} = 0$ : $-{{a}}$ et ${{a}}$ sont opposés."]
 			},
 			"hint": "Quel nombre faut-il ajouter à $-{{a}}$ pour obtenir $0$ ?"
 		},
@@ -68,7 +68,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$-a$ est l'**opposé** de $a$ : si $a = -5$, alors $-a = 5$, qui est positif."
+					"{{solution:html}}. $-a$ est l'**opposé** de $a$ : si $a = -5$, alors $-a = 5$, qui est positif."
 				]
 			},
 			"hint": "Essaie avec $a = -5$."

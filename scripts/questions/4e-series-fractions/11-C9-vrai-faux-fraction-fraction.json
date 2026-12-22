@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\dfrac{1}{{{a}}} \\times \\dfrac{1}{{{b}}} = \\dfrac{1}{{{eval:a*b}}}$ : on partage $\\dfrac{1}{{{b}}}$ en ${{a}}$ parts égales."
+					"{{solution:html}}. $\\dfrac{1}{{{a}}} \\times \\dfrac{1}{{{b}}} = \\dfrac{1}{{{eval:a*b}}}$ : on partage $\\dfrac{1}{{{b}}}$ en ${{a}}$ parts égales."
 				]
 			},
 			"hint": "« de » se traduit par « $\\times$ »."
@@ -68,7 +68,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Prendre une fraction **d'**une fraction, c'est multiplier : $\\dfrac{{{a}}}{{{b}}} \\times \\dfrac{{{c}}}{{{d}}}$.",
+					"{{solution:html}}. Prendre une fraction **d'**une fraction, c'est multiplier : $\\dfrac{{{a}}}{{{b}}} \\times \\dfrac{{{c}}}{{{d}}}$.",
 					"La somme serait plus grande que $\\dfrac{{{c}}}{{{d}}}$, alors qu'on en prend une partie."
 				]
 			},
@@ -94,7 +94,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\dfrac{{{a}}}{{{b}}}$ est plus petit que $1$ : on en prend seulement une partie."
+					"{{solution:html}}. $\\dfrac{{{a}}}{{{b}}}$ est plus petit que $1$ : on en prend seulement une partie."
 				]
 			},
 			"hint": "Compare $\\dfrac{{{a}}}{{{b}}}$ et $1$."

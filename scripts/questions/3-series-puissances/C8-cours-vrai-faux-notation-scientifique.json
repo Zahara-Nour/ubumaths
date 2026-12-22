@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{a}}$ n'est pas compris entre $1$ et $10$ : il a deux chiffres avant la virgule.",
+					"{{solution:html}}. ${{a}}$ n'est pas compris entre $1$ et $10$ : il a deux chiffres avant la virgule.",
 					"${{a}}\\times10^{ {{n}} }={{eval:a/10;d}}\\times10^{ {{eval:n+1}} }$."
 				]
 			},
@@ -61,7 +61,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$0{,}{{a}}$ est plus petit que $1$ : ce n'est pas une notation scientifique.",
+					"{{solution:html}}. $0{,}{{a}}$ est plus petit que $1$ : ce n'est pas une notation scientifique.",
 					"$0{,}{{a}}\\times10^{ {{n}} }={{a}}\\times10^{ {{eval:n-1}} }$."
 				]
 			},
@@ -91,7 +91,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$1\\leqslant{{a}}{,}{{b}}<10$ et $-{{n}}$ est un entier relatif.",
+					"{{solution:html}}. $1\\leqslant{{a}}{,}{{b}}<10$ et $-{{n}}$ est un entier relatif.",
 					"C'est bien une notation scientifique, d'un nombre plus petit que $1$."
 				]
 			},
@@ -113,7 +113,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$a=1$ est permis : $1\\leqslant1<10$.",
+					"{{solution:html}}. $a=1$ est permis : $1\\leqslant1<10$.",
 					"$1\\times10^{ {{n}} }$ est la notation scientifique de $10^{ {{n}} }$."
 				]
 			},

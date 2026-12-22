@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} Comme pour les puissances entières, $\\textcolor{{{color:primary.0}}}{a^0=1}$ : la courbe de $x\\mapsto a^x$ passe par le point $(0\\,;1)$."
+					"{{solution:html}}. Comme pour les puissances entières, $\\textcolor{{{color:primary.0}}}{a^0=1}$ : la courbe de $x\\mapsto a^x$ passe par le point $(0\\,;1)$."
 				]
 			},
 			"hint": "Les règles des puissances entières restent vraies pour des exposants réels positifs."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} Elle **prolonge** la suite : pour tout entier $n$, $\\textcolor{{{color:primary.0}}}{a^n=u(n)}$, et elle est aussi définie entre deux entiers."
+					"{{solution:html}}. Elle **prolonge** la suite : pour tout entier $n$, $\\textcolor{{{color:primary.0}}}{a^n=u(n)}$, et elle est aussi définie entre deux entiers."
 				]
 			},
 			"hint": "Les règles des puissances entières restent vraies pour des exposants réels positifs."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} Une puissance d'un nombre strictement positif est $\\textcolor{{{color:primary.0}}}{\\text{strictement positive}}$ : la courbe reste au-dessus de l'axe des abscisses."
+					"{{solution:html}}. Une puissance d'un nombre strictement positif est $\\textcolor{{{color:primary.0}}}{\\text{strictement positive}}$ : la courbe reste au-dessus de l'axe des abscisses."
 				]
 			},
 			"hint": "Les règles des puissances entières restent vraies pour des exposants réels positifs."
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} C'est la règle du produit : on $\\textcolor{{{color:primary.0}}}{\\text{ajoute}}$ les exposants, comme pour $2^3\\times2^4=2^7$."
+					"{{solution:html}}. C'est la règle du produit : on $\\textcolor{{{color:primary.0}}}{\\text{ajoute}}$ les exposants, comme pour $2^3\\times2^4=2^7$."
 				]
 			},
 			"hint": "Les règles des puissances entières restent vraies pour des exposants réels positifs."
@@ -90,7 +90,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} Aucune règle pour une $\\textcolor{{{color:primary.0}}}{\\text{somme}}$ : par exemple $2^1+2^2=6$, alors que $2^{1+2}=8$.",
+					"{{solution:html}}. Aucune règle pour une $\\textcolor{{{color:primary.0}}}{\\text{somme}}$ : par exemple $2^1+2^2=6$, alors que $2^{1+2}=8$.",
 					"La règle $a^{x+y}=a^x\\times a^y$ concerne un **produit**."
 				]
 			},
@@ -107,7 +107,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} Pour une puissance de puissance, on $\\textcolor{{{color:primary.0}}}{\\text{multiplie}}$ les exposants : $\\left(a^x\\right)^y=a^{xy}$.",
+					"{{solution:html}}. Pour une puissance de puissance, on $\\textcolor{{{color:primary.0}}}{\\text{multiplie}}$ les exposants : $\\left(a^x\\right)^y=a^{xy}$.",
 					"Exemple : $\\left(2^1\\right)^3=8=2^3$, et non $2^{1+3}=16$."
 				]
 			},
@@ -124,7 +124,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} $2^{1{,}5}$ n'est pas $2\\times1{,}5$ : à la calculatrice, $\\textcolor{{{color:primary.0}}}{2^{1{,}5}\\approx2{,}83}$.",
+					"{{solution:html}}. $2^{1{,}5}$ n'est pas $2\\times1{,}5$ : à la calculatrice, $\\textcolor{{{color:primary.0}}}{2^{1{,}5}\\approx2{,}83}$.",
 					"$2^{1{,}5}$ est compris entre $2^1=2$ et $2^2=4$, mais n'est pas leur milieu."
 				]
 			},

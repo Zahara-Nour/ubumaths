@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$1{,}1\\times1{,}2=1{,}32$ : c'est une hausse de $\\textcolor{{{color:primary.0}}}{32\\,\\%}$."
+					"{{solution:html}}. $1{,}1\\times1{,}2=1{,}32$ : c'est une hausse de $\\textcolor{{{color:primary.0}}}{32\\,\\%}$."
 				]
 			},
 			"hint": "Écris le coefficient multiplicateur de chaque évolution."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$1{,}5\\times0{,}5=0{,}75$ : c'est une baisse de $\\textcolor{{{color:primary.0}}}{25\\,\\%}$."
+					"{{solution:html}}. $1{,}5\\times0{,}5=0{,}75$ : c'est une baisse de $\\textcolor{{{color:primary.0}}}{25\\,\\%}$."
 				]
 			},
 			"hint": "Écris le coefficient multiplicateur de chaque évolution."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$0{,}8\\times1{,}25=\\textcolor{{{color:primary.0}}}{1}$ : la grandeur reprend sa valeur de départ."
+					"{{solution:html}}. $0{,}8\\times1{,}25=\\textcolor{{{color:primary.0}}}{1}$ : la grandeur reprend sa valeur de départ."
 				]
 			},
 			"hint": "Écris le coefficient multiplicateur de chaque évolution."
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$V_2=c_1V_1$ puis $V_3=c_2V_2=\\textcolor{{{color:primary.0}}}{c_1c_2}\\,V_1$."
+					"{{solution:html}}. $V_2=c_1V_1$ puis $V_3=c_2V_2=\\textcolor{{{color:primary.0}}}{c_1c_2}\\,V_1$."
 				]
 			},
 			"hint": "Écris le coefficient multiplicateur de chaque évolution."
@@ -90,7 +90,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$1{,}1\\times0{,}9=0{,}99$ : on perd $1\\,\\%$.",
+					"{{solution:html}}. $1{,}1\\times0{,}9=0{,}99$ : on perd $1\\,\\%$.",
 					"L'évolution réciproque a pour coefficient $\\dfrac{1}{1{,}1}\\approx0{,}909$ : une baisse d'environ $\\textcolor{{{color:primary.0}}}{9{,}1\\,\\%}$."
 				]
 			},

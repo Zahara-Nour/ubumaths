@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On calcule d'abord $x + {{a}}$, puis on multiplie par ${{k}}$ : la dernière opération est une multiplication.",
+					"{{solution:html}}. On calcule d'abord $x + {{a}}$, puis on multiplie par ${{k}}$ : la dernière opération est une multiplication.",
 					"${{k}}(x + {{a}})$ est donc un **produit**, de facteurs ${{k}}$ et $x + {{a}}$. Le signe $+$ est dans la parenthèse : ce n'est pas la dernière opération."
 				]
 			},
@@ -61,7 +61,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On calcule d'abord ${{k}}x = {{k}} \\times x$, puis on ajoute ${{a}}$ : la dernière opération est une addition.",
+					"{{solution:html}}. On calcule d'abord ${{k}}x = {{k}} \\times x$, puis on ajoute ${{a}}$ : la dernière opération est une addition.",
 					"${{k}}x + {{a}}$ est donc une **somme**, de termes ${{k}}x$ et ${{a}}$."
 				]
 			},
@@ -87,7 +87,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On calcule d'abord la parenthèse $x + {{a}}$, puis on multiplie par ${{k}}$ : la dernière opération est une multiplication.",
+					"{{solution:html}}. On calcule d'abord la parenthèse $x + {{a}}$, puis on multiplie par ${{k}}$ : la dernière opération est une multiplication.",
 					"$(x + {{a}}) \\times {{k}}$ est donc un **produit**, de facteurs $x + {{a}}$ et ${{k}}$."
 				]
 			},

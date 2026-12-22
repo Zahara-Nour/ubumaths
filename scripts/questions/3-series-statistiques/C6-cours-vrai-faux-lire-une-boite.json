@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Chacune des quatre parties contient environ un quart des notes.",
+					"{{solution:html}}. Chacune des quatre parties contient environ un quart des notes.",
 					"La partie de $2$ à $8$ est plus longue parce que ces notes sont plus **écartées**, pas plus nombreuses."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La boîte va de $Q_1=8$ à $Q_3=13$.",
+					"{{solution:html}}. La boîte va de $Q_1=8$ à $Q_3=13$.",
 					"Elle contient environ la moitié des notes : deux quarts."
 				]
 			},

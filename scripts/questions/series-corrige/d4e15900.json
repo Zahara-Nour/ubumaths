@@ -1,0 +1,157 @@
+{
+	"id": "d4e15900-07e1-4edb-a9e2-ed28a29fce9b",
+	"title": "Cours : vrai ou faux sur le triangle rectangle et son cercle",
+	"description": "Vrai ou faux : centre au milieu de l'hypoténuse (pas au sommet de l'angle droit), triangle inscrit dans un demi-cercle, rayon = moitié de l'hypoténuse",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Quel côté du triangle rectangle est un diamètre de son cercle circonscrit ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Le centre du cercle circonscrit à un triangle rectangle est le milieu de son hypoténuse.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. L'hypoténuse est un diamètre du cercle circonscrit : son milieu est le centre.",
+					"On le place sans tracer de médiatrice."
+				]
+			}
+		},
+		{
+			"hint": "Le cercle circonscrit passe-t-il par le sommet de l'angle droit ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Le centre du cercle circonscrit à un triangle rectangle est le sommet de l'angle droit.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le centre est le **milieu de l'hypoténuse**, le côté opposé à l'angle droit.",
+					"Le sommet de l'angle droit est **sur** le cercle, comme les deux autres sommets."
+				]
+			}
+		},
+		{
+			"hint": "Quel côté du triangle est un diamètre du cercle ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$A$ est un point du cercle de diamètre $[BC]$, distinct de $B$ et de $C$. Alors le triangle $ABC$ est rectangle en $A$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Un triangle inscrit dans un cercle qui a pour diamètre l'un de ses côtés est rectangle.",
+					"L'angle droit est au sommet opposé au diamètre : en $A$."
+				]
+			}
+		},
+		{
+			"hint": "Rayon et diamètre : lequel est le double de l'autre ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Le rayon du cercle circonscrit à un triangle rectangle est égal à la longueur de son hypoténuse.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. L'hypoténuse est un **diamètre** : le rayon en est la **moitié**.",
+					"$r = \\dfrac{\\text{hypoténuse}}{2}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 3
+		}
+	]
+}

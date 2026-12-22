@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Dans un cube, $\\overrightarrow{AB}$, $\\overrightarrow{AD}$ et $\\overrightarrow{AC}$ ne sont pas colinéaires deux à deux, mais ils sont **coplanaires** ($\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$).",
+					"{{solution:html}}. Dans un cube, $\\overrightarrow{AB}$, $\\overrightarrow{AD}$ et $\\overrightarrow{AC}$ ne sont pas colinéaires deux à deux, mais ils sont **coplanaires** ($\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$).",
 					"Il faut qu'ils soient **non coplanaires**."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\vec{0}=0\\,\\vec{u}+0\\,\\vec{v}$ : les trois vecteurs sont coplanaires, ce n'est pas une base."
+					"{{solution:html}}. $\\vec{0}=0\\,\\vec{u}+0\\,\\vec{v}$ : les trois vecteurs sont coplanaires, ce n'est pas une base."
 				]
 			},
 			"hint": "Une base de l'espace : trois vecteurs non coplanaires."
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Si $(\\vec{i},\\vec{j},\\vec{k})$ est une base, tout vecteur s'écrit d'une seule façon $x\\,\\vec{i}+y\\,\\vec{j}+z\\,\\vec{k}$ : ses coordonnées sont uniques."
+					"{{solution:html}}. Si $(\\vec{i},\\vec{j},\\vec{k})$ est une base, tout vecteur s'écrit d'une seule façon $x\\,\\vec{i}+y\\,\\vec{j}+z\\,\\vec{k}$ : ses coordonnées sont uniques."
 				]
 			},
 			"hint": "Une base de l'espace : trois vecteurs non coplanaires."

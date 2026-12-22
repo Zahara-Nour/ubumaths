@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$0{,}5\\times0{,}4=0{,}2=\\textcolor{{{color:primary.0}}}{20\\,\\%}$."
+					"{{solution:html}}. $0{,}5\\times0{,}4=0{,}2=\\textcolor{{{color:primary.0}}}{20\\,\\%}$."
 				]
 			},
 			"hint": "On prend un pourcentage d'un pourcentage : ajoute-t-on, ou multiplie-t-on ?"
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On ne les ajoute pas : la moitié de $40\\,\\%$ est plus petite que $40\\,\\%$.",
+					"{{solution:html}}. On ne les ajoute pas : la moitié de $40\\,\\%$ est plus petite que $40\\,\\%$.",
 					"$0{,}5\\times0{,}4=\\textcolor{{{color:primary.0}}}{0{,}2}$, soit $20\\,\\%$."
 				]
 			},
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$0{,}1\\times0{,}1=0{,}01=\\textcolor{{{color:primary.0}}}{1\\,\\%}$."
+					"{{solution:html}}. $0{,}1\\times0{,}1=0{,}01=\\textcolor{{{color:primary.0}}}{1\\,\\%}$."
 				]
 			},
 			"hint": "On prend un pourcentage d'un pourcentage : ajoute-t-on, ou multiplie-t-on ?"
@@ -75,7 +75,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les $20\\,\\%$ portent sur **les filles**, pas sur tous les élèves.",
+					"{{solution:html}}. Les $20\\,\\%$ portent sur **les filles**, pas sur tous les élèves.",
 					"Si les filles sont la moitié des élèves, les filles internes sont $0{,}5\\times0{,}2=0{,}1$, soit $\\textcolor{{{color:primary.0}}}{10\\,\\%}$ des élèves."
 				]
 			},
@@ -92,7 +92,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Si $A$ est une proportion $p_1$ du tout, et $B$ une proportion $p_2$ de $A$, alors $B$ est la proportion $\\textcolor{{{color:primary.0}}}{p_1\\times p_2}$ du tout."
+					"{{solution:html}}. Si $A$ est une proportion $p_1$ du tout, et $B$ une proportion $p_2$ de $A$, alors $B$ est la proportion $\\textcolor{{{color:primary.0}}}{p_1\\times p_2}$ du tout."
 				]
 			},
 			"hint": "On prend un pourcentage d'un pourcentage : ajoute-t-on, ou multiplie-t-on ?"

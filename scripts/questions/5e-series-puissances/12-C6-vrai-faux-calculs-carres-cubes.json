@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Sans parenthèses, le carré ne porte que sur ${{a}}$.",
+					"{{solution:html}}. Sans parenthèses, le carré ne porte que sur ${{a}}$.",
 					"${{k}} \\times {{a}}^2 = {{k}} \\times {{eval:a^2}} = {{eval:k*a^2}}$, mais $({{k}} \\times {{a}})^2 = {{eval:k*a}}^2 = {{eval:(k*a)^2}}$."
 				]
 			},
@@ -61,7 +61,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On calcule d'abord la parenthèse.",
+					"{{solution:html}}. On calcule d'abord la parenthèse.",
 					"$({{a}} + {{b}})^2 = {{eval:a+b}}^2 = {{eval:(a+b)^2}}$, mais ${{a}}^2 + {{b}}^2 = {{eval:a^2}} + {{eval:b^2}} = {{eval:a^2+b^2}}$."
 				]
 			},
@@ -78,7 +78,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$3^2 + 4^2 = 9 + 16 = 25$.",
+					"{{solution:html}}. $3^2 + 4^2 = 9 + 16 = 25$.",
 					"$5^2 = 25$ : l'égalité est vraie."
 				]
 			},
@@ -95,7 +95,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On calcule d'abord le cube : $10^3 = 1\\,000$.",
+					"{{solution:html}}. On calcule d'abord le cube : $10^3 = 1\\,000$.",
 					"$1\\,000 + 1 = 1\\,001$."
 				]
 			},

@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La translation de vecteur $\\vec{u}$, puis celle de vecteur $\\vec{v}$, revient à la translation de vecteur $\\vec{u} + \\vec{v}$.",
+					"{{solution:html}}. La translation de vecteur $\\vec{u}$, puis celle de vecteur $\\vec{v}$, revient à la translation de vecteur $\\vec{u} + \\vec{v}$.",
 					"C'est ainsi qu'on définit la somme de deux vecteurs."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Si $\\vec{u}$ fait $3$ carreaux vers la droite et $\\vec{v}$ $4$ vers le haut, $\\vec{u} + \\vec{v}$ mesure $5$ carreaux (Pythagore), pas $7$.",
+					"{{solution:html}}. Si $\\vec{u}$ fait $3$ carreaux vers la droite et $\\vec{v}$ $4$ vers le haut, $\\vec{u} + \\vec{v}$ mesure $5$ carreaux (Pythagore), pas $7$.",
 					"Les longueurs ne s'ajoutent que si les deux vecteurs ont même direction et même sens."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Glisser de $\\vec{u}$ puis de $\\vec{v}$, ou de $\\vec{v}$ puis de $\\vec{u}$, mène au même point : ce sont les deux chemins d'un parallélogramme.",
+					"{{solution:html}}. Glisser de $\\vec{u}$ puis de $\\vec{v}$, ou de $\\vec{v}$ puis de $\\vec{u}$, mène au même point : ce sont les deux chemins d'un parallélogramme.",
 					"L'ordre des termes d'une somme de vecteurs ne compte pas."
 				]
 			},

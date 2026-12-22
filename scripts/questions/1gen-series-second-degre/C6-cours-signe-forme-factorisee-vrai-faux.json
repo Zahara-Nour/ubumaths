@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$a={{a}}>0$ : l'expression est du signe contraire de $a$ $\\textcolor{{{color:primary.0}}}{\\text{entre les racines}}$ ${{u}}$ et ${{w}}$, donc négative."
+					"{{solution:html}}. $a={{a}}>0$ : l'expression est du signe contraire de $a$ $\\textcolor{{{color:primary.0}}}{\\text{entre les racines}}$ ${{u}}$ et ${{w}}$, donc négative."
 				]
 			},
 			"hint": "Du signe de a à l'extérieur des racines, du signe contraire entre elles."
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$a=-{{a}}<0$ : entre les racines, l'expression est du signe $\\textcolor{{{color:primary.0}}}{\\text{contraire de a}}$, donc positive."
+					"{{solution:html}}. $a=-{{a}}<0$ : entre les racines, l'expression est du signe $\\textcolor{{{color:primary.0}}}{\\text{contraire de a}}$, donc positive."
 				]
 			},
 			"hint": "Du signe de a à l'extérieur des racines, du signe contraire entre elles."
@@ -105,7 +105,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{eval:w+1}}$ est à droite des racines $-{{u}}$ et ${{w}}$ : l'expression a $\\textcolor{{{color:primary.0}}}{\\text{le signe de a}}$, $-{{a}}<0$."
+					"{{solution:html}}. ${{eval:w+1}}$ est à droite des racines $-{{u}}$ et ${{w}}$ : l'expression a $\\textcolor{{{color:primary.0}}}{\\text{le signe de a}}$, $-{{a}}<0$."
 				]
 			},
 			"hint": "Du signe de a à l'extérieur des racines, du signe contraire entre elles."
@@ -134,7 +134,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{eval:w+1}}$ est à l'extérieur des racines $-{{u}}$ et ${{w}}$ : l'expression a $\\textcolor{{{color:primary.0}}}{\\text{le signe de a}}$, $-{{a}}<0$ ; elle est négative."
+					"{{solution:html}}. ${{eval:w+1}}$ est à l'extérieur des racines $-{{u}}$ et ${{w}}$ : l'expression a $\\textcolor{{{color:primary.0}}}{\\text{le signe de a}}$, $-{{a}}<0$ ; elle est négative."
 				]
 			},
 			"hint": "Du signe de a à l'extérieur des racines, du signe contraire entre elles."
@@ -167,7 +167,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}À gauche des deux racines, l'expression a $\\textcolor{{{color:primary.0}}}{\\text{le signe de a}}$, ${{a}}>0$."
+					"{{solution:html}}. À gauche des deux racines, l'expression a $\\textcolor{{{color:primary.0}}}{\\text{le signe de a}}$, ${{a}}>0$."
 				]
 			},
 			"hint": "Du signe de a à l'extérieur des racines, du signe contraire entre elles."
@@ -200,7 +200,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Entre ${{u}}$ et ${{w}}$, l'expression est $\\textcolor{{{color:primary.0}}}{\\text{négative}}$ (signe contraire de $a$) ; elle n'est positive que pour $x>{{w}}$."
+					"{{solution:html}}. Entre ${{u}}$ et ${{w}}$, l'expression est $\\textcolor{{{color:primary.0}}}{\\text{négative}}$ (signe contraire de $a$) ; elle n'est positive que pour $x>{{w}}$."
 				]
 			},
 			"hint": "Du signe de a à l'extérieur des racines, du signe contraire entre elles."

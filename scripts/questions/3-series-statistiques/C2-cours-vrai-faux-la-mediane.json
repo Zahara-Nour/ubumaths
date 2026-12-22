@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La médiane est la valeur du milieu de la série **rangée**.",
+					"{{solution:html}}. La médiane est la valeur du milieu de la série **rangée**.",
 					"Sans ranger les valeurs, la valeur du milieu de la liste ne veut rien dire."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Avec un effectif pair, c'est la moyenne de deux valeurs.",
+					"{{solution:html}}. Avec un effectif pair, c'est la moyenne de deux valeurs.",
 					"Exemple : $3\\ ;\\ 5\\ ;\\ 8\\ ;\\ 10$ a pour médiane $\\dfrac{5+8}{2}=6{,}5$, qui n'est pas une valeur de la série."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La plus grande valeur reste la dernière de la série rangée.",
+					"{{solution:html}}. La plus grande valeur reste la dernière de la série rangée.",
 					"La valeur du milieu ne bouge pas : la médiane ne change pas (la moyenne, elle, augmente)."
 				]
 			},
