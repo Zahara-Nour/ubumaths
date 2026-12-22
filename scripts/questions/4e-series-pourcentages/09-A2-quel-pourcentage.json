@@ -1,0 +1,214 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "4-056"
+	},
+	"title": "Quel pourcentage d'une quantité ?",
+	"description": "Quel pourcentage de 40 représente 8 ? Compléter 30 = ?/100 × 1 000",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{p}}$ représente $?~\\%$ de ${{n}}$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3|4|5|6|7|8|9|12|14|16|18|24|30|32|36|60|80"
+				},
+				{
+					"name": "n",
+					"expression": "20|25|40|50|200|400"
+				}
+			],
+			"conditions": ["p<n", "mod(100*p,n)==0", "100*p>n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*p/n}}",
+					"expectedErrors": [
+						{
+							"label": "Quotient inversé",
+							"answer": "{{if:mod(10000*n,p)==0|{{eval:100*n/p;d}}|{{eval:n-p}}}}",
+							"message": "{{if:mod(10000*n,p)==0|Quotient inversé : on divise la part, ${{p}}$, par le total, ${{n}}$, et non le contraire.|C'est ce qui manque à ${{p}}$ pour faire ${{n}}$ : divise plutôt ${{p}}$ par ${{n}}$.}}"
+						},
+						{
+							"label": "Pas multiplié par 100",
+							"answer": "{{eval:p/n;d}}",
+							"message": "Le quotient est juste, mais il reste à l'écrire en pourcentage : multiplie-le par $100$."
+						},
+						{
+							"label": "Part recopiée",
+							"answer": "{{p}}",
+							"message": "${{p}}~\\%$, ce serait ${{p}}$ sur $100$. Ici, le total est ${{n}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise la part par le total : ${{p}} \\div {{n}} = {{eval:p/n;d}}$.",
+					"${{eval:p/n;d}} = \\dfrac{ {{eval:100*p/n}} }{100}$ : ${{p}}$ représente $\\textcolor{{{color:primary}}}{ {{eval:100*p/n}} }~\\%$ de ${{n}}$."
+				]
+			},
+			"hint": "Quelle fraction de ${{n}}$ est ${{p}}$ ? Écris-la avec le dénominateur $100$."
+		},
+		{
+			"statement": "$${{eval:t*m}} = \\dfrac{?}{100} \\times {{if:m==10|1\\,000|{{n}}}}$$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "2|3|4|5|6|7|8|9|12|15|20|25|30|35|40|45"
+				},
+				{
+					"name": "m",
+					"expression": "2|5|10"
+				},
+				{
+					"name": "n",
+					"expression": "eval:100*m"
+				},
+				{
+					"name": "c",
+					"expression": "eval:t*m"
+				}
+			],
+			"conditions": ["t*m<100"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"label": "Quotient inversé",
+							"answer": "{{if:mod(1000000,t)==0|{{eval:10000/t;d}}|{{eval:n-t*m}}}}",
+							"message": "{{if:mod(1000000,t)==0|Quotient inversé : on divise le résultat, ${{c}}$, par le nombre de départ, et non le contraire.|On ne soustrait pas : cherche par quelle fraction de dénominateur $100$ on multiplie.}}"
+						},
+						{
+							"label": "Pas multiplié par 100",
+							"answer": "{{eval:t/100;d}}",
+							"message": "Ce quotient est juste, mais le dénominateur $100$ est déjà écrit : la case est $100$ fois plus grande."
+						},
+						{
+							"label": "Résultat multiplié par 100",
+							"answer": "{{eval:100*t*m}}",
+							"message": "Tu as multiplié ${{c}}$ par $100$, mais il faut aussi diviser par le nombre de départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1~\\%$ de ${{if:m==10|1\\,000|{{n}}}}$, c'est ${{m}}$ : on cherche combien de fois ${{m}}$ il y a dans ${{c}}$.",
+					"${{c}} \\div {{m}} = \\textcolor{{{color:primary}}}{ {{t}} }$."
+				]
+			},
+			"hint": "Que vaut $\\dfrac{1}{100}$ du nombre de départ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste : 20",
+			"variationIndex": 0,
+			"variables": {
+				"p": "8",
+				"n": "40"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : quotient inversé",
+			"variationIndex": 0,
+			"variables": {
+				"p": "8",
+				"n": "40"
+			},
+			"answers": ["500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quotient inversé : on divise la part, $8$, par le total, $40$, et non le contraire."
+			}
+		},
+		{
+			"description": "Erreur prévue : pas multiplié par 100",
+			"variationIndex": 0,
+			"variables": {
+				"p": "8",
+				"n": "40"
+			},
+			"answers": ["0{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient est juste, mais il reste à l'écrire en pourcentage : multiplie-le par $100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : part recopiée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "8",
+				"n": "40"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$8~\\%$, ce serait $8$ sur $100$. Ici, le total est $40$."
+			}
+		},
+		{
+			"description": "Juste : 8",
+			"variationIndex": 1,
+			"variables": {
+				"t": "8",
+				"m": "10"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : quotient inversé",
+			"variationIndex": 1,
+			"variables": {
+				"t": "8",
+				"m": "10"
+			},
+			"answers": ["1\\,250"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quotient inversé : on divise le résultat, $80$, par le nombre de départ, et non le contraire."
+			}
+		},
+		{
+			"description": "Erreur prévue : pas multiplié par 100",
+			"variationIndex": 1,
+			"variables": {
+				"t": "8",
+				"m": "10"
+			},
+			"answers": ["0{,}08"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce quotient est juste, mais le dénominateur $100$ est déjà écrit : la case est $100$ fois plus grande."
+			}
+		},
+		{
+			"description": "Erreur prévue : résultat multiplié par 100",
+			"variationIndex": 1,
+			"variables": {
+				"t": "8",
+				"m": "10"
+			},
+			"answers": ["8\\,000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié $80$ par $100$, mais il faut aussi diviser par le nombre de départ."
+			}
+		}
+	]
+}

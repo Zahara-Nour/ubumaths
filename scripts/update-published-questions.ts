@@ -56,7 +56,7 @@
  *          pythagore-erreurs-4, calcul-litteral-erreurs-4, puissances-erreurs-5,
  *          calcul-litteral-erreurs-5, statistiques-erreurs-4, statistiques-erreurs-5,
  *          equations-erreurs-4, milieux-erreurs-4, equations-erreurs-5, ratios-erreurs-4,
- *          fonctions-erreurs-5
+ *          fonctions-erreurs-5, pourcentages-erreurs-4
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1476,6 +1476,12 @@ const RATIOS_ERREURS_4: readonly string[] = [
 	'0c5f6039-2a38-4418-b08b-3c890a784f90' // 4 « Partage proportionnel »
 ];
 
+/** Chantier `series-4e-pourcentages` : erreurs prévues ajoutées au modèle publié de 4e repris dans les séries du
+ *  chapitre « Faire évoluer une quantité : les pourcentages » ; rien d'autre ne change */
+const POURCENTAGES_ERREURS_4: readonly string[] = [
+	'4f599434-9927-4420-bf62-f8047ca65bec' // 4 « Calculer avec des pourcentages »
+];
+
 /** Chantier `series-1gen-independance` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
  *  du chapitre « Répéter une expérience : l'indépendance » (1re générale) ; rien d'autre ne change */
 const SERIES_1GEN_INDEPENDANCE: readonly string[] = [
@@ -1949,6 +1955,10 @@ const LOTS: Record<string, Lot> = {
 	'ratios-erreurs-4': {
 		dossier: 'scripts/questions/4e-series-ratios-erreurs',
 		cibles: RATIOS_ERREURS_4
+	},
+	'pourcentages-erreurs-4': {
+		dossier: 'scripts/questions/4e-series-pourcentages-erreurs',
+		cibles: POURCENTAGES_ERREURS_4
 	},
 	'equations-erreurs-5': {
 		dossier: 'scripts/questions/5e-series-equations-erreurs',

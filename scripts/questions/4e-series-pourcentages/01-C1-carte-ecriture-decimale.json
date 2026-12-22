@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "4-056"
+	},
+	"title": "Cours : un pourcentage en écriture décimale",
+	"description": "Carte de cours : t % en écriture décimale (taux à virgule, au-delà de 100 %), raccourcis de tête, échange des deux nombres",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment écrire $t~\\%$ en écriture décimale ? Comment calculer $t~\\%$ d'un nombre ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$t~\\%$, c'est $\\dfrac{t}{100}$ : $35~\\% = 0{,}35$ ; $4{,}5~\\% = 0{,}045$ ; $150~\\% = 1{,}5$.",
+					"Prendre $t~\\%$ d'un nombre, c'est le **multiplier** par $\\dfrac{t}{100}$ : $35~\\%$ de $80$, c'est $0{,}35 \\times 80 = 28$. Au-delà de $100~\\%$, on trouve plus que le nombre de départ.",
+					"De tête : $100~\\%$, le nombre entier ; $50~\\%$, la moitié ; $25~\\%$, le quart ; $10~\\%$, le dixième ; $1~\\%$, le centième.",
+					"On peut échanger les deux nombres : $20~\\%$ de $50$, c'est autant que $50~\\%$ de $20$, soit $10$."
+				]
+			},
+			"hint": "Que veut dire « pour cent » ?"
+		}
+	],
+	"testSpecs": []
+}
