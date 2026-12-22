@@ -2,13 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : composition validée, phase 0 du lot proposée._
+_Mis à jour le 2026-12-22 : phase 0 du lot validée, worktree ouvert._
 
-- **État** : composition validée (« je valide », 4 recommandations comprises) ; phase 0 du lot proposée (16 neufs +
-  erreurs prévues de `4f599434` v0, v2) · **Prochaine action** : après le « oui » de David, worktree
-  `series-4e-pourcentages`, générateur `questions/series-4e-pourcentages.py` · **En attente de David** : validation
-  de la phase 0 · **Pièges** : Cours et Méthode du coefficient multiplicateur de 3e existent (`e15a2da1`,
-  `2338ae38`, `ea1ada2e`) : titres neufs distincts (vérifiés libres) · **Worktree** : aucun (journal sur `main`).
+- **État** : composition validée ; phase 0 du lot **validée** (« oui » de David, 2026-12-22) : 16 neufs + erreurs
+  prévues de `4f599434` v0, v2 · **Prochaine action** : générateur `docs/wip/questions/series-4e-pourcentages.py`
+  (16 modèles, sur le modèle de `series-4e-ratios.py`), générateur d'erreurs `series-4e-pourcentages-erreurs.py`
+  (export de `4f599434`), `question:specs --file` un par un, simulation `create-questions`, essai local, PR du lot ·
+  **En attente de David** : rien · **Pièges** : titres neufs distincts de ceux de 3e (vérifiés libres) ; erreurs
+  vérifiées sur tous les tirages (aucune = bonne réponse ni autre erreur de la case) · **Worktree** :
+  `../ubumaths-wt-series-4e-pourcentages`, branche `feat/series-4e-pourcentages` (journal tenu sur la branche).
 
 ---
 
