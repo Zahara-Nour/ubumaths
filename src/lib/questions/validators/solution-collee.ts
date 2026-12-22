@@ -20,11 +20,14 @@ import type { QuestionTemplate } from '../types';
 /**
  * En tête d'étape, `{{solution:html}}` puis :
  *  - sans espace, autre chose qu'une ponctuation (mot, formule, guillemet) : « FauxUne… » ;
- *  - après une espace, une majuscule ou un guillemet : une nouvelle phrase (« Vrai Elle… »).
- * Laissés : seul, suivi de `.`, `,`, `:`…, ou d'une espace puis d'une minuscule ou d'une formule
- * (la réponse sujet de la phrase : « {{solution:html}} est un diviseur de 21 », modèle 71621ba5).
+ *  - après une espace, une majuscule ou un guillemet : une nouvelle phrase (« Vrai Elle… ») ;
+ *  - après une espace, une formule qui ne prolonge pas la réponse : « Faux $a^0=1$ : … ».
+ * Laissés : seul, suivi de `.`, `,`, `:`…, d'une espace puis d'une minuscule (la réponse sujet de
+ * la phrase : « {{solution:html}} est un diviseur de 21 », modèle 71621ba5) ou d'une formule qui
+ * la prolonge (`$= …$`, `$<…$`, `$~\unit{cm}$`, `$\,\%$`, `$\approx …$`, `$\text{…}$`).
  */
-const SOLUTION_COLLEE = /^\{\{solution:html\}\}(?:[^\s.,;:!?)]| +[\p{Lu}«"])/u;
+const SOLUTION_COLLEE =
+	/^\{\{solution:html\}\}(?:[^\s.,;:!?)]| +[\p{Lu}«"]| +\$(?!\s*(?:[=<>~]|\\[,;]|\\(?:unit|text|approx|leq|geq|neq|%))))/u;
 
 export const SOLUTION_COLLEE_ADVICE =
 	'la réponse se lit collée à la phrase (« FauxUne probabilité… ») : écrire `{{solution:html}}. Une probabilité…`';

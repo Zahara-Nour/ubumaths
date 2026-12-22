@@ -1109,9 +1109,10 @@ devient le texte du bon choix, sans rien autour : `{{solution:html}}Une probabil
 `*_questions_series_corrige_contenu.sql`). Décision de David : des modèles propres, pas de rattrapage au
 rendu. **Garde** (`validators/solution-collee.ts`, lue par `checkTemplate`) : refusé, une étape du corrigé
 (variation N ou valeurs communes) qui commence par `{{solution:html}}` collé à un mot, une formule ou un
-guillemet, ou suivi d'une espace et d'une majuscule (« Vrai Elle… ») ; laissés : seul, suivi d'une
-ponctuation, ou d'une espace et d'une minuscule ou d'une formule (la réponse sujet de la phrase :
-« {{solution:html}} est un diviseur de 21 »).
+guillemet, ou suivi d'une espace et d'une majuscule (« Vrai Elle… ») ou d'une formule qui ouvre une phrase
+(« Faux $a^0=1$ : … ») ; laissés : seul, suivi d'une ponctuation, d'une espace et d'une minuscule (la
+réponse sujet de la phrase : « {{solution:html}} est un diviseur de 21 ») ou d'une formule qui prolonge la
+réponse (`$= …$`, `$<…$`, `$~\unit{cm}$`, `$\,\%$`, `$\approx …$`).
 
 **Case « programme Python »** (bloc ```python-a-ecrire, outil 49) : `FillBlanksInput` monte
 `PythonCaseInput.svelte`, l'éditeur CodeMirror des exercices Python (`PythonEditor`) prérempli par

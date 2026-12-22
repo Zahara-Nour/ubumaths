@@ -72,6 +72,24 @@ describe('checkTemplate : `{{solution:html}}` collé à l’explication refusé'
 		expect(raisons(sumTemplate('{{solution:html}}« Somme » veut dire…'))).toHaveLength(1);
 	});
 
+	it('refuse une formule qui ouvre une phrase neuve après une espace (« Faux $a^0=1$ : … »)', () => {
+		expect(raisons(sumTemplate('{{solution:html}} $a^0=1$ : on ajoute.'))).toHaveLength(1);
+		expect(raisons(sumTemplate('{{solution:html}} $\\dfrac{1}{2}$ est un nombre.'))).toHaveLength(
+			1
+		);
+	});
+
+	it('laisse une formule qui prolonge la réponse (égalité, unité, pourcentage)', () => {
+		for (const etape of [
+			'{{solution:html}} $< {{a}}$ car on ajoute.',
+			'{{solution:html}} $~\\unit{cm}$ : on ajoute.',
+			'{{solution:html}} $\\,\\%$ des élèves.',
+			'{{solution:html}} $\\approx {{a}}$.'
+		]) {
+			expect(raisons(sumTemplate(etape))).toEqual([]);
+		}
+	});
+
 	it('laisse la réponse sujet de la phrase (« 3 est un diviseur de 21 »)', () => {
 		expect(raisons(sumTemplate('{{solution:html}} est la somme.'))).toEqual([]);
 		expect(raisons(sumTemplate('{{solution:html}} $= {{a}}+{{b}}$'))).toEqual([]);
