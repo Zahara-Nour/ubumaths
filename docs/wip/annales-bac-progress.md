@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-- **État** : PR 5b (filtres de la bibliothèque dans le sélecteur de fiche) mergée le 2026-12-22 (#4431).
-  Migration `20261221221812` (5a) **en prod** (vérifié le 2026-12-22). Détail : § « PR 5 — Réalisé ».
-- **Prochaine action** : PR 6 (« Pas encore donné à [classe] ») : revues faites, rien de bloquant. PR ouverte →
-  `pnpm pr:merger <n>` ; après le merge, `db:migrate` de `20261222150345` (autonome : conditions remplies), depuis la
-  branche mergée. Ensuite PR 7 (données des exercices existants : `topic` → thèmes et sources, points du programme).
-- **En attente de David** : `deploy:prod`, à sa demande explicite.
+- **État** : PR 6 (« Pas encore donné à [classe] ») mergée le 2026-12-22 (#4455). Sa migration `20261222150345`
+  **n'est pas encore en prod** : `db:migrate` pousserait aussi `20261222150041` (session `cinquieme`, #4450), prévenue.
+- **Prochaine action** : (1) relister les migrations en attente ; `150345` seule, ou `150041` libérée par sa session ou
+  par David → `pnpm db:migrate` (additive, auditée, autonome) ; déjà partie → rien ; à faire **avant** le prochain
+  `deploy:prod`, sinon la bibliothèque d'exercices tombe en erreur ; (2) phase 0 de la PR 7 (données des exercices
+  existants : `topic` → thèmes et sources, points du programme).
+- **En attente de David** : `deploy:prod`, à sa demande explicite, après la migration.
 - **Pièges** : `categories.ts` et `themes.ts` sans import. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Zod de réponse : déclarer toute clé neuve. Corps de commit : lignes ≤ 100 caractères.
-- **Worktree** : `ubumaths-wt-annales-bac`, branche `feat/annales-bac-pas-encore-donne`.
+- **Worktree** : aucun (celui de la PR 6 retiré au merge).
 
 ## But
 
