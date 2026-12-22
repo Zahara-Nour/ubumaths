@@ -20,30 +20,34 @@ import { relative } from 'node:path';
 import type { BaseSequencer, TestSpecification } from 'vitest/node';
 
 /**
- * Durée en secondes sur un runner de la CI, relevée dans les logs de la v0.168.0 (2026-12-22),
- * pour les fichiers de 15 s et plus. Un ordre de grandeur suffit : la liste sert à SÉPARER les
+ * Durée en secondes sur un runner de la CI, relevée dans les logs de la v0.168.0 et de #4446
+ * (2026-12-22), pour les fichiers de 15 s et plus ; d'un runner à l'autre elle varie du simple
+ * au double. Un ordre de grandeur suffit : la liste sert à SÉPARER les
  * gros fichiers, pas à prédire la durée d'un shard. Un fichier renommé ou supprimé fait rougir
  * le test de la liste ; un nouveau fichier lourd oublié retombe dans le découpage de vitest.
  */
 export const FICHIERS_LOURDS: Record<string, number> = {
 	// projet `server`
-	'src/lib/questions/__tests__/student-answer-safety.render.test.ts': 182,
-	'src/lib/atelier/__tests__/recalcul-equivalence.test.ts': 123,
-	'src/lib/mathAST/variations/__tests__/periodique-non-borne.test.ts': 86,
+	'src/lib/atelier/__tests__/recalcul-equivalence.test.ts': 110,
+	'src/lib/mathAST/variations/__tests__/periodique-non-borne.test.ts': 105,
+	'src/lib/questions/review/__tests__/corpus-relecture.test.ts': 65,
+	'src/lib/questions/__tests__/student-answer-safety.corpus-part1.test.ts': 60,
+	'src/lib/questions/__tests__/student-answer-safety.corpus-part2.test.ts': 60,
+	'src/lib/questions/__tests__/student-answer-safety.corpus-part3.test.ts': 60,
+	'src/lib/questions/__tests__/student-answer-safety.corpus-part4.test.ts': 60,
+	'src/lib/questions/__tests__/answer-complexity-corpus-part1.test.ts': 60,
+	'src/lib/questions/__tests__/answer-complexity-corpus-part2.test.ts': 60,
+	'src/lib/questions/__tests__/answer-complexity-corpus-part3.test.ts': 60,
+	'src/lib/questions/__tests__/answer-complexity-corpus-part4.test.ts': 60,
+	'src/lib/questions/__tests__/answer-complexity-corpus-part5.test.ts': 60,
+	'src/lib/questions/__tests__/answer-complexity-corpus-part6.test.ts': 60,
+	'src/lib/questions/__tests__/answer-complexity-corpus-part7.test.ts': 60,
+	'src/lib/questions/__tests__/answer-complexity-corpus-part8.test.ts': 60,
 	'scripts/corrections/__tests__/lots-ci.test.ts': 55,
-	'src/lib/questions/review/__tests__/corpus-relecture.test.ts': 51,
-	'src/lib/questions/__tests__/answer-complexity-corpus-part1.test.ts': 50,
-	'src/lib/questions/__tests__/answer-complexity-corpus-part2.test.ts': 50,
-	'src/lib/questions/__tests__/answer-complexity-corpus-part3.test.ts': 50,
-	'src/lib/questions/__tests__/answer-complexity-corpus-part4.test.ts': 50,
-	'src/lib/questions/__tests__/answer-complexity-corpus-part5.test.ts': 50,
-	'src/lib/questions/__tests__/answer-complexity-corpus-part6.test.ts': 50,
-	'src/lib/questions/__tests__/answer-complexity-corpus-part7.test.ts': 50,
-	'src/lib/questions/__tests__/answer-complexity-corpus-part8.test.ts': 50,
-	'scripts/__tests__/deploy-prod.test.ts': 34,
+	'scripts/__tests__/deploy-prod.test.ts': 36,
+	'scripts/__tests__/surveillance-machine.test.ts': 20,
 	'scripts/__tests__/pr-merger.test.ts': 20,
 	'src/lib/server/google/__tests__/drive-api.test.ts': 16,
-	'scripts/__tests__/surveillance-machine.test.ts': 16,
 	// projet `client`
 	'src/lib/components/buddy/__tests__/PalotinPresence.svelte.test.ts': 49,
 	'src/lib/components/buddy/__tests__/BuddyWidget-retour.svelte.test.ts': 26
