@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-- **État** : PR 5b (#4431, filtres de la bibliothèque dans le sélecteur de fiche) mergée dès que sa CI est verte.
+- **État** : PR 5b (filtres de la bibliothèque dans le sélecteur de fiche) mergée le 2026-12-22 (#4431).
   Migration `20261221221812` (5a) **en prod** (vérifié le 2026-12-22). Détail : § « PR 5 — Réalisé ».
 - **Prochaine action** (ordre validé par David le 2026-12-22) : (1) `deploy:prod` quand David le demande ; (2) chantier
   à part « corrections des fiches » (§ du même nom), phase 0 d'abord ; (3) PR 6 (« Pas encore donné à [classe] »).
 - **En attente de David** : `deploy:prod`, à sa demande explicite.
 - **Pièges** : `categories.ts` et `themes.ts` sans import. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Zod de réponse : déclarer toute clé neuve. Corps de commit : lignes ≤ 100 caractères.
-- **Worktree** : `ubumaths-wt-annales-bac-selecteur` (retiré au merge).
+- **Worktree** : aucun (celui de la 5b retiré au merge).
 
 ## But
 
