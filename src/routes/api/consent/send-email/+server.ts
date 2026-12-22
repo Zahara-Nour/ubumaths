@@ -189,8 +189,8 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	// confirmée (contre-revue de la PR 3). Autre adresse → ancienne fermée, jeton neuf.
 	const plan = consentRequestPlan(existingConsent, parent_email);
 
-	// Client service : une demande n'est créée et modifiée que par le serveur (garde Q76, T53
-	// et T54 : qui crée la demande choisit l'empreinte, donc connaîtrait le lien ; un lien reçu
+	// Client service : le serveur seul crée une demande (garde Q76, T53) et l'appli ne la
+	// modifie que par lui (qui crée la demande choisit l'empreinte, donc connaîtrait le lien ; un lien reçu
 	// pour un élève ne se déplace pas sur un autre), élève hors classe compris (T55). L'accès à
 	// l'élève est déjà vérifié, et la demande a été lue avec le client du prof (RLS).
 	const service = createServiceRoleClient();
@@ -232,7 +232,8 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	}
 
 	// 7 bis. Réserver l'envoi AVANT l'appel à Brevo, sous condition que le compteur
-	// n'ait pas bougé : deux requêtes simultanées (double clic) ne passent pas toutes
+	// n'ait pas bougé et que la demande attende encore (accordée ou fermée entre-temps, le
+	// lien envoyé serait mort) : deux requêtes simultanées (double clic) ne passent pas toutes
 	// les deux. Zéro ligne rendue (course perdue) →
 	// rien ne part, sinon l'envoi échapperait au quota.
 	const { data: reserved, error: reserveError } = await service
@@ -240,6 +241,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		.update({ email_count: sentBefore + 1, consent_token_hash: link.hash })
 		.eq('id', requestId)
 		.eq('email_count', sentBefore)
+		.eq('status', 'pending')
 		.select('id');
 
 	if (reserveError || !reserved?.length) {
@@ -305,7 +307,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	}
 
 	logger.info(
-		`[Send Consent Email] Email sent successfully to ${parent_email} for student ${student_id} by teacher ${user.id}`
+		`[Send Consent Email] Email sent successfully for student ${student_id} by teacher ${user.id}`
 	);
 
 	return Response.json({

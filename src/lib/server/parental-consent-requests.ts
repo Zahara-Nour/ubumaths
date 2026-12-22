@@ -61,8 +61,8 @@ export function consentRequestPlan(
  * ne regarde que l'échéance, le statut seul laisserait le lien valable. Rend `false` si la
  * demande n'est pas (ou plus) en attente.
  *
- * Client SERVICE : seul le serveur modifie une demande (T54), et la policy du prof ne couvre
- * pas un élève hors classe (T55). L'appelant a déjà vérifié l'accès à l'élève.
+ * Client SERVICE : l'appli ne modifie une demande que par le serveur, et la policy du prof ne
+ * couvre pas un élève hors classe (T55). L'appelant a déjà vérifié l'accès à l'élève.
  */
 export async function closePendingConsentRequest(
 	service: SupabaseClient<Database>,

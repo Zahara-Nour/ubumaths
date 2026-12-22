@@ -67,7 +67,7 @@ const STUDENT_ID = '550e8400-e29b-41d4-a716-446655440001';
 type Existing = { id: string; status: string; parent_email: string } | null;
 
 /** Client factice : lecture de la dernière demande, puis mise à jour ou création. */
-function makeSupabase(existing: Existing) {
+function makeSupabase(existing: Existing, older: NonNullable<Existing>[] = []) {
 	const calls = { update: vi.fn(), insert: vi.fn() };
 	const from = vi.fn(() => {
 		let mode: 'read' | 'update' = 'read';
@@ -77,14 +77,9 @@ function makeSupabase(existing: Existing) {
 		);
 		chain.eq = vi.fn(() => chain);
 		chain.neq = vi.fn(() => chain);
-		chain.order = vi.fn(() => chain);
-		chain.limit = vi.fn(() => chain);
-		chain.single = vi.fn(() =>
-			Promise.resolve(
-				existing
-					? { data: existing, error: null }
-					: { data: null, error: { code: 'PGRST116', message: 'none' } }
-			)
+		// Lecture : la dernière demande d'abord.
+		chain.order = vi.fn(() =>
+			Promise.resolve({ data: existing ? [existing, ...older] : older, error: null })
 		);
 		chain.update = vi.fn((payload: unknown) => {
 			mode = 'update';
@@ -100,8 +95,8 @@ function makeSupabase(existing: Existing) {
 	return { supabase: { from }, calls };
 }
 
-async function modifier(existing: Existing) {
-	const { supabase, calls } = makeSupabase(existing);
+async function modifier(existing: Existing, older: NonNullable<Existing>[] = []) {
+	const { supabase, calls } = makeSupabase(existing, older);
 	const form = new FormData();
 	form.set('studentId', STUDENT_ID);
 	form.set('parentEmail', 'autre@exemple.fr');
@@ -130,6 +125,15 @@ describe('updateParentEmail', () => {
 		expect(res.data?.error).toMatch(/confirm/);
 		expect(calls.update).not.toHaveBeenCalled();
 		expect(calls.insert).not.toHaveBeenCalled();
+	});
+
+	it('accord sur une demande plus ancienne que la dernière → refus, aucune écriture', async () => {
+		const { res } = await modifier({ id: 'c2', status: 'pending', parent_email: ANCIENNE }, [
+			{ id: 'c1', status: 'granted', parent_email: ANCIENNE }
+		]);
+		expect(res.status).toBe(409);
+		expect(closePendingConsentRequest).not.toHaveBeenCalled();
+		expect(serviceInsert).not.toHaveBeenCalled();
 	});
 
 	it('demande en attente, autre adresse → ancienne fermée, nouvelle demande (jeton neuf)', async () => {

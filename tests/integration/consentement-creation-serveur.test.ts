@@ -12,7 +12,8 @@
  *   2. demande en attente à une autre adresse : l'ancienne est fermée, une nouvelle est créée ;
  *   3. le prof, par son propre client, ne crée toujours rien (42501) ;
  *   4. élève hors classe (T55) : l'adresse se change aussi, demande en attente ou expirée ;
- *      une demande accordée reste intacte.
+ *      une demande accordée reste intacte ;
+ *   5. la page liste l'élève hors classe dans « Non assignés », et lui seul.
  *
  * @vitest-environment node
  */
@@ -41,7 +42,7 @@ vi.mock('#lib/server/middleware/auth.ts', () => ({
 	requireRoles: vi.fn()
 }));
 
-const { actions } =
+const { actions, load } =
 	await import('../../src/routes/(protected)/dashboard/teacher/consent/+page.server');
 
 // ============================================================================
@@ -178,6 +179,20 @@ describe('accord des parents : demande créée par le serveur seul (T53)', () =>
 			});
 			expect(error, 'la demande n’a pas pu être posée').toBeNull();
 		}
+
+		it('la page le montre dans « Non assignés », l’élève en classe dans sa classe', async () => {
+			await poser('pending');
+			const page = (await load({ locals: { supabase: prof } } as never)) as {
+				classes: { name: string; students: { id: string; parent_email: string | null }[] }[];
+			};
+			// « Non assignés » peut aussi contenir un compte fixe de la base de test.
+			const groupesDe = (id: string) =>
+				page.classes.filter((c) => c.students.some((s) => s.id === id)).map((c) => c.name);
+			expect(groupesDe(studentId)).toEqual(['3e consentement serveur ZZ']);
+			expect(groupesDe(horsClasseId)).toEqual(['Non assignés']);
+			const horsClasse = page.classes.at(-1)?.students.find((s) => s.id === horsClasseId);
+			expect(horsClasse?.parent_email).toBe('d.zz-serveur@example.com');
+		});
 
 		it('demande en attente : fermée, une nouvelle est créée', async () => {
 			await poser('pending');

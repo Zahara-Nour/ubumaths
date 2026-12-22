@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 posée à David le 2026-12-22, rien de codé.
-- **Prochaine action** : à sa réponse, tests d'intégration rouges, puis PR 1 (code).
-- **En attente de David** : la question de la phase 0 ci-dessous.
+- **État** : phase 0 validée par David le 2026-12-22. PR 1 (T55, code sans migration) ouverte.
+- **Prochaine action** : PR 1 mergée, puis PR 2 (T54, migration) sur une branche neuve depuis `origin/main`.
+- **En attente de David** : le `deploy:prod` de la PR 1, avant la migration de la PR 2 ; la suppression directe par l'admin (question ci-dessous).
 - **Pièges** : la migration refuse des écritures que le code en prod fait encore avec le client du prof ; elle ne part qu'après le `deploy:prod` de la PR 1.
 - **Worktree** : `../ubumaths-wt-ecarts-consentement-gardes`, branche `fix/ecarts-consentement-gardes`.
 
@@ -13,7 +13,7 @@
 - T54 : `guard_parental_consent_proof` ne protège ni `parent_email`, ni `expires_at`, ni les changements de `status` autres que le passage à `granted`. En écrivant directement dans la base (sans l'interface), le prof ou l'admin peut réécrire l'adresse d'une demande accordée, ou rouvrir une demande fermée. Même trou, non cité au registre : réécrire l'adresse d'une demande **en attente** (le lien déjà reçu par A accorderait B), ou retirer le statut `granted`.
 - T55 : la policy UPDATE du prof exige une ligne `class_members`. Élève hors classe : `closePendingConsentRequest` touche zéro ligne → 409 (« L'adresse n'a pas pu être changée. ») ; `last_email_sent_at` n'est pas écrit, sans erreur.
 
-## Phase 0 (en attente de validation)
+## Phase 0 (validée par David le 2026-12-22)
 
 **Proposition : seul le serveur modifie une demande**, comme il est déjà seul à la créer (T53).
 
@@ -30,6 +30,14 @@ Découpage si la proposition est retenue :
 1. PR 1 : le code écrit par le client service (`closePendingConsentRequest`, `updateParentEmail`, `last_email_sent_at`). Corrige T55, sans migration.
 2. PR 2 : migration, la garde refuse toute modification aux rôles de l'API. Corrige T54. Poussée après le `deploy:prod` de la PR 1.
 
+## PR 2 : ce que les revues de la PR 1 demandent
+
+- La garde refuse tout UPDATE aux rôles de l'API. Un trigger ne joue que sur les lignes que la policy laisse passer : le prof, sur un élève hors classe, aurait zéro ligne et non 42501. Un `revoke update` rend le refus uniforme (garde conservée en seconde barrière).
+- `grant_parental_consent` lit sans `FOR UPDATE` puis écrit sans condition de statut : un clic du parent pendant la fermeture accorde l'ancienne demande. À corriger dans la même migration.
+- `tests/integration/securite-points-mineurs.test.ts` (« le professeur change toujours l'e-mail du parent d'une demande en attente ») affirme le trou T54 : à inverser. Voir aussi `anon-preparation.test.ts` (UPDATE de `parent_email`).
+- **Question à David** : l'admin peut aussi **supprimer** une demande directement dans la base (policy « Admins can manage all consents »), donc effacer une preuve d'accord. Le lui retirer aussi ? Aucun code de l'appli ne le fait ; la suppression d'un compte passe par une cascade, qui n'en dépend pas.
+
 ## Journal
 
 - 2026-12-22 : lot pris (session lancée par `pnpm ecarts lancer`). Lu : garde Q76, policies, `send-email/+server.ts`, page `teacher/consent`, `parental-consent-requests.ts`. Phase 0 écrite.
+- 2026-12-22 : PR 1. Rouges puis verts : tests unitaires des deux points d'entrée et `consentement-creation-serveur` (élève hors classe, 409 reproduit). Revues : rien de bloquant en sécurité. `code-reviewer` : la page ne listait aucun élève hors classe, donc l'exemple donné à David était faux ; rubrique « Non assignés » ajoutée. Corrigé aussi : accord porté par une demande plus ancienne ignoré par `updateParentEmail`, envoi réservé sur une demande accordée ou fermée entre-temps, adresse du parent dans les journaux, onglets et bouton « Envoyer » qui débordaient sur téléphone. Vu à l'écran (iPhone et ordi, élève fictif créé puis supprimé) : adresse changée depuis « Non assignés ».

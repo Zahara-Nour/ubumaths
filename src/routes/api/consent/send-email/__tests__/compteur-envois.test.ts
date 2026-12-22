@@ -201,6 +201,8 @@ describe('api/consent/send-email : compteur d’envois', () => {
 		// Le compteur s'écrit sur la demande dont le lien part, et seulement s'il n'a pas bougé.
 		expect(reservation?.filters).toContainEqual(['id', CONSENT_ID]);
 		expect(reservation?.filters).toContainEqual(['email_count', 2]);
+		// Accordée ou fermée entre-temps : rien ne part.
+		expect(reservation?.filters).toContainEqual(['status', 'pending']);
 	});
 
 	it('toute écriture passe par le client service, date d’envoi comprise (T54, T55)', async () => {
@@ -208,7 +210,9 @@ describe('api/consent/send-email : compteur d’envois', () => {
 		const { client, writes } = fakeSupabase({ email_count: 2 });
 
 		expect((await call(client)).status).toBe(200);
-		expect(writes.some((w) => 'last_email_sent_at' in w.payload)).toBe(true);
+		// Le client service ignore la RLS : sans ce filtre, toutes les demandes seraient datées.
+		const dated = writes.find((w) => 'last_email_sent_at' in w.payload);
+		expect(dated?.filters).toContainEqual(['id', CONSENT_ID]);
 		expect(writes.filter((w) => w.via !== 'service')).toEqual([]);
 	});
 
@@ -221,6 +225,10 @@ describe('api/consent/send-email : compteur d’envois', () => {
 
 		expect((await call(client)).status).toBe(200);
 		expect(writes[0]).toMatchObject({ via: 'service', payload: { status: 'expired' } });
+		expect(writes[0]?.filters).toEqual([
+			['id', CONSENT_ID],
+			['status', 'pending']
+		]);
 		expect(writes.filter((w) => w.via !== 'service')).toEqual([]);
 	});
 
