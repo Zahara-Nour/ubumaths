@@ -155,10 +155,11 @@
 	/**
 	 * Fetch exercises from API
 	 */
-	async function fetchExercises(page = 1): Promise<void> {
-		clearTimeout(searchTimer);
+	async function fetchExercises(
+		page = 1,
+		requested: ExerciseFilterState = $state.snapshot(filters)
+	): Promise<void> {
 		const request = ++lastRequest;
-		const requested = $state.snapshot(filters);
 		isLoading = true;
 		loadError = null;
 
@@ -190,6 +191,7 @@
 
 	/** Garde les filtres dans l'adresse et relance la recherche */
 	function search(): void {
+		clearTimeout(searchTimer);
 		saveFiltersInAddress();
 		fetchExercises(1);
 	}
@@ -267,6 +269,7 @@
 		onSelect(selected);
 		// Clear selection after confirming
 		selectedExercises.clear();
+		clearTimeout(searchTimer);
 		open = false;
 	}
 
@@ -275,6 +278,7 @@
 	 */
 	function cancelSelection(): void {
 		selectedExercises.clear();
+		clearTimeout(searchTimer);
 		open = false;
 	}
 
@@ -288,6 +292,9 @@
 			showFilters = false;
 			filters = filtersFromAddress();
 			fetchExercises(1);
+		} else {
+			// Recherche tapée juste avant de fermer : ni requête ni adresse après coup
+			clearTimeout(searchTimer);
 		}
 		open = isOpen;
 	}
@@ -297,7 +304,8 @@
 	 */
 	function goToPage(page: number): void {
 		if (page >= 1 && page <= pagination.totalPages) {
-			fetchExercises(page);
+			// Les filtres de la liste affichée, pas ceux en cours de saisie dans le panneau
+			fetchExercises(page, $state.snapshot(appliedFilters));
 		}
 	}
 
@@ -404,9 +412,7 @@
 				{:else if loadError}
 					<div class="py-8 text-center">
 						<p class="text-destructive">{loadError}</p>
-						<Button variant="outline" size="sm" onclick={() => fetchExercises(1)} class="mt-4">
-							Réessayer
-						</Button>
+						<Button variant="outline" size="sm" onclick={search} class="mt-4">Réessayer</Button>
 					</div>
 				{:else if exercises.length === 0}
 					<div class="py-12 text-center text-muted-foreground">

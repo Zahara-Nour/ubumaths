@@ -118,8 +118,13 @@ export function isUuid(value: string): boolean {
 	return UUID_RE.test(value);
 }
 
+/** Texte d'un paramètre, sans le caractère nul : Postgres le refuse (22P05), d'où un 500. */
+function text(params: URLSearchParams, name: string): string {
+	return (params.get(name) ?? '').replaceAll('\0', '');
+}
+
 function list(params: URLSearchParams, name: string): string[] {
-	return (params.get(name) ?? '')
+	return text(params, name)
 		.split(',')
 		.map((s) => s.trim())
 		.filter(Boolean);
@@ -153,7 +158,7 @@ export function parseExerciseFilters(params: URLSearchParams): ExerciseFilterSta
 	const sourceType = source === 'none' || (source !== null && isUuid(source)) ? source : null;
 	const examType = sourceType !== null && sourceType !== 'none';
 	return {
-		search: (params.get(FILTER_PARAMS.search) ?? '').trim().slice(0, MAX_TEXT),
+		search: text(params, FILTER_PARAMS.search).trim().slice(0, MAX_TEXT),
 		category: EXERCISE_CATEGORY_VALUES.find((value) => value === category) ?? null,
 		format: EXERCISE_FORMAT_VALUES.find((value) => value === format) ?? null,
 		tags: [...new Set(list(params, FILTER_PARAMS.tags).map((tag) => tag.slice(0, MAX_TEXT)))].slice(
@@ -168,7 +173,7 @@ export function parseExerciseFilters(params: URLSearchParams): ExerciseFilterSta
 		sourceType,
 		// Année et centre d'un sujet d'examen : seulement sous un type de source choisi
 		year: examType ? parseYear(params.get(FILTER_PARAMS.year)) : null,
-		centre: examType ? (params.get(FILTER_PARAMS.centre) ?? '').trim().slice(0, MAX_CENTRE) : '',
+		centre: examType ? text(params, FILTER_PARAMS.centre).trim().slice(0, MAX_CENTRE) : '',
 		correction: correction === 'with' || correction === 'without' ? correction : null,
 		unranked: params.get(FILTER_PARAMS.unranked) === '1'
 	};

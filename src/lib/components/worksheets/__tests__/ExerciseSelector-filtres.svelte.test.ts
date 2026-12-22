@@ -32,6 +32,7 @@ const filterOptions: ExerciseFilterOptions = {
 
 const initialHref = window.location.href;
 let requests: URL[] = [];
+let totalPages = 0;
 
 function setAddress(query: string) {
 	const url = new URL(initialHref);
@@ -50,6 +51,7 @@ async function openSelector() {
 
 beforeEach(() => {
 	requests = [];
+	totalPages = 0;
 	const realFetch = window.fetch.bind(window);
 	vi.spyOn(window, 'fetch').mockImplementation(async (input, init) => {
 		const url = new URL(input instanceof Request ? input.url : String(input), initialHref);
@@ -57,7 +59,7 @@ beforeEach(() => {
 		requests.push(url);
 		return Response.json({
 			exercises: [],
-			pagination: { page: 1, limit: 20, total: 0, totalPages: 0 }
+			pagination: { page: 1, limit: 20, total: 0, totalPages }
 		});
 	});
 });
@@ -101,6 +103,29 @@ describe('ExerciseSelector — filtres dans l’adresse de la fiche', () => {
 		await screen.getByRole('button', { name: 'Retirer les filtres' }).click();
 		await expect.poll(() => lastRequest()?.has('level')).toBe(false);
 		expect(address().toString()).toBe('version=2');
+	});
+
+	it('page suivante : les filtres de la liste affichée, pas ceux en cours de saisie', async () => {
+		totalPages = 3;
+		setAddress('?level=2');
+		await openSelector();
+		await screen.getByRole('button', { name: 'Afficher les filtres' }).click();
+		await screen.getByRole('combobox', { name: /^Catégorie :/ }).click();
+		await screen.getByRole('option', { name: 'Technique' }).click();
+		await screen.getByRole('button', { name: 'Page suivante' }).click();
+		await expect.poll(() => lastRequest()?.get('page')).toBe('2');
+		expect(lastRequest()?.get('level')).toBe('2');
+		expect(lastRequest()?.has('category')).toBe(false);
+	});
+
+	it('fermer juste après avoir tapé : ni requête ni adresse après coup', async () => {
+		await openSelector();
+		const before = requests.length;
+		await screen.getByRole('searchbox').fill('suite');
+		await screen.getByRole('button', { name: lore.actions.cancel }).click();
+		await new Promise((done) => setTimeout(done, 600));
+		expect(requests.length).toBe(before);
+		expect(address().has('search')).toBe(false);
 	});
 
 	it('le panneau de la bibliothèque s’ouvre, sans la case « non rangées »', async () => {
