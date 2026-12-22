@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-- **État** : PR 6 (« Pas encore donné à [classe] ») mergée le 2026-12-22 (#4455), migration `20261222150345` **en prod**
-  (appliquée par David le 2026-12-22). Le filtre arrivera sur le site au prochain `deploy:prod`.
-- **Prochaine action** : PR du calcul du niveau (§ « PR 7 », réalisé), sa migration en prod, puis lot 7a
-  (98 exercices de Terminale) ; `docs/systeme/programmes/correspondance-tspe-tcomp.md` dit ce qui est commun à spé et comp.
-- **En attente de David** : `deploy:prod`, à sa demande explicite.
+- **État** : phase 0 de la PR 7 close (Q1 à Q5 tranchées) ; calcul du niveau mergé le 2026-12-22 (#4460), migration
+  `20261222171436` **pas encore en prod** (part avec le prochain `db:migrate`, lancé par David).
+- **Prochaine action** : lot 7a, les 98 exercices de Terminale (Bac et Concours général compris), § « PR 7 »,
+  réponses de David. Commun à spé et complémentaires : `docs/systeme/programmes/correspondance-tspe-tcomp.md`.
+- **En attente de David** : `! pnpm db:migrate` (vue `exercise_levels`), **avant** la migration du lot 7a ; `deploy:prod`,
+  à sa demande explicite (filtre « Pas encore donné », bilan de séance par niveau).
 - **Pièges** : `categories.ts` et `themes.ts` sans import. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Zod de réponse : déclarer toute clé neuve. Corps de commit : lignes ≤ 100 caractères.
-- **Worktree** : `ubumaths-wt-annales-bac-niveaux-paralleles`, retiré au merge.
+- **Worktree** : aucun (celui de #4460 retiré au merge).
 
 ## But
 
