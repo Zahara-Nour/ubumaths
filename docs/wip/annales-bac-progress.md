@@ -4,9 +4,11 @@
 
 - **État** : PR 5b (filtres de la bibliothèque dans le sélecteur de fiche) mergée le 2026-12-22 (#4431).
   Migration `20261221221812` (5a) **en prod** (vérifié le 2026-12-22). Détail : § « PR 5 — Réalisé ».
-- **Prochaine action** : PR 6 (« Pas encore donné à [classe] »), phase 0 posée le 2026-12-22, **rien de codé** :
-  § « PR 6 — Pas encore donné à [classe] ». « Corrections des fiches » est clos (`docs/archive/wip/corrections-fiches-progress.md`).
-- **En attente de David** : ses réponses aux Q1 à Q4 de la PR 6 ; `deploy:prod`, à sa demande explicite.
+- **Prochaine action** : PR 6 (« Pas encore donné à [classe] ») codée et vérifiée, **pas poussée**. (1) Revues
+  `code-reviewer` et `security-auditor` lancées le 2026-12-22 : sans résultat noté au § « PR 6 — Réalisé », les relancer ;
+  (2) corriger, pousser, ouvrir la PR, `pnpm check:migrations --pr <n>`, `pnpm pr:merger <n>` ; (3) `db:migrate` après le
+  merge si l'audit n'a rien de bloquant. Ensuite PR 7 (données des exercices existants).
+- **En attente de David** : `deploy:prod`, à sa demande explicite.
 - **Pièges** : `categories.ts` et `themes.ts` sans import. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Zod de réponse : déclarer toute clé neuve. Corps de commit : lignes ≤ 100 caractères.
 - **Worktree** : `ubumaths-wt-annales-bac`, branche `feat/annales-bac-pas-encore-donne`.
 
@@ -698,6 +700,20 @@ Comportements déjà validés : § « Comportements attendus ». Points restés 
 - **Q4 — classes proposées.** Proposé : les classes actives du prof, une seule à la fois ; une classe inconnue ou d'un
   autre dans l'adresse est ignorée, et rien n'en est lu.
 - **Question d'accès** : personne ne lit rien de nouveau, si Q1 à Q4 sont validées telles quelles.
+
+### Réponses de David (2026-12-22)
+
+« Je valide » : Q1 à Q4 telles que proposées (publié dans un chapitre compte ; élèves choisis ne compte pas).
+
+### Réalisé (2026-12-22, PR 6)
+
+- Migration `20261222150345_filtre_pas_encore_donne.sql` (additive) : `search_exercise_bank(...)`, la même fonction que
+  `search_exercises` avec `p_not_given_to`. Nouveau nom : une surcharge rendrait l'appel ambigu, et la prod appelle
+  encore l'ancienne. **`search_exercises` est à retirer dans la PR destructive finale (9)**, après le `deploy:prod`.
+- Précisé en codant : une distribution **annulée** et une affectation **désactivée** ne comptent pas ; un exercice
+  publié dans un chapitre encore caché compte.
+- Tests : `exercices-filtres.test.ts` (10 cas neufs, rouges sans la migration), adresse, sélecteur,
+  `e2e/verifs/selecteur-exercices-filtres.spec.ts` (fiche et bibliothèque). Mesure locale : 6 à 12 ms.
 
 ## Corrections des fiches (décision de David, 2026-12-22)
 
