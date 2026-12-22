@@ -5,7 +5,7 @@
 - **État** : PR 6 (« Pas encore donné à [classe] ») mergée le 2026-12-22 (#4455), migration `20261222150345` **en prod**
   (appliquée par David le 2026-12-22). Le filtre arrivera sur le site au prochain `deploy:prod`.
 - **Prochaine action** : finir les questions, puis PR du calcul du niveau (Q2), puis lot 7a (Terminale), § « PR 7 ».
-- **En attente de David** : Q3 à Q5 de la phase 0 de la PR 7 (une par une) ; `deploy:prod`, à sa demande explicite.
+- **En attente de David** : Q4 et Q5 de la phase 0 de la PR 7 (une par une) ; `deploy:prod`, à sa demande explicite.
 - **Pièges** : `categories.ts` et `themes.ts` sans import. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Zod de réponse : déclarer toute clé neuve. Corps de commit : lignes ≤ 100 caractères.
 - **Worktree** : aucun (celui de la PR 6 retiré au merge).
 
@@ -754,6 +754,12 @@ Comportements déjà validés : § « Comportements attendus ». Points restés 
   possible s'il a au moins un point à lui et si chaque point est vu à ce niveau ou vient d'un programme parallèle (ni avant
   ni après lui dans la filière). « Possible aussi en… » reste rare. À vérifier dans cette PR : le bilan d'une séance ne
   retient que les points du niveau de la classe (`exercisePointsById` ne filtre pas par niveau).
+
+- **Q3 : validée, précisée.** 6 Bac et 3 EAM reliés à leur sujet et à leur numéro ; l'import ne crée pas de deuxième
+  exemplaire. Tous leurs champs sont vérifiés : classement rempli (sujet, nœuds, points, thèmes, format, tags `python` et
+  `tableur`) ; catégorie, énoncé, figures et correction comparés et recalculés, écarts **signalés à David en une liste,
+  jamais modifiés**. Un énoncé qui se révèle modifié : le dire avant de le relier. Suède 2024 J1 ex. 2 (modifié) : texte
+  libre, l'original importé à côté. Concours général : texte libre.
 
 ## Corrections des fiches (décision de David, 2026-12-22)
 
