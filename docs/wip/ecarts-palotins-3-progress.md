@@ -8,12 +8,12 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22, lot ouvert, aucun code écrit._
+_Mis à jour le 2026-12-22, correction écrite, PR à ouvrir ou en CI._
 
-- **État** : E122 reproduit (nuit du 2026-12-22, puis Chrome à 393 × 659). En prod depuis 0.167.0 : des élèves peuvent être bloqués au téléphone. David a dit oui à la correction le 2026-12-22.
-- **Prochaine action** : poser à David la question de la phase 0 ci-dessous (comportement voulu, avec un exemple), puis test rouge, correction, PR.
-- **En attente de David** : la réponse à la phase 0. Ensuite, `pnpm deploy:prod` sur sa demande seulement.
-- **Pièges** : WebKit interdit de jour ; rejouer #2720 sous Chrome, dans une copie temporaire du spec, avec `test.use({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true })`. Ne pas défaire V346 (Palotin visible en séance) ni V348 (Palotin sous le voile des fenêtres) : `e2e/verifs/palotins-2-ecran.spec.ts` doit rester vert.
+- **État** : E122 corrigé sur la branche. Au téléphone et sur écran tactile, l'écusson est dans la ligne « Quitter » des séances (Saisie, Flash-cards, Contrôle blanc, Course, révisions). Doc à jour.
+- **Prochaine action** : CI verte → `pnpm pr:merger <n>`, puis barrer E122 au registre et retirer le lot de `ecarts-lots.md`.
+- **En attente de David** : la mise en prod (`pnpm deploy:prod`), sur sa demande seulement. Le défaut est en prod depuis 0.167.0.
+- **Pièges** : une nouvelle forme de séance doit poser `<PalotinSeanceBadge />` à côté de « Quitter », sinon pas d'écusson au téléphone. WebKit interdit de jour : #2720 rejoué sous Chrome au format téléphone, la nuit le rejouera sur iphone.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-palotins-3` · `fix/ecarts-palotins-3`.
 
 ## Écart
@@ -30,14 +30,18 @@ Course aux nombres (vu sur une capture de la nuit).
 - Test rouge : `e2e/verifs/suivi-paquet8.spec.ts`, #2720 (carte de cours sur les suites, iphone).
 - Doc à tenir à jour : `docs/systeme/buddy-palotins.md`.
 
-## Phase 0 (à valider par David)
+## Phase 0 (validée par David le 2026-12-22)
 
-Règle proposée : en séance, le Palotin ne couvre jamais un bouton dont l'élève a besoin.
-Comment, au téléphone (l'ordinateur ne change pas) ? Pistes, non essayées :
+En séance au téléphone, l'écusson ne couvre jamais un bouton : il est dans la ligne « Quitter » et
+défile avec elle. La réaction (3 s, une par séance au plus) et la fiche restent en bas à droite.
+L'ordinateur ne change pas. Écartés : l'écusson caché en séance (perd V346), une marge sous la carte
+(le bouton reste couvert à l'arrivée).
 
-1. l'écusson se range ailleurs pendant la séance, là où la carte n'a pas de bouton ;
-2. l'écusson est caché pendant la séance, et le Palotin ne vient que pour sa réaction ;
-3. la carte garde une marge en bas, l'écusson reste à sa place.
+Étendu à la tablette (`pointer: coarse`) : même défaut, même remède. Écrans sans ligne « Quitter »
+(résultats, chargement, « En classe ») : pas d'écusson au téléphone.
 
-Avant de poser la question : regarder l'écran à 393 × 659 pour savoir laquelle tient, et ce que
-fait la réaction du Palotin (environ 3 s) au-dessus du bouton.
+## Preuves
+
+- `e2e/verifs/palotins-3-ecran.spec.ts` : 4 rouges sur le code d'avant, tous verts après.
+- #2720 (carte de cours et flash-card) vert sous Chrome à 393 × 659, `palotins-2-ecran` vert.
+- `PalotinPresence.svelte.test.ts` : 5 cas au téléphone.
