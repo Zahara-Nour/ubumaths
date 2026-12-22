@@ -2,9 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 **validée par David le 2026-12-22** (B1 à B8, et Q1 : liens sans compte inclus). PR 1 en cours.
-- **Prochaine action** : PR 1 (lecture par le serveur, aucun accès retiré), tests d'abord.
-- **En attente de David** : rien ; après la PR 1, `deploy:prod` à sa demande, avant la PR 2.
+- **État** : phase 0 validée le 2026-12-22 (B1 à B8, Q1 oui). PR 1 (le serveur lit, rien n'est retiré en base) codée,
+  relue, vérifiée à l'écran ; mergée dès que la CI est verte.
+- **Prochaine action** : après le `deploy:prod` de la PR 1, PR 2 (§ « À couvrir par la PR 2 »), tests d'intégration rouges
+  d'abord.
+- **En attente de David** : `deploy:prod`, à sa demande explicite, avant la migration de la PR 2.
 - **Pièges** : la migration de la PR 2 retire un accès dont le code en prod dépend : `deploy:prod` de la PR 1 **avant**
   `db:migrate`. Une version illisible ne donne pas d'erreur (RLS), seulement un contenu absent.
 - **Worktree** : `ubumaths-wt-corrections-fiches`, branche `feat/corrections-fiches`.
@@ -62,3 +64,27 @@
    fiche ; fonctions des liens sans correction. Tests d'intégration rouges sans elle.
 
 Revue des deux PR : `code-reviewer` + `security-auditor`.
+
+## À couvrir par la PR 2 (audit du 2026-12-22)
+
+1. `exercise_versions` : lisible par l'auteur, si l'exercice est public (branche à part, `anon` compris) ou donné seul. Ne
+   pas réutiliser `student_has_exercise_access(uuid)`, qui inclut les fiches.
+2. `latest_exercise_versions` et `search_exercises` : droits de l'appelant, fermées par le point 1 ; à tester.
+3. `get_course_worksheet_by_share_token` et `get_worksheet_by_share_token` (par `worksheet_reader_payload`) : sans
+   `solution_md` ni `answers_md`, traductions et `shared` compris, sauf évaluation passée (B7).
+4. `tutor_conversations.exercise_correction` : 650 anciennes lignes. La RLS ne masque pas une colonne : droit par colonne
+   (il touche aussi prof et admin) ou déplacement. Rien d'effacé sans David.
+5. `get_student_exercises` : rend le contenu d'une assignation « public » sans vérifier l'auteur (aucune en prod) ; à
+   aligner sur `student_has_exercise_access`.
+6. `worksheet_instances.instance_data` : lisible par l'élève, prévue pour porter la solution ; table vide.
+7. Variables d'un exercice paramétré : la formule d'une variable peut donner la réponse, par un lien ou par
+   `exercises.variables`. Aucun exercice distribué concerné aujourd'hui.
+
+`get_exercise_by_share_token` (partage volontaire d'un exercice par le prof) donne la correction : hors B1 à B8.
+
+## Revues de la PR 1 (2026-12-22)
+
+- `security-auditor` : aucun bloquant. Appelants du client service désormais comptés par un test
+  (`line-contents-appelants.test.ts`).
+- `code-reviewer` : un défaut réel, prouvé par un test puis corrigé : sans la clé `solution_md`, le PDF d'un lien imprimait
+  `{{a}}` au lieu d'une valeur tirée. La correction part donc vide, pas absente.

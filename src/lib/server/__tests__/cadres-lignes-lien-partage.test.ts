@@ -174,6 +174,27 @@ describe.each(OPEN)('PDF ouvert par le lien du %s', (_, resolve) => {
 		expect(frames(pdf(shared as unknown as WorksheetWithRelations))).toEqual(teacher);
 	});
 
+	it('valeurs tirées, sans contenu commun : les mêmes que pour le prof, jamais `{{a}}`', async () => {
+		const payload = rpcPayload({});
+		for (const line of payload.exercises) {
+			line.exercise = {
+				...CONTENT,
+				variations: [
+					{
+						label: 'guided',
+						statement_md: 'Calcule {{a}} fois 3.',
+						solution_md: 'SECRET {{eval:3*{{a}}}}',
+						variables: [{ name: 'a', expression: '{{2..99}}' }]
+					}
+				]
+			} as never;
+		}
+		const shared = await resolve(client(payload), TOKEN, WORKSHEET_ID);
+		const visitor = pdf(shared as unknown as WorksheetWithRelations);
+		expect(visitor).toMatch(/Calcule \d+ fois 3/);
+		expect(visitor).toBe(pdf(payload as unknown as WorksheetWithRelations));
+	});
+
 	it('`answer_frame_lines` arrive résolu : réglage du prof, sinon taille du corrigé', async () => {
 		const shared = await resolve(
 			client(rpcPayload({ answers_on_sheet: true })),

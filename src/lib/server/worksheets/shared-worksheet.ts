@@ -24,6 +24,7 @@ import {
 	resolveAnswerFrames,
 	toAnswerFrameLines
 } from '#lib/worksheets/document/answer-frame-lines.ts';
+import { writtenOrNull } from '#lib/worksheets/document/numbering.ts';
 import { DEFAULT_GUIDANCE_LEVEL } from '#lib/worksheets/student-copy.ts';
 import {
 	resolveWorksheetExerciseCopy,
@@ -68,6 +69,22 @@ function stripCorrection(value: unknown): unknown {
 	);
 }
 
+/**
+ * La ligne sans correction. Chaque niveau de guidage garde un `solution_md` VIDE : sans la clé, le
+ * tirage des valeurs échoue et le PDF imprime `{{a}}` au lieu d'un nombre.
+ */
+function withoutCorrection(line: SharedLine): SharedLine {
+	const visible = stripCorrection(line) as SharedLine;
+	if (!visible.exercise?.variations) return visible;
+	return {
+		...visible,
+		exercise: {
+			...visible.exercise,
+			variations: visible.exercise.variations.map((v) => ({ ...v, solution_md: '' }))
+		}
+	};
+}
+
 /** Les cadres imprimés de chaque ligne ; carte vide si la fiche n'en imprime pas */
 async function printedFrames(
 	worksheet: PublicWorksheet,
@@ -102,7 +119,7 @@ async function printedFrames(
 		frames.set(
 			line.id,
 			resolveAnswerFrames(
-				estimateAnswerFrames(copy.statement, copy.solution || null),
+				estimateAnswerFrames(copy.statement, writtenOrNull(copy.solution)),
 				toAnswerFrameLines(line.answer_frame_lines),
 				config.answer_frames ?? 'question'
 			)
@@ -122,7 +139,7 @@ export async function forVisitor(worksheet: PublicWorksheet): Promise<PublicWork
 	return {
 		...worksheet,
 		exercises: lines.map((line) => {
-			const visible = stripCorrection(line) as SharedLine;
+			const visible = withoutCorrection(line);
 			const printed = frames.get(line.id);
 			return printed ? { ...visible, answer_frame_lines: printed } : visible;
 		})
