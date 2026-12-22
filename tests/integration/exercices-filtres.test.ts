@@ -2,11 +2,13 @@
  * Filtres de la banque d'exercices (ADR 0058 point 9, chantier annales-bac, PR 5) — base locale requise
  * ============================================================================
  *
- * `search_exercises` reçoit tous les filtres et rend la page (identifiants + total), sous la
+ * `search_exercise_bank` reçoit tous les filtres et rend la page (identifiants + total), sous la
  * RLS de l'appelant (journal, § « PR 5 — filtres », Q2 à Q6 validées par David le 2026-12-21).
  *
  * Question d'accès : personne ne lit rien de nouveau ; un prof ne retrouve pas par les filtres
  * l'exercice privé d'un autre prof ; anon n'appelle pas la fonction.
+ *
+ * PR 6 : « pas encore donné à [classe] » (règles validées par David le 2026-12-22).
  *
  * Doit échouer sans la migration (fonction absente).
  *
@@ -23,7 +25,7 @@ import { TestData } from '../helpers/database/test-data-factory';
 import type { Database, Json } from '#lib/types/database.ts';
 
 type LocalClient = SupabaseClient<Database>;
-type SearchArgs = Database['public']['Functions']['search_exercises']['Args'];
+type SearchArgs = Database['public']['Functions']['search_exercise_bank']['Args'];
 
 const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
 const ANON_KEY =
@@ -170,7 +172,7 @@ describe('filtres de la banque d’exercices', () => {
 
 	/** Identifiants rendus, dans l'ordre, parmi les exercices du test. */
 	async function search(args: SearchArgs, client: LocalClient = teacher): Promise<string[]> {
-		const { data, error } = await client.rpc('search_exercises', { p_limit: 100, ...args });
+		const { data, error } = await client.rpc('search_exercise_bank', { p_limit: 100, ...args });
 		if (error) throw new Error(`recherche impossible : ${error.message}`);
 		return (data ?? []).map((row) => row.exercise_id).filter((id) => createdExercises.includes(id));
 	}
@@ -243,7 +245,7 @@ describe('filtres de la banque d’exercices', () => {
 
 	describe('accès', () => {
 		it('anon ne peut pas appeler la fonction', async () => {
-			const { error } = await anon.rpc('search_exercises', {});
+			const { error } = await anon.rpc('search_exercise_bank', {});
 			expect(error).not.toBeNull();
 		});
 
@@ -296,7 +298,7 @@ describe('filtres de la banque d’exercices', () => {
 			await exercise({ title: 'TOTAL zz' });
 			await exercise({ title: 'TOTAL zz' });
 			await exercise({ title: 'TOTAL zz' });
-			const { data, error } = await teacher.rpc('search_exercises', {
+			const { data, error } = await teacher.rpc('search_exercise_bank', {
 				p_search: 'total zz',
 				p_only_mine: true,
 				p_limit: 2
@@ -526,6 +528,323 @@ describe('filtres de la banque d’exercices', () => {
 
 			expect(await search({ p_search: 'crepes' })).toEqual([titled]);
 			expect(await search({ p_search: '20 % zq' })).toEqual([percent]);
+		});
+	});
+
+	describe('pas encore donné à une classe', () => {
+		const createdWorksheets: string[] = [];
+		const createdClasses: string[] = [];
+		let studentId: string;
+
+		async function insert(table: string, row: Record<string, unknown>): Promise<string> {
+			const { data, error } = await service
+				.from(table as never)
+				.insert(row as never)
+				.select('id')
+				.single();
+			if (error) throw new Error(`${table} : ${error.message}`);
+			return (data as { id: string }).id;
+		}
+
+		async function schoolClass(isActive = true): Promise<string> {
+			const id = await insert('classes', {
+				name: `TEST classe ${crypto.randomUUID().slice(0, 8)}`,
+				join_code: crypto.randomUUID().slice(0, 8).toUpperCase(),
+				is_active: isActive
+			});
+			createdClasses.push(id);
+			return id;
+		}
+
+		interface Distribution {
+			classId?: string;
+			students?: string[];
+			status?: string;
+			availableFrom?: string;
+			/** Exclut le premier exercice de la déclinaison distribuée (avant que la version se fige). */
+			excludeFirst?: boolean;
+		}
+
+		/** Une fiche (version 1) avec ces exercices, distribuée ou non. */
+		async function worksheet(exerciseIds: string[], distribution?: Distribution) {
+			const id = await insert('worksheets', {
+				title: 'TEST fiche',
+				type: 'worksheet',
+				status: distribution?.excludeFirst ? 'draft' : 'published',
+				created_by: teacherId
+			});
+			createdWorksheets.push(id);
+			const { data: version, error } = await service
+				.from('worksheet_versions')
+				.select('id')
+				.eq('worksheet_id', id)
+				.single();
+			if (error) throw new Error(`version de fiche : ${error.message}`);
+			const sectionId = await insert('worksheet_sections', {
+				worksheet_id: id,
+				title: 'Section',
+				position: 0
+			});
+			const lineIds: string[] = [];
+			for (const [position, exerciseId] of exerciseIds.entries()) {
+				lineIds.push(await addLine(id, version.id, sectionId, exerciseId, position));
+			}
+			if (distribution?.excludeFirst) {
+				const { data: track, error: trackError } = await service
+					.from('worksheet_tracks')
+					.select('id')
+					.eq('worksheet_id', id)
+					.eq('is_main', true)
+					.single();
+				if (trackError) throw new Error(`déclinaison : ${trackError.message}`);
+				// Un exercice reste dans une déclinaison au moins : la seconde le garde.
+				await insert('worksheet_tracks', { worksheet_id: id, name: 'Autonomes', position: 1 });
+				const { error: exclusionError } = await service
+					.from('worksheet_exercise_track_exclusions')
+					.insert({ worksheet_id: id, worksheet_exercise_id: lineIds[0], track_id: track.id });
+				if (exclusionError) throw new Error(`exclusion : ${exclusionError.message}`);
+				const { data: published, error: publishError } = await service
+					.from('worksheets')
+					.update({ status: 'published' })
+					.eq('id', id)
+					.select('id');
+				if (publishError || published.length !== 1) throw new Error('publication impossible');
+			}
+			if (distribution) {
+				const assignmentId = await insert('worksheet_assignments', {
+					worksheet_id: id,
+					worksheet_version_id: version.id,
+					created_by: teacherId,
+					status: distribution.status ?? 'active',
+					available_from: distribution.availableFrom ?? null
+				});
+				if (distribution.classId) {
+					await insert('worksheet_assignment_classes', {
+						assignment_id: assignmentId,
+						class_id: distribution.classId
+					});
+				}
+				for (const student_id of distribution.students ?? []) {
+					await insert('worksheet_assignment_students', {
+						assignment_id: assignmentId,
+						student_id
+					});
+				}
+			}
+			return { id };
+		}
+
+		async function addLine(
+			worksheetId: string,
+			versionId: string,
+			sectionId: string,
+			exerciseId: string,
+			position: number
+		): Promise<string> {
+			const { data: exerciseVersion, error } = await service
+				.from('exercise_versions')
+				.select('id')
+				.eq('exercise_id', exerciseId)
+				.order('number', { ascending: false })
+				.limit(1)
+				.single();
+			if (error) throw new Error(`version d'exercice : ${error.message}`);
+			return insert('worksheet_exercises', {
+				worksheet_id: worksheetId,
+				worksheet_version_id: versionId,
+				section_id: sectionId,
+				exercise_id: exerciseId,
+				exercise_version_id: exerciseVersion.id,
+				position
+			});
+		}
+
+		/** Exercice avec contenu (une fiche fige une version). */
+		const withContent = (spec: ExerciseSpec = {}) =>
+			exercise({ variations: [{ statement_md: 'Énoncé', solution_md: '' }], ...spec });
+
+		beforeAll(async () => {
+			const { data, error } = await student.auth.getUser();
+			if (error) throw new Error(error.message);
+			studentId = data.user.id;
+		});
+
+		// Avant l'afterEach général : une fiche retient ses exercices.
+		afterEach(async () => {
+			if (createdWorksheets.length > 0) {
+				const { error } = await service.from('worksheets').delete().in('id', createdWorksheets);
+				if (error) throw new Error(`ménage des fiches : ${error.message}`);
+				createdWorksheets.length = 0;
+			}
+			const { error: assignmentError } = await service
+				.from('exercise_assignments')
+				.delete()
+				.eq('assigned_by', teacherId);
+			if (assignmentError) throw new Error(`ménage des affectations : ${assignmentError.message}`);
+			if (createdClasses.length > 0) {
+				const { error } = await service.from('classes').delete().in('id', createdClasses);
+				if (error) throw new Error(`ménage des classes : ${error.message}`);
+				createdClasses.length = 0;
+			}
+		});
+
+		it('une classe sans rien : tout s’affiche ; sans classe choisie aussi', async () => {
+			const classId = await schoolClass();
+			const other = await schoolClass();
+			const id = await withContent();
+			await worksheet([id], { classId: other });
+			expect(await search({ p_not_given_to: classId })).toEqual([id]);
+			expect(await search({})).toEqual([id]);
+		});
+
+		it('cache les exercices d’une fiche distribuée à la classe, et le total suit', async () => {
+			const classId = await schoolClass();
+			const given = await withContent({ title: 'DONNE zz' });
+			const free = await withContent({ title: 'DONNE zz' });
+			await worksheet([given], { classId });
+			const { data, error } = await teacher.rpc('search_exercise_bank', {
+				p_search: 'donne zz',
+				p_not_given_to: classId
+			});
+			expect(error).toBeNull();
+			expect(data).toEqual([{ exercise_id: free, total_count: 1 }]);
+		});
+
+		it('programmée ou terminée : compte ; brouillon ou annulée : non', async () => {
+			const classId = await schoolClass();
+			const planned = await withContent();
+			const completed = await withContent();
+			const draft = await withContent();
+			const cancelled = await withContent();
+			const later = new Date(Date.now() + 7 * 86_400_000).toISOString();
+			await worksheet([planned], { classId, availableFrom: later });
+			await worksheet([completed], { classId, status: 'completed' });
+			await worksheet([draft], { classId, status: 'draft' });
+			await worksheet([cancelled], { classId, status: 'cancelled' });
+			const ids = await search({ p_not_given_to: classId });
+			expect(ids.sort()).toEqual([draft, cancelled].sort());
+		});
+
+		it('compte la version distribuée, pas une version plus récente de la fiche', async () => {
+			const classId = await schoolClass();
+			const given = await withContent();
+			const added = await withContent();
+			const sheet = await worksheet([given], { classId });
+			const versionId = await insert('worksheet_versions', {
+				worksheet_id: sheet.id,
+				number: 2
+			});
+			const sectionId = await insert('worksheet_sections', {
+				worksheet_id: sheet.id,
+				worksheet_version_id: versionId,
+				title: 'Section v2',
+				position: 0
+			});
+			await addLine(sheet.id, versionId, sectionId, added, 0);
+			expect(await search({ p_not_given_to: classId })).toEqual([added]);
+		});
+
+		it('un exercice exclu de la déclinaison distribuée compte quand même', async () => {
+			const classId = await schoolClass();
+			const reserved = await withContent();
+			await worksheet([reserved], { classId, excludeFirst: true });
+			expect(await search({ p_not_given_to: classId })).toEqual([]);
+		});
+
+		it('donné à des élèves choisis de la classe : pas encore donné à la classe', async () => {
+			const classId = await schoolClass();
+			await insert('class_members', { class_id: classId, student_id: studentId });
+			const bySheet = await withContent();
+			const alone = await withContent();
+			await worksheet([bySheet], { students: [studentId] });
+			await insert('exercise_assignments', {
+				exercise_id: alone,
+				assigned_by: teacherId,
+				assigned_to_type: 'student',
+				student_id: studentId
+			});
+			const ids = await search({ p_not_given_to: classId });
+			expect(ids.sort()).toEqual([bySheet, alone].sort());
+		});
+
+		it('donné seul à la classe : caché ; affectation retirée : montré', async () => {
+			const classId = await schoolClass();
+			const given = await withContent();
+			const removed = await withContent();
+			const base = { assigned_by: teacherId, assigned_to_type: 'class', class_id: classId };
+			await insert('exercise_assignments', { ...base, exercise_id: given });
+			await insert('exercise_assignments', { ...base, exercise_id: removed, is_active: false });
+			expect(await search({ p_not_given_to: classId })).toEqual([removed]);
+		});
+
+		it('publié dans un chapitre de la classe : caché ; seulement rangé : montré', async () => {
+			const classId = await schoolClass();
+			const published = await withContent();
+			const stored = await withContent();
+			const chapterId = await insert('class_chapters', { class_id: classId, title: 'Suites' });
+			await insert('chapter_exercises', {
+				chapter_id: chapterId,
+				exercise_id: published,
+				published_at: new Date().toISOString()
+			});
+			await insert('chapter_exercises', { chapter_id: chapterId, exercise_id: stored });
+			expect(await search({ p_not_given_to: classId })).toEqual([stored]);
+		});
+
+		it('classe inconnue ou inactive : filtre sans effet', async () => {
+			const inactive = await schoolClass(false);
+			const id = await withContent();
+			await worksheet([id], { classId: inactive });
+			expect(await search({ p_not_given_to: inactive })).toEqual([id]);
+			expect(await search({ p_not_given_to: crypto.randomUUID() })).toEqual([id]);
+		});
+
+		it('un élève de la classe n’apprend rien de ce qui est à venir ou caché', async () => {
+			const classId = await schoolClass();
+			await insert('class_members', { class_id: classId, student_id: studentId });
+			const planned = await withContent({ isPublic: true });
+			const draft = await withContent({ isPublic: true });
+			const later = new Date(Date.now() + 7 * 86_400_000).toISOString();
+			await worksheet([planned], { classId, availableFrom: later });
+			await worksheet([draft], { classId, status: 'draft' });
+			// Chapitre caché, et publication programmée (posée à l'insertion : une mise à jour la
+			// ramènerait à maintenant)
+			const inHidden = await withContent({ isPublic: true });
+			const scheduled = await withContent({ isPublic: true });
+			const hiddenChapter = await insert('class_chapters', {
+				class_id: classId,
+				title: 'Caché',
+				is_visible: false
+			});
+			const openChapter = await insert('class_chapters', {
+				class_id: classId,
+				title: 'Ouvert',
+				is_visible: true
+			});
+			await insert('chapter_exercises', {
+				chapter_id: hiddenChapter,
+				exercise_id: inHidden,
+				published_at: new Date().toISOString()
+			});
+			await insert('chapter_exercises', {
+				chapter_id: openChapter,
+				exercise_id: scheduled,
+				published_at: later
+			});
+			// Témoin : une fiche déjà ouverte à l'élève est bien cachée
+			const open = await withContent({ isPublic: true });
+			await worksheet([open], { classId });
+			const ids = await search({ p_not_given_to: classId }, student);
+			expect(ids.sort()).toEqual([planned, draft, inHidden, scheduled].sort());
+			expect(await search({ p_not_given_to: classId })).toEqual([draft]);
+		});
+
+		it('un élève n’apprend rien d’une classe qui n’est pas la sienne', async () => {
+			const classId = await schoolClass();
+			const id = await withContent({ isPublic: true });
+			await worksheet([id], { classId });
+			expect(await search({ p_not_given_to: classId }, student)).toEqual([id]);
+			expect(await search({ p_not_given_to: classId })).toEqual([]);
 		});
 	});
 });

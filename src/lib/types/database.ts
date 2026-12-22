@@ -18974,6 +18974,33 @@ export type Database = {
 					isSetofReturn: true;
 				};
 			};
+			search_exercise_bank: {
+				Args: {
+					p_ascending?: boolean;
+					p_category?: string;
+					p_centre?: string;
+					p_correction?: string;
+					p_format?: string;
+					p_level?: string;
+					p_limit?: number;
+					p_new_only?: boolean;
+					p_node_ids?: string[];
+					p_not_given_to?: string;
+					p_offset?: number;
+					p_only_mine?: boolean;
+					p_search?: string;
+					p_sort?: string;
+					p_source_type?: string;
+					p_tags?: string[];
+					p_theme_ids?: string[];
+					p_unranked?: boolean;
+					p_year?: number;
+				};
+				Returns: {
+					exercise_id: string;
+					total_count: number;
+				}[];
+			};
 			search_exercises: {
 				Args: {
 					p_ascending?: boolean;

@@ -2,13 +2,15 @@
 
 ## Reprendre ici
 
-- **État** : PR 5b (filtres de la bibliothèque dans le sélecteur de fiche) mergée le 2026-12-22 (#4431).
-  Migration `20261221221812` (5a) **en prod** (vérifié le 2026-12-22). Détail : § « PR 5 — Réalisé ».
-- **Prochaine action** (ordre validé par David le 2026-12-22) : (1) `deploy:prod` quand David le demande ; (2) chantier
-  à part « corrections des fiches » (clos le 2026-12-22 : `docs/archive/wip/corrections-fiches-progress.md`) ; (3) PR 6 (« Pas encore donné à [classe] »).
-- **En attente de David** : `deploy:prod`, à sa demande explicite.
+- **État** : PR 6 (« Pas encore donné à [classe] ») mergée le 2026-12-22 (#4455). Sa migration `20261222150345`
+  **n'est pas encore en prod** : `db:migrate` pousserait aussi `20261222150041` (session `cinquieme`, #4450), prévenue.
+- **Prochaine action** : (1) relister les migrations en attente ; `150345` seule, ou `150041` libérée par sa session ou
+  par David → `pnpm db:migrate` (additive, auditée, autonome) ; déjà partie → rien ; à faire **avant** le prochain
+  `deploy:prod`, sinon la bibliothèque d'exercices tombe en erreur ; (2) phase 0 de la PR 7 (données des exercices
+  existants : `topic` → thèmes et sources, points du programme).
+- **En attente de David** : `deploy:prod`, à sa demande explicite, après la migration.
 - **Pièges** : `categories.ts` et `themes.ts` sans import. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Zod de réponse : déclarer toute clé neuve. Corps de commit : lignes ≤ 100 caractères.
-- **Worktree** : aucun (celui de la 5b retiré au merge).
+- **Worktree** : aucun (celui de la PR 6 retiré au merge).
 
 ## But
 
@@ -675,6 +677,48 @@ Worktree `ubumaths-wt-annales-bac-selecteur`, branche `feat/annales-bac-selecteu
 - Revues : `code-reviewer`, rien de bloquant ; corrigés : « page suivante » prenait les filtres en cours de saisie,
   recherche encore lancée après la fermeture. `security-auditor`, rien de bloquant, aucun accès de plus ; corrigé
   (antérieur) : un caractère nul dans l'adresse aurait donné un 500 (`filters.ts`).
+
+## PR 6 — Pas encore donné à [classe]
+
+Comportements déjà validés : § « Comportements attendus ». Points restés ouverts ci-dessous.
+
+### Phase 0 (2026-12-22) : ce que le code et la prod montrent
+
+- Prod (lecture seule) : 12 distributions de fiches, toutes à une classe et actives, sur 4 classes (17 à 75 exercices
+  par classe) ; 0 exercice donné seul ; 0 exercice publié dans un chapitre ; 14 classes sur 3 années, 8 actives.
+- Une distribution pointe une **version** de la fiche (`worksheet_assignments.worksheet_version_id`) : c'est elle qui
+  dit quels exercices ont été donnés, pas l'état actuel de la fiche.
+- Le tri irait dans `search_exercises` (un paramètre de plus, `SECURITY INVOKER`), panneau commun aux deux pages.
+
+### Questions à David
+
+- **Q1 — ce qui compte comme donné.** Proposé : fiche distribuée à la classe, exercice donné seul à la classe, **et**
+  exercice publié dans un chapitre de la classe (absent des comportements validés).
+- **Q2 — cas de la fiche.** Proposé : un brouillon de distribution ne compte pas ; une distribution programmée plus
+  tard ou terminée compte ; un exercice réservé à un groupe (déclinaison) compte.
+- **Q3 — élèves choisis.** Proposé : donné à quelques élèves seulement = pas encore donné à la classe.
+- **Q4 — classes proposées.** Proposé : les classes actives du prof, une seule à la fois ; une classe inconnue ou d'un
+  autre dans l'adresse est ignorée, et rien n'en est lu.
+- **Question d'accès** : personne ne lit rien de nouveau, si Q1 à Q4 sont validées telles quelles.
+
+### Réponses de David (2026-12-22)
+
+« Je valide » : Q1 à Q4 telles que proposées (publié dans un chapitre compte ; élèves choisis ne compte pas).
+
+### Réalisé (2026-12-22, PR 6)
+
+- Migration `20261222150345_filtre_pas_encore_donne.sql` (additive) : `search_exercise_bank(...)`, la même fonction que
+  `search_exercises` avec `p_not_given_to`. Nouveau nom : une surcharge rendrait l'appel ambigu, et la prod appelle
+  encore l'ancienne. **`search_exercises` est à retirer dans la PR destructive finale (9)**, après le `deploy:prod`.
+- Précisé en codant : une distribution **annulée** et une affectation **désactivée** ne comptent pas ; un exercice
+  publié dans un chapitre encore caché compte.
+- Tests : `exercices-filtres.test.ts` (10 cas neufs, rouges sans la migration), adresse, sélecteur,
+  `e2e/verifs/selecteur-exercices-filtres.spec.ts` (fiche et bibliothèque). Mesure locale : 6 à 12 ms.
+
+- Revues : `code-reviewer`, rien de bloquant ; ajouté : test du chargement avec une classe inconnue. `security-auditor`,
+  rien de bloquant, aucun accès de plus, `db:migrate` permis ; ajouté : test d'un élève sur **sa** classe (fiche
+  programmée, brouillon, chapitre caché, publication programmée, témoin). Connu : une distribution créée par l'admin
+  ne se voit pas du prof (policies d'avant), elle resterait « pas encore donnée ».
 
 ## Corrections des fiches (décision de David, 2026-12-22)
 

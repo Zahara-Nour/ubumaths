@@ -1,5 +1,5 @@
 import type { PageServerLoad, Actions } from './$types';
-import { parseExerciseFilters } from '#lib/exercises/filters.ts';
+import { parseExerciseFilters, withKnownClass } from '#lib/exercises/filters.ts';
 import { loadExerciseFilterOptions } from '#lib/server/exercise-filter-options.ts';
 import { error, redirect, fail } from '@sveltejs/kit';
 import { z } from 'zod';
@@ -59,7 +59,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 			total: result.count,
 			totalPages: result.totalPages
 		},
-		filters,
+		filters: withKnownClass(filters, filterOptions.classes),
 		filterOptions,
 		sortBy,
 		sortOrder

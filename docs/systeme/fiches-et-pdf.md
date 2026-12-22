@@ -350,7 +350,8 @@ est en consultation seule, `read_only` — [composants-ui.md § BackLink](../pra
 `ExerciseSelector.svelte` (choisir les exercices d'une fiche, `GET /api/exercises`) et son aperçu
 `ExercisePreview.svelte` montrent le **niveau calculé** de chaque exercice, à défaut ses niveaux
 cochés (`displayedGrades`, ADR 0058 ; détail dans [exercices.md](exercices.md)). Ses
-filtres sont ceux de la bibliothèque (`ExerciseFiltersPanel`), gardés dans l'adresse de la fiche ;
+filtres sont ceux de la bibliothèque (`ExerciseFiltersPanel`, dont « Pas encore donné à » une classe,
+qui cache ce qu'elle a déjà eu), gardés dans l'adresse de la fiche ;
 leurs listes viennent du chargement de la page (`filterOptions`), dont l'arbre sert aussi aux notions.
 
 _Vérifié le 2026-12-21._

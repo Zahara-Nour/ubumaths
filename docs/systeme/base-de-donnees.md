@@ -510,15 +510,17 @@ _Vérifié le 2026-12-08._
     36 ms pour 459. Détail : [exercices.md](exercices.md). Test :
     `tests/integration/exercices-niveau-calcule.test.ts`. _Vérifié le 2026-12-21._
   - Recherche filtrée ([ADR 0058](../adr/0058-classement-des-exercices.md) point 9,
-    `20261221221812`) : fonction `search_exercises(...)` (SECURITY INVOKER, `search_path` vide,
+    `20261221221812`, `20261222150345`) : fonction `search_exercise_bank(...)` (SECURITY INVOKER, `search_path` vide,
     `authenticated` et `service_role` seulement) qui reçoit tous les filtres de la banque (notion avec
     descendance, thèmes OU par groupe et ET entre groupes, niveau affiché lu dans `exercise_levels`,
-    catégorie, format, tags, source, année et centre du sujet, correction, mots du titre, de la source
+    catégorie, format, tags, source, année et centre du sujet, correction, classe à qui l'exercice n'est pas encore donné, mots du titre, de la source
     et des énoncés de la dernière version) et rend les identifiants de la page avec le total
     (`count(*) over ()`) ; bornée même par un appel direct (20 nœuds, 20 thèmes, 20 tags, 200
     caractères ; un nœud ou un thème inconnu est ignoré). Sous la RLS de l'appelant : elle ne rend rien qu'il ne lise déjà. Mesure
     locale : 4 ms sans filtre, ~50 ms avec niveau ou recherche dans l'énoncé (459 exercices).
-    Test : `tests/integration/exercices-filtres.test.ts`. _Vérifié le 2026-12-21._
+    L'ancienne `search_exercises(...)` (sans la classe) reste le temps que la prod l'appelle, à retirer
+    après le `deploy:prod` de la PR 6 d'`annales-bac`.
+    Test : `tests/integration/exercices-filtres.test.ts`. _Vérifié le 2026-12-22._
 - `exercise_versions` (ADR 0044, `20261125163605`) : les versions successives d'un exercice
   (`number` ≥ 1, unique par exercice ; `note` facultative, 1 à 500 caractères). Elles portent le
   **contenu** (`variations`, `shared`, `generic_functions`, mêmes CHECK que sur `exercises`) ; la

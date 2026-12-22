@@ -76,13 +76,13 @@ const createMockSupabase = () => {
 		select: vi.fn().mockReturnThis(),
 		single: vi.fn().mockResolvedValue({ data: null, error: null })
 	};
-	// RPC `search_exercises` (ADR 0058 point 9) : identifiants de la page + total.
+	// RPC `search_exercise_bank` (ADR 0058 point 9) : identifiants de la page + total.
 	const searchResult: { data: { exercise_id: string; total_count: number }[]; error: unknown } = {
 		data: [],
 		error: null
 	};
 	const rpc = vi.fn((name: string) => {
-		if (name === 'search_exercises') return Promise.resolve(searchResult);
+		if (name === 'search_exercise_bank') return Promise.resolve(searchResult);
 		return name === 'latest_exercise_versions' ? latestQuery : saveQuery;
 	});
 
@@ -144,7 +144,7 @@ function exerciseRow(id: string): ExerciseRow {
 }
 
 describe('getExercises', () => {
-	it('passe les filtres à search_exercises et garde l’ordre de la recherche', async () => {
+	it('passe les filtres à search_exercise_bank et garde l’ordre de la recherche', async () => {
 		const mockSupabase = createMockSupabase() as any;
 		mockSupabase.__searchResult.data = [
 			{ exercise_id: 'b', total_count: 3 },
@@ -162,12 +162,19 @@ describe('getExercises', () => {
 
 		const result = await getExercises(
 			mockSupabase,
-			{ category: 'technique', themeIds: ['t1'], level: '2', newOnly: true, search: ' suite ' },
+			{
+				category: 'technique',
+				themeIds: ['t1'],
+				level: '2',
+				newOnly: true,
+				search: ' suite ',
+				notGivenTo: 'c1'
+			},
 			{ page: 2, limit: 2 }
 		);
 
 		expect(mockSupabase.rpc).toHaveBeenCalledWith(
-			'search_exercises',
+			'search_exercise_bank',
 			expect.objectContaining({
 				p_only_mine: false,
 				p_category: 'technique',
@@ -175,6 +182,7 @@ describe('getExercises', () => {
 				p_level: '2',
 				p_new_only: true,
 				p_search: 'suite',
+				p_not_given_to: 'c1',
 				p_limit: 2,
 				p_offset: 2,
 				p_sort: 'created_at'
@@ -191,7 +199,7 @@ describe('getExercises', () => {
 		const mockSupabase = createMockSupabase() as any;
 		mockSupabase.rpc.mockImplementation((name: string, args: { p_offset: number }) =>
 			Promise.resolve(
-				name === 'search_exercises' && args.p_offset === 0
+				name === 'search_exercise_bank' && args.p_offset === 0
 					? { data: [{ exercise_id: 'a', total_count: 50 }], error: null }
 					: { data: [], error: null }
 			)
@@ -231,7 +239,7 @@ describe('getExercises', () => {
 
 		expect(result.limit).toBe(100);
 		expect(mockSupabase.rpc).toHaveBeenCalledWith(
-			'search_exercises',
+			'search_exercise_bank',
 			expect.objectContaining({ p_limit: 100, p_offset: 0 })
 		);
 	});
@@ -738,7 +746,7 @@ describe('getTeacherExercises', () => {
 		});
 
 		expect(mockSupabase.rpc).toHaveBeenCalledWith(
-			'search_exercises',
+			'search_exercise_bank',
 			expect.objectContaining({ p_only_mine: true, p_node_ids: ['n1'], p_sort: 'updated_at' })
 		);
 		expect(mockSupabase.__mockQuery.eq).toHaveBeenCalledWith('created_by', 'teacher-123');

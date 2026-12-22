@@ -1,7 +1,7 @@
 /**
  * Listes que propose le panneau de filtres des exercices (ADR 0058 point 9) : l'arbre,
- * les thèmes par groupe, les types de source, les sujets d'examen. Listes de référence,
- * lisibles par tous ; rien de personnel.
+ * les thèmes par groupe, les types de source, les sujets d'examen (listes de référence,
+ * lisibles par tous) et les classes actives du prof (« Pas encore donné à… »).
  */
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
@@ -47,14 +47,27 @@ async function loadExamPapers(
 	}));
 }
 
+async function loadActiveClasses(
+	supabase: SupabaseClient<Database>
+): Promise<ExerciseFilterOptions['classes']> {
+	const { data, error } = await supabase
+		.from('classes')
+		.select('id, name')
+		.eq('is_active', true)
+		.order('name');
+	if (error) throw new Error(`Classes illisibles : ${error.message}`);
+	return data;
+}
+
 export async function loadExerciseFilterOptions(
 	supabase: SupabaseClient<Database>
 ): Promise<ExerciseFilterOptions> {
-	const [nodes, themeGroups, sourceTypes, examPapers] = await Promise.all([
+	const [nodes, themeGroups, sourceTypes, examPapers, classes] = await Promise.all([
 		loadActiveNodes(supabase),
 		loadThemeGroups(supabase),
 		listSourceTypes(supabase),
-		loadExamPapers(supabase)
+		loadExamPapers(supabase),
+		loadActiveClasses(supabase)
 	]);
-	return { nodes, themeGroups, sourceTypes, examPapers };
+	return { nodes, themeGroups, sourceTypes, examPapers, classes };
 }

@@ -1,0 +1,178 @@
+{
+	"migration": "supabase/migrations/20261222150041_questions_5_series_fonctions_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "4a49b0ed-09ea-479e-a299-a68f41e05077",
+			"title": "Cours : « en fonction de » (carte)",
+			"fichier": "01-C1-carte-en-fonction-de.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["5-092"]
+		},
+		{
+			"id": "52b96756-ebbd-459c-94e9-4c3c1cbe0591",
+			"title": "Cours : vrai ou faux sur « en fonction de »",
+			"fichier": "02-C2-vrai-faux-en-fonction-de.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["5-092"]
+		},
+		{
+			"id": "9c2cff36-aba3-478b-95a3-d2759e449612",
+			"title": "Cours : lire un tableau de valeurs (carte)",
+			"fichier": "03-C3-carte-lire-un-tableau.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["5-094"]
+		},
+		{
+			"id": "0353be89-220e-4e84-b772-f57119a56b4c",
+			"title": "Cours : vrai ou faux sur la lecture d'un tableau de valeurs",
+			"fichier": "04-C4-vrai-faux-lire-un-tableau.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["5-142"]
+		},
+		{
+			"id": "d23db0d3-2515-40ee-879d-ac9d85f4e9b4",
+			"title": "Méthode : où lire dans un tableau de valeurs ?",
+			"fichier": "05-M1-methode-ou-lire-un-tableau.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["5-094"]
+		},
+		{
+			"id": "ebc74060-1ef3-450f-84d9-ba88004ae254",
+			"title": "Cours : produire un tableau de valeurs (carte)",
+			"fichier": "06-C5-carte-produire-un-tableau.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["5-093"]
+		},
+		{
+			"id": "843e3f5f-5ec9-4ab8-abea-c6f4ba556b27",
+			"title": "Cours : vrai ou faux sur la production d'un tableau de valeurs",
+			"fichier": "07-C6-vrai-faux-produire-un-tableau.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["5-097"]
+		},
+		{
+			"id": "c107b79b-5a4f-47d3-8b0a-e1d9f18f1412",
+			"title": "Méthode : compléter un tableau de valeurs à partir d'une formule",
+			"fichier": "08-M2-methode-completer-un-tableau.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["5-097"]
+		},
+		{
+			"id": "e842992f-b98e-41d8-95eb-b170cdef3c43",
+			"title": "Cours : vrai ou faux sur la formule d'une dépendance",
+			"fichier": "09-C7-vrai-faux-formule.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["5-098"]
+		},
+		{
+			"id": "2ebe8c07-edc3-418e-abd2-0b68c7077387",
+			"title": "Méthode : quelle forme pour la formule d'une dépendance ?",
+			"fichier": "10-M3-methode-forme-formule.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["5-098"]
+		},
+		{
+			"id": "01910d3b-3b7e-4d69-ab44-a6b72b1b1ebe",
+			"title": "Problème : une formule pour comparer deux tarifs",
+			"fichier": "11-P1-comparer-deux-tarifs.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["5-098"]
+		},
+		{
+			"id": "f5d91090-b5f5-4f10-8ed2-a77b2d467187",
+			"title": "Programme : entrée, sortie et tableau de valeurs",
+			"fichier": "12-AL1-programme-tableau-de-valeurs.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": null,
+			"points": ["5-101"]
+		},
+		{
+			"id": "776f25d6-42aa-477b-9bf2-6098fd2056ec",
+			"title": "Cours : le graphique cartésien (carte)",
+			"fichier": "13-C8-carte-graphique-cartesien.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["5-096"]
+		},
+		{
+			"id": "904aef8d-7031-47b3-9340-ba82f38f7282",
+			"title": "Cours : vrai ou faux sur le graphique cartésien",
+			"fichier": "14-C9-vrai-faux-graphique-cartesien.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["5-095"]
+		},
+		{
+			"id": "b8ebd3d2-ed4b-4e63-906a-ffa1bb0cc9ec",
+			"title": "Méthode : lire un graphique cartésien",
+			"fichier": "15-M4-methode-lire-un-graphique.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["5-096"]
+		},
+		{
+			"id": "b4618d43-daa5-46f3-9d88-54bd932c1c9a",
+			"title": "Cours : interpréter un graphique cartésien (carte)",
+			"fichier": "16-C10-carte-interpreter-un-graphique.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["5-143"]
+		},
+		{
+			"id": "e90ff077-ce06-44a9-b835-d3793d9d8044",
+			"title": "Cours : vrai ou faux sur l'interprétation d'un graphique",
+			"fichier": "17-C11-vrai-faux-interpreter-un-graphique.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["5-143"]
+		},
+		{
+			"id": "6376f89f-a839-43b2-824c-2d2f411c43fd",
+			"title": "Méthode : répondre à une question sur un graphique",
+			"fichier": "18-M5-methode-question-sur-un-graphique.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["5-143"]
+		},
+		{
+			"id": "e7389720-1c1e-40be-92d3-a31f4cf1d1a8",
+			"title": "Problème : lire et interpréter une courbe en situation",
+			"fichier": "19-P2-lire-et-interpreter-une-courbe.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["5-143"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

@@ -48,7 +48,7 @@ type ExerciseUpdate = Database['public']['Tables']['exercises']['Update'] &
 
 /**
  * Filtres de la banque d'exercices (ADR 0058 point 9) : ceux de l'adresse, lus par
- * `parseExerciseFilters`. Le tri se fait en base (`search_exercises`).
+ * `parseExerciseFilters`. Le tri se fait en base (`search_exercise_bank`).
  */
 export type ExerciseFilters = Partial<ExerciseFilterState>;
 
@@ -122,7 +122,7 @@ interface ExerciseSearchPage {
 }
 
 /**
- * Identifiants de la page et total, triés en base par `search_exercises` (ADR 0058 point 9) :
+ * Identifiants de la page et total, triés en base par `search_exercise_bank` (ADR 0058 point 9) :
  * la fonction tourne sous la RLS de l'appelant, elle ne rend que ce qu'il peut lire.
  */
 export async function searchExerciseIds(
@@ -145,10 +145,11 @@ export async function searchExerciseIds(
 		p_centre: filters.centre?.trim() || undefined,
 		p_correction: filters.correction ?? undefined,
 		p_unranked: filters.unranked ?? false,
+		p_not_given_to: filters.notGivenTo ?? undefined,
 		p_sort: options.sortBy,
 		p_ascending: options.ascending
 	};
-	const { data, error } = await supabase.rpc('search_exercises', {
+	const { data, error } = await supabase.rpc('search_exercise_bank', {
 		...args,
 		p_limit: options.limit,
 		p_offset: options.offset
@@ -166,7 +167,7 @@ export async function searchExerciseIds(
 	}
 	// Page au-delà de la fin (dernier exercice de la page supprimé, adresse périmée) : le total
 	// se relit sur la première ligne, sinon la liste dirait « aucun résultat » et perdrait sa pagination.
-	const first = await supabase.rpc('search_exercises', { ...args, p_limit: 1, p_offset: 0 });
+	const first = await supabase.rpc('search_exercise_bank', { ...args, p_limit: 1, p_offset: 0 });
 	if (first.error) {
 		logger.error('Recherche filtrée des exercices impossible', { message: first.error.message });
 		return { data: null, error: new Error(first.error.message) };

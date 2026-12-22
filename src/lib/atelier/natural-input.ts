@@ -349,6 +349,25 @@ export function denominatorOf(fraction: string): string | null {
 }
 
 /**
+ * `1 000 000/4` tapé au clavier : le champ ne met en fraction que le dernier
+ * groupe (`1\,000\,\frac{000}{4}`). Le nombre entier passe au numérateur
+ * (V232, vu à l'écran le 2026-12-07). Groupes 1 et 2 : le nombre avant la
+ * fraction ; groupe 3 : le numérateur, un groupe de trois chiffres.
+ */
+const THOUSANDS_BEFORE_FRACTION =
+	/(?<![\d,}])(\d{1,3})((?:(?:\\,|\\ |~|\s)+\d{3})*)(?:\\,|\\ |~|\s)+\\frac\{(\d{3})\}/g;
+
+/**
+ * Un nombre écrit en milliers : deux groupes avant la fraction, ou `000` dessus ;
+ * `2 \frac{360}{4}` reste 2 × 360/4 (revue).
+ */
+function thousandsInFraction(whole: string, head: string, groups: string, last: string): string {
+	return groups !== '' || last === '000'
+		? `\\frac{${head}${groups.replace(/\D/g, '')}${last}}`
+		: whole;
+}
+
+/**
  * Le texte que lit `runInput` (décision 10). Mesuré : sans le point, une
  * commande est lue comme un calcul (`résoudre x^2-4=0` → « false ») ; les
  * arguments en LaTeX passent tels quels ; une définition veut `f(x)`, pas
@@ -359,6 +378,7 @@ export function calcTextOf(latex: string, words: readonly CommandWord[]): CalcTe
 		return { ok: false, message: 'Une case du modèle est encore vide (Tab pour y aller).' };
 	}
 	const text = latex
+		.replace(THOUSANDS_BEFORE_FRACTION, thousandsInFraction)
 		.replace(/\\text\{([^{}]*)\}/g, ' $1 ')
 		.replace(/\\operatorname\{\\mathrm\{([^{}]*)\}\}|\\mathrm\{([^{}]*)\}/g, '$1$2')
 		.replace(/\\(?:left|right)(?![A-Za-z])/g, '')
