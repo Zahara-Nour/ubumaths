@@ -81,7 +81,9 @@ export function extractLinks(markdown: string): DocLink[] {
 function trackedMarkdown(root: string): string[] {
 	const out = execFileSync('git', ['ls-files', '-z', '--', 'docs/*.md', ...ROOT_FILES], {
 		cwd: root,
-		encoding: 'utf-8'
+		encoding: 'utf-8',
+		// Tampon par défaut : 1 Mio, ENOBUFS au-delà (écart L236)
+		maxBuffer: 64 * 1024 * 1024
 	});
 	return out.split('\0').filter((f) => f && !DATA_DIRS.some((d) => f.startsWith(d)));
 }
