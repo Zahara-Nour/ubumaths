@@ -51,6 +51,8 @@
 
 	// Filtres (ADR 0058 point 9) : lus de l'adresse par le serveur, réécrits dans l'adresse.
 	let filters = $state<ExerciseFilterState>(structuredClone(initialData.filters));
+	/** Filtres de la liste affichée (pas ceux en cours de saisie) : message « aucun résultat ». */
+	let appliedFilters = $state<ExerciseFilterState>(structuredClone(initialData.filters));
 
 	// Delete confirmation
 	let deletingId = $state<string | null>(null);
@@ -202,6 +204,7 @@
 		isLoading = true;
 
 		const params = buildParams(page);
+		const requested = $state.snapshot(filters);
 		// Don't send grades sort to API
 		if (sortBy === 'grades') {
 			params.delete('sortBy');
@@ -220,6 +223,7 @@
 				exercises = result.exercises;
 			}
 			pagination = result.pagination;
+			appliedFilters = requested;
 		} catch (err) {
 			console.error('Error fetching exercises:', err);
 			toaster.error(`Erreur lors du chargement des ${lore.learning.exercise}s`);
@@ -408,7 +412,7 @@
 					{#if exercises.length === 0}
 						<Table.Row>
 							<Table.Cell colspan={7} class="py-8 text-center text-muted-foreground">
-								{#if hasActiveExerciseFilters(filters) || filters.search.trim()}
+								{#if hasActiveExerciseFilters(appliedFilters) || appliedFilters.search.trim()}
 									<p>Aucune {lore.learning.exercise} ne correspond à ces filtres.</p>
 									<Button variant="outline" class="mt-3" onclick={clearFilters}>
 										Retirer les filtres

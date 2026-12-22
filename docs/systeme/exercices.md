@@ -468,12 +468,13 @@ le filtre Niveau aussi (ce dernier en base, même règle). Le schéma de répons
   `parseExerciseFilters` (paramètres `FILTER_PARAMS` ; une valeur invalide est **ignorée**, jamais
   un 400 ; l'ancien `grades=` donne le niveau, `category=automatisme` la catégorie technique) et
   réécrit par `writeExerciseFilters` ; `searchNodes` (recherche par mots dans l'arbre, avec chemin),
-  `examYearsOf` / `examCentresOf`.
+  `examYearsOf` / `examCentresOf`. Année et centre ne se lisent que sous un type de source.
 - `src/lib/server/exercises.ts` — `searchExerciseIds` appelle la fonction SQL `search_exercises`
   (tout le tri en base, sous la RLS de l'appelant, détail dans
   [base-de-donnees.md](base-de-donnees.md)) ; `getExercises` (tous les exercices lisibles, sélecteur
   de fiche) et `getTeacherExercises` (`p_only_mine`) relisent ensuite les lignes de la page et les
-  remettent dans l'ordre de la recherche.
+  remettent dans l'ordre de la recherche. Une page au-delà de la fin (dernier exercice de la
+  page supprimé, adresse périmée) relit le total sur la première page : la pagination reste.
 - `src/lib/server/exercise-filter-options.ts` — les listes du panneau : arbre, thèmes non archivés
   par groupe, types de source, sujets d'examen (type, année, centre).
 - `ExerciseFiltersPanel.svelte`, `NodeFilterField.svelte` — le panneau, prévu pour la bibliothèque

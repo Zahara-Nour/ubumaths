@@ -187,6 +187,23 @@ describe('getExercises', () => {
 		expect(result.totalPages).toBe(2);
 	});
 
+	it('page au-delà de la fin : le total reste juste', async () => {
+		const mockSupabase = createMockSupabase() as any;
+		mockSupabase.rpc.mockImplementation((name: string, args: { p_offset: number }) =>
+			Promise.resolve(
+				name === 'search_exercises' && args.p_offset === 0
+					? { data: [{ exercise_id: 'a', total_count: 50 }], error: null }
+					: { data: [], error: null }
+			)
+		);
+
+		const result = await getExercises(mockSupabase, {}, { page: 2, limit: 50 });
+
+		expect(result.data).toEqual([]);
+		expect(result.count).toBe(50);
+		expect(result.totalPages).toBe(1);
+	});
+
 	it('aucun résultat : pas de lecture des lignes', async () => {
 		const mockSupabase = createMockSupabase() as any;
 

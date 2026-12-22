@@ -150,6 +150,8 @@ export function parseExerciseFilters(params: URLSearchParams): ExerciseFilterSta
 	const source = params.get(FILTER_PARAMS.sourceType);
 	const correction = params.get(FILTER_PARAMS.correction);
 	const level = parseLevel(params);
+	const sourceType = source === 'none' || (source !== null && isUuid(source)) ? source : null;
+	const examType = sourceType !== null && sourceType !== 'none';
 	return {
 		search: (params.get(FILTER_PARAMS.search) ?? '').trim().slice(0, MAX_TEXT),
 		category: EXERCISE_CATEGORY_VALUES.find((value) => value === category) ?? null,
@@ -163,9 +165,10 @@ export function parseExerciseFilters(params: URLSearchParams): ExerciseFilterSta
 		level,
 		// « Nouveau à ce niveau » n'a de sens qu'avec un vrai niveau
 		newOnly: level !== null && level !== 'none' && params.get(FILTER_PARAMS.newOnly) === '1',
-		sourceType: source === 'none' || (source !== null && isUuid(source)) ? source : null,
-		year: parseYear(params.get(FILTER_PARAMS.year)),
-		centre: (params.get(FILTER_PARAMS.centre) ?? '').trim().slice(0, MAX_CENTRE),
+		sourceType,
+		// Année et centre d'un sujet d'examen : seulement sous un type de source choisi
+		year: examType ? parseYear(params.get(FILTER_PARAMS.year)) : null,
+		centre: examType ? (params.get(FILTER_PARAMS.centre) ?? '').trim().slice(0, MAX_CENTRE) : '',
 		correction: correction === 'with' || correction === 'without' ? correction : null,
 		unranked: params.get(FILTER_PARAMS.unranked) === '1'
 	};

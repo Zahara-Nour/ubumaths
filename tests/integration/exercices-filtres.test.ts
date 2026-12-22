@@ -72,6 +72,8 @@ describe('filtres de la banque d’exercices', () => {
 	let teacherId: string;
 	let otherId: string;
 	let teacher: LocalClient;
+	let student: LocalClient;
+	let admin: LocalClient;
 	let branchId: string;
 	let bacTypeId: string;
 	let concoursTypeId: string;
@@ -181,6 +183,9 @@ describe('filtres de la banque d’exercices', () => {
 		teacherId = teacherProfile.id;
 		otherId = otherProfile.id;
 		teacher = await clientFor(teacherProfile.email);
+		admin = await clientFor(otherProfile.email);
+		const studentProfile = await TestData.profile().withRole('student').create();
+		student = await clientFor(studentProfile.email);
 
 		const { data: branch, error: bErr } = await service
 			.from('classification_nodes')
@@ -253,6 +258,32 @@ describe('filtres de la banque d’exercices', () => {
 			expect(ids).not.toContain(hidden);
 		});
 
+		it('un élève ne retrouve que ce qu’il lit déjà, ni par l’énoncé ni par la correction', async () => {
+			const hidden = await exercise({
+				variations: [{ statement_md: 'mot secret zygomorphe', solution_md: 'sol' }]
+			});
+			const open = await exercise({
+				isPublic: true,
+				variations: [{ statement_md: 'Énoncé public', solution_md: 'sol' }]
+			});
+
+			expect(await search({ p_search: 'zygomorphe' }, student)).toEqual([]);
+			const withCorrection = await search({ p_correction: 'with' }, student);
+			expect(withCorrection).toContain(open);
+			expect(withCorrection).not.toContain(hidden);
+			const { data: readable } = await student.from('exercises').select('id');
+			const readableIds = (readable ?? [])
+				.map((row) => row.id)
+				.filter((id) => createdExercises.includes(id));
+			expect((await search({}, student)).sort()).toEqual(readableIds.sort());
+		});
+
+		it('l’admin ne retrouve pas par un mot l’exercice privé du prof', async () => {
+			await exercise({ variations: [{ statement_md: 'mot secret zygomorphe', solution_md: '' }] });
+			expect(await search({ p_search: 'zygomorphe' }, admin)).toEqual([]);
+			expect(await search({ p_search: 'zygomorphe' })).toHaveLength(1);
+		});
+
 		it('« seulement les miens » écarte les exercices publics des autres', async () => {
 			const shared = await exercise({ owner: 'other', isPublic: true });
 			const mine = await exercise();
@@ -297,6 +328,19 @@ describe('filtres de la banque d’exercices', () => {
 
 			expect(await search({ p_node_ids: [n1, n2] })).toEqual([both]);
 			expect(onlyOne).toBeTruthy();
+		});
+
+		it('un nœud inconnu est ignoré, comme un thème inconnu', async () => {
+			const any = await exercise();
+			expect(await search({ p_node_ids: [crypto.randomUUID()] })).toContain(any);
+		});
+
+		it('au plus 20 nœuds lus, même par un appel direct', async () => {
+			const n1 = await node(branchId);
+			const tagged = await exercise({ nodeIds: [n1] });
+			// Le 21e nœud (absent de l'exercice) n'est pas lu : le filtre ne garde que n1
+			const many = [...Array.from({ length: 20 }, () => n1), crypto.randomUUID()];
+			expect(await search({ p_node_ids: many })).toEqual([tagged]);
 		});
 
 		it('« non rangés » : seulement les exercices sans nœud', async () => {

@@ -7,6 +7,9 @@ import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/teacher/exercises/+server');
 
+/** Au-delà, l'écart (offset) déborderait en base : 500. */
+const MAX_PAGE = 1000;
+
 /**
  * GET /api/teacher/exercises
  *
@@ -24,7 +27,10 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 	try {
 		// Filtres de l'adresse (ADR 0058 point 9) : une valeur invalide est ignorée.
 		const filters = parseExerciseFilters(url.searchParams);
-		const page = Math.max(1, parseInt(url.searchParams.get('page') || '1') || 1);
+		const page = Math.min(
+			MAX_PAGE,
+			Math.max(1, parseInt(url.searchParams.get('page') || '1') || 1)
+		);
 		const limit = Math.min(100, Math.max(1, parseInt(url.searchParams.get('limit') || '50') || 50));
 
 		// La bibliothèque écrit `sortBy` ; `sort` reste lu pour les anciens appels.

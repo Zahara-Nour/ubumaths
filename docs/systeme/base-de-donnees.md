@@ -514,7 +514,8 @@ _Vérifié le 2026-12-08._
     descendance, thèmes OU par groupe et ET entre groupes, niveau affiché lu dans `exercise_levels`,
     catégorie, format, tags, source, année et centre du sujet, correction, mots du titre, de la source
     et des énoncés de la dernière version) et rend les identifiants de la page avec le total
-    (`count(*) over ()`). Sous la RLS de l'appelant : elle ne rend rien qu'il ne lise déjà. Mesure
+    (`count(*) over ()`) ; bornée même par un appel direct (20 nœuds, 20 thèmes, 20 tags, 200
+    caractères ; un nœud ou un thème inconnu est ignoré). Sous la RLS de l'appelant : elle ne rend rien qu'il ne lise déjà. Mesure
     locale : 4 ms sans filtre, ~50 ms avec niveau ou recherche dans l'énoncé (459 exercices).
     Test : `tests/integration/exercices-filtres.test.ts`. _Vérifié le 2026-12-21._
 - `exercise_versions` (ADR 0044, `20261125163605`) : les versions successives d'un exercice

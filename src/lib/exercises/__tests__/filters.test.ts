@@ -73,6 +73,15 @@ describe('parseExerciseFilters', () => {
 		expect(parse('grades=1_SPE&level=3').level).toBe('3');
 	});
 
+	it('année et centre seulement sous un type de source', () => {
+		expect(parse('year=2025&centre=Asie')).toMatchObject({ year: null, centre: '' });
+		expect(parse('source=none&year=2025')).toMatchObject({ year: null });
+		expect(parse(`source=${ID1}&year=2025&centre=Asie`)).toMatchObject({
+			year: 2025,
+			centre: 'Asie'
+		});
+	});
+
 	it('« Sans niveau » et « Sans source »', () => {
 		expect(parse('level=none&source=none')).toMatchObject({ level: 'none', sourceType: 'none' });
 	});

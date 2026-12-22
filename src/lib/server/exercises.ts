@@ -130,7 +130,7 @@ export async function searchExerciseIds(
 	filters: ExerciseFilters,
 	options: { onlyMine: boolean; limit: number; offset: number; sortBy: string; ascending: boolean }
 ): Promise<{ data: ExerciseSearchPage; error: null } | { data: null; error: Error }> {
-	const { data, error } = await supabase.rpc('search_exercises', {
+	const args = {
 		p_only_mine: options.onlyMine,
 		p_search: filters.search?.trim() || undefined,
 		p_category: filters.category ?? undefined,
@@ -146,7 +146,10 @@ export async function searchExerciseIds(
 		p_correction: filters.correction ?? undefined,
 		p_unranked: filters.unranked ?? false,
 		p_sort: options.sortBy,
-		p_ascending: options.ascending,
+		p_ascending: options.ascending
+	};
+	const { data, error } = await supabase.rpc('search_exercises', {
+		...args,
 		p_limit: options.limit,
 		p_offset: options.offset
 	});
@@ -155,10 +158,20 @@ export async function searchExerciseIds(
 		return { data: null, error: new Error(error.message) };
 	}
 	const rows = data ?? [];
-	return {
-		data: { ids: rows.map((row) => row.exercise_id), count: Number(rows[0]?.total_count ?? 0) },
-		error: null
-	};
+	if (rows.length > 0 || options.offset === 0) {
+		return {
+			data: { ids: rows.map((row) => row.exercise_id), count: Number(rows[0]?.total_count ?? 0) },
+			error: null
+		};
+	}
+	// Page au-delà de la fin (dernier exercice de la page supprimé, adresse périmée) : le total
+	// se relit sur la première ligne, sinon la liste dirait « aucun résultat » et perdrait sa pagination.
+	const first = await supabase.rpc('search_exercises', { ...args, p_limit: 1, p_offset: 0 });
+	if (first.error) {
+		logger.error('Recherche filtrée des exercices impossible', { message: first.error.message });
+		return { data: null, error: new Error(first.error.message) };
+	}
+	return { data: { ids: [], count: Number(first.data?.[0]?.total_count ?? 0) }, error: null };
 }
 
 /** Remet les lignes dans l'ordre des identifiants (celui de la recherche). */

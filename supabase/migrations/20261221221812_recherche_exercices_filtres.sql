@@ -44,9 +44,24 @@ security invoker
 set search_path = ''
 as $$
 	with recursive
+		-- Bornes, même pour un appel direct (le serveur borne déjà) : 20 nœuds, 20 thèmes,
+		-- 20 tags, 200 caractères. Un nœud inconnu est ignoré, comme un thème inconnu.
+		picked_nodes (ids) as (
+			select coalesce(array(
+				select n
+				from unnest((coalesce(p_node_ids, '{}'))[1:20]) as n
+				where exists (select 1 from public.classification_nodes c where c.id = n)
+			), '{}')
+		),
+		bounded (search, tags, theme_ids) as (
+			select
+				nullif(btrim(left(p_search, 200)), ''),
+				(coalesce(p_tags, '{}'))[1:20],
+				(coalesce(p_theme_ids, '{}'))[1:20]
+		),
 		-- Chaque nœud choisi et toute sa descendance
 		node_trees (root_id, node_id) as (
-			select n, n from unnest(coalesce(p_node_ids, '{}')) as n
+			select n, n from picked_nodes, unnest(picked_nodes.ids) as n
 			union
 			select nt.root_id, c.id
 			from node_trees nt
@@ -55,8 +70,8 @@ as $$
 		-- Thèmes choisis, rassemblés par groupe : OU dans un groupe, ET entre groupes
 		theme_groups (group_id, theme_ids) as (
 			select t.group_id, array_agg(t.id)
-			from public.exercise_themes t
-			where t.id = any (coalesce(p_theme_ids, '{}'))
+			from public.exercise_themes t, bounded b
+			where t.id = any (b.theme_ids)
 			group by t.group_id
 		),
 		-- Le niveau choisi et ceux qui le précèdent dans la filière
@@ -65,7 +80,7 @@ as $$
 		),
 		search_pattern (pattern) as (
 			select '%' || replace(replace(replace(
-				public.search_fold(btrim(p_search)), '\', '\\'), '%', '\%'), '_', '\_') || '%'
+				public.search_fold((select b.search from bounded b)), '\', '\\'), '%', '\%'), '_', '\_') || '%'
 		),
 		candidates as (
 			select
@@ -92,7 +107,7 @@ as $$
 			left join lateral (
 				select v.shared, v.variations
 				from public.exercise_versions v
-				where (p_search is not null or p_correction is not null)
+				where ((select b.search from bounded b) is not null or p_correction is not null)
 					and v.exercise_id = e.id
 				order by v.number desc
 				limit 1
@@ -114,19 +129,19 @@ as $$
 					)
 				)
 				and (
-					p_tags is null or cardinality(p_tags) = 0
+					cardinality((select b.tags from bounded b)) = 0
 					or exists (
 						select 1
-						from public.resource_tags rt
+						from bounded b, public.resource_tags rt
 						join public.tags tg on tg.id = rt.tag_id
 						where rt.resource_kind = 'exercise' and rt.resource_id = e.id
-							and tg.name = any (p_tags)
+							and tg.name = any (b.tags)
 					)
 				)
 				-- Notion : chaque nœud choisi (ET), descendance comprise
 				and not exists (
 					select 1
-					from unnest(coalesce(p_node_ids, '{}')) as root (id)
+					from picked_nodes, unnest(picked_nodes.ids) as root (id)
 					where not exists (
 						select 1
 						from public.exercise_classifications ec
@@ -169,7 +184,7 @@ as $$
 				and (p_year is null or paper.year = p_year)
 				and (p_centre is null or lower(paper.centre) = lower(btrim(p_centre)))
 				and (
-					p_search is null or btrim(p_search) = ''
+					(select b.search from bounded b) is null
 					or e.search_text ilike (select sp.pattern from search_pattern sp)
 					or public.search_fold(concat_ws(' ',
 						latest.shared ->> 'statement_md',

@@ -20,6 +20,9 @@ const logger = createServerLogger('(protected)/dashboard/teacher/contenu/exercic
 /** Identifiant d'exercice reçu par l'action « delete ». */
 const exerciseIdSchema = z.string().uuid();
 
+/** Au-delà, l'écart (offset) déborderait en base : 500. */
+const MAX_PAGE = 1000;
+
 /**
  * Load teacher's exercises with optional filters
  */
@@ -31,7 +34,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 
 	// Filtres de l'adresse (ADR 0058 point 9) : une valeur invalide est ignorée.
 	const filters = parseExerciseFilters(url.searchParams);
-	const page = Math.max(1, parseInt(url.searchParams.get('page') || '1') || 1);
+	const page = Math.min(MAX_PAGE, Math.max(1, parseInt(url.searchParams.get('page') || '1') || 1));
 	const limit = Math.min(100, Math.max(1, parseInt(url.searchParams.get('limit') || '50') || 50));
 	const sortByParam = url.searchParams.get('sortBy');
 	const sortBy: 'title' | 'updated_at' = sortByParam === 'title' ? 'title' : 'updated_at';
