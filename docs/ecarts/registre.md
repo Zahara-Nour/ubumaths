@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V354 · L236 · M81 · C71 · D62 · T55 · E122
+Derniers numéros : V354 · L236 · M81 · C71 · D62 · T55 · E123
 
 ## Écarts
 
@@ -788,3 +788,4 @@ Derniers numéros : V354 · L236 · M81 · C71 · D62 · T55 · E122
 - V352 · bug visible · fiches · Page d'un template de fiche (/dashboard/teacher/contenu/worksheets/templates/[id]) : le message après « Sauvegarder » dit « Template mis a jour » sans accent (+page.server.ts, oublié par V337) ; e2e/verifs/fiches.spec.ts (#1379) attend ce texte, à changer avec. Relevé par le tri de la nuit du 2026-12-22 · preuve : à la main · à faire
 - V353 · bug visible · Atelier (console) · un nombre écrit avec des espaces de milliers est refusé dans une ligne de la console (123 450 + 1 → « Nombre « 450 » écrit après un facteur »), alors que la calculatrice l'accepte depuis V232 et que la console affiche ses réponses groupées depuis V341 ; la copie d'une réponse reste sans espace pour cette raison · preuve : à la main · à faire
 - V354 · bug visible · calculatrice · les réponses de la calculatrice ne groupent pas les chiffres (1 000 000/4 → 250000, binomiale(10;0,5;3) → 0,1171875) ; la conduite les rend non groupées à la calculatrice (session ungrouped, V341) car elle relit la réponse (Ans, comparaison exacte/approchée) et chaque application a son propre affichage · preuve : à la main · à faire
+- E123 · vérification à l'écran · révisions · Séance de révision (/dashboard/revisions/decks/<id>/study) au téléphone : le bouton rond « Signaler un problème » (BugReportFAB, fixed right-6 bottom-6, z-50) mord sur « Voir la correction » de la carte quand elle finit au bas de l'écran (le bouton reste touchable en partie, et la page défile). Même famille que E122. Vu sous Chrome à 393 × 659 avec eleve10 par le lot palotins-3 (capture revision de palotins-3-ecran.spec.ts) · preuve : à la main · à faire
