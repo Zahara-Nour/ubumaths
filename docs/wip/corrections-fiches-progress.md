@@ -92,7 +92,7 @@ Revue des deux PR : `code-reviewer` + `security-auditor`.
 ## PR 2 : ce qui est fait (2026-12-22)
 
 - Points 1 à 6 de « À couvrir » faits par `20261222131834_corrections_fiches_base.sql` ; preuves dans
-  `tests/integration/corrections-fiches-base.test.ts`. Point 7 (variables) : inscrit au registre des écarts.
+  `tests/integration/corrections-fiches-base.test.ts`. Point 7 (variables) : inscrit au registre (L237).
 - **Point 4, choix fait** : droit de lecture par colonne sur `tutor_conversations.exercise_correction` (et sur
   `worksheet_instances.instance_data`). Prof et admin ne la lisent plus par l'API ; aucun écran ne l'affichait. Rien
   d'effacé.
