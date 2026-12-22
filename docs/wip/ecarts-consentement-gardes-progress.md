@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 validée par David le 2026-12-22. PR 1 (T55, code sans migration) ouverte.
-- **Prochaine action** : PR 1 mergée, puis PR 2 (T54, migration) sur une branche neuve depuis `origin/main`.
-- **En attente de David** : le `deploy:prod` de la PR 1, avant la migration de la PR 2 ; la suppression directe par l'admin (question ci-dessous).
+- **État** : PR 1 (#4449, T55) mergée le 2026-12-22. PR 2 (T54, migration `20261222151115`) prête sur `fix/ecarts-consentement-gardes-2`.
+- **Prochaine action** : après le `deploy:prod` de la PR 1, merger la PR 2, puis `db:migrate`, puis barrer T54 et T55 et clore le lot.
+- **En attente de David** : `deploy:prod` de la PR 1 ; la suppression directe par l'admin (question ci-dessous).
 - **Pièges** : la migration refuse des écritures que le code en prod fait encore avec le client du prof ; elle ne part qu'après le `deploy:prod` de la PR 1.
-- **Worktree** : `../ubumaths-wt-ecarts-consentement-gardes`, branche `fix/ecarts-consentement-gardes`.
+- **Worktree** : `../ubumaths-wt-ecarts-consentement-gardes`, branche `fix/ecarts-consentement-gardes-2`.
 
 ## Écarts (vérifiés par lecture du code le 2026-12-22, toujours vrais)
 
@@ -41,3 +41,4 @@ Découpage si la proposition est retenue :
 
 - 2026-12-22 : lot pris (session lancée par `pnpm ecarts lancer`). Lu : garde Q76, policies, `send-email/+server.ts`, page `teacher/consent`, `parental-consent-requests.ts`. Phase 0 écrite.
 - 2026-12-22 : PR 1. Rouges puis verts : tests unitaires des deux points d'entrée et `consentement-creation-serveur` (élève hors classe, 409 reproduit). Revues : rien de bloquant en sécurité. `code-reviewer` : la page ne listait aucun élève hors classe, donc l'exemple donné à David était faux ; rubrique « Non assignés » ajoutée. Corrigé aussi : accord porté par une demande plus ancienne ignoré par `updateParentEmail`, envoi réservé sur une demande accordée ou fermée entre-temps, adresse du parent dans les journaux, onglets et bouton « Envoyer » qui débordaient sur téléphone. Vu à l'écran (iPhone et ordi, élève fictif créé puis supprimé) : adresse changée depuis « Non assignés ».
+- 2026-12-22 : PR 2. 17 tests rouges sans la migration (dont la course du clic du parent pendant la fermeture, reproduite avec deux connexions), verts avec : 14 fichiers d'intégration, 723 tests. Deux anciens tests affirmaient le trou T54 (`securite-points-mineurs`, `anon-preparation`) : inversés.

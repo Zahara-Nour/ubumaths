@@ -79,7 +79,14 @@ verifie: 2026-12-08
 > (`getUnassignedStudents`), et l'adresse de leur parent s'y corrige, ce que la policy UPDATE (liée
 > à `class_members`) refusait. Un accord sur n'importe quelle demande de l'élève, pas seulement la
 > dernière, bloque le changement d'adresse (409). Un envoi ne part que sur une demande encore en
-> attente. La base accepte encore une modification directe par le prof ou l'admin (T54).
+> attente.
+>
+> **Aucune modification directe** (T54, migration `20261222151115_consentement_modification_serveur`) :
+> les rôles de l'API n'ont plus le droit `UPDATE` sur la table, et la garde Q76 refuse aussi toute
+> modification. Le prof et l'admin ne peuvent donc plus, hors de la page, réécrire l'adresse d'une
+> demande accordée ni rouvrir une demande fermée. `grant_parental_consent` verrouille la demande et
+> refuse une demande fermée, même si le parent clique pendant la fermeture. Preuve :
+> `tests/integration/consentement-modification-serveur.test.ts`.
 
 > **Domaine fictif (2026-10-21)** : `sendEmail` (`src/lib/server/email/brevo.ts`) refuse toute
 > adresse `@eleves.chiph.re` (compte d'un enfant inscrit par son parent, voir
@@ -261,8 +268,9 @@ _Vérifié le 2026-12-08._
    - `consent_status` enum, `parental_consents`, consent fields of `profiles`, `parent_email` of
      `pending_students`
 
-RLS actuelle de `parental_consents` (baseline, puis `20260620090000`) : le professeur lit et
-modifie les demandes de ses élèves (droit que l'appli n'utilise plus, T54) ; l'admin a tous les droits. La création par l'API est refusée
+RLS actuelle de `parental_consents` (baseline, puis `20260620090000`) : le professeur lit
+les demandes de ses élèves, l'admin les lit et peut les supprimer. La modification par l'API est
+refusée à tous (T54). La création par l'API est refusée
 à tous par la garde Q76 (T53) : seul le serveur crée une demande (client service).
 
 ### Database Schema
