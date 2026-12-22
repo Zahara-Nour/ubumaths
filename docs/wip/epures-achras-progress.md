@@ -5,9 +5,8 @@
 _Mis à jour le 2026-12-22, aucune PR encore._
 
 - **État** : étape 1 (le bloc), **phase 0 tranchée par David le 2026-12-22** (§ Réponses de David) ; rien codé.
-- **Prochaine action** : découpage en comportements écrit (§ Découpage de l'étape 1) ; attendre la
-  validation de David, puis tests rouges.
-- **En attente de David** : validation du découpage et réponses à D1, D2, D3.
+- **Prochaine action** : tests rouges de l'étape 1 (§ Découpage de l'étape 1, validé), puis code.
+- **En attente de David** : rien.
 - **Pièges** : la clé `solution:` existe déjà (`solution: oui`, corrigé des automatismes) : autre
   nom pour les gestes de l'auteur ; points cachés comptés comme points de départ par le juge ; instruction imbriquée
   (`perpendiculaire(A, droite(O, A))`) : la droite attendue lue est l'intérieure (§ Les deux
@@ -128,7 +127,7 @@ Toutes le 2026-12-22 (Q2 de sa main, les autres en validant mes recommandations)
 - **Q8** : oui, l'épure porte sa solution écrite par l'auteur : passée au juge à l'écriture
   (preuve de faisabilité), son nombre de traits = budget, elle sert de corrigé.
 
-## Découpage de l'étape 1 (proposé le 2026-12-22, PAS encore validé)
+## Découpage de l'étape 1 (validé par David le 2026-12-22)
 
 **Nominal**
 
@@ -159,6 +158,6 @@ Toutes le 2026-12-22 (Q2 de sa main, les autres en validant mes recommandations)
 
 **Lot 1** : médiatrice, milieu, bissectrice, perpendiculaire, parallèle, triangle équilatéral.
 
-**Questions** : D1, le budget est-il montré pendant la recherche ? (reco : non, seulement après
-Valider) · D2, l'outil Report est-il permis ? (reco : oui, c'est un compas ; 1 geste) · D3, points
-cachés refusés comme départ ? (reco : oui, dans les épures seulement).
+**Réponses de David (2026-12-22)** : D1, le budget n'est **pas** montré pendant la recherche en
+série, seulement après Valider (la récréation l'affichera) · D2, l'outil Report est permis, 1 geste ·
+D3, les points cachés ne servent pas de départ, dans les épures seulement.
