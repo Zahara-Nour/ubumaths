@@ -32,7 +32,7 @@ Lire la table « Automatismes de l'épreuve anticipée » de
 | Techno, sur ses différences    | —     | `automatismes-lycee-techno`         |
 
 Puis `AskUserQuestion` : les blocs **libres** (4 au plus), le premier libre dans l'ordre du BO marqué
-« (Recommandé) ». Annales et techno ne sont proposés qu'une fois les six blocs publiés. Avec un argument
+« (Recommandé) ». Annales et techno ne sont proposés qu'une fois les sept autres blocs publiés. Avec un argument
 (`/automatismes proportions`), prendre ce bloc directement s'il est libre.
 
 ## 1. Prendre le bloc

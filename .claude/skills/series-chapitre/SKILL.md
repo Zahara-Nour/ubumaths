@@ -240,7 +240,6 @@ Pièges propres à ces modèles :
 - **Groupe sans nom de groupe** (le groupe est le nœud) : la page montre le nom du nœud, en minuscule
   (« droite graduée ») entre des groupes nommés. Donner le nom du découpage (`group_name`), rangement inchangé, et le
   dire à David (6e décimaux, 2026-12-13).
-  Sans `psql` sur le Mac mini : `docker exec supabase_db_ubumaths psql -U postgres -At -c "…"`.
 - Expression acceptée sous toute forme (aire développée ou factorisée) : `options.constraints.form: 'off'`, sinon
   `question:specs` rend `bad_form` (Notion de fonction, 2026-12-13).
 - Étapes de correction : pas de « 1. », « 2. » en tête, l'appli les numérote déjà (« 1. 1. » à l'écran).
@@ -289,8 +288,7 @@ Pièges propres à ces modèles :
   que le BO du niveau n'a pas, revoir les variations écartées (ln gardé quand il vient plus tôt dans l'année) ; souvent
   aucun modèle à écrire, et le chantier se fait sans lot ni migration (Convexité de Tle comp., 2026-12-14).
 - Réponse attendue de 5 chiffres ou plus (15 000√3) : jugée « forme non optimale » (espace des milliers) ; choisir des
-  données qui la gardent sous 10 000. Commit du fichier des séries : le type `data` est refusé par commitlint
-  (`feat(series): …`).
+  données qui la gardent sous 10 000.
 - Fraction attendue dont le décimal exact a 6 chiffres après la virgule (1/64 = 0,015625 ; 0,135375) : la bonne
   réponse rendue par `frac()` est jugée « forme non optimale » ; restreindre les tirages aux décimaux courts
   (QCM à 3 ou 5 réponses, taux de 10 ou 20 %) et le sonder dans `question:specs` (Indépendance de 1re G, 2026-12-17).
@@ -423,8 +421,6 @@ Pièges propres à ces modèles :
 - « Je valide » après la relecture ne publie rien : lire le statut des brouillons en prod, puis donner à David
   `publier-lot.ts --dir scripts/questions/<dossier> --publier` (depuis le dépôt principal une fois le lot mergé ; la
   simulation sans `--publier` m'est permise) (Variation linéaire de 1re G, 2026-12-15).
-- `pnpm dev` du worktree : 5176 et 5177 peuvent être pris par d'autres sessions (`--strictPort` échoue) ; lire
-  `lsof -nP -iTCP -sTCP:LISTEN | grep :51` et prendre le premier port libre.
 - Brouillons à créer **après** le merge de la PR du lot : ouvrir d'abord le worktree de rangement
   (`<sujet>-rangement`, depuis `origin/main`) et donner `create-questions --dir <ce worktree>/… --publier` : les ids
   s'écrivent sur sa branche, pas dans le dépôt principal (Ajustement affine de 1re G, 2026-12-15).
@@ -589,9 +585,9 @@ par le script : une différence entre le fichier et la base est signalée, et se
 - Journal archivé (`git mv` vers `docs/archive/wip/`) : ses liens relatifs `questions/…` cassent et le pre-push refuse
   (`check-doc-links`) ; les réécrire en `../../wip/questions/…` avant le commit (Proportionnalité 6e, 2026-12-14).
 - Journal : « Reprendre ici » à jour, puis versement (rien de neuf dans `docs/systeme/` d'ordinaire : le
-  bloc est décrit une fois pour toutes ; un piège neuf va dans ce skill).
-- Ce que la démarche a appris qui vaudra pour le chapitre suivant : l'ajouter ici, dans les règles ou
-  les pièges.
+  bloc est décrit une fois pour toutes ; un piège neuf suit la règle ci-dessous).
+- Ce que la démarche a appris qui vaudra pour le chapitre suivant : le fondre dans la règle ou le
+  piège du même sujet (chercher d'abord) ; une ligne neuve seulement si aucun ne le couvre, sans récit.
 - Journal d'année : cocher le chapitre (nombre de séries, fichier), remplir sa ligne « Préparations à revoir ».
 - **Préparations des autres années** (David, 2026-12-13) : relire le tableau « Préparations à revoir » des
   journaux d'année des niveaux **suivants** (2de → 1re spé, Tle ; 1re spé → Tle spé, Tle comp. ; collège → 2de).

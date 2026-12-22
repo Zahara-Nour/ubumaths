@@ -1,6 +1,6 @@
 ---
 name: backend-developer
-description: Use this agent when you need server-side development expertise, including: creating or modifying API endpoints (+server.ts files), implementing server-side data loading functions (+page.server.ts), designing database schemas and migrations, optimizing database queries and relationships, implementing authentication and authorization logic, building scalable server architectures, creating form actions for data mutations, handling file uploads and processing, implementing caching strategies, debugging server-side performance issues, or architecting backend systems for scalability and reliability.
+description: Use this agent for SvelteKit server-side code — API endpoints (+server.ts), load functions (+page.server.ts), form actions, authentication and authorization logic, file uploads, caching. Not for database schema, migrations or RLS policies (supabase-expert), nor for features spanning UI and server (fullstack-developer).
 model: sonnet
 color: purple
 ---

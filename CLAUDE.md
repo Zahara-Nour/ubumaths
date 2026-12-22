@@ -125,7 +125,7 @@ Un refus RLS rend **zéro ligne, sans erreur** (`if (error) throw` ne le voit pa
 
 - **Pas d'agent** : bug ciblé 1-2 fichiers connus · modif < 20 lignes · recherche Read/Grep · < 5 min.
 - **Agent** : > 3 étapes ET code important ET plusieurs fichiers ET expertise ; briefs plafonnés.
-- **Modèle = celui du frontmatter de l'agent, ne pas le surcharger.** `Explore`, `general-purpose`, `fork`, `agent()` héritent d'Opus → passer `model` : **haiku** chercher / tests / CI ; **sonnet** coder, relire ; **opus** mathAST, géométrie, pédagogie, RLS, débogage résistant. **Workflow** : gros chantier seulement, jamais pour 1-2 fichiers.
+- **Modèle = celui du frontmatter de l'agent, ne pas le surcharger**, sauf la revue en `opus` (§ Planning, point 4). `Explore`, `general-purpose`, `fork`, `agent()` héritent d'Opus → passer `model` : **haiku** chercher / tests / CI ; **sonnet** coder, relire ; **opus** mathAST, géométrie, pédagogie, RLS, débogage résistant. **Workflow** : gros chantier seulement, jamais pour 1-2 fichiers.
 - Un agent peut lancer `check:incremental` et des tests ciblés ; ⛔ `pnpm check`/`build`/`lint` complets réservés à la session principale.
 
 ## Planning (plans multi-phases)

@@ -31,7 +31,7 @@ s=<sujet>; for d in "$PWD" $(git worktree list --porcelain | sed -n 's/^worktree
 ## 2. Lire le bloc, et seulement lui
 
 ```bash
-# f = l'exemplaire choisi à l'étape 1 (worktree d'abord)
+# f = l'exemplaire choisi à l'étape 1 (le plus récent)
 sed -n '1,/^---$/p' "$f" | head -8                        # en-tête (status:)
 awk '/^## Reprendre ici/{on=1;print;next} on&&/^## /{exit} on' "$f"
 ```

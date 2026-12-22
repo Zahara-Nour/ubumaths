@@ -5,7 +5,7 @@ description: Trier les rouges nouveaux de la tâche de nuit (tests à l'écran, 
 
 # Trier la nuit
 
-But : les rouges **nouveaux** d'une nuit (`pnpm nuit`) triés avant que David se lève (décision du 2026-12-06). La tâche de nuit ouvre cette session en fin de nuit s'il y a au moins un test rouge ou une preuve cassée nouveaux, quel qu'en soit le nombre (seuil de 15 retiré le 2026-12-10). Doc : [tache-de-nuit.md](../../../docs/pratiques/tache-de-nuit.md) § « Tri du matin ».
+But : les rouges **nouveaux** d'une nuit (`pnpm nuit`) triés avant que David se lève (décision du 2026-12-06). La tâche de nuit ouvre cette session en fin de nuit s'il y a au moins un test rouge ou une preuve cassée nouveaux, quel qu'en soit le nombre. Doc : [tache-de-nuit.md](../../../docs/pratiques/tache-de-nuit.md) § « Tri du matin ».
 
 Argument : `/trier-nuit <AAAA-MM-JJ>` (la tâche de nuit le donne) ou `/trier-nuit` (la dernière nuit).
 

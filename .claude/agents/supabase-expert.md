@@ -30,7 +30,7 @@ Pas pour : implémenter un endpoint une fois le schéma fixé (`backend-develope
 - `SECURITY DEFINER` : garde d'appelant + `search_path` ; passe le garde-fou `pnpm test:definer-guard`. Jamais validée avec `auth.uid()` NULL.
 - `anon` n'a aucun droit par défaut : GRANT + policy explicites ; `REVOKE FROM anon` seul ne suffit pas (EXECUTE vient de PUBLIC).
 - Avant un `DROP` : grep des **usages** (`src`, chaînes PostgREST, schémas Zod) collé dans le message, puis réconciliation des données — sinon on ne supprime pas.
-- Horodatage de migration : vérifier qu'aucun autre worktree n'a pris le même.
+- Horodatage de migration : `pnpm migration:horodatage`, jamais choisi à la main ; avant le merge, `pnpm check:migrations --pr <n>`.
 
 ## Commandes
 
