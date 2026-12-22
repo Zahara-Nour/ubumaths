@@ -7,7 +7,8 @@
 # la suite entière tourne ici, toutes les 2 heures, pour attraper ce que le ciblage laisse passer.
 # Elle ne tourne que si du code a changé depuis le dernier commit dont la suite entière est
 # connue, c'est-à-dire le plus récent des deux :
-#  - le commit du dernier verdict (vert ou rouge) de ce workflow, donné en argument ;
+#  - le commit du dernier passage VERT de ce workflow, donné en argument (un rouge ne sert
+#    pas de référence : il peut venir d'une panne avant les tests, et il est rejoué) ;
 #  - le dernier commit de version `chore(release): …`, dont la CI complète tourne dans quality.yml.
 # Les commits de doc, nombreux sur main (journaux de chantier), ne comptent pas : même
 # définition de la doc que le filtre `paths` de quality.yml.
@@ -36,7 +37,8 @@ if connu "$version"; then
 fi
 [ -n "$base" ] || oui "aucun commit de référence dans l'historique"
 
-fichiers="$(git diff --name-only "$base" HEAD 2>/dev/null)" || oui "diff illisible depuis $base"
+# `--no-renames` : un fichier de code déplacé vers docs/ compte à son ancien chemin.
+fichiers="$(git diff --name-only --no-renames "$base" HEAD 2>/dev/null)" || oui "diff illisible depuis $base"
 
 while IFS= read -r f; do
 	[ -n "$f" ] || continue

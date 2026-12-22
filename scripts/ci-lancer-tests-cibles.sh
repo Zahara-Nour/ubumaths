@@ -7,7 +7,8 @@
 #  - aucun : rien à lancer, le job est vert et le dit ;
 #  - 200 au plus : le shard 1 les lance tous, les autres s'arrêtent ;
 #  - plus de 200, ou le script en échec : suite entière, chaque shard prend sa part.
-# Jamais « aucun test » par accident : dans le doute, suite entière.
+# La liste finit toujours par une ligne `FIN` : sans elle (script coupé avant d'avoir écrit),
+# suite entière. Jamais « aucun test » par accident : dans le doute, suite entière.
 set -uo pipefail
 
 projet="$1"
@@ -21,9 +22,13 @@ suite_entiere() {
 }
 
 pnpm exec tsx scripts/ci-tests-lies.ts "$projet" --sortie "$liste" || suite_entiere "Tests liés introuvables"
-[ "$(head -1 "$liste")" != "TOUT" ] || suite_entiere "Plus de 200 tests liés aux fichiers changés"
+[ "$(tail -1 "$liste")" = "FIN" ] || suite_entiere "Liste des tests liés incomplète"
+[ "$(head -1 "$liste")" != "TOUT" ] || suite_entiere "Plus de 200 tests liés, ou fichier chargé par tous les tests"
 
-lies="$(grep -c . "$liste")"
+tests="$(mktemp)"
+grep -v -x 'FIN' "$liste" | grep . >"$tests" || true
+liste="$tests"
+lies="$(grep -c . "$liste" || true)"
 if [ "$lies" -eq 0 ]; then
 	echo "::notice title=Tests $projet::Aucun test $projet lié aux fichiers changés : rien à lancer."
 	exit 0

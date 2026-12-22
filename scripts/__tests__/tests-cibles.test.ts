@@ -9,7 +9,8 @@ import {
 	SEUIL_SUITE_ENTIERE,
 	choisirPortee,
 	fichiersDeCode,
-	nomsCherchables
+	nomsCherchables,
+	touchentLeSocle
 } from '../lib/tests-cibles';
 
 describe('fichiersDeCode', () => {
@@ -43,23 +44,42 @@ describe('nomsCherchables', () => {
 		).toEqual(['release.ts', 'Carte.svelte']);
 	});
 
-	it('écarte les noms trop communs pour désigner un fichier', () => {
+	it('nom trop commun : cherché avec son dossier', () => {
+		expect(
+			nomsCherchables(['src/lib/atelier/index.ts', 'src/lib/y/types.ts', 'src/lib/y/utils.ts'])
+		).toEqual(['atelier/index.ts', 'y/types.ts', 'y/utils.ts']);
+	});
+
+	it('fichier de route : cherché par son nom seul (des tests le lisent par chemin relatif)', () => {
 		expect(
 			nomsCherchables([
-				'src/lib/x/index.ts',
+				'src/routes/+layout.svelte',
 				'src/routes/a/+page.svelte',
-				'src/routes/a/+page.server.ts',
-				'src/routes/api/b/+server.ts',
-				'src/lib/y/types.ts',
-				'src/lib/y/utils.ts'
+				'src/routes/b/+page.svelte',
+				'src/routes/api/b/+server.ts'
 			])
-		).toEqual([]);
+		).toEqual(['+layout.svelte', '+page.svelte', '+server.ts']);
 	});
 
 	it('écarte les fichiers de test eux-mêmes (vitest les prend déjà)', () => {
 		expect(nomsCherchables(['src/lib/__tests__/a.test.ts', 'src/lib/B.svelte.test.ts'])).toEqual(
 			[]
 		);
+	});
+});
+
+describe('touchentLeSocle', () => {
+	it('rend le premier fichier changé que tous les tests chargent, sinon rien', () => {
+		const socle = [
+			'vitest-setup-server.ts',
+			'src/lib/zod-locale.ts',
+			'scripts/lib/shards-equilibres.ts'
+		];
+		expect(touchentLeSocle(['src/lib/a.ts', 'src/lib/zod-locale.ts'], socle)).toBe(
+			'src/lib/zod-locale.ts'
+		);
+		expect(touchentLeSocle(['src/lib/a.ts'], socle)).toBeUndefined();
+		expect(touchentLeSocle([], socle)).toBeUndefined();
 	});
 });
 

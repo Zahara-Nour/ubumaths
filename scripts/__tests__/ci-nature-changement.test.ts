@@ -171,7 +171,8 @@ describe('ci-nature-changement', () => {
 			pr('src/lib/utils/a.ts', f);
 			expect(cible(), f).toBe('cible=false');
 		}
-	});
+		// 15 dépôts jetables à la suite : au-delà des 5 s par défaut sur un runner chargé.
+	}, 60_000);
 
 	it('PR de contenu : pas de ciblage (la portée « contenu » s’applique)', () => {
 		pr('scripts/questions/lot/01.json', 'docs/a.md');

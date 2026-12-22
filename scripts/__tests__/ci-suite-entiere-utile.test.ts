@@ -121,6 +121,15 @@ describe('ci-suite-entiere-utile', () => {
 		expect(utile()).toBe('utile=true');
 	});
 
+	it('un fichier de code déplacé vers docs/ : utile (il a disparu de src/)', () => {
+		commit('src/lib/a.ts');
+		const verdict = git('rev-parse', 'HEAD');
+		mkdirSync(join(racine, 'docs'), { recursive: true });
+		git('mv', 'src/lib/a.ts', 'docs/a.ts');
+		git('commit', '-q', '-m', 'refactor: déplacé');
+		expect(utile(verdict)).toBe('utile=true');
+	});
+
 	it('dans le doute (aucune référence, commit inconnu) : utile', () => {
 		expect(utile()).toBe('utile=true');
 		expect(utile('0123456789abcdef0123456789abcdef01234567')).toBe('utile=true');

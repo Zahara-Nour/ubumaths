@@ -52,7 +52,7 @@ afterEach(() => {
 
 describe('ci-lancer-tests-cibles', () => {
 	it('shard 1 : lance les tests liés, et eux seuls, sans --shard', () => {
-		const r = lancer('src/a.test.ts\nscripts/__tests__/b.test.ts\n', 1);
+		const r = lancer('src/a.test.ts\nscripts/__tests__/b.test.ts\nFIN\n', 1);
 		expect(r.code).toBe(0);
 		expect(r.sortie).toContain(
 			'LANCE : exec vitest run --project server src/a.test.ts scripts/__tests__/b.test.ts\n'
@@ -61,7 +61,7 @@ describe('ci-lancer-tests-cibles', () => {
 	});
 
 	it('autres shards : rien à lancer', () => {
-		const r = lancer('src/a.test.ts\n', 3);
+		const r = lancer('src/a.test.ts\nFIN\n', 3);
 		expect(r.code).toBe(0);
 		expect(r.sortie).not.toContain('LANCE');
 		expect(r.sortie).toContain('Le shard 1 lance');
@@ -69,7 +69,7 @@ describe('ci-lancer-tests-cibles', () => {
 
 	it('aucun test lié : vert sans rien lancer, sur tous les shards, et le dit', () => {
 		for (const shard of [1, 2]) {
-			const r = lancer('', shard, 'client', 2);
+			const r = lancer('FIN\n', shard, 'client', 2);
 			expect(r.code).toBe(0);
 			expect(r.sortie).not.toContain('LANCE');
 			expect(r.sortie).toContain('Aucun test client lié');
@@ -78,7 +78,7 @@ describe('ci-lancer-tests-cibles', () => {
 
 	it('TOUT : chaque shard lance sa part de la suite entière', () => {
 		for (const shard of [1, 4]) {
-			const r = lancer('TOUT\n', shard);
+			const r = lancer('TOUT\nFIN\n', shard);
 			expect(r.code).toBe(0);
 			expect(r.sortie).toContain(`LANCE : exec vitest run --project server --shard=${shard}/4\n`);
 		}
@@ -90,9 +90,17 @@ describe('ci-lancer-tests-cibles', () => {
 		expect(r.sortie).toContain('LANCE : exec vitest run --project client --shard=2/2\n');
 	});
 
+	it('liste sans ligne FIN (script coupé, fichier vide) : suite entière', () => {
+		for (const liste of ['', 'src/a.test.ts\n']) {
+			const r = lancer(liste, 1);
+			expect(r.code).toBe(0);
+			expect(r.sortie).toContain('LANCE : exec vitest run --project server --shard=1/4\n');
+		}
+	});
+
 	it('le code de sortie de vitest est celui du job', () => {
 		writeFileSync(join(dossier, 'pnpm'), FAUX_PNPM + 'exit 7\n');
-		expect(lancer('src/a.test.ts\n', 1).code).toBe(7);
-		expect(lancer('TOUT\n', 2).code).toBe(7);
+		expect(lancer('src/a.test.ts\nFIN\n', 1).code).toBe(7);
+		expect(lancer('TOUT\nFIN\n', 2).code).toBe(7);
 	});
 });

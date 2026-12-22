@@ -10,7 +10,8 @@ name: Suite entière de main
 # pendant `pnpm deploy:prod`, dont le commit de version garde sa CI complète.
 #
 # Ne tourne que si du code a changé depuis le dernier commit dont la suite entière est
-# connue (scripts/ci-suite-entiere-utile.sh) : au plus 12 passages par jour.
+# verte (scripts/ci-suite-entiere-utile.sh) : au plus 12 passages par jour. Un rouge est
+# donc rejoué toutes les 2 heures tant qu'il n'est pas corrigé.
 #
 # ⚠️ Workflow À PART, et noms de jobs à lui : `pnpm deploy:prod` lit le dernier run de
 # quality.yml et le check « CI Summary » du commit de version. Un run planifié dans
@@ -61,13 +62,14 @@ jobs:
             echo "utile=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          # Le dernier passage qui a rendu un verdict (vert ou rouge), hors celui-ci. Un
-          # passage vert sans tests (aucun code changé) compte aussi : son commit a le
-          # même code que celui qu'il a pris pour référence.
+          # Le dernier passage VERT, hors celui-ci. Un passage vert sans tests (aucun code
+          # changé) compte : son commit a le même code que celui qu'il a pris pour
+          # référence. Un rouge ne compte pas (panne d'installation, de réseau… : les tests
+          # n'ont peut-être pas tourné) : il est rejoué toutes les 2 heures jusqu'au vert.
           verdict="$(gh run list --repo "${{ github.repository }}" --workflow suite-entiere-main.yml \
             --branch main --limit 30 --json databaseId,headSha,conclusion \
-            --jq '[.[] | select(.databaseId != ${{ github.run_id }}) | select(.conclusion == "success" or .conclusion == "failure")] | .[0].headSha // ""' || true)"
-          echo "Commit du dernier verdict : ${verdict:-aucun}"
+            --jq '[.[] | select(.databaseId != ${{ github.run_id }}) | select(.conclusion == "success")] | .[0].headSha // ""' || true)"
+          echo "Commit du dernier passage vert : ${verdict:-aucun}"
           bash scripts/ci-suite-entiere-utile.sh "$verdict" >> "$GITHUB_OUTPUT" || echo "utile=true" >> "$GITHUB_OUTPUT"
 
   serveur:

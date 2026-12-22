@@ -37,7 +37,8 @@ non() {
 
 [ "${GITHUB_EVENT_NAME:-}" = "pull_request" ] || non "pas une PR"
 git rev-parse -q --verify HEAD^2 >/dev/null || non "pas un commit de merge"
-fichiers="$(git diff --name-only HEAD^1 HEAD 2>/dev/null)" || non "diff illisible"
+# `--no-renames` : un fichier déplacé compte à son ancien chemin comme au nouveau.
+fichiers="$(git diff --name-only --no-renames HEAD^1 HEAD 2>/dev/null)" || non "diff illisible"
 [ -n "$fichiers" ] || non "aucun fichier changé"
 
 contenu=true

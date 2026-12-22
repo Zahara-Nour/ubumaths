@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22, après les décisions de David (PR 3 en cours)._
+_Mis à jour le 2026-12-22, à l'ouverture de la PR 3._
 
-- **État** : PR 1 (#4446) et PR 2 (#4452) mergées : CodeQL une fois par nuit, shards de tests équilibrés, corpus de la liste blanche découpé en 4 fichiers. PR 3 (tests ciblés sur les PR) ouverte en chantier, phase 0 écrite (§ PR 3).
-- **Prochaine action** : PR 3 : mesurer les tests client liés, faire valider les comportements de la phase 0 par David, puis tests d'abord. Le 2026-12-23, vérifier que le CodeQL de 03:47 UTC a abouti (`gh run list --workflow codeql.yml`).
-- **En attente de David** : validation des comportements de la phase 0 de la PR 3 (il a répondu « B » à la question de la suite entière, pas encore aux comportements).
-- **Pièges en cours** : un shard ne finit jamais avant son fichier de test le plus long (un fichier = un processus) ; la durée d'un même fichier varie du simple au double selon le runner, une seule CI ne prouve rien ; `vitest list` ignore `--shard` (voir un découpage : `vitest run --shard=i/n <dossier> -t zzz --reporter=json`) ; `FICHIERS_LOURDS` est relevée à la main dans les logs de la CI ; `main` ne lance déjà que typecheck et build depuis le 2026-11-01 (ne pas y remettre la suite entière à chaque merge).
+- **État** : PR 1 (#4446) et PR 2 (#4452) mergées. PR 3 (tests ciblés sur les PR de code + suite entière sur `main` toutes les 2 heures) codée, revue, PR à ouvrir puis à merger au vert (§ PR 3).
+- **Prochaine action** : après le merge de la PR 3 : (1) `gh workflow run suite-entiere-main.yml` et vérifier le passage (le `cron` ne se voit que depuis `main`) ; (2) regarder la CI de la première PR de code suivante : jobs de tests en portée « cible » ; (3) le 2026-12-23, vérifier le CodeQL de 03:47 UTC (`gh run list --workflow codeql.yml`) ; (4) retirer le worktree si `pr:merger` ne l'a pas fait. Ensuite : essai de « Vercel pendant la CI de la version » (décision 2).
+- **En attente de David** : rien.
+- **Pièges en cours** : cette PR touche `.github/`, sa CI est en suite entière, le chemin ciblé n'est donc pas encore vu en CI ; vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 (ne pas y remettre la suite entière à chaque merge) ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`).
 - **Worktree / branche** : `../ubumaths-wt-runners-satures`, branche `ci/tests-cibles`.
 
 ## La demande (David, 2026-12-22)
@@ -151,3 +151,13 @@ Par l'API de vitest (`createVitest` avec `related`, puis `getRelevantTestSpecifi
 - Écart avec la phase 0 : les shards 2 à 4 ne s'arrêtent pas « tout de suite » mais après l'installation (~1 min 30), parce que le nombre de tests liés ne se connaît qu'avec vitest installé.
 - Vérifié en local sur de vraies PR : #4443 serveur 9 tests, #4440 client 112, #4433 serveur TOUT, #4441 aucun. Cette PR touche `.github/` : sa propre CI tourne en suite entière, le chemin ciblé se verra sur la première PR de code suivante.
 - Non vérifiable avant le merge : le `cron` (GitHub ne lance un workflow planifié que depuis `main`). À lancer à la main après le merge (`gh workflow run suite-entiere-main.yml`).
+
+### Revue de la PR 3 (`code-reviewer`, 2026-12-22) : 5 défauts, tous corrigés avant l'ouverture
+
+1. **Bloquant** : les fichiers de route (`+layout.svelte`…) étaient exclus de la recherche par nom, alors que 125 tests en lisent (`accueil-pied-de-page.test.ts` lit `src/routes/+layout.svelte`). Corrigé : nom seul pour tous, `dossier/nom` pour `index.*`, `types.*`…
+2. Fichier supprimé ou renommé jamais cherché : `--no-renames` dans les trois scripts, noms cherchés sur tous les fichiers de code changés, supprimés compris.
+3. Fichier chargé par tous les tests (`src/lib/zod-locale.ts`, importé par `vitest-setup-server.ts` ; modules importés par `vite.config.ts`) relié à aucun test : suite entière (« socle », même parcours que `getTestDependencies` de vitest).
+4. `suite-entiere-main.yml` prenait un rouge pour référence : seuls les passages verts comptent, un rouge est rejoué toutes les 2 heures.
+5. Liste vide indistinguable d'un script coupé : ligne `FIN` obligatoire, sinon suite entière.
+
+Piège trouvé en corrigeant : en mode navigateur, vitest nomme le projet `client (chromium)`, pas `client`.
