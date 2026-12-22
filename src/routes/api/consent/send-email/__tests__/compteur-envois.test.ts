@@ -53,6 +53,8 @@ interface Existing {
 	email_count: number;
 	/** Statut de la demande ; `pending` par défaut. */
 	status?: 'pending' | 'granted' | 'expired';
+	/** Adresse de la demande ; celle du renvoi par défaut. */
+	parent_email?: string;
 }
 
 /**
@@ -99,7 +101,7 @@ function fakeSupabase(existing: Existing | null, updateRows: unknown[] = [{ id: 
 							status: existing.status ?? 'pending',
 							consent_token_hash: OLD_HASH,
 							expires_at: future,
-							parent_email: PARENT_EMAIL
+							parent_email: existing.parent_email ?? PARENT_EMAIL
 						},
 						error: null
 					}
@@ -199,6 +201,35 @@ describe('api/consent/send-email : compteur d’envois', () => {
 		// Le compteur s'écrit sur la demande dont le lien part, et seulement s'il n'a pas bougé.
 		expect(reservation?.filters).toContainEqual(['id', CONSENT_ID]);
 		expect(reservation?.filters).toContainEqual(['email_count', 2]);
+		// Accordée ou fermée entre-temps : rien ne part.
+		expect(reservation?.filters).toContainEqual(['status', 'pending']);
+	});
+
+	it('toute écriture passe par le client service, date d’envoi comprise (T54, T55)', async () => {
+		sendConsentEmail.mockResolvedValue({ success: true, messageId: 'm1' });
+		const { client, writes } = fakeSupabase({ email_count: 2 });
+
+		expect((await call(client)).status).toBe(200);
+		// Le client service ignore la RLS : sans ce filtre, toutes les demandes seraient datées.
+		const dated = writes.find((w) => 'last_email_sent_at' in w.payload);
+		expect(dated?.filters).toContainEqual(['id', CONSENT_ID]);
+		expect(writes.filter((w) => w.via !== 'service')).toEqual([]);
+	});
+
+	it('autre adresse : l’ancienne demande est fermée par le client service', async () => {
+		sendConsentEmail.mockResolvedValue({ success: true, messageId: 'm1' });
+		const { client, writes } = fakeSupabase({
+			email_count: 2,
+			parent_email: 'ancienne' + '@example.com'
+		});
+
+		expect((await call(client)).status).toBe(200);
+		expect(writes[0]).toMatchObject({ via: 'service', payload: { status: 'expired' } });
+		expect(writes[0]?.filters).toEqual([
+			['id', CONSENT_ID],
+			['status', 'pending']
+		]);
+		expect(writes.filter((w) => w.via !== 'service')).toEqual([]);
 	});
 
 	it('renvoi : lien neuf, seule son empreinte est écrite, jamais le code', async () => {

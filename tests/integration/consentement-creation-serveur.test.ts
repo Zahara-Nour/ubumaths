@@ -10,11 +10,14 @@
  * Ce que le fichier prouve, avec la vraie action et la vraie base de test :
  *   1. sans demande, l'action du prof crée une demande en attente à l'adresse donnée ;
  *   2. demande en attente à une autre adresse : l'ancienne est fermée, une nouvelle est créée ;
- *   3. le prof, par son propre client, ne crée toujours rien (42501).
+ *   3. le prof, par son propre client, ne crée toujours rien (42501) ;
+ *   4. élève hors classe (T55) : l'adresse se change aussi, demande en attente ou expirée ;
+ *      une demande accordée reste intacte ;
+ *   5. la page liste l'élève hors classe dans « Non assignés », et lui seul.
  *
  * @vitest-environment node
  */
-import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
+import { describe, it, expect, beforeAll, beforeEach, afterAll, vi } from 'vitest';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import {
 	createServiceRoleClient,
@@ -39,7 +42,7 @@ vi.mock('#lib/server/middleware/auth.ts', () => ({
 	requireRoles: vi.fn()
 }));
 
-const { actions } =
+const { actions, load } =
 	await import('../../src/routes/(protected)/dashboard/teacher/consent/+page.server');
 
 // ============================================================================
@@ -87,9 +90,9 @@ describe('accord des parents : demande créée par le serveur seul (T53)', () =>
 	let studentId: string;
 	let prof: SupabaseClient<Database>;
 
-	async function changerAdresse(parentEmail: string) {
+	async function changerAdresse(parentEmail: string, eleveId = studentId) {
 		const form = new FormData();
-		form.set('studentId', studentId);
+		form.set('studentId', eleveId);
 		form.set('parentEmail', parentEmail);
 		return actions.updateParentEmail({
 			request: new Request('http://localhost/dashboard/teacher/consent', {
@@ -142,5 +145,84 @@ describe('accord des parents : demande créée par le serveur seul (T53)', () =>
 		});
 		expect(error?.code).toBe('42501');
 		expect(await demandes(studentId)).toHaveLength(2);
+	});
+
+	// La policy UPDATE du prof exige une ligne class_members : par son client, zéro ligne,
+	// donc 409 (T55). Le serveur écrit par le client service.
+	describe('élève hors classe (T55)', () => {
+		let horsClasseId: string;
+
+		beforeAll(async () => {
+			horsClasseId = (await TestData.profile().withRole('student').create()).id;
+			const { count } = await service
+				.from('class_members')
+				.select('*', { count: 'exact', head: true })
+				.eq('student_id', horsClasseId);
+			expect(count, 'l’élève doit être hors classe').toBe(0);
+		});
+
+		beforeEach(async () => {
+			await service.from('parental_consents').delete().eq('student_id', horsClasseId);
+		});
+
+		afterAll(async () => {
+			await service.from('parental_consents').delete().eq('student_id', horsClasseId);
+		});
+
+		async function poser(status: 'pending' | 'granted' | 'expired') {
+			const { error } = await service.from('parental_consents').insert({
+				student_id: horsClasseId,
+				parent_email: 'd.zz-serveur@example.com',
+				status,
+				consent_given_at: status === 'granted' ? new Date().toISOString() : null,
+				consent_token_hash: newConsentLink().hash
+			});
+			expect(error, 'la demande n’a pas pu être posée').toBeNull();
+		}
+
+		it('la page le montre dans « Non assignés », l’élève en classe dans sa classe', async () => {
+			await poser('pending');
+			const page = (await load({ locals: { supabase: prof } } as never)) as {
+				classes: { name: string; students: { id: string; parent_email: string | null }[] }[];
+			};
+			// « Non assignés » peut aussi contenir un compte fixe de la base de test.
+			const groupesDe = (id: string) =>
+				page.classes.filter((c) => c.students.some((s) => s.id === id)).map((c) => c.name);
+			expect(groupesDe(studentId)).toEqual(['3e consentement serveur ZZ']);
+			expect(groupesDe(horsClasseId)).toEqual(['Non assignés']);
+			const horsClasse = page.classes.at(-1)?.students.find((s) => s.id === horsClasseId);
+			expect(horsClasse?.parent_email).toBe('d.zz-serveur@example.com');
+		});
+
+		it('demande en attente : fermée, une nouvelle est créée', async () => {
+			await poser('pending');
+			expect(await changerAdresse('e.zz-serveur@example.com', horsClasseId)).toEqual({
+				success: true
+			});
+			expect(await demandes(horsClasseId)).toMatchObject([
+				{ status: 'expired', parent_email: 'd.zz-serveur@example.com' },
+				{ status: 'pending', parent_email: 'e.zz-serveur@example.com' }
+			]);
+		});
+
+		it('demande expirée : adresse mise à jour', async () => {
+			await poser('expired');
+			expect(await changerAdresse('e.zz-serveur@example.com', horsClasseId)).toEqual({
+				success: true
+			});
+			expect(await demandes(horsClasseId)).toMatchObject([
+				{ status: 'expired', parent_email: 'e.zz-serveur@example.com' }
+			]);
+		});
+
+		it('demande accordée : 409, adresse intacte', async () => {
+			await poser('granted');
+			expect(await changerAdresse('e.zz-serveur@example.com', horsClasseId)).toMatchObject({
+				status: 409
+			});
+			expect(await demandes(horsClasseId)).toMatchObject([
+				{ status: 'granted', parent_email: 'd.zz-serveur@example.com' }
+			]);
+		});
 	});
 });

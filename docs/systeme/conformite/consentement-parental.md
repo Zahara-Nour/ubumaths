@@ -72,6 +72,14 @@ verifie: 2026-12-08
 > refuse toute nouvelle demande (409), comme `updateParentEmail`. Preuve :
 > `tests/integration/consentement-creation-serveur.test.ts`,
 > `src/routes/api/consent/send-email/__tests__/compteur-envois.test.ts`.
+>
+> **Demande modifiée par le serveur** (T55, 2026-12-22) : fermeture, changement d'adresse,
+> compteur et date d'envoi s'écrivent par le client service, après la même vérification d'accès.
+> La page du prof liste les élèves hors classe dans la rubrique « Non assignés »
+> (`getUnassignedStudents`), et l'adresse de leur parent s'y corrige, ce que la policy UPDATE (liée
+> à `class_members`) refusait. Un accord sur n'importe quelle demande de l'élève, pas seulement la
+> dernière, bloque le changement d'adresse (409). Un envoi ne part que sur une demande encore en
+> attente. La base accepte encore une modification directe par le prof ou l'admin (T54).
 
 > **Domaine fictif (2026-10-21)** : `sendEmail` (`src/lib/server/email/brevo.ts`) refuse toute
 > adresse `@eleves.chiph.re` (compte d'un enfant inscrit par son parent, voir
@@ -254,7 +262,7 @@ _Vérifié le 2026-12-08._
      `pending_students`
 
 RLS actuelle de `parental_consents` (baseline, puis `20260620090000`) : le professeur lit et
-modifie les demandes de ses élèves ; l'admin a tous les droits. La création par l'API est refusée
+modifie les demandes de ses élèves (droit que l'appli n'utilise plus, T54) ; l'admin a tous les droits. La création par l'API est refusée
 à tous par la garde Q76 (T53) : seul le serveur crée une demande (client service).
 
 ### Database Schema
