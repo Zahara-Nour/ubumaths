@@ -171,6 +171,26 @@ beforeAll(async () => {
 	teacher = (await createAuthenticatedClient(teacherProfile.email)) as unknown as Client;
 	student = (await createAuthenticatedClient(studentProfile.email)) as unknown as Client;
 	classId = ((await TestData.class().create()) as { id: string }).id;
+	// Un ancien membre ne relit ses fiches que si la classe a une année scolaire (B5)
+	const day = (offset: number) =>
+		new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
+	const schoolId = await insert('schools', {
+		name: `École corrections ${Date.now()}`,
+		city: 'Testville',
+		country: 'France'
+	});
+	const yearId = await insert('school_years', {
+		school_id: schoolId,
+		name: 'Année corrections',
+		start_date: day(-30),
+		end_date: day(300),
+		is_active: true
+	});
+	const { error: yearError } = await service
+		.from('classes')
+		.update({ school_year_id: yearId })
+		.eq('id', classId);
+	if (yearError) throw new Error(yearError.message);
 	await insert('class_members', { class_id: classId, student_id: studentId });
 
 	worksheetOnly = await exercise();
