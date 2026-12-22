@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : 29 brouillons créés en prod, PR du lot et du rangement ouverte._
+_Mis à jour le 2026-12-22 : lot mergé (#4461), 29 brouillons rangés en prod, relecture à faire._
 
-- **État** : 29 brouillons en prod (ids dans les fichiers) ; une seule PR (lot, erreurs, ids, migration de rangement)
-  · **Prochaine action** : une fois mergée, `db:migrate` par David, vérifier le rangement en prod, relecture
-  (`/dev/modeles?noeud=5&statut=draft`), publication, puis fichier des séries (worktree `series-5e-volumes-fichier`) ·
-  **En attente de David** : `update-published-questions --lot volumes-erreurs-5 --publier` (depuis le dépôt principal
-  une fois la PR mergée), puis `db:migrate` · **Pièges** : `pr:merger` retire le worktree · **Worktree** :
-  `../ubumaths-wt-series-5e-volumes` jusqu'au merge.
+- **État** : 29 brouillons en prod, rangés (nœud et point vérifiés) ; erreurs prévues des 7 modèles publiés écrites
+  et relues en prod · **Prochaine action** : après publication, fichier des séries (worktree
+  `series-5e-volumes-fichier`), simulation, essai local, écriture en prod, PR, clôture · **En attente de David** :
+  relecture (`/dev/modeles?noeud=5&statut=draft`), puis
+  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/5e-series-volumes --publier` depuis le dépôt
+  principal · **Pièges** : `b79d4cb7` et `355bd41a` ont le même titre (essai local) · **Worktree** : aucun.
 
 ---
 
