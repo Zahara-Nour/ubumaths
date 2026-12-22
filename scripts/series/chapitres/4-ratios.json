@@ -6,8 +6,10 @@
 	"grade": "4",
 	"niveauxAcceptes": ["5"],
 	"niveauxPreparation": ["5", "6"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "75e18d6a-1f88-4fb2-b564-062713b1bb98",
 			"title": "4e · Grandeurs quotients · Cours",
 			"series_type": "course",
 			"notion": "Vitesse",
@@ -31,6 +33,7 @@
 			]
 		},
 		{
+			"id": "06d5c0ae-6c20-4733-aef0-96facd186d8c",
 			"title": "4e · Grandeurs quotients · Méthodes",
 			"series_type": "methods",
 			"notion": "Vitesse",
@@ -54,6 +57,7 @@
 			]
 		},
 		{
+			"id": "67b2fe34-9d12-4378-a51f-3708b76b953a",
 			"title": "4e · Grandeurs quotients · Applications",
 			"series_type": "applications",
 			"notion": "Vitesse",
@@ -98,6 +102,7 @@
 			]
 		},
 		{
+			"id": "d19fdc15-3af6-4ae5-979f-e0631025e64c",
 			"title": "4e · Grandeurs quotients · Problèmes",
 			"series_type": "problems",
 			"notion": "Vitesse",
@@ -122,6 +127,7 @@
 			]
 		},
 		{
+			"id": "e66e8904-d93f-46f9-b745-a53275259d64",
 			"title": "4e · Grandeurs quotients · Bilan",
 			"series_type": "review",
 			"notion": "Vitesse",
@@ -197,6 +203,7 @@
 			]
 		},
 		{
+			"id": "eeeaed56-625b-4dc9-87b8-c10570230134",
 			"title": "4e · Rapport et ratio · Cours",
 			"series_type": "course",
 			"notion": "ratio",
@@ -220,6 +227,7 @@
 			]
 		},
 		{
+			"id": "ec7f2f38-934f-4d44-a15b-352c36993e72",
 			"title": "4e · Rapport et ratio · Méthodes",
 			"series_type": "methods",
 			"notion": "ratio",
@@ -237,6 +245,7 @@
 			]
 		},
 		{
+			"id": "5ecf10a6-f68a-4bc6-90c8-60d792b5163f",
 			"title": "4e · Rapport et ratio · Applications",
 			"series_type": "applications",
 			"notion": "ratio",
@@ -261,6 +270,7 @@
 			]
 		},
 		{
+			"id": "6737a878-8c27-4f65-ae9d-de898f609aae",
 			"title": "4e · Rapport et ratio · Problèmes",
 			"series_type": "problems",
 			"notion": "ratio",
@@ -278,6 +288,7 @@
 			]
 		},
 		{
+			"id": "f0d8a673-92a6-4b6d-ab5f-935ee6189aa2",
 			"title": "4e · Quatrième proportionnelle · Cours",
 			"series_type": "course",
 			"notion": "Situations de proportionnalité",
@@ -301,6 +312,7 @@
 			]
 		},
 		{
+			"id": "f510b737-5dd5-42d0-bcb4-0ff6ca436dbe",
 			"title": "4e · Quatrième proportionnelle · Méthodes",
 			"series_type": "methods",
 			"notion": "Situations de proportionnalité",
@@ -318,6 +330,7 @@
 			]
 		},
 		{
+			"id": "fb6cd134-94e8-435c-9bb9-13ef7c8ebc95",
 			"title": "4e · Quatrième proportionnelle · Applications",
 			"series_type": "applications",
 			"notion": "Situations de proportionnalité",
@@ -343,6 +356,7 @@
 			]
 		},
 		{
+			"id": "2cf3ef9c-7e40-418c-9b7d-8df683e7d6bb",
 			"title": "4e · Quatrième proportionnelle · Problèmes",
 			"series_type": "problems",
 			"notion": "Situations de proportionnalité",
@@ -360,6 +374,7 @@
 			]
 		},
 		{
+			"id": "b7e0f090-4acf-4047-a976-1cfe767a5029",
 			"title": "4e · Partage proportionnel · Méthodes",
 			"series_type": "methods",
 			"notion": "ratio",
@@ -377,6 +392,7 @@
 			]
 		},
 		{
+			"id": "bec30894-90f0-4bca-8a59-7b773ebeb8cf",
 			"title": "4e · Partage proportionnel · Applications",
 			"series_type": "applications",
 			"notion": "ratio",
@@ -401,6 +417,7 @@
 			]
 		},
 		{
+			"id": "cdeb0e95-0c2d-47f5-aa0f-daa331cd7903",
 			"title": "4e · Partage proportionnel · Problèmes",
 			"series_type": "problems",
 			"notion": "ratio",
@@ -425,6 +442,7 @@
 			]
 		},
 		{
+			"id": "f7486884-47eb-4eda-9ce1-0c7ce53509ad",
 			"title": "4e · Rapports et ratios · Bilan",
 			"series_type": "review",
 			"notion": "Situations de proportionnalité",
@@ -524,6 +542,7 @@
 			]
 		},
 		{
+			"id": "556f4cf4-f12b-4e70-b614-b6469b5cdd92",
 			"title": "4e · Préparation · Coefficient, quotients et « par » en 5e",
 			"section": "Préparation",
 			"items": [
