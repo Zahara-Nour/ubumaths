@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : brouillons créés, PR du rangement #4432 ouverte._
+_Mis à jour le 2026-12-22 : PR du rangement #4432 mergée._
 
-- **État** : 15 brouillons créés en prod par David ; migration de rangement sur la branche, PR #4432 (CI suivie par
-  `pr:merger`) · **Prochaine action** : après le merge, lire `migration list --linked`, puis donner à David
-  `db:migrate` et `update-published-questions --lot equations-erreurs-5 --publier` (depuis le dépôt principal) ;
-  relecture dans `/dev/modeles?noeud=5&statut=draft` · **En attente de David** : rien avant le merge ·
-  **Pièges** : sous-nœud « mettre en équation » archivé (voir l'écart) · **Worktree** :
-  `../ubumaths-wt-series-5e-equations-rangement` (retiré au merge).
+- **État** : lot (#4420) et rangement (#4432) mergés ; seule migration en attente en prod : `20261222113015` (la
+  nôtre) · **Prochaine action** : vérifier en prod le rangement des 15 et les erreurs des 6 publiés, puis relecture
+  dans `/dev/modeles?noeud=5&statut=draft` · **En attente de David** : `pnpm db:migrate` et
+  `pnpm tsx scripts/update-published-questions.ts --lot equations-erreurs-5 --publier`, depuis le dépôt principal ·
+  **Pièges** : sous-nœud « mettre en équation » archivé (voir « Rangement ») · **Worktree** : aucun.
 
 ---
 
@@ -166,3 +165,4 @@ une autre vraie erreur (`b − a` de `60274461` ne peut pas égaler `a + b` ; `c
 - 2026-12-21 : phase 0 validée (« oui ») ; lot écrit, essai local, PR #4420.
 - 2026-12-21 : PR #4420 mergée ; worktree de rangement ouvert, brouillons demandés à David.
 - 2026-12-22 : 15 brouillons créés en prod par David ; rangement (5 modèles sur la notion, sous-nœud archivé), PR #4432.
+- 2026-12-22 : PR #4432 mergée ; `db:migrate` et erreurs des publiés demandés à David.
