@@ -129,7 +129,8 @@ La règle est `ungroupNumbers` (`digit-grouping.ts`), appelée à l'entrée de l
 
 Exceptions (`withoutDigitGroups`, `src/lib/conduite/line.ts`) : les commandes où l'espace sépare
 les arguments (`.binomiale X 10 500`, `.simuler`, `.tirer`…) ou qui lisent des modalités
-(`.filtrer`) ; une définition garde l'écriture tapée (`a = 123 450`), sauf une liste
+(`.filtrer`) ; `.intégrer` et `.taylor` tapées sans leurs mots (`.intégrer x 1 100` va
+de 1 à 100, mais `.intégrer x de 0 à 1 000` lit 1000) ; une définition garde l'écriture tapée (`a = 123 450`), sauf une liste
 (`L = 1 000 ; 2 000`), rangée sans espace. Le champ mathématique ne met en fraction que le dernier
 groupe de `1 000 000/4` : `calcTextOf` remet le nombre entier au numérateur.
 

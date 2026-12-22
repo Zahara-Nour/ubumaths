@@ -84,6 +84,17 @@ describe('V353 — les commandes', () => {
 		expect(answer(typed)).toBe(answer(plain));
 	});
 
+	// Revue : ces commandes se tapent aussi sans mots, un nombre après l'autre
+	it.each([
+		['.intégrer x 1 100', '.intégrer x de 1 à 100'],
+		['.taylor x^2 2 100', '.taylor x^2 ordre 2 en 100'],
+		['.taylor x^2 ordre 2 en 1 000', '.taylor x^2 ordre 2 en 1000'],
+		['.équivalent 1 000 et 1000', '.équivalent 1000 et 1000']
+	])('%s se lit %s', (typed, words) => {
+		expect(answer(words)).not.toMatch(/REFUS|Erreur/);
+		expect(answer(typed)).toBe(answer(words));
+	});
+
 	it('une loi : l’espace sépare les paramètres', () => {
 		expect(answer('.uniforme X 1 600')).toBe('X suit la loi uniforme sur {1, …, 600}');
 	});

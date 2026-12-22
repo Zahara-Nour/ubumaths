@@ -1,17 +1,18 @@
 ---
 title: Lot d'écarts console-saisie-milliers (V353)
 date: 2026-12-22
-status: phase 0, réponses de David attendues
+status: PR ouverte
 ---
 
 # Lot `console-saisie-milliers`
 
 ## Reprendre ici
 
-- **État** : V353 vérifié (toujours vrai), phase 0 écrite, rien de codé.
-- **Prochaine action** : après les réponses, tests rouges dans
-  `src/lib/atelier/__tests__/ecarts-console-saisie-milliers.test.ts`, puis le code.
-- **En attente de David** : questions (a), (b), (c) ci-dessous.
+- **État** : phase 0 validée, code, tests, doc et relecture faits ; PR ouverte, à merger dès que
+  la CI est verte (`pnpm pr:merger`).
+- **Prochaine action** : après le merge, clore le lot (barrer V353 au registre,
+  `ecarts-lots.md`, archiver ce journal).
+- **En attente de David** : rien.
 - **Pièges** : la calculatrice passe par la même conduite (`runInput`) et ôte déjà les espaces
   elle-même (`THOUSANDS`, `THOUSANDS_BEFORE_FRACTION`, `src/lib/calculator/calculs.ts`) ; le lot
   `calculatrice-milliers` (V354) travaille sur ce fichier en même temps. Dans une commande de loi
@@ -47,3 +48,17 @@ Questions à David :
 - (b) Commandes : lire les milliers dans celles qui prennent une expression ou une liste à
   points-virgules, pas dans celles où l'espace sépare les paramètres ? Recommandation : oui.
 - (c) Copie d'une réponse : `123450` ou `123 450` ? Recommandation : garder sans espace.
+
+## Décision (David, 2026-12-22)
+
+Recommandations acceptées : (a) `2 345` → 2345 ; (b) commandes à expression et listes, pas les
+commandes où l'espace sépare les paramètres ; (c) copie sans espace.
+
+## Fait
+
+- `ungroupNumbers` (`digit-grouping.ts`), appelée par `runInput` ; la calculatrice l'utilise aussi.
+- Une définition garde l'écriture tapée ; une liste (`L = 1 000 ; 2 000`), jusque-là inutilisable,
+  se lit. `3 parmi 1 000`, refusé par V185, se calcule.
+- Relecture (`code-reviewer`) : `.intégrer x 1 100` et `.taylor exp(x) 2 100` (sans leurs mots)
+  étaient collés ; corrigé, testé.
+- À l'écran (ordi-chrome) : mode texte et champ mathématique, fraction comprise.

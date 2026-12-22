@@ -2726,6 +2726,16 @@ const SPACED_ARGUMENT_COMMANDS = new Set([
 	'hypergeometric'
 ]);
 
+/**
+ * Les commandes qui se tapent aussi sans mots, un nombre après l'autre
+ * (`.intégrer x 1 100`, `.taylor exp(x) 2 100`) : les
+ * milliers ne s'y lisent qu'avec leurs mots (`.intégrer x de 0 à 1 000`).
+ */
+const WORDS_FOR_GROUPS: ReadonlyMap<string, RegExp> = new Map([
+	['integrate', /\sde\s.*\sà\s/s],
+	['taylor', /\sordre\s/]
+]);
+
 /** Une ligne qui définit : `a = …`, `f(x) = …`, `u_{n+1} = …`. */
 const DEFINITION_LINE = /^\s*\p{L}[\p{L}\d]*(?:_(?:\w|\{[^{}]*\}))?['′]*\s*(?:\([^()]*\))?\s*=/u;
 
@@ -2735,10 +2745,11 @@ const DEFINITION_LINE = /^\s*\p{L}[\p{L}\d]*(?:_(?:\w|\{[^{}]*\}))?['′]*\s*(?:
  * (`L = 1 000 ; 2 000`), que les commandes de données relisent case par case.
  */
 function withoutDigitGroups(session: LineSession, text: string): string {
-	const command = /^\s*\.(\S+)/.exec(text)?.[1];
+	const command = /^\.(\S+)/.exec(resolveCommand(text.trim()))?.[1];
 	if (command !== undefined) {
 		const name = catalogCommandOf(session.engine, command)?.name ?? command;
-		return SPACED_ARGUMENT_COMMANDS.has(name) ? text : ungroupNumbers(text);
+		if (SPACED_ARGUMENT_COMMANDS.has(name)) return text;
+		return WORDS_FOR_GROUPS.get(name)?.test(text) === false ? text : ungroupNumbers(text);
 	}
 	return DEFINITION_LINE.test(text) && !text.includes(';') ? text : ungroupNumbers(text);
 }
