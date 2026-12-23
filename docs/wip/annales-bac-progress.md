@@ -4,17 +4,18 @@
 
 _Mis à jour le 2026-12-23, après #4480 (dernière PR mergée)._
 
-- **État** : lot 7a **en prod** (#4473) : 98 exercices avec points ET thèmes (66 Tle spé et complémentaires, 30 Tle spé,
-  2 1re spé), 6 annales reliées. Trois annales corrigées **en prod** (#4480), textes relus en base.
-- **Prochaine action** : lot 7b, 2nde et 3e (93 exercices), worktree neuf : reprendre la migration
+- **État** : lot 7a **en prod** (#4473), trois annales corrigées **en prod** (#4480). Réponses de David aux hésitations du
+  lot 7a : migration `20261223083701_exercices_reponses_lot_7a.sql`, 8 tests verts ; PR ouverte. Détail :
+  § « Réponses de David sur le lot 7a ».
+- **Prochaine action** : (1) `pnpm pr:merger <n>`, puis `pnpm db:migrate`, puis relire en prod les niveaux des 18 exercices ;
+  (2) lot 7b, 2nde et 3e (93 exercices), worktree neuf : reprendre la migration
   `20261223065731_exercices_classement_terminale.sql` et son test, autres valeurs ; puis 7c, 1re spé (295, deux fois).
-- **En attente de David** : `deploy:prod`, à sa demande explicite. Hésitations du lot 7a dites le 2026-12-23, sans réponse
-  (elles ne bloquent pas).
-- **Pièges** : le contenu d'un exercice vit dans `exercise_versions.variations` (`statement_md`, `solution_md`). `extern/` :
-  chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine.
-  Corps de commit : lignes ≤ 100 caractères. `db:migrate` refusé (« inserted before ») : `pnpm db:migrate --dry-run
---include-all`, puis sans `--dry-run` si la liste ne contient que du mergé.
-- **Worktree** : aucun (7b : `ubumaths-wt-annales-bac-2de`, à créer).
+- **En attente de David** : `deploy:prod`, à sa demande explicite.
+- **Pièges** : le contenu d'un exercice vit dans `exercise_versions.variations` (`statement_md`, `solution_md`, et
+  `translations.en`). `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la
+  plateforme d'origine. Corps de commit : lignes ≤ 100 caractères. `db:migrate` refusé (« inserted before ») :
+  `pnpm db:migrate --dry-run --include-all`, puis sans `--dry-run` si la liste ne contient que du mergé.
+- **Worktree** : `ubumaths-wt-annales-bac-reponses-7a`, branche `feat/annales-bac-reponses-7a`.
 
 ## But
 
@@ -796,7 +797,7 @@ Comportements déjà validés : § « Comportements attendus ». Points restés 
 - Niveaux obtenus : **66 Tle spé et Tle complémentaires · 30 Tle spé seule · 2 en 1re spé** ; aucun sans niveau.
 - Pour 7b et 7c : reprendre cette migration, changer les valeurs. Le nœud d'un point s'ajoute tout seul.
 
-**Hésitations (à dire à David)**
+**Hésitations (dites à David le 2026-12-23, tranchées : § « Réponses de David sur le lot 7a »)**
 
 - Deux exercices descendent en **1re spé** : `geometrie-vfujj8dm` (Viviani : produit scalaire, projeté) et
   `convexite-kfbwyxdb` (Quatre fonctions, quatre dérivées : le signe de f′ suffit).
@@ -824,6 +825,17 @@ pas au PDF officiel ; nombres recalculés.
 - `bac-2vufdae2` : dans la correction, l'équation de T (question 4b) est donnée en 4c.
 - `bac-ry32qua5` : aucun écart.
 - `bac-sgwsgy5r` (Suède, modifié) : question A.4.c ajoutée (loi binomiale ?) ; « Bernouilli », numéros de la partie B décalés.
+
+### Réponses de David sur le lot 7a (2026-12-23)
+
+Tout est gardé, sauf :
+
+- **Loi géométrique : réservée aux complémentaires.** Les 16 exercices perdent leurs points de Tle spé et les nœuds qui ne
+  venaient que d'eux. À suivre pour l'import : `TSPE-516` (approfondissement) ne suffit pas à classer en Tle spé.
+- **Deux exercices à trois épreuves** (`loi-binomiale-2gbw7s2y`, `-tq2vwx8r`) : **1re spé**. Le programme y demande la
+  répétition de n épreuves de Bernoulli pour n ⩽ 4 (`1SPE-339`, `-343`, `-426`). « Épreuve de Bernoulli » est un terme de
+  1re ; « schéma de Bernoulli » est de Terminale : retiré du titre et des textes, français et anglais. À suivre pour 7c.
+- **Tag `python`** ajouté à `continuite-fghns62g`.
 
 ## Corrections des fiches (décision de David, 2026-12-22)
 
