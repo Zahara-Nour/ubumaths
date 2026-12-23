@@ -6,9 +6,8 @@ _Mis à jour le 2026-12-23, PR 8 (import 2025) mergée ; import à lancer._
 
 - **État** : 486 exercices classés, lot 7d en prod. **PR 8 : les 73 annales de 2025 sont rédigées, relues et prêtes à importer**
   (`data/annales-bac/2025/`, commande `pnpm annales`). Pas encore en prod.
-- **En attente de David**, dans cet ordre : (1) demander `deploy:prod` (l'annale AN J2 ex. 4 utilise les hachures du bloc
-  `courbe`, en erreur sans ce déploiement) ; (2) dans le dépôt principal à jour, `! pnpm annales 2025 --publier`
-  (73 exercices privés, 17 sujets d'examen créés ; relançable).
+- **En attente de David** : lancer l'import, dans le dépôt principal à jour : `! pnpm annales 2025 --publier` (73 exercices
+  privés, 17 sujets d'examen créés ; relançable). `deploy:prod` fait le 2026-12-24 : les hachures sont en prod.
 - **Prochaine action** : après l'import, vérifier en prod (73 annales, points, thèmes, niveau), puis rédiger 2021–2024 et 2026
   sur le même modèle (guide : `data/annales-bac/README.md`).
 - **Avec correction** : l'ADR 0058 (point 10) amende la décision E. « Sans correction », écrit ici avant, était une erreur.
