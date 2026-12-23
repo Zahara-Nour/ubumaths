@@ -2,15 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, PR #4479 ouverte._
+_Mis à jour le 2026-12-23, après #4479._
 
-- **État** : partie 1 codée ; revues `code-reviewer` et `security-auditor` rendues, constats corrigés ;
-  **migration : aucun constat bloquant** (`security-auditor`)
-- **Prochaine action** : `pnpm pr:merger 4479` (sauf si déjà mergée), puis `db:migrate` (lister avant), puis partie 2
-- **En attente de David** : rien
-- **Pièges** : rejouer aussi les tests des **pages** qui contiennent le bouton (`automaths/test`) ; la migration doit être en prod AVANT le code (phrase vide refusée sinon) ; base locale
-  de dev sans la migration : y écrire une phrase d'au moins 20 caractères
-- **Worktree / branche** : `../ubumaths-wt-un-souci`, `feat/un-souci` ; serveur sur 5180
+- **État** : partie 1 mergée (#4479), migration `20261223071735` **appliquée en prod** ; le bouton arrive
+  chez les élèves au prochain `pnpm deploy:prod`
+- **Prochaine action** : partie 2 (exercice ou question en cours, et réponse en cours) : nouveau
+  worktree, comportements déjà validés (phase 0, points 3 et 5), tests d'abord
+- **En attente de David** : `pnpm deploy:prod`, quand il le décide
+- **Pièges** : rejouer aussi les tests des **pages** qui contiennent le bouton (`automaths/test`), leur
+  page simulée doit avoir `data` ; `page_url` = liste blanche de paramètres (`report-page-url.ts`)
+- **Worktree** : aucun (retiré par `pr:merger`)
 
 ## Pourquoi
 
