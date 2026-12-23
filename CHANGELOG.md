@@ -2,6 +2,63 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.172.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.171.0...v0.172.0) (2026-12-23)
+
+### ✨ Features
+
+- **exercices:** classement des 98 exercices de Terminale (annales-bac, lot 7a) ([fde3cd6](https://github.com/Zahara-Nour/ubumaths/commit/fde3cd6ff70e704eeec6658e9ce42b5e8a04607d))
+- **exercices:** réponses de David sur le lot 7a (annales-bac) ([1369558](https://github.com/Zahara-Nour/ubumaths/commit/1369558acc0a54e0d94591065f883d6ee4d87018))
+- **questions:** migration de rangement des sept épures ([bec87c7](https://github.com/Zahara-Nour/ubumaths/commit/bec87c706053795c78412f88958ada94c07a5548))
+- **signalements:** « Un souci ? », signaler un problème en deux gestes ([6a1aba9](https://github.com/Zahara-Nour/ubumaths/commit/6a1aba9cdcb1cf7deacafe8c2da53c6ff2d2b573))
+- **signalements:** joindre la question et la réponse en cours à « Un souci ? » ([d3ae1ad](https://github.com/Zahara-Nour/ubumaths/commit/d3ae1ad86fe98fe649269213477d8ae2d28cf012))
+
+### 🐛 Bug Fixes
+
+- **admin:** la sauvegarde des exercices contient et restaure ceux du prof, privés compris (L238) ([4d16153](https://github.com/Zahara-Nour/ubumaths/commit/4d1615392b8cf07ac05b8f0ef0e604ea8c95b971))
+- **admin:** sauvegarde de plus de 4,5 Mo, liens révoqués et auteur élève à la restauration (L238) ([55ba783](https://github.com/Zahara-Nour/ubumaths/commit/55ba78397fcad38effb2617bf44ec51eacf9aaba))
+- **calculatrice:** sortie de l'exposant par AltGr et touche morte, doc et tests (V357) ([6f65bd0](https://github.com/Zahara-Nour/ubumaths/commit/6f65bd0f93be47fedb3d83d2ba361882ac51970f))
+- **calculatrice:** un exposant de plusieurs chiffres reste en haut au clavier (V357) ([bf7cad3](https://github.com/Zahara-Nour/ubumaths/commit/bf7cad32f9a236cf1abc72cf2ab40d0ce1677927))
+- **exercices:** correction de trois annales du bac (annales-bac) ([ac2860f](https://github.com/Zahara-Nour/ubumaths/commit/ac2860f5ec4fcfc6d919661785dde968dfbd6f51))
+- **fiches:** badge « Corrections disponibles » seulement si l'élève peut en lire une ([34b2666](https://github.com/Zahara-Nour/ubumaths/commit/34b266604719bb7dcaaf58b236df40f58a17119b))
+- **fiches:** les formules d'un exercice tiré ne partent plus par un lien sans compte ([c33ed8d](https://github.com/Zahara-Nour/ubumaths/commit/c33ed8dca390f35d63f25ea59812b0a316ebdc72))
+- **fiches:** les indices ne partent plus par un lien sans compte ([e65862b](https://github.com/Zahara-Nour/ubumaths/commit/e65862b207b8b096305d9a39905527cf18092f5e))
+- **signalements:** adresses en liste blanche, aucun nom d'élève dans le titre ([22928f8](https://github.com/Zahara-Nour/ubumaths/commit/22928f86ab457349a9271b3f5f4c6447fe7fa979))
+- **signalements:** question cachée en contrôle, vieux iPhone et export piégé ([93b2a12](https://github.com/Zahara-Nour/ubumaths/commit/93b2a12436326f3d043af764877c1a74a0eb18db))
+
+### 📚 Documentation
+
+- **comptes:** backup-batches couvert ([288fbfc](https://github.com/Zahara-Nour/ubumaths/commit/288fbfc6fb9e98df48c24c46f41f773302f82f94))
+- **ecarts:** exposant tapé dans les cartes de l'Atelier, lot cartes-exposant (V359) ([a3f6e33](https://github.com/Zahara-Nour/ubumaths/commit/a3f6e33f0d8c45e7bd51a77e96800c6bd26bd197))
+- **ecarts:** lot sauvegarde-exercices fini ([#4476](https://github.com/Zahara-Nour/ubumaths/issues/4476)), essai en prod à faire ([58f56b1](https://github.com/Zahara-Nour/ubumaths/commit/58f56b14e19aed5a32df29aecfac82ff10013dbe))
+- **ecarts:** retrait des tags sans contrôle du nœud au rollback de rangement ([2a3422e](https://github.com/Zahara-Nour/ubumaths/commit/2a3422e6630621aa4d8b6f5d2fdac5effb537512))
+- **ecarts:** trois écarts relevés par l'audit de « Un souci ? » (T58, T59, L246) ([12e4d6a](https://github.com/Zahara-Nour/ubumaths/commit/12e4d6a183aea53be2a9067978d6108b17a5df62))
+- **shtam:** relecture de l'article 42, carte à l'échelle 1 ([cf82707](https://github.com/Zahara-Nour/ubumaths/commit/cf827073cc7710f44e8b95bfe1088108c790a675))
+- **systeme:** « Un souci ? » dans les barres du haut et la page d'erreur ([65fd63b](https://github.com/Zahara-Nour/ubumaths/commit/65fd63bf6cabc69025096c60eda6028d117d718a))
+- **wip:** annales-bac, lot 7a en prod et corrections des trois annales ([7c52aa7](https://github.com/Zahara-Nour/ubumaths/commit/7c52aa7230a080641d10fcd84db3f17bec5a73bc))
+- **wip:** annales-bac, réponses sur le lot 7a en prod, lot 7b à suivre ([34fb2c1](https://github.com/Zahara-Nour/ubumaths/commit/34fb2c1d8bf19ad3861e0762012aa3e39655bb09))
+- **wip:** annales-bac, trois annales corrigées en prod, lot 7b à suivre ([e864e23](https://github.com/Zahara-Nour/ubumaths/commit/e864e2354be703deeeb0a72f5ffe665ddc6f8612))
+- **wip:** ecarts-calculatrice-exposant, journal et question de phase 0 ([544701e](https://github.com/Zahara-Nour/ubumaths/commit/544701ec4728450ef468f13101b0dc89e4830955))
+- **wip:** ecarts-fiches-badge-corrections, phase 0 ([f68a999](https://github.com/Zahara-Nour/ubumaths/commit/f68a9991d4c74eed919a540638390688ffec8938))
+- **wip:** ecarts-fiches-variables, constat et phase 0 ([a32cdd1](https://github.com/Zahara-Nour/ubumaths/commit/a32cdd191f516a65eb6e178f9c38767d1537c1ae))
+- **wip:** ecarts-fiches-variables, PR 1 mergée, PR 2 à écrire ([2ff2146](https://github.com/Zahara-Nour/ubumaths/commit/2ff2146aa4b7ae6a063509cb5aa07a51a8167881))
+- **wip:** ecarts-lots, lot calculatrice-exposant fini (V357, [#4477](https://github.com/Zahara-Nour/ubumaths/issues/4477)) ([82a550a](https://github.com/Zahara-Nour/ubumaths/commit/82a550a254a9c37cfafe8bcd672f72dbc565d21e))
+- **wip:** ecarts-lots, lot cartes-exposant pris ([64b3173](https://github.com/Zahara-Nour/ubumaths/commit/64b317348ea04b472570bf82012b2510b40ac4ec))
+- **wip:** ecarts-lots, lot fiches-badge-corrections fini (L239, [#4475](https://github.com/Zahara-Nour/ubumaths/issues/4475)) ([29bddc4](https://github.com/Zahara-Nour/ubumaths/commit/29bddc40064be0e8cada0d758786a68eb64378e8))
+- **wip:** ecarts-lots, neuf écarts rangés ([ad08335](https://github.com/Zahara-Nour/ubumaths/commit/ad083357bbd240cb818da753db874a99105c0cbd))
+- **wip:** epures-achras, bloc en prod, brouillons à créer ([8025305](https://github.com/Zahara-Nour/ubumaths/commit/80253054b65896c71f0314fbad6ab4db3e065fd6))
+- **wip:** epures-achras, brouillons rangés, relecture à faire ([5f2d6f1](https://github.com/Zahara-Nour/ubumaths/commit/5f2d6f185da2a9643c31b7c9c2cf40e3e54c097c))
+- **wip:** epures-achras, lot 1 publié ([5f4e262](https://github.com/Zahara-Nour/ubumaths/commit/5f4e262b120c8698ad921d5b965d6aedd54e8c5b))
+- **wip:** journal du chantier un-souci ([0a96540](https://github.com/Zahara-Nour/ubumaths/commit/0a9654008009390071867cc4018bf1b77b3bcece))
+- **wip:** series-4e-probabilites, découpage et composition proposés ([1e4ec1e](https://github.com/Zahara-Nour/ubumaths/commit/1e4ec1e07b5325f45e0d42344d5aa7b4af470053))
+- **wip:** series-4e-probabilites, découpage et composition validés ([94b8cee](https://github.com/Zahara-Nour/ubumaths/commit/94b8ceee7ba94d6f17d67056e6949145e6d3acb4))
+- **wip:** series-4e-probabilites, phase 0 du lot proposée ([520ebb6](https://github.com/Zahara-Nour/ubumaths/commit/520ebb6a3522e0557d2ab149289b8f6118cb437d))
+- **wip:** series-4e-probabilites, phase 0 du lot validée ([7c098f8](https://github.com/Zahara-Nour/ubumaths/commit/7c098f80370fbe931bccde16459610aca41d3640))
+- **wip:** un-souci, partie 1 mergée et migration appliquée ([a5959de](https://github.com/Zahara-Nour/ubumaths/commit/a5959de481d5a275cd36df7d7edcd348bbe799c3))
+- **wip:** un-souci, partie 2 mergée ([4045d1c](https://github.com/Zahara-Nour/ubumaths/commit/4045d1c73844874540400b93990390161ea77842))
+- **wip:** un-souci, phrase de confidentialité avec la partie 3 ([c0e79bf](https://github.com/Zahara-Nour/ubumaths/commit/c0e79bf93d4c686361214c9e91857c271cae3ea2))
+- **wip:** un-souci, reprise à jour avant la PR de la partie 1 ([9b9317a](https://github.com/Zahara-Nour/ubumaths/commit/9b9317a288d5202d8d91fc592763d6cfca6f3b25))
+- **wip:** un-souci, revues rendues et reprise à jour ([cc55b06](https://github.com/Zahara-Nour/ubumaths/commit/cc55b06a5d0875603dbee967f919cfd6bb276a5b))
+
 ## [0.171.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.170.0...v0.171.0) (2026-12-23)
 
 ### ✨ Features

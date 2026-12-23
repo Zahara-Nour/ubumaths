@@ -116,7 +116,7 @@ Tous revérifiés contre le code le 2026-12-08 (`verifie:`).
 | Fichier                      | Contenu                                          | État                                    |
 | ---------------------------- | ------------------------------------------------ | --------------------------------------- |
 | `README.md` (ce fichier)     | Index + **rapport de confrontation** code actuel | **à jour** (source de vérité courante)  |
-| `registre-traitements.md`    | Registre des traitements (Art. 30)               | v1.4 (2026-12-19), en-tête à compléter  |
+| `registre-traitements.md`    | Registre des traitements (Art. 30)               | v1.7 (2026-12-23), en-tête à compléter  |
 | `aipd-dpia.md`               | Analyse d'impact (Art. 35)                       | brouillon v0.5 (2026-11-03)             |
 | `rgpd.md`                    | Audit RGPD maître (historique)                   | v1.12 (2026-01-16) — **historique**     |
 | `registre-sous-traitants.md` | Sous-traitants & DPA (Art. 28)                   | v1.6 (2026-12-19)                       |

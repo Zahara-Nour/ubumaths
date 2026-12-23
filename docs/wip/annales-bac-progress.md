@@ -2,18 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, après #4482 (dernière PR mergée)._
+_Mis à jour le 2026-12-23, après #4485 (dernière PR mergée)._
 
-- **État** : lot 7a **en prod** (#4473), trois annales corrigées **en prod** (#4480), réponses de David sur le lot 7a
-  **en prod** (#4482, § « Réponses de David sur le lot 7a »). Rien d'ouvert.
-- **Prochaine action** : lot 7b, 2nde et 3e (93 exercices), worktree neuf : reprendre la migration
-  `20261223065731_exercices_classement_terminale.sql` et son test, autres valeurs ; puis 7c, 1re spé (295, deux fois).
+- **État** : lots 7a (#4473, #4480, #4482) et 7b (#4485, 93 exercices de 2nde et 3e) **en base de prod**. Rien d'ouvert.
+- **Prochaine action** : lot 7c, 1re spé (295, en deux fois), worktree neuf : reprendre la migration
+  `20261223091032_exercices_classement_seconde.sql` et son test, autres valeurs ; suivre les réponses sur 7a.
+  Ensuite **lot 7d** (titres, corrections, tous les champs), puis l'import (PR 8).
 - **En attente de David** : `deploy:prod`, à sa demande explicite.
 - **Pièges** : le contenu d'un exercice vit dans `exercise_versions.variations` (`statement_md`, `solution_md`, et
   `translations.en`). `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la
   plateforme d'origine. Corps de commit : lignes ≤ 100 caractères. `db:migrate` refusé (« inserted before ») :
   `pnpm db:migrate --dry-run --include-all`, puis sans `--dry-run` si la liste ne contient que du mergé.
-- **Worktree** : aucun (7b : `ubumaths-wt-annales-bac-2de`, à créer).
+- **Worktree** : aucun (7c : `ubumaths-wt-annales-bac-1re`, à créer).
 
 ## But
 
@@ -834,6 +834,37 @@ Tout est gardé, sauf :
   répétition de n épreuves de Bernoulli pour n ⩽ 4 (`1SPE-339`, `-343`, `-426`). « Épreuve de Bernoulli » est un terme de
   1re ; « schéma de Bernoulli » est de Terminale : retiré du titre et des textes, français et anglais. À suivre pour 7c.
 - **Tag `python`** ajouté à `continuite-fghns62g`.
+
+### Réalisé (2026-12-23) : lot 7b, les 93 exercices de 2nde et de 3e
+
+- Migration `20261223091032_exercices_classement_seconde.sql` (données seules), même méthode que 7a : points, thèmes,
+  nœuds manquants, format « Vrai ou faux » de quatre exercices. Test `exercices-classement-seconde.test.ts` (8 rouges
+  sur 9 sans elle), rollback compris. `security-auditor` : rien de bloquant, `db:migrate` permis ; garde ajoutée sur `format`. Aucune annale dans ce lot, aucun titre changé.
+- Niveaux obtenus : **86 en 2nde · 7 en 3e** ; aucun sans niveau.
+- Aucun « possible aussi en… » : le filtre Niveau montre déjà un niveau **et ceux d'avant** (le niveau exact en tête, sauf
+  case « Seulement ce qui est nouveau à ce niveau »). Les 8 séries d'automatismes de 2nde se voient donc en 1re spé.
+
+**À noter**
+
+- **Six exercices cochés 2nde descendent en 3e**, tout leur contenu y étant au programme : `algebre-k6vxn2sn` (développer),
+  `algebre-mp6edf35` (factoriser avec a² − b²), `fonctions-8dwf3bfr` (Images par trois fonctions),
+  `fonctions-affines-fsmprk4p` (Affine après calcul), `-j6ytq77h` (Images par une fonction affine), `-jcsjzyrb` (Lire m
+  et p sur un graphique).
+  Le filtre « 2nde » les montre toujours, après ceux de 2nde. Le septième, `calcul-mdrban9w`, était coché 3e.
+- `fonctions-but4b3h2` (Lire le signe d'une fonction) reste en 2nde ; le point qui le dit mot pour mot est un automatisme
+  de 1re spé (`1SPE-432`), non posé.
+- `algebre-dd9rkjap` : énoncé tout en image (tableau d'intervalles), donc illisible pour un lecteur d'écran.
+- 24 exercices d’algèbre n’ont **pas de titre** ; 31 (algèbre, calcul) ont pour **correction un seul caractère** (« * ») : lot 7d.
+
+### Lot 7d : compléter les champs des exercices existants (décidé par David, 2026-12-23)
+
+Après 7c, avant l'import des annales. Oubli du plan : seules les annales devaient recevoir titre et correction.
+
+- **Mesure en prod (2026-12-23)** : 26 sans titre (24 en 2nde, 2 en 1re spé) ; 42 sans vraie correction, un caractère au
+  plus (31 en 2nde et 3e, 2 en 1re spé, 8 en Terminale, 1 sans niveau coché, sans doute « debug », à écarter).
+- **À faire** : passer en revue **tous les champs des 487 exercices** (titre, correction, catégorie, format, tags), écrire
+  les titres et corrections manquants, calculs vérifiés ; énoncés inchangés, écarts signalés à David en une liste.
+- David relit les deux premières corrections, puis Claude fait le reste.
 
 ## Corrections des fiches (décision de David, 2026-12-22)
 

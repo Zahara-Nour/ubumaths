@@ -68,7 +68,7 @@ point, est dans le sommaire de la conformité. Ce que l'appli fait aujourd'hui p
 - **Les courriels** ne partent **qu'aux parents**, jamais à l'enfant, par un service français.
   Sur l'ordinateur de travail, ils ne partent pas : ils sont rangés dans un dossier, pour qu'un
   essai n'écrive jamais à un vrai parent.
-- **Les pages publiques** : politique de confidentialité (version 1.7 du 19 décembre 2026),
+- **Les pages publiques** : politique de confidentialité (version 1.8 du 23 décembre 2026),
   conditions d'utilisation et mentions légales, ouvertes par le bouton « ? » de l'accueil, et
   rappelées aux pages d'inscription et d'accord des parents.
 
