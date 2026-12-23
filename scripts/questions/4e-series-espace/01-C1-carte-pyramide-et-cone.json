@@ -1,0 +1,34 @@
+{
+	"id": "622694ce-c191-4ed6-9821-07cd5b2d0c32",
+	"rangement": {
+		"noeud": "Géométrie > Solides > propriétés",
+		"point": "4-027"
+	},
+	"title": "Cours : la pyramide et le cône de révolution",
+	"description": "Carte de cours : base polygonale et faces latérales triangulaires ; base en disque et surface courbe ; le triangle rectangle qui tourne ; tétraèdre",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "À quoi reconnaît-on une **pyramide** ? Et un **cône de révolution** ?\n\n```solide\nforme: pyramide carree 3 3.5\nsommets: S A B C D\n```\n\n```solide\nforme: cone 1.5 3.5\nsommets: S O\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **pyramide** a une **base**, qui est un polygone, et des **faces latérales** triangulaires qui se rejoignent en un même point, le **sommet** de la pyramide.",
+					"Un **cône de révolution** a une base, qui est un **disque**, et une surface courbe qui monte jusqu'au **sommet** du cône.",
+					"On obtient un cône de révolution en faisant tourner un triangle rectangle autour d'un côté de son angle droit.",
+					"Une pyramide dont la base est un triangle s'appelle un **tétraèdre**."
+				]
+			},
+			"hint": "Regarde la forme de la base, puis ce qui monte jusqu'à la pointe."
+		}
+	],
+	"testSpecs": []
+}

@@ -1,0 +1,169 @@
+{
+	"migration": "supabase/migrations/20261223170546_questions_4_series_espace_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "622694ce-c191-4ed6-9821-07cd5b2d0c32",
+			"title": "Cours : la pyramide et le cône de révolution",
+			"fichier": "01-C1-carte-pyramide-et-cone.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "propriétés",
+			"points": ["4-027"]
+		},
+		{
+			"id": "e9cef509-961d-4204-a6a4-1b9ae98af4b3",
+			"title": "Cours : la hauteur d'une pyramide, d'un cône",
+			"fichier": "02-C2-carte-hauteur.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "propriétés",
+			"points": ["4-027"]
+		},
+		{
+			"id": "56221301-afd2-4daa-9393-efee58acf4eb",
+			"title": "Cours : vrai ou faux sur la pyramide et le cône",
+			"fichier": "03-C3-vrai-faux-pyramide-et-cone.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "propriétés",
+			"points": ["4-027"]
+		},
+		{
+			"id": "697f94e8-414d-445c-aec9-b43f8d2d386a",
+			"title": "Cours : dessiner une pyramide, un cône en perspective cavalière",
+			"fichier": "04-C4-carte-perspective.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "perspective cavalière",
+			"points": ["4-028"]
+		},
+		{
+			"id": "1ffab111-f2b4-4b2b-b2ab-a0b548bcc61a",
+			"title": "Cours : le patron d'une pyramide, d'un cône",
+			"fichier": "05-C5-carte-patron.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "perspective cavalière",
+			"points": ["4-028"]
+		},
+		{
+			"id": "9df857ea-c52b-4b68-a8c2-0fdf5c5b3472",
+			"title": "Cours : vrai ou faux sur les dessins de pyramides et de cônes",
+			"fichier": "06-C6-vrai-faux-dessins.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "perspective cavalière",
+			"points": ["4-028"]
+		},
+		{
+			"id": "e0f8bbb0-8381-4051-b8b2-e2e071e5f632",
+			"title": "Méthode : dessiner une pyramide, préparer un patron",
+			"fichier": "07-M1-methode-dessin-et-patron.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "perspective cavalière",
+			"points": ["4-028"]
+		},
+		{
+			"id": "4c71dff0-c4a2-45d8-9bf6-2c74eae54047",
+			"title": "Patron d'une pyramide ou d'un cône",
+			"fichier": "08-A1-patron-pyramide-ou-cone.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "perspective cavalière",
+			"points": ["4-028"]
+		},
+		{
+			"id": "c1c8f6ee-ee2b-4f02-adff-3cd332df2c4e",
+			"title": "Cours : le volume d'une pyramide",
+			"fichier": "09-C7-carte-volume-pyramide.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "pyramide et cône",
+			"points": ["4-029"]
+		},
+		{
+			"id": "a482a502-b69f-411f-9491-bb0d1b0b7ba4",
+			"title": "Cours : vrai ou faux sur le volume d'une pyramide",
+			"fichier": "10-C8-vrai-faux-volume-pyramide.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "pyramide et cône",
+			"points": ["4-029"]
+		},
+		{
+			"id": "f0e6fee8-40d0-4cc7-880e-b5938852a492",
+			"title": "Méthode : volume d'une pyramide",
+			"fichier": "11-M2-methode-volume-pyramide.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "pyramide et cône",
+			"points": ["4-029"]
+		},
+		{
+			"id": "44fe6657-61ae-4457-b8ce-db734ac17b76",
+			"title": "Retrouver une longueur d'une pyramide",
+			"fichier": "12-A2-retrouver-longueur-pyramide.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "pyramide et cône",
+			"points": ["4-029"]
+		},
+		{
+			"id": "70d4c0d5-b3df-4072-9d46-73d9643ec72b",
+			"title": "Problème : pyramide du Louvre, tour et tente",
+			"fichier": "13-P1-louvre-tour-tente.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "pyramide et cône",
+			"points": ["4-029"]
+		},
+		{
+			"id": "659aa541-4ed8-4ea9-95fc-c487fc39be17",
+			"title": "Cours : le volume d'un cône",
+			"fichier": "14-C9-carte-volume-cone.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "pyramide et cône",
+			"points": ["4-076"]
+		},
+		{
+			"id": "0cd7b1a9-6f94-4b0e-88dd-36d1c8ce9b98",
+			"title": "Cours : vrai ou faux sur le volume d'un cône",
+			"fichier": "15-C10-vrai-faux-volume-cone.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "pyramide et cône",
+			"points": ["4-076"]
+		},
+		{
+			"id": "2d0716f1-ea2f-4822-9a75-da854f904e71",
+			"title": "Méthode : volume d'un cône",
+			"fichier": "16-M3-methode-volume-cone.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "pyramide et cône",
+			"points": ["4-076"]
+		},
+		{
+			"id": "429e0dc2-c7e3-425a-9551-68ea30fdb2d3",
+			"title": "Retrouver une longueur d'un cône",
+			"fichier": "17-A3-retrouver-longueur-cone.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "pyramide et cône",
+			"points": ["4-076"]
+		},
+		{
+			"id": "653a5adc-bdf8-40b6-9a3d-9317f40de674",
+			"title": "Problème : cornet, verre et tas de sable",
+			"fichier": "18-P2-cornet-verre-tas-de-sable.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "pyramide et cône",
+			"points": ["4-076"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
