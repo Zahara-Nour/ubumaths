@@ -2,21 +2,21 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, étape 2 (fichiers des 7 modèles)._
+_Mis à jour le 2026-12-23, PR #4474 (fichiers des 7 modèles) mergée, v0.171.0 en prod._
 
-- **État** : bloc mergé (PR #4459, étapes 1 et 3), **pas encore en prod** ; les 7 modèles du lot 1 sont
-  écrits (`scripts/questions/epures-lot1`, script `docs/wip/questions/lot-epures-1.py`), specs
-  vertes, vus à l'écran.
-- **Prochaine action** : après la mise en prod du bloc, ouvrir le worktree de la suite, puis donner à
-  David la commande de création des brouillons avec le `--dir` en chemin **absolu** de ce worktree ;
-  ensuite migration de rangement (`rangement` déjà dans les fichiers), relecture `/dev/modeles`.
-- **En attente de David** : `pnpm deploy:prod` (le bloc), puis la création des brouillons.
+- **État** : bloc (PR #4459) **en prod** depuis la v0.171.0 ; les 7 modèles du lot 1 sont écrits
+  (`scripts/questions/epures-lot1`, script `docs/wip/questions/lot-epures-1.py`), pas encore créés en prod.
+- **Prochaine action** : une fois les brouillons créés, commiter les `id` écrits dans les fichiers du
+  worktree, générer la migration de rangement (`migration-rangement.ts --dir scripts/questions/epures-lot1`),
+  PR, `db:migrate`, puis relecture de David dans `/dev/modeles`.
+- **En attente de David** : créer les 7 brouillons, `!pnpm tsx scripts/create-questions.ts --dir
+/Users/david/Coding/js/ubumaths-wt-epures-achras/scripts/questions/epures-lot1 --publier`.
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; `hauteur(A, B, C)` refusée
   sur papier uni (écrire `perpendiculaire(A, BC)`) ; instruction imbriquée
   (`perpendiculaire(A, droite(O, A))`) : la droite attendue lue est l'intérieure (§ Les deux
   vérifications), à corriger avant le lot 2.
-- **Worktree** : retiré au merge ; en ouvrir un neuf pour la suite.
+- **Worktree** : `ubumaths-wt-epures-achras`, branche `feat/epures-achras-rangement`.
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 3 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
