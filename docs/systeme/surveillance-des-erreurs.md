@@ -482,7 +482,8 @@ _Vérifié le 2026-12-08._
   fichiers déduits des piles et de l'URL, capture. Bouton : `ExportClaudeCodeButton`. Message, type,
   fichier et pile des erreurs viennent du navigateur : ils ne peuvent ni ouvrir une section, ni
   fermer leur bloc de code, ni sortir des apostrophes des commandes `grep` et `code` proposées
-  (écart T59). D'une requête lente, seul le chemin sort, jamais les paramètres (écart T60).
+  (écart T59). D'une requête lente, seul le chemin sort (écart T60) ; l'adresse de la
+  page repasse par la liste blanche de `reportPageUrl`, pour les signalements plus anciens qu'elle.
 
 _Vérifié le 2026-12-19._
 

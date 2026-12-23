@@ -144,6 +144,15 @@ describe('generateClaudeCodeExport', () => {
 		expect(markdown).not.toMatch(/^code .*touch/m);
 	});
 
+	it.each([
+		['https://exemple.test/fiches?q=Fictif&page=2', 'https://exemple.test/fiches?q=masque&page=2'],
+		['/fiches?q=Fictif', '/fiches']
+	])('page d’un signalement ancien, %j : sans le nom cherché', (page_url, shown) => {
+		const { markdown } = generateClaudeCodeExport(report({ page_url }));
+		expect(markdown).toContain(`- **URL**: ${shown}\n`);
+		expect(markdown).not.toContain('Fictif');
+	});
+
 	it('séparateurs de ligne Unicode : chaque ligne reste citée', () => {
 		const { markdown } = generateClaudeCodeExport(report({ description: 'a\u2028## b\u0085## c' }));
 		expect(markdown).toContain('> a\n> ## b\n> ## c');
@@ -201,6 +210,15 @@ describe('generateClaudeCodeExport', () => {
 			}
 		);
 
+		it('image distante dans un message : du texte, jamais chargée', () => {
+			const markdown = withError({
+				message: '![x](https://exemple.test/a) <img src=x>',
+				stack_trace: 'pile'
+			});
+			// Hors des blocs de code, où rien n'est interprété
+			expect(markdown.replace(/```[^`]*```/g, '')).not.toMatch(/(?<!\\)(\[x\]|<img)/);
+		});
+
 		it('une barre oblique inverse ne rouvre pas une colonne', () => {
 			const markdown = withError({ message: 'a\\|b' });
 			expect(markdown).toContain('a\\\\\\|b');
@@ -227,8 +245,9 @@ describe('generateClaudeCodeExport', () => {
 		});
 
 		it('fichiers à ouvrir : entre apostrophes, jamais une option', () => {
-			const markdown = withError({ file_path: '--install-extension', line_number: 3 });
-			expect(markdown).not.toContain('- `--install-extension');
+			for (const file_path of ['--install-extension', '../../.env', 'src/../.env', '/etc/hosts']) {
+				expect(withError({ file_path, line_number: 3 })).not.toContain(`- \`${file_path}`);
+			}
 			expect(
 				generateClaudeCodeExport(report({ page_url: 'https://exemple.test/fiches' })).markdown
 			).toContain("'src/routes/(public)/fiches/+page.svelte'");

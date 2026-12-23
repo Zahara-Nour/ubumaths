@@ -435,7 +435,8 @@
 				</Dialog.Description>
 			</Dialog.Header>
 
-			<div class="space-y-4 py-4">
+			<!-- `min-w-0` : sans lui, l'adresse et le navigateur, longs, élargissent la fenêtre -->
+			<div class="min-w-0 space-y-4 py-4">
 				<!-- Current status and severity -->
 				<div class="flex flex-wrap items-center gap-3">
 					<BugReportStatusBadge status={selectedReport.status as BugReportStatus} />
@@ -478,7 +479,7 @@
 						<h3 class="font-medium">Informations techniques</h3>
 						<div class="space-y-1 rounded-lg bg-muted p-3 font-mono text-xs">
 							{#if selectedReport.page_url}
-								<p>Page : {selectedReport.page_url}</p>
+								<p class="break-all">Page : {selectedReport.page_url}</p>
 							{/if}
 							{#if selectedReport.viewport_size}
 								<p>Viewport : {selectedReport.viewport_size}</p>
