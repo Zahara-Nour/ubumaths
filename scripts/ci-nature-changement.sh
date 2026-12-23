@@ -2,12 +2,14 @@
 # Que change la PR, et quels contrôles peut-elle sauter ? (quality.yml, job `version`)
 #
 # 1. `contenu` : la PR ne touche-t-elle que du contenu ?
-# Contenu = modèles de questions (`scripts/questions/**/*.json`), doc (`docs/**`, dont les
-# scripts générateurs `docs/wip/questions/*.py`) et `.md` hors `src/`, `static/`, `data/`.
-# Rien de cela n'est importé par le code : typecheck, build, audit et garde SECURITY
-# DEFINER ne peuvent pas changer de verdict, on les saute ; les tests client aussi (aucun
-# ne lit scripts/questions ni docs/). Les tests serveur se réduisent à ceux qui lisent les
-# JSON de scripts/questions (scripts/ci-tests-contenu.sh) ; le Lint (sans ESLint) garde la doc.
+# Contenu = modèles de questions (`scripts/questions/**/*.json`), fichiers de séries de
+# chapitre (`scripts/series/chapitres/*.json`, depuis le 2026-12-23 : ~150 PR de séries en
+# 8 jours lançaient la suite entière, dont aucun test ne lisait ces fichiers), doc
+# (`docs/**`, dont les scripts générateurs `docs/wip/questions/*.py`) et `.md` hors `src/`,
+# `static/`, `data/`. Rien de cela n'est importé par le code : typecheck, build, audit et
+# garde SECURITY DEFINER ne peuvent pas changer de verdict, on les saute ; les tests client
+# aussi (aucun ne lit ces dossiers ni docs/). Les tests serveur se réduisent à ceux qui
+# lisent ces JSON (scripts/ci-tests-contenu.sh) ; le Lint (sans ESLint) garde la doc.
 #
 # 2. `cible` : les tests peuvent-ils se réduire à ceux liés aux fichiers changés ?
 # Oui si la PR n'est pas du contenu seul et que chacun de ses fichiers est soit du code que
@@ -51,7 +53,9 @@ pas_cible() { [ -n "$raison_cible" ] || raison_cible="$1"; cible=false; }
 # L'ordre des motifs compte : le premier qui correspond l'emporte.
 while IFS= read -r f; do
 	case "$f" in
-	scripts/questions/*.json) pas_cible "$f est lu par des tests sans import" ;;
+	scripts/questions/*.json | scripts/series/chapitres/*.json)
+		pas_cible "$f est lu par des tests sans import"
+		;;
 	docs/*) ;;
 	*.d.ts)
 		pas_contenu "$f n'est pas du contenu"

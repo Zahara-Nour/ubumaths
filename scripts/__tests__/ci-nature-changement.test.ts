@@ -107,6 +107,17 @@ describe('ci-nature-changement', () => {
 		expect(verdict()).toBe('contenu=true');
 	});
 
+	it('fichiers de séries de chapitre, avec ou sans doc : contenu', () => {
+		pr('scripts/series/chapitres/5-volumes.json', 'docs/wip/questions/series-5e-volumes.py');
+		expect(verdict()).toBe('contenu=true');
+		expect(cible()).toBe('cible=false');
+	});
+
+	it('un JSON de scripts/series hors de chapitres/ : CI complète', () => {
+		pr('scripts/series/autre.json');
+		expect(verdict()).toBe('contenu=false');
+	});
+
 	it('une migration, un script .ts, du code ou du contenu servi : CI complète', () => {
 		for (const f of [
 			'supabase/migrations/20261101220001_x.sql',
@@ -152,6 +163,7 @@ describe('ci-nature-changement', () => {
 	it('un fichier que les imports ne suivent pas : suite entière', () => {
 		for (const f of [
 			'scripts/questions/lot/01.json',
+			'scripts/series/chapitres/5-volumes.json',
 			'src/lib/data/table.json',
 			'src/app.css',
 			'src/app.d.ts',
@@ -171,7 +183,7 @@ describe('ci-nature-changement', () => {
 			pr('src/lib/utils/a.ts', f);
 			expect(cible(), f).toBe('cible=false');
 		}
-		// 15 dépôts jetables à la suite : au-delà des 5 s par défaut sur un runner chargé.
+		// 16 dépôts jetables à la suite : au-delà des 5 s par défaut sur un runner chargé.
 	}, 60_000);
 
 	it('PR de contenu : pas de ciblage (la portée « contenu » s’applique)', () => {
