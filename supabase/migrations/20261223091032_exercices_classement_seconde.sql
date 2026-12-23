@@ -18,7 +18,7 @@
 --
 -- Les exercices n'existent qu'en production (une copie partielle en base locale) : un `slug` absent
 -- est ignoré. Gardes : un exercice qui a déjà un point, un thème ou un « possible aussi en… », un
--- code ou un thème introuvable arrêtent tout.
+-- format changé à la main, un code ou un thème introuvable arrêtent tout.
 --
 -- Prouvée par tests/integration/exercices-classement-seconde.test.ts.
 --
@@ -267,6 +267,13 @@ begin
 	 where cardinality(e.extra_grades) > 0;
 	if v_liste is not null then
 		raise exception 'niveaux ajoutes a la main depuis le releve : %', v_liste;
+	end if;
+
+	select string_agg(slug, ', ') into v_liste from public.exercises
+	 where slug in ('algebre-47quwm6p', 'algebre-6hp8zggm', 'algebre-ncamrvc8', 'algebre-sbc3uxmt')
+	   and format <> 'classic';
+	if v_liste is not null then
+		raise exception 'formats changes a la main depuis le releve : %', v_liste;
 	end if;
 end $garde$;
 

@@ -196,4 +196,9 @@ describe('classement des exercices de 2nde et de 3e (migration de données)', ()
 		);
 		await expect(pg.query(sql)).rejects.toThrow(/niveaux ajoutes a la main/);
 	});
+
+	it('refuse un exercice dont le format a été changé à la main', async () => {
+		await pg.query(`update public.exercises set format = 'mcq' where slug = 'algebre-47quwm6p'`);
+		await expect(pg.query(sql)).rejects.toThrow(/formats changes a la main/);
+	});
 });

@@ -2,18 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, après #4482 (dernière PR mergée)._
+_Mis à jour le 2026-12-23, avec la PR du lot 7b._
 
-- **État** : lot 7a **en prod** (#4473), trois annales corrigées **en prod** (#4480), réponses de David sur le lot 7a
-  **en prod** (#4482, § « Réponses de David sur le lot 7a »). Rien d'ouvert.
-- **Prochaine action** : lot 7b, 2nde et 3e (93 exercices), worktree neuf : reprendre la migration
-  `20261223065731_exercices_classement_terminale.sql` et son test, autres valeurs ; puis 7c, 1re spé (295, deux fois).
-- **En attente de David** : `deploy:prod`, à sa demande explicite.
+- **État** : lot 7a et réponses de David **en prod** (#4473, #4480, #4482). Lot 7b (93 exercices de 2nde et 3e) : PR de la
+  branche `feat/annales-bac-2de`, audit sans bloquant ; `db:migrate` au merge, puis compter 93 exercices classés.
+- **Prochaine action** : lot 7c, 1re spé (295, en deux fois), worktree neuf : reprendre la migration
+  `20261223091032_exercices_classement_seconde.sql` et son test, autres valeurs ; suivre les réponses sur 7a.
+- **En attente de David** : six exercices cochés 2nde passent en 3e (§ lot 7b, « Hésitations ») : 3e seulement, ou
+  « possible aussi en 2nde » ? Et `deploy:prod`, à sa demande explicite.
 - **Pièges** : le contenu d'un exercice vit dans `exercise_versions.variations` (`statement_md`, `solution_md`, et
   `translations.en`). `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la
   plateforme d'origine. Corps de commit : lignes ≤ 100 caractères. `db:migrate` refusé (« inserted before ») :
   `pnpm db:migrate --dry-run --include-all`, puis sans `--dry-run` si la liste ne contient que du mergé.
-- **Worktree** : aucun (7b : `ubumaths-wt-annales-bac-2de`, à créer).
+- **Worktree** : `ubumaths-wt-annales-bac-2de`, retiré au merge (7c : `ubumaths-wt-annales-bac-1re`, à créer).
 
 ## But
 
@@ -839,7 +840,7 @@ Tout est gardé, sauf :
 
 - Migration `20261223091032_exercices_classement_seconde.sql` (données seules), même méthode que 7a : points, thèmes,
   nœuds manquants, format « Vrai ou faux » de quatre exercices. Test `exercices-classement-seconde.test.ts` (8 rouges
-  sur 9 sans elle), rollback compris. Aucune annale dans ce lot, aucun titre changé.
+  sur 9 sans elle), rollback compris. `security-auditor` : rien de bloquant, `db:migrate` permis ; garde ajoutée sur `format`. Aucune annale dans ce lot, aucun titre changé.
 - Niveaux obtenus : **86 en 2nde · 7 en 3e** ; aucun sans niveau.
 - **« Possible aussi en 1re spé »** posé sur les 8 séries d'automatismes cochées 2nde et 1re spé : un point de 1re spé
   les ferait sortir de la 2nde, et l'exception existe pour ce cas.
