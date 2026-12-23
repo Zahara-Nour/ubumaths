@@ -5,11 +5,11 @@ Branche `relecture/shtam` (worktree `ubumaths-wt-relecture`).
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, après l'article 42._
+_Mis à jour le 2026-12-23, après l'article 43._
 
-- **État** : articles 1 à 42 relus (41 validés, 1 abandonné), chacun commité et poussé sur `main`. Journal sorti des archives le 2026-12-20 (archivé par erreur le 2026-10-10).
-- **Prochaine action** : article 43, `bedonstan-carreleur-pentagones`, puis les 12 suivants dans l'ordre des dates. Afficher **le texte complet** de chaque article (David le demande), puis les remarques.
-- **En attente de David** : animation du tri à bulles pour l'article 34 (nouveau bloc ubumark `tri`, sur le modèle d'`engrenages`) : la veut-il, et chantier tout de suite (phase 0) ou ligne dans `outils-manquants.md` ?
+- **État** : articles 1 à 43 relus (42 validés, 1 abandonné), chacun commité et poussé sur `main`. Journal sorti des archives le 2026-12-20 (archivé par erreur le 2026-10-10).
+- **Prochaine action** : article 44, `bedonstan-nombre-d-or`, puis les 11 suivants dans l'ordre des dates. Afficher **le texte complet** de chaque article (David le demande), puis les remarques.
+- **En attente de David** : rien. Tri à bulles animé (article 34) : barres validées, n° 127 de `outils-manquants.md`, chantier à lancer à part ; outil de pavages : ligne « 1re techno » gardée, pas de chantier.
 - **Titres** : David préfère les titres **courts** à double sens (« La Garde joue les dominos », « La tortue partait favorite », « Mère Ubu fait demi-tour ») aux titres en deux moitiés.
 - **Pièges** : la course au push (`main` avance pendant les vérifs) → un seul nouvel essai, rebase puis push ; prettier du hook n'abîme pas les articles (`.prettierignore`) ; une personne vivante peut être citée dans le vrai du faux, jamais parodiée (règle du 2026-12-20).
 - **Worktree** : `ubumaths-wt-relecture`, branche `relecture/shtam`, remise sur `origin/main` par rebase avant chaque push. Hors relecture : `czar-cle-publique.md` non suivi dans `ubumaths-wt-shtam-rsa`, jamais commité.
@@ -58,6 +58,7 @@ _Mis à jour le 2026-12-23, après l'article 42._
 | 40  | 2027-02-04 | Mère Ubu se taille la part du lion (`nombrilie-tarte-fractions`)                                | ✅ validé — réécrit (l'ancien était « incompréhensible » : vol sans erreur de maths) : Mère Ubu additionne 1/3 + 1/4 = 2/7, garde 5/7, Bougrelas refait le calcul en douzièmes (5/12) ; chute « tiers de confiance » gardée ; chapô « jamais si bien servi que par soi-même » ; vrai du faux : erreur classique chiffrée, fractions égyptiennes                                                                                                                                               |
 | 41  | 2027-02-08 | Mère Ubu fait demi-tour (`bedonstan-ruban-de-moebius`)                                          | ✅ validé — réécrit entièrement à la demande de David (peintres et procès remplacés) : courroie du moulin de Mère Ubu, un demi-tour d'Achras la fait durer deux mois, deux demi-tours lui rendent ses deux faces ; chute « Mère Ubu a fait demi-tour », Achras paie la courroie ; vrai du faux : ligne de 60 cm sur 30 cm, tour complet = deux faces, courroies et rubans encreurs réels, Listing                                                                                             |
 | 42  | 2027-02-11 | La carte qui couvre le Royaume (`bedonstan-carte-echelle-un`)                                   | ✅ validé — « frontière russe » remplacée par « la mer jusqu'à la frontière de l'Empire du Czar » ; titre court à double sens (couvrir) ; chute « une carte du Royaume couvre largement un lit » ; vrai du faux : Borges (1946) ajouté après Carroll                                                                                                                                                                                                                                          |
+| 43  | 2027-02-15 | Le carreleur reste sur le carreau (`bedonstan-carreleur-pentagones`)                            | ✅ validé — Mère Ubu refuse de payer les trous (au lieu d'exiger qu'on les lui facture), renvoie le carreleur ; chute « trou dans le budget » ; titre « rester sur le carreau » ; vrai du faux corrigé (Hales 1999 : aucun découpage ne fait mieux, pas seulement parmi les trois formes), bords chiffrés, Pappus, Marjorie Rice ; 3 figures SVG générées par script (pavages réguliers, trou de 36°, pavage du Caire)                                                                        |
 
 ## Outillage ajouté pendant la relecture
 

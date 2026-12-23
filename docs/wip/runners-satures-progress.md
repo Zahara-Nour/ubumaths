@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, après #4472._
+_Mis à jour le 2026-12-23 en fin de matinée, après #4472 et le relevé de CI._
 
-- **État** : PR 1 (#4446), PR 2 (#4452), PR 3 (#4463) et PR 4 (#4472) mergées ; PR 4 : les fichiers de séries (`scripts/series/chapitres/*.json`) passent par la CI allégée des PR de contenu, avec un test qui relit chaque fichier (validé par David le 2026-12-23). #4468 (pnpm 12.10.1, hors chantier) a débloqué le Security Audit.
-- **Prochaine action** : (1) regarder la CI de la première PR de séries après #4472 : porte « contenu=true », jobs sautés, durée du shard 1 ; (2) revérifier le CodeQL planifié (`gh run list --workflow codeql.yml --event schedule`) et compter les passages de `suite-entiere-main.yml` sur une deuxième nuit : si des créneaux sautent encore, proposer à David un cron horaire ; (3) regarder la première PR en portée « cible » ; (4) décision 2 de David (essai de « Vercel pendant la CI de la version », amende l'ADR 0021) ; puis décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards).
-- **En attente de David** : rien.
-- **Pièges en cours** : le chemin « cible » n'a pas encore été vu en CI ; vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`) ; un rouge de `suite-entiere-main.yml` est rejoué au passage suivant, qui peut venir 2 à 7 heures plus tard (créneaux sautés par GitHub) ; un test qui lit les séries doit écrire `scripts/series/chapitres` en clair ; une autre session tient `ubumaths-wt-faille-parse5` : ne pas y toucher.
+- **État** : PR 1 (#4446), PR 2 (#4452), PR 3 (#4463) et PR 4 (#4472) mergées. Relevé fait (section « Relevé du 2026-12-23, fin de matinée ») : la CI allégée des PR de séries marche (#4492, moins de 6 min) ; la portée « cible » marche (3 PR, 40 à 50 % de minutes de runner en moins) mais ne raccourcit presque pas l'attente (Type Check, et shard client 1 seul avec jusqu'à 200 fichiers).
+- **Prochaine action** : (1) lire le résultat du CodeQL planifié parti à 10:55 UTC (`gh run list --workflow codeql.yml --event schedule`) ; (2) compter les passages de `suite-entiere-main.yml` sur la deuxième nuit (du 23 au 24/12) : si des créneaux sautent encore, proposer à David un cron horaire ; (3) réponse de David sur le partage des tests ciblés entre les shards ; (4) décision 2 de David (essai de « Vercel pendant la CI de la version », amende l'ADR 0021) ; puis décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards).
+- **En attente de David** : question posée le 2026-12-23 : en portée « cible », partager les tests liés entre les shards quand ils sont nombreux (aujourd'hui le shard 1 les lance tous, jusqu'à 200) ?
+- **Pièges en cours** : vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`) ; un rouge de `suite-entiere-main.yml` est rejoué au passage suivant, qui peut venir 2 à 7 heures plus tard (créneaux sautés par GitHub) ; un test qui lit les séries doit écrire `scripts/series/chapitres` en clair ; une autre session tient `ubumaths-wt-faille-parse5` : ne pas y toucher.
 - **Worktree / branche** : aucun.
 
 ## La demande (David, 2026-12-22)
@@ -179,3 +179,13 @@ Décision de David (2026-12-23) : oui, ranger `scripts/series/chapitres/*.json` 
 - Revue (`code-reviewer`) : ni bloquant ni défaut à corriger ; 4 détails, tous corrigés (lecture récursive, forme découpée du chemin `'series', 'chapitres'`, deux phrases de doc).
 - Doc : `docs/pratiques/environnement-de-dev.md`, `docs/pratiques/git-workflow.md`.
 - Cette PR touche `.github/` : elle-même passe par la suite entière.
+
+## Relevé du 2026-12-23, fin de matinée (après la PR 4)
+
+- **PR de séries en CI allégée** : vu sur #4492 (`scripts/series/chapitres/4-probabilites.json` et de la doc). La porte dit « contenu seul », 6 jobs sautés (Type Check, Build, Security Audit, garde SECURITY DEFINER, cliquet, tests client), shards serveur 2 à 4 en 3 à 6 s, shard 1 en 283 s (dont 250 s de tests qui lisent les modèles et les séries). Run vert en moins de 6 minutes, environ 400 s de runner, contre 13 jobs et plus de 10 minutes avant. #4474 (modèles seuls) est aussi classée « contenu seul ». #4489 (`feat/series-4e-probabilites`) est restée en suite entière, à raison : elle touchait `scripts/update-published-questions.ts`.
+- **Portée « cible » vue en CI**, sur 3 PR de code de la matinée : `fix/ecarts-calculatrice-exposant` (31 tests serveur liés sur 3 120, 197 tests client sur 690), `fix/un-souci-textes-visibles`, `fix/ecarts-cartes-exposant`. Les autres PR de code regardées (une vingtaine) sont en « complet » pour une bonne raison (migration, `e2e/`, `package.json`, workflow, `database.ts`).
+  - Tests serveur : 104 à 197 s par shard, contre 351 à 510 s en suite entière.
+  - Minutes de runner du run : 2 037 s et 2 445 s, contre 4 206 s pour une PR voisine en suite entière (`feat/un-souci-image`), soit 40 à 50 % de moins.
+  - **Attente de la PR : presque pas de gain.** Le job le plus long reste Type Check (525 à 672 s). Et sur 2 des 3 PR, le shard client 1 dure autant qu'en suite entière (674 s et 655 s) : c'est voulu par `ci-lancer-tests-cibles.sh` (« 200 au plus : le shard 1 les lance tous »), donc 197 fichiers client tournent sur un seul runner pendant que le shard 2 s'arrête au bout de 120 s. Piste à soumettre à David : au-delà d'un certain nombre de tests liés, les partager entre les shards.
+- **Suite entière sur `main`** : toujours 2 passages planifiés seulement (23:20 et 06:17 UTC) à 11:06 UTC ; les créneaux de 06:23, 08:23 et 10:23 n'ont laissé aucun run, alors qu'une vingtaine de PR ont été mergées depuis 06:17. La deuxième nuit reste à compter.
+- **CodeQL planifié** : le passage de 03:47 UTC est parti à 10:55 UTC, soit 7 heures de retard (run 51314655363). Résultat à lire.
