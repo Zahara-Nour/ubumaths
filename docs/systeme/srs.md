@@ -362,15 +362,16 @@ par `requireTeacherOfClass` (rôle `teacher` seul : le compte admin est refusé 
 
 ### Note ↔ réussite
 
-| Chemin                                          | Note FSRS                                       | Trace `skill_attempts`                 |
-| ----------------------------------------------- | ----------------------------------------------- | -------------------------------------- |
-| Question interactive (`api/skill-attempts`)     | juste → Good (3), faux → Again (1) (⁴) (⁵)      | `success`, source `auto`               |
-| Carte de cours, lieu `flash_cards` (même route) | idem                                            | source `student_self` (toutes gardées) |
-| Révision d'un paquet / d'un chapitre            | Réussi → Good (3), Pas réussi → Again (1) (⁵)   | `student_self`, lieu `review` (¹)      |
-| Évaluation (`recordSeriesReviews`)              | juste → Good, faux → Again (⁴)                  | `auto`, lieu `evaluation` (²)          |
-| Combat de la Descente (`recordCombatAnswer`)    | juste → Good (3), faux → Again (1)              | `auto`, lieu `descente` (³)            |
-| Grand Prix (`recordSeriesReviews`)              | juste → Good, faux → Again (verdict du serveur) | `auto`, lieu `grand_prix` (⁶)          |
-| Comptes de Mère Ubu (`rendreGrille`)            | juste → Good (3), faux → Again (1)              | `auto`, lieu `recreation` (⁷)          |
+| Chemin                                          | Note FSRS                                            | Trace `skill_attempts`                 |
+| ----------------------------------------------- | ---------------------------------------------------- | -------------------------------------- |
+| Question interactive (`api/skill-attempts`)     | juste → Good (3), faux → Again (1) (⁴) (⁵)           | `success`, source `auto`               |
+| Carte de cours, lieu `flash_cards` (même route) | idem                                                 | source `student_self` (toutes gardées) |
+| Révision d'un paquet / d'un chapitre            | Réussi → Good (3), Pas réussi → Again (1) (⁵)        | `student_self`, lieu `review` (¹)      |
+| Évaluation (`recordSeriesReviews`)              | juste → Good, faux → Again (⁴)                       | `auto`, lieu `evaluation` (²)          |
+| Combat de la Descente (`recordCombatAnswer`)    | juste → Good (3), faux → Again (1)                   | `auto`, lieu `descente` (³)            |
+| Grand Prix (`recordSeriesReviews`)              | juste → Good, faux → Again (verdict du serveur)      | `auto`, lieu `grand_prix` (⁶)          |
+| Comptes de Mère Ubu (`rendreGrille`)            | juste → Good (3), faux → Again (1)                   | `auto`, lieu `recreation` (⁷)          |
+| Épures d'Achras (`rendreEpure`)                 | juste, même trop longue → Good (3), faux → Again (1) | `auto`, lieu `recreation` (⁷)          |
 
 (¹) `success = note ≥ 2`, note gardée dans `grade` (`recordSrsReviewAttempt`). Avant l'ADR 0038, la
 révision écrivait la source `srs` ; ces anciennes traces se lisent « déclaré », sans réécriture.
@@ -388,8 +389,8 @@ et fin calculées par `evaluationTraceOf` ([evaluations.md](evaluations.md), env
 ADR 0052), trace écrite au client service (la policy élève refuse `grand_prix`) ; ni durée, ni fin,
 ni réponse (aucune durée allouée, CHECK de `skill_attempts`).
 
-(⁷) Même cœur que `api/skill-attempts` (`recordStudentAttempt`), après rejugement de la grille par le
-serveur (`src/lib/server/games/comptes.ts`, ADR 0060), trace écrite au client service (la policy élève
+(⁷) Même cœur que `api/skill-attempts` (`recordStudentAttempt`), après rejugement de la grille ou de l'épure par le
+serveur (`src/lib/server/games/comptes.ts`, `epures.ts`, ADR 0060), trace écrite au client service (la policy élève
 refuse `recreation`) ; ni graine, ni durée, ni réponse ([jeux-et-economie.md](jeux-et-economie.md)).
 
 (⁴) Question posée **en QCM** depuis ses erreurs prévues (chantier `idees-format`, idée 4,
@@ -435,7 +436,7 @@ Créé à la première réponse sur un modèle tagué à un point du programme ;
 un par élève (index unique `uq_srs_decks_one_programme_per_owner`). Une carte y entre si le modèle
 est tagué **et** `entersProgrammeDeck` (publié, pas une question de cours : ni carte de cours, ni
 intention Cours ou Méthode, [ADR 0057](../adr/0057-intention-d-un-modele.md)). Trois portes
-d'entrée, une seule règle : `recordStudentAttempt` (`api/skill-attempts`, combats de la Descente, Comptes de Mère Ubu),
+d'entrée, une seule règle : `recordStudentAttempt` (`api/skill-attempts`, combats de la Descente, Comptes de Mère Ubu, Épures d'Achras),
 `api/srs/review/submit`, `recordSeriesReviews`.
 Le paquet d'un chapitre n'ajoute **rien** au Programme.
 

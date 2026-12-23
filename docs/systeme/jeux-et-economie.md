@@ -72,7 +72,7 @@ relit depuis la tuile « Gidouilles » de son accueil (« Journal des Gidouilles
 fiche de l'élève.
 
 **Les jeux.** Le menu public « Jeux » mène au catalogue : Trio (trouver a × b ± c), Mathémo (un mot
-de maths à deviner), Démineur, 2048, Cache-cache, les Comptes de Mère Ubu, et le Grand Prix
+de maths à deviner), Démineur, 2048, Cache-cache, les Comptes de Mère Ubu, les Épures d'Achras, et le Grand Prix
 (la course lancée par le prof en classe, qui ne rapporte pas de gidouilles et a sa propre doc). Les
 six jeux se jouent **sans compte** ; il faut être connecté pour gagner des gidouilles, entrer au classement et garder
 ses statistiques.
@@ -120,6 +120,16 @@ grille pour tous, une nouvelle chaque jour ; le classement de l'école compte le
 réussis dans le mois (prénom seul, jamais de temps). Une grille réussie rapporte comme les autres
 jeux ; le serveur refait la grille et revérifie les cases rayées avant de payer. Le Compte de la
 veille rendu après minuit est refusé : « Ce Compte était celui d'hier : voici celui du jour ».
+
+**Les Épures d'Achras** : 20 constructions à la règle et au compas, les mêmes figures pour tous (médiatrice, milieu,
+triangle équilatéral, bissectrice, perpendiculaire, hauteur, parallèle), chacune avec un **nombre de gestes** à ne pas
+dépasser. Un geste est un trait encore là à la fin ; un trait effacé ou un point ne compte pas. L'épure est gagnée si
+elle est juste et tient dans ce nombre. Juste mais plus longue (« Juste, mais en 5 gestes : on peut en 3. »), elle ne
+rapporte rien mais ouvre la suivante, et compte comme une bonne réponse. Ni indice ni corrigé. Tout se joue sans
+compte ; pour un élève connecté (avec consentement), chaque construction vérifiée compte comme une réponse, et la
+première épure gagnée du jour rapporte une gidouille, une fois la construction rejugée par le serveur. L'avancement
+est gardé sur l'appareil.
+
 Trio ne rapporte rien. Le démineur a en plus des **tournois** (créés par le prof pour ses classes,
 avec un podium payé en gidouilles), des statistiques et des succès.
 
@@ -260,6 +270,9 @@ sont ouverts comme à tous.
   sans donnée de plus) ; classement du Compte du jour au nombre de réussites du mois, jamais au
   temps (pas de chronomètre déguisé). Les défis restent hors des jeux de classe et de la Descente :
   trop longs pour leur rythme.
+- **Les Épures d'Achras** (2026-12-23, chantier `epures-achras`) : deuxième défi passé par toute la chaîne. Pas encore
+  d'épure du jour ni de classement : avec 7 constructions, la même reviendrait chaque semaine ; ils viendront
+  avec les constructions du lot 2. Une épure juste mais trop longue ouvre la suivante, pour ne bloquer personne.
 
 ### Ce qu'on pourrait améliorer
 
@@ -307,15 +320,16 @@ Catalogue : `src/routes/(public)/games/+page.svelte` (Trio, Mathémo, Démineur,
 masqué ; Navadra commenté). Il mène aussi au Grand Prix (`/grand-prix?depuis=jeux`, connexion requise), course
 lancée par le prof en classe, sans gidouilles (cf. [grand-prix.md](grand-prix.md)).
 
-| Jeu                     | Page                                                            | API / logique                                                                                                                                                                                                                                       | Gidouilles                                      |
-| ----------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| **Démineur**            | `src/routes/(public)/games/minesweeper/+page.svelte`            | `src/routes/api/games/minesweeper/` (start, `[id]/complete`, hint, detect, undo, loss) ; store `src/lib/stores/minesweeper.svelte.ts`                                                                                                               | oui, par `complete_minesweeper_game`            |
-| **2048**                | `src/routes/(public)/games/2048/+page.svelte`                   | logique pure `src/routes/(public)/games/2048/game-logic.ts` ; `src/routes/api/games/2048/scores/+server.ts`                                                                                                                                         | oui, `src/lib/server/games/reward-2048.ts`      |
-| **Mathémo** (mot)       | `src/routes/(public)/games/mathemo/+page.svelte`                | `src/routes/(public)/games/mathemo/game.svelte.ts` ; `src/routes/api/games/mathemo/scores/+server.ts`                                                                                                                                               | oui, `src/lib/server/games/reward-mathemo.ts`   |
-| **Cache-cache**         | `src/routes/(public)/games/cache-cache/+page.svelte`            | logique pure `src/lib/games/polonais-masque/` ; composants `src/lib/components/game/polonais-masque/` ; duel : `src/routes/api/games/polonais-masque/duel/`                                                                                         | oui, `src/lib/server/polonais-masque/reward.ts` |
-| **Comptes de Mère Ubu** | `src/routes/(public)/games/comptes/+page.svelte`                | grilles `src/lib/games/comptes/comptes.ts`, avancement `progression.ts` ; partie `src/lib/components/game/comptes/ComptesPartie.svelte` ; `src/routes/api/games/comptes/+server.ts` → `src/lib/server/games/comptes.ts` (grille retirée et rejugée) | oui, `record_game_reward` type `comptes`        |
-| **Trio** (a × b ± c)    | `src/routes/(public)/games/trio/+page.svelte`                   | tout dans `src/routes/(public)/games/trio/Trio.svelte`                                                                                                                                                                                              | non                                             |
-| **Énigmes**             | `src/routes/(protected)/dashboard/student/riddles/+page.svelte` | `src/routes/api/riddles/[id]/submit/+server.ts` ; validation `src/lib/utils/riddle-validator.ts`                                                                                                                                                    | oui, par `submit_riddle_attempt`                |
+| Jeu                     | Page                                                            | API / logique                                                                                                                                                                                                                                                  | Gidouilles                                      |
+| ----------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| **Démineur**            | `src/routes/(public)/games/minesweeper/+page.svelte`            | `src/routes/api/games/minesweeper/` (start, `[id]/complete`, hint, detect, undo, loss) ; store `src/lib/stores/minesweeper.svelte.ts`                                                                                                                          | oui, par `complete_minesweeper_game`            |
+| **2048**                | `src/routes/(public)/games/2048/+page.svelte`                   | logique pure `src/routes/(public)/games/2048/game-logic.ts` ; `src/routes/api/games/2048/scores/+server.ts`                                                                                                                                                    | oui, `src/lib/server/games/reward-2048.ts`      |
+| **Mathémo** (mot)       | `src/routes/(public)/games/mathemo/+page.svelte`                | `src/routes/(public)/games/mathemo/game.svelte.ts` ; `src/routes/api/games/mathemo/scores/+server.ts`                                                                                                                                                          | oui, `src/lib/server/games/reward-mathemo.ts`   |
+| **Cache-cache**         | `src/routes/(public)/games/cache-cache/+page.svelte`            | logique pure `src/lib/games/polonais-masque/` ; composants `src/lib/components/game/polonais-masque/` ; duel : `src/routes/api/games/polonais-masque/duel/`                                                                                                    | oui, `src/lib/server/polonais-masque/reward.ts` |
+| **Comptes de Mère Ubu** | `src/routes/(public)/games/comptes/+page.svelte`                | grilles `src/lib/games/comptes/comptes.ts`, avancement `progression.ts` ; partie `src/lib/components/game/comptes/ComptesPartie.svelte` ; `src/routes/api/games/comptes/+server.ts` → `src/lib/server/games/comptes.ts` (grille retirée et rejugée)            | oui, `record_game_reward` type `comptes`        |
+| **Épures d'Achras**     | `src/routes/(public)/games/epures/+page.svelte`                 | épures `src/lib/server/games/epures-modeles.ts`, juge `src/lib/games/epures/epures.ts`, avancement `progression.ts` ; partie `src/lib/components/game/epures/EpurePartie.svelte` ; `src/routes/api/games/epures/+server.ts` → `src/lib/server/games/epures.ts` | oui, `record_game_reward` type `epures`         |
+| **Trio** (a × b ± c)    | `src/routes/(public)/games/trio/+page.svelte`                   | tout dans `src/routes/(public)/games/trio/Trio.svelte`                                                                                                                                                                                                         | non                                             |
+| **Énigmes**             | `src/routes/(protected)/dashboard/student/riddles/+page.svelte` | `src/routes/api/riddles/[id]/submit/+server.ts` ; validation `src/lib/utils/riddle-validator.ts`                                                                                                                                                               | oui, par `submit_riddle_attempt`                |
 
 Côté prof, les énigmes se gèrent sous `src/routes/(protected)/dashboard/teacher/contenu/enigmes/`
 (création, énigme du jour, validation des réponses libres, stats). L'énigme du jour, quand le prof n'en
@@ -514,7 +528,7 @@ _Vérifié le 2026-12-19._
    onglets), la seconde attend, puis échoue sur « Attempt not found or already validated » au lieu
    d'écraser le verdict (preuve `tests/integration/enigme-validee-a-la-main.test.ts`).
    `record_game_reward` (baseline) n'accepte que
-   `minesweeper`, `riddle`, `2048`, `mathemo` (et `comptes` depuis `20261219210445`, `cache_cache` depuis `20261220112436`), et verse `1` à la première victoire du jour **de ce
+   `minesweeper`, `riddle`, `2048`, `mathemo` (et `comptes` depuis `20261219210445`, `cache_cache` depuis `20261220112436`, `epures` depuis `20261223215719`), et verse `1` à la première victoire du jour **de ce
    type de jeu** (`daily_game_rewards.is_first_win_of_day`), `0` ensuite. ⚠️ L'ancienne doc disait
    le cap « partagé entre jeux » : c'est faux depuis l'ajout de 2048 et Mathémo (commentaire de la
    fonction : « 1 gidouille/day PER GAME TYPE »). Elle n'accepte que le **serveur** (client
@@ -555,6 +569,16 @@ _Vérifié le 2026-12-19._
      serveur ne sait donc pas si l'élève a ouvert un registre ; la solution d'un registre se
      calcule depuis le code de la page. Le gain reste borné par les plafonds (1 par jour, 6 au
      bonus de la semaine).
+   - **Épures d'Achras** : `valeurEpure` (`src/lib/games/epures/campagne.ts`), fixe par épure : 1 à 6 → 2, 7 à 12 → 3,
+     13 et 14 → 4, 15 à 20 → 5. Une épure = une variation d'un modèle publié et une graine fixe
+     (`src/lib/server/games/epures-modeles.ts`, lu au client anonyme) : corriger le modèle corrige l'épure ;
+     modèle dépublié → épure « indisponible », qui ne bloque pas la suivante. La page et le serveur jugent avec le
+     même `jugerEpure` (`src/lib/games/epures/epures.ts`, juge du bloc) : `gagnee`, `trop_longue`, `fausse`.
+     `rendreEpure` (`src/lib/server/games/epures.ts`) enregistre chaque construction comme réponse au modèle (lieu
+     `recreation`, jamais le tracé ; trop longue = réponse juste), puis verse la gidouille si elle est gagnée ;
+     `renvoi` et limite de 20 par minute comme les Comptes. Avancement : `src/lib/games/epures/progression.ts`
+     (épures gagnées, épures justes). Limites connues : le texte du bloc, solution de l'auteur comprise, est dans la
+     page (comme dans une série libre) ; le serveur ne sait pas quelles épures l'élève a ouvertes. Gain borné par les plafonds.
    - **Cache-cache** : `soloRewardValue` / `duelRewardValue` (`src/lib/games/polonais-masque/reward.ts`) :
      solo contre le Galopin 1, contre le Czar 3, duel gagné 4 ; +1 pour les fractions, les figures et
      les courbes (au plus 5). Solo : la partie vit dans le navigateur, qui déclare la victoire

@@ -150,6 +150,8 @@ const ALLOWED_SERVICE_ROLE_PATHS = [
 	'/api/games/mathemo/scores',
 	// Comptes de Mère Ubu : Comptes du jour et récompense, après rejugement de la grille
 	'/api/games/comptes',
+	// Épures d'Achras : trace en récréation et récompense, après rejugement de la construction
+	'/api/games/epures',
 	// Cartes VIP (Q131-Q137) : attribution, défausse, restitution, verrous et
 	// traduction d'instances réservés au serveur, appelés APRÈS les contrôles
 	// des routes (exchange, choose, marché)

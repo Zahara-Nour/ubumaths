@@ -2,19 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, phase 0 de la récréation écrite._
+_Mis à jour le 2026-12-23, récréation codée._
 
-- **État** : étapes 1 à 3 finies. Bloc en prod (v0.171.0), 7 modèles du lot 1 publiés. **Récréation** (étape 4) :
-  questions 1 à 5 tranchées par David, phase 0 écrite (§ Étape 4), rien de codé.
-- **Prochaine action** : dès la validation de la phase 0, ouvrir un worktree et coder (tests d'abord). Ensuite le lot 2
-  (tangente, centre, carré), puis l'épure du jour et le classement.
-- **En attente de David** : valider la phase 0 de la récréation (§ Étape 4), question d'accès comprise.
+- **État** : étapes 1 à 3 finies (bloc en prod, 7 modèles du lot 1 publiés). **Récréation** (étape 4) codée sur
+  `feat/epures-achras-recreation` : page `/games/epures`, 20 épures, gidouille du jour, réponses enregistrées.
+- **Prochaine action** : merger la PR, jouer la migration `20261223215719` ; puis le lot 2 (tangente, centre, carré),
+  puis l'épure du jour et le classement de l'école.
+- **En attente de David** : le `deploy:prod`, quand il veut.
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; `hauteur(A, B, C)` refusée
   sur papier uni (écrire `perpendiculaire(A, BC)`) ; instruction imbriquée
   (`perpendiculaire(A, droite(O, A))`) : la droite attendue lue est l'intérieure (§ Les deux
   vérifications), à corriger avant le lot 2.
-- **Worktree** : aucun ; en ouvrir un neuf pour la suite.
+- **Worktree** : `../ubumaths-wt-epures-achras`, retiré au merge ; en ouvrir un neuf pour la suite.
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 3 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
@@ -268,7 +268,7 @@ Déjà décidé ([ADR 0038](../adr/0038-contenu-d-une-trace.md)) : une trace par
 - **Q5** une gidouille par jour, à la première épure réussie, rejugée par le serveur.
 - **Juste mais trop longue** : pas gagnée, aucun gain, mais réponse enregistrée **juste**, comme en série.
 
-### Phase 0 (écrite le 2026-12-23, à valider)
+### Phase 0 (validée par David le 2026-12-23, accès aux données et ajouts compris)
 
 **Nominal**
 
@@ -306,5 +306,14 @@ table. **Personne ne lit rien de plus qu'avant.**
 
 **Compendium** : une ligne à la fiche du Professeur Achras.
 
-**Ajouts de Claude, à valider avec le reste** : la suivante s'ouvre après une épure juste mais trop longue (5), les
+**Ajouts de Claude, validés avec le reste** : la suivante s'ouvre après une épure juste mais trop longue (5), les
 valeurs du bonus de la semaine (7), ni indice ni corrigé (14).
+
+### Écriture (2026-12-23)
+
+- `src/lib/games/epures/` (campagne, juge, avancement), `src/lib/server/games/epures-modeles.ts` (variation + graine
+  8100 + n), `epures.ts`, route `POST /api/games/epures`, `EpurePartie.svelte`, page, catalogue, plan du site.
+- Épure indisponible → 404 `epure_indisponible` ; construction illisible → 400.
+- Intégration rouge sans la migration (gidouille en échec, libellés absents), verte avec.
+- Vu à l'écran (téléphone, 390 px) : les 20 figures ; médiatrice fausse, trop longue, gagnée au toucher
+  (`e2e/verifs/epures-achras.spec.ts`).

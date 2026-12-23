@@ -387,7 +387,7 @@ Deux référentiels, deux usages (la famille A, ex-`skills`, n'existe plus :
   colonnes (anciennes traces). Mêmes lecteurs que le reste de la ligne : l'élève, le professeur.
   Une trace `evaluation` (contrôle), `descente` (combat de la Descente de la Vistule),
   `grand_prix` (Grand Prix de Phynances, ni durée ni réponse), `czar` (Bataille contre le Czar,
-  idem) ou `recreation` (Comptes de Mère Ubu, idem) est **écrite par le serveur seulement** : la policy `skill_attempts_insert_own_student` la
+  idem) ou `recreation` (Comptes de Mère Ubu, Épures d'Achras, idem) est **écrite par le serveur seulement** : la policy `skill_attempts_insert_own_student` la
   refuse à l'élève (`place not in ('evaluation', 'descente', 'grand_prix', 'czar', 'recreation')`,
   `20261111111212`, `20261118060323`, `20261210055258`, `20261213113628` puis `20261223182011`) ; ses traces sans
   lieu restent acceptées.
@@ -1227,7 +1227,7 @@ _Vérifié le 2026-12-08._
 
 ### Jeux, défis et récompenses
 
-Jeux (démineur, 2048, Mathémo, Comptes de Mère Ubu, combats), énigmes, succès, compagnons et économie (gidouilles, cartes
+Jeux (démineur, 2048, Mathémo, Comptes de Mère Ubu, Épures d'Achras, combats), énigmes, succès, compagnons et économie (gidouilles, cartes
 VIP, récompenses hebdomadaires). Détail : [jeux-et-economie.md](jeux-et-economie.md),
 [buddy-palotins.md](buddy-palotins.md). Pivots : `minesweeper_games`, `riddles` → `riddle_attempts`,
 `achievements` → `student_achievements`, `student_buddies`, `reward_events`, `gidouilles_activity`.
@@ -1311,6 +1311,9 @@ sur 24 heures glissantes**, coupé au plafond, libellé « Descente : victoire c
 en combat sont des traces au lieu `descente`, que la policy d'insertion de l'élève refuse ; le
 prof (source `teacher`) et l'admin peuvent en écrire, comme pour `evaluation` (leurs policies ne
 filtrent pas le lieu). Les deux tables figurent dans l'export RGPD (`src/routes/api/account/export/+server.ts`). Test : `tests/integration/descente-fondations.test.ts`.
+Les Épures d'Achras (migration `20261223215719`, chantier `epures-achras`) : le type de jeu `epures` seul, mêmes liste
+blanche, contraintes et libellés, aucune table. Test : `tests/integration/epures-achras.test.ts`.
+
 Les Comptes de Mère Ubu, jeu de récréation (migration `20261219210445`, chantier `comptes-mere-ubu`) :
 type de jeu `comptes` de `record_game_reward` (liste blanche de `credit_daily_game_reward`,
 contraintes de `daily_game_rewards` et `weekly_best_rewards`, libellés « Comptes de Mère Ubu : … »
