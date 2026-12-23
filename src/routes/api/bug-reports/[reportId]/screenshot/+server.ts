@@ -14,6 +14,7 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireAuth } from '#lib/server/middleware/auth.ts';
+import { rateLimit } from '#lib/server/middleware/rateLimit.ts';
 import {
 	MAX_IMAGE_SIZE_BYTES,
 	validateFileSignature
@@ -41,6 +42,9 @@ const EXTENSION_BY_TYPE: Record<AllowedType, string> = {
 
 export const POST: RequestHandler = async ({ params, request, locals }) => {
 	const { user } = await requireAuth(locals);
+
+	// Une image par signalement, et 10 signalements par heure : le double laisse de la marge
+	await rateLimit(`bug-report-screenshot:${user.id}`, 20, 60 * 60 * 1000);
 
 	// Validate report ID
 	const idValidation = reportIdSchema.safeParse(params.reportId);

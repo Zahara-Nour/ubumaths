@@ -60,7 +60,10 @@ pas », « Erreur dans l'exercice », « Autre »). **Le choix envoie aussitôt*
 seul (« Ça ne marche pas : Révisions »). Partent sans rien demander : l'adresse de la page, le
 navigateur, la taille de l'écran, la version du site et les dernières actions (sur quel bouton on a
 cliqué, jamais ce qu'on a tapé, ni un nom). **Dans un exercice**, partent aussi la question ou
-l'exercice affiché et la réponse commencée : le panneau l'annonce. L'admin reçoit une notification à chaque signalement neuf.
+l'exercice affiché et la réponse commencée : le panneau l'annonce. **Une image de la page** est jointe
+aussi : on la voit en petit, et une case la retire. Les textes tapés dans un champ y sont remplacés par
+des points ; dans la messagerie, le chat et la modération, il n'y a jamais d'image, et une conversation avec le
+tuteur n'y paraît pas. L'admin reçoit une notification à chaque signalement neuf.
 
 <!-- capture: /dashboard/bug-reports compte=eleve zone="[data-slot=card]:has([data-slot=card-content] button)" -->
 
@@ -381,8 +384,15 @@ _Vérifié le 2026-12-08._
   « Quitter » des séances, fenêtre d'un exercice de fiche, Navadra, page d'erreur. Tant qu'un bouton est dans la
   page, celui de la barre s'efface (`problem-report.svelte.ts`) ; aucun n'est en position fixe (E123).
   Le contexte est lu **au moment de l'envoi** (un `$derived` sur `location.href` ne se recalcule
-  jamais : le deuxième signalement portait la page du premier). Pas de capture d'écran pour l'instant :
-  la route existe, le panneau ne la propose pas. `FreezeReportPrompt` s'ouvre après un gel.
+  jamais : le deuxième signalement portait la page du premier). `FreezeReportPrompt` s'ouvre après un gel.
+- **Image de la page** (`page-capture.ts`, `@zumer/snapdom` chargé à la demande) : prise à l'ouverture,
+  sans retarder le panneau, limitée à l'écran visible, en JPEG. Choisi après essai sur de vraies pages à
+  formules (2026-12-23) : 0,1 à 0,35 s, contre 0,3 à 7 s pour `modern-screenshot` et `html-to-image` ;
+  moteurs de Chrome et de Safari. Envoyée **après** le signalement (`/screenshot`), et seulement
+  si elle a été montrée : ratée ou en retard, le signalement part sans elle. ⚠️ `PRIVATE_SEGMENTS` : pages sans image, à
+  compléter pour toute nouvelle page de conversation ; un composant de conversation posé ailleurs
+  porte `data-capture="exclude"` (`TutorChat`, `ChatBot`). ⚠️ `maskTypedText` masque les champs sur la
+  copie, sauf `math-field` (réponse annoncée).
 - **Travail en cours** (`work-in-progress.svelte.ts`, `session_context.work`) : `QuestionCard`,
   `FlashCard`, `ExerciseDisplay`, la fenêtre d'un exercice de fiche et la page d'un exercice Python se
   déclarent par `provideWorkInProgress`. Relevé **à l'ouverture** du panneau (`openProblemReport`),
@@ -428,7 +438,7 @@ _Vérifié le 2026-12-08._
 - **`/api/bug-reports/batch`** : `PATCH` et `DELETE` en lot, admin, 100 rapports au plus.
   Chaque écriture vérifie ses lignes : un rapport intact (inconnu, refus de la RLS) va dans
   `failed`, et `success` ne vaut `true` que si tout le lot a été traité.
-- **`/api/bug-reports/[reportId]/screenshot`** : `POST`, l'auteur seul. Taille plafonnée
+- **`/api/bug-reports/[reportId]/screenshot`** : `POST`, l'auteur seul, 20 par heure. Taille plafonnée
   par `MAX_IMAGE_SIZE_BYTES`, signature binaire vérifiée (`validateFileSignature`).
   Chemin `<id utilisateur>/<id du rapport>/<horodatage>.<ext>` dans le bucket
   `bug-report-screenshots` ; l'extension vient du type vérifié (`jpg`, `png`, `gif`, `webp`),
@@ -693,8 +703,8 @@ le cron lui-même est hors migrations : il figure dans
 `error_logs` et `error_occurrences` au-delà de **30 jours** (écrit par
 `supabase/migrations/20261015090500_conservation_c11.sql`, définition courante dans
 `20261121205833_mesures_web_vitals.sql`), et `web_vital_samples` au-delà de 90 jours
-(`purge_web_vital_samples()`). Aucune purge automatique de `bug_reports` : ils restent jusqu'à
-suppression par l'admin ou du compte.
+(`purge_web_vital_samples()`). `bug_reports` et leurs captures partent par une autre tâche,
+`/api/cron/bug-reports-retention` (90 jours après traitement, 1 an au plus).
 
 _Vérifié le 2026-12-08._
 
@@ -723,6 +733,8 @@ _Vérifié le 2026-12-08._
 - `src/lib/server/__tests__/bug-report-screenshots.test.ts` : URL signées.
 - `src/lib/components/bug-reports/__tests__/work-in-progress.svelte.test.ts` : question, exercice et
   réponse relevés ; à l'écran, `e2e/verifs/un-souci-question.spec.ts`.
+- `src/lib/components/bug-reports/__tests__/page-capture.svelte.test.ts` : pages sans image, textes
+  masqués, réponse en maths lisible ; à l'écran, `e2e/verifs/un-souci-image.spec.ts`.
 - `src/routes/api/bug-reports/__tests__/rate-limit.test.ts` : le 11ᵉ signalement reçoit 429.
 - `src/lib/server/__tests__/bug-report-errors.test.ts` : erreurs de l'auteur dans la fenêtre de
   5 minutes, et seulement elles ; requêtes lentes à part ; copie ancienne remplacée ; une lecture

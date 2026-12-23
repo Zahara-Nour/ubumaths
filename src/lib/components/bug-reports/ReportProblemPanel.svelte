@@ -8,12 +8,17 @@
 
 	En haut de l'écran : en bas, le clavier du téléphone cacherait les choix. Un envoi raté
 	laisse le panneau ouvert et la phrase intacte.
+
+	L'image de la page est cochée d'avance et se retire d'un geste. ⚠️ Elle ne part que si elle a été
+	montrée : pas encore prête à l'appui, le signalement part sans elle. Elle est envoyée APRÈS le
+	signalement, qui ne dépend donc jamais d'elle.
 -->
 
 <script lang="ts">
 	import { refreshAll } from '$app/navigation';
 	import { page } from '$app/state';
 	import * as Dialog from '#lib/components/ui/dialog/index.ts';
+	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import { Textarea } from '#lib/components/ui/textarea/index.ts';
@@ -36,10 +41,47 @@
 	let sending = $state(false);
 	let failure = $state<string | null>(null);
 	let content = $state<HTMLElement | null>(null);
+	let withImage = $state(true);
+	/** L'image montrée, et son adresse d'affichage */
+	let preview = $state.raw<{ blob: Blob; url: string } | null>(null);
 
 	const hasAnswer = $derived(problemReport.work.some((work) => work.answer));
 
+	// Aperçu de l'image, dès qu'elle est prête ; cochée de nouveau à chaque ouverture
+	$effect(() => {
+		const image = problemReport.image;
+		let url: string | null = null;
+		let gone = false;
+		withImage = true;
+		void image?.then((blob) => {
+			if (gone || !blob) return;
+			url = URL.createObjectURL(blob);
+			preview = { blob, url };
+		});
+		return () => {
+			gone = true;
+			if (url) URL.revokeObjectURL(url);
+			preview = null;
+		};
+	});
+
 	// Functions
+
+	/** Jamais d'erreur montrée : le signalement, lui, est arrivé. */
+	async function sendImage(reportId: string, blob: Blob) {
+		try {
+			const body = new FormData();
+			body.append('image', new File([blob], 'page.jpg', { type: blob.type }));
+			await fetch(`/api/bug-reports/${reportId}/screenshot`, { method: 'POST', body });
+		} catch {
+			// Connexion coupée entre les deux envois : signalement sans image
+		}
+	}
+
+	async function createdReportId(response: Response): Promise<string | null> {
+		const body: { report?: { id?: string } } | null = await response.json().catch(() => null);
+		return body?.report?.id ?? null;
+	}
 
 	/** Lu au moment de l'envoi, jamais avant : la page change sans que ce composant soit recréé. */
 	function buildReport(category: BugReportCategory): CreateBugReportRequest {
@@ -72,6 +114,8 @@
 		if (sending) return;
 		sending = true;
 		failure = null;
+		// Relevée maintenant : le panneau fermé peut être rouvert sur une autre page
+		const image = withImage ? preview?.blob : undefined;
 		try {
 			const response = await fetch('/api/bug-reports', {
 				method: 'POST',
@@ -82,6 +126,8 @@
 				failure = failureMessage(response.status);
 				return;
 			}
+			const reportId = image && (await createdReportId(response));
+			if (image && reportId) void sendImage(reportId, image);
 			note = '';
 			problemReport.open = false;
 			toaster.success('Merci, c’est envoyé !');
@@ -104,6 +150,7 @@
 >
 	<Dialog.Content
 		bind:ref={content}
+		data-capture="exclude"
 		class="top-4 max-h-[calc(100dvh-2rem)] translate-y-0 overflow-y-auto"
 		onOpenAutoFocus={(event) => {
 			// Pas de focus dans la case : le clavier du téléphone s'ouvrirait tout seul
@@ -140,6 +187,23 @@
 			{/each}
 		</div>
 
+		{#if preview}
+			<div class="flex items-center gap-3">
+				<MyCheckbox
+					bind:checked={withImage}
+					disabled={sending}
+					label="Joindre l’image de la page"
+				/>
+				{#if withImage}
+					<img
+						src={preview.url}
+						alt="Ce qui sera envoyé : la page telle qu’elle est à l’écran"
+						class="max-h-28 max-w-[45%] rounded border border-border"
+					/>
+				{/if}
+			</div>
+		{/if}
+
 		<p role="status" class="text-sm text-muted-foreground">
 			{#if sending}Envoi…{/if}
 		</p>
@@ -149,8 +213,10 @@
 
 		<p class="text-xs text-muted-foreground">
 			Partent aussi : ton nom, la page,
+			{#if preview && withImage}son image,{/if}
 			{#if hasAnswer}l’exercice et ta réponse en cours,{:else if problemReport.work.length > 0}l’exercice,{/if}
-			tes derniers clics, ton navigateur et la taille de ton écran. Jamais ce que tu as tapé ailleurs.
+			tes derniers clics, ton navigateur et la taille de ton écran. Jamais les textes que tu as tapés
+			ailleurs.
 		</p>
 	</Dialog.Content>
 </Dialog.Root>
