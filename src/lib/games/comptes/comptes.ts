@@ -18,7 +18,7 @@
  * @module games/comptes/comptes
  */
 
-import type { Case, GrilleRayer, Nombres } from '#lib/ubumark/types/rayer.ts';
+import type { Case, GrilleRayer, Nombres, NombresKind } from '#lib/ubumark/types/rayer.ts';
 import { tirerGrille } from '#lib/ubumark/utils/rayer-moteur.ts';
 import {
 	casesRayees,
@@ -53,6 +53,8 @@ interface Registre extends Format {
 /** Une grille prête à jouer : sa forme, ses nombres, ses totaux, sa solution */
 export interface GrilleComptes extends GrilleRayer {
 	echelle: 1 | 10;
+	/** Sorte des nombres de la grille */
+	sorte: NombresKind;
 }
 
 // ============================================================================
@@ -156,6 +158,13 @@ export function dateDuJour(maintenant: Date = new Date()): string {
 	}).format(maintenant);
 }
 
+/** La veille d'une date `AAAA-MM-JJ` */
+export function veilleDe(date: string): string {
+	const jour = new Date(`${date}T00:00:00Z`);
+	jour.setUTCDate(jour.getUTCDate() - 1);
+	return jour.toISOString().slice(0, 10);
+}
+
 /**
  * La grille d'une partie, la même dans le navigateur et sur le serveur ; null pour une
  * partie inconnue (registre hors campagne, graine hors bornes, date impossible).
@@ -166,7 +175,9 @@ export function grilleDe(partie: Partie): GrilleComptes | null {
 	for (let essai = 0; essai < ESSAIS_GRAINES; essai++) {
 		const graine = (format.graine + essai * PAS_GRAINE) % GRAINE_MAX;
 		const grille = tirerGrille(format.colonnes, format.lignes, format.nombres, graine);
-		if (grille !== null) return { ...grille, echelle: format.nombres.echelle };
+		if (grille !== null) {
+			return { ...grille, echelle: format.nombres.echelle, sorte: format.nombres.kind };
+		}
 	}
 	return null;
 }

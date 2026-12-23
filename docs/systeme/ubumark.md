@@ -808,6 +808,10 @@ cachée = case à la place de la limite, de son côté de la barre (`hiddenAt(li
 sa hauteur (QCM, [questions.md](questions.md)) ; sinon `null`. ⚠️ Sur papier, une marque cachée ne se distingue pas encore d'une colonne « sans
 marque » donnée (vartable 0.2.1 ne place rien sur le trait).
 
+**Nombres du tableau** : abscisses, étiquettes de ligne, valeurs et limites passent par
+`toLocaleDecimal`, à l'écran comme au PDF (`0.6375` écrit par l'auteur → « 0,6375 » en français,
+« 0.6375 » en anglais ; [ecriture-des-nombres.md](ecriture-des-nombres.md)).
+
 **Tableau trop large** (téléphone ; `VariationTable.svelte`,
 `nodes/__tests__/VariationTable-telephone.svelte.test.ts`) : le tableau défile dans `.vt-defilement`
 (positionné : un descendant absolu y reste) ; une ombre marque le bord derrière lequel il en reste

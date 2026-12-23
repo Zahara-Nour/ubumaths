@@ -58,8 +58,9 @@ campagne, un défi du jour et un classement de l'école, où elle rapporte des g
 ### Les décisions et pourquoi
 
 - **Une question d'abord, un jeu ensuite** (David, 2026-12-19) : dans une série, le défi est
-  corrigé par le serveur et compte pour la maîtrise et les révisions. En récréation, il ne
-  compte pas comme du travail.
+  corrigé par le serveur et compte pour la maîtrise et les révisions. En récréation aussi depuis le
+  2026-12-23 ([ADR 0060](../adr/0060-reponses-comptees-partout-acquis-sur-deux-jours.md)) : chaque
+  grille vérifiée par un élève connecté, juste ou fausse, est une réponse.
 - **Ni dans les jeux de classe ni dans la Descente** : 1 à 5 minutes, c'est trop long pour
   leur rythme.
 - **Pas d'aide pendant qu'on cherche, dans la question** : un total qui s'allume quand la ligne
@@ -88,8 +89,8 @@ campagne, un défi du jour et un classement de l'école, où elle rapporte des g
   corrigée par le serveur, elle **compte comme du travail** (maîtrise, révisions, Mathoux,
   pansées).
 - **Ni dans les jeux de classe, ni dans la Descente** : trop long pour leur rythme.
-- **Ensuite** seulement, il est repris en **récréation** dans « Jeux », où il ne compte pas comme du
-  travail mais rapporte des gidouilles.
+- **Ensuite** seulement, il est repris en **récréation** dans « Jeux », où il rapporte des gidouilles ;
+  ses grilles comptent aussi comme des réponses (ADR 0060).
 - Le décor (Mère Ubu, Achras…) ne va **que** dans la récréation : l'énoncé d'une question n'est
   jamais déguisé. Un nom n'entre au Compendium que quand son jeu de récréation est lancé.
 
@@ -187,7 +188,10 @@ de l'école). Le chemin pour un jeu qui rapporte :
 **Les cinq questions posées à David** (ses réponses pour les Comptes, à reposer pour chaque
 défi) :
 
-1. Compte comme du travail ? **Non** (c'est la série qui compte).
+1. Compte comme du travail ? **Oui, partout** (ADR 0060, qui remplace le « non » du 2026-12-19) : à ne
+   plus reposer. Le serveur enregistre chaque grille vérifiée, juste ou fausse, sur le modèle de même
+   sorte (`recordStudentAttempt`, lieu `recreation`, réservé au serveur ; table grille → modèle :
+   `src/lib/server/games/comptes-modele.ts`).
 2. Jouable sans compte ? **Oui** ; gains et classement réservés à l'élève connecté.
 3. Campagne : une suite fixe de grilles de plus en plus dures, **avancement dans le navigateur**
    (aucune donnée de plus en base ; sur un autre appareil, on repart du début).
@@ -197,7 +201,7 @@ défi) :
 
 **La phase 0** dit ensuite le nominal, les limites (sans compte, sans consentement parental,
 prof ou parent connecté, deux réussites le même jour, défi d'hier validé après minuit), les
-erreurs (grille fausse, envoi forgé → 400, serveur en panne), la **question d'accès** et la ligne
+erreurs (grille fausse → enregistrée, rien versé ; envoi forgé → 400 ; serveur en panne), la **question d'accès** et la ligne
 du Compendium.
 
 **Ce qui rend la victoire vérifiable.** Le navigateur envoie de quoi refaire la grille (numéro du
@@ -220,6 +224,8 @@ registre, graine ou date) et le geste de l'élève ; le serveur retire la grille
   ancien, touchait aussi 2048, Mathémo, Démineur, énigmes). Corrigé par un verrou dans
   `credit_daily_game_reward`. Une course ne se prouve qu'avec **plusieurs connexions Postgres
   simultanées** (`tests/integration/comptes-mere-ubu.test.ts`), pas avec des appels en série.
+- **Réponse comptée deux fois** : « Réessayer » la gidouille renvoie la grille ; le champ `renvoi` dit
+  que la réponse est déjà enregistrée. Les envois partent l'un après l'autre, pour garder l'ordre.
 - **Route sans limite de débit** : en mettre une (20 par minute).
 - **Messages de la page** : n'afficher « réussi » qu'après la réponse du serveur ; dire quand la
   gidouille n'a pas été enregistrée ; dire quand le défi est celui d'hier.

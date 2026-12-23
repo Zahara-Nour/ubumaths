@@ -1167,3 +1167,26 @@ describe('ligne variation: à compléter (variations-a-completer)', () => {
 		expect(filled).toContain('(bottom, top, "||", $-infinity$, $+infinity$)');
 	});
 });
+
+describe('étiquettes de ligne : nombres décimaux selon la langue (V358)', () => {
+	const node = (): VariationTableNode => ({
+		type: 'variation-table',
+		variable: 'x',
+		domain: [{ expression: '0' }, { expression: '1.5' }, { expression: '3' }],
+		rows: [
+			{
+				type: 'sign',
+				label: 'x-1.5',
+				values: new Map([['1.5', { type: 'marker', marker: 'zero' }]])
+			}
+		]
+	});
+
+	it('virgule en français, point en anglais, comme les abscisses', () => {
+		const french = generateVariationTableTypst(node());
+		expect(french).toMatch(/label: \(\(\[\$x ?- ?1","5\$\]/);
+		expect(french).not.toContain('1.5$');
+		const english = generateVariationTableTypst(node(), { language: 'en' });
+		expect(english).toMatch(/label: \(\(\[\$x ?- ?1\.5\$\]/);
+	});
+});

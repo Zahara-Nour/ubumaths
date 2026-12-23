@@ -5,6 +5,7 @@
  * Cœur commun de `POST /api/skill-attempts` (séries libres) et des réponses en
  * combat de la Descente de la Vistule : une réponse en combat compte comme une
  * réponse faite ailleurs dans Chiphre (décision 5a, docs/wip/navadra-progress.md).
+ * De même pour une grille des Comptes de Mère Ubu (récréation, ADR 0060).
  *
  * Effets, dans l'ordre :
  *   1. modèle lu aux droits du SERVEUR (un modèle repassé en brouillon pendant la
@@ -16,7 +17,7 @@
  *
  * `insertClient` : le client qui écrit la trace. Par défaut celui de l'élève (la
  * policy élève admet les lieux des séries libres) ; le client SERVICE pour un
- * lieu que l'élève ne peut pas écrire (`descente`), après vérification par
+ * lieu que l'élève ne peut pas écrire (`descente`, `recreation`), après vérification par
  * l'appelant que `studentId` est l'élève de la session.
  */
 
@@ -38,7 +39,7 @@ type SB = SupabaseClient<Database>;
 
 /** Lieux d'une trace écrite par cette voie (ADR 0038). */
 export type RecordedAttemptPlace =
-	'flash_cards' | 'typing' | 'mock_test' | 'number_race' | 'descente';
+	'flash_cards' | 'typing' | 'mock_test' | 'number_race' | 'descente' | 'recreation';
 
 export interface AttemptInput {
 	studentId: string;

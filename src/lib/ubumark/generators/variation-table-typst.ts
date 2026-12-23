@@ -138,7 +138,7 @@ export function generateVariationTableTypst(
 		const variable = formatVariable(node.variable);
 		const blank = (options.hiddenCells ?? 'blank') === 'blank';
 		const domain = generateDomain(node.domain, language, blank);
-		const labels = generateLabels(node.rows);
+		const labels = generateLabels(node.rows, language);
 		const content = generateContent(node, language, blankSignCells(node, blank), blank);
 		// Flèche cachée à l'énoncé : vartable 0.2.1 n'en omet pas une seule (il tracerait
 		// une flèche horizontale entre les deux valeurs centrées, lue « constante ») ;
@@ -261,19 +261,20 @@ function formatMathExpression(expr: string, language: string): string {
  * Labels use content blocks [...] with embedded math
  *
  * @param rows - Table rows
+ * @param language - Langue du document (séparateur décimal)
  * @returns Labels tuple string
  *
  * @example
  * "([$f'(x)$], \"s\"), ([$f(x)$], \"v\"))"
  */
-function generateLabels(rows: (SignRow | VariationRow)[]): string {
+function generateLabels(rows: (SignRow | VariationRow)[], language: string): string {
 	const labels = rows.map((row) => {
 		// Strip $...$ delimiters if present - labels are already wrapped in $...$
 		let label = row.label.trim();
 		if (label.startsWith('$') && label.endsWith('$') && label.length > 1) {
 			label = label.slice(1, -1);
 		}
-		const converted = convertLatexToTypstMath(label);
+		const converted = convertLatexToTypstMath(toLocaleDecimal(label, language));
 		const rowType = row.type === 'sign' ? 's' : 'v';
 		// Use content blocks [...] for labels, with embedded math
 		// vartable 0.2.1 format: ([label], "type") - no height parameter in this version
