@@ -13,7 +13,7 @@ import {
 	type DrawnObject
 } from '#lib/questions/construction/answer.ts';
 import { NOMBRE_EPURES, valeurEpure } from '#lib/games/epures/campagne.ts';
-import { gestesTraces, jugerEpure } from '#lib/games/epures/epures.ts';
+import { figurePleine, gestesTraces, jugerEpure } from '#lib/games/epures/epures.ts';
 import { epureDuModele, lireEpure, lireEpures, MODELES_EPURES } from '../epures-modeles.ts';
 
 const DOSSIER = 'scripts/questions/epures-lot1';
@@ -123,6 +123,26 @@ describe('épure introuvable ou réponse vide', () => {
 		expect(jugerEpure(epures[0], '')).toBeNull();
 		expect(jugerEpure(epures[0], 'droite(1;2)')).toBeNull();
 		expect(gestesTraces('n’importe quoi')).toBe(0);
+	});
+
+	it('figure pleine : dite avant que la figure ne refuse un trait', () => {
+		const cercle: DrawnObject = { kind: 'cercle', cx: 1, cy: 1, x: 2, y: 1 };
+		const traces = (n: number) => serializeConstructionAnswer(Array(n).fill(cercle));
+		expect(figurePleine(traces(19))).toBe(false);
+		expect(figurePleine(traces(20))).toBe(true);
+		const report: DrawnObject = {
+			kind: 'report',
+			cx: 1 / 3,
+			cy: 1 / 3,
+			ax: 1 / 3,
+			ay: 1 / 3,
+			bx: 2 / 3,
+			by: 2 / 3
+		};
+		expect(figurePleine(serializeConstructionAnswer(Array(16).fill(report)))).toBe(true);
+		expect(
+			epures.some((e) => figurePleine(serializeConstructionAnswer(solutionDe(e.source))))
+		).toBe(false);
 	});
 
 	it('valeurs du bonus de la semaine', () => {

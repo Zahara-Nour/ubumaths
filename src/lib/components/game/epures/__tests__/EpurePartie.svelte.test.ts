@@ -89,7 +89,7 @@ function toucher({ x, y }: { x: number; y: number }) {
 		})
 	);
 }
-const bouton = (name: string | RegExp) => page.getByRole('button', { name });
+const bouton = (name: string | RegExp) => page.getByRole('button', { name, exact: true });
 const compteur = () => page.getByTestId('compteur-gestes');
 
 async function cercles() {
@@ -185,6 +185,40 @@ describe('Épure : après « Vérifier »', () => {
 		await bouton('Réessayer').click();
 		await vi.waitFor(() => expect(f).toHaveBeenCalledTimes(2));
 		expect(corps(f, 1).renvoi).toBeUndefined();
+	});
+
+	it('épure changée ou dépubliée entre-temps : on le dit, sans « Réessayer »', async () => {
+		for (const reponse of [
+			json({ verdict: 'fausse', recompense: null }),
+			new Response('{"error":"epure_indisponible"}', { status: 404 })
+		]) {
+			serveur(reponse);
+			await ouvrir();
+			await mediatrice();
+			await bouton('Vérifier').click();
+			await expect.element(page.getByText(/^Cette épure a changé/)).toBeVisible();
+			await expect.element(bouton('Réessayer')).not.toBeInTheDocument();
+			mains.pop()?.remove();
+		}
+	});
+
+	it('fausse, envoi perdu : revérifiée, elle repart', async () => {
+		const f = serveur(
+			new Response(null, { status: 429 }),
+			json({ verdict: 'fausse', recompense: null })
+		);
+		await ouvrir();
+		await cercles();
+		await bouton('Vérifier').click();
+		await vi.waitFor(() => expect(f).toHaveBeenCalledTimes(1));
+		toucher(A);
+		toucher(P);
+		await expect.element(compteur()).toHaveTextContent('Gestes : 3 sur 3');
+		await bouton('Effacer').click();
+		await expect.element(compteur()).toHaveTextContent('Gestes : 2 sur 3');
+		await bouton('Vérifier').click();
+		await vi.waitFor(() => expect(f).toHaveBeenCalledTimes(2));
+		expect(corps(f, 1)).toEqual(corps(f, 0));
 	});
 
 	it('sans compte : tout se joue, rien ne part', async () => {

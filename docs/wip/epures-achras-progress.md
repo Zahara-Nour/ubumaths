@@ -317,3 +317,5 @@ valeurs du bonus de la semaine (7), ni indice ni corrigé (14).
 - Intégration rouge sans la migration (gidouille en échec, libellés absents), verte avec.
 - Vu à l'écran (téléphone, 390 px) : les 20 figures ; médiatrice fausse, trop longue, gagnée au toucher
   (`e2e/verifs/epures-achras.spec.ts`).
+- Revues sans finding bloquant (code, sécurité). Corrigé : figure pleine annoncée, épure changée depuis l'ouverture
+  de la page dite sans « Réessayer », envoi perdu qui repart. Gardé : page sans cache (20 tirages, 11 à 46 ms).

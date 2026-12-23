@@ -16,7 +16,10 @@
 
 // Inscrit le calcul des positions dont le juge a besoin (effet de bord voulu)
 import '#lib/questions/construction/positions-setup.ts';
-import { parseConstructionAnswer } from '#lib/questions/construction/answer.ts';
+import {
+	CONSTRUCTION_ANSWER_LIMITS,
+	parseConstructionAnswer
+} from '#lib/questions/construction/answer.ts';
 import { countGestures } from '#lib/questions/construction/epure.ts';
 import { judgeConstruction } from '#lib/questions/construction/judge.ts';
 import {
@@ -56,6 +59,9 @@ export interface JugementEpure {
 // CONSTANTES
 // ============================================================================
 
+/** Le plus long trait écrit (un report, six nombres en pleine précision) */
+const TRAIT_LE_PLUS_LONG = 150;
+
 const MESSAGE_FAUSSE = 'Ce n’est pas la construction demandée.';
 
 // ============================================================================
@@ -65,6 +71,17 @@ const MESSAGE_FAUSSE = 'Ce n’est pas la construction demandée.';
 /** Gestes déjà tracés : les traits encore là, pas les points (0 si la réponse est illisible) */
 export function gestesTraces(reponse: string): number {
 	return countGestures(parseConstructionAnswer(reponse) ?? []);
+}
+
+/**
+ * La figure refuse les traits au-delà des plafonds de la réponse, sans le dire : la page
+ * prévient dès qu'un trait de plus pourrait être refusé.
+ */
+export function figurePleine(reponse: string): boolean {
+	return (
+		(parseConstructionAnswer(reponse)?.length ?? 0) >= CONSTRUCTION_ANSWER_LIMITS.objects ||
+		reponse.length > CONSTRUCTION_ANSWER_LIMITS.chars - TRAIT_LE_PLUS_LONG
+	);
 }
 
 /** Juge une construction ; null si elle est vide ou illisible (rien à juger) */

@@ -24,6 +24,7 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import type { VerdictEpure } from '#lib/games/epures/campagne.ts';
 	import {
+		figurePleine,
 		gestesTraces,
 		jugerEpure,
 		type Epure,
@@ -52,7 +53,9 @@
 		| { etat: 'en-cours' }
 		| { etat: 'fait'; recompense: Recompense }
 		/** `reponseGardee` : seule la gidouille manque, la réponse est déjà enregistrée */
-		| { etat: 'echec'; reponseGardee: boolean };
+		| { etat: 'echec'; reponseGardee: boolean }
+		/** Modèle modifié ou dépublié depuis le chargement de la page : renvoyer ne sert à rien */
+		| { etat: 'perimee' };
 
 	// =========================================================================
 	// Constantes
@@ -86,6 +89,7 @@
 		return parseFigure(lignes, 0, lignes.length - 1);
 	});
 	let gestes = $derived(gestesTraces(construction));
+	let pleine = $derived(figurePleine(construction));
 	let gagnee = $derived(jugement?.verdict === 'gagnee');
 
 	// =========================================================================
@@ -129,14 +133,19 @@
 	/** Fausse ou trop longue : une réponse de plus, l'élève continue sans attendre */
 	function envoyerReponse() {
 		if (envoyees.has(construction)) return;
-		envoyees.add(construction);
-		const corps = { numero: epure.numero, construction };
+		const envoyee = construction;
+		envoyees.add(envoyee);
+		const corps = { numero: epure.numero, construction: envoyee };
 		dernierEnvoi = dernierEnvoi
 			.then(() => poster(corps))
 			.then((reponse) => {
-				if (!reponse.ok) logger.warn(`Construction non enregistrée (${reponse.status})`);
+				if (!reponse.ok) throw new Error(`statut ${reponse.status}`);
 			})
-			.catch((e: unknown) => logger.warn('Construction non enregistrée :', e));
+			.catch((e: unknown) => {
+				// Revérifiée plus tard, elle repartira
+				envoyees.delete(envoyee);
+				logger.warn('Construction non enregistrée :', e);
+			});
 	}
 
 	/**
@@ -150,11 +159,21 @@
 		try {
 			await dernierEnvoi;
 			const reponse = await poster(renvoi ? { ...corps, renvoi: true } : corps);
+			if (reponse.status === 404) {
+				envoi = { etat: 'perimee' };
+				return;
+			}
 			if (!reponse.ok) {
 				envoi = { etat: 'echec', reponseGardee: renvoi };
 				return;
 			}
 			const data: unknown = await reponse.json();
+			const verdict =
+				typeof data === 'object' && data !== null && 'verdict' in data ? data.verdict : null;
+			if (verdict !== 'gagnee') {
+				envoi = { etat: 'perimee' };
+				return;
+			}
 			const recompense =
 				typeof data === 'object' && data !== null && 'recompense' in data ? data.recompense : null;
 			envoi =
@@ -184,6 +203,12 @@
 		Gestes : <strong class="text-foreground tabular-nums">{gestes}</strong> sur
 		<strong class="text-foreground tabular-nums">{epure.budget}</strong>
 	</p>
+
+	{#if pleine && !gagnee}
+		<p class="text-sm text-muted-foreground" role="status">
+			La figure est pleine : efface un trait avant d’en tracer un autre.
+		</p>
+	{/if}
 
 	{#key tour}
 		<FigureBlock
@@ -215,6 +240,10 @@
 			{:else if envoi.etat === 'fait' && envoi.recompense === 'sans_ecole'}
 				<p class="text-muted-foreground">
 					Les gidouilles se gagnent quand tu es inscrit dans une école.
+				</p>
+			{:else if envoi.etat === 'perimee'}
+				<p class="text-destructive">
+					Cette épure a changé depuis l’ouverture de la page. Recharge la page et recommence-la.
 				</p>
 			{:else if envoi.etat === 'echec'}
 				{@const { reponseGardee } = envoi}
