@@ -2,22 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, PR #4481 mergée, migration de rangement jouée en prod._
+_Mis à jour le 2026-12-23, lot 1 publié._
 
-- **État** : bloc en prod (v0.171.0) ; les 7 modèles du lot 1 sont en prod, **brouillons rangés et tagués**
-  (vérifié en base).
-- **Prochaine action** : lire les verdicts de David (`question_template_reviews`), corriger les « À revoir »
-  (`create-questions --mettre-a-jour`), puis lui donner la commande de publication
-  (`publier-lot.ts --dir scripts/questions/epures-lot1 --publier`). Ensuite, étape 4 (récréation) : phase 0
-  avec les cinq questions de [nouveau-defi.md](../pratiques/nouveau-defi.md), ou lot 2 (tangente, centre…).
-- **En attente de David** : la relecture des 7 modèles dans `/dev/modeles` (médiatrice et bissectrice :
-  doublon ou non avec `ed444b1d` et `03bf0d26` ?).
+- **État** : étapes 1 à 3 finies. Bloc en prod (v0.171.0) ; les 7 modèles du lot 1 sont **publiés** (validés
+  par David le 2026-12-23, médiatrice et bissectrice comprises).
+- **Prochaine action** : selon la réponse de David, étape 4 (récréation : phase 0 avec les cinq questions
+  de [nouveau-defi.md](../pratiques/nouveau-defi.md), une par message) ou lot 2 (tangente, centre d'un
+  cercle, carré : corriger d'abord l'instruction imbriquée, voir Pièges).
+- **En attente de David** : par quoi continuer, la récréation (recommandé) ou le lot 2 ?
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; `hauteur(A, B, C)` refusée
   sur papier uni (écrire `perpendiculaire(A, BC)`) ; instruction imbriquée
   (`perpendiculaire(A, droite(O, A))`) : la droite attendue lue est l'intérieure (§ Les deux
   vérifications), à corriger avant le lot 2.
-- **Worktree** : aucun ; en ouvrir un neuf pour les corrections.
+- **Worktree** : aucun ; en ouvrir un neuf pour la suite.
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 3 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
