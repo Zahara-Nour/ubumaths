@@ -209,13 +209,13 @@ const comptesCaseSchema = z
 	.strict();
 
 /**
- * Une grille réussie
+ * Une grille validée, juste ou fausse
  * POST /api/games/comptes
  *
  * Le serveur retire la grille de la partie (registre, graine ou date) et rejuge les cases
  * rayées : rien de ce que dit le navigateur sur la grille n'est cru.
  */
-export const comptesReussiteSchema = z
+export const comptesGrilleSchema = z
 	.object({
 		partie: z.discriminatedUnion('kind', [
 			z.object({ kind: z.literal('registre'), numero: z.number().int().min(1).max(15) }).strict(),
@@ -232,16 +232,20 @@ export const comptesReussiteSchema = z
 				})
 				.strict()
 		]),
-		rayees: z.array(comptesCaseSchema).min(1).max(36)
+		rayees: z.array(comptesCaseSchema).min(1).max(36),
+		/** « Réessayer » la gidouille : la réponse est déjà enregistrée, on ne la compte pas deux fois */
+		renvoi: z.boolean().default(false)
 	})
 	.strict();
 
-export type ComptesReussite = z.infer<typeof comptesReussiteSchema>;
+export type ComptesGrille = z.infer<typeof comptesGrilleSchema>;
 
 /** Réponse de POST /api/games/comptes */
-export const comptesReussiteResponseSchema = z.object({
-	/** Ce qu'il est advenu de la gidouille du jour (`ComptesRecompense`) */
-	recompense: z.enum(['versee', 'deja_gagnee', 'sans_ecole', 'echec']),
+export const comptesGrilleResponseSchema = z.object({
+	/** Le verdict du serveur sur la grille */
+	juste: z.boolean(),
+	/** Ce qu'il est advenu de la gidouille du jour (`ComptesRecompense`) ; null si la grille est fausse */
+	recompense: z.enum(['versee', 'deja_gagnee', 'sans_ecole', 'echec']).nullable(),
 	/** Compte du jour : réussi pour la première fois aujourd'hui (true), déjà réussi (false) */
 	compte_du_jour_nouveau: z.boolean().nullable()
 });

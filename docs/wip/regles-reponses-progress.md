@@ -51,8 +51,7 @@ nombre de jours réussis d'un point. **Accès** : personne ne lit rien de plus.
 **Découpage** : PR 1, points, révisions et Mathoux (migration) · PR 2, « Revoir » et envoi hors délai ·
 PR 3, Comptes de Mère Ubu. Puis la récréation des Épures.
 
-**À préciser pendant la PR 3** : la table qui associe chaque registre des Comptes à son modèle ; 2 des 6
-modèles `rayer` n'ont pas de point.
+**Précisé pendant la PR 3** : la table qui associe chaque registre des Comptes à son modèle (§ PR 3).
 
 ## PR 1 : acquis, révisions, Mathoux
 
@@ -77,3 +76,19 @@ essayé sur des lignes réelles de la pile de test (transaction annulée).
 - Écran : « aucune réponse n'a pu être comptée **dans la note** ».
 - Revues sans finding bloquant ; ajoutés : test de deux envois tardifs simultanés, journal d'erreur sans la
   ligne refusée (`record-series-reviews.ts`). Vérifié dans la vraie page : `e2e/verifs/revoir-enregistre.spec.ts`.
+
+## PR 3 : Comptes de Mère Ubu
+
+- Table registre → modèle (sorte de nombres et taille, règle validée en phase 0) : registres 1 à 3 → entiers,
+  petite grille ; 4 à 9 et Compte du jour → entiers, grande ; 10 à 12 → décimaux, grande ; 13 à 15 et libre →
+  relatifs, grande (`src/lib/server/games/comptes-modele.ts`).
+- Les deux modèles d'entiers n'ont pas de point du programme : leurs grilles comptent pour les révisions, pas
+  pour un acquis. Rien d'inventé : aucun tag ajouté.
+- Lieu de trace `recreation` (migration `20261223182011`, additive), réservé au serveur ; il servira aussi à la
+  récréation des Épures.
+- Une même grille fausse, revérifiée sans rien toucher, ne compte qu'une fois. « Réessayer » la gidouille ne
+  recompte pas la réponse. Le Compte d'hier rendu après minuit compte comme réponse, sans gidouille.
+- Élève sans consentement parental : la campagne se joue, rien n'est envoyé ni enregistré (règle d'avant,
+  gardée).
+- « Grille forgée » (phase 0, point 13) = partie inconnue, case hors de la grille ou en double.
+- Vérifié dans la vraie page : `e2e/verifs/comptes-reponse-enregistree.spec.ts`.
