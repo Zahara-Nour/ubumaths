@@ -108,7 +108,7 @@ lecture seule.
 - **Trois jours d'attente avant d'installer une nouvelle version d'une bibliothèque** (2026-10-11) :
   une version piégée est presque toujours retirée en quelques heures.
 - **CI allégée selon ce que change la PR** (novembre 2026) : une PR qui n'ajoute que des modèles de
-  questions ou de la doc saute la plupart des étapes (~6 min au lieu de ~30), et les tests de la
+  questions, des fichiers de séries de chapitre ou de la doc saute la plupart des étapes (~6 min au lieu de ~30), et les tests de la
   base ne rejouent que ce que la PR touche.
 - **Tests ciblés sur les PR de code** (2026-12-22) : une PR ne lance plus que les tests liés aux
   fichiers qu'elle change, au lieu des 3 800 fichiers de test. La suite entière tourne sur `main`
@@ -560,15 +560,17 @@ _Vérifié le 2026-12-08._
   migrations (aucun doublon ; `scripts/garde-migrations-horodatage.sh` contre `origin/main`). S'il
   échoue, tous les jobs lourds sont sautés et « CI Summary » rougit en ~20 s, au lieu de 15 jobs
   pour un rouge certain (main cassée par `20261101215000` en double avait saturé la file des runners).
-- **PR de contenu seul** : modèles de questions (`scripts/questions/**/*.json`), doc, `.md` hors
+- **PR de contenu seul** : modèles de questions (`scripts/questions/**/*.json`), fichiers de séries
+  de chapitre (`scripts/series/chapitres/*.json`, depuis le 2026-12-23), doc, `.md` hors
   `src/`, `static/`, `data/` (`scripts/ci-nature-changement.sh`) → typecheck, types des tests, build,
   audit, garde SECURITY DEFINER et tests client sautés (« skipped » compte comme réussi pour les
   checks exigés). Le Lint tourne sans ESLint. Les 4 jobs de tests serveur (checks exigés) restent,
-  mais le shard 1 ne lance que les tests qui lisent `scripts/questions` (liste calculée par
+  mais le shard 1 ne lance que les tests qui lisent `scripts/questions` ou
+  `scripts/series/chapitres` (liste calculée par
   `scripts/ci-tests-contenu.sh` d'après le chemin écrit dans leur source ; liste vide = échec), et
   les shards 2-4 s'arrêtent aussitôt. ~6 min de runner au lieu de ~30 par PR de contenu (2026-11-02).
-  Un test qui lirait les modèles sans écrire `scripts/questions` dans sa source échapperait au tri :
-  garder ce chemin en clair.
+  Un test qui lirait les modèles ou les séries sans écrire `scripts/questions` ou
+  `scripts/series/chapitres` dans sa source échapperait au tri : garder ce chemin en clair.
 - **PR de code : tests ciblés** (2026-12-22). Si chaque fichier de la PR est soit du code que les
   imports suivent (`.ts`, `.js`, `.mjs`, `.svelte` sous `src/` ou `scripts/`), soit de la doc, la
   porte de la CI dit `cible=true` (`scripts/ci-nature-changement.sh`). Chaque job de tests demande

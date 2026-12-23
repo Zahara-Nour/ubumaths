@@ -87,7 +87,7 @@ export function tableMock(
 			responses[table] ??
 			NEUTRAL_RESPONSES[table] ?? { data: null, error: { message: `table inattendue : ${table}` } };
 		const query: Record<string, unknown> = {};
-		for (const method of ['in', 'order', 'limit', 'neq', 'is', 'delete', 'range']) {
+		for (const method of ['in', 'or', 'order', 'limit', 'neq', 'is', 'delete', 'range']) {
 			query[method] = () => query;
 		}
 		query.eq = (column: string, value: unknown) => {

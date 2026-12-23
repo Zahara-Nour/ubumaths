@@ -1,0 +1,192 @@
+{
+	"title": "Milieu au compas, avec le moins de traits possible",
+	"description": "Épure : construire le milieu d’un segment par sa médiatrice, à la règle et au compas ; le nombre de traits est comparé à la construction la plus courte connue",
+	"grades": ["6"],
+	"level": 4,
+	"delay": 180,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "À la règle et au compas, construis le milieu $I$ du segment $[AB]$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: point I = milieu(A, B)\ngestes: 3\ntracer: c1 = cercle(A, passant=B)\ntracer: c2 = cercle(B, passant=A)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: m = droite(P, Q)\ntracer: I = intersection(m, s)\n---\nA = point({{p}}, 4)\nB = point({{eval:p+l;d}}, 4)\ns = segment(A, B)\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "l",
+					"expression": "3..4"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Deux cercles de même rayon.** On trace le cercle de centre $A$ qui passe par $B$, et le cercle de centre $B$ qui passe par $A$.",
+					"**La médiatrice.** Les deux points où ces cercles se coupent sont chacun à égale distance de $A$ et de $B$ : la droite qui les joint est la médiatrice de $[AB]$.",
+					"**Le milieu.** La médiatrice coupe $[AB]$ en son milieu : on y place le point $I$."
+				]
+			},
+			"hint": "La médiatrice d’un segment le coupe en son milieu."
+		},
+		{
+			"statement": "À la règle et au compas, construis le milieu $I$ du segment $[AB]$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: point I = milieu(A, B)\ngestes: 3\ntracer: c1 = cercle(A, passant=B)\ntracer: c2 = cercle(B, passant=A)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: m = droite(P, Q)\ntracer: I = intersection(m, s)\n---\nA = point({{p}}, {{eval:4-h/2;d}}, etiquette=\"gauche\")\nB = point({{eval:p+l;d}}, {{eval:4+h/2;d}}, etiquette=\"droite\")\ns = segment(A, B)\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "l",
+					"expression": "3..4"
+				},
+				{
+					"name": "h",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Deux cercles de même rayon.** On trace le cercle de centre $A$ qui passe par $B$, et le cercle de centre $B$ qui passe par $A$.",
+					"**La médiatrice.** Les deux points où ces cercles se coupent sont chacun à égale distance de $A$ et de $B$ : la droite qui les joint est la médiatrice de $[AB]$.",
+					"**Le milieu.** La médiatrice coupe $[AB]$ en son milieu : on y place le point $I$."
+				]
+			},
+			"hint": "La médiatrice d’un segment le coupe en son milieu."
+		},
+		{
+			"statement": "À la règle et au compas, construis le milieu $I$ du côté $[AB]$ du triangle $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: point I = milieu(A, B)\ngestes: 3\ntracer: c1 = cercle(A, passant=B)\ntracer: c2 = cercle(B, passant=A)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: m = droite(P, Q)\ntracer: I = intersection(m, s)\n---\nA = point({{p}}, {{eval:4+h/2;d}}, etiquette=\"haut\")\nB = point({{eval:p+4;d}}, {{eval:4-h/2;d}}, etiquette=\"droite\")\nC = point({{eval:p-1;d}}, 1.5, etiquette=\"bas\")\ns = segment(A, B)\nsegment(B, C)\nsegment(C, A)\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "h",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Deux cercles de même rayon.** On trace le cercle de centre $A$ qui passe par $B$, et le cercle de centre $B$ qui passe par $A$.",
+					"**La médiatrice.** Les deux points où ces cercles se coupent sont chacun à égale distance de $A$ et de $B$ : la droite qui les joint est la médiatrice de $[AB]$.",
+					"**Le milieu.** La médiatrice coupe $[AB]$ en son milieu : on y place le point $I$."
+				]
+			},
+			"hint": "La médiatrice d’un segment le coupe en son milieu."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Segment horizontal : deux cercles et la droite",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"l": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(3;4;7;4)|cercle(7;4;3;4)|droite(5;7.46410161513775;5;0.53589838486225)|point(5;4)"
+			]
+		},
+		{
+			"description": "Un trait de trop : juste quand même",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"l": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(3;4;7;4)|cercle(7;4;3;4)|droite(5;7.46410161513775;5;0.53589838486225)|droite(3;4;5;7.46410161513775)|point(5;4)"
+			]
+		},
+		{
+			"description": "Rien de tracé",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"l": "4"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Segment horizontal : milieu placé à l’œil",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"l": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["point(5;4)"]
+		},
+		{
+			"description": "Segment oblique : deux cercles et la droite",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"l": "4",
+				"h": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(3;3.5;7;4.5)|cercle(7;4.5;3;3.5)|droite(4.13397459621556;7.46410161513776;5.86602540378444;0.53589838486225)|point(5;4)"
+			]
+		},
+		{
+			"description": "Segment oblique : milieu placé à l’œil",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"l": "4",
+				"h": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["point(5;4)"]
+		},
+		{
+			"description": "Segment côté d’un triangle : deux cercles et la droite",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"h": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(3;5;7;3)|cercle(7;3;3;5)|droite(6.73205080756888;7.46410161513776;3.26794919243112;0.53589838486225)|point(5;4)"
+			]
+		},
+		{
+			"description": "Segment côté d’un triangle : milieu placé à l’œil",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"h": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["point(5;4)"]
+		}
+	],
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > médiatrice et bissectrice",
+		"point": "6-167"
+	}
+}

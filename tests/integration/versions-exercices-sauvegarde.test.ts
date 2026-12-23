@@ -16,7 +16,8 @@
  * 5. Le fichier SQL de la sauvegarde se rejoue sur la base (PR 4 : `exercises` n'a plus de colonnes
  *    de contenu) : l'exercice et ses versions reviennent, dans une transaction annulée.
  *
- * La sauvegarde est une action d'admin : client service (hors RLS), comme la route.
+ * La sauvegarde est une action d'admin : client service (hors RLS), comme la route
+ * (`requireBackupAdmin` ; accès : `sauvegarde-exercices-admin.test.ts`).
  *
  * @vitest-environment node
  */

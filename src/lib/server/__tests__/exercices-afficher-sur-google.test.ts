@@ -408,7 +408,15 @@ function restoreClient(rowExists: boolean) {
 
 	const from = vi.fn((table: string) => {
 		if (table === 'profiles') {
-			return { select: () => Promise.resolve({ data: [{ id: TEACHER_ID }], error: null }) };
+			return {
+				select: () => ({
+					in: () => ({
+						order: () => ({
+							range: () => Promise.resolve({ data: [{ id: TEACHER_ID }], error: null })
+						})
+					})
+				})
+			};
 		}
 		if (table === 'exercise_versions') {
 			return {
@@ -427,14 +435,21 @@ function restoreClient(rowExists: boolean) {
 			};
 		}
 		return {
-			// `select('id')` est attendu tel quel (liste) ou suivi de eq().single()
-			select: () =>
-				Object.assign(Promise.resolve({ data: [{ id: EXERCISE_ID }], error: null }), {
-					eq: () => ({ single: () => Promise.resolve(existsResponse) })
+			// `select('id')` est suivi de order().range() (liste) ou de eq().single()
+			select: () => ({
+				order: () => ({
+					range: () => Promise.resolve({ data: [{ id: EXERCISE_ID }], error: null })
 				}),
+				eq: () => ({ single: () => Promise.resolve(existsResponse) })
+			}),
 			update: (payload: unknown) => {
 				updates.push(payload);
-				return { eq: () => Promise.resolve({ error: null }) };
+				// Une ligne rendue : zéro ligne = refus silencieux, compté en échec
+				return {
+					eq: () => ({
+						select: () => Promise.resolve({ data: [{ id: EXERCISE_ID }], error: null })
+					})
+				};
 			},
 			insert: (payload: unknown) => {
 				inserts.push(payload);

@@ -21,6 +21,12 @@ const logger = createServerLogger('server/worksheets/correction-release');
 // TYPES
 // ============================================================================
 
+/** Les seules colonnes de l'affectation dont dépend la libération des corrections */
+export type CorrectionReleaseFields = Pick<
+	WorksheetAssignmentRow,
+	'correction_release_mode' | 'correction_release_at' | 'status'
+>;
+
 export interface CorrectionAccessResult {
 	canAccess: boolean;
 	reason: string;
@@ -156,7 +162,7 @@ async function isUserAdmin(supabase: SupabaseClient, userId: string): Promise<bo
  * @returns Access result with reason
  */
 export function canAccessCorrections(
-	assignment: WorksheetAssignmentRow,
+	assignment: CorrectionReleaseFields,
 	_studentId: string,
 	currentTime: Date = new Date()
 ): CorrectionAccessResult {

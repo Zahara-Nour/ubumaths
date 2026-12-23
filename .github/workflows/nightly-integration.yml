@@ -240,6 +240,8 @@ on:
       - 'src/routes/api/worksheets/assignments/*/preview/*server.ts'
       - 'src/routes/api/worksheets/assignments/*/groups/*server.ts'
       - 'src/routes/api/worksheets/assignments/*/correction/*server.ts'
+      # Sauvegarde des exercices par l'admin (sauvegarde-exercices-admin.test.ts)
+      - 'src/routes/api/admin/exercises/backup*/*server.ts'
       # Versions d'un exercice (versions-exercices-editeur.test.ts)
       - 'src/routes/api/exercises/*/*server.ts'
       - 'src/routes/api/exercises/*/versions/*server.ts'

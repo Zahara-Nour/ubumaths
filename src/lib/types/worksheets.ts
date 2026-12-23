@@ -920,6 +920,10 @@ export interface StudentWorksheetView {
 	 */
 	available_from: string | null;
 	closes_at: string | null;
+	/**
+	 * Au moins une correction lisible par l'élève (badge, choix du PDF) : l'interrupteur du prof
+	 * ne suffit pas. L'aperçu du prof (`…/preview`) y met encore son interrupteur.
+	 */
 	show_corrections: boolean;
 	class_name: string | null;
 	/**
@@ -975,6 +979,7 @@ export interface StudentWorksheetListItem {
 	/** `NULL` = disponible immédiatement, comme pour {@link StudentWorksheetView}. */
 	available_from: string | null;
 	closes_at: string | null;
+	/** Au moins une correction lisible, comme pour {@link StudentWorksheetView}. */
 	show_corrections: boolean;
 	exercise_count: number;
 }

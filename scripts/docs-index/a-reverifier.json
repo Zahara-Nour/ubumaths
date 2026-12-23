@@ -1,20 +1,20 @@
 {
-	"calculeLe": "2026-12-22",
+	"calculeLe": "2026-12-23",
 	"docs": [
-		{
-			"doc": "systeme/base-de-donnees.md",
-			"verifie": "2026-12-10",
-			"count": 203
-		},
 		{
 			"doc": "systeme/questions.md",
 			"verifie": "2026-12-13",
-			"count": 196
+			"count": 207
+		},
+		{
+			"doc": "systeme/base-de-donnees.md",
+			"verifie": "2026-12-10",
+			"count": 206
 		},
 		{
 			"doc": "systeme/ubumark.md",
 			"verifie": "2026-12-08",
-			"count": 156
+			"count": 161
 		},
 		{
 			"doc": "systeme/mathast/README.md",
@@ -69,7 +69,7 @@
 		{
 			"doc": "systeme/utilitaires-et-demos.md",
 			"verifie": "2026-12-08",
-			"count": 49
+			"count": 50
 		},
 		{
 			"doc": "systeme/python/README.md",
@@ -107,6 +107,11 @@
 			"count": 20
 		},
 		{
+			"doc": "pratiques/environnement-de-dev.md",
+			"verifie": "2026-12-08",
+			"count": 18
+		},
+		{
 			"doc": "systeme/calculatrice.md",
 			"verifie": "2026-12-08",
 			"count": 17
@@ -117,17 +122,17 @@
 			"count": 17
 		},
 		{
+			"doc": "systeme/univers-chiphre.md",
+			"verifie": "2026-12-08",
+			"count": 15
+		},
+		{
 			"doc": "pratiques/tests.md",
 			"verifie": "2026-12-08",
 			"count": 14
 		},
 		{
 			"doc": "systeme/conformite/rgpd.md",
-			"verifie": "2026-12-08",
-			"count": 14
-		},
-		{
-			"doc": "systeme/univers-chiphre.md",
 			"verifie": "2026-12-08",
 			"count": 14
 		},
@@ -142,14 +147,14 @@
 			"count": 13
 		},
 		{
-			"doc": "systeme/carnet-de-liaison.md",
+			"doc": "pratiques/skills-claude.md",
 			"verifie": "2026-12-08",
 			"count": 12
 		},
 		{
-			"doc": "pratiques/environnement-de-dev.md",
+			"doc": "systeme/carnet-de-liaison.md",
 			"verifie": "2026-12-08",
-			"count": 11
+			"count": 12
 		},
 		{
 			"doc": "systeme/grapheur.md",
@@ -162,14 +167,14 @@
 			"count": 11
 		},
 		{
-			"doc": "systeme/realtime.md",
-			"verifie": "2026-12-10",
+			"doc": "systeme/conformite/consentement-parental.md",
+			"verifie": "2026-12-08",
 			"count": 10
 		},
 		{
-			"doc": "systeme/conformite/consentement-parental.md",
-			"verifie": "2026-12-08",
-			"count": 9
+			"doc": "systeme/realtime.md",
+			"verifie": "2026-12-10",
+			"count": 10
 		},
 		{
 			"doc": "systeme/python/components.md",
@@ -177,13 +182,13 @@
 			"count": 9
 		},
 		{
-			"doc": "pratiques/skills-claude.md",
+			"doc": "systeme/conformite/README.md",
 			"verifie": "2026-12-08",
 			"count": 8
 		},
 		{
-			"doc": "systeme/conformite/README.md",
-			"verifie": "2026-12-08",
+			"doc": "systeme/grand-prix.md",
+			"verifie": "2026-12-19",
 			"count": 8
 		},
 		{
@@ -204,11 +209,6 @@
 		{
 			"doc": "systeme/coquille-et-caches.md",
 			"verifie": "2026-12-08",
-			"count": 6
-		},
-		{
-			"doc": "systeme/grand-prix.md",
-			"verifie": "2026-12-19",
 			"count": 6
 		},
 		{
@@ -263,6 +263,11 @@
 		},
 		{
 			"doc": "pratiques/css-color-tokens.md",
+			"verifie": "2026-12-08",
+			"count": 3
+		},
+		{
+			"doc": "pratiques/git-workflow.md",
 			"verifie": "2026-12-08",
 			"count": 3
 		},
@@ -348,11 +353,6 @@
 		},
 		{
 			"doc": "pratiques/core-web-vitals.md",
-			"verifie": "2026-12-08",
-			"count": 1
-		},
-		{
-			"doc": "pratiques/git-workflow.md",
 			"verifie": "2026-12-08",
 			"count": 1
 		},

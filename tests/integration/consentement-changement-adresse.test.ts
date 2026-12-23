@@ -9,8 +9,8 @@
  * et une nouvelle, à jeton neuf, part à B.
  *
  * Ce que le fichier prouve, avec le client SERVICE, comme le serveur (T53, T54) :
- *   1. la demande fermée ne s'accorde plus avec son jeton (`grant_parental_consent` ne regarde
- *      que l'échéance : le statut `expired` seul ne suffirait pas) ;
+ *   1. la demande fermée ne s'accorde plus avec son jeton (statut ou échéance :
+ *      `grant_parental_consent` refuse l'un ou l'autre depuis la migration 20261222151115) ;
  *   2. la nouvelle demande est créée, et le jeton s'accorde.
  *
  * @vitest-environment node

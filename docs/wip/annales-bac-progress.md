@@ -2,13 +2,20 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 de la PR 7 close (Q1 à Q5 tranchées) ; calcul du niveau mergé le 2026-12-22 (#4460), migration
-  `20261222171436` en prod, vérifiée le 2026-12-23.
-- **Prochaine action** : lot 7a, les 98 exercices de Terminale (Bac et Concours général compris), § « PR 7 »,
-  réponses de David. Commun à spé et complémentaires : `docs/systeme/programmes/correspondance-tspe-tcomp.md`.
-- **En attente de David** : `deploy:prod`, à sa demande explicite (filtre « Pas encore donné », bilan de séance par niveau).
-- **Pièges** : `categories.ts` et `themes.ts` sans import. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Zod de réponse : déclarer toute clé neuve. Corps de commit : lignes ≤ 100 caractères.
-- **Worktree** : aucun (celui de #4460 retiré au merge).
+_Mis à jour le 2026-12-23, après #4460 (dernière PR mergée)._
+
+- **État** : lot 7a (98 exercices de Terminale) codé, 10 tests verts, revues `code-reviewer` et `security-auditor` sans
+  bloquant (`db:migrate` permis). PR ouverte, **ni mergée ni en prod**. Détail : § « Réalisé (2026-12-23) ».
+- **Prochaine action** : (1) `pnpm check:migrations --pr <n>`, puis `pnpm pr:merger <n>` en tâche de fond ; (2) relire en
+  prod qu'aucune autre migration n'attend, `pnpm db:migrate`, puis compter **98** exercices avec points ET thèmes ;
+  (3) corriger les trois annales `bac-4brapqpg`, `bac-kjd4ypz6`, `bac-bqsrzwav` (« oui fais les correctifs »,
+  David, 2026-12-23), liste § « Écarts des annales » ; (4) lot 7b, 2nde et 3e (93), même migration, autres valeurs.
+- **En attente de David** : `deploy:prod`, à sa demande explicite. Hésitations du lot 7a dites le 2026-12-23, sans réponse
+  (elles ne bloquent pas).
+- **Pièges** : le contenu d'un exercice vit dans `exercise_versions.variations` (`statement_md`, `solution_md`). `extern/` :
+  chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine.
+  Corps de commit : lignes ≤ 100 caractères.
+- **Worktree** : `ubumaths-wt-annales-bac`, branche `feat/annales-bac-terminale`.
 
 ## But
 
@@ -781,6 +788,42 @@ Comportements déjà validés : § « Comportements attendus ». Points restés 
 - « Aucun niveau commun » ne peut plus venir que des notions : bandeau de l'éditeur simplifié.
 - Revues : `code-reviewer`, rien de bloquant (commentaire de `level.ts` corrigé). `security-auditor`, rien de bloquant,
   aucun accès de plus, `db:migrate` permis ; ancienne et nouvelle règles comparées en prod : 0 écart sur 487 exercices.
+
+### Réalisé (2026-12-23) : lot 7a, les 98 exercices de Terminale
+
+- Migration `20261223065731_exercices_classement_terminale.sql` (données seules) : points, thèmes, nœuds manquants
+  (déduits des points), format « Vrai ou faux » de deux exercices, titres et sujets des annales. Test
+  `exercices-classement-terminale.test.ts` : rejeu sur des copies portant les vrais `slug` et nœuds, rollback compris.
+- Niveaux obtenus : **66 Tle spé et Tle complémentaires · 30 Tle spé seule · 2 en 1re spé** ; aucun sans niveau.
+- Pour 7b et 7c : reprendre cette migration, changer les valeurs. Le nœud d'un point s'ajoute tout seul.
+
+**Hésitations (à dire à David)**
+
+- Deux exercices descendent en **1re spé** : `geometrie-vfujj8dm` (Viviani : produit scalaire, projeté) et
+  `convexite-kfbwyxdb` (Quatre fonctions, quatre dérivées : le signe de f′ suffit).
+- `concours-general-accqmnrt` passe d'expertes à **Tle spé** : tout son contenu y est vu.
+- Loi géométrique (16) : aussi en Tle spé, où elle n'est qu'un **approfondissement** (`TSPE-516`).
+- Diagramme en barres d'une loi (`loi-binomiale-4s79bc83`, `loi-geometrique-vj23a5cr`) : gardés en Tle spé, bien que
+  ce diagramme ne soit au programme que des complémentaires.
+- `loi-binomiale-2gbw7s2y` et `-tq2vwx8r` (trois épreuves) : faisables en 1re spé, laissés en Terminale (« schéma de Bernoulli »).
+- Esquisser une courbe (`convexite-ebepph54`, `-hmt34es9`) et continuité par les limites : Tle spé seule, sauf
+  `continuite-deedz3qt` et `-ykfbuh8p` (lecture, hypothèse du TVI), donnés aussi aux complémentaires.
+- `continuite-fghns62g` contient du Python sans le tag `python` (tags hors de Q1) : non touché.
+
+**Écarts des annales (Q3 : signalés ; David valide les correctifs des trois premières le 2026-12-23, à faire)**. Énoncés comparés à la transcription de `extern/banque-bac/`,
+pas au PDF officiel ; nombres recalculés.
+
+- `bac-4brapqpg` (Asie 2025 ex. 3) : **programme faux dans l'énoncé**, `(40*0.8**n)` au lieu de `(40*0.8**n)/n` :
+  `mystere(9)` renvoie 2, pas 40. Correction : hérédité, dernière ligne `10 − 8 × 0,8 × 0,8ⁿ` au lieu de `10 − 8 × 0,8ⁿ` ;
+  S₂ = 2,8 et non 1,8 ; S₃₉ ≈ 8,97 et non 9,97.
+- `bac-kjd4ypz6` (Amérique du Nord 2021) : « Une biologiste » puis « Le biologiste » (sujet : « Un »). Correction :
+  c'est u₁₁ ≈ 0,019 et non u₁₀ ; le tableau de variations demandé manque.
+- `bac-bqsrzwav` (Métropole 2025) : correction de la partie B, question 3, décousue (numéros 3, 4, 5 au lieu de a, b, c,
+  calculs déplacés) ; la conclusion de 3c (courbe au-dessus de la tangente) manque.
+- `fonctions-bepaa898` (Asie 2025 ex. 4) : « Dresser le tableau de variations » est après 3c, le sujet le met en 3b.
+- `bac-2vufdae2` : dans la correction, l'équation de T (question 4b) est donnée en 4c.
+- `bac-ry32qua5` : aucun écart.
+- `bac-sgwsgy5r` (Suède, modifié) : question A.4.c ajoutée (loi binomiale ?) ; « Bernouilli », numéros de la partie B décalés.
 
 ## Corrections des fiches (décision de David, 2026-12-22)
 

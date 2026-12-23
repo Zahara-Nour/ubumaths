@@ -1,0 +1,231 @@
+{
+	"title": "Parallèle au compas, avec le moins de traits possible",
+	"description": "Épure : construire la parallèle à une droite (ou à un côté d’un triangle) passant par un point, à la règle et au compas, par un parallélogramme ; le nombre de traits est comparé à la construction la plus courte connue",
+	"grades": ["5"],
+	"level": 8,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "À la règle et au compas, construis la parallèle à la droite $(BC)$ qui passe par $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\noutils: droite, compas, report\nverifier: droite q = parallele(A, BC)\ngestes: 3\ntracer: c1 = cercle(A, rayon=distance(B, C))\ntracer: c2 = cercle(C, rayon=distance(B, A))\ntracer: P = intersection(c1, c2, 1)\ntracer: q = droite(A, P)\n---\nB = point({{b}}, 2, etiquette=\"bas\")\nC = point({{eval:b+4;d}}, {{eval:2+h/2;d}}, etiquette=\"bas\")\nA = point({{a}}, 5.5)\nBC = droite(B, C)\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..2"
+				},
+				{
+					"name": "h",
+					"expression": "0..2"
+				},
+				{
+					"name": "a",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Le quatrième sommet d’un parallélogramme.** On reporte la longueur $BC$ à partir de $A$, et la longueur $BA$ à partir de $C$ : les deux cercles se coupent en un point $P$ tel que $AP = BC$ et $CP = BA$.",
+					"**La droite.** Du bon côté de $(AC)$, le quadrilatère $ABCP$ a ses côtés opposés de même longueur : c’est un parallélogramme. La droite $(AP)$ est donc parallèle à $(BC)$."
+				]
+			},
+			"hint": "Cherche un point $P$ pour que $ABCP$ soit un parallélogramme : ses côtés opposés ont la même longueur."
+		},
+		{
+			"statement": "À la règle et au compas, construis la parallèle à la droite $(BC)$ qui passe par $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\noutils: droite, compas, report\nverifier: droite q = parallele(A, BC)\ngestes: 3\ntracer: c1 = cercle(A, rayon=distance(B, C))\ntracer: c2 = cercle(C, rayon=distance(B, A))\ntracer: P = intersection(c1, c2, 2)\ntracer: q = droite(A, P)\n---\nB = point({{b}}, 1.5, etiquette=\"gauche\")\nC = point({{eval:b+2;d}}, {{eval:4+h/2;d}}, etiquette=\"gauche\")\nA = point({{a}}, 2)\nBC = droite(B, C)\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..2"
+				},
+				{
+					"name": "a",
+					"expression": "5..7"
+				},
+				{
+					"name": "h",
+					"expression": "1..3"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Le quatrième sommet d’un parallélogramme.** On reporte la longueur $BC$ à partir de $A$, et la longueur $BA$ à partir de $C$ : les deux cercles se coupent en un point $P$ tel que $AP = BC$ et $CP = BA$.",
+					"**La droite.** Du bon côté de $(AC)$, le quadrilatère $ABCP$ a ses côtés opposés de même longueur : c’est un parallélogramme. La droite $(AP)$ est donc parallèle à $(BC)$."
+				]
+			},
+			"hint": "Cherche un point $P$ pour que $ABCP$ soit un parallélogramme : ses côtés opposés ont la même longueur."
+		},
+		{
+			"statement": "À la règle et au compas, construis la parallèle au côté $[BC]$ du triangle $ABC$ qui passe par $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\noutils: droite, compas, report\nverifier: droite q = parallele(A, BC)\ngestes: 3\ntracer: c1 = cercle(A, rayon=distance(B, C))\ntracer: c2 = cercle(C, rayon=distance(B, A))\ntracer: P = intersection(c1, c2, 1)\ntracer: q = droite(A, P)\n---\nA = point({{a}}, 6.5)\nB = point(1.5, 4, etiquette=\"gauche\")\nC = point(5, {{eval:1.5+h/2;d}}, etiquette=\"bas\")\nsegment(A, B)\nBC = segment(B, C)\nsegment(C, A)\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..6"
+				},
+				{
+					"name": "h",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Le quatrième sommet d’un parallélogramme.** On reporte la longueur $BC$ à partir de $A$, et la longueur $BA$ à partir de $C$ : les deux cercles se coupent en un point $P$ tel que $AP = BC$ et $CP = BA$.",
+					"**La droite.** Du bon côté de $(AC)$, le quadrilatère $ABCP$ a ses côtés opposés de même longueur : c’est un parallélogramme. La droite $(AP)$ est donc parallèle à $(BC)$."
+				]
+			},
+			"hint": "Cherche un point $P$ pour que $ABCP$ soit un parallélogramme : ses côtés opposés ont la même longueur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Droite, presque horizontale : deux reports et la droite",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"h": "2",
+				"a": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["report(3;5.5;2;2;6;3)|report(6;3;2;2;3;5.5)|droite(3;5.5;7;6.5)"]
+		},
+		{
+			"description": "Droite, presque horizontale : l’autre croisement",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"h": "2",
+				"a": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"report(3;5.5;2;2;6;3)|report(6;3;2;2;3;5.5)|droite(3;5.5;2.73770491803279;1.38524590163934)"
+			]
+		},
+		{
+			"description": "Droite, presque horizontale : parallèle bien placée, mais à l’œil",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"h": "2",
+				"a": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(3;5.5;7;6.5)"]
+		},
+		{
+			"description": "Par le losange, sans report : juste, un trait de plus",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"h": "2",
+				"a": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(2;2;3;5.5)|cercle(3;5.5;2;2)|cercle(5.53137200465968;2.88284300116492;2;2)|droite(3;5.5;6.53137200465968;6.38284300116492)"
+			]
+		},
+		{
+			"description": "Rien de tracé",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"h": "2",
+				"a": "3"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Droite, oblique : deux reports et la droite",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"a": "6",
+				"h": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["report(6;2;2;1.5;4;5)|report(4;5;2;1.5;6;2)|droite(6;2;8;5.5)"]
+		},
+		{
+			"description": "Droite, oblique : l’autre croisement",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"a": "6",
+				"h": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["report(6;2;2;1.5;4;5)|report(4;5;2;1.5;6;2)|droite(6;2;2;1.5)"]
+		},
+		{
+			"description": "Droite, oblique : parallèle bien placée, mais à l’œil",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"a": "6",
+				"h": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(6;2;8;5.5)"]
+		},
+		{
+			"description": "Droite, côté d’un triangle : deux reports et la droite",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"h": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["report(5;6.5;1.5;4;5;2)|report(5;2;1.5;4;5;6.5)|droite(5;6.5;8.5;4.5)"]
+		},
+		{
+			"description": "Droite, côté d’un triangle : l’autre croisement",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"h": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["report(5;6.5;1.5;4;5;2)|report(5;2;1.5;4;5;6.5)|droite(5;6.5;1.5;4.5)"]
+		},
+		{
+			"description": "Droite, côté d’un triangle : parallèle bien placée, mais à l’œil",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"h": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(5;6.5;8.5;4.5)"]
+		}
+	],
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > parallélogrammes",
+		"point": "5-133"
+	}
+}

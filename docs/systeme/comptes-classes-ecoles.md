@@ -23,7 +23,7 @@ couvre:
   - 'src/lib/server/admin/**'
   - src/lib/email-templates/welcome.ts
   - src/lib/utils/welcome-email-state.ts
-  - 'src/lib/utils/{age-declaration,timezones,initial-class-tab}.ts'
+  - 'src/lib/utils/{age-declaration,timezones,initial-class-tab,backup-batches}.ts'
   - src/lib/components/AgeQuestionDialog.svelte
   - src/lib/components/MyPasswordInput.svelte
   - src/lib/utils/passwordStrength.ts
@@ -149,8 +149,8 @@ prof n'approuve et ne modifie que des comptes d'élèves.
   niveau). Le parent reçoit un lien valable 7 jours qui crée le compte de l'enfant, sa classe à lui,
   et enregistre l'accord parental. « Renvoyer » (5 courriels au plus ; l'ancien lien ne marche
   plus), « Annuler ».
-- **Sauvegarde des exercices** : télécharger les exercices et leurs modèles, et les restaurer (taper
-  `RESTAURER`). Ce n'est pas une sauvegarde de toute la base.
+- **Sauvegarde des exercices** : télécharger tous les exercices, privés du prof compris, et leurs
+  modèles, et les restaurer (taper `RESTAURER`). Ce n'est pas une sauvegarde de toute la base.
 
 **L'élève de Seconde** : à sa première visite, la fenêtre « As-tu 15 ans ou plus ? ». « Oui » : pas
 besoin de l'accord des parents. « Non » : l'accord est demandé, avec 30 jours pour l'obtenir. Il ne
@@ -452,6 +452,16 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   `src/lib/server/admin/exercise-backup.ts` (`getBackupStats`, `exportBackupJSON`,
   `exportBackupSQL`, `restoreFromBackup`). Format et bornes : `src/lib/server/validation/backup.ts`
   (`BACKUP_FORMAT = 'chiphre-backup'`, 50 Mo au plus, plafond par table dans `MAX_RECORDS`).
+  Accès (David, 2026-12-23, L238) : `requireBackupAdmin` (`src/lib/server/admin/backup-access.ts`)
+  passe la garde `requireAdmin`, puis rend le client **service**. Aucune policy n'ouvre à l'admin les
+  exercices privés du prof ni l'écriture d'un exercice : avec son client, le fichier était incomplet
+  sans erreur. Partout ailleurs, la RLS les lui cache toujours. Les lectures sont paginées par 1000 ;
+  un remplacement qui ne touche aucune ligne est compté en échec. L'hébergeur refuse
+  plus de 4,5 Mo par requête : le fichier part en flux, et la page découpe la restauration en envois
+  de 3 Mo (`src/lib/utils/backup-batches.ts`), donc un envoi refusé n'annule pas les précédents ;
+  relancer est sans danger. Un auteur restauré est prof ou admin, jamais élève ; un lien de partage
+  révoqué depuis la sauvegarde reste révoqué. Tests :
+  `tests/integration/sauvegarde-exercices-admin.test.ts`.
   Quatre tables : `exercises`, `exercise_templates`, `exercise_favorites`, `exercise_share_tokens`.
   Le titre anglais (`exercises.translations`) est sauvegardé et restauré ; une sauvegarde antérieure
   à la colonne ne l'efface pas à la restauration. De même pour « possible aussi en… »
@@ -622,7 +632,8 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   `Reply-To`. Aucun jeton Gmail du prof n'est nécessaire. 503 si Brevo n'est pas configuré.
 - **Import d'élèves** : réservé à l'admin. Les e-mails sont mis en minuscules ; les codes de classe
   inconnus sont ignorés sans message.
-- **Sauvegarde** : le fichier exporté contient des e-mails (auteurs des exercices, comptes qui ont
+- **Sauvegarde** : le fichier exporté contient les exercices privés du prof, ses liens de
+  partage (jetons) et des e-mails (auteurs des exercices, comptes qui ont
   mis un favori). La restauration exige de taper `RESTAURER`, refuse un fichier de plus de 50 Mo,
   valide tout le fichier par Zod, puis écrit table par table (`skip` ou `replace` en cas de conflit).
   Un enregistrement dont l'auteur n'existe plus est ignoré, ou rattaché à l'admin si

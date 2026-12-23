@@ -531,6 +531,10 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
   fiche (`worksheet_exercises.correction_visible`). Une lecture en panne cache la correction, jamais
   ne l'ouvre. Le décompte des élèves touchés par une libération échoue (exception) plutôt que de
   compter un sous-ensemble silencieux d'élèves.
+  Le badge « Corrections disponibles » de l'élève (carte et page) et les choix « Avec réponses » /
+  « Avec corrigé » de son PDF suivent cette règle : ils apparaissent si au moins un exercice de SA
+  copie a sa correction visible, pas sur l'interrupteur seul (`fetchAssignmentsWithCorrections`
+  pour la liste ; lecture en panne : pas de badge). _Vérifié le 2026-12-23._
   Une correction cachée ne part jamais au navigateur : ni par la page de l'élève, ni par un lien sans
   compte. Un appel direct à la base ne la donne pas non plus (`20261222131834`) : `exercise_versions`
   est fermée à l'élève qui n'a l'exercice que par une fiche, et les deux fonctions de lien retirent
