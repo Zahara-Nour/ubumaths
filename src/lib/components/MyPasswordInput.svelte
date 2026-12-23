@@ -57,6 +57,7 @@
 		{placeholder}
 		{autocomplete}
 		type={visible ? 'text' : 'password'}
+		data-secret
 		bind:value
 		class="pr-10 {className}"
 	/>

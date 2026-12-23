@@ -102,6 +102,12 @@ arrivaient au journal après le signalement et n'y étaient pas jointes ; une ad
 - Sans image : messagerie, chat, tuteur, modération, notifications, échanges, liste des signalements.
 - Confidentialité : politique v1.8 § 3.4 (vouvoiement de la page), registre T7, AIPD.
 
+### 2026-12-23 — textes tapés visibles
+
+- Masquer tous les textes tapés était un choix de la session, pas de David ; tranché par lui : c'est
+  trop (une recherche sans résultat était illisible sur l'image). Restent masqués les mots de passe
+  seuls, même affichés (`data-secret`). Panneau, politique § 3.4, registre et AIPD accordés.
+
 ### Confidentialité — phrase à publier
 
 > Quand tu signales un problème avec « Un souci ? », nous recevons ton nom, la page, tes derniers
