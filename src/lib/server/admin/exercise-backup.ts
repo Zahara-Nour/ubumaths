@@ -552,7 +552,7 @@ ON CONFLICT (user_id, exercise_id) DO NOTHING;`);
   ${escapeSQL(t.created_at)}
 ) ON CONFLICT (id) DO UPDATE SET
   expires_at = EXCLUDED.expires_at,
-  is_active = EXCLUDED.is_active,
+  is_active = EXCLUDED.is_active AND exercise_share_tokens.is_active,
   access_count = EXCLUDED.access_count,
   last_accessed_at = EXCLUDED.last_accessed_at;`);
 			lines.push('');
@@ -644,7 +644,13 @@ export async function restoreFromBackup(
 	// étaient alors jugés invalides, et la restauration s'annonçait réussie avec
 	// zéro ligne écrite.
 	const existingUsers = await fetchAllPages('Comptes illisibles', (from, to) =>
-		supabase.from('profiles').select('id').order('id').range(from, to)
+		supabase
+			.from('profiles')
+			.select('id')
+			// Jamais un élève : l'auteur lit l'exercice et ses corrigés, et peut le partager
+			.in('role', ['teacher', 'admin'])
+			.order('id')
+			.range(from, to)
 	);
 	const validUserIds = new Set(existingUsers.map((u) => u.id));
 
@@ -877,7 +883,7 @@ async function restoreExercises(
 					result.errors.push({
 						table: 'exercises',
 						record_id: record.id,
-						error: `L’utilisateur ${createdBy} n’existe pas`
+						error: `L’utilisateur ${createdBy} n’existe pas, ou n’est ni prof ni admin`
 					});
 					continue;
 				}
@@ -1016,7 +1022,7 @@ async function restoreTemplates(
 					result.errors.push({
 						table: 'exercise_templates',
 						record_id: record.id,
-						error: `L’utilisateur ${createdBy} n’existe pas`
+						error: `L’utilisateur ${createdBy} n’existe pas, ou n’est ni prof ni admin`
 					});
 					continue;
 				}
@@ -1119,7 +1125,7 @@ async function restoreFavorites(
 				result.errors.push({
 					table: 'exercise_favorites',
 					record_id: recordId,
-					error: `L’utilisateur ${record.user_id} n’existe pas`
+					error: `L’utilisateur ${record.user_id} n’existe pas, ou n’est ni prof ni admin`
 				});
 				continue;
 			}
@@ -1203,7 +1209,7 @@ async function restoreTokens(
 					result.errors.push({
 						table: 'exercise_share_tokens',
 						record_id: record.id,
-						error: `L’utilisateur ${createdBy} n’existe pas`
+						error: `L’utilisateur ${createdBy} n’existe pas, ou n’est ni prof ni admin`
 					});
 					continue;
 				}
@@ -1222,7 +1228,7 @@ async function restoreTokens(
 			// Check if token exists
 			const { data: existing, error: existingError } = await supabase
 				.from('exercise_share_tokens')
-				.select('id')
+				.select('id, is_active')
 				.eq('id', record.id)
 				.single();
 
@@ -1245,7 +1251,8 @@ async function restoreTokens(
 					.from('exercise_share_tokens')
 					.update({
 						expires_at: record.expires_at,
-						is_active: record.is_active,
+						// Un lien révoqué depuis la sauvegarde le reste
+						is_active: record.is_active && existing.is_active,
 						access_count: record.access_count,
 						last_accessed_at: record.last_accessed_at
 					})

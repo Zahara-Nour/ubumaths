@@ -72,12 +72,23 @@ function localsOf(who: Account | null) {
 	};
 }
 
+/** Le fichier rendu par la route, réduit à ce que CE test a créé (la base a d'autres restes) */
 async function download(who: Account | null): Promise<ExerciseBackup> {
 	const response = await (GET as unknown as Handler)({
 		url: new URL(BACKUP_URL),
 		locals: localsOf(who)
 	});
-	return response.json();
+	const backup: ExerciseBackup = await response.json();
+	const mine = (record: { created_by: string | null }) => record.created_by === teacher.id;
+	return {
+		...backup,
+		data: {
+			exercises: backup.data.exercises.filter(mine),
+			exercise_templates: backup.data.exercise_templates.filter(mine),
+			exercise_favorites: backup.data.exercise_favorites.filter((f) => f.user_id === teacher.id),
+			exercise_share_tokens: backup.data.exercise_share_tokens.filter(mine)
+		}
+	};
 }
 
 async function restore(
@@ -139,6 +150,8 @@ beforeAll(async () => {
 
 afterAll(async () => {
 	await service.from('exercise_templates').delete().eq('id', templateId);
+	// Le nettoyage commun retire le prof, pas ses exercices
+	await mustWrite(service.from('exercises').delete().eq('created_by', teacher.id));
 	await cleanupAllTestData();
 });
 
@@ -183,7 +196,9 @@ describe('téléchargement par l’admin', () => {
 
 	it('le nombre affiché sur la page est le vrai', async () => {
 		const response = await (GET_STATS as unknown as Handler)({ locals: localsOf(admin) });
-		expect((await response.json()).exercises).toBe(2);
+		const { count } = await service.from('exercises').select('id', { count: 'exact', head: true });
+		expect(count).toBeGreaterThanOrEqual(2);
+		expect((await response.json()).exercises).toBe(count);
 	});
 });
 
@@ -233,6 +248,52 @@ describe('restauration par l’admin', () => {
 		const result = await restoreFromBackup(admin.client, only, { conflict_strategy: 'replace' });
 		expect(result.success).toBe(false);
 		expect(result.stats.exercises).toEqual({ imported: 0, skipped: 0, replaced: 0, failed: 1 });
+	});
+});
+
+describe('ce que « remplacer » ou un fichier forgé ne peut pas faire', () => {
+	it('un lien de partage révoqué depuis la sauvegarde reste révoqué', async () => {
+		await mustWrite(
+			service.from('exercise_share_tokens').insert({
+				exercise_id: privateId,
+				token: `jeton-de-test-${crypto.randomUUID()}`,
+				created_by: teacher.id
+			})
+		);
+		const backup = await download(admin);
+		const [link] = backup.data.exercise_share_tokens;
+		expect(link.is_active).toBe(true);
+		await mustWrite(
+			service.from('exercise_share_tokens').update({ is_active: false }).eq('id', link.id)
+		);
+
+		expect((await restore(admin, backup, 'replace')).errors).toEqual([]);
+		const { data } = await service
+			.from('exercise_share_tokens')
+			.select('is_active')
+			.eq('id', link.id)
+			.single();
+		expect(data?.is_active).toBe(false);
+	});
+
+	it('un exercice n’est jamais attribué à un élève', async () => {
+		const student = await TestData.profile().withRole('student').create();
+		const backup = await download(admin);
+		const [model] = backup.data.exercises;
+		const id = crypto.randomUUID();
+		const forged: ExerciseBackup = {
+			...backup,
+			data: {
+				exercises: [{ ...model, id, slug: null, created_by: student.id }],
+				exercise_templates: [],
+				exercise_favorites: [],
+				exercise_share_tokens: []
+			}
+		};
+		const result = await restore(admin, forged, 'skip');
+		expect(result.success).toBe(false);
+		const { data } = await service.from('exercises').select('id').eq('id', id);
+		expect(data).toEqual([]);
 	});
 });
 

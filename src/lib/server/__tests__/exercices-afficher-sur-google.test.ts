@@ -410,8 +410,10 @@ function restoreClient(rowExists: boolean) {
 		if (table === 'profiles') {
 			return {
 				select: () => ({
-					order: () => ({
-						range: () => Promise.resolve({ data: [{ id: TEACHER_ID }], error: null })
+					in: () => ({
+						order: () => ({
+							range: () => Promise.resolve({ data: [{ id: TEACHER_ID }], error: null })
+						})
 					})
 				})
 			};

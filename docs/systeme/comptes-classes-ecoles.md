@@ -456,7 +456,11 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   passe la garde `requireAdmin`, puis rend le client **service**. Aucune policy n'ouvre à l'admin les
   exercices privés du prof ni l'écriture d'un exercice : avec son client, le fichier était incomplet
   sans erreur. Partout ailleurs, la RLS les lui cache toujours. Les lectures sont paginées par 1000 ;
-  un remplacement qui ne touche aucune ligne est compté en échec. Tests :
+  un remplacement qui ne touche aucune ligne est compté en échec. L'hébergeur refuse
+  plus de 4,5 Mo par requête : le fichier part en flux, et la page découpe la restauration en envois
+  de 3 Mo (`src/lib/utils/backup-batches.ts`), donc un envoi refusé n'annule pas les précédents ;
+  relancer est sans danger. Un auteur restauré est prof ou admin, jamais élève ; un lien de partage
+  révoqué depuis la sauvegarde reste révoqué. Tests :
   `tests/integration/sauvegarde-exercices-admin.test.ts`.
   Quatre tables : `exercises`, `exercise_templates`, `exercise_favorites`, `exercise_share_tokens`.
   Le titre anglais (`exercises.translations`) est sauvegardé et restauré ; une sauvegarde antérieure
