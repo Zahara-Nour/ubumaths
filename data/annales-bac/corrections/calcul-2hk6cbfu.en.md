@@ -3,7 +3,7 @@ The derivative of a sum is the sum of the derivatives: differentiate each term, 
 1. The derivative of $x^k$ is $kx^{k-1}$, so:
 
    $$f'(x)=\sum_{k=1}^{n}kx^{k-1}.$$
-2. The term ~k=0~ makes no sense, because it would mean dividing by ~0~: the sum actually starts at ~k=1~. The derivative of $\dfrac{x^k}{k}$ is $\dfrac{kx^{k-1}}{k}=x^{k-1}$, so:
+2. The derivative of $\dfrac{x^k}{k}$ is $\dfrac{kx^{k-1}}{k}=x^{k-1}$, so:
 
    $$f'(x)=\sum_{k=1}^{n}(-1)^{k+1}x^{k-1}.$$
 3. For $k\geqslant1$, $k!=k\times(k-1)!$, so the derivative of $\dfrac{x^k}{k!}$ is $\dfrac{kx^{k-1}}{k!}=\dfrac{x^{k-1}}{(k-1)!}$:
