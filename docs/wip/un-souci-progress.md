@@ -2,19 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, partie 4 codée._
+_Mis à jour le 2026-12-23, partie 4 mergée._
 
-- **État** : parties 1 à 3 mergées (#4479, #4484, #4486, #4490). Partie 4 (question et correction, pour
-  déboguer) codée et vérifiée à l'écran, PR à merger
-- **Prochaine action** : CI et merge de la partie 4, puis demander à David s'il clôt le chantier
+- **État** : les quatre parties sont mergées (#4479, #4484, #4486, #4490, #4495), pas déployées
+- **Prochaine action** : selon la réponse de David sur l'export, puis lui demander s'il clôt le chantier
 - **En attente de David** : (1) l'export pour Claude Code porte le nom de l'élève (ou son e-mail) :
-  le retirer ? (2) `pnpm deploy:prod`, quand il le décide
+  le retirer, en gardant « élève » ou « prof » ? (2) `pnpm deploy:prod`, quand il le décide
 - **Pièges** : l'auteur relit son signalement → un modèle caché ne s'écrit jamais dans
   `session_context` ; nouvelle conversation → `PRIVATE_SEGMENTS` ou `data-capture="exclude"` ; nouvelle
   carte à deux faces → `data-capture-flip` et `data-capture-face` ; `test:verifs` : filtre
-  `'verifs/un-souci'`, car « un-souci » est dans le nom du worktree et lance TOUT ; image non essayée
-  sur un vrai iPhone
-- **Worktree** : `ubumaths-wt-un-souci-correction`
+  `'verifs/un-souci'`, car « un-souci » seul lance TOUT si le worktree porte ce nom
+- **Pas essayé** : image sur un vrai iPhone ; Grand Prix et Czar à l'écran (tests automatiques seulement)
+- **Worktree** : aucun
 
 ## Pourquoi
 
