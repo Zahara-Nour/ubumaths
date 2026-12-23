@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import { assertLocalServerEnv, login, sql, TEACHER } from './helpers/carnet';
+import { openSeriesLaunch } from './helpers/lancer-serie';
 import {
 	checkReportAsAdmin,
 	removeReports,
@@ -146,11 +147,7 @@ async function teacherBoard(browser: Browser): Promise<Page> {
 
 /** Fenêtre de lancement depuis « Mes séries » : classe du décor, courte, 5 min */
 async function launchFromSeries(prof: Page): Promise<{ battleId: string; code: string }> {
-	await prof.goto('/dashboard/teacher/series');
-	// Clic avant l'hydratation = fenêtre jamais ouverte
-	await prof.waitForLoadState('networkidle');
-	await prof.getByPlaceholder(/Rechercher/).fill(SERIES_TITLE);
-	await prof.getByRole('button', { name: 'Lancer' }).first().click();
+	await openSeriesLaunch(prof, SERIES_TITLE);
 	await prof.getByRole('button', { name: /Bataille contre le Czar/ }).click();
 	await prof.getByRole('combobox', { name: 'Classe qui affronte le Czar' }).click();
 	await prof.getByRole('option', { name: /Czar verifs/ }).click();

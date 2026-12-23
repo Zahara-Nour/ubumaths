@@ -52,3 +52,13 @@ _Mis à jour le 2026-12-23, avant la PR._
 - Essais : Czar vert en 2,3 min. Les deux en parallèle, machine chargée : rouges tous les deux au même
   endroit, clic sur « Lancer » sans fenêtre ouverte. Cause supposée : clic avant l'hydratation, pas
   prouvée. Course : deux cavaliers au moins pour donner le départ (`MIN_RIDERS`), test corrigé.
+
+### 2026-12-23 — clic perdu sur « Lancer » : cause prouvée
+
+- Trace Playwright du Grand Prix joué seul : hydratation de « Mes séries » de 37,4 s à 40,9 s, clic à
+  37,45 s, donc perdu. `networkidle` ne l'attend pas, et la base locale a environ 500 séries.
+- `helpers/lancer-serie.ts` (`openSeriesLaunch`) reprend le clic tant que la fenêtre n'est pas
+  ouverte ; il sert aux quatre lancements de `czar.spec.ts` et `grand-prix.spec.ts`.
+- « Un souci ? » en course : **vert en 38 s**, images regardées. Question en cours : pas de bonne
+  réponse, ni en base ni sur l'image. Correction : attendu et verdict. Admin : graine retrouvée,
+  fenêtre sans débordement, question rejouée.

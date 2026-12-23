@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { assertLocalServerEnv, login, sql, TEACHER } from './helpers/carnet';
+import { openSeriesLaunch } from './helpers/lancer-serie';
 import {
 	checkReportAsAdmin,
 	removeReports,
@@ -170,11 +171,7 @@ test('une course entière : lancement, écuries, départ, trébuchement, arrivé
 		await profContext.addInitScript(spyOnSounds);
 		const prof = await profContext.newPage();
 		await login(prof, TEACHER.email, TEACHER.password);
-		await prof.goto('/dashboard/teacher/series');
-		// Clic avant l'hydratation = fenêtre jamais ouverte
-		await prof.waitForLoadState('networkidle');
-		await prof.getByPlaceholder(/Rechercher/).fill(SERIES_TITLE);
-		await prof.getByRole('button', { name: 'Lancer' }).first().click();
+		await openSeriesLaunch(prof, SERIES_TITLE);
 		await prof.getByRole('button', { name: /Grand Prix/ }).click();
 		await prof.getByRole('combobox', { name: 'Classe qui court' }).click();
 		await prof.getByRole('option', { name: /Grand Prix verifs/ }).click();
@@ -332,10 +329,7 @@ test('course individuelle : un couloir par cavalier, nommé par son nom de cours
 		const profContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 		const prof = await profContext.newPage();
 		await login(prof, TEACHER.email, TEACHER.password);
-		await prof.goto('/dashboard/teacher/series');
-		await prof.waitForLoadState('networkidle');
-		await prof.getByPlaceholder(/Rechercher/).fill(SERIES_TITLE);
-		await prof.getByRole('button', { name: 'Lancer' }).first().click();
+		await openSeriesLaunch(prof, SERIES_TITLE);
 		await prof.getByRole('button', { name: /Grand Prix/ }).click();
 		await prof.getByRole('combobox', { name: 'Classe qui court' }).click();
 		await prof.getByRole('option', { name: /Grand Prix verifs/ }).click();
@@ -488,10 +482,7 @@ test('« Un souci ? » en jeu : question et réponse jointes, modèle retrouvé 
 		const profContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 		const prof = await profContext.newPage();
 		await login(prof, TEACHER.email, TEACHER.password);
-		await prof.goto('/dashboard/teacher/series');
-		await prof.waitForLoadState('networkidle');
-		await prof.getByPlaceholder(/Rechercher/).fill(SERIES_TITLE);
-		await prof.getByRole('button', { name: 'Lancer' }).first().click();
+		await openSeriesLaunch(prof, SERIES_TITLE);
 		await prof.getByRole('button', { name: /Grand Prix/ }).click();
 		await prof.getByRole('combobox', { name: 'Classe qui court' }).click();
 		await prof.getByRole('option', { name: /Grand Prix verifs/ }).click();
