@@ -2,19 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, récréation mergée (#4519)._
+_Mis à jour le 2026-12-24, expressions imbriquées corrigées, phase 0 du lot 2 à poser._
 
-- **État** : étapes 1 à 4 finies. Bloc en prod, 7 modèles du lot 1 publiés. **Récréation** mergée (#4519), migration
-  `20261223215719` jouée ; le jeu `/games/epures` part au prochain `deploy:prod`.
-- **Prochaine action** : lot 2 (tangente, centre d'un cercle, carré), après correction du piège des instructions
-  imbriquées ci-dessous ; puis l'épure du jour et le classement de l'école.
-- **En attente de David** : rien (le `deploy:prod`, quand il veut).
+- **État** : étapes 1 à 4 finies, récréation mergée (#4519), le jeu `/games/epures` part au prochain
+  `deploy:prod`. Expressions imbriquées et libres admises dans une épure (branche `fix/epures-achras-imbriquees`).
+- **Prochaine action** : poser à David les questions de la phase 0 du lot 2 (§ Lot 2), une par une ; puis
+  modèles, puis l'épure du jour et le classement de l'école.
+- **En attente de David** : § Lot 2, questions L1 à L3 (et le `deploy:prod`, quand il veut).
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
-  (les messages du juge la citent) ; points cachés non comptés comme départ ; `hauteur(A, B, C)` refusée
-  sur papier uni (écrire `perpendiculaire(A, BC)`) ; instruction imbriquée
-  (`perpendiculaire(A, droite(O, A))`) : la droite attendue lue est l'intérieure (§ Les deux
-  vérifications), à corriger avant le lot 2.
-- **Worktree** : aucun ; en ouvrir un neuf pour la suite.
+  (les messages du juge la citent) ; points cachés non comptés comme départ ; tout point dont la solution se
+  sert doit être dans la fenêtre ; centre d'un cercle : `c = cercle_circonscrit(A, B, D)`, jamais un centre
+  O caché (« déjà dans la figure »).
+- **Worktree** : `ubumaths-wt-epures-achras` jusqu'au merge ; en ouvrir un neuf pour les modèles.
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 3 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
@@ -319,3 +318,28 @@ valeurs du bonus de la semaine (7), ni indice ni corrigé (14).
   (`e2e/verifs/epures-achras.spec.ts`).
 - Revues sans finding bloquant (code, sécurité). Corrigé : figure pleine annoncée, épure changée depuis l'ouverture
   de la page dite sans « Réessayer », envoi perdu qui repart. Gardé : page sans cache (20 tirages, 11 à 46 ms).
+
+## Lot 2 : les expressions imbriquées, puis la phase 0 (2026-12-24)
+
+**Corrigé** : l'objet attendu est celui que vaut l'expression, plus le premier objet étiqueté ; dans une épure,
+`droite` et `point` admettent toute expression (la solution prouve la faisabilité) ; compas ouvert au hasard
+(D4) admis aussi pour `hauteur(…)`, une perpendiculaire, une parallèle ou une bissectrice imbriquées. Revue Opus :
+rien de bloquant ; corrigés aussi, points de la solution hors de la fenêtre et droite attendue déjà tracée.
+Pas fait : aucune garde contre deux croisements presque confondus (droite et cercle quasi tangents).
+
+**Sonde sur le vrai juge** (une figure par construction) :
+
+| Construction                                    | Gestes de la solution essayée | Garde                                           |
+| ----------------------------------------------- | ----------------------------- | ----------------------------------------------- |
+| Tangente en A au cercle de centre O (O visible) | 4                             | passe                                           |
+| Centre d'un cercle, A et B marqués dessus       | 5                             | passe                                           |
+| Carré de côté [AB]                              | -                             | refusé : `carre` n'est pas admis dans une épure |
+
+Ces nombres sont ceux des solutions essayées, pas des minimums prouvés.
+
+**Questions à poser à David** (sans réponse à ce jour) :
+
+- **L1** : l'élève peut-il prendre un point **au hasard sur un cercle** déjà tracé (tangente, centre) ? Le juge
+  le compte aujourd'hui « à l'œil ».
+- **L2** : quelles constructions dans le lot 2, et à quel niveau ?
+- **L3** : le carré : étendre l'épure à `carre`, ou le laisser hors du lot ?
