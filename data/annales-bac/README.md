@@ -52,6 +52,9 @@ Un exercice = trois fichiers dans `data/annales-bac/<année>/`, de même base `<
 - `figure` : ni `courbe()` ni `aire()` ; `segment(point(x, y, visible=faux), …)`. `probtree` : racine nommée par `root: V_1` puis une ligne vide.
 - `variation`, borne ouverte : `domain: ]2, …`, `2: ||` (signe), `2: ||, right, +inf, top` (variation).
 - Le point final après une formule en bout de ligne peut passer seul à la ligne : le mettre dans la formule.
+- Un tableau Markdown après une liste à puces sort en texte brut (non signalé par le contrôle) : remplacer les puces par des lignes « – … ».
+- `\Big[{-}2{,}5` (sinon le moins est espacé comme une soustraction) ; `\mathcal{V}_1` perd sa cursive : `V_1`.
+- Défaut du sujet lui-même : énoncé gardé, noté dans le `.json`, et signalé à l'élève par une `*Remarque :*` courte.
 
 ## Contrôles
 
