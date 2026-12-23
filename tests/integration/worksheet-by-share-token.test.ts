@@ -99,10 +99,14 @@ describe('fiche accessible par le lien de consultation', () => {
 				variations: [
 					{
 						label: 'guided',
-						statement_md: 'ENONCE',
-						solution_md: 'SECRET',
+						statement_md: 'ENONCE {{a}}',
+						solution_md: 'SECRET {{FORMULE}}',
 						answers_md: 'SECRET',
-						translations: { en: { statement_md: 'STATEMENT', solution_md: 'SECRET' } }
+						translations: { en: { statement_md: 'STATEMENT {{a}}', solution_md: 'SECRET' } },
+						variables: [
+							{ name: 'a', expression: '{{2..9}}' },
+							{ name: 'FORMULE', expression: '{{eval:a*2}}' }
+						]
 					}
 				]
 			})
@@ -144,11 +148,10 @@ describe('fiche accessible par le lien de consultation', () => {
 		});
 	});
 
-	it('la page reçoit l’énoncé, jamais la correction', async () => {
+	it('la page reçoit l’énoncé rempli, jamais la correction ni les formules (L237)', async () => {
 		const text = JSON.stringify(await resolveWorksheetByShareToken(lecteur, TOKEN, citee));
-		expect(text).toContain('ENONCE');
-		expect(text).toContain('STATEMENT');
-		expect(text).not.toContain('SECRET');
+		expect(text).toMatch(/ENONCE \d/);
+		for (const hidden of ['SECRET', 'FORMULE', 'expression']) expect(text).not.toContain(hidden);
 	});
 
 	afterAll(async () => {
