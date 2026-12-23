@@ -48,6 +48,10 @@ Un exercice = trois fichiers dans `data/annales-bac/<année>/`, de même base `<
   des hachures ou placer un nom. 10 fonctions au plus ; pas d'indice dans un nom de point (`A0`).
 - `courbe` : fonctions de `x` seulement ; point décimal dans `points:`. `\vec{n}_1` et `\vec{n}\,'`, jamais `\vec{n_1}`.
 - Dans une sous-question a), une formule hors ligne n'a que 300 px environ.
+- Limite à droite : `\lim\limits_{\begin{array}{c}x\to2\\x>2\end{array}}` (`\substack` n'est pas rendu, et le contrôle ne le dit pas).
+- `figure` : ni `courbe()` ni `aire()` ; `segment(point(x, y, visible=faux), …)`. `probtree` : racine nommée par `root: V_1` puis une ligne vide.
+- `variation`, borne ouverte : `domain: ]2, …`, `2: ||` (signe), `2: ||, right, +inf, top` (variation).
+- Le point final après une formule en bout de ligne peut passer seul à la ligne : le mettre dans la formule.
 
 ## Contrôles
 
