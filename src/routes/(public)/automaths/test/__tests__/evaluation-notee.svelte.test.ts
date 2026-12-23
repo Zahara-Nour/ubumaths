@@ -21,6 +21,7 @@ import type {
 const url = vi.hoisted(() => ({ current: new URL('http://localhost/automaths/test') }));
 vi.mock('$app/state', () => ({
 	page: {
+		data: {},
 		get url() {
 			return url.current;
 		}
