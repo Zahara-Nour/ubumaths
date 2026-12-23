@@ -2,14 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, PR 1 en cours._
+_Mis à jour le 2026-12-23, après #4478._
 
-- **État** : phase 0 validée (David, 2026-12-23) ; PR 1 codée, relue, vue à l'écran ; CI puis merge.
-- **Prochaine action** : écrire la migration (PR 2), à ne merger qu'après le `deploy:prod` de la PR 1.
-- **En attente de David** : rien avant le `deploy:prod` qui livrera la PR 1.
-- **Pièges en cours** : la migration (PR 2) ne se joue qu'après le `deploy:prod` qui livre la PR 1, sinon le PDF
-  d'un lien imprime `{{a}}` au lieu d'un nombre.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-fiches-variables`, `fix/ecarts-fiches-variables`.
+- **État** : PR 1 (#4478) mergée, pas encore en prod. Par un lien sans compte, la page ne reçoit plus que l'énoncé rempli.
+- **Prochaine action** : écrire la PR 2 (migration) dans un worktree neuf, avec les quatre points de « À couvrir par la
+  PR 2 » ; tests d'intégration rouges sans elle, `code-reviewer` + `security-auditor`, PR en **brouillon**.
+- **En attente de David** : un `deploy:prod` qui livre #4478, avant le merge de la PR 2.
+- **Pièges en cours** : migration jouée avant ce `deploy:prod` = le code en prod tire encore les valeurs dans le
+  navigateur, donc PDF vides ou `{{a}}` par un lien. L237 reste ouvert jusqu'à la migration jouée.
+- **Prod non lue** : le MCP Supabase refusait l'accès (session sans jeton) ; compter `exercises.variables` non vides.
+- **Worktree / branche** : aucun (retirés au merge) ; recréer `../ubumaths-wt-ecarts-fiches-variables`, branche
+  `fix/ecarts-fiches-variables-base`.
 
 ## Constat (lecture du code, 2026-12-23)
 
