@@ -271,7 +271,9 @@ Pour lancer plusieurs `/prendre-lot` à la fois sans que David ait rien à faire
 3. **Ouvrir** pour chaque lot le worktree `../ubumaths-wt-ecarts-<lot>` (branche
    `fix/ecarts-<lot>`) et une fenêtre tmux `ecarts-<lot>` (session `main`) : Claude, Remote Control,
    `/prendre-lot <lot>`. La skill reconnaît le lot déjà réservé et le worktree créé : elle ne range
-   pas et ne réserve pas.
+   pas et ne réserve pas. La fenêtre s'ouvre en `zsh -ilc` (`lancementZsh`,
+   `scripts/lots/commandes.ts`) : sans `-i`, `~/.zshrc` n'est pas lu, `SUPABASE_ACCESS_TOKEN` manque
+   et le MCP Supabase de la session répond « Unauthorized » (L240).
 
 `--essai` montre les écarts à ranger, les lots choisis et les commandes, sans rien écrire.
 
