@@ -155,7 +155,12 @@ async function tag(templateId: string, pointId: string, nodeId: string): Promise
 async function setState(
 	studentId: string,
 	pointId: string,
-	state: { is_acquired: boolean; total_successes: number; distinct_template_successes?: number }
+	state: {
+		is_acquired: boolean;
+		total_successes: number;
+		distinct_template_successes?: number;
+		success_days?: number;
+	}
 ): Promise<void> {
 	const { data, error } = await service
 		.from('student_point_state')
@@ -370,7 +375,8 @@ describe('Chatterie : collection calculée aux droits de l’élève', () => {
 		await setState(id, ordre['o-perdu'], {
 			is_acquired: false,
 			total_successes: 2,
-			distinct_template_successes: 2
+			distinct_template_successes: 2,
+			success_days: 2
 		});
 		await setState(id, ordre['o-acquis'], { is_acquired: true, total_successes: 3 });
 
@@ -496,7 +502,8 @@ describe('Chatterie : collection calculée aux droits de l’élève', () => {
 		await setState(id, pointIds.p1, {
 			is_acquired: false,
 			total_successes: 2,
-			distinct_template_successes: 2
+			distinct_template_successes: 2,
+			success_days: 2
 		});
 		const oublie = await loadMathouCollection(client, id, GRADE);
 		expect(mathouOf(oublie, notionFractions)).toMatchObject({
@@ -536,7 +543,8 @@ describe('Chatterie : collection calculée aux droits de l’élève', () => {
 		await setState(id, pointIds.p3, {
 			is_acquired: false,
 			total_successes: 2,
-			distinct_template_successes: 2
+			distinct_template_successes: 2,
+			success_days: 2
 		});
 		const oublie = await loadMathouCollection(client, id, GRADE_TLE);
 		expect(mathouOf(oublie, notionVecteurs)).toMatchObject({
@@ -714,7 +722,8 @@ describe('Chatterie : collection calculée aux droits de l’élève', () => {
 		await setState(id, pointIds.p1, {
 			is_acquired: false,
 			total_successes: 2,
-			distinct_template_successes: 2
+			distinct_template_successes: 2,
+			success_days: 2
 		});
 		const endormi = await loadMathouCollectionWithNews(client, id, GRADE);
 		expect(endormi.news).toEqual({ firstVisit: false, total: 0, items: [] });

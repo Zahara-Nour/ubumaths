@@ -840,7 +840,7 @@ assignés (`src/lib/server/students.ts` et les pages et routes prof qui appellen
 [0009](../adr/0009-carte-de-cours-type-explicite.md) carte de cours ·
 [0011](../adr/0011-fiche-d-automatismes-figee-par-graine.md) série figée par graine (fiches) ·
 [0015](../adr/0015-evaluation-notee-correction-serveur.md) contrôle (évaluation notée) corrigé par le serveur ·
-[0016](../adr/0016-auto-evaluation-meilleur-resultat-du-jour.md) auto-évaluation, meilleur du jour.
+[0060](../adr/0060-reponses-comptees-partout-acquis-sur-deux-jours.md) chaque réponse compte, un acquis se prouve sur deux jours.
 
 ## Écarts connus
 

@@ -150,8 +150,8 @@ espace ; le parent voit le carnet de liaison, qui reprend la régularité (voir 
 - **L'histogramme des notes de révision est retiré** (2026-11-11) : avec deux boutons, « Pas
   réussi » et « Réussi », la grille dit déjà tout.
 - **Le suivi d'un élève est une page à part, sans date** (2026-11-14) : corrigé et déclaré y sont
-  comptés séparément, mais l'icône reste celle de la grille, déclaré compris (on ne garde que le
-  meilleur résultat du jour, ADR 0016). Pas de lien vers le suivi en mode projection : il
+  comptés séparément, mais l'icône reste celle de la grille, déclaré compris (chaque réponse
+  compte, ADR 0060). Pas de lien vers le suivi en mode projection : il
   afficherait le vrai nom.
 - **En projection, un numéro par élève pour toute la page** (David, 2026-12-19) : « Galopin 3 »
   désigne le même élève dans la grille des points, celle des compétences, la régularité, les
@@ -341,7 +341,7 @@ projection**, le suivi afficherait le vrai nom). Elle rassemble ce que l'analyti
   calcul pur `buildStudentPointFollowUp`) : les points vivants **du niveau de l'élève** (`profiles.grade`,
   `keepLinksOfGrade` comme la grille A) dont il a tenté un modèle, dans l'ordre de l'arbre (branche →
   notion → point, `placeInTree`). Par point :
-  - le **badge** de la grille A (pire badge des modèles du point, déclaré compris : ADR 0016) ;
+  - le **badge** de la grille A (pire badge des modèles du point, déclaré compris : ADR 0060) ;
   - deux comptes de traces (P9) : **corrigé** = origines `auto` + `teacher` (l'appli ou un adulte a jugé),
     **déclaré** = `student_self` + anciennes `srs` ; chacun « réussies sur faites » ; une moitié vide
     n'est pas affichée ;

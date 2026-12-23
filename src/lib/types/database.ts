@@ -13922,6 +13922,7 @@ export type Database = {
 					needs_remediation: boolean;
 					point_id: string;
 					student_id: string;
+					success_days: number;
 					total_successes: number;
 					updated_at: string;
 				};
@@ -13934,6 +13935,7 @@ export type Database = {
 					needs_remediation?: boolean;
 					point_id: string;
 					student_id: string;
+					success_days?: number;
 					total_successes?: number;
 					updated_at?: string;
 				};
@@ -13945,6 +13947,7 @@ export type Database = {
 					needs_remediation?: boolean;
 					point_id?: string;
 					student_id?: string;
+					success_days?: number;
 					total_successes?: number;
 					updated_at?: string;
 				};

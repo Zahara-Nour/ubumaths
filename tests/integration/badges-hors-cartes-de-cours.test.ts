@@ -22,6 +22,7 @@ import {
 	getKnowledgeSkill,
 	setPointRegime,
 	insertKnowledgeAttempt,
+	daysAgo,
 	createFakeTemplate,
 	getSkillStateA,
 	cleanupCompetenceTestData
@@ -105,12 +106,13 @@ describe('badges de capacité et cartes de cours', () => {
 		const q2 = await createFakeTemplate(service, student.id);
 		const card = await createCourseCard(student.id);
 
-		for (const templateId of [q1, q2]) {
+		for (const [index, templateId] of [q1, q2].entries()) {
 			await insertKnowledgeAttempt(service, {
 				studentId: student.id,
 				skillId: skill.id,
 				templateId,
-				success: true
+				success: true,
+				createdAt: daysAgo(1 - index)
 			});
 		}
 		expect((await getSkillStateA(service, student.id, skill.id))?.is_acquired).toBe(true);

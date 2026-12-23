@@ -584,7 +584,12 @@ describe('buildMathouCollection avec la mémoire', () => {
 });
 
 describe('isPointLost (seuil de réussites atteint, mais pas acquis)', () => {
-	const base = { isAcquired: false, totalSuccesses: 0, distinctTemplateSuccesses: 0 };
+	const base = {
+		isAcquired: false,
+		totalSuccesses: 0,
+		distinctTemplateSuccesses: 0,
+		successDays: 2
+	};
 
 	it('régime diversité : au moins 2 modèles réussis et non acquis → perdu', () => {
 		expect(isPointLost('diversite', { ...base, distinctTemplateSuccesses: 2 })).toBe(true);
@@ -602,6 +607,12 @@ describe('isPointLost (seuil de réussites atteint, mais pas acquis)', () => {
 			isPointLost('fluence', { ...base, totalSuccesses: 4, distinctTemplateSuccesses: 4 })
 		).toBe(false);
 		expect(isPointLost('fluence', { ...base, totalSuccesses: 7, isAcquired: true })).toBe(false);
+	});
+
+	it('réussi un seul jour : jamais acquis, donc pas perdu (ADR 0060)', () => {
+		const oneDay = { ...base, successDays: 1 };
+		expect(isPointLost('diversite', { ...oneDay, distinctTemplateSuccesses: 3 })).toBe(false);
+		expect(isPointLost('fluence', { ...oneDay, totalSuccesses: 6 })).toBe(false);
 	});
 
 	it('jamais tenté → jamais perdu', () => {
