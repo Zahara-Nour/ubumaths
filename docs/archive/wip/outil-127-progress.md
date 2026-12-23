@@ -1,19 +1,16 @@
 # Chantier `outil-127` : tri animé (outil n° 127)
 
-Lot `127` d'[outils-lots.md](outils-lots.md). Ligne n° 127 d'[outils-manquants.md](outils-manquants.md).
+Lot `127` d'[outils-lots.md](../../wip/outils-lots.md). Ligne n° 127 d'[outils-manquants.md](../../wip/outils-manquants.md).
 Né de la relecture de l'article 34 du Shtam, « Le tri des Palotins »
-([journal](shtam-relecture-progress.md)) ; barres validées par David le 2026-12-23.
+([journal](../../wip/shtam-relecture-progress.md)) ; barres validées par David le 2026-12-23.
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, avant la PR._
+_Mis à jour le 2026-12-23 : chantier clos et archivé._
 
-- **État** : phase 0 validée ; bloc codé, branché, documenté, posé dans l'article 34, vérifié à
-  l'écran (clair, sombre, mouvement réduit) · **Prochaine action** : revue, PR, puis clore le lot
-  (outil au § 4 « Livré », ligne `fait`, journal archivé) · **En attente de David** : rien ·
-  **Pièges** : article 34 daté du 2027-01-14, introuvable avant (404) : pour le voir, avancer sa
-  date en local sans la commiter · **Worktree / branche** : `ubumaths-wt-outil-127`,
-  `feat/outil-127`.
+- **État** : clos, outil n° 127 livré (#4517) ; le durable est dans `docs/systeme/ubumark.md`
+  (§ Tri animé) et la fiche `block-catalog/tri.ts` · **Prochaine action** : aucune · **En attente de
+  David** : rien · **Worktree / branche** : aucun.
 
 ## Phase 0 (envoyée le 2026-12-23)
 

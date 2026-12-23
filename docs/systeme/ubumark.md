@@ -2659,7 +2659,7 @@ de chercher le multiple commun. PDF (`engrenages-typst.ts`) : la figure à l'arr
 polices). Bloc en erreur : « Engrenages indisponibles ». Fiche du catalogue :
 `block-catalog/engrenages.ts`.
 
-**Tri animé** (outil n° 127, chantier [outil-127](../wip/outil-127-progress.md)) —
+**Tri animé** (outil n° 127, chantier [outil-127](../archive/wip/outil-127-progress.md)) —
 `src/lib/ubumark/__tests__/tri/` (`tri-parser`, `tri-moteur`, `tri-typst`),
 `components/markdown/nodes/__tests__/Tri.svelte.test.ts` :
 
