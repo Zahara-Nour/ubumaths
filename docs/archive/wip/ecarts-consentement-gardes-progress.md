@@ -1,12 +1,15 @@
+---
+title: Lot d'écarts consentement-gardes
+date: 2026-12-22
+---
+
 # Lot d'écarts `consentement-gardes`
 
 ## Reprendre ici
 
-- **État** : phase 0 validée par David le 2026-12-22. PR 1 (T55, code sans migration) ouverte.
-- **Prochaine action** : PR 1 mergée, puis PR 2 (T54, migration) sur une branche neuve depuis `origin/main`.
-- **En attente de David** : le `deploy:prod` de la PR 1, avant la migration de la PR 2 ; la suppression directe par l'admin (question ci-dessous).
-- **Pièges** : la migration refuse des écritures que le code en prod fait encore avec le client du prof ; elle ne part qu'après le `deploy:prod` de la PR 1.
-- **Worktree** : `../ubumaths-wt-ecarts-consentement-gardes`, branche `fix/ecarts-consentement-gardes`.
+- **État** : lot fini le 2026-12-23. PR 1 (#4449, T55) en prod (v0.170.0) ; PR 2 (#4454, T54) mergée, migration `20261222151115` appliquée en prod. T54 et T55 barrés au registre.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
 
 ## Écarts (vérifiés par lecture du code le 2026-12-22, toujours vrais)
 
@@ -35,9 +38,12 @@ Découpage si la proposition est retenue :
 - La garde refuse tout UPDATE aux rôles de l'API. Un trigger ne joue que sur les lignes que la policy laisse passer : le prof, sur un élève hors classe, aurait zéro ligne et non 42501. Un `revoke update` rend le refus uniforme (garde conservée en seconde barrière).
 - `grant_parental_consent` lit sans `FOR UPDATE` puis écrit sans condition de statut : un clic du parent pendant la fermeture accorde l'ancienne demande. À corriger dans la même migration.
 - `tests/integration/securite-points-mineurs.test.ts` (« le professeur change toujours l'e-mail du parent d'une demande en attente ») affirme le trou T54 : à inverser. Voir aussi `anon-preparation.test.ts` (UPDATE de `parent_email`).
-- **Question à David** : l'admin peut aussi **supprimer** une demande directement dans la base (policy « Admins can manage all consents »), donc effacer une preuve d'accord. Le lui retirer aussi ? Aucun code de l'appli ne le fait ; la suppression d'un compte passe par une cascade, qui n'en dépend pas.
+- **Tranché par David le 2026-12-22 (oui)** : l'admin perd aussi la suppression directe (`revoke delete`, dans la migration de la PR 2). Avant, il pouvait **supprimer** une demande directement dans la base (policy « Admins can manage all consents »), donc effacer une preuve d'accord. Aucun code de l'appli ne le fait ; la suppression d'un compte passe par une cascade, qui n'en dépend pas.
 
 ## Journal
 
 - 2026-12-22 : lot pris (session lancée par `pnpm ecarts lancer`). Lu : garde Q76, policies, `send-email/+server.ts`, page `teacher/consent`, `parental-consent-requests.ts`. Phase 0 écrite.
 - 2026-12-22 : PR 1. Rouges puis verts : tests unitaires des deux points d'entrée et `consentement-creation-serveur` (élève hors classe, 409 reproduit). Revues : rien de bloquant en sécurité. `code-reviewer` : la page ne listait aucun élève hors classe, donc l'exemple donné à David était faux ; rubrique « Non assignés » ajoutée. Corrigé aussi : accord porté par une demande plus ancienne ignoré par `updateParentEmail`, envoi réservé sur une demande accordée ou fermée entre-temps, adresse du parent dans les journaux, onglets et bouton « Envoyer » qui débordaient sur téléphone. Vu à l'écran (iPhone et ordi, élève fictif créé puis supprimé) : adresse changée depuis « Non assignés ».
+- 2026-12-22 : PR 2. 17 tests rouges sans la migration (dont la course du clic du parent pendant la fermeture, reproduite avec deux connexions), verts avec : 14 fichiers d'intégration, 723 tests. Deux anciens tests affirmaient le trou T54 (`securite-points-mineurs`, `anon-preparation`) : inversés.
+- 2026-12-22 : revues de la PR 2, rien de bloquant. Corrigé : garde prouvée seule (droit rendu dans une transaction annulée), droits vérifiés rôle par rôle, attente de verrou ciblée sur la fermeture, commentaires périmés. Laissé : `get_consent_info` ne regarde que l'échéance, sans effet (le serveur pose toujours statut et échéance ensemble). Après `db:migrate`, relire en prod `has_any_column_privilege(…, 'UPDATE')`. PR 2 en brouillon jusqu'au `deploy:prod`.
+- 2026-12-23 : prod relue avant le merge (UPDATE et DELETE ouverts à `anon` et `authenticated` ; aucune policy DELETE ou ALL sur `profiles` ; tâches cron en `postgres`, non concernées). PR 2 mergée, `db:migrate --include-all` (trois migrations plus récentes déjà en prod). Relu après : `anon` et `authenticated` sans UPDATE, colonnes comprises, ni DELETE ; lecture inchangée ; `service_role` garde ses droits.

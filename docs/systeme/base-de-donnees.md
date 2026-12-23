@@ -240,7 +240,8 @@ Accès :
   (`20260913140000`) ; seul l'admin écrit les vacances. Le visiteur anonyme n'a aucun droit sur
   `school_holidays` (`20261219060937`). _Vérifié le 2026-12-19._
 - **Professeur / admin** : lit et gère classes et adhésions, lit tous les profils d'élèves, les
-  amitiés (et peut les supprimer), les consentements parentaux.
+  amitiés (et peut les supprimer), les consentements parentaux (que seul le serveur crée,
+  modifie et supprime, `20261222151115`).
 - **Création de profil** : par le serveur seulement (policy passée `TO service_role`, `20261001200000`).
 
 **Avatar** (migration `20261106164739`, boutique d'avatars) : `profiles.avatar_url` est l'image
