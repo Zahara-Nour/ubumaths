@@ -1,4 +1,5 @@
 {
+	"id": "4ad75841-9ebc-49fd-923c-a7715c738c8c",
 	"title": "Milieu au compas, avec le moins de traits possible",
 	"description": "Épure : construire le milieu d’un segment par sa médiatrice, à la règle et au compas ; le nombre de traits est comparé à la construction la plus courte connue",
 	"grades": ["6"],

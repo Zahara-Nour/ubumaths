@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 : L239 corrigé, PR ouverte._
+_Mis à jour le 2026-12-23 : lot clos (#4475), journal archivé._
 
-- **État** : code, tests (route, intégration), doc et revues faits. Rendu vérifié en local, élève fictif, carte et page.
-- **Prochaine action** : merger la PR une fois la CI verte, barrer L239, clore le lot, archiver ce journal.
-- **En attente de David** : rien. B1 à B5 validés le 2026-12-23, B4 compris.
-- **Pièges** : `show_corrections` de l'aperçu du prof (`…/preview/+server.ts`) reste son interrupteur, hors de ce lot.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-fiches-badge-corrections`, `fix/ecarts-fiches-badge-corrections`.
+- **État** : L239 corrigé et mergé ; en ligne au prochain `deploy:prod`.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
+- **Restes au registre** : L241 (case « consultation en ligne »), L242 (ancien membre et correction masquée).
+- **Worktree** : aucun.
 
 ## Constat (lu dans le code, 2026-12-23)
 

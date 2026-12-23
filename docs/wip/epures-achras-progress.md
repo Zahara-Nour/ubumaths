@@ -2,21 +2,22 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, PR #4474 (fichiers des 7 modèles) mergée, v0.171.0 en prod._
+_Mis à jour le 2026-12-23, PR #4481 mergée, migration de rangement jouée en prod._
 
-- **État** : bloc (PR #4459) **en prod** depuis la v0.171.0 ; les 7 modèles du lot 1 sont écrits
-  (`scripts/questions/epures-lot1`, script `docs/wip/questions/lot-epures-1.py`), pas encore créés en prod.
-- **Prochaine action** : une fois les brouillons créés, commiter les `id` écrits dans les fichiers du
-  worktree, générer la migration de rangement (`migration-rangement.ts --dir scripts/questions/epures-lot1`),
-  PR, `db:migrate`, puis relecture de David dans `/dev/modeles`.
-- **En attente de David** : créer les 7 brouillons, `!pnpm tsx scripts/create-questions.ts --dir
-/Users/david/Coding/js/ubumaths-wt-epures-achras/scripts/questions/epures-lot1 --publier`.
+- **État** : bloc en prod (v0.171.0) ; les 7 modèles du lot 1 sont en prod, **brouillons rangés et tagués**
+  (vérifié en base).
+- **Prochaine action** : lire les verdicts de David (`question_template_reviews`), corriger les « À revoir »
+  (`create-questions --mettre-a-jour`), puis lui donner la commande de publication
+  (`publier-lot.ts --dir scripts/questions/epures-lot1 --publier`). Ensuite, étape 4 (récréation) : phase 0
+  avec les cinq questions de [nouveau-defi.md](../pratiques/nouveau-defi.md), ou lot 2 (tangente, centre…).
+- **En attente de David** : la relecture des 7 modèles dans `/dev/modeles` (médiatrice et bissectrice :
+  doublon ou non avec `ed444b1d` et `03bf0d26` ?).
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; `hauteur(A, B, C)` refusée
   sur papier uni (écrire `perpendiculaire(A, BC)`) ; instruction imbriquée
   (`perpendiculaire(A, droite(O, A))`) : la droite attendue lue est l'intérieure (§ Les deux
   vérifications), à corriger avant le lot 2.
-- **Worktree** : `ubumaths-wt-epures-achras`, branche `feat/epures-achras-rangement`.
+- **Worktree** : aucun ; en ouvrir un neuf pour les corrections.
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 3 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
