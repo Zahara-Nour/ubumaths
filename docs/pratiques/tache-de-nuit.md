@@ -283,7 +283,7 @@ d'étape et les gardes de doc ne se trient pas en rejouant), la nuit ouvre une s
 - fenêtre tmux `trier-nuit-<date>` dans la session `main` (`NUIT_TMUX`), comme `pnpm ecarts
 lancer` : `pnpm install` dans le worktree, puis `claude '/trier-nuit <date>'` depuis le dépôt
   principal, nommée et sous Remote Control ; le `PATH` de la tâche est complété de `~/.local/bin`
-  (launchd ne lit pas `.zshrc`) ;
+  (launchd part d'un `PATH` minimal) ; la fenêtre lit `~/.zshrc` (`zsh -ilc`, jeton Supabase) ;
 - la skill [`/trier-nuit`](../../.claude/skills/trier-nuit/SKILL.md) rejoue chaque rouge seul
   (jamais WebKit), le classe, corrige les tests, inscrit les vrais défauts au registre, écrit la
   section de la nuit dans [`docs/wip/trier-nuit-progress.md`](../wip/trier-nuit-progress.md), ouvre

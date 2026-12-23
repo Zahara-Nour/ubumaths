@@ -637,7 +637,7 @@ export function triageDecision(
 	return { open: true, subject: `${TRIAGE_PREFIX}${date}`, branch: `test/verifs-nuit-${date}` };
 }
 
-/** La commande de la fenêtre tmux du tri : `chemins` complète le PATH de launchd (sans `.zshrc`). */
+/** La commande de la fenêtre tmux du tri : `chemins` complète le PATH minimal de launchd. */
 export function triageCommand(
 	date: string,
 	principal: string,
