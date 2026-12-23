@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 : phase 0 du lot proposée._
+_Mis à jour le 2026-12-23 : phase 0 du lot validée._
 
-- **État** : découpage et composition validés ; phase 0 du lot proposée (26 modèles neufs, 2 publiés à compléter)
-- **Prochaine action** : après validation, ouvrir le worktree, lire les § 4, 5 et 9 de `series-chapitre-pieges.md`, écrire
-  les générateurs
-- **En attente de David** : valider la phase 0 du lot (section « Lot des modèles : phase 0 »), ses trois écarts à la
-  composition compris (M4, A2, C4) ; dire oui au `git pull --rebase` puis `git push` de ce journal, commité en local
-  seulement (premier pull refusé : fichier pas encore commité, R2)
+- **État** : découpage, composition et phase 0 du lot validés par David (26 modèles neufs, 2 publiés à compléter ; écarts
+  M4, A2 et C4 acceptés)
+- **Prochaine action** : ouvrir le worktree `series-4e-probabilites`, lire les § 4, 5 et 9 de
+  `series-chapitre-pieges.md`, écrire les générateurs (modèles neufs, puis erreurs des publiés)
+- **En attente de David** : rien
 - **Pièges en cours** : le bloc `calcul` n'a pas de nombre aléatoire (outil n° 125) · **Worktree / branche** : aucun (journal sur `main`)
 
 ---
@@ -84,7 +83,7 @@ Page unique : https://claude.ai/artifact/AyH2qLbw24QnpYiD2QC43H
 sans attendre l'outil n° 125 ; **3.** Préparation « Le hasard en 5e », `niveauxPreparation: ["5"]` ; **4.** erreurs
 prévues de `4d716358` v0 à v2 et `abd1eeb7` v0, v3 dans le lot).
 
-## Lot des modèles : phase 0 (proposée le 2026-12-23)
+## Lot des modèles : phase 0 (proposée et validée le 2026-12-23)
 
 26 modèles neufs, en brouillon, `grades: ['4']`, un point de 4e par modèle, rangés sur le nœud de leur point (lu en
 base, aucun archivé) : 4-046, 4-047 → « événements » `bf76cfc3` ; 4-048, 4-079 → « probabilité simple » `a96ca5c4` ;
@@ -171,3 +170,4 @@ dit « on s'attend à un compteur proche de ? » (la valeur donnée par la proba
 - 2026-12-23 : chapitre retrouvé (8 points, 0 classe liée), inventaire, découpage et composition proposés.
 - 2026-12-23 : découpage et composition validés par David (« je valide »), recommandations comprises.
 - 2026-12-23 : phase 0 du lot proposée (26 neufs, 2 publiés à compléter) ; titres et nœuds vérifiés en prod.
+- 2026-12-23 : phase 0 validée par David (« oui »), écarts M4, A2 et C4 compris.
