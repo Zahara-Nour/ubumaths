@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V359 · L245 · M81 · C71 · D62 · T57 · E123
+Derniers numéros : V359 · L246 · M81 · C71 · D62 · T59 · E123
 
 ## Écarts
 
@@ -805,3 +805,6 @@ Derniers numéros : V359 · L245 · M81 · C71 · D62 · T57 · E123
 - L244 · bug latent · admin · La sauvegarde des exercices (src/lib/server/admin/exercise-backup.ts) n'emporte ni le classement (exercise_classifications), ni les thèmes (exercise_theme_links), ni les points du programme (exercise_curriculum_points), ni le sujet d'examen (exam_paper_id, exam_exercise_number, source_type_id) : un exercice supprimé puis restauré revient sans eux. Lu dans le code et le schéma le 2026-12-23 (lot sauvegarde-exercices) · preuve : commande `f=src/lib/server/admin/exercise-backup.ts; test -f $f && grep -q exercise_classifications $f && grep -q exam_paper_id $f` · à faire
 - L245 · bug latent · migrations de rangement · Le rollback généré par scripts/lib/migration-rangement.ts retire les tags d'un brouillon sans vérifier qu'il est encore sur le nœud posé : un brouillon déplacé à la main depuis garde son nœud mais perd son tag (le retrait du nœud, lui, est gardé). Relevé par security-auditor sur 20261223082950 (epures-achras). · preuve : à la main · à faire
 - V359 · bug visible · Atelier (cartes) · un exposant de plusieurs chiffres tapé au clavier dans une carte s'affiche mal : x^12 dans f(x) = … montre « x¹2 », alors que la fonction rangée est bien x puissance 12 (f(2) = 4096) ; même cause que V357 (smartSuperscript de MathLive), autre champ (DefinitionField), non touché par #4477 ; vu en prod le 2026-12-23 · preuve : à la main · à faire
+- T58 · RGPD · comptes · Export RGPD (src/routes/api/account/export/+server.ts) : les signalements de l'élève (bug_reports, avec sa réponse en cours) n'y sont pas. Relevé par security-auditor, PR un-souci partie 2, 2026-12-23 · preuve : à la main · à faire
+- T59 · RGPD · signalements · Export Claude Code (src/lib/server/bug-report-export.ts) : le message et la pile des erreurs jointes, fournis par le navigateur (/api/errors/log), sortent sans échappement ; une pile peut fermer son bloc de code et écrire une fausse consigne, un message peut piéger la commande grep proposée. Relevé par security-auditor, PR un-souci partie 2, 2026-12-23 · preuve : à la main · à faire
+- L246 · bug latent · python · Le brouillon d'un exercice Python (localStorage, clé chiphre-exercise-id) n'est pas lié au compte : sur un poste partagé, un élève retrouve le programme du précédent, et « Un souci ? » le joint comme sa réponse. Relevé par security-auditor, PR un-souci partie 2, 2026-12-23 · preuve : à la main · à faire
