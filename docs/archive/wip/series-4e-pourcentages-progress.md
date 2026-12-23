@@ -2,22 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 : relecture validée par David, fichier des 17 séries prêt sur la branche._
+_Mis à jour le 2026-12-23 : chantier clos, journal archivé._
 
-- **État** : 16 brouillons relus et validés (simulation de publication : 16 passent) ; fichier
-  `scripts/series/chapitres/4-pourcentages.json` généré par `questions/series-4e-pourcentages-fichier.py` ; essai
-  local bon (17 enregistrées, rattachées, publiées ; relance sans écriture ; page sans erreur de console) ; en prod la
-  simulation ne refuse que les brouillons pas encore publiés
-- **Prochaine action** : après les commandes de David, vérifier en prod (17 séries, 17 rattachements, notion et
-  partie), commiter le fichier avec ses ids, PR, merge, puis clôture (skill § 6)
-- **En attente de David** : `publier-lot.ts --dir scripts/questions/4e-series-pourcentages --publier`, puis
-  `creer-series-chapitre.ts --fichier <worktree>/scripts/series/chapitres/4-pourcentages.json --publier`
-- **Pièges** : le script écrit les ids dans le fichier du worktree : ne pas le régénérer après la publication
-- **Worktree** : `ubumaths-wt-series-4e-pourcentages-fichier` (branche `feat/series-4e-pourcentages-fichier`)
+- **État** : clos. 16 modèles neufs publiés ; `4f599434` complété (erreurs prévues) ; 17 séries écrites en prod et
+  rattachées au modèle de chapitre (0 chapitre de classe lié pour l'instant), fichier `4-pourcentages.json`
+- **Prochaine action** : aucune · **En attente de David** : rien · **Worktree** : aucun
 
 ---
 
-Skill `series-chapitre`, niveau `4`, chapitre 13 du journal d'année ([quatrieme-progress.md](quatrieme-progress.md)).
+Skill `series-chapitre`, niveau `4`, chapitre 13 du journal d'année ([quatrieme-progress.md](../../wip/quatrieme-progress.md)).
 
 ## Chapitre (prod, lecture seule, 2026-12-22)
 
@@ -51,7 +44,7 @@ seulement (le rapport dit « variation 1 (case 1) ; variation 3 (case 1) », num
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-22)
 
-Données : [`questions/series-4e-pourcentages-composition.py`](questions/series-4e-pourcentages-composition.py).
+Données : [`questions/series-4e-pourcentages-composition.py`](../../wip/questions/series-4e-pourcentages-composition.py).
 Page unique : https://claude.ai/artifact/Nr7w3TtUqPfhiWSZYA2Fys
 
 | Partie                         | Groupe                           | Notion                    | Types                                       |
@@ -175,3 +168,7 @@ David) :
   avant le rendu des formules) : quatre reprises correctes, sous Safari et Chrome.
 - 2026-12-23 : relecture des 16 brouillons validée par David. Fichier des séries généré (17 séries, 86 questions et 5
   cartes) ; essai local (modèle « Pourcentages 4e (essai) », 4 modèles de 5e absents en local ôtés de la copie) bon.
+- 2026-12-23 : `publier-lot --publier` puis `creer-series-chapitre --publier` par David : 16/16 publiés, 17 séries
+  enregistrées et rattachées. Vérifié en prod (lecture seule) : 17 rattachements, 2 bilans, 1 Préparation dans sa
+  section, aucune série sans type, notion ni partie, 52 modèles comme dans le fichier. Préparations des niveaux
+  suivants relues : aucune n'attendait ce chapitre. Chantier clos.

@@ -5,8 +5,10 @@
 	},
 	"grade": "4",
 	"niveauxPreparation": ["5"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "55c97c3e-c4b6-4b14-a128-0b721e11870d",
 			"title": "4e · Pourcentage d'une quantité · Cours",
 			"series_type": "course",
 			"notion": "calculs de pourcentages",
@@ -30,6 +32,7 @@
 			]
 		},
 		{
+			"id": "d6d7563f-9008-4432-9277-89923a988322",
 			"title": "4e · Pourcentage d'une quantité · Méthodes",
 			"series_type": "methods",
 			"notion": "calculs de pourcentages",
@@ -54,6 +57,7 @@
 			]
 		},
 		{
+			"id": "2cd3eb6d-e0ca-4d98-89f7-385005d0c921",
 			"title": "4e · Pourcentage d'une quantité · Applications",
 			"series_type": "applications",
 			"notion": "calculs de pourcentages",
@@ -85,6 +89,7 @@
 			]
 		},
 		{
+			"id": "a4985a02-b261-43a3-a6bf-b554b791cbd6",
 			"title": "4e · Pourcentage d'une quantité · Problèmes",
 			"series_type": "problems",
 			"notion": "calculs de pourcentages",
@@ -102,6 +107,7 @@
 			]
 		},
 		{
+			"id": "56ce6aac-b2ea-4454-8e1d-1aa0354ba519",
 			"title": "4e · Retrouver le taux ou la quantité · Cours",
 			"series_type": "course",
 			"notion": "calculs de pourcentages",
@@ -125,6 +131,7 @@
 			]
 		},
 		{
+			"id": "91155f2a-e193-4cb4-9179-28e8d4cb9110",
 			"title": "4e · Retrouver le taux ou la quantité · Méthodes",
 			"series_type": "methods",
 			"notion": "calculs de pourcentages",
@@ -142,6 +149,7 @@
 			]
 		},
 		{
+			"id": "37167a5d-a83f-4327-9de7-081b292f46f6",
 			"title": "4e · Retrouver le taux ou la quantité · Applications",
 			"series_type": "applications",
 			"notion": "calculs de pourcentages",
@@ -172,6 +180,7 @@
 			]
 		},
 		{
+			"id": "1b173612-e055-40c8-a533-1eb30f3eb6aa",
 			"title": "4e · Retrouver le taux ou la quantité · Problèmes",
 			"series_type": "problems",
 			"notion": "calculs de pourcentages",
@@ -189,6 +198,7 @@
 			]
 		},
 		{
+			"id": "9121df9d-e3ad-448a-99cc-46f44d8b6eab",
 			"title": "4e · Calculer avec des pourcentages · Bilan",
 			"series_type": "review",
 			"notion": "calculs de pourcentages",
@@ -275,6 +285,7 @@
 			]
 		},
 		{
+			"id": "2a75ac54-6ab6-44c1-b2a3-7b0e65f88fe1",
 			"title": "4e · Traduire une évolution · Cours",
 			"series_type": "course",
 			"notion": "variations en pourcentage",
@@ -305,6 +316,7 @@
 			]
 		},
 		{
+			"id": "3ad8d367-6c01-4a0c-9d2c-204004107748",
 			"title": "4e · Traduire une évolution · Méthodes",
 			"series_type": "methods",
 			"notion": "variations en pourcentage",
@@ -322,6 +334,7 @@
 			]
 		},
 		{
+			"id": "b38a9cb3-649a-4a5b-bf5f-efbc0c28d70b",
 			"title": "4e · Traduire une évolution · Applications",
 			"series_type": "applications",
 			"notion": "variations en pourcentage",
@@ -347,6 +360,7 @@
 			]
 		},
 		{
+			"id": "bade8b0e-b86c-4fab-af74-f71dc051c4dc",
 			"title": "4e · Calculer une évolution · Méthodes",
 			"series_type": "methods",
 			"notion": "variations en pourcentage",
@@ -364,6 +378,7 @@
 			]
 		},
 		{
+			"id": "cde95728-4ac3-4c86-b3cd-039dedf56192",
 			"title": "4e · Calculer une évolution · Applications",
 			"series_type": "applications",
 			"notion": "variations en pourcentage",
@@ -396,6 +411,7 @@
 			]
 		},
 		{
+			"id": "13a25cf9-e0d5-4b66-a62c-d2ad551746ec",
 			"title": "4e · Calculer une évolution · Problèmes",
 			"series_type": "problems",
 			"notion": "variations en pourcentage",
@@ -413,6 +429,7 @@
 			]
 		},
 		{
+			"id": "4f01dc2a-2e38-4b3b-ad57-fa8f5c83969c",
 			"title": "4e · Le coefficient multiplicateur · Bilan",
 			"series_type": "review",
 			"notion": "variations en pourcentage",
@@ -469,6 +486,7 @@
 			]
 		},
 		{
+			"id": "575b3f73-e36d-48a1-9b0b-40d64c40d849",
 			"title": "4e · Préparation · Appliquer un pourcentage en 5e",
 			"section": "Préparation",
 			"items": [
