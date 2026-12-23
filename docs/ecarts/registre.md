@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V358 · L245 · M81 · C71 · D62 · T57 · E123
+Derniers numéros : V359 · L245 · M81 · C71 · D62 · T57 · E123
 
 ## Écarts
 
@@ -804,3 +804,4 @@ Derniers numéros : V358 · L245 · M81 · C71 · D62 · T57 · E123
 - L243 · bug latent · tests, blockly · tortue-telephone.svelte.test.ts, « Tout de suite pendant la pause » : test de minutage instable en CI ; le clic doit tomber pendant la courte pause du départ, sinon le bouton est désactivé et le clic attend jusqu'au délai (rouge sur #3952 puis #4470, 2026-12-23, sans lien avec leur contenu) · preuve : à la main · à faire
 - L244 · bug latent · admin · La sauvegarde des exercices (src/lib/server/admin/exercise-backup.ts) n'emporte ni le classement (exercise_classifications), ni les thèmes (exercise_theme_links), ni les points du programme (exercise_curriculum_points), ni le sujet d'examen (exam_paper_id, exam_exercise_number, source_type_id) : un exercice supprimé puis restauré revient sans eux. Lu dans le code et le schéma le 2026-12-23 (lot sauvegarde-exercices) · preuve : commande `f=src/lib/server/admin/exercise-backup.ts; test -f $f && grep -q exercise_classifications $f && grep -q exam_paper_id $f` · à faire
 - L245 · bug latent · migrations de rangement · Le rollback généré par scripts/lib/migration-rangement.ts retire les tags d'un brouillon sans vérifier qu'il est encore sur le nœud posé : un brouillon déplacé à la main depuis garde son nœud mais perd son tag (le retrait du nœud, lui, est gardé). Relevé par security-auditor sur 20261223082950 (epures-achras). · preuve : à la main · à faire
+- V359 · bug visible · Atelier (cartes) · un exposant de plusieurs chiffres tapé au clavier dans une carte s'affiche mal : x^12 dans f(x) = … montre « x¹2 », alors que la fonction rangée est bien x puissance 12 (f(2) = 4096) ; même cause que V357 (smartSuperscript de MathLive), autre champ (DefinitionField), non touché par #4477 ; vu en prod le 2026-12-23 · preuve : à la main · à faire
