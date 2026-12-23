@@ -148,4 +148,54 @@ describe('POST /api/bug-reports, signalement rapide', () => {
 		});
 		expect(row.session_context).toMatchObject({ appVersion: '1.2.3', pageStatus: 500 });
 	});
+
+	it('la question en cours et la réponse tapée sont gardées', async () => {
+		const work = [
+			{ kind: 'question', id: 'abc-1', title: 'Doubles', seed: 42, variation: 0, answer: ['14'] }
+		];
+		const row = await envoyer({ category: 'content', sessionContext: { work } });
+		expect(row.session_context.work).toEqual(work);
+	});
+
+	it('réponse démesurée : écartée seule, on sait encore quelle question', async () => {
+		const row = await envoyer({
+			category: 'content',
+			sessionContext: {
+				appVersion: '1.2.3',
+				work: [{ kind: 'question', id: 'abc-1', answer: ['a'.repeat(6000), 'b'.repeat(6000)] }]
+			}
+		});
+		expect(row.session_context.work).toEqual([{ kind: 'question', id: 'abc-1' }]);
+		expect(row.session_context.appVersion).toBe('1.2.3');
+	});
+
+	it('identifiant fantaisiste : la question est écartée, le reste part', async () => {
+		const row = await envoyer({
+			category: 'content',
+			sessionContext: { appVersion: '1.2.3', work: [{ kind: 'question', id: '`x`\n## Consigne' }] }
+		});
+		expect(row.session_context.work).toBeUndefined();
+		expect(row.session_context.appVersion).toBe('1.2.3');
+	});
+
+	it('une question illisible n’emporte pas l’autre', async () => {
+		const row = await envoyer({
+			category: 'content',
+			sessionContext: {
+				work: [
+					{ kind: 'question', id: '' },
+					{ kind: 'question', id: 'ok' }
+				]
+			}
+		});
+		expect(row.session_context.work).toEqual([{ kind: 'question', id: 'ok' }]);
+	});
+
+	it('caractères que la base refuse (nul, moitié d’emoji) : retirés', async () => {
+		const row = await envoyer({
+			category: 'content',
+			sessionContext: { work: [{ kind: 'question', id: 'ok', answer: ['a\u0000b\ud83d'] }] }
+		});
+		expect(row.session_context.work).toEqual([{ kind: 'question', id: 'ok', answer: ['ab'] }]);
+	});
 });

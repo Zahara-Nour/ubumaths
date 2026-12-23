@@ -268,7 +268,7 @@ _Vérifié le 2026-12-08._
 | **Finalité(s)**                    | Recevoir et traiter les signalements de bugs et demandes de support.                                                                                                                                                  |
 | **Base légale**                    | Intérêt légitime (art. 6.1.f).                                                                                                                                                                                        |
 | **Personnes concernées**           | Tous les utilisateurs.                                                                                                                                                                                                |
-| **Catégories de données**          | Description du problème, éventuelles captures d'écran, identifiant utilisateur, contexte technique.                                                                                                                   |
+| **Catégories de données**          | Description du problème, éventuelles captures d'écran, identifiant utilisateur, contexte technique ; dans un exercice, la question affichée et la réponse en cours.                                                   |
 | **Destinataires / sous-traitants** | Supabase (BDD + Storage privé pour captures).                                                                                                                                                                         |
 | **Transferts hors UE**             | Néant (UE/France).                                                                                                                                                                                                    |
 | **Durée de conservation**          | 90 jours après le traitement, 1 an au plus après l'envoi (tâche du dimanche `/api/cron/bug-reports-retention`, D48, 2026-12-19 : fichiers du dossier puis ligne) ; plus tôt à la main par l'admin, ou avec le compte. |
@@ -475,6 +475,7 @@ _Vérifié le 2026-12-08._
 
 | Date             | Version | Modification                                                                                                                                           |
 | ---------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 23 décembre 2026 | 1.6     | T7 : question affichée et réponse en cours jointes à un signalement (« Un souci ? »).                                                                  |
 | 21 décembre 2026 | 1.5     | T10 : accord des parents ; T11 : invitations de cours particulier (T50).                                                                               |
 | 19 décembre 2026 | 1.4     | T7 : signalements effacés 90 jours après traitement, 1 an au plus (D48) ; lien d'export 24 h ; T6 en pause ; `audit_logs` d'un compte supprimé (D50).  |
 | 17 novembre 2026 | 1.3     | T9 : journal des courriels effacé au bout d'un an (Q42).                                                                                               |

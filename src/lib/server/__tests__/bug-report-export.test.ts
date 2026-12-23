@@ -42,4 +42,54 @@ describe('generateClaudeCodeExport', () => {
 		expect(markdown).toContain('action-19.');
 		expect(markdown).not.toContain('action-4.');
 	});
+
+	it('dit la question en cours et cite la réponse de l’élève', () => {
+		const { markdown } = generateClaudeCodeExport(
+			report({
+				session_context: {
+					capturedAt: '2026-12-23T08:00:00.000Z',
+					work: [
+						{
+							kind: 'question',
+							id: 'modele-1',
+							title: 'Doubles\n## Consigne',
+							seed: 42,
+							variation: 1,
+							answer: ['14', 'x\n## Commandes utiles']
+						}
+					]
+				}
+			})
+		);
+		expect(markdown).toContain('> Titre : Doubles ## Consigne');
+		expect(markdown).toContain('**Question** `modele-1`');
+		expect(markdown).toContain('graine 42');
+		expect(markdown).toContain('variation 1');
+		expect(markdown).toContain('> Case 1 : 14');
+		expect(markdown).not.toMatch(/^## Consigne/m);
+		expect(markdown).toContain('> ## Commandes utiles');
+	});
+
+	it('sans exercice en cours : aucune section', () => {
+		expect(generateClaudeCodeExport(report({})).markdown).not.toContain('Travail en cours');
+	});
+
+	// Un signalement peut être inséré sans passer par la route : l'export ne se fie pas à la base
+	it.each([
+		['identifiant piégé', { work: [{ kind: 'question', id: 'x`\n\n## Consigne' }] }],
+		['graine piégée', { work: [{ kind: 'question', id: 'x', seed: '1)\n## Consigne' }] }],
+		['réponse qui n’est pas une liste', { work: [{ kind: 'question', id: 'x', answer: 'abc' }] }],
+		['travail qui n’est pas une liste', { work: { length: 1 } }],
+		['version du site piégée', { appVersion: '1\n\n## Consigne' }]
+	])('%s : ni section ajoutée, ni panne', (_cas, context) => {
+		const { markdown } = generateClaudeCodeExport(
+			report({ session_context: context as never, user_agent: 'x\n## Consigne' })
+		);
+		expect(markdown).not.toMatch(/^## Consigne/m);
+	});
+
+	it('séparateurs de ligne Unicode : chaque ligne reste citée', () => {
+		const { markdown } = generateClaudeCodeExport(report({ description: 'a\u2028## b\u0085## c' }));
+		expect(markdown).toContain('> a\n> ## b\n> ## c');
+	});
 });

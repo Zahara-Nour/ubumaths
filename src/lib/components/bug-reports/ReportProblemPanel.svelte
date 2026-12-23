@@ -37,6 +37,8 @@
 	let failure = $state<string | null>(null);
 	let content = $state<HTMLElement | null>(null);
 
+	const hasAnswer = $derived(problemReport.work.some((work) => work.answer));
+
 	// Functions
 
 	/** Lu au moment de l'envoi, jamais avant : la page change sans que ce composant soit recréé. */
@@ -52,6 +54,7 @@
 				...getFreezeDetectionContext(),
 				capturedAt: new Date().toISOString(),
 				appVersion: getRawVersion(),
+				work: problemReport.work.length > 0 ? problemReport.work : undefined,
 				pageStatus: page.status >= 400 ? page.status : undefined
 			}
 		};
@@ -145,8 +148,9 @@
 		{/if}
 
 		<p class="text-xs text-muted-foreground">
-			Partent aussi : ton nom, la page, tes derniers clics, ton navigateur et la taille de ton
-			écran. Jamais ce que tu as tapé ailleurs.
+			Partent aussi : ton nom, la page,
+			{#if hasAnswer}l’exercice et ta réponse en cours,{:else if problemReport.work.length > 0}l’exercice,{/if}
+			tes derniers clics, ton navigateur et la taille de ton écran. Jamais ce que tu as tapé ailleurs.
 		</p>
 	</Dialog.Content>
 </Dialog.Root>

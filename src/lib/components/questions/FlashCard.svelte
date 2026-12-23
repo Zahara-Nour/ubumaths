@@ -80,6 +80,10 @@
 	import GeneratedStepsCorrection from './GeneratedStepsCorrection.svelte';
 	import { provideQuestionLexicon } from '#lib/components/markdown/lexicon-context.ts';
 	import LexiconToggle from './LexiconToggle.svelte';
+	import {
+		provideWorkInProgress,
+		questionWork
+	} from '#lib/components/bug-reports/work-in-progress.svelte.ts';
 	import LexiconOff from '#lib/components/markdown/LexiconOff.svelte';
 
 	// Props
@@ -151,6 +155,7 @@
 
 	// Recto : la calculatrice y cherche le champ réponse (K3)
 	let frontCard = $state<HTMLElement>();
+	let cardElement = $state<HTMLElement>();
 
 	// Mots cliquables dans l'énoncé du recto ; le verso n'en a aucun (R2, `LexiconOff`)
 	// Question de cours : seuls les mots marqués `{.def}` (R4, chantier mots-cliquables)
@@ -442,6 +447,20 @@
 		}
 	}
 
+	/** Une case remplie par l'élève (un trou pré-rempli ne compte pas) */
+	function hasStartedAnswer(): boolean {
+		return fillBlankValues.some(
+			(value, index) => !instance.blanks?.[index]?.prefilled && value.trim() !== ''
+		);
+	}
+
+	// Jamais une réponse enregistrée (`answer`) : ce peut être celle d'un autre.
+	// « Un souci ? » : cette question et la réponse commencée, lues à l'ouverture du panneau
+	provideWorkInProgress(
+		() => questionWork(instance, interactive && hasStartedAnswer() ? fillBlankValues : undefined),
+		() => cardElement
+	);
+
 	function handleHintOpen() {
 		if (hintOpen) return;
 		hintOpenedFor = instance;
@@ -491,6 +510,7 @@
 		sizeClasses[size],
 		compactFlip && 'compact-flip'
 	)}
+	bind:this={cardElement}
 	data-keyboard-zone
 >
 	<FlipCard bind:flipped={isFlipped} {height}>

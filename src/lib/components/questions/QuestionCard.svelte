@@ -57,6 +57,10 @@
 	import CourseCardView from './CourseCardView.svelte';
 	import { provideQuestionLexicon } from '#lib/components/markdown/lexicon-context.ts';
 	import LexiconToggle from './LexiconToggle.svelte';
+	import {
+		provideWorkInProgress,
+		questionWork
+	} from '#lib/components/bug-reports/work-in-progress.svelte.ts';
 
 	// Props
 	interface Props {
@@ -225,6 +229,12 @@
 				return false;
 		}
 	}
+
+	// « Un souci ? » : cette question et la réponse commencée, lues à l'ouverture du panneau
+	provideWorkInProgress(
+		() => questionWork(instance, interactive && hasStartedAnswer() ? fillBlankValues : undefined),
+		() => cardElement
+	);
 
 	/**
 	 * Valide la réponse en cours (même validation que le bouton « Valider ») et
