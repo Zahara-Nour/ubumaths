@@ -2,19 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 : 18 modèles publiés, séries essayées en local, à créer en prod._
+_Clos le 2026-12-23 : 16 séries en prod, dernier chapitre de 4e._
 
-- **État** : 18 modèles publiés en prod (vérifié) ; `4-espace.json` : simulation prod 16 séries prêtes, 0 refus ;
-  essai local : 16 créées et rattachées, relance sans écriture, page du chapitre vue (0 erreur de console)
-- **Prochaine action** : après la création en prod, vérifier (16 séries, 16 rattachements), commiter le fichier avec
-  ses ids, PR, `pr:merger`, clôture (journal d'année, préparations à revoir des niveaux suivants)
-- **En attente de David** : `creer-series-chapitre.ts --fichier …/4-espace.json --publier` (chemins absolus du worktree)
-- **Pièges** : bloc `patron` sans cône (patron du cône à dessiner en `figure`) ; cône plat refusé (hauteur > 0,5 × rayon)
-- **Worktree** : `../ubumaths-wt-series-4e-espace-fichier`, branche `feat/series-4e-espace-fichier`
+- **État** : 18 modèles neufs publiés, 4 publiés complétés (erreurs prévues), 16 séries créées et rattachées au modèle
+  de chapitre (15 typées avec notion et partie, 1 en Préparation ; vérifié en prod)
+- **Suite** : Préparations des niveaux suivants, dans le journal de 4e (`docs/wip/quatrieme-progress.md`)
 
 ---
 
-Skill `series-chapitre`, niveau `4`, chapitre 15 (le dernier) du [journal d'année](quatrieme-progress.md).
+Skill `series-chapitre`, niveau `4`, chapitre 15 (le dernier) du [journal d'année](../../wip/quatrieme-progress.md).
 
 ## Chapitre (prod, lecture seule, 2026-12-23)
 
@@ -45,7 +41,7 @@ Skill `series-chapitre`, niveau `4`, chapitre 15 (le dernier) du [journal d'ann�
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-23)
 
-Données : [`questions/series-4e-espace-composition.py`](questions/series-4e-espace-composition.py) (`--total`).
+Données : [`questions/series-4e-espace-composition.py`](../../wip/questions/series-4e-espace-composition.py) (`--total`).
 Page unique : https://claude.ai/artifact/N8oHweF5WrUswHGFxdRSkK
 
 | Partie                     | Groupe                | Notion                | Types                                       |

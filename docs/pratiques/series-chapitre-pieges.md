@@ -400,3 +400,7 @@ _À lire : étape 6._
 - Dernier chapitre d'un niveau : relire **toutes** les lignes « quand elle existera » des niveaux suivants, pas seulement
   celle du chapitre ; les cartes publiées par les chapitres précédents y restaient en attente (5e, 2026-12-22 : cinq
   Préparations de 3e et de 4e).
+- Fin d'un niveau : ne pas s'en tenir aux lignes « À revoir » des journaux. Lister dans les fichiers
+  `scripts/series/chapitres/*.json` les séries de section « Préparation » sans carte de Cours, et les croiser avec les
+  Cours et Cartes publiés du niveau fini (titres « Cours : » **et** « Carte : ») : des lignes dites « rien ne manque »
+  datent d'avant ces cartes.

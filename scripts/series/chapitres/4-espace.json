@@ -5,8 +5,10 @@
 	},
 	"grade": "4",
 	"niveauxPreparation": ["5"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "b771ec87-da31-4e1f-936b-216d5e3915dd",
 			"title": "4e · Pyramide et cône · Cours",
 			"series_type": "course",
 			"notion": "propriétés",
@@ -43,6 +45,7 @@
 			]
 		},
 		{
+			"id": "35bbc3e2-1f13-4e6e-96b7-0e3c46948b7a",
 			"title": "4e · Pyramide et cône · Applications",
 			"series_type": "applications",
 			"notion": "propriétés",
@@ -61,6 +64,7 @@
 			]
 		},
 		{
+			"id": "855b821b-c3a1-42a4-9797-36e2f244a850",
 			"title": "4e · Dessins et patrons · Cours",
 			"series_type": "course",
 			"notion": "perspective cavalière",
@@ -90,6 +94,7 @@
 			]
 		},
 		{
+			"id": "66fe696a-759c-43d4-bffa-6ffcc4f4b422",
 			"title": "4e · Dessins et patrons · Méthodes",
 			"series_type": "methods",
 			"notion": "perspective cavalière",
@@ -107,6 +112,7 @@
 			]
 		},
 		{
+			"id": "5859153b-2b18-4dee-9eb7-ec06935fef7d",
 			"title": "4e · Dessins et patrons · Applications",
 			"series_type": "applications",
 			"notion": "perspective cavalière",
@@ -130,6 +136,7 @@
 			]
 		},
 		{
+			"id": "9f96b1c4-70c1-4e55-aa9b-56265b6f9e14",
 			"title": "4e · Reconnaître et représenter · Bilan",
 			"series_type": "review",
 			"notion": "Solides",
@@ -178,6 +185,7 @@
 			]
 		},
 		{
+			"id": "b77543ae-4090-4a3a-8f03-a2ada8815b7a",
 			"title": "4e · Volume d'une pyramide · Cours",
 			"series_type": "course",
 			"notion": "pyramide et cône",
@@ -208,6 +216,7 @@
 			]
 		},
 		{
+			"id": "bda22276-0d1c-495e-acf4-c209fd83ffff",
 			"title": "4e · Volume d'une pyramide · Méthodes",
 			"series_type": "methods",
 			"notion": "pyramide et cône",
@@ -225,6 +234,7 @@
 			]
 		},
 		{
+			"id": "763ef158-5744-4b37-b778-242932ac1316",
 			"title": "4e · Volume d'une pyramide · Applications",
 			"series_type": "applications",
 			"notion": "pyramide et cône",
@@ -249,6 +259,7 @@
 			]
 		},
 		{
+			"id": "360145bb-fbe4-4242-919d-979fc98ff0ba",
 			"title": "4e · Volume d'une pyramide · Problèmes",
 			"series_type": "problems",
 			"notion": "pyramide et cône",
@@ -273,6 +284,7 @@
 			]
 		},
 		{
+			"id": "14fe5670-dc5f-422f-9d0f-02913ae07b2e",
 			"title": "4e · Volume d'un cône · Cours",
 			"series_type": "course",
 			"notion": "pyramide et cône",
@@ -303,6 +315,7 @@
 			]
 		},
 		{
+			"id": "240adf8f-cb0b-4423-b86c-ed57a92048e9",
 			"title": "4e · Volume d'un cône · Méthodes",
 			"series_type": "methods",
 			"notion": "pyramide et cône",
@@ -320,6 +333,7 @@
 			]
 		},
 		{
+			"id": "aad0921b-5329-4e53-bd4b-b918a22aae63",
 			"title": "4e · Volume d'un cône · Applications",
 			"series_type": "applications",
 			"notion": "pyramide et cône",
@@ -344,6 +358,7 @@
 			]
 		},
 		{
+			"id": "8455da53-b619-4f6c-bae7-283f6557bcb4",
 			"title": "4e · Volume d'un cône · Problèmes",
 			"series_type": "problems",
 			"notion": "pyramide et cône",
@@ -368,6 +383,7 @@
 			]
 		},
 		{
+			"id": "3c1db2eb-0225-4141-a35d-dce61fdb7405",
 			"title": "4e · Calculer un volume · Bilan",
 			"series_type": "review",
 			"notion": "pyramide et cône",
@@ -448,6 +464,7 @@
 			]
 		},
 		{
+			"id": "be5143de-2ca0-450f-9ac5-0ab00bca0eb2",
 			"title": "4e · Préparation · Solides, aire du disque et volumes de 5e",
 			"section": "Préparation",
 			"items": [
