@@ -13,7 +13,7 @@
 	"shared": {},
 	"variations": [
 		{
-			"statement": "Une pyramide régulière a pour base un carré de ${{a}}~\\unit{cm}$ de côté. Ses arêtes latérales mesurent ${{b}}~\\unit{cm}$. Voici la forme de son patron.\n\n```patron\nsolide: pyramide carree 3 3\n```\n\nLe contour de ce patron mesure $?~\\unit{cm}$.",
+			"statement": "Une pyramide régulière a pour base un carré de ${{a}}~\\unit{cm}$ de côté. Ses arêtes latérales mesurent ${{b}}~\\unit{cm}$. Voici son patron (le dessin n'est pas à l'échelle).\n\n```patron\nsolide: pyramide carree 3 3\n```\n\nLe contour de ce patron mesure $?~\\unit{cm}$.",
 			"variables": [
 				{
 					"name": "a",
@@ -57,7 +57,7 @@
 			"hint": "Suis le bord du dessin avec le doigt : quels segments rencontres-tu ?"
 		},
 		{
-			"statement": "Un cône de révolution a une base de rayon ${{r}}~\\unit{cm}$ et une génératrice de ${{g}}~\\unit{cm}$. Voici la forme de son patron.\n\n```figure\nfenetre: -4.5 ; 4.5 ; -7 ; 0.8\ngrille: non\ndescription: Une portion de disque de centre S et, au bout de son arc, un disque.\n---\nS = point(0, 0, etiquette=\"haut\")\nA = point(-3.236, -2.351, visible=faux)\nB = point(3.236, -2.351, visible=faux)\nO = point(0, -5.2, visible=faux)\narc(S, rayon=4, debut=216, fin=324, couleur=\"noir\", epaisseur=2)\nsegment(S, A, couleur=\"noir\", epaisseur=2)\nsegment(S, B, couleur=\"noir\", epaisseur=2)\ncercle(O, rayon=1.2, couleur=\"noir\", epaisseur=2)\n```\n\nLa longueur exacte de l'arc de la portion de disque est $?~\\unit{cm}$.",
+			"statement": "Un cône de révolution a une base de rayon ${{r}}~\\unit{cm}$ et une génératrice de ${{g}}~\\unit{cm}$. Voici son patron (le dessin n'est pas à l'échelle).\n\n```figure\nfenetre: -4.5 ; 4.5 ; -7 ; 0.8\ngrille: non\ndescription: Une portion de disque de centre S et, au bout de son arc, un disque.\n---\nS = point(0, 0, etiquette=\"haut\")\nA = point(-3.236, -2.351, visible=faux)\nB = point(3.236, -2.351, visible=faux)\nO = point(0, -5.2, visible=faux)\narc(S, rayon=4, debut=216, fin=324, couleur=\"noir\", epaisseur=2)\nsegment(S, A, couleur=\"noir\", epaisseur=2)\nsegment(S, B, couleur=\"noir\", epaisseur=2)\ncercle(O, rayon=1.2, couleur=\"noir\", epaisseur=2)\n```\n\nLa longueur exacte de l'arc de la portion de disque est $?~\\unit{cm}$.",
 			"variables": [
 				{
 					"name": "r",

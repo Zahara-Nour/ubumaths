@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 : composition et phase 0 du lot validées._
+_Mis à jour le 2026-12-23 : lot écrit et relu à l'écran, brouillons à créer en prod._
 
-- **État** : découpage et composition validés ; phase 0 du lot validée (ci-dessous) ; rien d'écrit en base
-- **Prochaine action** : ouvrir le worktree `../ubumaths-wt-series-4e-espace` et écrire le lot
-  (`questions/series-4e-espace.py`, `questions/series-4e-espace-erreurs.py`)
-- **En attente de David** : rien
+- **État** : 18 modèles neufs (`scripts/questions/4e-series-espace/`) et 4 publiés complétés
+  (`scripts/questions/4e-series-espace-erreurs/`, lot `espace-erreurs-4`) ; simulations prod vertes ; rien d'écrit en prod
+- **Prochaine action** : quand David a lancé les deux commandes, vérifier les ids et la prod, écrire la migration de
+  rangement (`migration-rangement.ts --nom 4_series_espace`), test, `security-auditor`, puis une seule PR
+- **En attente de David** : `create-questions --publier` et `update-published-questions --lot espace-erreurs-4 --publier`
 - **Pièges** : bloc `patron` sans cône (patron du cône à dessiner en `figure`) ; cône plat refusé (hauteur > 0,5 × rayon)
-- **Worktree** : aucun (à ouvrir au premier fichier hors `docs/`)
+- **Worktree** : `../ubumaths-wt-series-4e-espace`, branche `feat/series-4e-espace`
 
 ---
 
@@ -159,3 +160,8 @@ coïncide (r = 2 : πr² = 2πr) par une autre vraie erreur.
 - 2026-12-23 : découpage et composition validés par David (« oui »), recommandations comprises.
 - 2026-12-23 : phase 0 du lot proposée (18 neufs, 4 publiés à compléter) ; titres et nœuds vérifiés en prod.
 - 2026-12-23 : phase 0 validée par David (« oui »), écarts P2 et M2 compris.
+- 2026-12-23 : lot écrit (`questions/series-4e-espace.py`, `questions/series-4e-espace-erreurs.py`) ; erreurs contrôlées
+  sur tous les tirages, specs vertes sans avertissement ; les 44 variations vues à l'écran (énoncés, versos, corrections),
+  les figures aussi en largeur de téléphone. Repris après l'écran : A1 dit que le patron n'est pas à l'échelle.
+- Précision à la phase 0 : gardes des publiés, `235df57a` v4 (r = 2), v5 (p + h = l) et `35002b15` v2 (r = 3) : l'erreur
+  qui en vaudrait une autre reprend la première de la case.

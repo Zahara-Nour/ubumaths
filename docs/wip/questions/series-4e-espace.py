@@ -320,7 +320,7 @@ A1 = '08-A1-patron-pyramide-ou-cone'
 ajouter(A1, modele(
     "Patron d'une pyramide ou d'un cône", N_PER, '4-028',
     [saisie("Une pyramide régulière a pour base un carré de ${{a}}~\\unit{cm}$ de côté. Ses arêtes latérales mesurent"
-            " ${{b}}~\\unit{cm}$. Voici la forme de son patron.\n\n" + patron('pyramide carree 3 3')
+            " ${{b}}~\\unit{cm}$. Voici son patron (le dessin n'est pas à l'échelle).\n\n" + patron('pyramide carree 3 3')
             + "\n\nLe contour de ce patron mesure $?~\\unit{cm}$.",
             ['8*b'],
             [r"Le contour passe par deux côtés de chacun des $4$ triangles : $8$ arêtes latérales.",
@@ -329,7 +329,7 @@ ajouter(A1, modele(
             r"Suis le bord du dessin avec le doigt : quels segments rencontres-tu ?",
             [('a', '3..8'), ('b', '6..12')], ['b>a']),
      saisie("Un cône de révolution a une base de rayon ${{r}}~\\unit{cm}$ et une génératrice de ${{g}}~\\unit{cm}$. Voici"
-            " la forme de son patron.\n\n" + PATRON_CONE
+            " son patron (le dessin n'est pas à l'échelle).\n\n" + PATRON_CONE
             + "\n\nLa longueur exacte de l'arc de la portion de disque est $?~\\unit{cm}$.",
             ['pi:2*r'],
             [r"L'arc s'enroule autour de la base : il a la longueur du **cercle de base**.",
