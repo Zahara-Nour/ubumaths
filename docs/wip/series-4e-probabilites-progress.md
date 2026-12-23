@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 : relecture validée, publication et séries._
+_Mis à jour le 2026-12-23 : 26 modèles publiés, séries prêtes à créer en prod._
 
-- **État** : relecture des 26 brouillons validée par David (« je valide ») ; fichier des 28 séries généré
-  (`scripts/series/chapitres/4-probabilites.json`), refusé seulement parce que les 26 modèles sont en brouillon
-- **Prochaine action** : après la publication, simuler `creer-series-chapitre.ts --fichier …` (0 refus attendu), essai
-  en base locale sur une copie, puis David lance `--publier` (chemins absolus de ce worktree) ; commiter les ids, PR
-- **En attente de David** : `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/4e-series-probabilites
---publier` (simulation : 26 sur 26)
+- **État** : 26 modèles publiés en prod ; fichier des 28 séries simulé contre la prod (0 refus) et essayé en base locale
+  (28 enregistrées, relance sans écriture, page du chapitre vue)
+- **Prochaine action** : après la commande de David, vérifier en prod 28 séries et 28 rattachements
+  (`chapter_series.template_id`), commiter les ids du fichier, PR, merge, puis finir (skill § 6 : § 10 des pièges)
+- **En attente de David** : `creer-series-chapitre.ts --fichier … --publier`, chemins absolus de ce worktree
 - **Pièges en cours** : aucun
 - **Worktree / branche** : `../ubumaths-wt-series-4e-probabilites-fichier`, `feat/series-4e-probabilites-fichier`
 
@@ -181,3 +180,5 @@ dit « on s'attend à un compteur proche de ? » (la valeur donnée par la proba
   0 refus), `security-auditor` sans point bloquant.
 - 2026-12-23 : PR #4489 mergée ; `db:migrate` (seule migration en attente) ; rangement vérifié en prod.
 - 2026-12-23 : relecture validée par David (« je valide »), sans correction ; fichier des 28 séries généré.
+- 2026-12-23 : 26 modèles publiés par David ; séries : simulation prod sans refus, essai local vert (4 modèles de 5e
+  absents en local ôtés de la copie), page du chapitre vue côté prof.
