@@ -2,13 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, au démarrage._
+_Mis à jour le 2026-12-23, avant la PR de la partie 1._
 
-- **État** : phase 0 validée par David le 2026-12-23 ; partie 1 en cours
-- **Prochaine action** : finir la partie 1 (bouton, panneau, envoi fiable), PR
+- **État** : partie 1 codée, testée, commitée en local (`6a1aba9cdc`), **ni poussée ni en PR**. Types 0 erreur
+- **Prochaine action** : 1) constats des revues `code-reviewer` et `security-auditor` (lancées le
+  2026-12-23 ; absents d'ici = les relancer sur `origin/main...HEAD`) ; 2) `pnpm types:cliquet`, pas encore
+  passé (verrou pris) ; 3) `git merge origin/main`, PR, `pnpm pr:merger` ; 4) `db:migrate` si la revue
+  de sécurité ne bloque pas ; 5) partie 2
 - **En attente de David** : rien
-- **Pièges** : la migration doit être en prod AVANT le code (phrase vide refusée sinon)
-- **Worktree / branche** : `../ubumaths-wt-un-souci`, `feat/un-souci`
+- **Pièges** : la migration doit être en prod AVANT le code (phrase vide refusée sinon) ; base locale
+  de dev sans la migration : y écrire une phrase d'au moins 20 caractères
+- **Worktree / branche** : `../ubumaths-wt-un-souci`, `feat/un-souci` ; serveur sur 5180
 
 ## Pourquoi
 
@@ -43,3 +47,14 @@ arrivaient au journal après le signalement et n'y étaient pas jointes ; une ad
 3. Image de la page, retirable, après essai sur de vraies pages avec formules.
 
 ## Journal
+
+### 2026-12-23 — partie 1
+
+- Tests d'abord : 10 rouges côté serveur ; 4 rouges en intégration **sans la migration**
+  (`23514`), verts avec. Écran vérifié sur petit téléphone (barre du haut, séance, page d'erreur) :
+  `e2e/verifs/un-souci-ecran.spec.ts`, `signaler-revision-ecran.spec.ts`.
+- **Séances sur ordinateur aussi** : une série couvre l'en-tête du site, le bouton est donc dans la
+  ligne « Quitter » sur tous les écrans, plus seulement au téléphone.
+- **Capture choisie à la main retirée** du panneau (jamais utilisée) ; la route reste, pour la partie 3.
+- Clics : le texte d'un bouton n'est repris que s'il est dans une liste fermée, car il peut porter
+  le nom d'un camarade.
