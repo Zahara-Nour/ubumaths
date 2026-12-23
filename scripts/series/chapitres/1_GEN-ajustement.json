@@ -722,6 +722,12 @@
 					"delay": 0
 				},
 				{
+					"modele": "Cours : la moyenne pondérée d'une série (carte)",
+					"templateId": "9dc7c5b6-312e-441a-9ff6-fe067375c1b4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Méthode : proportion, partie ou tout, quel calcul",
 					"templateId": "526af634-88af-4625-a915-2756dbf8e1d4",
 					"quantity": 1,

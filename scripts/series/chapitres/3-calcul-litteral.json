@@ -650,6 +650,12 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Carte : somme ou produit",
+					"templateId": "1155fc26-fb27-42c7-a0eb-4fb22f35200a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Somme ou produit ?",
 					"templateId": "ee9256c0-476f-47e9-a217-8e58821ea6ec",
 					"quantity": 3,
@@ -706,6 +712,12 @@
 			"title": "3e · Préparation · Réduire une somme",
 			"section": "Préparation",
 			"items": [
+				{
+					"modele": "Carte : réduire une expression",
+					"templateId": "51323225-a919-4642-8ae3-bb3696c6e858",
+					"quantity": 1,
+					"delay": 0
+				},
 				{
 					"modele": "Réduire une somme",
 					"templateId": "378f7535-ea7f-44ef-98ea-bb7d9c3c105f",
