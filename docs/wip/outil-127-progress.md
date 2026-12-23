@@ -6,13 +6,14 @@ Né de la relecture de l'article 34 du Shtam, « Le tri des Palotins »
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, avant toute PR._
+_Mis à jour le 2026-12-23, avant la PR._
 
-- **État** : phase 0 écrite et envoyée, rien de codé · **Prochaine action** : après la réponse de
-  David, tests rouges du parseur et du moteur · **En attente de David** : validation de la phase 0
-  ci-dessous · **Pièges** : `engrenages` ne s'anime que dans une correction
-  (`readInCorrection`) ; un article du Shtam n'en est pas une, ne pas recopier cette garde ·
-  **Worktree / branche** : `ubumaths-wt-outil-127`, `feat/outil-127`.
+- **État** : phase 0 validée ; bloc codé, branché, documenté, posé dans l'article 34, vérifié à
+  l'écran (clair, sombre, mouvement réduit) · **Prochaine action** : revue, PR, puis clore le lot
+  (outil au § 4 « Livré », ligne `fait`, journal archivé) · **En attente de David** : rien ·
+  **Pièges** : article 34 daté du 2027-01-14, introuvable avant (404) : pour le voir, avancer sa
+  date en local sans la commiter · **Worktree / branche** : `ubumaths-wt-outil-127`,
+  `feat/outil-127`.
 
 ## Phase 0 (envoyée le 2026-12-23)
 
@@ -49,4 +50,4 @@ Question à David :
   une correction, et l'auteur choisit où il met le bloc), ou, dans une question, seulement au
   corrigé comme les engrenages ?
 
-Réponse : _en attente_.
+Réponse : **partout, énoncé compris** (David, 2026-12-23) ; phase 0 validée.

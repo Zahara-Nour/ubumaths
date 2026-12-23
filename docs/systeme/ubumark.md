@@ -64,6 +64,7 @@ fiches d'aide (le QCM n'a pas la sienne). Rangés ici à titre indicatif :
 - **primaire** : horloge, opération posée, collection à dénombrer, monnaie, figure partagée en
   parts égales, robot sur un quadrillage, labyrinthe de nombres, grille à rayer, échiquier, motif
   à continuer, engrenages, Yohaku ;
+- **lycée** : tri animé (tri à bulles) ;
 - **pour répondre** : un QCM (bloc `choix`), des étiquettes à ranger, à associer, un texte à
   trous, un QR code.
 
@@ -595,6 +596,7 @@ code, Q64).
 - `motif` — Nœud (`type`) : `motif` · Parseur (`src/lib/ubumark/parser/`) : `motif-parser.ts` · Rendu écran : `Motif.svelte` (dessin `MotifDessin.svelte` ; corrigé : le même, `BuildAnswer`) · Générateur PDF : `motif-typst.ts`
 - `python-a-ecrire` — Nœud (`type`) : `python-a-ecrire` · Parseur (`src/lib/ubumark/parser/`) : `python-a-ecrire-parser.ts` · Rendu écran : `PythonAEcrire.svelte` (case `PythonCaseInput.svelte` ; corrigé `PythonCorrige.svelte`) · Générateur PDF : `python-a-ecrire-typst.ts`
 - `engrenages` — Nœud (`type`) : `engrenages` · Parseur (`src/lib/ubumark/parser/`) : `engrenages-parser.ts` · Rendu écran : `Engrenages.svelte` (dessin `utils/engrenages-moteur.ts`) · Générateur PDF : `engrenages-typst.ts`
+- `tri` — Nœud (`type`) : `tri` · Parseur (`src/lib/ubumark/parser/`) : `tri-parser.ts` · Rendu écran : `Tri.svelte` (déroulé `utils/tri-moteur.ts`) · Générateur PDF : `tri-typst.ts`
 - `operation` — Nœud (`type`) : `operation` · Parseur (`src/lib/ubumark/parser/`) : `operation-parser.ts` · Rendu écran : `Operation.svelte` · Générateur PDF : `operation-typst.ts`
 - `collection` — Nœud (`type`) : `collection` · Parseur (`src/lib/ubumark/parser/`) : `collection-parser.ts` · Rendu écran : `Collection.svelte` · Générateur PDF : `collection-typst.ts`
 - `monnaie` — Nœud (`type`) : `monnaie` · Parseur (`src/lib/ubumark/parser/`) : `monnaie-parser.ts` · Rendu écran : `Monnaie.svelte` · Générateur PDF : `monnaie-typst.ts`
@@ -2656,6 +2658,34 @@ de chercher le multiple commun. PDF (`engrenages-typst.ts`) : la figure à l'arr
 (`gearsSvg`), légendes en texte Typst posées sous chaque roue (le moteur SVG de Typst n'a pas nos
 polices). Bloc en erreur : « Engrenages indisponibles ». Fiche du catalogue :
 `block-catalog/engrenages.ts`.
+
+**Tri animé** (outil n° 127, chantier [outil-127](../wip/outil-127-progress.md)) —
+`src/lib/ubumark/__tests__/tri/` (`tri-parser`, `tri-moteur`, `tri-typst`),
+`components/markdown/nodes/__tests__/Tri.svelte.test.ts` :
+
+```tri
+valeurs: 5 ; 2 ; 4 ; 1 ; 3
+méthode: bulles
+légende: Chaque barre est un Palotin.
+```
+
+`valeurs:` obligatoire : 2 à 12 nombres entiers de 1 à 100 (`TRI_COUNT`, `TRI_VALUE`), dans l'ordre
+de départ. `méthode:` : `bulles`, seule et par défaut. `légende:` : texte simple, 120 caractères au
+plus. Refus : clé inconnue ou en double, nombre de valeurs, valeur non entière (`{{a}}` non résolu
+compris) ou hors bornes, méthode inconnue, légende vide. Le bloc ne pose pas de question.
+
+Déroulé (`utils/tri-moteur.ts`, `sortSteps`) : la liste de tous les pas (paire, échange ou non,
+ordre obtenu, barres rangées). Chaque passage s'arrête avant les barres déjà rangées ; un passage
+sans échange termine le tri. Deux valeurs égales ne s'échangent pas.
+
+Écran (`Tri.svelte`) : **animé partout, énoncé compris** (décision de David, 2026-12-23), à la
+différence des engrenages : un article du Shtam n'est pas une correction. Conséquence écrite dans la
+fiche du catalogue : une question sur le nombre d'échanges garde le bloc pour la correction. Rien
+ne démarre tout seul ; Lecture / Pause (le pas commencé se termine), Pas suivant, Recommencer. Un
+pas : la paire se colore, puis l'échange glisse ; de 0,6 à 1 s selon le nombre de pas. Mouvement
+réduit : les barres changent de place sans glisser. La phrase sous les barres (« 5 et 2 : échange »)
+est lue par les lecteurs d'écran, sauf pendant la lecture. PDF (`tri-typst.ts`) : barres en Typst
+natif dans l'ordre de départ. Bloc en erreur : « Tri indisponible ». Fiche : `block-catalog/tri.ts`.
 
 **Figure partagée en parts égales** (chantier [fractions-a-colorier](../archive/wip/fractions-a-colorier-progress.md),
 PR 1 : affichage ; PR 2 : `colorier:` ; PR 3 : `unites:`) — `src/lib/ubumark/__tests__/partage/` :

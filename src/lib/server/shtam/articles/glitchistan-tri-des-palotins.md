@@ -15,7 +15,12 @@ Le Capitaine envisage une nouvelle méthode pour la prochaine fois. Les Palotins
 
 ## Le vrai du faux
 
-La méthode du Capitaine est un vrai **algorithme de tri**, le **tri à bulles** : les grands éléments « remontent » vers la fin comme des bulles.
+La méthode du Capitaine est un vrai **algorithme de tri**, le **tri à bulles** : les grands éléments « remontent » vers la fin comme des bulles. Le voici sur dix Palotins :
+
+```tri
+valeurs: 7 ; 3 ; 10 ; 1 ; 8 ; 5 ; 2 ; 9 ; 4 ; 6
+légende: Chaque barre est un Palotin, de 1 (le plus petit) à 10 (le plus grand).
+```
 
 - Pour trier ~n~ éléments, il peut falloir jusqu'à $\frac{n(n-1)}{2}$ comparaisons. Pour 100 Palotins : $\frac{100 \times 99}{2} = 4\,950$ comparaisons. Pour 10 000 éléments, près de 50 millions.
 - Des algorithmes plus malins, comme le **tri fusion** (couper la rangée en deux, trier chaque moitié, puis les fusionner), demandent beaucoup moins de comparaisons : pour 100 Palotins, moins de 600.

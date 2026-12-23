@@ -257,6 +257,8 @@ function convertBlock(block: BlockNode): JSONContent | null {
 			return convertCodeBlock({ type: 'code-block', language: 'qr', code: block.source });
 		case 'engrenages':
 			return convertCodeBlock({ type: 'code-block', language: 'engrenages', code: block.source });
+		case 'tri':
+			return convertCodeBlock({ type: 'code-block', language: 'tri', code: block.source });
 		case 'scratch':
 			return convertCodeBlock({ type: 'code-block', language: 'scratch', code: block.source });
 		case 'horloge':
@@ -454,6 +456,8 @@ function convertListItem(item: ListItemNode): JSONContent {
 			content.push(
 				convertCodeBlock({ type: 'code-block', language: 'engrenages', code: child.source })
 			);
+		} else if (child.type === 'tri') {
+			content.push(convertCodeBlock({ type: 'code-block', language: 'tri', code: child.source }));
 		} else if (child.type === 'scratch') {
 			content.push(
 				convertCodeBlock({ type: 'code-block', language: 'scratch', code: child.source })
