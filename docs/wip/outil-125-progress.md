@@ -1,16 +1,16 @@
 ---
 title: Outil 125 — nombre aléatoire dans le programme de calcul à écrire
 date: 2026-12-23
-status: phase 0 écrite, en attente de la réponse de David
+status: phase 0 validée le 2026-12-24, code en cours
 ---
 
 # Outil 125 : « nombre aléatoire entre a et b » dans le bloc `calcul`
 
 ## Reprendre ici
 
-- **État** : phase 0 écrite (ci-dessous), rien de codé.
-- **Prochaine action** : après la réponse de David, tests rouges (interpréteur, notation, jugement), puis code.
-- **En attente de David** : validation de la phase 0, surtout la façon de juger (§ Jugement).
+- **État** : phase 0 validée par David le 2026-12-24 (jugement C : tous les cas, toujours exact).
+- **Prochaine action** : tests rouges (interpréteur, notation, jugement, éditeur, corrigé), puis code.
+- **En attente de David** : rien.
 - **Pièges** : la tortue de 3e partage le moteur et la notation du calcul (ne pas lui donner le bloc
   sans le dire) ; `nombre` et `et` sont déjà des mots de la notation ; `CalculCorrige` rejoue les
   programmes de son côté (tableau par nombre d'essai).
@@ -26,7 +26,7 @@ status: phase 0 écrite, en attente de la réponse de David
   avec du hasard.
 - Points du programme : 3-034 (simuler des expériences indépendantes), 3-051 (écrire un programme).
 
-## Phase 0 (proposée, NON validée)
+## Phase 0 (validée par David le 2026-12-24, « ok je te suis »)
 
 **Nominal**
 
@@ -37,20 +37,25 @@ status: phase 0 écrite, en attente de la réponse de David
 3. Auteur : `attendu: afficher nombre aléatoire entre 1 et 6 + nombre aléatoire entre 1 et 6`
    (niveau: 3e) ; une borne calculée se met entre parenthèses, comme pour `reste de a par b`.
 
-**Jugement** (recommandation : mêmes résultats possibles avec les mêmes chances)
+**Jugement** : le bilan de l'élève comparé à celui de l'attendu (mêmes résultats, mêmes chances)
 
-4. Peu de tirages (deux dés : 36 cas) : tous les cas sont énumérés, comparaison exacte.
-5. Trop de cas (100 lancers) : les deux programmes sont lancés plusieurs centaines de fois, avec des
-   tirages fixés (même réponse = même verdict), et leurs résultats sont comparés. Un écart minuscule
-   de probabilité peut passer.
-6. Écarté : mêmes tirages dans le même ordre (faux pour un élève qui lance ses dés dans un autre ordre).
+4. Rien n'est tiré au hasard : le bloc prend chaque valeur possible, tous les cas sont examinés
+   (deux dés : 36), et on compare exactement les bilans « affichage → chances ». Pour chaque nombre
+   d'essai.
+5. Trop de cas dans `attendu:` (100 lancers imposés, « jusqu'à obtenir un 6 ») : refusé à la
+   publication, avec un message clair. Une longue simulation prend le nombre de lancers comme
+   « nombre choisi » (`répéter nombre [ … ]`), jugée sur de petits `essais:` (1 ; 2).
+6. Écartés avec David : mêmes tirages dans le même ordre (« gagné si 1 » et « gagné si 2 » sur une
+   pièce s'opposent) ; comparaison approchée sur des centaines de lancements ; vérification
+   structurelle (refuse des écritures justes, accepte de mauvaises combinaisons ; possible plus tard
+   en complément). Limite acceptée : juste pour 1 et 2 lancers n'est pas une preuve pour 100.
 
 **Limite et erreur**
 
 7. Borne non entière : arrêt avec « il faut deux nombres entiers ». Limite de 10 000 pas gardée
    (à mesurer pour 1 000 lancers).
 8. Corrigé : les résultats possibles et leurs chances, pour l'élève et pour l'attendu, à la place du
-   tableau par nombre choisi ; en moyennes quand il y a trop de cas.
+   tableau par nombre choisi.
 9. Attendu sans hasard, élève avec hasard (ou l'inverse) : faux, avec un message qui le dit.
 
 **Hors du lot** : le bloc dans la tortue ; les modèles de questions qui s'en serviront.

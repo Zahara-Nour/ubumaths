@@ -35,15 +35,18 @@ function importsDe(fichier: string, vus = new Set<string>()): string[] {
 }
 
 describe('programme de calcul : la correction sans Blockly', () => {
-	it.each(['interpreteur.ts', 'notation.ts', 'jugement.ts'])('%s n’importe pas Blockly', (f) => {
-		const imports = importsDe(resolve(RACINE, f));
-		expect(imports.length).toBeGreaterThan(0);
-		expect(
-			imports.filter(
-				(i) => i === 'blockly' || i.startsWith('blockly/') || /\/blocs(\.ts)?$/.test(i)
-			)
-		).toEqual([]);
-	});
+	it.each(['interpreteur.ts', 'notation.ts', 'jugement.ts', 'bilan.ts'])(
+		'%s n’importe pas Blockly',
+		(f) => {
+			const imports = importsDe(resolve(RACINE, f));
+			expect(imports.length).toBeGreaterThan(0);
+			expect(
+				imports.filter(
+					(i) => i === 'blockly' || i.startsWith('blockly/') || /\/blocs(\.ts)?$/.test(i)
+				)
+			).toEqual([]);
+		}
+	);
 
 	// Moteur de la page « Blocs » : même exigence, la correction des exercices Blocks tourne sous Node
 	it('programme/interpreteur.ts n’importe pas Blockly', () => {

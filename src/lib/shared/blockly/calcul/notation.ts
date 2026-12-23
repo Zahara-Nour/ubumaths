@@ -11,10 +11,11 @@
  * - 4e : `mettre x à <calcul>` (ou `x = <calcul>`), `ajouter <calcul> à x`,
  *   `si <condition> alors [ … ]`, `si <condition> alors [ … ] sinon [ … ]`,
  *   `répéter <calcul> [ … ]` (nombre de tours calculé) ;
- * - 3e : `répéter jusqu’à <condition> [ … ]`.
+ * - 3e : `répéter jusqu’à <condition> [ … ]`, et dans un calcul `nombre aléatoire entre a et b`.
  *
  * Calculs : nombres, `nombre` (ou `nombre choisi`), `résultat`, variables, `+ − × ÷` (aussi
  * `- * / :`), `reste de a par b` (a, b : un nombre, un nom ou un calcul entre parenthèses),
+ * `nombre aléatoire entre a et b` (a, b écrits de même),
  * parenthèses ; × et ÷ avant + et −, de gauche à droite ; un signe − devant un nombre en fait un
  * nombre négatif. Conditions : `<calcul> <comparaison> <calcul>` (= ≠ < > ≤ ≥, aussi `!= <> <=
  * >=`), `non (…)`, `et` avant `ou`, parenthèses ; `faux` = condition vide.
@@ -37,6 +38,7 @@
  */
 
 import {
+	BLOC_ALEATOIRE,
 	comparaisonDe,
 	lirePilesCalcul,
 	niveauAdmet,
@@ -137,6 +139,8 @@ const PRIORITES_LOGIQUES = { OR: 1, AND: 2 } as const;
 
 const EXEMPLE = 'afficher (nombre + 2) × 4';
 
+const EXEMPLE_ALEATOIRE = 'nombre aléatoire entre 1 et 6';
+
 const EXEMPLE_TORTUE = 'tourner à gauche 360 ÷ n';
 
 /** Exemples d'un « si » et d'une comparaison, dans les messages (calcul, tortue). */
@@ -179,7 +183,8 @@ const NOMS_DES_BLOCS: Readonly<Record<string, string>> = {
 	math_modulo: 'reste de … par',
 	controls_repeat_ext: 'répéter (un nombre calculé de fois)',
 	calcul_repeter_jusqua: 'répéter jusqu’à',
-	logic_negate: 'non'
+	logic_negate: 'non',
+	[BLOC_ALEATOIRE]: 'nombre aléatoire entre … et …'
 };
 
 // =============================================================================
@@ -218,8 +223,13 @@ function ecrireValeur(bloc: BlocLu | undefined, noms: Noms): Ecrit {
 		const droite = b.priorite <= priorite || b.negatif ? `(${b.texte})` : b.texte;
 		return { texte: `${gauche} ${ECRITURES[op]} ${droite}`, priorite, negatif: false };
 	}
+	const facteur = (e: Ecrit) => (e.priorite < PRIORITE_ATOME ? `(${e.texte})` : e.texte);
+	if (bloc.type === BLOC_ALEATOIRE) {
+		const a = facteur(ecrireValeur(bloc.entrees.A, noms));
+		const b = facteur(ecrireValeur(bloc.entrees.B, noms));
+		return atome(`nombre aléatoire entre ${a} et ${b}`);
+	}
 	if (bloc.type === 'math_modulo') {
-		const facteur = (e: Ecrit) => (e.priorite < PRIORITE_ATOME ? `(${e.texte})` : e.texte);
 		const a = facteur(ecrireValeur(bloc.entrees.DIVIDEND, noms));
 		const b = facteur(ecrireValeur(bloc.entrees.DIVISOR, noms));
 		return atome(`reste de ${a} par ${b}`);
@@ -874,6 +884,7 @@ export function texteVersEtatCalcul(texte: string, options: OptionsNotation = {}
 			if (options.tortue && normal === 'reste' && mot(1) === 'de') {
 				throw absentDeLaTortue('reste de');
 			}
+			if (normal === 'nombre' && mot(1) === 'aleatoire') return lireAleatoire(profondeur);
 			if (normal === 'nombre') {
 				position++;
 				if (mot() === 'choisi') position++;
@@ -908,6 +919,24 @@ export function texteVersEtatCalcul(texte: string, options: OptionsNotation = {}
 			);
 		}
 		throw new TexteIllisible('Calcul mal écrit : un nombre manque.');
+	}
+
+	/** `nombre aléatoire entre a et b` : le « et » est lu ici, jamais par les conditions. */
+	function lireAleatoire(profondeur: number): Bloc {
+		const malEcrit = () =>
+			new TexteIllisible(
+				`Après « nombre aléatoire », il faut « entre » et deux nombres (ex. ${EXEMPLE_ALEATOIRE} ; un calcul se met entre parenthèses).`
+			);
+		position += 2;
+		if (mot() !== 'entre') throw malEcrit();
+		position++;
+		if (finInstruction()) throw malEcrit();
+		const a = lireFacteur(profondeur + 1);
+		if (mot() !== 'et') throw malEcrit();
+		position++;
+		if (finInstruction()) throw malEcrit();
+		const b = lireFacteur(profondeur + 1);
+		return { type: BLOC_ALEATOIRE, inputs: { A: entree(a), B: entree(b) } };
 	}
 
 	function operation(op: OperationCalcul, a: Bloc, b: Bloc): Bloc {
