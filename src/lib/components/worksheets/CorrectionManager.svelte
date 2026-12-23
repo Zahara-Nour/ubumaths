@@ -119,6 +119,9 @@
 	let isCorrectionsReleased = $derived(correctionStatus?.isReleased ?? false);
 	let hasChanges = $derived(
 		releaseMode !== assignment.correction_release_mode ||
+			// Distribution d'avant L241 : le mode est choisi, les corrections restées coupées
+			(!assignment.show_corrections &&
+				(releaseMode === 'immediate' || releaseMode === 'scheduled')) ||
 			(releaseMode === 'scheduled' &&
 				scheduledDate !==
 					(assignment.correction_release_at

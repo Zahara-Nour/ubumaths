@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 : phase 0, rien de codé._
+_Mis à jour le 2026-12-23 : L241 codé._
 
-- **État** : L241 confirmé à la lecture ; L242 reproduit par un test d'intégration, rouge sur la branche.
-- **Prochaine action** : attendre la réponse à Q1, puis poser Q2, puis coder (deux PR : L241 code, L242 migration).
-- **En attente de David** : Q1 (case « consultation en ligne »), puis Q2 (ancien membre).
+- **État** : L241 validé par David (B1 à B5, 2026-12-23) et codé ; PR 1 à ouvrir après revue. L242 reproduit.
+- **Prochaine action** : merger la PR 1, puis poser Q2 (B6 à B8), puis la migration de L242.
+- **En attente de David** : Q2 (ancien membre), à poser après la PR 1.
+- **Test rouge de L242** : retiré de la PR 1, à reprendre par `git show 340df4dc59` (`versions-fiche-ancien-membre.test.ts`).
 - **Pièges** : MCP Supabase refusé (session sans jeton, L240) : comptes en prod non refaits.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-fiches-corrections-2`, `fix/ecarts-fiches-corrections-2`.
 
@@ -25,7 +26,7 @@ _Mis à jour le 2026-12-23 : phase 0, rien de codé._
 
 ## Comportements proposés (à valider)
 
-L241 (Q1) :
+L241 (Q1, **validés par David le 2026-12-23**) :
 
 - **B1** La case disparaît du formulaire ; la fiche reste lisible en ligne, comme aujourd'hui.
 - **B2** Mode « Immédiat » enregistré : l'élève voit les corrections. « Programmé » : à la date choisie.

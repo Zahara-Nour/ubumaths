@@ -34,7 +34,6 @@ import { TestData } from '../helpers/database/test-data-factory';
 import { extractRollback } from '../helpers/database/migration-rollback';
 import { GET as studentWorksheetRoute } from '../../src/routes/api/student/worksheets/[assignmentId]/+server';
 import { fetchCopyNumbering } from '../../src/lib/server/worksheets/display-number';
-import { getCorrectionVisibilityMap } from '../../src/lib/server/worksheets/correction-visibility';
 
 // Le serveur lit le contenu des lignes avec le client service : celui de la base de test
 vi.mock('#lib/server/serviceRoleClient.ts', async () => {
@@ -799,37 +798,5 @@ describe('autres dates de départ', () => {
 		const ids = Array.from({ length: 501 }, () => crypto.randomUUID());
 		const { error } = await lea.rpc('student_assignment_views', { p_assignment_ids: ids });
 		expect(error).not.toBeNull();
-	});
-});
-
-// ============================================================================
-// CORRECTION MASQUÉE, PUIS CHANGEMENT DE VERSION (L242)
-// ============================================================================
-
-describe('correction masquée avant un changement de version (L242)', () => {
-	it('reste masquée pour l’ancien membre, comme pour la classe', async () => {
-		const d = await decor();
-		await sql(
-			`update public.worksheet_assignments
-			 set show_corrections = true, correction_release_mode = 'immediate' where id = $1`,
-			[d.affectation]
-		);
-		await sql(
-			`insert into public.worksheet_assignment_exercise_settings (assignment_id, worksheet_exercise_id, show_correction)
-			 values ($1, $2, false)`,
-			[d.affectation, d.ligneA]
-		);
-		await leaPartie(`now() - interval '1 day'`);
-		const visibles = async (client: SupabaseClient, ids: string[]): Promise<boolean[]> => {
-			const map = await getCorrectionVisibilityMap(client, d.affectation, ids);
-			return ids.map((id) => map.get(id) ?? false);
-		};
-		// Avant le changement : A masquée, B visible
-		expect(await visibles(lea, [d.ligneA, d.ligneB])).toEqual([false, true]);
-
-		await passerEnV2Soutien(d, `now() - interval '1 hour'`);
-
-		expect(await visibles(tom, [d.ligneAv2])).toEqual([false]);
-		expect(await visibles(lea, [d.ligneA, d.ligneB])).toEqual([false, true]);
 	});
 });

@@ -18,6 +18,7 @@ import { requireAuth } from '#lib/server/middleware/auth.ts';
 import { z } from 'zod';
 import type { TablesUpdate } from '#lib/types/database.ts';
 import {
+	correctionSwitchFor,
 	releaseCorrections,
 	revokeCorrections,
 	getCorrectionReleaseStatus
@@ -57,7 +58,6 @@ const updateAssignmentSchema = z.object({
 	closes_at: z.string().datetime().nullable().optional(),
 	correction_release_mode: z.enum(CORRECTION_RELEASE_MODES).optional(),
 	correction_release_at: z.string().datetime().nullable().optional(),
-	show_corrections: z.boolean().optional(),
 	status: z.enum(['draft', 'active', 'completed', 'cancelled']).optional(),
 	// Niveau de guidage des versions distribuées (ADR 0023)
 	guidance_level: guidanceLevelSchema.optional(),
@@ -289,6 +289,13 @@ export const PATCH: RequestHandler = async ({ params, locals, request }) => {
 	// des colonnes, et son seul motif — glisser `class_id` hors du schéma validé —
 	// a disparu avec la colonne.
 	const updateData: TablesUpdate<'worksheet_assignments'> = { ...assignmentUpdates };
+	// Le mode choisi règle l'interrupteur des corrections ; sans mode, on n'y touche pas (L241)
+	if (assignmentUpdates.correction_release_mode !== undefined) {
+		updateData.show_corrections = correctionSwitchFor(
+			assignmentUpdates.correction_release_mode,
+			assignmentUpdates.correction_release_at
+		);
+	}
 
 	try {
 		// Verify user is the creator

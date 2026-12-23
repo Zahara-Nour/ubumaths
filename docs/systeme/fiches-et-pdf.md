@@ -530,7 +530,10 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
   déprécié et se comporte comme `manual` ; une affectation en brouillon ou annulée ne montre rien),
   puis la surcharge par exercice (`worksheet_assignment_exercise_settings`), à défaut le défaut de la
   fiche (`worksheet_exercises.correction_visible`). Une lecture en panne cache la correction, jamais
-  ne l'ouvre. Le décompte des élèves touchés par une libération échoue (exception) plutôt que de
+  ne l'ouvre. L'interrupteur n'a pas de case à lui (L241) : il suit le mode enregistré dans
+  `CorrectionManager` (« Immédiat » et « Programmé » l'allument, « Manuel » l'éteint jusqu'à
+  « Publier », `correctionSwitchFor`) ; le formulaire de distribution n'y touche pas. « Visibles »
+  chez le prof (`getCorrectionReleaseStatus`) tient compte des deux. Le décompte des élèves touchés par une libération échoue (exception) plutôt que de
   compter un sous-ensemble silencieux d'élèves.
   Le badge « Corrections disponibles » de l'élève (carte et page) et les choix « Avec réponses » /
   « Avec corrigé » de son PDF suivent cette règle : ils apparaissent si au moins un exercice de SA
