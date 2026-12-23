@@ -207,7 +207,7 @@
 	{@const error = errorOf(index)}
 	{@const isCorrect = !textMode && checked !== null && checked.includes(index)}
 	{#if error || !isCorrect}
-		<div class="space-y-1 pl-10">
+		<div class="space-y-1 sm:pl-10">
 			<Input
 				value={error?.message ?? ''}
 				oninput={(event) => setMessage(index, event.currentTarget.value)}
