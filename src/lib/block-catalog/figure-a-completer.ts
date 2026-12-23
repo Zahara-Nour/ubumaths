@@ -41,7 +41,7 @@ export const figureACompleterEntry: BlockCatalogEntry = {
 					values: 'un nombre entier de 1 à 20',
 					defaultValue: 'aucun budget',
 					description:
-						'Fait de la figure une épure : une construction à la règle et au compas seuls, sur papier uni, en un nombre de gestes visé. Un geste est un trait encore là à la fin (droite, segment, cercle, report) ; un trait effacé ou un point placé ne compte pas. Une construction juste mais plus longue reste juste, avec le message « Construite en 5 gestes, on peut en 4. » ; le nombre visé n’est pas montré avant de valider. Une seule vérification, parmi droite m = …, point M = …, cercle c = … et triangle ABC : … ; la perpendiculaire et la parallèle s’y construisent sans équerre. Les points cachés (visible=faux) ne servent pas de départ. Demande la solution (tracer:). Une épure n’est jamais tirée dans un jeu de classe.'
+						'Fait de la figure une épure : une construction à la règle et au compas seuls, sur papier uni, en un nombre de gestes visé. Un geste est un trait encore là à la fin (droite, segment, cercle, report) ; un trait effacé ou un point placé ne compte pas. Une construction juste mais plus longue reste juste, avec le message « Construite en 5 gestes, on peut en 4. » ; le nombre visé n’est pas montré avant de valider. Une seule vérification, parmi droite m = …, point M = …, cercle c = … et triangle ABC : … ; la perpendiculaire et la parallèle s’y construisent sans équerre. Une droite ou un point y admet toute expression, comme la tangente droite t = perpendiculaire(A, droite(O, A)). Les points cachés (visible=faux) ne servent pas de départ. Demande la solution (tracer:). Une épure n’est jamais tirée dans un jeu de classe.'
 				},
 				{
 					key: 'tracer',
