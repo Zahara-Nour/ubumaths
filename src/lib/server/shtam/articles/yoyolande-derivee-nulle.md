@@ -23,7 +23,13 @@ La **dérivée** d'une fonction mesure sa **pente** : positive quand la fonction
 | ------- | ------ | ------ | ------ | ------ | ------ | ---------- | ------ | ------ |
 | Recette | 10 000 | 10 450 | 10 800 | 11 050 | 11 200 | **11 250** | 11 200 | 10 000 |
 
+![La courbe de la recette selon le péage : elle monte, atteint son sommet à 15 gidouilles (11 250 par jour), où la tangente est horizontale, puis redescend ; à 10 et à 20 gidouilles, la recette est la même.](/shtam/peage-recette.svg){size=large}
+
 - Les gains (+450, +350, +250, +150, +50) **diminuent jusqu'à s'annuler** : c'est la pente qui tend vers zéro. Sa dérivée $R'(p) = 1\,500 - 100p$ s'annule pour $p = 15$ : c'est le péage qui rapporte le plus.
+
+![Le gain de recette de chaque hausse d'une gidouille : +450, +350, +250, +150, +50, puis −50, −150, −250, −350, −450.](/shtam/peage-gains.svg){size=large}
+
+- La courbe est **symétrique** autour de 15 : être 5 gidouilles en dessous ou 5 au-dessus rapporte autant. C'est pourquoi la recette à 20 gidouilles est la même qu'à 10.
 - Au sommet, la courbe est **plate** : un petit pas à gauche ou à droite ne change presque rien. C'est ainsi qu'on cherche un maximum : on résout $R'(p) = 0$, puis on vérifie que la dérivée passe du positif au négatif.
 - **L'histoire** : en 1613, pour ses noces, **Johannes Kepler** achète du vin en tonneaux et s'étonne de la façon dont le marchand les mesure. Il étudie alors la forme de tonneau qui contient le plus, et remarque qu'**autour du meilleur tonneau, les changements deviennent imperceptibles**. Vingt ans plus tard, **Pierre de Fermat** en fait une méthode pour trouver les maximums.
 - **Attention** : une dérivée nulle ne veut pas toujours dire sommet. Pour $f(x) = x^3$, on a $f'(0) = 0$, mais la courbe continue de monter.
