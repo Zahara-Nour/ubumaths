@@ -350,6 +350,11 @@
 			const data = await response.json();
 			if (response.ok) {
 				assignments = data.assignments || [];
+				// L'affectation ouverte suit : son état de correction vient d'être relu (L241)
+				if (selectedAssignment) {
+					const openId = selectedAssignment.id;
+					selectedAssignment = assignments.find((a) => a.id === openId) ?? null;
+				}
 				return true;
 			}
 		} catch (err) {

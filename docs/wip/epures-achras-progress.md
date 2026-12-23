@@ -2,14 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, règles des acquis et des révisions validées._
+_Mis à jour le 2026-12-23, chantier `regles-reponses` clos._
 
-- **État** : étapes 1 à 3 finies. Bloc en prod (v0.171.0), 7 modèles du lot 1 publiés. David a choisi la
-  **récréation** (étape 4) ; phase 0 commencée, arrêtée à la question 1 (compte comme du travail ?).
-- **Prochaine action** : le chantier [regles-reponses](regles-reponses-progress.md) passe **avant** la
-  récréation (§ Règle générale, en fin de journal). Ensuite, questions 2 à 5 de
-  [nouveau-defi.md](../pratiques/nouveau-defi.md), une par message ; puis lot 2 (tangente, centre, carré).
-- **En attente de David** : rien ici ; voir `regles-reponses`.
+- **État** : étapes 1 à 3 finies. Bloc en prod (v0.171.0), 7 modèles du lot 1 publiés. **Récréation** (étape 4) :
+  phase 0 en cours. Question 1 réglée : compte partout
+  ([ADR 0060](../adr/0060-reponses-comptees-partout-acquis-sur-deux-jours.md)), lieu de trace `recreation`, écrit par le
+  serveur seul, sans migration ([journal archivé](../archive/wip/regles-reponses-progress.md)).
+- **Prochaine action** : questions 2 à 5 de [nouveau-defi.md](../pratiques/nouveau-defi.md), une par message ; puis
+  lot 2 (tangente, centre, carré).
+- **En attente de David** : question 2, posée le 2026-12-23 : jouable sans compte, gains et classement réservés aux
+  élèves connectés (comme les Comptes) ?
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; `hauteur(A, B, C)` refusée
   sur papier uni (écrire `perpendiculaire(A, BC)`) ; instruction imbriquée

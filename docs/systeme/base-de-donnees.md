@@ -378,7 +378,7 @@ Deux référentiels, deux usages (la famille A, ex-`skills`, n'existe plus :
   pas le cache d'un élève supprimé (cascade d'un compte : ses caches partent avec lui).
 - **Contenu d'une trace** ([ADR 0038](../adr/0038-contenu-d-une-trace.md), `20261111092522`) :
   colonnes facultatives `place` (lieu : `flash_cards`, `typing`, `mock_test`, `number_race`, `review`,
-  `evaluation`, `descente`, `grand_prix`), `response_ms`, `allotted_ms`, `end_reason` (`validated` / `timeout`), `seed`,
+  `evaluation`, `descente`, `grand_prix`, `czar`, `recreation`), `response_ms`, `allotted_ms`, `end_reason` (`validated` / `timeout`), `seed`,
   `answer_parts` (une chaîne par case) et `part_verdicts` (juste / faux par case). Bornes **et**
   cohérence par lieu en CHECK, parce que l'élève insère ses traces directement par PostgREST :
   50 cases, 2 000 caractères par case et 10 000 en tout (`trace_answer_parts_valid`), durées 0-24 h ; durées et fin
@@ -386,10 +386,10 @@ Deux référentiels, deux usages (la famille A, ex-`skills`, n'existe plus :
   `mock_test` / `number_race`, avec autant de verdicts que de cases ; sans lieu, aucune de ces
   colonnes (anciennes traces). Mêmes lecteurs que le reste de la ligne : l'élève, le professeur.
   Une trace `evaluation` (contrôle), `descente` (combat de la Descente de la Vistule),
-  `grand_prix` (Grand Prix de Phynances, ni durée ni réponse) ou `czar` (Bataille contre le Czar,
-  idem) est **écrite par le serveur seulement** : la policy `skill_attempts_insert_own_student` la
-  refuse à l'élève (`place not in ('evaluation', 'descente', 'grand_prix', 'czar')`,
-  `20261111111212`, `20261118060323`, `20261210055258` puis `20261213113628`) ; ses traces sans
+  `grand_prix` (Grand Prix de Phynances, ni durée ni réponse), `czar` (Bataille contre le Czar,
+  idem) ou `recreation` (Comptes de Mère Ubu, idem) est **écrite par le serveur seulement** : la policy `skill_attempts_insert_own_student` la
+  refuse à l'élève (`place not in ('evaluation', 'descente', 'grand_prix', 'czar', 'recreation')`,
+  `20261111111212`, `20261118060323`, `20261210055258`, `20261213113628` puis `20261223182011`) ; ses traces sans
   lieu restent acceptées.
   **Répondu en QCM** (`20261121234509`, idée 4 du chantier `idees-format`) : `answered_as_choice`,
   faux par défaut, vrai quand l'élève a répondu en QCM à une case que le prof a mise « en QCM » ;

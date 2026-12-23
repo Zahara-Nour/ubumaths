@@ -14,7 +14,6 @@
 	- Individual student selection with MultiClassStudentSelector
 	- Create and Edit modes
 	- Availability dates configuration
-	- Online consultation mode toggle
 
 	Note: Correction settings (mode, publication date, per-exercise visibility)
 	are managed separately via CorrectionManager after assignment creation.
@@ -43,8 +42,9 @@
 	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import MultiClassStudentSelector from '#lib/components/worksheets/MultiClassStudentSelector.svelte';
 	import AssignmentGroupsEditor from '#lib/components/worksheets/AssignmentGroupsEditor.svelte';
+	import { toDatetimeLocal } from '#lib/utils/datetime-local.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
-	import { Loader2, Users, Calendar, Monitor, Info } from '@lucide/svelte';
+	import { Loader2, Users, Calendar, Info } from '@lucide/svelte';
 	import type {
 		WorksheetAssignmentInsert,
 		WorksheetAssignmentWithRelations
@@ -173,17 +173,12 @@
 	// Availability dates
 	let availableFrom = $state<string>(
 		initialAssignment?.available_from
-			? new Date(initialAssignment.available_from).toISOString().slice(0, 16)
-			: new Date().toISOString().slice(0, 16)
+			? toDatetimeLocal(initialAssignment.available_from)
+			: toDatetimeLocal(new Date())
 	);
 	let closesAt = $state<string>(
-		initialAssignment?.closes_at
-			? new Date(initialAssignment.closes_at).toISOString().slice(0, 16)
-			: ''
+		initialAssignment?.closes_at ? toDatetimeLocal(initialAssignment.closes_at) : ''
 	);
-
-	// Online consultation mode (allows students to view the worksheet online)
-	let showCorrections = $state<boolean>(initialAssignment?.show_corrections ?? false);
 
 	// Version de la fiche (ADR 0050, Q13) : celle de l'affectation, sinon la dernière prête
 	// svelte-ignore state_referenced_locally
@@ -432,7 +427,6 @@
 			// Default to manual mode - corrections are configured after creation
 			correction_release_mode: 'manual',
 			correction_release_at: null,
-			show_corrections: showCorrections,
 			status: 'active',
 			created_by: '', // Will be set by the API
 			// Sans menu, le serveur prend la dernière version prête
@@ -471,7 +465,6 @@
 			guidance_level: readGuidanceLevel(guidanceLevel),
 			available_from: availableFrom ? new Date(availableFrom).toISOString() : undefined,
 			closes_at: closesAt ? new Date(closesAt).toISOString() : null,
-			show_corrections: showCorrections,
 			...(versionChanged ? { worksheet_version_id: versionId } : {}),
 			...(trackChanged ? { worksheet_track_id: trackId } : {})
 		};
@@ -732,32 +725,6 @@
 					<Label for="closes-at">Visible jusqu'au (optionnel)</Label>
 					<Input id="closes-at" type="datetime-local" bind:value={closesAt} />
 					<p class="text-xs text-muted-foreground">Laissez vide pour une visibilité indéfinie</p>
-				</div>
-			</div>
-		</Card.Content>
-	</Card.Root>
-
-	<Card.Root>
-		<Card.Header>
-			<Card.Title class="flex items-center gap-2">
-				<Monitor class="h-5 w-5" />
-				Consultation en ligne
-			</Card.Title>
-			<Card.Description>
-				Permettre aux élèves de faire la feuille sur leur tableau de bord
-			</Card.Description>
-		</Card.Header>
-		<Card.Content class="space-y-4">
-			<div class="flex items-start space-x-3">
-				<MyCheckbox id="show-corrections" bind:checked={showCorrections} />
-				<div class="space-y-1">
-					<Label for="show-corrections" class="cursor-pointer font-normal">
-						Activer la consultation en ligne
-					</Label>
-					<p class="text-xs text-muted-foreground">
-						Les élèves pourront faire les {lore.learning.exercise}s directement depuis leur tableau
-						de bord.
-					</p>
 				</div>
 			</div>
 		</Card.Content>

@@ -109,7 +109,9 @@ au plus, plus l'invitation ouverte) permet de reprendre une partie. Sans consent
 bouton est grisé. Les parties finies sont effacées au bout de 30 jours.
 **Les Comptes de Mère Ubu** : une grille de nombres, le total de chaque ligne à sa droite et de
 chaque colonne en dessous ; l'élève raye les nombres en trop jusqu'à ce que tout tombe juste
-(« Vérifier » : les totaux faux passent en rouge, rien n'est perdu). La **campagne** compte 15
+(« Vérifier » : les totaux faux passent en rouge, rien n'est perdu). Pour un élève connecté (avec consentement), chaque
+grille vérifiée, juste ou fausse, compte comme une réponse à la question de même sorte : révisions
+et points du programme. La **campagne** compte 15
 registres, les mêmes pour tous, du plus simple (3 × 3, nombres de 1 à 9) au plus dur (5 × 5 de
 relatifs), en passant par les décimaux ; un registre réussi ouvre le suivant, puis vient un
 registre libre, une grille neuve à chaque partie. L'avancement est gardé sur l'appareil : sur un
@@ -253,8 +255,8 @@ sont ouverts comme à tous.
   travaux.
 - **Les cartes se règlent dans l'appli** : la prod fait foi, pas le code.
 - **Les Comptes de Mère Ubu** (2026-12-19, chantier `comptes-mere-ubu`) : premier défi passé par
-  toute la chaîne. La grille est la même que dans les séries de questions, mais en récréation elle
-  ne compte pas comme du travail. Campagne gardée sur l'appareil plutôt qu'en base (plus simple,
+  toute la chaîne. La grille est la même que dans les séries de questions ; depuis le 2026-12-23
+  elle compte aussi comme une réponse en récréation ([ADR 0060](../adr/0060-reponses-comptees-partout-acquis-sur-deux-jours.md)). Campagne gardée sur l'appareil plutôt qu'en base (plus simple,
   sans donnée de plus) ; classement du Compte du jour au nombre de réussites du mois, jamais au
   temps (pas de chronomètre déguisé). Les défis restent hors des jeux de classe et de la Descente :
   trop longs pour leur rythme.
@@ -540,7 +542,14 @@ _Vérifié le 2026-12-19._
      (`[1000, 0,5]` … `[50000, 8]`, plafond 8) ; rien sous `REWARD_2048_MIN_SCORE` (1000).
    - **Comptes de Mère Ubu** : `valeurDe` (`src/lib/games/comptes/comptes.ts`), fixe par
      partie : registres 1 à 3 → 1, 4 à 6 → 2, 7 à 9 → 4, 10 à 12 → 5, 13 à 15 et libre → 6,
-     Compte du jour → 4. Versée seulement si la grille, retirée de sa graine par le serveur, est
+     Compte du jour → 4. Chaque grille vérifiée, juste ou fausse, est d'abord enregistrée comme réponse
+     (`recordStudentAttempt`, lieu `recreation`) au modèle de même sorte et de même taille
+     (`src/lib/server/games/comptes-modele.ts`) : registres 1 à 3 → entiers, petite grille ; 4 à 9 et
+     Compte du jour → entiers, grande ; 10 à 12 → décimaux, grande ; 13 à 15 et libre → relatifs,
+     grande. Les modèles d'entiers n'ont pas de point du programme : révisions seulement. Un échec de
+     cet enregistrement se journalise sans toucher à la gidouille ; « Réessayer » la gidouille (`renvoi`)
+     ne recompte pas la réponse. Le Compte d'hier rendu après minuit (409) compte comme réponse, sans
+     gidouille. Versée seulement si la grille, retirée de sa graine par le serveur, est
      juste avec les cases envoyées. Route bornée à 20 grilles par minute et par élève
      (`rateLimit`). Limite connue : l'avancement de la campagne vit dans le navigateur, le
      serveur ne sait donc pas si l'élève a ouvert un registre ; la solution d'un registre se
