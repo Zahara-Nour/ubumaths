@@ -125,10 +125,12 @@ const MEDIATRICE_REGEX =
 	/^m[eé]diatrice\(\s*([A-Za-z][A-Za-z0-9_]*)\s*,\s*([A-Za-z][A-Za-z0-9_]*)\s*\)$/;
 
 /**
- * Une perpendiculaire ou une parallèle, quels que soient ses arguments
+ * Une perpendiculaire (hauteur comprise) ou une parallèle, quels que soient ses arguments
  * (`perpendiculaire(A, droite(O, A))`, que `throughLineOf` ne lit pas)
  */
-const THROUGH_CALL_REGEX = /^(?:perpendiculaire|parall[eè]le)\(/;
+const THROUGH_CALL_REGEX = /^(?:perpendiculaire|parall[eè]le|hauteur)\(/;
+/** De même pour une bissectrice (`bissectrice(A, O, milieu(O, B))`) */
+const BISSECTRICE_CALL_REGEX = /^bissectrice\(/;
 
 /** Les deux points d'une médiatrice ; null pour une autre expression */
 export function mediatriceOf(expression: string): [string, string] | null {
@@ -472,7 +474,16 @@ export function assertLines(
 		if (shapes.grid) continue;
 		const mediatrice = mediatriceOf(check.expression);
 		if (!mediatrice) {
-			if (proven) continue;
+			if (proven) {
+				if (
+					shapes.traits.some((t) => isStraight(t) && isOnLine(t.a, line) && isOnLine(t.b, line))
+				) {
+					throw new LineAuthorError(
+						`${label} : la droite attendue est déjà tracée dans la figure : rien à construire`
+					);
+				}
+				continue;
+			}
 			throw new LineAuthorError(
 				`${label} : sans quadrillage, seulement une médiatrice (mediatrice(A, B)), une bissectrice (bissectrice(A, O, B)), une perpendiculaire (perpendiculaire(A, d)) ou une parallèle (parallele(A, d)) ; sinon ajouter « grille: 1 »`
 			);
@@ -587,7 +598,8 @@ export function judgeLines(
 	const construction =
 		shapes && !shapes.grid
 			? constructionOf(objects, basePointsOf(points, shapes.segments), figureTraits, {
-					arcsOnSides: withBissectrice,
+					arcsOnSides:
+						withBissectrice || checks.some((c) => BISSECTRICE_CALL_REGEX.test(c.expression.trim())),
 					noSquare: shapes.epure !== undefined,
 					...(freeTargets.length > 0 && {
 						freeOpening: { isTarget: (p: Position) => freeTargets.some((t) => isOnLine(p, t)) }

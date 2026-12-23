@@ -547,7 +547,6 @@ describe('épure : expression imbriquée (lot 2)', () => {
 
 	it('compas ouvert au hasard (D4) : admis aussi quand la droite est imbriquée', () => {
 		const r = droite(O, T);
-		const open = (c: P, size: number) => cercle(c, { x: c.x + size * 0.6, y: c.y + size * 0.8 });
 		const arc = open(T, 1.3);
 		const [U, V] = cross(r, arc);
 		const [u, v] = [open(U, 2.1), open(V, 2.1)];
@@ -587,5 +586,63 @@ describe('épure : expression imbriquée (lot 2)', () => {
 	])('« %s » : l’objet intérieur n’est pas pris pour l’attendu', (verifier, kind) => {
 		const wrong = constructionExpected(epure({ ...TANGENTE, verifier }));
 		expect(kind === 'droite' ? wrong.lines!.size : wrong.positions.size).toBe(0);
+	});
+
+	// Revue : un arc ouvert au hasard, puis deux arcs égaux piqués sur ses croisements
+	const open = (c: P, size: number) => cercle(c, { x: c.x + size * 0.6, y: c.y + size * 0.8 });
+
+	it.each(['hauteur(A, B, C)', 'perpendiculaire(A, droite(B, C))'])(
+		'%s : compas ouvert au hasard admis',
+		(expression) => {
+			const [a, b, c] = [
+				{ x: 4, y: 7 },
+				{ x: 1, y: 2 },
+				{ x: 9, y: 3 }
+			];
+			const figure = epure({
+				verifier: `droite h = ${expression}`,
+				body: ['A = point(4, 7)', 'B = point(1, 2)', 'C = point(9, 3)', 's = droite(B, C)'],
+				tracer: ['x = cercle(A, passant=B)']
+			});
+			const base = droite(b, c);
+			const first = open(a, 5);
+			const [U, V] = cross(base, first);
+			const [u, v] = [open(U, 4), open(V, 4)];
+			const [p, q] = cross(u, v);
+			expect(judge(figure, [first, u, v, droite(p, q)]).status).toBe('correct');
+		}
+	);
+
+	it('bissectrice imbriquée : l’arc piqué au sommet, ouvert au hasard, est admis', () => {
+		const [o, a, b] = [
+			{ x: 1, y: 1 },
+			{ x: 6, y: 1 },
+			{ x: 4, y: 7 }
+		];
+		const figure = epure({
+			...BISSECTRICE,
+			verifier: 'droite d = bissectrice(A, O, milieu(O, B))'
+		});
+		const first = open(o, 3);
+		const U = cross(segment(o, a), first)[0];
+		const V = cross(segment(o, b), first)[0];
+		const [p, q] = cross(open(U, 2.5), open(V, 2.5));
+		const objects = [first, open(U, 2.5), open(V, 2.5), droite(p, q)];
+		expect(judge(figure, objects)).toEqual({ status: 'correct' });
+	});
+
+	it('un point de la figure hors de la fenêtre ne sert pas à la solution', () => {
+		const outside = source.replace('fenetre: 0 ; 10 ; 0 ; 8', 'fenetre: 4.5 ; 12 ; 0 ; 8');
+		expect(outside).not.toBe(source);
+		expect(() => assertEpure(outside)).toThrow(/hors de la fenêtre/);
+	});
+
+	it('droite attendue déjà tracée : rien à construire', () => {
+		const drawn = epure({
+			verifier: 'droite t = droite(O, A)',
+			body: [...CERCLE, 'u = droite(O, A)'],
+			tracer: ['r = droite(O, A)']
+		});
+		expect(() => assertEpure(drawn)).toThrow(/déjà tracée/);
 	});
 });

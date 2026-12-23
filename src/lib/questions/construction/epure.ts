@@ -61,9 +61,35 @@ export function startingPoints(
 	return new Map([...points].filter(([name]) => visible.has(name)));
 }
 
+/** Les points que l'élève touche pour tracer un trait de la solution */
+function supportsOf(o: DrawnObject): Position[] {
+	switch (o.kind) {
+		case 'droite':
+		case 'segment':
+		case 'demidroite':
+			return [
+				{ x: o.x1, y: o.y1 },
+				{ x: o.x2, y: o.y2 }
+			];
+		case 'cercle':
+			return [
+				{ x: o.cx, y: o.cy },
+				{ x: o.x, y: o.y }
+			];
+		case 'report':
+			return [
+				{ x: o.cx, y: o.cy },
+				{ x: o.ax, y: o.ay },
+				{ x: o.bx, y: o.by }
+			];
+		default:
+			return [];
+	}
+}
+
 /**
- * La solution de l'auteur se calcule-t-elle, et tous ses croisements sont-ils dans la
- * fenêtre (l'élève ne peut pas toucher un point hors de la figure) ? Qu'elle soit
+ * La solution de l'auteur se calcule-t-elle, et tous ses points (croisements et points de
+ * la figure) sont-ils dans la fenêtre (l'élève ne peut pas toucher un point hors de la figure) ? Qu'elle soit
  * juste se vérifie au juge (`assertConstructionChecks`).
  */
 export function assertEpure(epure: ResolvedEpure, window: FigureWindow | null): void {
@@ -73,6 +99,12 @@ export function assertEpure(epure: ResolvedEpure, window: FigureWindow | null): 
 	if (outside) {
 		throw new EpureAuthorError(
 			`tracer: ${outside.name} est hors de la fenêtre (l’élève ne peut pas s’en servir) : agrandir la fenêtre ou déplacer les points`
+		);
+	}
+	// Les points de la figure aussi : centres, points de passage, bouts des traits
+	if (epure.solution.some((o) => supportsOf(o).some((p) => !isInFrame(p, window)))) {
+		throw new EpureAuthorError(
+			'tracer: la solution se sert d’un point de la figure hors de la fenêtre : agrandir la fenêtre ou déplacer les points'
 		);
 	}
 }

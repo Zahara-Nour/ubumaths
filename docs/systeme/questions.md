@@ -1499,7 +1499,7 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    construit et ouvert au hasard construit ses croisements avec les traits droits construits
    (`freeOpening`, David, 2026-12-22), sauf sur la droite cherchée. La solution de l'auteur (`tracer:`) est calculée par `resolveEpure`
    (`positions-setup.ts`, `FigureShapes.epure`) ; `assertConstructionChecks` la fait juger à chaque
-   tirage, croisements dans la fenêtre compris (`assertEpure`), et la correction la dessine, écran et PDF
+   tirage, points et croisements dans la fenêtre compris (`assertEpure`), et la correction la dessine, écran et PDF
    (`CorrectionStep.epure`). Cette solution prouve que la construction se fait : `droite` et `point` y
    admettent toute expression, imbriquée comprise (`droite t = perpendiculaire(A, droite(O, A))`, `proven`
    de `assertLines` et `assertPoints`) ; sans `gestes:`, la liste des constructions sur papier uni reste
