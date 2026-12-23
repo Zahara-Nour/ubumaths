@@ -2,13 +2,20 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 de la PR 7 close (Q1 à Q5 tranchées) ; calcul du niveau mergé le 2026-12-22 (#4460), migration
-  `20261222171436` en prod, vérifiée le 2026-12-23.
-- **Prochaine action** : lot 7a, les 98 exercices de Terminale (Bac et Concours général compris), § « PR 7 »,
-  réponses de David. Commun à spé et complémentaires : `docs/systeme/programmes/correspondance-tspe-tcomp.md`.
-- **En attente de David** : `deploy:prod`, à sa demande explicite (filtre « Pas encore donné », bilan de séance par niveau).
-- **Pièges** : `categories.ts` et `themes.ts` sans import. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Zod de réponse : déclarer toute clé neuve. Corps de commit : lignes ≤ 100 caractères.
-- **Worktree** : aucun (celui de #4460 retiré au merge).
+_Mis à jour le 2026-12-23, après #4460 (dernière PR mergée)._
+
+- **État** : lot 7a (98 exercices de Terminale) codé, 10 tests verts, revues `code-reviewer` et `security-auditor` sans
+  bloquant (`db:migrate` permis). PR ouverte, **ni mergée ni en prod**. Détail : § « Réalisé (2026-12-23) ».
+- **Prochaine action** : (1) `pnpm check:migrations --pr <n>`, puis `pnpm pr:merger <n>` en tâche de fond ; (2) relire en
+  prod qu'aucune autre migration n'attend, `pnpm db:migrate`, puis compter **98** exercices avec points ET thèmes ;
+  (3) corriger les trois annales `bac-4brapqpg`, `bac-kjd4ypz6`, `bac-bqsrzwav` (« oui fais les correctifs »,
+  David, 2026-12-23), liste § « Écarts des annales » ; (4) lot 7b, 2nde et 3e (93), même migration, autres valeurs.
+- **En attente de David** : `deploy:prod`, à sa demande explicite. Hésitations du lot 7a dites le 2026-12-23, sans réponse
+  (elles ne bloquent pas).
+- **Pièges** : le contenu d'un exercice vit dans `exercise_versions.variations` (`statement_md`, `solution_md`). `extern/` :
+  chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine.
+  Corps de commit : lignes ≤ 100 caractères.
+- **Worktree** : `ubumaths-wt-annales-bac`, branche `feat/annales-bac-terminale`.
 
 ## But
 
@@ -803,7 +810,7 @@ Comportements déjà validés : § « Comportements attendus ». Points restés 
   `continuite-deedz3qt` et `-ykfbuh8p` (lecture, hypothèse du TVI), donnés aussi aux complémentaires.
 - `continuite-fghns62g` contient du Python sans le tag `python` (tags hors de Q1) : non touché.
 
-**Écarts des annales (Q3 : signalés, rien n'est modifié)**. Énoncés comparés à la transcription de `extern/banque-bac/`,
+**Écarts des annales (Q3 : signalés ; David valide les correctifs des trois premières le 2026-12-23, à faire)**. Énoncés comparés à la transcription de `extern/banque-bac/`,
 pas au PDF officiel ; nombres recalculés.
 
 - `bac-4brapqpg` (Asie 2025 ex. 3) : **programme faux dans l'énoncé**, `(40*0.8**n)` au lieu de `(40*0.8**n)/n` :

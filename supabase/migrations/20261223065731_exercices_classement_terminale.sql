@@ -17,13 +17,15 @@
 --   `topic` et `grades` inchangés.
 --
 -- Les exercices n'existent qu'en production (une copie partielle en base locale) : un `slug` absent
--- est ignoré. Gardes : un exercice qui a déjà un point ou un thème, un titre d'annale retouché
--- depuis le relevé, un code, un thème ou un sujet introuvable arrêtent tout.
+-- est ignoré. Gardes : un exercice qui a déjà un point ou un thème, un titre ou une source d'annale
+-- retouchés depuis le relevé, un code, un thème ou un sujet introuvable arrêtent tout.
 --
 -- Prouvée par tests/integration/exercices-classement-terminale.test.ts.
 --
 -- Rollback (tout le bloc d'un seul envoi, entre `begin;` et `commit;`) : retire TOUS les points et
--- thèmes de ces exercices, y compris ceux ajoutés depuis à la main.
+-- thèmes de ces exercices et les nœuds absents du relevé, y compris ceux ajoutés depuis à la main.
+-- Tardif : comparer d'abord les nœuds actuels à la liste (un nœud renommé n'y serait plus reconnu).
+-- Après `db:migrate` : compter 98 exercices avec points ET thèmes (un `slug` absent passe en silence).
 -- ROLLBACK:BEGIN
 -- create temp table _rb_slugs as select unnest(array[
 -- 	'loi-binomiale-22t3gx3b', 'loi-binomiale-2d4w6wun', 'loi-binomiale-2gbw7s2y', 'loi-binomiale-2m8w7eqm', 'loi-binomiale-35pd8d3x',
@@ -269,18 +271,18 @@ insert into _cl_exercices (slug, points, themes) values
 	('concours-general-accqmnrt', '{TSPE-384,TSPE-385,TSPE-386,TSPE-432,TSPE-578}', '{suites,recurrence,limites-suites}');
 
 create temp table _cl_annales (
-	slug text primary key, titre text not null, titre_avant text not null, source_libre text,
+	slug text primary key, titre text not null, titre_avant text not null, source_avant text not null, source_libre text,
 	annee smallint, mois smallint, centre text, jour smallint, numero smallint
 );
-insert into _cl_annales (slug, titre, titre_avant, source_libre, annee, mois, centre, jour, numero) values
-	('bac-ry32qua5', 'Deux suites pour approcher √2', 'BAC Mars 2021 sujet2 Ex 2', null, 2021, 3, null, 2, 2),
-	('bac-kjd4ypz6', 'Une espèce menacée sur une île', 'BAC Mai 2021 Amérique du Nord Ex 2', null, 2021, 5, 'Amérique du Nord', null, 2),
-	('bac-2vufdae2', 'Une exponentielle sur x − 1', 'BAC Juin 2024 Centres étrangers J2 Ex 2', null, 2024, 6, 'Centres étrangers', 2, 2),
-	('bac-4brapqpg', 'Une dose de médicament toutes les heures', 'BAC Juin 2025 Asie J1 Ex 3', null, 2025, 6, 'Asie', 1, 3),
-	('fonctions-bepaa898', 'Une exponentielle de racine carrée', 'BAC Juin 2025 Asie J1 Ex 4', null, 2025, 6, 'Asie', 1, 4),
-	('bac-bqsrzwav', 'Une courbe et ses deux tangentes', 'BAC Juin 2025 Métropole J1 Ex 2', null, 2025, 6, 'Métropole', 1, 2),
-	('bac-sgwsgy5r', 'Services au volley-ball', 'BAC Juin 2024 suede J1 Ex 2 (modifié)', 'Bac 2024 Suède juin J1 · exercice 2 (modifié)', null, null, null, null, null),
-	('concours-general-accqmnrt', 'Une suite avec racine carrée', 'Concours général 2024 Problème 1', 'Concours général 2024 · problème 1', null, null, null, null, null);
+insert into _cl_annales (slug, titre, titre_avant, source_avant, source_libre, annee, mois, centre, jour, numero) values
+	('bac-ry32qua5', 'Deux suites pour approcher √2', 'BAC Mars 2021 sujet2 Ex 2', 'BAC Mars 2021 sujet2', null, 2021, 3, null, 2, 2),
+	('bac-kjd4ypz6', 'Une espèce menacée sur une île', 'BAC Mai 2021 Amérique du Nord Ex 2', 'BAC Mai 2021 Amérique du Nord', null, 2021, 5, 'Amérique du Nord', null, 2),
+	('bac-2vufdae2', 'Une exponentielle sur x − 1', 'BAC Juin 2024 Centres étrangers J2 Ex 2', 'BAC Juin 2024 Centres étrangers J2', null, 2024, 6, 'Centres étrangers', 2, 2),
+	('bac-4brapqpg', 'Une dose de médicament toutes les heures', 'BAC Juin 2025 Asie J1 Ex 3', 'BAC Juin 2025 Asie J1', null, 2025, 6, 'Asie', 1, 3),
+	('fonctions-bepaa898', 'Une exponentielle de racine carrée', 'BAC Juin 2025 Asie J1 Ex 4', 'BAC Juin 2025 Asie J1', null, 2025, 6, 'Asie', 1, 4),
+	('bac-bqsrzwav', 'Une courbe et ses deux tangentes', 'BAC Juin 2025 Métropole J1 Ex 2', 'BAC Juin 2025 Métropole J1', null, 2025, 6, 'Métropole', 1, 2),
+	('bac-sgwsgy5r', 'Services au volley-ball', 'BAC Juin 2024 suede J1 Ex 2 (modifié)', 'BAC Juin 2024 suede J1', 'Bac 2024 Suède juin J1 · exercice 2 (modifié)', null, null, null, null, null),
+	('concours-general-accqmnrt', 'Une suite avec racine carrée', 'Concours général 2024 Problème 1', 'Concours général 2024', 'Concours général 2024 · problème 1', null, null, null, null, null);
 
 -- ---- 1. Gardes -------------------------------------------------------------
 do $garde$
@@ -312,7 +314,8 @@ begin
 
 	select string_agg(e.slug, ', ') into v_liste
 	  from _cl_annales a join public.exercises e on e.slug = a.slug
-	 where e.title is distinct from a.titre_avant or e.exam_paper_id is not null;
+	 where e.title is distinct from a.titre_avant or e.source is distinct from a.source_avant
+	    or e.exam_paper_id is not null;
 	if v_liste is not null then
 		raise exception 'annales retouchees depuis le releve : %', v_liste;
 	end if;

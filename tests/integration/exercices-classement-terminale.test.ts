@@ -157,6 +157,38 @@ describe('classement des exercices de Terminale (migration de données)', () => 
 		});
 	});
 
+	it('donne aux annales leur titre et leur numéro dans le sujet', async () => {
+		await pg.query(sql);
+		const annales = (await lireEtat())
+			.filter((e) => e.slug in ANNALES)
+			.map((e) => [e.slug, e.title, e.exam_exercise_number]);
+		expect(annales).toEqual([
+			['bac-2vufdae2', 'Une exponentielle sur x − 1', 2],
+			['bac-4brapqpg', 'Une dose de médicament toutes les heures', 3],
+			['bac-bqsrzwav', 'Une courbe et ses deux tangentes', 2],
+			['bac-kjd4ypz6', 'Une espèce menacée sur une île', 2],
+			['bac-ry32qua5', 'Deux suites pour approcher √2', 2],
+			['bac-sgwsgy5r', 'Services au volley-ball', null],
+			['concours-general-accqmnrt', 'Une suite avec racine carrée', null],
+			['fonctions-bepaa898', 'Une exponentielle de racine carrée', 4]
+		]);
+	});
+
+	it('ajoute la sous-notion d’un point à côté de la notion déjà posée', async () => {
+		await pg.query(sql);
+		const suite = (await lireEtat()).find((e) => e.slug === 'continuite-548ce358');
+		expect(suite?.noeuds).toEqual([
+			'Fonctions › Continuité',
+			'Suites › Suites récurrentes › point fixe'
+		]);
+		const epidemie = (await lireEtat()).find((e) => e.slug === 'convexite-au3yq8cb');
+		expect(epidemie?.noeuds).toEqual([
+			'Fonctions › Convexité',
+			"Fonctions › Convexité › point d'inflexion",
+			'Fonctions › Dérivation › nombre dérivé'
+		]);
+	});
+
 	it('pose le format « Vrai ou faux » sur deux exercices seulement', async () => {
 		await pg.query(sql);
 		const vraiFaux = (await lireEtat()).filter((e) => e.format === 'true_false');
@@ -173,6 +205,11 @@ describe('classement des exercices de Terminale (migration de données)', () => 
 	it('refuse de repasser sur un exercice déjà classé', async () => {
 		await pg.query(sql);
 		await expect(pg.query(sql)).rejects.toThrow(/deja classes/);
+	});
+
+	it('refuse une annale dont la source a été retouchée', async () => {
+		await pg.query(`update public.exercises set source = 'Autre' where slug = 'bac-ry32qua5'`);
+		await expect(pg.query(sql)).rejects.toThrow(/annales retouchees/);
 	});
 
 	it('refuse une annale dont le titre a été retouché', async () => {
