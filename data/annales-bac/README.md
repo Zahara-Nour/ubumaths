@@ -90,3 +90,9 @@ Un exercice = trois fichiers dans `data/annales-bac/<année>/`, de même base `<
 - `tags` : `python` s'il y a un programme à lire ou à écrire, `tableur` s'il y a une feuille de calcul.
 - `official` : code du sujet officiel comparé, ou `null` si aucun PDF officiel n'a été trouvé.
 - `notes` : écart au texte officiel, hésitation de classement, figure impossible.
+
+## Import
+
+`pnpm annales <année>` : simulation (rien d'écrit) ; `--publier` : écrit en prod, David seul ; `--locale` : base locale.
+Une annale déjà en base est sautée, **jamais mise à jour** : après l'import, une correction se fait dans l'éditeur (ou par
+migration de données), et dans ces fichiers pour garder la trace.

@@ -4,11 +4,12 @@
 
 _Mis à jour le 2026-12-23, PR 8 (import 2025) commencée._
 
-- **État** : 486 exercices classés, lot 7d en prod. **PR 8 en cours sur sa branche** : rédaction des 73 annales de 2025
-  (énoncé, correction, classement `.json`), une base de fichiers par exercice dans `data/annales-bac/2025/`. Rien en base.
-- **En attente de David** : rien. Modèle validé le 2026-12-23 : plus de relecture une par une.
-- **Prochaine action** : finir les sujets sans fichier (guide : `data/annales-bac/README.md` ; un rédacteur par paire de sujets,
-  relu avant commit), puis l'import, les revues, la suppression de la page d'aperçu et la PR. § « PR 8 ».
+- **État** : 486 exercices classés, lot 7d en prod. **PR 8 : les 73 annales de 2025 sont rédigées, relues et prêtes à importer**
+  (`data/annales-bac/2025/`, commande `pnpm annales`). Pas encore en prod.
+- **En attente de David** : lancer l'import dans le dépôt principal, à jour : `! pnpm annales 2025 --publier` (73 exercices
+  privés, 17 sujets d'examen créés). Relançable. Puis `deploy:prod` pour les hachures de l'annale AN J2 ex. 4.
+- **Prochaine action** : après l'import, vérifier en prod (73 annales, points, thèmes, niveau), puis rédiger 2021–2024 et 2026
+  sur le même modèle (guide : `data/annales-bac/README.md`).
 - **Avec correction** : l'ADR 0058 (point 10) amende la décision E. « Sans correction », écrit ici avant, était une erreur.
 - **Non bloquant** : hésitations de classement des lots 7c et 7d ; `deploy:prod`, à la demande de David.
 - **Pièges** : contenu dans `exercise_versions.variations`. `extern/` : `/Users/david/Coding/js/ubumaths/extern/banque-bac/`.
@@ -986,8 +987,7 @@ où elle reste cachée, par la page **et** par l'API (policies vérifiées en pr
 
 Aucun point de Tle complémentaires : ni Bienaymé-Tchebychev ni la récurrence n'y sont au programme.
 
-**Relus et acceptés (2026-12-23)** : Amérique du Nord mai J1, J2 et J2 secours, Asie juin J1 et J2, Métropole juin J1 et J2,
-Centres étrangers juin J1 et J2.
+**Relus et acceptés (2026-12-23)** : les 19 sujets, 73 annales.
 
 **Classement** : il vit désormais dans le `.json` de chaque annale (le tableau ci-dessus n'est plus tenu).
 
@@ -998,4 +998,13 @@ David peut les y télécharger à la main ; non bloquant.
 **Outil complété au passage** : bloc `courbe`, aire entre deux courbes et hachures (`aire: f ; g ; a ; b hachures`), nom de
 courbe à l'écart des axes, des autres courbes et de son propre trait.
 
-**À inscrire au registre des écarts** : `\widehat{ABC}` au chapeau décalé (WebKit) ; `check:ubumark` muet sur un `probtree` invalide.
+**Inscrits au registre** : V362 (`\widehat{ABC}` au chapeau décalé), L248 (`check:ubumark` muet sur un `probtree` invalide).
+
+**Écarts à connaître** : Centres étrangers J2 ex. 2 suit notre source (le seul PDF trouvé est la version adaptée en gros
+caractères) ; Amérique du Nord J2 secours ex. 2, « orthonormé » ajouté ; Métropole septembre J2 ex. 2, affirmation 5 : hypothèse
+impossible du sujet, signalée à l'élève ; Amérique du Sud J2 ex. 1, « Décrire l'évènement S » gardé tel quel. Le détail est dans
+les `notes` des `.json`.
+
+**Import** (`scripts/annales/`) : essayé sur la base locale (73 créées, relance = 0), simulé sur la prod (73 à créer). PDF :
+19 fiches et 19 corrigés compilés par le compilateur de la prod. Revue `code-reviewer` : aucun bloquant ; une annale laissée
+sans classement par une coupure est maintenant signalée à la relance.
