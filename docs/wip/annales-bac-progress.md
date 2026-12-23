@@ -2,20 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, après #4501 (dernière PR mergée)._
+_Mis à jour le 2026-12-23, PR 8 (import 2025) commencée._
 
-- **État** : les 486 exercices existants sont classés, et **le lot 7d est en prod** (migration `20261223111003`, contenu
-  comparé aux fichiers) : 41 corrections, 26 titres, 29 catégories, 10 tags `python`. Seul `maxh722u` (« debug ») reste
-  sans correction.
-- **Prochaine action** : l'import des annales (PR 8), 2025 d'abord (76 exercices), sans correction, en brouillon : relire
-  les décisions B, D, E, F ci-dessous et le découpage, puis ouvrir un worktree neuf.
-- **Énoncés corrigés** : les 9 défauts relevés sont corrigés en prod (#4501, migration `20261223171824`).
-- **En attente de David**, non bloquant : les hésitations de classement des lots 7c et 7d ; `deploy:prod`, à sa demande.
-- **Pièges** : le contenu d'un exercice vit dans `exercise_versions.variations` (`statement_md`, `solution_md`, et
-  `translations.en`). `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la
-  plateforme d'origine. Corps de commit : lignes ≤ 100 caractères. `db:migrate` refusé (« inserted before ») :
-  `pnpm db:migrate --dry-run --include-all`, puis sans `--dry-run` si la liste ne contient que du mergé.
-- **Worktree** : aucun (retiré après #4501).
+- **État** : 486 exercices classés, lot 7d en prod. **PR 8 ouverte sur sa branche** : les deux premières annales (Amérique
+  du Nord mai J1, ex. 1 et 2) sont rédigées, énoncé et correction, dans `data/annales-bac/2025/`. Rien en base.
+- **En attente de David** : son avis sur ces deux annales (rédaction de la correction, présentation). Ensuite, plus de relecture.
+- **Prochaine action** : après son avis, rédiger les 71 autres (73 à importer : Asie juin J1 ex. 3 et 4 et Métropole juin J1
+  ex. 2 sont déjà en base), puis l'import. Détail : § « PR 8 ».
+- **Avec correction** : l'ADR 0058 (point 10) amende la décision E. « Sans correction », écrit ici avant, était une erreur.
+- **Non bloquant** : hésitations de classement des lots 7c et 7d ; `deploy:prod`, à la demande de David.
+- **Pièges** : contenu dans `exercise_versions.variations`. `extern/` : `/Users/david/Coding/js/ubumaths/extern/banque-bac/`.
+  Ne jamais nommer la plateforme d'origine. Corps de commit ≤ 100 caractères. `data/` est ignoré : `git add -f`.
+- **Worktree** : `ubumaths-wt-annales-bac-import-2025`, branche `feat/annales-bac-import-2025`, port 5176 (`pnpm lien` ouvert).
 
 ## But
 
@@ -968,3 +966,22 @@ où elle reste cachée, par la page **et** par l'API (policies vérifiées en pr
 - **Décidé** : cacher la correction aux élèves pour les exercices donnés **par une fiche** ; la base ne la donne plus, le
   serveur l'envoie une fois libérée. Exercice public ou donné seul : inchangé (sa page montre déjà la solution).
 - **Exception connue** : 11 exercices publics sont aussi dans des fiches, leur correction reste lisible par tous.
+
+## PR 8 — import des annales 2025
+
+- **Sources** : `data/annales-bac/2025/<année>-<mois>-<centre>-j<jour>-ex<n>.md` (énoncé) et `.sol.md` (correction).
+- **Énoncé vérifié contre le sujet officiel** : Eduscol publie les PDF, à chercher par leur code (`25-MATJ1AN1` = Amérique du
+  Nord J1 ; `G11` = Centres étrangers, `JA1` = Asie, `NC1` = Calédonie, `AS1` = Amérique du Sud, `ME1` = Métropole juin,
+  `ME3` = septembre). Les PDF des sites de révision sont la transcription APMEP : ils ne prouvent rien.
+- **Aperçu** : page temporaire `/apercu-annales/<fichier>` (non commitée, à supprimer avant la PR ; `?fin=<texte>` montre la
+  correction à partir de ce texte, car `pnpm voir` ne dessine pas les formules du bas d'une page longue).
+- **Largeur iPhone** : couper une chaîne de trois fractions ; dans un `array`, deux lignes de fractions se touchent (`\\[8pt]`
+  sans effet), préférer deux formules séparées.
+- **Écart voulu au texte officiel** : ex. 1, B.2, « égale aux nombres de connexions » → « égale au nombre ».
+
+| Annale          | Titre                            | Catégorie   | Thèmes                                                                               | Points                                      | Tag      |
+| --------------- | -------------------------------- | ----------- | ------------------------------------------------------------------------------------ | ------------------------------------------- | -------- |
+| AN mai J1 ex. 1 | Connexions stables à un réseau   | Application | Probabilités conditionnelles, Loi binomiale, Concentration et loi des grands nombres | TSPE-506, 616, 617, 618, 619, 509, 526, 530 |          |
+| AN mai J1 ex. 2 | Une suite et sa suite auxiliaire | Application | Suites, Récurrence, Limites de suites                                                | TSPE-386, 392, 577, 578, 1SPE-377           | `python` |
+
+Aucun point de Tle complémentaires : ni Bienaymé-Tchebychev ni la récurrence n'y sont au programme.
