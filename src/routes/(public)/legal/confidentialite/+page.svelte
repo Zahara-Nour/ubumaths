@@ -12,7 +12,7 @@
 	<article class="prose max-w-none prose-slate dark:prose-invert">
 		<h1>Politique de confidentialité</h1>
 
-		<p class="lead text-muted-foreground">Dernière mise à jour : 19 décembre 2026 | Version 1.7</p>
+		<p class="lead text-muted-foreground">Dernière mise à jour : 23 décembre 2026 | Version 1.8</p>
 
 		<hr />
 
@@ -187,7 +187,16 @@
 				la scolarité de leur enfant.
 			</p>
 
-			<h3>3.4 Données NON collectées</h3>
+			<h3>3.4 Signalements d'un problème</h3>
+			<p>
+				Quand vous signalez un problème avec « Un souci ? », nous recevons votre nom, la page, vos
+				derniers clics, votre navigateur, la taille de votre écran et, dans un exercice, la question
+				affichée et votre réponse en cours. Une image de la page est jointe, sauf dans la messagerie
+				et le chat ; elle vous est montrée avant l'envoi et vous pouvez la retirer. Les textes tapés
+				dans les champs y sont masqués. Seul l'administrateur du site lit ces signalements.
+			</p>
+
+			<h3>3.5 Données NON collectées</h3>
 			<p>
 				Conformément au principe de minimisation des données (Art. 5(1)(c) RGPD), nous ne collectons
 				<strong>pas</strong> :

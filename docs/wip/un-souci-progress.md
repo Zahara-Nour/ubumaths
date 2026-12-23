@@ -92,10 +92,20 @@ arrivaient au journal après le signalement et n'y étaient pas jointes ; une ad
 - Au registre : T58, T59, L246 (antérieurs). Filtre de `test:verifs` : `e2e/verifs/un-souci-`, car
   `un-souci` seul correspond au nom du worktree et lance toute la suite.
 
+### 2026-12-23 — partie 3
+
+- **Essai d'abord** (8 pages réelles, téléphone simulé) : `@zumer/snapdom` retenu, 0,1 à 0,35 s contre
+  jusqu'à 7 s pour les deux autres ; formules, champ de maths et clavier fidèles, Safari compris.
+- Image prise à l'ouverture, cochée d'avance, montrée en petit ; elle part après le signalement.
+- **Trouvé à l'écran, pas par les tests** : le masquage des champs couvrait aussi la réponse en maths
+  (MathLive rend son champ éditable) ; test ajouté avec un vrai `math-field`.
+- Sans image : messagerie, chat, tuteur, modération, notifications, échanges, liste des signalements.
+- Confidentialité : politique v1.8 § 3.4 (vouvoiement de la page), registre T7, AIPD.
+
 ### Confidentialité — phrase à publier
 
 > Quand tu signales un problème avec « Un souci ? », nous recevons ton nom, la page, tes derniers
 > clics, ton navigateur, la taille de ton écran et, dans un exercice, la question affichée et ta
 > réponse en cours. Seul l'administrateur du site les lit.
 
-À compléter avec l'image de la page (partie 3) ; nouvelle version de la politique, et AIPD à accorder.
+Publiée avec la partie 3, image comprise (politique v1.8, § 3.4).
