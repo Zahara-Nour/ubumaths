@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 445" width="660" height="445" font-family="Helvetica, Arial, sans-serif">
+<title>L'arbre des effectifs du test</title>
+<desc>Arbre : 100 000 habitants se partagent en 100 Conjurés (0,1 %) et 99 900 innocents (99,9 %). Parmi les Conjurés, le test en repère 99 et en manque 1. Parmi les innocents, il en accuse 999 à tort et en laisse 98 901 en paix. Les suspects sont 99 + 999 = 1 098, dont 99 coupables, soit environ 9 %.</desc>
+<rect x="0" y="0" width="660" height="445" rx="18" fill="#ffffff"/>
+<rect x="20.0" y="182.0" width="120" height="56" rx="10" fill="#ffffff" stroke="#3c4043" stroke-width="2"/>
+<text x="80.0" y="206.0" font-size="15" fill="#3c4043" text-anchor="middle" font-weight="bold">100 000</text>
+<text x="80.0" y="224.0" font-size="15" fill="#3c4043" text-anchor="middle" font-weight="normal">habitants</text>
+<line x1="140.0" y1="200.0" x2="270.0" y2="110.0" stroke="#9aa0a6" stroke-width="2"/>
+<text x="205.0" y="147.0" font-size="13" fill="#5f6368" text-anchor="middle" font-weight="normal">0,1 %</text>
+<line x1="140.0" y1="220.0" x2="270.0" y2="310.0" stroke="#9aa0a6" stroke-width="2"/>
+<text x="205.0" y="283.0" font-size="13" fill="#5f6368" text-anchor="middle" font-weight="normal">99,9 %</text>
+<rect x="270.0" y="82.0" width="120" height="56" rx="10" fill="#ffffff" stroke="#3c4043" stroke-width="2"/>
+<text x="330.0" y="106.0" font-size="15" fill="#3c4043" text-anchor="middle" font-weight="bold">100</text>
+<text x="330.0" y="124.0" font-size="15" fill="#3c4043" text-anchor="middle" font-weight="normal">Conjurés</text>
+<rect x="270.0" y="282.0" width="120" height="56" rx="10" fill="#ffffff" stroke="#3c4043" stroke-width="2"/>
+<text x="330.0" y="306.0" font-size="15" fill="#3c4043" text-anchor="middle" font-weight="bold">99 900</text>
+<text x="330.0" y="324.0" font-size="15" fill="#3c4043" text-anchor="middle" font-weight="normal">innocents</text>
+<line x1="390.0" y1="100.0" x2="500.0" y2="55.0" stroke="#9aa0a6" stroke-width="2"/>
+<text x="445.0" y="69.5" font-size="13" fill="#5f6368" text-anchor="middle" font-weight="normal">99 %</text>
+<line x1="390.0" y1="120.0" x2="500.0" y2="165.0" stroke="#9aa0a6" stroke-width="2"/>
+<text x="445.0" y="160.5" font-size="13" fill="#5f6368" text-anchor="middle" font-weight="normal">1 %</text>
+<line x1="390.0" y1="300.0" x2="500.0" y2="255.0" stroke="#9aa0a6" stroke-width="2"/>
+<text x="445.0" y="269.5" font-size="13" fill="#5f6368" text-anchor="middle" font-weight="normal">1 %</text>
+<line x1="390.0" y1="320.0" x2="500.0" y2="365.0" stroke="#9aa0a6" stroke-width="2"/>
+<text x="445.0" y="360.5" font-size="13" fill="#5f6368" text-anchor="middle" font-weight="normal">99 %</text>
+<rect x="505.0" y="30.0" width="130" height="50" rx="10" fill="#fce8e6" stroke="#d93025" stroke-width="2"/>
+<text x="570.0" y="51.0" font-size="15" fill="#d93025" text-anchor="middle" font-weight="bold">99</text>
+<text x="570.0" y="69.0" font-size="15" fill="#d93025" text-anchor="middle" font-weight="normal">repérés</text>
+<rect x="505.0" y="140.0" width="130" height="50" rx="10" fill="#ffffff" stroke="#3c4043" stroke-width="2"/>
+<text x="570.0" y="161.0" font-size="15" fill="#3c4043" text-anchor="middle" font-weight="normal">1</text>
+<text x="570.0" y="179.0" font-size="15" fill="#3c4043" text-anchor="middle" font-weight="normal">manqué</text>
+<rect x="505.0" y="230.0" width="130" height="50" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+<text x="570.0" y="251.0" font-size="15" fill="#1a73e8" text-anchor="middle" font-weight="bold">999</text>
+<text x="570.0" y="269.0" font-size="15" fill="#1a73e8" text-anchor="middle" font-weight="normal">accusés à tort</text>
+<rect x="505.0" y="340.0" width="130" height="50" rx="10" fill="#ffffff" stroke="#3c4043" stroke-width="2"/>
+<text x="570.0" y="361.0" font-size="15" fill="#3c4043" text-anchor="middle" font-weight="normal">98 901</text>
+<text x="570.0" y="379.0" font-size="15" fill="#3c4043" text-anchor="middle" font-weight="normal">laissés en paix</text>
+<text x="330.0" y="420.0" font-size="15" fill="#3c4043" text-anchor="middle" font-weight="bold">Suspects : 99 + 999 = 1 098, dont 99 coupables, soit environ 9 %.</text>
+</svg>
