@@ -2,18 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, PR 8 (#4518) en prod, import 2025 fait._
+_Mis à jour le 2026-12-24, annales 2024 en rédaction (PR 9)._
 
-- **État** : **les 76 annales du bac 2025 sont en prod**, dont 73 importées le 2026-12-24 par David (v0.174.0). Vérifié en base :
-  73 privées, avec énoncé, correction, points, thèmes et nœud principal ; 73 de Tle spé, dont 7 aussi de Tle complémentaires.
-- **En attente de David** : rien. S'il fournit un jour les PDF des 8 sujets introuvables (liste § « PR 8 »), comparer les énoncés.
-- **Prochaine action** : annales suivantes sur le même modèle (guide : `data/annales-bac/README.md` ; un rédacteur par paire de
-  sujets, relu avant commit ; import par `pnpm annales <année>`). Commencer par 2024, puis 2023, 2022, 2021 et 2026.
-- **Avec correction** : l'ADR 0058 (point 10) amende la décision E. « Sans correction », écrit ici avant, était une erreur.
-- **Non bloquant** : hésitations de classement des lots 7c et 7d ; `deploy:prod`, à la demande de David.
+- **État** : les 76 annales de 2025 sont en prod. **2024 en cours** : 75 exercices à écrire (18 sujets ; Centres étrangers J2 ex. 2 est
+  déjà en prod), un rédacteur par paire de sujets. L'import connaît maintenant `-devoile`, `sujet-zero` et le centre Suède.
+- **Prochaine action** : § « PR 9 » ; lancer les sujets sans fichier dans `data/annales-bac/2024/`, relire, commiter, PR, puis David
+  importe (`pnpm annales 2024 --publier`). Ensuite 2023, 2022, 2021 et 2026.
+- **En attente de David** : rien.
 - **Pièges** : contenu dans `exercise_versions.variations`. `extern/` : `/Users/david/Coding/js/ubumaths/extern/banque-bac/`.
   Ne jamais nommer la plateforme d'origine. Corps de commit ≤ 100 caractères. `data/` est ignoré : `git add -f`.
-- **Worktree** : aucun (retiré au merge de la PR 8).
+  Page `/apercu-annales/` non commitée : à supprimer avant la PR.
+- **Worktree** : `ubumaths-wt-annales-bac-2024`, branche `feat/annales-bac-2024`.
 
 ## But
 
@@ -1007,3 +1006,13 @@ les `notes` des `.json`.
 **Import** (`scripts/annales/`) : essayé sur la base locale (73 créées, relance = 0), simulé sur la prod (73 à créer). PDF :
 19 fiches et 19 corrigés compilés par le compilateur de la prod. Revue `code-reviewer` : aucun bloquant ; une annale laissée
 sans classement par une coupure est maintenant signalée à la relance.
+
+## PR 9 — annales 2024
+
+- **Périmètre** : 18 sujets, 76 exercices, moins Centres étrangers J2 ex. 2 (déjà en prod). Suède J1 ex. 2 : l'original est importé à
+  côté de la version modifiée (décision de la PR 7, Q3).
+- **PDF officiels trouvés** (11 sujets, codes `24-MATJ…`) : Amérique du Nord J1 `1AN1` et J2 `2AN1` ; Asie `1JA1`, `2JA1` ; Centres
+  étrangers `1G11`, `2G11` (versions agrandies) ; Métropole juin `1ME1`, `2ME2` ; Polynésie `1PO1`, `2PO1` ; Métropole septembre `1ME3`.
+- **Sans PDF officiel** : sujet zéro, Suède, Métropole dévoilés J1 et J2, Polynésie septembre, Amérique du Sud J1 et J2.
+- **Hors de nos sources** : Métropole septembre J2 (`24-MATJ2ME3`, PDF officiel trouvé, 4 exercices), à proposer à David.
+- **Sujet zéro** : `2024-01-sujet-zero-ex1` à `ex8`, un seul sujet sans centre ni jour.
