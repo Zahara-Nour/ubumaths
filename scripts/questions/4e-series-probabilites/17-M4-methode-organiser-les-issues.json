@@ -49,7 +49,7 @@
 			"hint": "Combien de résultats a chaque épreuve ?"
 		},
 		{
-			"statement": "Une urne contient $2$ boules rouges et $1$ boule verte. On tire une boule, on la remet, puis on en tire une autre.\n\nPour que toutes les cases du tableau aient la même probabilité, on…\n\n```choix\n- numérote les boules : R1, R2 et V\n- écrit seulement les couleurs : R et V\n- écrit seulement les tirages de deux couleurs différentes\n- écrit une seule fois « R et V » et « V et R »\n```",
+			"statement": "Une urne contient $2$ boules rouges et $1$ boule verte. On tire une boule, on la remet, puis on en tire une autre.\n\nPour que toutes les cases du tableau aient la même probabilité, on…\n\n```choix\n- numérote les boules : R1, R2 et V\n- écrit seulement les couleurs : R et V\n- écrit seulement les tirages de deux couleurs différentes\n- écrit une seule fois « R et V » et « V et R »\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -59,8 +59,8 @@
 			],
 			"correction": {
 				"steps": [
-					"Chaque **boule** a la même probabilité d'être tirée : on les $\\textcolor{{{color:primary}}}{\\text{numérote}}$, R1, R2 et V, et le tableau a $9$ cases de même probabilité.",
-					"Avec seulement R et V, la case « R » compterait autant que la case « V », alors qu'il y a deux boules rouges."
+					"Chaque **boule** a la même probabilité d'être tirée : on les $\\textcolor{{{color:primary}}}{\\text{numérote}}$ (R1, R2 et V), et le tableau a $9$ cases de même probabilité.",
+					"Avec seulement R et V, la case « R » compterait autant que la case « V », alors qu'il y a deux boules rouges."
 				]
 			},
 			"hint": "Une boule rouge et une boule verte : quelle couleur a le plus de chances de sortir ?"

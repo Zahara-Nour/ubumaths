@@ -15,7 +15,7 @@
 	"shared": {},
 	"variations": [
 		{
-			"statement": "Ce programme simule $1\\,000$ lancers d'un dé. Il doit compter les nombres **supérieurs ou égaux à $5$**.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [compteur v] à (0)\nrépéter (1000) fois\nmettre [résultat v] à (nombre aléatoire entre (1) et (6))\nsi <> alors\najouter (1) à [compteur v]\nfin\nfin\ndire (compteur)\n```\n\nLa condition à écrire après « si » est…\n\n```choix\n- résultat $> 4$\n- résultat $> 5$\n- résultat $= 5$\n- compteur $> 4$\n```",
+			"statement": "Ce programme simule $1\\,000$ lancers d'un dé. Il doit compter les nombres **supérieurs ou égaux à $5$**.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [compteur v] à (0)\nrépéter (1000) fois\nmettre [résultat v] à (nombre aléatoire entre (1) et (6))\nsi <> alors\najouter (1) à [compteur v]\nfin\nfin\ndire (compteur)\n```\n\nLa condition à écrire après « si » est…\n\n```choix\n- résultat $> 4$\n- résultat $> 5$\n- résultat $= 5$\n- compteur $> 4$\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -25,14 +25,14 @@
 			],
 			"correction": {
 				"steps": [
-					"Les nombres supérieurs ou égaux à $5$ sont $5$ et $6$ : ce sont les nombres entiers plus grands que $4$, donc « résultat $\\textcolor{{{color:primary}}}{> 4}$ ».",
-					"« résultat $> 5$ » oublie le $5$ ; « résultat $= 5$ » oublie le $6$ ; « compteur » est le nombre de réussites, pas le nombre tiré."
+					"Les nombres supérieurs ou égaux à $5$ sont $5$ et $6$ : ce sont les nombres entiers plus grands que $4$, donc « résultat $\\textcolor{{{color:primary}}}{> 4}$ ».",
+					"« résultat $> 5$ » oublie le $5$ ; « résultat $= 5$ » oublie le $6$ ; « compteur » est le nombre de réussites, pas le nombre tiré."
 				]
 			},
 			"hint": "Quelles faces du dé doivent faire monter le compteur ?"
 		},
 		{
-			"statement": "On veut simuler une roue équilibrée partagée en $8$ secteurs, numérotés de $1$ à $8$.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [résultat v] à (nombre aléatoire entre () et ())\ndire (résultat)\n```\n\nLes deux nombres à écrire dans le bloc « nombre aléatoire » sont…\n\n```choix\n- $1$ et $8$\n- $0$ et $8$\n- $1$ et $7$\n- $1$ et $6$\n```",
+			"statement": "On veut simuler une roue équilibrée partagée en $8$ secteurs, numérotés de $1$ à $8$.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [résultat v] à (nombre aléatoire entre () et ())\ndire (résultat)\n```\n\nLes deux nombres à écrire dans le bloc « nombre aléatoire » sont…\n\n```choix\n- $1$ et $8$\n- $0$ et $8$\n- $1$ et $7$\n- $1$ et $6$\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [

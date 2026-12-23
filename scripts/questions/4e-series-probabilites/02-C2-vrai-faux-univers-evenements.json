@@ -25,10 +25,10 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}. Par exemple, avec un dé, « obtenir un nombre pair » est l'ensemble $\\{2 ; 4 ; 6\\}$."
+					"{{solution:html}}. Par exemple, avec un dé, « obtenir un nombre pair » est l'ensemble $\\{2 ; 4 ; 6\\}$."
 				]
 			},
-			"hint": "Comment écrit-on « obtenir un nombre pair » avec un dé ?"
+			"hint": "Comment écrit-on « obtenir un nombre pair » avec un dé ?"
 		},
 		{
 			"statement": "On lance un dé à six faces et on note le nombre obtenu.\n\nL'univers de cette expérience est $\\{6\\}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
@@ -42,7 +42,7 @@
 			"correction": {
 				"steps": [
 					"{{solution:html}}. L'univers contient **toutes** les issues : $\\{1 ; 2 ; 3 ; 4 ; 5 ; 6\\}$.",
-					"$\\{6\\}$ est seulement l'évènement « obtenir $6$ »."
+					"$\\{6\\}$ est seulement l'évènement « obtenir $6$ »."
 				]
 			},
 			"hint": "L'univers contient tous les résultats possibles."
@@ -85,7 +85,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}. $\\{ {{r}} \\}$ est l'évènement « obtenir ${{r}}$ ». Un évènement peut n'avoir qu'une seule issue."
+					"{{solution:html}}. $\\{ {{r}} \\}$ est l'évènement « obtenir ${{r}}$ ». Un évènement peut n'avoir qu'une seule issue."
 				]
 			},
 			"hint": "Combien d'issues un évènement doit-il avoir ?"

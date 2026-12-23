@@ -15,7 +15,7 @@
 	"shared": {},
 	"variations": [
 		{
-			"statement": "On lance deux pièces équilibrées.\n\n« Deux Pile », « deux Face » et « un Pile et un Face » ont la même probabilité.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"statement": "On lance deux pièces équilibrées.\n\n« Deux Pile », « deux Face » et « un Pile et un Face » ont la même probabilité.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -26,7 +26,7 @@
 			"correction": {
 				"steps": [
 					"{{solution:html}}. Il y a quatre issues de même probabilité : PP, PF, FP, FF.",
-					"« Un Pile et un Face » s'obtient de deux façons, PF et FP : sa probabilité est $\\dfrac{1}{2}$, celle des deux autres $\\dfrac{1}{4}$."
+					"« Un Pile et un Face » s'obtient de deux façons, PF et FP : sa probabilité est $\\dfrac{1}{2}$, celle des deux autres $\\dfrac{1}{4}$."
 				]
 			},
 			"hint": "Écris les issues dans l'ordre : première pièce, puis deuxième pièce."

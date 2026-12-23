@@ -30,7 +30,7 @@
 						{
 							"label": "s compris",
 							"answer": "{{eval:100*s}}",
-							"message": "Tu as compté ${{s}}$ avec les autres : « inférieur à ${{s}}$ » ne contient pas ${{s}}$."
+							"message": "Tu as compté ${{s}}$ avec les autres : « inférieur à ${{s}}$ » ne contient pas ${{s}}$."
 						},
 						{
 							"label": "Nombres favorables",
@@ -54,7 +54,7 @@
 			"hint": "Parmi les nombres de $1$ à $10$, lesquels font monter le compteur ?"
 		},
 		{
-			"statement": "Voici un programme.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [compteur v] à (0)\nrépéter (1000) fois\nmettre [résultat v] à (nombre aléatoire entre (1) et (10))\nsi <(résultat) < ({{s}})> alors\najouter (1) à [compteur v]\nfin\nfin\ndire ((compteur) / (1000))\n```\n\nOn s'attend à ce qu'il affiche un nombre proche de $?$.",
+			"statement": "Voici un programme.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [compteur v] à (0)\nrépéter (1000) fois\nmettre [résultat v] à (nombre aléatoire entre (1) et (10))\nsi <(résultat) < ({{s}})> alors\najouter (1) à [compteur v]\nfin\nfin\ndire ((compteur) / (1000))\n```\n\nOn s'attend à ce qu'il affiche un nombre proche de $?$ (en écriture décimale).",
 			"variables": [
 				{
 					"name": "s",
@@ -64,12 +64,12 @@
 			"conditions": [],
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:(s-1)/10}}",
+					"expectedAnswer": "{{eval:(s-1)/10;d}}",
 					"expectedErrors": [
 						{
 							"label": "s compris",
 							"answer": "{{eval:s/10}}",
-							"message": "Tu as compté ${{s}}$ avec les autres : « inférieur à ${{s}}$ » ne contient pas ${{s}}$."
+							"message": "Tu as compté ${{s}}$ avec les autres : « inférieur à ${{s}}$ » ne contient pas ${{s}}$."
 						},
 						{
 							"label": "Compteur",
@@ -81,8 +81,7 @@
 							"answer": "{{eval:1-(s-1)/10}}",
 							"message": "C'est la fréquence des nombres qui ne sont **pas** inférieurs à ${{s}}$."
 						}
-					],
-					"acceptDecimal": true
+					]
 				}
 			],
 			"correction": {
@@ -115,7 +114,7 @@
 			"answers": ["400"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as compté $4$ avec les autres : « inférieur à $4$ » ne contient pas $4$."
+				"expectedErrorMessage": "Tu as compté $4$ avec les autres : « inférieur à $4$ » ne contient pas $4$."
 			}
 		},
 		{
@@ -162,7 +161,7 @@
 			"answers": ["0{,}5"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as compté $5$ avec les autres : « inférieur à $5$ » ne contient pas $5$."
+				"expectedErrorMessage": "Tu as compté $5$ avec les autres : « inférieur à $5$ » ne contient pas $5$."
 			}
 		},
 		{

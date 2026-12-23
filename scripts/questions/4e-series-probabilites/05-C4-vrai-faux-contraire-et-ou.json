@@ -29,7 +29,7 @@
 					"$\\{6\\}$, c'est $A \\cap B$ : les issues qui sont dans les deux."
 				]
 			},
-			"hint": "$\\cup$ se lit-il « et » ou « ou » ?"
+			"hint": "$\\cup$ se lit-il « et » ou « ou » ?"
 		},
 		{
 			"statement": "$A$ et $\\overline{A}$ n'ont aucune issue commune.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",

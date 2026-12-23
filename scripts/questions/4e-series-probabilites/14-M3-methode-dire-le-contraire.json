@@ -15,7 +15,7 @@
 	"shared": {},
 	"variations": [
 		{
-			"statement": "On tire au hasard un nombre entier entre $1$ et $20$.\n\nLe contraire de « obtenir un nombre supérieur ou égal à ${{k}}$ » est « obtenir un nombre…\n\n```choix\n- strictement inférieur à ${{k}}$ »\n- inférieur ou égal à ${{k}}$ »\n- égal à ${{k}}$ »\n- strictement supérieur à ${{k}}$ »\n```",
+			"statement": "On tire au hasard un nombre entier entre $1$ et $20$.\n\nLe contraire de « obtenir un nombre supérieur ou égal à ${{k}}$ » est…\n\n```choix\n- « obtenir un nombre strictement inférieur à ${{k}}$ »\n- « obtenir un nombre inférieur ou égal à ${{k}}$ »\n- « obtenir ${{k}}$ »\n- « obtenir un nombre strictement supérieur à ${{k}}$ »\n```",
 			"variables": [
 				{
 					"name": "k",
@@ -30,14 +30,14 @@
 			],
 			"correction": {
 				"steps": [
-					"« Supérieur ou égal à ${{k}}$ » contient ${{k}}$ : son contraire ne le contient pas. C'est « $\\textcolor{{{color:primary}}}{\\text{strictement inférieur}}$ à ${{k}}$ ».",
-					"Avec « inférieur ou égal », le nombre ${{k}}$ serait dans les deux évènements à la fois."
+					"« Supérieur ou égal à ${{k}}$ » contient ${{k}}$ : son contraire ne le contient pas. C'est « $\\textcolor{{{color:primary}}}{\\text{strictement inférieur}}$ à ${{k}}$ ».",
+					"Avec « inférieur ou égal », le nombre ${{k}}$ serait dans les deux évènements à la fois."
 				]
 			},
 			"hint": "Dans lequel des deux évènements se trouve le nombre ${{k}}$ ?"
 		},
 		{
-			"statement": "On tire trois boules dans une urne qui contient des boules rouges et des boules vertes.\n\nLe contraire de « les trois boules sont rouges » est…\n\n```choix\n- « l'une au moins n'est pas rouge »\n- « aucune n'est rouge »\n- « une seule est rouge »\n- « deux boules sont rouges »\n```",
+			"statement": "On tire trois boules dans une urne qui contient des boules rouges et des boules vertes.\n\nLe contraire de « les trois boules sont rouges » est…\n\n```choix\n- « l'une au moins n'est pas rouge »\n- « aucune n'est rouge »\n- « une seule est rouge »\n- « deux boules sont rouges »\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -47,8 +47,8 @@
 			],
 			"correction": {
 				"steps": [
-					"« Les trois boules sont rouges » est faux dès qu'il y a une boule verte : le contraire est « $\\textcolor{{{color:primary}}}{\\text{l'une au moins n'est pas rouge}}$ ».",
-					"« Aucune n'est rouge » oublie les tirages mélangés, comme deux rouges et une verte."
+					"« Les trois boules sont rouges » est faux dès qu'il y a une boule verte : le contraire est « $\\textcolor{{{color:primary}}}{\\text{l'une au moins n'est pas rouge}}$ ».",
+					"« Aucune n'est rouge » oublie les tirages mélangés, comme deux rouges et une verte."
 				]
 			},
 			"hint": "Que se passe-t-il avec deux boules rouges et une verte ?"
@@ -69,7 +69,7 @@
 			],
 			"correction": {
 				"steps": [
-					"« Ne pas tirer le ${{k}}$ » est le contraire de « tirer le ${{k}}$ » : on calcule $\\textcolor{{{color:primary}}}{1 - \\dfrac{1}{50}}$.",
+					"« Ne pas tirer le ${{k}}$ » est le contraire de « tirer le ${{k}}$ » : on calcule $\\textcolor{{{color:primary}}}{1 - \\dfrac{1}{50}}$.",
 					"Ajouter $49$ probabilités donne le même résultat, en bien plus long. $50$ est un nombre de jetons, pas une probabilité."
 				]
 			},

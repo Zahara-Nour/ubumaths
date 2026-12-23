@@ -32,7 +32,7 @@
 			],
 			"correction": {
 				"steps": [
-					"On note une couleur. Les issues sont « rouge » et « verte » : l'univers est $\\textcolor{{{color:primary}}}{\\{\\text{rouge} ; \\text{verte}\\}}$.",
+					"On note une couleur. Les issues sont « rouge » et « verte » : l'univers est $\\textcolor{{{color:primary}}}{\\{\\text{rouge} ; \\text{verte}\\}}$.",
 					"${{a}}$ et ${{b}}$ sont des nombres de boules, pas des issues. Une boule tirée n'est pas rouge et verte à la fois."
 				]
 			},
@@ -50,7 +50,7 @@
 			"correction": {
 				"steps": [
 					"On peut obtenir aucun Pile, un seul ou deux : l'univers est $\\textcolor{{{color:primary}}}{\\{0 ; 1 ; 2\\}}$.",
-					"$\\{1 ; 2\\}$ oublie le cas où les deux pièces donnent Face. On note un nombre, pas « Pile » ou « Face »."
+					"$\\{1 ; 2\\}$ oublie le cas où les deux pièces donnent Face. On note un nombre, pas « Pile » ou « Face »."
 				]
 			},
 			"hint": "Imagine que les deux pièces tombent sur Face : que note-t-on ?"

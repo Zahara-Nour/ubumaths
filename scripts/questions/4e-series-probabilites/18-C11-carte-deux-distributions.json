@@ -22,7 +22,7 @@
 				"steps": [
 					"Les **fréquences** viennent de l'expérience : on **observe**. Fréquence d'une issue = son effectif ÷ le nombre de répétitions.",
 					"Les **probabilités** viennent du raisonnement : on **calcule**, sans faire l'expérience.",
-					"On les compare avec deux diagrammes en barres **de même échelle**. Voici une roue de quatre couleurs :\n\n```barres\ntitre: Calculé : probabilités\naxes: Couleur ; Probabilité\naxe: 0 à 50, de 5 en 5\nRouge = 40 %\nBleu = 30 %\nVert = 20 %\nJaune = 10 %\n```\n\n```barres\ntitre: Observé : fréquences\naxes: Couleur ; Fréquence\naxe: 0 à 50, de 5 en 5\nRouge = 45 %\nBleu = 25 %\nVert = 20 %\nJaune = 10 %\n```",
+					"On les compare avec deux diagrammes en barres **de même échelle**. Voici une roue de quatre couleurs :\n\n```barres\ntitre: Calculé : probabilités\naxes: Couleur ; Probabilité (%)\naxe: 0 à 50, de 5 en 5\ntaille: petite\nRouge = 40 %\nBleu = 30 %\nVert = 20 %\nJaune = 10 %\n```\n\n```barres\ntitre: Observé : fréquences\naxes: Couleur ; Fréquence (%)\naxe: 0 à 50, de 5 en 5\ntaille: petite\nRouge = 45 %\nBleu = 25 %\nVert = 20 %\nJaune = 10 %\n```",
 					"Sur un grand nombre de répétitions, les deux diagrammes se ressemblent, sans être égaux."
 				]
 			},

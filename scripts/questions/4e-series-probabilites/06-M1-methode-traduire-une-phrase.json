@@ -15,7 +15,7 @@
 	"shared": {},
 	"variations": [
 		{
-			"statement": "$A$ et $B$ sont deux évènements d'une même expérience.\n\n« L'un au moins des deux évènements se réalise » s'écrit…\n\n```choix\n- $A \\cup B$\n- $A \\cap B$\n- $\\overline{A}$\n- $\\varnothing$\n```",
+			"statement": "$A$ et $B$ sont deux évènements d'une même expérience.\n\n« L'un au moins des deux évènements se réalise » s'écrit…\n\n```choix\n- $A \\cup B$\n- $A \\cap B$\n- $\\overline{A}$\n- $\\varnothing$\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -25,14 +25,14 @@
 			],
 			"correction": {
 				"steps": [
-					"« L'un au moins », c'est $A$ **ou** $B$ (peut-être les deux) : $\\textcolor{{{color:primary}}}{A \\cup B}$.",
+					"« L'un au moins », c'est $A$ **ou** $B$ (peut-être les deux) : $\\textcolor{{{color:primary}}}{A \\cup B}$.",
 					"$A \\cap B$ demande que les deux se réalisent ; $\\overline{A}$ ne parle que de $A$ ; $\\varnothing$ ne se réalise jamais."
 				]
 			},
-			"hint": "« L'un au moins » : est-ce « et » ou « ou » ?"
+			"hint": "« L'un au moins » : est-ce « et » ou « ou » ?"
 		},
 		{
-			"statement": "$A$ et $B$ sont deux évènements d'une même expérience.\n\n« Les deux évènements se réalisent » s'écrit…\n\n```choix\n- $A \\cap B$\n- $A \\cup B$\n- $\\overline{A}$\n- $\\varnothing$\n```",
+			"statement": "$A$ et $B$ sont deux évènements d'une même expérience.\n\n« Les deux évènements se réalisent » s'écrit…\n\n```choix\n- $A \\cap B$\n- $A \\cup B$\n- $\\overline{A}$\n- $\\varnothing$\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -42,14 +42,14 @@
 			],
 			"correction": {
 				"steps": [
-					"« Les deux », c'est $A$ **et** $B$ à la fois : $\\textcolor{{{color:primary}}}{A \\cap B}$.",
+					"« Les deux », c'est $A$ **et** $B$ à la fois : $\\textcolor{{{color:primary}}}{A \\cap B}$.",
 					"$A \\cup B$ se réalise aussi quand un seul des deux se réalise ; $\\overline{A}$ dit que $A$ ne se réalise pas ; $\\varnothing$ ne se réalise jamais."
 				]
 			},
-			"hint": "« Les deux » : est-ce « et » ou « ou » ?"
+			"hint": "« Les deux » : est-ce « et » ou « ou » ?"
 		},
 		{
-			"statement": "$A$ et $B$ sont deux évènements d'une même expérience.\n\n« $A$ ne se réalise pas » s'écrit…\n\n```choix\n- $\\overline{A}$\n- $A \\cup B$\n- $A \\cap B$\n- $\\varnothing$\n```",
+			"statement": "$A$ et $B$ sont deux évènements d'une même expérience.\n\n« $A$ ne se réalise pas » s'écrit…\n\n```choix\n- $\\overline{A}$\n- $A \\cup B$\n- $A \\cap B$\n- $\\varnothing$\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"« $A$ ne se réalise pas », c'est le contraire de $A$ : $\\textcolor{{{color:primary}}}{\\overline{A}}$.",
+					"« $A$ ne se réalise pas », c'est le contraire de $A$ : $\\textcolor{{{color:primary}}}{\\overline{A}}$.",
 					"$A \\cup B$ et $A \\cap B$ peuvent se réaliser avec $A$ ; $\\varnothing$ ne se réalise jamais, alors que $\\overline{A}$ le peut."
 				]
 			},

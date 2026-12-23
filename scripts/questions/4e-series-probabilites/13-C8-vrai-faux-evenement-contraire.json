@@ -31,7 +31,7 @@
 			"hint": "Que forment $A$ et $\\overline{A}$ réunis ?"
 		},
 		{
-			"statement": "On lance un dé à six faces.\n\nLe contraire de « obtenir $6$ » est « obtenir $1$ ».\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"statement": "On lance un dé à six faces.\n\nLe contraire de « obtenir $6$ » est « obtenir $1$ ».\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -41,14 +41,14 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}. Le contraire de « obtenir $6$ » est « **ne pas** obtenir $6$ » : $\\{1 ; 2 ; 3 ; 4 ; 5\\}$.",
-					"Si on obtient $3$, aucun des deux évènements « obtenir $6$ » et « obtenir $1$ » n'est réalisé."
+					"{{solution:html}}. Le contraire de « obtenir $6$ » est « **ne pas** obtenir $6$ » : $\\{1 ; 2 ; 3 ; 4 ; 5\\}$.",
+					"Si on obtient $3$, aucun des deux évènements « obtenir $6$ » et « obtenir $1$ » n'est réalisé."
 				]
 			},
 			"hint": "Si on obtient $3$, lequel des deux évènements est réalisé ?"
 		},
 		{
-			"statement": "On lance plusieurs fois une pièce.\n\nLe contraire de « obtenir au moins un Pile » est « n'obtenir aucun Pile ».\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"statement": "On lance plusieurs fois une pièce.\n\nLe contraire de « obtenir au moins un Pile » est « n'obtenir aucun Pile ».\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -58,10 +58,10 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}. « Au moins un Pile », c'est un Pile ou plus. Si ce n'est pas le cas, il n'y a **aucun** Pile."
+					"{{solution:html}}. « Au moins un Pile », c'est un Pile ou plus. Si ce n'est pas le cas, il n'y a **aucun** Pile."
 				]
 			},
-			"hint": "Quand « au moins un Pile » n'est-il pas réalisé ?"
+			"hint": "Quand « au moins un Pile » n'est-il pas réalisé ?"
 		},
 		{
 			"statement": "Si $P(A) = 0{,}{{d}}$, alors $P(\\overline{A}) = 0{,}{{d}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",

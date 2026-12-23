@@ -22,7 +22,7 @@
 				"steps": [
 					"On les écrit dans un **tableau** (ou un arbre) :\n\n| | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |\n|---|---|---|---|---|---|---|\n| **P** | P1 | P2 | P3 | P4 | P5 | P6 |\n| **F** | F1 | F2 | F3 | F4 | F5 | F6 |",
 					"Il y a $2 \\times 6 = 12$ issues : on **multiplie** les nombres d'issues des deux épreuves.",
-					"Elles ont toutes la même probabilité : on compte celles qui conviennent. « Pile et un nombre pair » : P2, P4, P6, donc $\\dfrac{3}{12} = \\dfrac{1}{4}$.",
+					"Elles ont toutes la même probabilité : on compte celles qui conviennent. « Pile et un nombre pair » : P2, P4, P6, donc $\\dfrac{3}{12} = \\dfrac{1}{4}$.",
 					"Chaque issue est un couple, **dans l'ordre** : avec deux pièces, Pile puis Face n'est pas Face puis Pile."
 				]
 			},

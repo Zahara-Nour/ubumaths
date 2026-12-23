@@ -2,14 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 : phase 0 du lot validée._
+_Mis à jour le 2026-12-23 : lot écrit et vu à l'écran, brouillons à créer en prod par David._
 
-- **État** : découpage, composition et phase 0 du lot validés par David (26 modèles neufs, 2 publiés à compléter ; écarts
-  M4, A2 et C4 acceptés)
-- **Prochaine action** : ouvrir le worktree `series-4e-probabilites`, lire les § 4, 5 et 9 de
-  `series-chapitre-pieges.md`, écrire les générateurs (modèles neufs, puis erreurs des publiés)
-- **En attente de David** : rien
-- **Pièges en cours** : le bloc `calcul` n'a pas de nombre aléatoire (outil n° 125) · **Worktree / branche** : aucun (journal sur `main`)
+- **État** : 26 modèles neufs et erreurs prévues des 2 publiés écrits, simulés (0 refus) et relus à l'écran en base
+  locale ; rien n'est encore en prod. Branche poussée, **pas de PR** : une seule PR pour le lot, les ids et le rangement
+- **Prochaine action** : après la commande de David, vérifier les 26 ids dans `scripts/questions/4e-series-probabilites/`,
+  puis `migration-rangement.ts --nom 4e_series_probabilites`, `migrations-rangement-tags`, PR, merge, `db:migrate`
+- **En attente de David** : créer les brouillons (tapés avec `!`) : `cd <worktree> && pnpm tsx scripts/create-questions.ts
+--dir scripts/questions/4e-series-probabilites --publier` ; puis, même dossier, `pnpm tsx
+scripts/update-published-questions.ts --lot probabilites-erreurs-4 --publier`
+- **Pièges en cours** : un diagramme dans une option de choix est coupé (A2 v2 : diagrammes dans l'énoncé)
+- **Worktree / branche** : `../ubumaths-wt-series-4e-probabilites`, `feat/series-4e-probabilites`
 
 ---
 
@@ -171,3 +174,7 @@ dit « on s'attend à un compteur proche de ? » (la valeur donnée par la proba
 - 2026-12-23 : découpage et composition validés par David (« je valide »), recommandations comprises.
 - 2026-12-23 : phase 0 du lot proposée (26 neufs, 2 publiés à compléter) ; titres et nœuds vérifiés en prod.
 - 2026-12-23 : phase 0 validée par David (« oui »), écarts M4, A2 et C4 compris.
+- 2026-12-23 : lot écrit (`questions/series-4e-probabilites.py`, `questions/series-4e-probabilites-erreurs.py`), 144
+  tirages contrôlés, simulation verte, toutes les variations vues à l'écran (énoncés, versos, corrections ; A2 et ALG1
+  sur téléphone). Repris après l'écran : A2 v2 (diagrammes A, B, C dans l'énoncé, place tirée), M3 v0 (options entre
+  guillemets entiers), ALG2 v1 (« en écriture décimale », comme Scratch l'affiche).

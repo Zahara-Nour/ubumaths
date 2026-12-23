@@ -22,7 +22,7 @@
 				"steps": [
 					"$\\overline{A}$ se réalise quand $A$ ne se réalise pas, et\n\n$$P(\\overline{A}) = 1 - P(A)$$",
 					"Avec un dé équilibré, la probabilité de **ne pas** obtenir $6$ est $1 - \\dfrac{1}{6} = \\dfrac{5}{6}$.",
-					"Le contraire de « **au moins un** » est « **aucun** » : le contraire d'« obtenir au moins un Pile » est « n'obtenir aucun Pile »."
+					"Le contraire de « **au moins un** » est « **aucun** » : le contraire d'« obtenir au moins un Pile » est « n'obtenir aucun Pile »."
 				]
 			},
 			"hint": "Combien font $P(A)$ et $P(\\overline{A})$ ensemble ?"

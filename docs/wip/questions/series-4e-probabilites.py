@@ -146,10 +146,10 @@ def scratch(lignes):
     return '\n\n```scratch\n' + '\n'.join(lignes) + '\n```'
 
 
-def barres(titre, valeurs, retrait='', axes='Couleur ; Fréquence'):
-    lignes = ['```barres', 'titre: ' + titre, 'axes: ' + axes, 'axe: 0 à 50, de 5 en 5']
+def barres(titre, valeurs, axes='Couleur ; Fréquence (%)'):
+    lignes = ['```barres', 'titre: ' + titre, 'axes: ' + axes, 'axe: 0 à 50, de 5 en 5', 'taille: petite']
     lignes += [f'{c} = {v} %' for c, v in zip(COULEURS, valeurs)] + ['```']
-    return ('\n' + retrait).join(lignes)
+    return '\n'.join(lignes)
 
 
 COULEURS = ['Rouge', 'Bleu', 'Vert', 'Jaune']
@@ -544,9 +544,10 @@ ajouter('13-C8-vrai-faux-evenement-contraire', modele(
 ajouter('14-M3-methode-dire-le-contraire', modele(
     "Méthode : dire le contraire et s'en servir", N_PS, '4-079',
     [choix("On tire au hasard un nombre entier entre $1$ et $20$.\n\nLe contraire de « obtenir un nombre supérieur ou égal"
-           " à ${{k}}$ » est « obtenir un nombre…",
-           "strictement inférieur à ${{k}}$ »",
-           ["inférieur ou égal à ${{k}}$ »", "égal à ${{k}}$ »", "strictement supérieur à ${{k}}$ »"],
+           " à ${{k}}$ » est…",
+           "« obtenir un nombre strictement inférieur à ${{k}}$ »",
+           ["« obtenir un nombre inférieur ou égal à ${{k}}$ »", "« obtenir ${{k}}$ »",
+            "« obtenir un nombre strictement supérieur à ${{k}}$ »"],
            [r"« Supérieur ou égal à ${{k}}$ » contient ${{k}}$ : son contraire ne le contient pas. C'est « $" + COUL
             + r"{\text{strictement inférieur}}$ à ${{k}}$ ».",
             "Avec « inférieur ou égal », le nombre ${{k}}$ serait dans les deux évènements à la fois."],
@@ -640,7 +641,7 @@ ajouter(M4, modele(
            ["écrit seulement les couleurs : R et V", "écrit seulement les tirages de deux couleurs différentes",
             "écrit une seule fois « R et V » et « V et R »"],
            ["Chaque **boule** a la même probabilité d'être tirée : on les $" + COUL
-            + r"{\text{numérote}}$, R1, R2 et V, et le tableau a $9$ cases de même probabilité.",
+            + r"{\text{numérote}}$ (R1, R2 et V), et le tableau a $9$ cases de même probabilité.",
             "Avec seulement R et V, la case « R » compterait autant que la case « V », alors qu'il y a deux boules"
             " rouges."],
            "Une boule rouge et une boule verte : quelle couleur a le plus de chances de sortir ?")],
@@ -662,7 +663,7 @@ ajouter('18-C11-carte-deux-distributions', modele(
               " nombre de répétitions.",
               "Les **probabilités** viennent du raisonnement : on **calcule**, sans faire l'expérience.",
               "On les compare avec deux diagrammes en barres **de même échelle**. Voici une roue de quatre couleurs :"
-              "\n\n" + barres('Calculé : probabilités', ROUE, axes='Couleur ; Probabilité')
+              "\n\n" + barres('Calculé : probabilités', ROUE, axes='Couleur ; Probabilité (%)')
               + "\n\n" + barres('Observé : fréquences', [45, 25, 20, 10]),
               "Sur un grand nombre de répétitions, les deux diagrammes se ressemblent, sans être égaux."],
              "Laquelle des deux change si on recommence l'expérience ?")],
@@ -737,13 +738,18 @@ bA, sA = case_num(A2, 1, T_LU, dict(t=3), lu(lambda t: abs(F_(t) - P_(t))), lamb
     ('Probabilité seule', lu(P_), "C'est la probabilité : compare-la à la fréquence observée.", P_),
     ('Somme', lu(lambda t: F_(t) + P_(t)),
      "Tu as ajouté les deux pourcentages : l'écart est leur **différence**.", lambda t: F_(t) + P_(t))])
-DEUX = lambda v, fs: ("\n\n" + barres('Calculé : probabilités', ROUE, axes='Couleur ; Probabilité') + "\n\n"
+DEUX = lambda v, fs: ("\n\n" + barres('Calculé : probabilités', ROUE, axes='Couleur ; Probabilité (%)') + "\n\n"
                       + barres('Observé : fréquences', [si(v, [str(f[c]) for f in fs]) for c in range(4)]))
-opt = lambda f: barres('Fréquences', f, retrait='  ')
-v2 = ("On fait tourner de nombreuses fois une roue de quatre couleurs. Voici les probabilités.\n\n"
-      + barres('Calculé : probabilités', ROUE, axes='Couleur ; Probabilité')
-      + "\n\nQuel diagramme des fréquences ressemble le plus à celui des probabilités ?\n\n````choix\n- "
-      + opt([45, 25, 20, 10]) + "\n- " + opt([25, 25, 25, 25]) + "\n- " + opt([10, 20, 30, 40]) + "\n````")
+# v2 : trois diagrammes dans l'énoncé (dans une option de choix, un diagramme est coupé) ; k = place du bon
+TROIS = [[45, 25, 20, 10], [25, 25, 25, 25], [10, 20, 30, 40]]
+PLACES = [[0, 1, 2], [2, 0, 1], [1, 2, 0]]  # PLACES[k][place] : le bon (0) est en place k
+assert all(pl[k] == 0 for k, pl in enumerate(PLACES))
+v2 = ("On fait tourner de nombreuses fois une roue de quatre couleurs. Voici les probabilités, puis trois diagrammes de"
+      " fréquences.\n\n" + barres('Calculé : probabilités', ROUE, axes='Couleur ; Probabilité (%)') + "\n\n"
+      + "\n\n".join(barres('Diagramme ' + 'ABC'[q], [si('k', [str(TROIS[pl[q]][c]) for pl in PLACES])
+                                                    for c in range(4)]) for q in range(3))
+      + "\n\nQuel diagramme des fréquences ressemble le plus à celui des probabilités ?\n\n```choix\nmelanger: non\n"
+      + ''.join(f'- Le diagramme {x}.\n' for x in 'ABC') + '```')
 ajouter(A2, modele(
     'Comparer deux diagrammes : observé et calculé', N_FR, '4-050',
     [variation("On a fait tourner $40$ fois une roue de quatre couleurs." + DEUX('k', ECARTS)
@@ -765,16 +771,17 @@ ajouter(A2, modele(
                 + " = " + COUL + "{ " + lu(lambda t: abs(F_(t) - P_(t))) + r" }$, soit $"
                 + lu(lambda t: abs(F_(t) - P_(t))) + r"~\%$."],
                "Lis la hauteur de la barre de cette couleur sur chaque diagramme.", [('t', f'0..{len(LU) - 1}')]),
-     variation(v2, [{'expectedAnswer': '0'}],
+     variation(v2, [{'expectedAnswer': '{{k}}'}],
                ["Dans les probabilités, les barres descendent du rouge ($40~\\%$) au jaune ($10~\\%$).",
-                r"Le diagramme où le rouge a $45~\%$, le bleu $25~\%$, le vert $20~\%$ et le jaune $10~\%$ en est le plus"
-                r" proche : l'écart ne dépasse pas $5~\%$.",
+                "C'est le diagramme $" + COUL + r"{\text{" + si('k', list('ABC')) + r"}}$ : le rouge a $45~\%$, le bleu $25~\%$, le vert $20~\%$ et le jaune $10~\%$ ;"
+                r" l'écart ne dépasse pas $5~\%$.",
                 "Quatre barres égales iraient avec une roue à secteurs égaux ; dans l'autre diagramme, l'ordre des"
                 " couleurs est renversé."],
-               "Repère d'abord la couleur la plus probable et la moins probable.")],
+               "Repère d'abord la couleur la plus probable et la moins probable.", [('k', '0..2')])],
     [s for k in range(4) for s in specs_choix(0, COULEURS[k], [c for c in COULEURS if c != COULEURS[k]], {'k': k},
                                               str(k))]
-    + sA + specs_choix(2, 'proche des probabilités', ['quatre barres égales', 'ordre renversé']),
+    + sA + [s for k in range(3) for s in specs_choix(2, 'le diagramme ' + 'ABC'[k],
+                                                     ['le diagramme ' + x for x in 'ABC' if x != 'ABC'[k]], {'k': k}, str(k))],
     "Comparer le diagramme des fréquences à celui des probabilités : plus grand écart, écart d'une couleur, diagramme le"
     " plus ressemblant", delay=45))
 
@@ -859,15 +866,14 @@ bC, sC = case_num(ALG2, 0, T_S, dict(s=4), '{{eval:100*(s-1)}}', lambda t: 100 *
     ('Contraire', '{{eval:1000-100*(s-1)}}',
      "Tu as compté les nombres qui ne sont **pas** inférieurs à ${{s}}$ : pour eux, le compteur ne bouge pas.",
      lambda t: 1000 - 100 * (t['s'] - 1))])
-bF, sF = case_num(ALG2, 1, T_S, dict(s=5), '{{eval:(s-1)/10}}', lambda t: Fr(t['s'] - 1, 10), [
+bF, sF = case_num(ALG2, 1, T_S, dict(s=5), '{{eval:(s-1)/10;d}}', lambda t: Fr(t['s'] - 1, 10), [
     ('s compris', '{{eval:s/10}}',
      "Tu as compté ${{s}}$ avec les autres : « inférieur à ${{s}}$ » ne contient pas ${{s}}$.", lambda t: Fr(t['s'], 10)),
     ('Compteur', '{{eval:100*(s-1)}}',
      "C'est la valeur du compteur : le programme le divise par $1\\,000$ avant de l'afficher.",
      lambda t: 100 * (t['s'] - 1)),
     ('Contraire', '{{eval:1-(s-1)/10}}',
-     "C'est la fréquence des nombres qui ne sont **pas** inférieurs à ${{s}}$.", lambda t: 1 - Fr(t['s'] - 1, 10))],
-    accept_decimal=True)
+     "C'est la fréquence des nombres qui ne sont **pas** inférieurs à ${{s}}$.", lambda t: 1 - Fr(t['s'] - 1, 10))])
 E1 = [r"Sur $10$ nombres de même probabilité, ${{eval:s-1}}$ sont inférieurs à ${{s}}$ (de $1$ à ${{eval:s-1}}$) : la"
       r" probabilité est $\dfrac{ {{eval:s-1}} }{10}$."]
 ajouter(ALG2, modele(
@@ -878,7 +884,7 @@ ajouter(ALG2, modele(
                      + "{ {{eval:100*(s-1)}} }$. Le hasard fait varier un peu ce nombre."],
                "Parmi les nombres de $1$ à $10$, lesquels font monter le compteur ?", [('s', '3|4|5|7|8')]),
      variation("Voici un programme." + compteur(('1', '10'), '(résultat) < ({{s}})', 'dire ((compteur) / (1000))')
-               + "\n\nOn s'attend à ce qu'il affiche un nombre proche de $?$.", [bF],
+               + "\n\nOn s'attend à ce qu'il affiche un nombre proche de $?$ (en écriture décimale).", [bF],
                E1 + [r"Le programme divise le compteur par le nombre de tirages : il affiche une **fréquence**, proche de"
                      r" cette probabilité, $" + COUL + r"{ {{eval:(s-1)/10;d}} }$."],
                "Le nombre affiché est-il un effectif ou une fréquence ?", [('s', '3|4|5|7|8')])],
@@ -937,7 +943,17 @@ def verifier():
     return soucis
 
 
+def insecables(x):
+    """Guillemets jamais seuls en bout de ligne."""
+    if isinstance(x, str):
+        return x.replace('« ', '«\u00a0').replace(' »', '\u00a0»')
+    if isinstance(x, list):
+        return [insecables(y) for y in x]
+    return {k: insecables(v) for k, v in x.items()} if isinstance(x, dict) else x
+
+
 def ecrire(dossier, nom, m):
+    m = {**m, **{c: insecables(m[c]) for c in ('variations', 'testSpecs')}}
     os.makedirs(dossier, exist_ok=True)
     chemin = os.path.join(dossier, nom + '.json')
     if os.path.exists(chemin):

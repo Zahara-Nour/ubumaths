@@ -21,7 +21,7 @@
 			"correction": {
 				"steps": [
 					"Une **issue** est un résultat possible. L'**univers** est l'ensemble de toutes les issues, écrit entre accolades : pour un dé à six faces, $\\{1 ; 2 ; 3 ; 4 ; 5 ; 6\\}$.",
-					"Un **évènement** est un ensemble d'issues : « obtenir un nombre pair », c'est $\\{2 ; 4 ; 6\\}$.",
+					"Un **évènement** est un ensemble d'issues : « obtenir un nombre pair », c'est $\\{2 ; 4 ; 6\\}$.",
 					"Un évènement est **réalisé** quand l'issue obtenue est dedans : si on obtient $4$, $\\{2 ; 4 ; 6\\}$ est réalisé ; si on obtient $5$, il ne l'est pas."
 				]
 			},

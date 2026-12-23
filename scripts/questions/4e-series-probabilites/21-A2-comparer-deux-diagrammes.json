@@ -13,7 +13,7 @@
 	"shared": {},
 	"variations": [
 		{
-			"statement": "On a fait tourner $40$ fois une roue de quatre couleurs.\n\n```barres\ntitre: Calculé : probabilités\naxes: Couleur ; Probabilité\naxe: 0 à 50, de 5 en 5\nRouge = 40 %\nBleu = 30 %\nVert = 20 %\nJaune = 10 %\n```\n\n```barres\ntitre: Observé : fréquences\naxes: Couleur ; Fréquence\naxe: 0 à 50, de 5 en 5\nRouge = {{if:k==0|25|{{if:k==1|45|{{if:k==2|35|35}}}}}} %\nBleu = {{if:k==0|35|{{if:k==1|15|{{if:k==2|25|25}}}}}} %\nVert = {{if:k==0|25|{{if:k==1|25|{{if:k==2|35|15}}}}}} %\nJaune = {{if:k==0|15|{{if:k==1|15|{{if:k==2|5|25}}}}}} %\n```\n\nPour quelle couleur l'écart entre la fréquence et la probabilité est-il le plus grand ?\n\n```choix\nmelanger: non\n- Rouge\n- Bleu\n- Vert\n- Jaune\n```",
+			"statement": "On a fait tourner $40$ fois une roue de quatre couleurs.\n\n```barres\ntitre: Calculé : probabilités\naxes: Couleur ; Probabilité (%)\naxe: 0 à 50, de 5 en 5\ntaille: petite\nRouge = 40 %\nBleu = 30 %\nVert = 20 %\nJaune = 10 %\n```\n\n```barres\ntitre: Observé : fréquences\naxes: Couleur ; Fréquence (%)\naxe: 0 à 50, de 5 en 5\ntaille: petite\nRouge = {{if:k==0|25|{{if:k==1|45|{{if:k==2|35|35}}}}}} %\nBleu = {{if:k==0|35|{{if:k==1|15|{{if:k==2|25|25}}}}}} %\nVert = {{if:k==0|25|{{if:k==1|25|{{if:k==2|35|15}}}}}} %\nJaune = {{if:k==0|15|{{if:k==1|15|{{if:k==2|5|25}}}}}} %\n```\n\nPour quelle couleur l'écart entre la fréquence et la probabilité est-il le plus grand ?\n\n```choix\nmelanger: non\n- Rouge\n- Bleu\n- Vert\n- Jaune\n```",
 			"variables": [
 				{
 					"name": "k",
@@ -36,7 +36,7 @@
 			"hint": "Compare les deux barres de la même couleur, une couleur après l'autre."
 		},
 		{
-			"statement": "On a fait tourner $40$ fois une roue de quatre couleurs.\n\n```barres\ntitre: Calculé : probabilités\naxes: Couleur ; Probabilité\naxe: 0 à 50, de 5 en 5\nRouge = 40 %\nBleu = 30 %\nVert = 20 %\nJaune = 10 %\n```\n\n```barres\ntitre: Observé : fréquences\naxes: Couleur ; Fréquence\naxe: 0 à 50, de 5 en 5\nRouge = {{if:t==0|50|{{if:t==1|50|{{if:t==2|50|{{if:t==3|25|{{if:t==4|35|35}}}}}}}}}} %\nBleu = {{if:t==0|20|{{if:t==1|20|{{if:t==2|20|{{if:t==3|35|{{if:t==4|25|45}}}}}}}}}} %\nVert = {{if:t==0|25|{{if:t==1|25|{{if:t==2|25|{{if:t==3|25|{{if:t==4|15|15}}}}}}}}}} %\nJaune = {{if:t==0|5|{{if:t==1|5|{{if:t==2|5|{{if:t==3|15|{{if:t==4|25|5}}}}}}}}}} %\n```\n\nPour le {{if:t==0|rouge|{{if:t==1|bleu|{{if:t==2|vert|{{if:t==3|rouge|{{if:t==4|jaune|bleu}}}}}}}}}}, l'écart entre la fréquence et la probabilité est de $?~\\%$.",
+			"statement": "On a fait tourner $40$ fois une roue de quatre couleurs.\n\n```barres\ntitre: Calculé : probabilités\naxes: Couleur ; Probabilité (%)\naxe: 0 à 50, de 5 en 5\ntaille: petite\nRouge = 40 %\nBleu = 30 %\nVert = 20 %\nJaune = 10 %\n```\n\n```barres\ntitre: Observé : fréquences\naxes: Couleur ; Fréquence (%)\naxe: 0 à 50, de 5 en 5\ntaille: petite\nRouge = {{if:t==0|50|{{if:t==1|50|{{if:t==2|50|{{if:t==3|25|{{if:t==4|35|35}}}}}}}}}} %\nBleu = {{if:t==0|20|{{if:t==1|20|{{if:t==2|20|{{if:t==3|35|{{if:t==4|25|45}}}}}}}}}} %\nVert = {{if:t==0|25|{{if:t==1|25|{{if:t==2|25|{{if:t==3|25|{{if:t==4|15|15}}}}}}}}}} %\nJaune = {{if:t==0|5|{{if:t==1|5|{{if:t==2|5|{{if:t==3|15|{{if:t==4|25|5}}}}}}}}}} %\n```\n\nPour le {{if:t==0|rouge|{{if:t==1|bleu|{{if:t==2|vert|{{if:t==3|rouge|{{if:t==4|jaune|bleu}}}}}}}}}}, l'écart entre la fréquence et la probabilité est de $?~\\%$.",
 			"variables": [
 				{
 					"name": "t",
@@ -75,18 +75,23 @@
 			"hint": "Lis la hauteur de la barre de cette couleur sur chaque diagramme."
 		},
 		{
-			"statement": "On fait tourner de nombreuses fois une roue de quatre couleurs. Voici les probabilités.\n\n```barres\ntitre: Calculé : probabilités\naxes: Couleur ; Probabilité\naxe: 0 à 50, de 5 en 5\nRouge = 40 %\nBleu = 30 %\nVert = 20 %\nJaune = 10 %\n```\n\nQuel diagramme des fréquences ressemble le plus à celui des probabilités ?\n\n````choix\n- ```barres\n  titre: Fréquences\n  axes: Couleur ; Fréquence\n  axe: 0 à 50, de 5 en 5\n  Rouge = 45 %\n  Bleu = 25 %\n  Vert = 20 %\n  Jaune = 10 %\n  ```\n- ```barres\n  titre: Fréquences\n  axes: Couleur ; Fréquence\n  axe: 0 à 50, de 5 en 5\n  Rouge = 25 %\n  Bleu = 25 %\n  Vert = 25 %\n  Jaune = 25 %\n  ```\n- ```barres\n  titre: Fréquences\n  axes: Couleur ; Fréquence\n  axe: 0 à 50, de 5 en 5\n  Rouge = 10 %\n  Bleu = 20 %\n  Vert = 30 %\n  Jaune = 40 %\n  ```\n````",
-			"variables": [],
+			"statement": "On fait tourner de nombreuses fois une roue de quatre couleurs. Voici les probabilités, puis trois diagrammes de fréquences.\n\n```barres\ntitre: Calculé : probabilités\naxes: Couleur ; Probabilité (%)\naxe: 0 à 50, de 5 en 5\ntaille: petite\nRouge = 40 %\nBleu = 30 %\nVert = 20 %\nJaune = 10 %\n```\n\n```barres\ntitre: Diagramme A\naxes: Couleur ; Fréquence (%)\naxe: 0 à 50, de 5 en 5\ntaille: petite\nRouge = {{if:k==0|45|{{if:k==1|10|25}}}} %\nBleu = {{if:k==0|25|{{if:k==1|20|25}}}} %\nVert = {{if:k==0|20|{{if:k==1|30|25}}}} %\nJaune = {{if:k==0|10|{{if:k==1|40|25}}}} %\n```\n\n```barres\ntitre: Diagramme B\naxes: Couleur ; Fréquence (%)\naxe: 0 à 50, de 5 en 5\ntaille: petite\nRouge = {{if:k==0|25|{{if:k==1|45|10}}}} %\nBleu = {{if:k==0|25|{{if:k==1|25|20}}}} %\nVert = {{if:k==0|25|{{if:k==1|20|30}}}} %\nJaune = {{if:k==0|25|{{if:k==1|10|40}}}} %\n```\n\n```barres\ntitre: Diagramme C\naxes: Couleur ; Fréquence (%)\naxe: 0 à 50, de 5 en 5\ntaille: petite\nRouge = {{if:k==0|10|{{if:k==1|25|45}}}} %\nBleu = {{if:k==0|20|{{if:k==1|25|25}}}} %\nVert = {{if:k==0|30|{{if:k==1|25|20}}}} %\nJaune = {{if:k==0|40|{{if:k==1|25|10}}}} %\n```\n\nQuel diagramme des fréquences ressemble le plus à celui des probabilités ?\n\n```choix\nmelanger: non\n- Le diagramme A.\n- Le diagramme B.\n- Le diagramme C.\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..2"
+				}
+			],
 			"conditions": [],
 			"blanks": [
 				{
-					"expectedAnswer": "0"
+					"expectedAnswer": "{{k}}"
 				}
 			],
 			"correction": {
 				"steps": [
 					"Dans les probabilités, les barres descendent du rouge ($40~\\%$) au jaune ($10~\\%$).",
-					"Le diagramme où le rouge a $45~\\%$, le bleu $25~\\%$, le vert $20~\\%$ et le jaune $10~\\%$ en est le plus proche : l'écart ne dépasse pas $5~\\%$.",
+					"C'est le diagramme $\\textcolor{{{color:primary}}}{\\text{{{if:k==0|A|{{if:k==1|B|C}}}}}}$ : le rouge a $45~\\%$, le bleu $25~\\%$, le vert $20~\\%$ et le jaune $10~\\%$ ; l'écart ne dépasse pas $5~\\%$.",
 					"Quatre barres égales iraient avec une roue à secteurs égaux ; dans l'autre diagramme, l'ordre des couleurs est renversé."
 				]
 			},
@@ -318,28 +323,100 @@
 			}
 		},
 		{
-			"description": "proche des probabilités",
+			"description": "le diagramme A",
 			"variationIndex": 2,
-			"variables": {},
+			"variables": {
+				"k": "0"
+			},
 			"answers": ["0"],
 			"expected": {
 				"status": "correct"
 			}
 		},
 		{
-			"description": "Erreur : quatre barres égales",
+			"description": "Erreur : le diagramme B",
 			"variationIndex": 2,
-			"variables": {},
+			"variables": {
+				"k": "0"
+			},
 			"answers": ["1"],
 			"expected": {
 				"status": "incorrect"
 			}
 		},
 		{
-			"description": "Erreur : ordre renversé",
+			"description": "Erreur : le diagramme C",
 			"variationIndex": 2,
-			"variables": {},
+			"variables": {
+				"k": "0"
+			},
 			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "le diagramme B",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : le diagramme A",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le diagramme C",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "le diagramme C",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : le diagramme A",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le diagramme B",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["1"],
 			"expected": {
 				"status": "incorrect"
 			}
