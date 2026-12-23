@@ -2,18 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, expressions imbriquées corrigées, phase 0 du lot 2 à poser._
+_Mis à jour le 2026-12-24, expressions imbriquées mergées (#4521), question L1 posée à David._
 
 - **État** : étapes 1 à 4 finies, récréation mergée (#4519), le jeu `/games/epures` part au prochain
-  `deploy:prod`. Expressions imbriquées et libres admises dans une épure (branche `fix/epures-achras-imbriquees`).
-- **Prochaine action** : poser à David les questions de la phase 0 du lot 2 (§ Lot 2), une par une ; puis
+  `deploy:prod`. Expressions imbriquées et libres admises dans une épure (#4521, mergée).
+- **Prochaine action** : réponse de David à L1 (posée, recommandé : oui), puis L2 et L3, une par une ; puis
   modèles, puis l'épure du jour et le classement de l'école.
 - **En attente de David** : § Lot 2, questions L1 à L3 (et le `deploy:prod`, quand il veut).
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; tout point dont la solution se
   sert doit être dans la fenêtre ; centre d'un cercle : `c = cercle_circonscrit(A, B, D)`, jamais un centre
   O caché (« déjà dans la figure »).
-- **Worktree** : `ubumaths-wt-epures-achras` jusqu'au merge ; en ouvrir un neuf pour les modèles.
+- **Worktree** : aucun ; en ouvrir un neuf pour la suite.
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 3 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
