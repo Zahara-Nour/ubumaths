@@ -22,7 +22,7 @@ import {
 	toAnswerFrameLines
 } from '#lib/worksheets/document/answer-frame-lines.ts';
 import { writtenOrNull } from '#lib/worksheets/document/numbering.ts';
-import { DEFAULT_GUIDANCE_LEVEL, type CopyExercise } from '#lib/worksheets/student-copy.ts';
+import { DEFAULT_GUIDANCE_LEVEL } from '#lib/worksheets/student-copy.ts';
 import {
 	resolveWorksheetExerciseCopy,
 	type CopyScope,
@@ -48,8 +48,8 @@ interface SharedLine {
 // CONSTANTES
 // ============================================================================
 
-/** Le contenu d'un exercice : remplacé par la copie du visiteur, jamais transmis tel quel */
-const CONTENT_KEYS = new Set(['variables', 'shared', 'variations']);
+/** Ce que le visiteur reçoit d'un exercice, en plus de l'énoncé rempli : rien d'autre ne part */
+const VISIBLE_KEYS = new Set(['id', 'title', 'generic_functions']);
 
 // ============================================================================
 // FONCTIONS
@@ -57,22 +57,16 @@ const CONTENT_KEYS = new Set(['variables', 'shared', 'variations']);
 
 /**
  * L'exercice réduit à l'énoncé rempli. `solution_md` reste VIDE plutôt qu'absent : sans la clé, la
- * composition du PDF échoue sur cet exercice.
+ * composition du PDF échoue sur cet exercice. Pas d'indices : le PDF ne les imprime pas, et leur
+ * texte peut porter une formule.
  */
-function filledExercise(exercise: ExerciseContentRow, copy: CopyExercise): ExerciseContentRow {
+function filledExercise(exercise: ExerciseContentRow, statement: string): ExerciseContentRow {
 	const identity = Object.fromEntries(
-		Object.entries(exercise).filter(([key]) => !CONTENT_KEYS.has(key))
+		Object.entries(exercise).filter(([key]) => VISIBLE_KEYS.has(key))
 	) as unknown as ExerciseContentRow;
 	return {
 		...identity,
-		variations: [
-			{
-				label: DEFAULT_GUIDANCE_LEVEL,
-				statement_md: copy.statement,
-				solution_md: '',
-				hints: copy.hints
-			}
-		]
+		variations: [{ label: DEFAULT_GUIDANCE_LEVEL, statement_md: statement, solution_md: '' }]
 	};
 }
 
@@ -115,7 +109,7 @@ export async function forVisitor(worksheet: PublicWorksheet): Promise<PublicWork
 				...line,
 				// La version imposée par la fiche est déjà choisie : il n'en reste qu'une
 				variation_index: null,
-				exercise: filledExercise(line.exercise, copy)
+				exercise: filledExercise(line.exercise, copy.statement)
 			};
 			if (!answersOnSheet) return visible;
 			return {

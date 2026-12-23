@@ -225,7 +225,7 @@ describe.each(OPEN)('PDF ouvert par le lien du %s', (_, resolve) => {
 					statement_md: 'Côtés {{a}} et {{b}}.',
 					solution_md: 'SECRET {{FORMULE}}',
 					variables: [{ name: 'b', expression: '{{2..4}}' }],
-					hints: [{ id: 'h', type: 'ubumark', title: 'Aide', content: 'Pense à {{a}}' }]
+					hints: [{ id: 'h', type: 'ubumark', title: 'Aide', content: 'INDICE {{a}} {{eval:a*2}}' }]
 				}
 			]
 		};
@@ -242,6 +242,7 @@ describe.each(OPEN)('PDF ouvert par le lien du %s', (_, resolve) => {
 			'..',
 			'SECRET',
 			'AUTREVERSION',
+			'INDICE',
 			'{{a}}',
 			'{{b}}'
 		])
