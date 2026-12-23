@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22, après #4463._
+_Mis à jour le 2026-12-23, après #4468._
 
-- **État** : PR 1 (#4446), PR 2 (#4452) et PR 3 (#4463) mergées : CodeQL une fois par nuit, shards équilibrés, corpus découpé, **tests ciblés sur les PR de code** et suite entière sur `main` toutes les 2 heures (`suite-entiere-main.yml`). Premier passage lancé à la main après le merge (run 51128165364) : **vert**, 7 jobs, le plus long 544 s (tests client 2/2) ; il sert de référence aux passages planifiés.
-- **Prochaine action** : (1) regarder la CI de la première PR de code ouverte après #4463 : jobs de tests en portée « cible », durée, nombre de tests lancés ; (2) le 2026-12-23, vérifier le CodeQL de 03:47 UTC (`gh run list --workflow codeql.yml`) et les passages planifiés de la nuit (`gh run list --workflow suite-entiere-main.yml`) ; (3) ensuite, décision 2 de David : essai de « Vercel pendant la CI de la version » (CI rouge puis relancée, `vercel-ignore-build.sh`), qui amende l'ADR 0021 ; puis décision 3 (Type Check sauté sur le commit de version, avec les tests client en 4 shards).
-- **En attente de David** : rien.
-- **Pièges en cours** : le chemin ciblé n'a pas encore été vu en CI (#4463 touchait `.github/`, donc suite entière) ; vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`) ; un rouge de `suite-entiere-main.yml` est rejoué toutes les 2 heures jusqu'au vert.
+- **État** : PR 1 (#4446), PR 2 (#4452) et PR 3 (#4463) mergées. Relevé du 2026-12-23 fait (section en fin de journal) : le chemin « cible » n'a **toujours pas été vu** en CI ; les passages planifiés de GitHub sont retardés ou sautés ; le CodeQL de 03:47 UTC n'était pas parti à 07:00 UTC. #4468 (pnpm 12.10.1, hors chantier) a débloqué le Security Audit, rouge sur toutes les PR depuis la nuit.
+- **Prochaine action** : selon la réponse de David à la question ci-dessous, ranger `scripts/series/chapitres/*.json` dans le chemin « contenu » de `scripts/ci-nature-changement.sh` (tests d'abord, `scripts/__tests__/ci-nature-changement.test.ts`). Puis : revérifier le CodeQL planifié (`gh run list --workflow codeql.yml --event schedule`) ; regarder la première PR en portée « cible » ; décision 2 de David (essai de « Vercel pendant la CI de la version », amende l'ADR 0021) ; décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards).
+- **En attente de David** : une PR qui ne touche que les fichiers de séries (`scripts/series/chapitres/*.json`, plus de la doc) doit-elle passer par la CI allégée des PR de contenu, comme les JSON de modèles ? Exemple : #4465 (5 fichiers de séries) a lancé la suite entière, 13 jobs, 10 min, alors qu'aucun test ne lit ces fichiers.
+- **Pièges en cours** : vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`) ; un rouge de `suite-entiere-main.yml` est rejoué au passage suivant, qui peut venir 2 à 7 heures plus tard (créneaux sautés par GitHub) ; une autre session tient `ubumaths-wt-faille-parse5` (avis « high » sur `parse5`, non bloquant) : ne pas y toucher.
 - **Worktree / branche** : aucun.
 
 ## La demande (David, 2026-12-22)
@@ -161,3 +161,10 @@ Par l'API de vitest (`createVitest` avec `related`, puis `getRelevantTestSpecifi
 5. Liste vide indistinguable d'un script coupé : ligne `FIN` obligatoire, sinon suite entière.
 
 Piège trouvé en corrigeant : en mode navigateur, vitest nomme le projet `client (chromium)`, pas `client`.
+
+## Relevé du 2026-12-23 (lendemain de la PR 3)
+
+- **Tests ciblés** : aucune PR en portée « cible » depuis #4463. #4464 et #4465 ne touchaient que `scripts/series/chapitres/*.json` (et de la doc) : la porte dit « pas suivi par les imports », suite entière (13 jobs, le plus long 614 s et 621 s). Or aucun test ne lit ces fichiers (`scripts/__tests__/series-chapitre.test.ts` écrit les siens dans un dossier temporaire) et aucun code ne les importe. Les branches `feat/series-*` font environ 150 des merges depuis le 2026-12-15 ; les 12 PR de séries regardées ne touchent que ce dossier et `docs/`. Question posée à David (bloc « Reprendre ici »).
+- **Suite entière sur `main`** (cron `23 */2 * * *`) : 2 passages planifiés sur 6 créneaux entre 19:23 et 05:23 UTC. 23:20 UTC : vert, 7 jobs, le plus long 663 s (tests client 2/2). 06:17 UTC : tests sautés, aucun code changé depuis le dernier vert. Les autres créneaux n'ont laissé aucun run.
+- **CodeQL** (cron `47 3 * * *`) : aucun run planifié à 07:00 UTC le 2026-12-23. Les anciens passages hebdomadaires partaient déjà avec des heures de retard (11:33, 20:28, 14:45 UTC). À revérifier.
+- **Security Audit** : rouge sur #4466 et #4467 dans la nuit, avis critique GHSA-jg5c-8mvg-5wph sur pnpm 12.0 à 12.9 (publié le 2026-12-22). Trié « pas exploitable », corrigé par #4468 (pnpm 12.6.0 → 12.10.1), ligne ajoutée à l'historique de `docs/pratiques/failles-de-dependances.md`. Les PR ouvertes avant doivent fusionner `origin/main` pour repasser au vert.
