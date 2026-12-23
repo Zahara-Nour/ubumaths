@@ -511,7 +511,8 @@ _Vérifié le 2026-12-08._
    strictement par son chemin, gardes « encore sans nœud ni tag », « niveaux exactement ceux
    du relevé », « tags exactement ceux du relevé » et « statut du relevé », tout ou rien, `updated_at` préservé, modèle absent toléré, rollback en
    commentaire, gardé lui aussi : il ne retire le nœud et ne rend les niveaux que s'ils sont
-   encore ceux posés par la migration, il ne retire que les tags qu'elle a posés, et il
+   encore ceux posés par la migration, il ne retire que les tags qu'elle a posés, il laisse
+   nœud et tags à un modèle rangé puis déplacé à la main, et il
    **ne touche pas un modèle dont le statut a changé depuis** : publié, il se défait à la main) et sa fixture `tests/integration/fixtures/rangement-tags/<même nom>.json`,
    rejouée par `tests/integration/migrations-rangement-tags.test.ts` : **aucun test à écrire**.
    Règles : `scripts/lib/migration-rangement.ts`.
