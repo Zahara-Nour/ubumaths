@@ -7,11 +7,12 @@
  * panneau.
  *
  * Plusieurs à l'écran (course aux nombres, catalogue) : celui que l'élève a touché en dernier ;
- * aucun touché, tous ceux qui sont visibles, plutôt qu'un choix au hasard.
+ * aucun touché, ceux qui sont visibles, du plus centré au moins centré, plutôt qu'un choix au hasard.
  */
 
 import { readPythonAnswer } from '#lib/questions/python/python-answer.ts';
-import type { QuestionInstance } from '#lib/questions/types.ts';
+import { parseChoiceAnswer } from '#lib/questions/choice-case.ts';
+import type { InstanceBlank, QuestionInstance } from '#lib/questions/types.ts';
 import {
 	MAX_WORK_ANSWER_CHARS,
 	MAX_WORK_ITEMS,
@@ -53,6 +54,8 @@ export function provideWorkInProgress(
 		const touch = () => {
 			entry.touched = ++touches;
 		};
+		// Case qui a pris le focus d'elle-même, avant ces écouteurs
+		if (node?.contains(document.activeElement)) touch();
 		entries.add(entry);
 		node?.addEventListener('pointerdown', touch, true);
 		node?.addEventListener('focusin', touch);
@@ -65,28 +68,44 @@ export function provideWorkInProgress(
 }
 
 function isOnScreen(element: HTMLElement): boolean {
-	if (!element.checkVisibility({ visibilityProperty: true })) return false;
+	// Absent avant iOS 17.4 : la boîte, vide quand l'élément est caché, suffit alors
+	if (element.checkVisibility?.({ visibilityProperty: true }) === false) return false;
 	const box = element.getBoundingClientRect();
 	return (
-		box.bottom > 0 && box.right > 0 && box.top < window.innerHeight && box.left < window.innerWidth
+		box.width > 0 &&
+		box.height > 0 &&
+		box.bottom > 0 &&
+		box.right > 0 &&
+		box.top < window.innerHeight &&
+		box.left < window.innerWidth
+	);
+}
+
+/** Distance du centre de l'élément à celui de l'écran */
+function distanceToCenter(element: HTMLElement): number {
+	const box = element.getBoundingClientRect();
+	return Math.hypot(
+		(box.left + box.right - window.innerWidth) / 2,
+		(box.top + box.bottom - window.innerHeight) / 2
 	);
 }
 
 /** Travail en cours à cet instant ; vide hors d'un exercice. */
 export function currentWork(): WorkInProgress[] {
 	const wholeScreen: WorkInProgress[] = [];
-	const visible: { touched: number; work: WorkInProgress }[] = [];
+	const visible: { touched: number; distance: number; work: WorkInProgress }[] = [];
 	for (const { element, read, touched } of entries) {
 		if (element && !isOnScreen(element)) continue;
 		const work = read();
 		if (!work) continue;
-		if (element) visible.push({ touched, work });
+		if (element) visible.push({ touched, distance: distanceToCenter(element), work });
 		else wholeScreen.push(work);
 	}
 	if (wholeScreen.length > 0) return wholeScreen.slice(0, MAX_WORK_ITEMS);
 	const last = visible.reduce((max, { touched }) => Math.max(max, touched), 0);
 	return visible
 		.filter(({ touched }) => touched === last)
+		.sort((a, b) => a.distance - b.distance)
 		.slice(0, MAX_WORK_ITEMS)
 		.map(({ work }) => work);
 }
@@ -101,18 +120,33 @@ export function boundedAnswer(values: string[]): string[] {
 	});
 }
 
+/** Case telle qu'on la relira : texte des choix cochés, code sans son emballage */
+function readableValue(value: string, blank: InstanceBlank | undefined): string {
+	if (blank?.choice) {
+		const { choices } = blank.choice;
+		const picked = parseChoiceAnswer(value, choices.length);
+		return picked ? picked.map((index) => choices[index]).join(' ; ') : value;
+	}
+	return readPythonAnswer(value)?.code ?? value;
+}
+
 /** Question affichée ; `values` : ses cases, si l'élève a commencé à répondre. */
 export function questionWork(instance: QuestionInstance, values?: string[]): WorkInProgress {
 	return {
 		kind: 'question',
-		id: instance.templateId,
+		// Contrôle, Grand Prix, Czar : le serveur cache le modèle, l'énoncé dit la question
+		...(instance.templateId
+			? { id: instance.templateId }
+			: { statement: instance.statement.slice(0, 500) }),
 		...(instance.title && { title: instance.title.slice(0, 200) }),
 		...(instance.seed !== undefined && { seed: instance.seed }),
 		...(instance.selectedVariationIndex !== undefined && {
 			variation: instance.selectedVariationIndex
 		}),
 		...(values && {
-			answer: boundedAnswer(values.map((value) => readPythonAnswer(value)?.code ?? value))
+			answer: boundedAnswer(
+				values.map((value, index) => readableValue(value, instance.blanks?.[index]))
+			)
 		})
 	};
 }

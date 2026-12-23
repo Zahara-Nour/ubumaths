@@ -48,9 +48,22 @@ test('contrôle blanc : la question et la réponse tapée partent', async ({ bro
 	const question = page.getByTestId('interactive-question');
 	await expect(question).toBeVisible();
 	const field = question.locator('math-field').first();
-	await field.click();
-	await page.keyboard.type('12');
-	await expect(question.getByRole('button', { name: 'Valider' })).toBeVisible();
+	// Champ prêt un instant après son affichage : retaper tant que rien n'est arrivé
+	await expect(async () => {
+		await field.click();
+		await page.keyboard.type('12', { delay: 80 });
+		await expect
+			.poll(
+				() =>
+					question
+						.locator('math-field')
+						.first()
+						.evaluate((el) => (el as HTMLElement & { value: string }).value),
+				{ timeout: 2_000 }
+			)
+			.toContain('12');
+	}).toPass({ timeout: 30_000 });
+	await page.screenshot({ path: `${SHOTS}/question.png` });
 
 	await page.getByRole('button', { name: 'Un souci ?' }).click();
 	const dialog = page.getByRole('dialog', { name: 'Un souci sur cette page ?' });

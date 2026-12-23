@@ -27,7 +27,9 @@ import type { QuestionInstance } from '#lib/questions/types.ts';
 import { writePythonAnswer } from '#lib/questions/python/python-answer.ts';
 import { resolvedMarkdown } from '#lib/ubumark/index.ts';
 import ReportProblemButton from '../ReportProblemButton.svelte';
-import { problemReport } from '../problem-report.svelte.ts';
+import { openProblemReport, problemReport } from '../problem-report.svelte.ts';
+import { workListSchema } from '#lib/server/validation/bug-reports.ts';
+import { toDisplayInstance, type PublicQuestion } from '#lib/questions/public-question.ts';
 import { currentWork, MAX_WORK_ANSWER_CHARS, questionWork } from '../work-in-progress.svelte.ts';
 
 function choiceQuestion(id: string, over: Partial<QuestionInstance> = {}): QuestionInstance {
@@ -72,7 +74,7 @@ describe('la question en cours', () => {
 		expect(currentWork()).toEqual([identity]);
 
 		choose(container, 1);
-		expect(currentWork()).toEqual([{ ...identity, answer: ['1'] }]);
+		expect(currentWork()).toEqual([{ ...identity, answer: ['4'] }]);
 	});
 
 	it('carte quittée : plus rien', async () => {
@@ -96,13 +98,37 @@ describe('la question en cours', () => {
 			instance: choiceQuestion('q2'),
 			interactive: true
 		});
-		expect(currentWork().map((w) => w.id)).toEqual(['q1', 'q2']);
+		expect(
+			currentWork()
+				.map((w) => w.id)
+				.sort()
+		).toEqual(['q1', 'q2']);
 
-		second.container.dispatchEvent(new Event('pointerdown'));
 		second.container
 			.querySelector('.choice-button')!
 			.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
 		expect(currentWork().map((w) => w.id)).toEqual(['q2']);
+	});
+
+	it('plus de questions que la borne : les plus centrées, pas les premières montées', async () => {
+		for (let i = 0; i < 6; i += 1) {
+			const card = await render(QuestionCard, {
+				instance: choiceQuestion(`q${i}`),
+				interactive: true
+			});
+			// Empilées du haut vers le centre : la dernière montée est la plus centrée
+			Object.assign(card.container.style, {
+				position: 'fixed',
+				top: `${i * 10}px`,
+				height: `${window.innerHeight - 100}px`,
+				width: '100%'
+			});
+			const wrapper = card.container.querySelector<HTMLElement>('.question-card-wrapper')!;
+			wrapper.style.height = '100%';
+			wrapper.style.overflow = 'hidden';
+		}
+		expect(currentWork()[0].id).toBe('q5');
+		expect(currentWork()).toHaveLength(4);
 	});
 
 	it('question cachée ou hors de l’écran : ignorée', async () => {
@@ -121,9 +147,23 @@ describe('la question en cours', () => {
 });
 
 describe('questionWork', () => {
+	it('contrôle, Grand Prix, Czar : sans modèle, le début de l’énoncé, accepté par le serveur', () => {
+		const instance = toDisplayInstance({
+			statement: `Combien font 2 + 2 ? ${'a'.repeat(900)}`,
+			blanks: [{ type: 'math' }]
+		} as unknown as PublicQuestion);
+		const work = questionWork(instance, ['14']);
+		expect(work).not.toHaveProperty('id');
+		expect(work.statement).toMatch(/^Combien font 2 \+ 2/);
+		expect(workListSchema.parse([work])).toEqual([work]);
+	});
+
 	it('programme Python : le code, pas son emballage', () => {
 		const value = writePythonAnswer({ code: 'def f(x):\n    return x', verdict: null });
-		expect(questionWork(choiceQuestion('q1'), [value]).answer).toEqual(['def f(x):\n    return x']);
+		const instance = choiceQuestion('q1', {
+			blanks: [{ expectedAnswer: '', type: 'text', construire: 'python' }]
+		} as Partial<QuestionInstance>);
+		expect(questionWork(instance, [value]).answer).toEqual(['def f(x):\n    return x']);
 	});
 
 	it('réponse très longue : coupée à la borne du serveur, toutes cases comprises', () => {
@@ -152,6 +192,38 @@ describe('l’exercice en cours', () => {
 				{ kind: 'exercise', id: exercise.id, title: 'Sommes', seed: 12, variation: 0 }
 			])
 		);
+	});
+});
+
+describe('le panneau s’ouvre toujours', () => {
+	it('navigateur sans `checkVisibility` (iOS 16) : la question part quand même', async () => {
+		await render(QuestionCard, { instance: choiceQuestion('q1'), interactive: true });
+		const original = Element.prototype.checkVisibility;
+		Object.defineProperty(Element.prototype, 'checkVisibility', {
+			value: undefined,
+			configurable: true,
+			writable: true
+		});
+		try {
+			openProblemReport();
+		} finally {
+			Element.prototype.checkVisibility = original;
+		}
+		expect(problemReport.open).toBe(true);
+		expect(problemReport.work.map((w) => w.id)).toEqual(['q1']);
+	});
+
+	it('relevé en panne : panneau ouvert, sans la question', async () => {
+		const instance = choiceQuestion('q1');
+		Object.defineProperty(instance, 'title', {
+			get() {
+				throw new Error('panne');
+			}
+		});
+		await render(QuestionCard, { instance, interactive: true });
+		openProblemReport();
+		expect(problemReport.open).toBe(true);
+		expect(problemReport.work).toEqual([]);
 	});
 });
 

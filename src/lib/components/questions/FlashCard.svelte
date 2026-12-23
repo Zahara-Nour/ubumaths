@@ -454,13 +454,10 @@
 		);
 	}
 
+	// Jamais une réponse enregistrée (`answer`) : ce peut être celle d'un autre.
 	// « Un souci ? » : cette question et la réponse commencée, lues à l'ouverture du panneau
 	provideWorkInProgress(
-		() =>
-			questionWork(
-				instance,
-				(interactive || recordedAnswer) && hasStartedAnswer() ? fillBlankValues : undefined
-			),
+		() => questionWork(instance, interactive && hasStartedAnswer() ? fillBlankValues : undefined),
 		() => cardElement
 	);
 

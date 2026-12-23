@@ -140,7 +140,7 @@ export interface WebVitalsMetrics {
 	INP?: number;
 }
 
-/** Réponse en cours : caractères au plus, toutes cases comprises */
+/** Réponse en cours d'une question : caractères au plus, toutes cases comprises */
 export const MAX_WORK_ANSWER_CHARS = 10_000;
 /** Questions visibles jointes au plus, quand l'élève n'en a touché aucune */
 export const MAX_WORK_ITEMS = 4;
@@ -148,8 +148,10 @@ export const MAX_WORK_ITEMS = 4;
 /** Ce que l'élève a sous les yeux ; graine et variation redonnent le même tirage */
 export interface WorkInProgress {
 	kind: 'question' | 'exercise' | 'python';
-	/** Modèle de question, exercice, ou exercice Python */
-	id: string;
+	/** Modèle de question, exercice, ou exercice Python ; absent si le serveur le cache (contrôle) */
+	id?: string;
+	/** Sans identifiant : début de l'énoncé, que l'élève a sous les yeux */
+	statement?: string;
 	title?: string;
 	seed?: number;
 	variation?: number;

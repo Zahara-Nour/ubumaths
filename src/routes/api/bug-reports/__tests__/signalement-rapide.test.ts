@@ -177,4 +177,25 @@ describe('POST /api/bug-reports, signalement rapide', () => {
 		expect(row.session_context.work).toBeUndefined();
 		expect(row.session_context.appVersion).toBe('1.2.3');
 	});
+
+	it('une question illisible n’emporte pas l’autre', async () => {
+		const row = await envoyer({
+			category: 'content',
+			sessionContext: {
+				work: [
+					{ kind: 'question', id: '' },
+					{ kind: 'question', id: 'ok' }
+				]
+			}
+		});
+		expect(row.session_context.work).toEqual([{ kind: 'question', id: 'ok' }]);
+	});
+
+	it('caractères que la base refuse (nul, moitié d’emoji) : retirés', async () => {
+		const row = await envoyer({
+			category: 'content',
+			sessionContext: { work: [{ kind: 'question', id: 'ok', answer: ['a\u0000b\ud83d'] }] }
+		});
+		expect(row.session_context.work).toEqual([{ kind: 'question', id: 'ok', answer: ['ab'] }]);
+	});
 });

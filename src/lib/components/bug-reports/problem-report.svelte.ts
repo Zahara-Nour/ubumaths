@@ -27,6 +27,11 @@ export const problemReport = $state<{
  * blanc peut faire passer à la question suivante pendant que l'élève écrit.
  */
 export function openProblemReport(): void {
-	problemReport.work = currentWork();
+	try {
+		problemReport.work = currentWork();
+	} catch {
+		// Un relevé en panne ne doit jamais empêcher de signaler
+		problemReport.work = [];
+	}
 	problemReport.open = true;
 }

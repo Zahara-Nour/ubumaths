@@ -81,3 +81,10 @@ arrivaient au journal après le signalement et n'y étaient pas jointes ; une ad
 - Plusieurs questions à l'écran : la dernière touchée, sinon toutes les visibles (4 au plus) plutôt
   qu'un choix au hasard.
 - Pas déclarées : cartes de révision personnelles (contenu écrit par l'élève) et jeux ; la page suffit.
+- **Revues** : sans `checkVisibility` (iOS 16), le panneau ne s'ouvrait plus → repli, et un relevé en
+  panne n'empêche jamais de signaler. En contrôle, Grand Prix et Czar, le modèle est caché : tout était
+  jeté alors que le panneau l'annonçait → le début de l'énoncé part à la place. L'export relit `work`
+  par le schéma (un compte peut insérer un signalement sans la route) ; version du site et navigateur
+  neutralisés aussi.
+- Au registre : T58, T59, L246 (antérieurs). Filtre de `test:verifs` : `e2e/verifs/un-souci-`, car
+  `un-souci` seul correspond au nom du worktree et lance toute la suite.

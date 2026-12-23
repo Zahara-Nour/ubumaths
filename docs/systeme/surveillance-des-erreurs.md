@@ -387,10 +387,12 @@ _Vérifié le 2026-12-08._
   `FlashCard`, `ExerciseDisplay`, la fenêtre d'un exercice de fiche et la page d'un exercice Python se
   déclarent par `provideWorkInProgress`. Relevé **à l'ouverture** du panneau (`openProblemReport`),
   pas à l'envoi : un chrono peut faire passer à la question suivante. Plusieurs questions à l'écran :
-  celle que l'élève a touchée en dernier, sinon les visibles (4 au plus). Identifiant, titre, graine et
-  variation redonnent le tirage ; réponse case par case, 10 000 caractères en tout, absente si rien
+  celle que l'élève a touchée en dernier, sinon les plus centrées (4 au plus). Identifiant, titre, graine et
+  variation redonnent le tirage ; réponse case par case (texte des choix cochés), 10 000 caractères par question, absente si rien
   n'est commencé. ⚠️ Un nouvel écran de question qui n'emploie aucun de ces composants doit se
-  déclarer lui-même. Non déclarées : cartes de révision personnelles (contenu écrit par l'élève), jeux.
+  déclarer lui-même. Contrôle, Grand Prix, Czar : le modèle est caché au navigateur, c'est le début de
+  l'énoncé qui part (ne jamais ajouter `templateId` à `PublicQuestion`). L'export **relit** `work` par
+  `workListSchema` : la RLS laisse un compte insérer un signalement sans passer par la route. Non déclarées : cartes de révision personnelles (contenu écrit par l'élève), jeux.
 - **Dernières actions** (`describe-action-target.ts`) : « bouton « Valider » », « lien /automaths »,
   « champ ». ⚠️ Le texte d'un bouton n'est repris que s'il est dans une **liste fermée** : un bouton
   peut porter le nom d'un camarade.
