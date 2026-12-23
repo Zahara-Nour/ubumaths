@@ -28,6 +28,9 @@
 -- 20260928160000_badges_hors_cartes_de_cours.sql, relancer le bloc de recalcul ci-dessous,
 -- puis `alter table public.student_point_state drop column success_days;`
 
+-- Verrou refusé au bout de 5 s plutôt que de bloquer les réponses des élèves
+set local lock_timeout = '5s';
+
 alter table public.student_point_state
 	add column if not exists success_days integer not null default 0;
 

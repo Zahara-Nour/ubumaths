@@ -4,9 +4,10 @@
 
 _Mis à jour le 2026-12-23, règle « à remédier » tranchée._
 
-- **État** : phase 0 validée ; PR 1 codée sur la branche, règle « à remédier » comprise ; revues à passer.
-- **Prochaine action** : revues `code-reviewer` et `security-auditor`, PR, CI.
-- **En attente de David** : rien.
+- **État** : phase 0 validée ; PR 1 codée, revues `code-reviewer` et `security-auditor` passées sans finding
+  bloquant, PR ouverte.
+- **Prochaine action** : au go de David, dans la foulée : merge, `db:migrate`, puis sa mise en prod. Ensuite PR 2.
+- **En attente de David** : le moment de la mise en prod de la PR 1 (migration et code ensemble).
 - **Pièges** : migration `20261223105745` à pousser **avec** la mise en prod du code (l'ancien code endormirait
   des Mathoux : `isPointLost`) ; `student_point_state` se recalcule à chaque trace (trigger).
 - **Worktree** : `ubumaths-wt-regles-reponses`, branche `feat/regles-reponses`.
@@ -61,3 +62,6 @@ Simulé sur la prod (lecture seule, 195 états) avec la migration telle qu'écri
   résultat, et 165 points n'ont été vus qu'un seul jour. Effet non annoncé en phase 0.
 - **Tranché par David (2026-12-23)** : « à remédier » compte chaque échec récent, sauf ceux rattrapés le même
   jour (dernière réponse du jour juste, même modèle) → 78 points.
+
+Revues : tests ajoutés (fenêtre de 3 et de 5 réponses, heure d'été), `lock_timeout` posé, bloc de recalcul
+essayé sur des lignes réelles de la pile de test (transaction annulée).

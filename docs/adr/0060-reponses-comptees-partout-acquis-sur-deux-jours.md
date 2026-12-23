@@ -14,7 +14,7 @@ les 3 ou 5 dernières sans regarder le jour (suivi d'un point), le meilleur du j
 (révisions, selon l'endroit).
 
 L'ADR 0016 voulait empêcher un élève de repousser une question en se déclarant juste plusieurs fois.
-Depuis la correction de l'algorithme (2026-11-15), répéter le même jour ne repousse plus rien. Mesuré sur
+Depuis la correction de l'algorithme (2026-11-15), répéter « Réussi » le même jour ne repousse plus rien. Mesuré sur
 une question revue à 46 jours : juste une fois ou dix fois, 163 jours ; ratée puis juste, 3 jours, contre
 163 avec « le meilleur du jour ».
 

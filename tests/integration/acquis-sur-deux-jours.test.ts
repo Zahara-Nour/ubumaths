@@ -185,6 +185,29 @@ describe('régime diversité (2 modèles)', () => {
 		expect((await stateOf()).needs_remediation).toBe(true);
 	});
 
+	it('deux échecs sortis des trois dernières réponses : plus à remédier', async () => {
+		const [a, b] = [
+			await createFakeTemplate(service, studentId),
+			await createFakeTemplate(service, studentId)
+		];
+		await answer(a, false, MONDAY, '15:00');
+		await answer(a, false, MONDAY, '15:10');
+		await answer(b, true, TUESDAY, '15:00');
+		expect((await stateOf()).needs_remediation).toBe(true);
+		await answer(b, true, TUESDAY, '15:10');
+		expect((await stateOf()).needs_remediation).toBe(false);
+	});
+
+	it('en été aussi, le jour est celui de Paris (UTC + 2)', async () => {
+		const [a, b] = [
+			await createFakeTemplate(service, studentId),
+			await createFakeTemplate(service, studentId)
+		];
+		await answer(a, true, '2026-06-15', '21:30');
+		await answer(b, true, '2026-06-15', '22:30');
+		expect(await stateOf()).toMatchObject({ is_acquired: true, success_days: 2 });
+	});
+
 	it('acquis puis raté un autre jour : plus acquis', async () => {
 		const [a, b] = [
 			await createFakeTemplate(service, studentId),
@@ -218,5 +241,19 @@ describe('régime répétition (5 réussites)', () => {
 		expect(await stateOf()).toMatchObject({ total_successes: 5, is_acquired: false });
 		await answer(templates[0], true, THURSDAY);
 		expect((await stateOf()).is_acquired).toBe(true);
+	});
+
+	it('« à remédier » se lit sur les cinq dernières réponses', async () => {
+		await setPointRegime(service, skillId, 'fluence');
+		const [a, b] = [
+			await createFakeTemplate(service, studentId),
+			await createFakeTemplate(service, studentId)
+		];
+		await answer(a, false, MONDAY, '15:00');
+		await answer(a, false, MONDAY, '15:10');
+		for (const time of ['15:00', '15:10', '15:20']) await answer(b, true, TUESDAY, time);
+		expect((await stateOf()).needs_remediation).toBe(true);
+		await answer(b, true, TUESDAY, '15:30');
+		expect((await stateOf()).needs_remediation).toBe(false);
 	});
 });
