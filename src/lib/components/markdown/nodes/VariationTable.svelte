@@ -42,6 +42,8 @@
 		withImplicitEndpoints
 	} from '#lib/ubumark/parser/variation-table-parser.ts';
 	import { variationTableTitle } from '#lib/ubumark/utils/variation-table-title.ts';
+	import { toLocaleDecimal } from '#lib/utils/french-math.ts';
+	import { readContentLocale } from '../content-locale';
 
 	interface Props {
 		node: VariationTableNode;
@@ -58,6 +60,9 @@
 	}
 
 	let { node, class: className = '', hiddenCells = 'blank', cell, answers }: Props = $props();
+
+	/** Langue du contenu : virgule décimale en français, point en anglais */
+	const contentLocale = readContentLocale();
 
 	/** La légende lue par les lecteurs d'écran : elle nomme la fonction (E15) */
 	const title = $derived(variationTableTitle(node));
@@ -132,12 +137,14 @@
 	/**
 	 * Convert expression to proper LaTeX for MathLive rendering
 	 * Handles infinity symbols and other common patterns
+	 * Nombres selon la langue du contenu, comme le texte autour et le PDF (V358)
 	 */
 	function toLatex(expr: string): string {
-		return expr
+		const processed = expr
 			.replace(/\+inf/g, '+\\infty')
 			.replace(/-inf/g, '-\\infty')
 			.replace(/^inf$/g, '\\infty');
+		return toLocaleDecimal(processed, contentLocale());
 	}
 
 	// Separate sign rows from variation rows
@@ -409,7 +416,7 @@
 					<tr class="vt-sign-row">
 						<!-- Label column -->
 						<td class="vt-label-cell">
-							<math-span>{row.label}</math-span>
+							<math-span>{toLatex(row.label)}</math-span>
 						</td>
 						<!-- Value cells - alternating between point and interval -->
 						{#each node.domain as point, idx (idx)}
@@ -474,7 +481,7 @@
 					<tr class="vt-variation-row">
 						<!-- Label column -->
 						<td class="vt-label-cell">
-							<math-span>{row.label}</math-span>
+							<math-span>{toLatex(row.label)}</math-span>
 						</td>
 						<!-- Value cells with arrows -->
 						{#each node.domain as point, idx (idx)}
