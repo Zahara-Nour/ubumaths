@@ -1,0 +1,618 @@
+{
+	"fonctions-trigonometriques-2d9dn5hs": {
+		"nodes": [
+			"Fonctions › Fonctions trigonométriques › cercle et radians",
+			"Fonctions › Fonctions trigonométriques › cosinus et sinus d'un réel"
+		],
+		"levels": ["1_SPE"]
+	},
+	"fonctions-trigonometriques-2vcdsmqk": {
+		"nodes": ["Fonctions › Fonctions trigonométriques › parité et périodicité"],
+		"levels": ["1_SPE"]
+	},
+	"fonctions-trigonometriques-6e77yrut": {
+		"nodes": ["Fonctions › Fonctions trigonométriques › cosinus et sinus d'un réel"],
+		"levels": ["1_SPE"]
+	},
+	"fonctions-trigonometriques-6gyt92fz": {
+		"nodes": ["Fonctions › Fonctions trigonométriques › cercle et radians"],
+		"levels": ["1_SPE"]
+	},
+	"fonctions-trigonometriques-c3h52r2c": {
+		"nodes": ["Fonctions › Fonctions trigonométriques › cercle et radians"],
+		"levels": ["1_SPE"]
+	},
+	"fonctions-trigonometriques-e76atxn9": {
+		"nodes": ["Fonctions › Fonctions trigonométriques › cosinus et sinus d'un réel"],
+		"levels": ["1_SPE"]
+	},
+	"fonctions-trigonometriques-f3an6g8y": {
+		"nodes": ["Fonctions › Fonctions trigonométriques › cercle et radians"],
+		"levels": ["1_SPE"]
+	},
+	"fonctions-trigonometriques-g3ages6n": {
+		"nodes": ["Fonctions › Fonctions trigonométriques"],
+		"levels": ["1_SPE"]
+	},
+	"fonctions-trigonometriques-hgunefud": {
+		"nodes": ["Fonctions › Fonctions trigonométriques › équations"],
+		"levels": ["1_SPE"]
+	},
+	"fonctions-trigonometriques-jqu7j7jn": {
+		"nodes": ["Fonctions › Fonctions trigonométriques › équations"],
+		"levels": ["1_SPE"]
+	},
+	"fonctions-trigonometriques-mnnd57gm": {
+		"nodes": ["Fonctions › Fonctions trigonométriques › cercle et radians"],
+		"levels": ["1_SPE"]
+	},
+	"fonctions-trigonometriques-mz68c2hs": {
+		"nodes": ["Fonctions › Fonctions trigonométriques"],
+		"levels": ["1_SPE"]
+	},
+	"fonctions-trigonometriques-nt2f5aqs": {
+		"nodes": ["Fonctions › Fonctions trigonométriques › cosinus et sinus d'un réel"],
+		"levels": ["1_SPE"]
+	},
+	"fonctions-trigonometriques-pek9n8md": {
+		"nodes": ["Fonctions › Fonctions trigonométriques › équations"],
+		"levels": ["1_SPE"]
+	},
+	"fonctions-trigonometriques-qgt8n4ua": {
+		"nodes": ["Fonctions › Fonctions trigonométriques › cosinus et sinus d'un réel"],
+		"levels": ["1_SPE"]
+	},
+	"fonctions-trigonometriques-r5td3pg5": {
+		"nodes": ["Fonctions › Fonctions trigonométriques › cercle et radians"],
+		"levels": ["1_SPE"]
+	},
+	"fonctions-trigonometriques-s6wjgy6d": {
+		"nodes": ["Fonctions › Fonctions trigonométriques › angles associés"],
+		"levels": ["1_SPE"]
+	},
+	"fonctions-trigonometriques-u6dzgmde": {
+		"nodes": ["Fonctions › Fonctions trigonométriques"],
+		"levels": ["1_SPE"]
+	},
+	"fonctions-trigonometriques-v9xec3hm": {
+		"nodes": ["Fonctions › Fonctions trigonométriques › inéquations"],
+		"levels": ["1_SPE"]
+	},
+	"fonctions-trigonometriques-x5t5v4r3": {
+		"nodes": ["Fonctions › Fonctions trigonométriques › cosinus et sinus d'un réel"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-455y3qdw": {
+		"nodes": ["Géométrie › Produit scalaire › expressions du produit scalaire"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-5jg5hvsk": {
+		"nodes": ["Géométrie › Produit scalaire › expressions du produit scalaire"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-6e6d25bk": {
+		"nodes": ["Géométrie › Produit scalaire › propriétés"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-6ea5bvpn": {
+		"nodes": ["Géométrie › Produit scalaire › lieux de points"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-6kr4dr7c": {
+		"nodes": ["Géométrie › Produit scalaire › expressions du produit scalaire"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-76ujm5u5": {
+		"nodes": ["Géométrie › Produit scalaire › angles et longueurs"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-8dq729x9": {
+		"nodes": ["Géométrie › Produit scalaire › expressions du produit scalaire"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-e58m48sh": {
+		"nodes": ["Géométrie › Produit scalaire › expressions du produit scalaire"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-ees2ynuj": {
+		"nodes": ["Géométrie › Produit scalaire › angles et longueurs"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-fy96vsy5": {
+		"nodes": ["Géométrie › Produit scalaire › expressions du produit scalaire"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-gfnsqaag": {
+		"nodes": ["Géométrie › Produit scalaire › propriétés"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-hehuuubx": {
+		"nodes": ["Géométrie › Produit scalaire › expressions du produit scalaire"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-mapyv8pa": {
+		"nodes": ["Géométrie › Produit scalaire › angles et longueurs"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-n96wjgmw": {
+		"nodes": ["Géométrie › Produit scalaire › angles et longueurs"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-p3uccqkv": {
+		"nodes": ["Géométrie › Produit scalaire › lieux de points"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-pwpa7tyv": {
+		"nodes": ["Géométrie › Produit scalaire › expressions du produit scalaire"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-rvgmtge3": {
+		"nodes": ["Géométrie › Produit scalaire › propriétés"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-s69z48na": {
+		"nodes": ["Géométrie › Géométrie repérée › projeté orthogonal"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-sap4d8ak": {
+		"nodes": ["Géométrie › Produit scalaire › expressions du produit scalaire"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-skg56gtg": {
+		"nodes": [
+			"Géométrie › Produit scalaire › lieux de points",
+			"Géométrie › Produit scalaire › propriétés"
+		],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-srfedqma": {
+		"nodes": ["Géométrie › Produit scalaire › expressions du produit scalaire"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-uw3a3h54": {
+		"nodes": ["Géométrie › Produit scalaire › angles et longueurs"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-wezymz5c": {
+		"nodes": ["Géométrie › Produit scalaire › propriétés"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-xcdryvwy": {
+		"nodes": ["Géométrie › Produit scalaire › expressions du produit scalaire"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-xu82tjgu": {
+		"nodes": ["Géométrie › Produit scalaire › expressions du produit scalaire"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-yffs4rwy": {
+		"nodes": ["Géométrie › Produit scalaire › propriétés"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-zh5qgpeh": {
+		"nodes": ["Géométrie › Produit scalaire › expressions du produit scalaire"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-zk4ww9tb": {
+		"nodes": ["Géométrie › Produit scalaire › propriétés"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-reperee-3v25kajr": {
+		"nodes": ["Géométrie › Géométrie repérée › projeté orthogonal"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-reperee-5ffte3z4": {
+		"nodes": ["Géométrie › Géométrie repérée › vecteur normal et équation de droite"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-reperee-8ncpwnxf": {
+		"nodes": ["Géométrie › Géométrie repérée › équation de cercle"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-reperee-arnbhak3": {
+		"nodes": [
+			"Géométrie › Géométrie repérée › équations de droites",
+			"Géométrie › Géométrie repérée › vecteur normal et équation de droite",
+			"Géométrie › Géométrie repérée › milieu et distance"
+		],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-reperee-epby2mz6": {
+		"nodes": ["Géométrie › Géométrie repérée › équation de cercle"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-reperee-jkxmctvr": {
+		"nodes": ["Géométrie › Géométrie repérée › vecteur normal et équation de droite"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-reperee-mp8rcu2r": {
+		"nodes": ["Géométrie › Géométrie repérée › équation de cercle"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-reperee-nbkkyzzt": {
+		"nodes": [
+			"Géométrie › Géométrie repérée › projeté orthogonal",
+			"Géométrie › Géométrie repérée › équations de droites"
+		],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-reperee-p5gpfq3k": {
+		"nodes": [
+			"Géométrie › Géométrie repérée › équation de cercle",
+			"Géométrie › Géométrie repérée › vecteur normal et équation de droite"
+		],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-reperee-q4r7g36x": {
+		"nodes": [
+			"Géométrie › Géométrie repérée › équation de cercle",
+			"Géométrie › Géométrie repérée › vecteur normal et équation de droite"
+		],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-reperee-qhfs42nz": {
+		"nodes": ["Géométrie › Géométrie repérée"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-reperee-su3rjh2c": {
+		"nodes": [
+			"Géométrie › Géométrie repérée › équation de cercle",
+			"Fonctions › Second degré › parabole"
+		],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-reperee-vcq34xn3": {
+		"nodes": ["Géométrie › Géométrie repérée › vecteur normal et équation de droite"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-reperee-w3ked5zz": {
+		"nodes": ["Géométrie › Géométrie repérée › équation de cercle"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-reperee-wuxnkkv6": {
+		"nodes": ["Géométrie › Géométrie repérée › équation de cercle"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-reperee-wxbnzebr": {
+		"nodes": ["Géométrie › Géométrie repérée › vecteur normal et équation de droite"],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-reperee-z646srhf": {
+		"nodes": [
+			"Géométrie › Géométrie repérée › équations de droites",
+			"Géométrie › Géométrie repérée › vecteur normal et équation de droite"
+		],
+		"levels": ["1_SPE"]
+	},
+	"geometrie-reperee-zcnsskrt": {
+		"nodes": ["Géométrie › Géométrie repérée › milieu et distance"],
+		"levels": ["1_SPE"]
+	},
+	"kqzh9gve": {
+		"nodes": [
+			"Fonctions › Second degré › variations",
+			"Fonctions › Dérivation › variations et extremums",
+			"Algèbre › Inéquations : second degré"
+		],
+		"levels": ["1_SPE"]
+	},
+	"optimisation-5bxcedj4": {
+		"nodes": [],
+		"levels": ["1_SPE"]
+	},
+	"optimisation-6ahh4947": {
+		"nodes": ["Fonctions › Dérivation › variations et extremums"],
+		"levels": ["1_SPE"]
+	},
+	"optimisation-82cmvnsg": {
+		"nodes": ["Fonctions › Second degré › parabole"],
+		"levels": ["1_GEN", "1_SPE", "1_TECHNO"]
+	},
+	"optimisation-a9mj6a7j": {
+		"nodes": [
+			"Fonctions › Second degré › variations",
+			"Fonctions › Dérivation › variations et extremums"
+		],
+		"levels": ["1_SPE"]
+	},
+	"optimisation-agbrxb7a": {
+		"nodes": ["Fonctions › Second degré › variations", "Fonctions › Second degré › racines"],
+		"levels": ["1_SPE"]
+	},
+	"optimisation-dhzpq4cc": {
+		"nodes": ["Fonctions › Second degré › variations", "Fonctions › Second degré › racines"],
+		"levels": ["1_SPE"]
+	},
+	"optimisation-fct9g4bd": {
+		"nodes": [],
+		"levels": ["1_SPE"]
+	},
+	"optimisation-gah5skzn": {
+		"nodes": ["Algèbre › Équations : second degré", "Fonctions › Second degré"],
+		"levels": ["1_SPE"]
+	},
+	"optimisation-gj85n6au": {
+		"nodes": [
+			"Fonctions › Second degré › variations",
+			"Fonctions › Dérivation › variations et extremums"
+		],
+		"levels": ["1_SPE"]
+	},
+	"optimisation-j8zmhxzk": {
+		"nodes": [],
+		"levels": ["1_SPE"]
+	},
+	"optimisation-n9de4ech": {
+		"nodes": [
+			"Fonctions › Second degré › variations",
+			"Fonctions › Dérivation › variations et extremums"
+		],
+		"levels": ["1_SPE"]
+	},
+	"optimisation-p8nygyvs": {
+		"nodes": [
+			"Fonctions › Second degré › variations",
+			"Fonctions › Dérivation › variations et extremums"
+		],
+		"levels": ["1_SPE"]
+	},
+	"optimisation-rgv6dpsp": {
+		"nodes": [
+			"Fonctions › Second degré › variations",
+			"Fonctions › Dérivation › variations et extremums"
+		],
+		"levels": ["1_SPE"]
+	},
+	"optimisation-sd72zuez": {
+		"nodes": [
+			"Fonctions › Second degré › variations",
+			"Fonctions › Dérivation › variations et extremums"
+		],
+		"levels": ["1_SPE"]
+	},
+	"optimisation-zt9q7f2y": {
+		"nodes": [],
+		"levels": ["1_GEN", "1_SPE", "1_TECHNO"]
+	},
+	"probabilites-2kvbb7hh": {
+		"nodes": [
+			"Probabilités › Probabilités conditionnelles › épreuves indépendantes successives",
+			"Probabilités › Probabilités conditionnelles › arbres pondérés"
+		],
+		"levels": ["1_SPE"]
+	},
+	"probabilites-495xdqcm": {
+		"nodes": [
+			"Probabilités › Probabilités conditionnelles › arbres pondérés",
+			"Probabilités › Probabilités conditionnelles › indépendance"
+		],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"probabilites-5kbhwznb": {
+		"nodes": ["Probabilités › Probabilités conditionnelles › arbres pondérés"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"probabilites-5krfwba4": {
+		"nodes": [
+			"Probabilités › Probabilités conditionnelles",
+			"Probabilités › Probabilités conditionnelles › arbres pondérés"
+		],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"probabilites-753ncehh": {
+		"nodes": ["Probabilités › Probabilités conditionnelles › épreuves indépendantes successives"],
+		"levels": ["1_GEN", "1_SPE", "1_TECHNO"]
+	},
+	"probabilites-987eb535": {
+		"nodes": [],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"probabilites-98rjkcdw": {
+		"nodes": ["Probabilités › Probabilités conditionnelles › indépendance"],
+		"levels": ["1_SPE"]
+	},
+	"probabilites-aj2zbf4w": {
+		"nodes": ["Probabilités › Probabilités conditionnelles"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"probabilites-ba6z5haz": {
+		"nodes": ["Probabilités › Probabilités conditionnelles"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"probabilites-ckqqywvf": {
+		"nodes": [
+			"Probabilités › Probabilités conditionnelles",
+			"Probabilités › Probabilités conditionnelles › arbres pondérés"
+		],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"probabilites-d8e738md": {
+		"nodes": [],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"probabilites-dqw6eh9e": {
+		"nodes": ["Probabilités › Probabilités conditionnelles › épreuves indépendantes successives"],
+		"levels": ["1_GEN", "1_SPE", "1_TECHNO"]
+	},
+	"probabilites-e9w8gnwk": {
+		"nodes": [],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"probabilites-edrfxvby": {
+		"nodes": ["Probabilités › Probabilités conditionnelles › tableaux croisés"],
+		"levels": ["2"]
+	},
+	"probabilites-ejzaaasc": {
+		"nodes": [
+			"Probabilités › Probabilités conditionnelles › tableaux croisés",
+			"Probabilités › Probabilités conditionnelles › arbres pondérés"
+		],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"probabilites-fsbt6tgr": {
+		"nodes": [],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"probabilites-haxzkcgd": {
+		"nodes": ["Probabilités › Probabilités conditionnelles › arbres pondérés"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"probabilites-n97v4zqg": {
+		"nodes": ["Probabilités › Probabilités conditionnelles › arbres pondérés"],
+		"levels": ["2"]
+	},
+	"probabilites-nr3xtjza": {
+		"nodes": ["Probabilités › Probabilités conditionnelles › indépendance"],
+		"levels": ["1_GEN", "1_SPE", "1_TECHNO"]
+	},
+	"probabilites-qfpjseuc": {
+		"nodes": ["Probabilités › Probabilités conditionnelles › indépendance"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"probabilites-trnxbxuz": {
+		"nodes": [
+			"Statistiques › Échantillonnage › simulation",
+			"Intégration › Intégrale et aire › aire algébrique"
+		],
+		"levels": ["1_SPE"]
+	},
+	"probabilites-z39wwetb": {
+		"nodes": ["Probabilités › Probabilités conditionnelles › tableaux croisés"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"probabilites-zemf53fp": {
+		"nodes": [
+			"Probabilités › Probabilités conditionnelles › probabilités totales",
+			"Probabilités › Variables aléatoires › loi d'une variable aléatoire"
+		],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"variables-aleatoires-25v7urmm": {
+		"nodes": ["Probabilités › Variables aléatoires › espérance"],
+		"levels": ["1_SPE"]
+	},
+	"variables-aleatoires-46vny39j": {
+		"nodes": [],
+		"levels": ["1_SPE"]
+	},
+	"variables-aleatoires-4yee3scz": {
+		"nodes": ["Probabilités › Variables aléatoires › loi d'une variable aléatoire"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"variables-aleatoires-63dxsqwh": {
+		"nodes": ["Probabilités › Variables aléatoires › espérance"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"variables-aleatoires-6pnafv3g": {
+		"nodes": [],
+		"levels": ["1_SPE"]
+	},
+	"variables-aleatoires-6zstmr2c": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"variables-aleatoires-7a9mhzaz": {
+		"nodes": [],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"variables-aleatoires-85peyr4q": {
+		"nodes": ["Probabilités › Variables aléatoires › espérance"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"variables-aleatoires-979c94y7": {
+		"nodes": [],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"variables-aleatoires-ahtn9c2s": {
+		"nodes": [
+			"Algorithmique › Listes › parcourir une liste",
+			"Statistiques › Représenter des données › effectifs et fréquences"
+		],
+		"levels": ["1_SPE"]
+	},
+	"variables-aleatoires-auz4hggm": {
+		"nodes": ["Probabilités › Variables aléatoires › loi d'une variable aléatoire"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"variables-aleatoires-b8ykh8r4": {
+		"nodes": [
+			"Statistiques › Échantillonnage › fluctuation",
+			"Statistiques › Échantillonnage › simulation"
+		],
+		"levels": ["1_SPE"]
+	},
+	"variables-aleatoires-denzckaz": {
+		"nodes": ["Probabilités › Variables aléatoires › variance et écart-type"],
+		"levels": ["1_SPE"]
+	},
+	"variables-aleatoires-g4ep3bsr": {
+		"nodes": [],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"variables-aleatoires-jfs94spf": {
+		"nodes": ["Probabilités › Variables aléatoires › espérance"],
+		"levels": ["1_SPE"]
+	},
+	"variables-aleatoires-qjwvsfvs": {
+		"nodes": [
+			"Probabilités › Variables aléatoires › variance et écart-type",
+			"Probabilités › Variables aléatoires › espérance"
+		],
+		"levels": ["1_SPE"]
+	},
+	"variables-aleatoires-rupju366": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"variables-aleatoires-spt436dt": {
+		"nodes": [
+			"Probabilités › Variables aléatoires › espérance",
+			"Statistiques › Échantillonnage › simulation"
+		],
+		"levels": ["1_SPE"]
+	},
+	"variables-aleatoires-sqxjsphx": {
+		"nodes": ["Probabilités › Variables aléatoires › espérance"],
+		"levels": ["1_SPE"]
+	},
+	"variables-aleatoires-sx8xpqwb": {
+		"nodes": ["Probabilités › Variables aléatoires › espérance"],
+		"levels": ["1_SPE"]
+	},
+	"variables-aleatoires-v3hvmb7t": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"variables-aleatoires-v9437c38": {
+		"nodes": ["Probabilités › Variables aléatoires › loi d'une variable aléatoire"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"variables-aleatoires-vvwrec7g": {
+		"nodes": [],
+		"levels": ["1_SPE"]
+	},
+	"variables-aleatoires-wbxd6cp3": {
+		"nodes": ["Probabilités › Variables aléatoires › variance et écart-type"],
+		"levels": ["1_SPE"]
+	},
+	"variables-aleatoires-x6acxqch": {
+		"nodes": ["Probabilités › Variables aléatoires › espérance"],
+		"levels": ["1_SPE"]
+	},
+	"variables-aleatoires-xqpr2dh5": {
+		"nodes": ["Probabilités › Variables aléatoires › espérance"],
+		"levels": ["1_SPE"]
+	},
+	"variables-aleatoires-y5h43ze2": {
+		"nodes": [],
+		"levels": ["1_SPE"]
+	},
+	"variables-aleatoires-yejep2p6": {
+		"nodes": ["Probabilités › Variables aléatoires › espérance"],
+		"levels": ["1_SPE"]
+	},
+	"variables-aleatoires-zkwtrutb": {
+		"nodes": ["Probabilités › Variables aléatoires › espérance"],
+		"levels": ["1_SPE"]
+	}
+}
