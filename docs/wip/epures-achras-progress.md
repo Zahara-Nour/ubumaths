@@ -2,16 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, chantier `regles-reponses` clos._
+_Mis à jour le 2026-12-23, phase 0 de la récréation écrite._
 
 - **État** : étapes 1 à 3 finies. Bloc en prod (v0.171.0), 7 modèles du lot 1 publiés. **Récréation** (étape 4) :
-  phase 0 en cours. Question 1 réglée : compte partout
-  ([ADR 0060](../adr/0060-reponses-comptees-partout-acquis-sur-deux-jours.md)), lieu de trace `recreation`, écrit par le
-  serveur seul, sans migration ([journal archivé](../archive/wip/regles-reponses-progress.md)).
-- **Prochaine action** : questions 2 à 5 de [nouveau-defi.md](../pratiques/nouveau-defi.md), une par message ; puis
-  lot 2 (tangente, centre, carré).
-- **En attente de David** : question 2, posée le 2026-12-23 : jouable sans compte, gains et classement réservés aux
-  élèves connectés (comme les Comptes) ?
+  questions 1 à 5 tranchées par David, phase 0 écrite (§ Étape 4), rien de codé.
+- **Prochaine action** : dès la validation de la phase 0, ouvrir un worktree et coder (tests d'abord). Ensuite le lot 2
+  (tangente, centre, carré), puis l'épure du jour et le classement.
+- **En attente de David** : valider la phase 0 de la récréation (§ Étape 4), question d'accès comprise.
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; `hauteur(A, B, C)` refusée
   sur papier uni (écrire `perpendiculaire(A, BC)`) ; instruction imbriquée
@@ -259,3 +256,55 @@ Déjà décidé ([ADR 0038](../adr/0038-contenu-d-une-trace.md)) : une trace par
 - **Existant en prod** : 16 points acquis, dont 13 en un seul jour (7 élèves). David : on les **recalcule**.
 - **À reprendre dans le code** : `update_student_point_state`, `reviewBestOfDay` et ses appels ; `isPointLost`
   (Mathoux) croirait « perdu » un point réussi un seul jour et endormirait le Mathou.
+
+## Étape 4 : la récréation (2026-12-23)
+
+**Tranché par David (« je valide », 2026-12-23)** :
+
+- **Q1** compte comme du travail : oui ([ADR 0060](../adr/0060-reponses-comptees-partout-acquis-sur-deux-jours.md)).
+- **Q2** jouable sans compte ; gains (et classement, plus tard) réservés aux élèves connectés.
+- **Q3** campagne de 20 épures, les 20 variations des 7 modèles publiés ; avancement dans le navigateur.
+- **Q4** épure du jour et classement de l'école : **après le lot 2** (7 constructions, la même reviendrait chaque semaine).
+- **Q5** une gidouille par jour, à la première épure réussie, rejugée par le serveur.
+- **Juste mais trop longue** : pas gagnée, aucun gain, mais réponse enregistrée **juste**, comme en série.
+
+### Phase 0 (écrite le 2026-12-23, à valider)
+
+**Nominal**
+
+1. Carte « Les Épures d'Achras » dans « Jeux », page publique `/games/epures`.
+2. 20 épures numérotées, les mêmes figures pour tous : médiatrice (1 à 3), milieu (4 à 6), triangle équilatéral
+   (7 à 9), bissectrice (10 à 12), perpendiculaire (13 et 14), hauteur (15 à 17), parallèle (18 à 20).
+3. L'énoncé est celui du modèle, sans décor. Le nombre de gestes visé et le nombre de gestes tracés sont affichés.
+4. Juste et dans le budget : épure gagnée, la suivante s'ouvre. Moins de gestes que l'auteur : gagnée aussi.
+5. Juste mais trop longue : « Juste, mais en 5 gestes : on peut en 3. » Pas gagnée ; **la suivante s'ouvre quand même**.
+   L'élève peut effacer et recommencer.
+6. Élève connecté : chaque construction vérifiée, juste ou fausse, compte comme une réponse au modèle.
+7. Première épure gagnée du jour : 1 gidouille. Valeur pour le bonus de la semaine : 2 (épures 1 à 6), 3 (7 à 12),
+   4 (13 et 14), 5 (15 à 20).
+
+**Limite**
+
+8. Sans compte, prof ou parent : tout se joue, rien n'est enregistré ni gagné.
+9. Élève sans consentement parental : pareil, avec le message habituel.
+10. Élève sans école : la réponse compte, pas de gidouille.
+11. Épure déjà gagnée : elle se rejoue, la réponse compte, pas de seconde gidouille le même jour.
+12. Autre appareil ou navigateur effacé : on repart de l'épure 1.
+13. Même construction revérifiée sans rien changer : une seule réponse.
+14. Ni indice ni corrigé dans le jeu.
+
+**Erreur**
+
+15. Construction fausse ou tracée à l'œil : message habituel du juge, rien d'effacé.
+16. Envoi forgé (épure inconnue, construction illisible) : 400, rien d'enregistré ni versé.
+17. Serveur en panne : l'épure reste gagnée à l'écran, « Gidouille non enregistrée, réessaie plus tard ».
+18. Réponse non enregistrée : la gidouille est versée quand même, l'erreur est journalisée.
+19. Modèle dépublié : l'épure est dite indisponible et ne bloque pas la suivante.
+
+**Base et accès** : une migration additive, le type `epures` dans la liste blanche de `credit_daily_game_reward`. Aucune
+table. **Personne ne lit rien de plus qu'avant.**
+
+**Compendium** : une ligne à la fiche du Professeur Achras.
+
+**Ajouts de Claude, à valider avec le reste** : la suivante s'ouvre après une épure juste mais trop longue (5), les
+valeurs du bonus de la semaine (7), ni indice ni corrigé (14).
