@@ -1009,6 +1009,10 @@ f(x) = x^2 - 2
 Bornes à virgule décimale permises (`x: -2,5 ; 3`, écart D40) : le point-virgule sépare les deux
 bornes, la virgule y est décimale ; de même pour `y:` et `droite:`.
 
+**Nom d'une courbe** (`nom=\mathcal{C}_f`) : placé seul vers la droite du plus long morceau visible (`labelAnchor`,
+`courbe-scene.ts`), à l'écart des points nommés et des autres noms et, quand une des six positions essayées le
+permet, des deux axes (une courbe qui tend vers 0 y cachait son nom).
+
 **Titres d'axes** — `axes: x = Durée (min) ; y = Température (°C)` (un axe ou les deux, 60 caractères
 au plus, `spec.axisTitles`), au bout de chaque axe, à l'écran (`Courbe.svelte`) et au PDF
 (`courbe-typst.ts`, chaîne Typst entre guillemets : un `#` ou un `[` ne casse pas la fiche). Refusé :
