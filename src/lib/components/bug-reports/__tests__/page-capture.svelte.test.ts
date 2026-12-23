@@ -17,7 +17,7 @@ afterEach(() => {
 describe('pages sans image', () => {
 	it('messagerie, chat, tuteur, modération : aucune page n’échappe', () => {
 		const talk = routeIds.filter((id) =>
-			/\/(messages|chat|tuteur|moderation|notifications|trade)(\/|$)/.test(id)
+			/\/(messages|chat|tuteur|pere-ubu|moderation|notifications|reports|trade)(\/|$)/.test(id)
 		);
 		expect(talk.length).toBeGreaterThan(8);
 		expect(talk.filter((id) => canCapturePage(id))).toEqual([]);
@@ -27,6 +27,20 @@ describe('pages sans image', () => {
 		expect(canCapturePage('/(public)/automaths/test')).toBe(true);
 		expect(canCapturePage('/(protected)/dashboard/student/chatterie')).toBe(true);
 		expect(canCapturePage(null)).toBe(true);
+	});
+});
+
+describe('conversations posées dans une autre page', () => {
+	const sources = import.meta.glob<string>(
+		['/src/lib/components/ChatBot.svelte', '/src/lib/components/tutor/TutorChat.svelte'],
+		{ query: '?raw', import: 'default', eager: true }
+	);
+
+	it('le tuteur et le Père Ubu s’excluent de l’image', () => {
+		expect(Object.keys(sources)).toHaveLength(2);
+		for (const source of Object.values(sources)) {
+			expect(source).toContain('data-capture="exclude"');
+		}
 	});
 });
 

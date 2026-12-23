@@ -245,14 +245,15 @@ describe('l’image de la page', () => {
 		expect(uploads()).toHaveLength(0);
 	});
 
-	it('encore en préparation : le signalement n’attend pas, l’image suit', async () => {
+	it('pas encore montrée : elle ne part pas, même prête juste après', async () => {
 		let finish: (blob: Blob) => void = () => {};
 		await openWith(new Promise((done) => (finish = done)));
+		expect(screen.getByRole('checkbox').elements()).toHaveLength(0);
 		await choice('Autre').click();
 		await vi.waitFor(() => expect(problemReport.open).toBe(false));
-		expect(uploads()).toHaveLength(0);
 		finish(jpeg);
-		await vi.waitFor(() => expect(uploads()).toHaveLength(1));
+		await new Promise((done) => setTimeout(done, 100));
+		expect(uploads()).toHaveLength(0);
 	});
 
 	it('ratée : la case disparaît et le signalement part sans elle', async () => {

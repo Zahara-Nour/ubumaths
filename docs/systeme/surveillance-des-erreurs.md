@@ -62,7 +62,8 @@ navigateur, la taille de l'écran, la version du site et les dernières actions 
 cliqué, jamais ce qu'on a tapé, ni un nom). **Dans un exercice**, partent aussi la question ou
 l'exercice affiché et la réponse commencée : le panneau l'annonce. **Une image de la page** est jointe
 aussi : on la voit en petit, et une case la retire. Les textes tapés dans un champ y sont remplacés par
-des points ; dans la messagerie, le chat et la modération, il n'y a jamais d'image. L'admin reçoit une notification à chaque signalement neuf.
+des points ; dans la messagerie, le chat et la modération, il n'y a jamais d'image, et une conversation avec le
+tuteur n'y paraît pas. L'admin reçoit une notification à chaque signalement neuf.
 
 <!-- capture: /dashboard/bug-reports compte=eleve zone="[data-slot=card]:has([data-slot=card-content] button)" -->
 
@@ -387,9 +388,10 @@ _Vérifié le 2026-12-08._
 - **Image de la page** (`page-capture.ts`, `@zumer/snapdom` chargé à la demande) : prise à l'ouverture,
   sans retarder le panneau, limitée à l'écran visible, en JPEG. Choisi après essai sur de vraies pages à
   formules (2026-12-23) : 0,1 à 0,35 s, contre 0,3 à 7 s pour `modern-screenshot` et `html-to-image` ;
-  moteurs de Chrome et de Safari. Envoyée **après** le signalement (`/screenshot`), qui n'attend
-  jamais : ratée ou à plus de 10 s, il est déjà arrivé. ⚠️ `PRIVATE_SEGMENTS` : pages sans image, à
-  compléter pour toute nouvelle page de conversation. ⚠️ `maskTypedText` masque les champs sur la
+  moteurs de Chrome et de Safari. Envoyée **après** le signalement (`/screenshot`), et seulement
+  si elle a été montrée : ratée ou en retard, le signalement part sans elle. ⚠️ `PRIVATE_SEGMENTS` : pages sans image, à
+  compléter pour toute nouvelle page de conversation ; un composant de conversation posé ailleurs
+  porte `data-capture="exclude"` (`TutorChat`, `ChatBot`). ⚠️ `maskTypedText` masque les champs sur la
   copie, sauf `math-field` (réponse annoncée).
 - **Travail en cours** (`work-in-progress.svelte.ts`, `session_context.work`) : `QuestionCard`,
   `FlashCard`, `ExerciseDisplay`, la fenêtre d'un exercice de fiche et la page d'un exercice Python se

@@ -193,7 +193,8 @@
 				derniers clics, votre navigateur, la taille de votre écran et, dans un exercice, la question
 				affichée et votre réponse en cours. Une image de la page est jointe, sauf dans la messagerie
 				et le chat ; elle vous est montrée avant l'envoi et vous pouvez la retirer. Les textes tapés
-				dans les champs y sont masqués. Seul l'administrateur du site lit ces signalements.
+				dans les champs y sont masqués, sauf une réponse en mathématiques ; le nom d'un camarade
+				affiché sur la page peut y figurer. Seul l'administrateur du site lit ces signalements.
 			</p>
 
 			<h3>3.5 Données NON collectées</h3>

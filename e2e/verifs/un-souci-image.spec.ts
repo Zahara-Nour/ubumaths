@@ -23,6 +23,12 @@ const PHONE = { viewport: { width: 375, height: 667 }, isMobile: true, hasTouch:
 
 test.beforeAll(async () => {
 	assertLocalServerEnv();
+	// 10 signalements par heure : sans remise à zéro, des passages rapprochés finissent en 429
+	await sql(
+		`delete from rate_limits where key in (
+		   select prefix || id from profiles, unnest(array['bug-report:', 'bug-report-screenshot:']) prefix
+		    where email = 'eleve01@local.test')`
+	);
 	await mkdir(SHOTS, { recursive: true });
 });
 test.beforeEach(() => {

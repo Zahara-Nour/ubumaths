@@ -2,20 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, après #4484._
+_Mis à jour le 2026-12-23, avec la PR de la partie 3._
 
-- **État** : parties 1 (#4479) et 2 (#4484, question et réponse en cours) mergées ; migration de la
-  partie 1 en prod ; tout arrive chez les élèves au prochain `pnpm deploy:prod`
-- **Prochaine action** : partie 3 (image de la page, retirable), nouveau worktree : commencer par
-  l'essai sur de vraies pages avec formules
-- **Page de confidentialité** (tranché par David, 2026-12-23) : une phrase sur le contenu des
-  signalements, dans la PR de la partie 3, image comprise. ⚠️ `deploy:prod` demandé avant la partie 3
-  → livrer d'abord la phrase seule (texte au journal, « Confidentialité »)
+- **État** : parties 1 (#4479), 2 (#4484) et 3 (image de la page, politique v1.8) faites ; tout arrive
+  chez les élèves au prochain `pnpm deploy:prod`. Aucune migration en attente
+- **Prochaine action** : PR de la partie 3 mergée → clôture : recompter le découpage, verser le
+  durable (déjà dans `surveillance-des-erreurs.md`), archiver ce journal
 - **En attente de David** : `pnpm deploy:prod`, quand il le décide
-- **Pièges** : rejouer aussi les tests des **pages** qui contiennent le bouton (`automaths/test`), leur
-  page simulée doit avoir `data` ; `page_url` = liste blanche de paramètres (`report-page-url.ts`) ;
-  deux suites client et le typecheck ensemble = échecs au délai de 20 s, rejouer seul avant de conclure
-- **Worktree** : aucun (retiré par `pr:merger`)
+- **Pièges** : nouvelle page ou composant de conversation → `PRIVATE_SEGMENTS` ou
+  `data-capture="exclude"` ; rejouer aussi les tests des **pages** qui contiennent le bouton ;
+  `page_url` = liste blanche (`report-page-url.ts`)
+- **Worktree** : `ubumaths-wt-un-souci-image`, retiré par `pr:merger`
 
 ## Pourquoi
 
@@ -96,9 +93,12 @@ arrivaient au journal après le signalement et n'y étaient pas jointes ; une ad
 
 - **Essai d'abord** (8 pages réelles, téléphone simulé) : `@zumer/snapdom` retenu, 0,1 à 0,35 s contre
   jusqu'à 7 s pour les deux autres ; formules, champ de maths et clavier fidèles, Safari compris.
-- Image prise à l'ouverture, cochée d'avance, montrée en petit ; elle part après le signalement.
+- Image prise à l'ouverture, cochée d'avance, montrée en petit ; elle part après le signalement,
+  seulement si elle a été montrée.
 - **Trouvé à l'écran, pas par les tests** : le masquage des champs couvrait aussi la réponse en maths
   (MathLive rend son champ éditable) ; test ajouté avec un vrai `math-field`.
+- **Revue de sécurité** : la conversation du tuteur, à côté d'un exercice, était photographiée →
+  `data-capture="exclude"` sur le composant. L'image pas encore montrée ne part plus.
 - Sans image : messagerie, chat, tuteur, modération, notifications, échanges, liste des signalements.
 - Confidentialité : politique v1.8 § 3.4 (vouvoiement de la page), registre T7, AIPD.
 

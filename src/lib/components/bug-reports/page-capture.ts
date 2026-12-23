@@ -7,7 +7,8 @@
  * page.
  *
  * ⚠️ Messagerie, chat, tuteur, modération : jamais d'image (phase 0, point 4), car elle
- * montrerait les mots d'un camarade. Ailleurs, les textes tapés dans un champ sont remplacés par
+ * montrerait les mots d'un camarade. Une conversation posée dans une autre page (tuteur à côté d'un
+ * exercice) porte `data-capture="exclude"` : sa place reste vide sur l'image. Ailleurs, les textes tapés dans un champ sont remplacés par
  * des points sur la copie ; une réponse en maths (`math-field`) reste lisible.
  */
 
@@ -22,6 +23,8 @@ const PRIVATE_SEGMENTS: ReadonlySet<string> = new Set([
 	'messages',
 	'moderation',
 	'notifications',
+	'pere-ubu',
+	'reports',
 	'trade',
 	'tuteur',
 	'tutor-stats'
@@ -89,7 +92,8 @@ async function draw(): Promise<Blob> {
 		backgroundColor: getComputedStyle(document.body).backgroundColor,
 		// Le panneau du signalement s'exclut lui-même (`data-capture="exclude"`)
 		exclude: '[data-slot="dialog-overlay"]',
-		excludeMode: 'remove',
+		// Garde la place : la page ne se réorganise pas sur l'image
+		excludeMode: 'hide',
 		plugins: [maskPlugin]
 	});
 }

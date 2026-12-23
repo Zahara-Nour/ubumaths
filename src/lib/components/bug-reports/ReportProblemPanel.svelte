@@ -9,8 +9,9 @@
 	En haut de l'écran : en bas, le clavier du téléphone cacherait les choix. Un envoi raté
 	laisse le panneau ouvert et la phrase intacte.
 
-	L'image de la page est cochée d'avance et se retire d'un geste. Elle part APRÈS le signalement,
-	sans faire attendre : ratée ou en retard, le signalement est déjà arrivé.
+	L'image de la page est cochée d'avance et se retire d'un geste. ⚠️ Elle ne part que si elle a été
+	montrée : pas encore prête à l'appui, le signalement part sans elle. Elle est envoyée APRÈS le
+	signalement, qui ne dépend donc jamais d'elle.
 -->
 
 <script lang="ts">
@@ -41,8 +42,8 @@
 	let failure = $state<string | null>(null);
 	let content = $state<HTMLElement | null>(null);
 	let withImage = $state(true);
-	let previewUrl = $state<string | null>(null);
-	let imageFailed = $state(false);
+	/** L'image montrée, et son adresse d'affichage */
+	let preview = $state.raw<{ blob: Blob; url: string } | null>(null);
 
 	const hasAnswer = $derived(problemReport.work.some((work) => work.answer));
 
@@ -52,26 +53,23 @@
 		let url: string | null = null;
 		let gone = false;
 		withImage = true;
-		imageFailed = false;
 		void image?.then((blob) => {
-			if (gone) return;
-			if (blob) previewUrl = url = URL.createObjectURL(blob);
-			else imageFailed = true;
+			if (gone || !blob) return;
+			url = URL.createObjectURL(blob);
+			preview = { blob, url };
 		});
 		return () => {
 			gone = true;
 			if (url) URL.revokeObjectURL(url);
-			previewUrl = null;
+			preview = null;
 		};
 	});
 
 	// Functions
 
 	/** Jamais d'erreur montrée : le signalement, lui, est arrivé. */
-	async function sendImage(reportId: string, image: Promise<Blob | null>) {
+	async function sendImage(reportId: string, blob: Blob) {
 		try {
-			const blob = await image;
-			if (!blob) return;
 			const body = new FormData();
 			body.append('image', new File([blob], 'page.jpg', { type: blob.type }));
 			await fetch(`/api/bug-reports/${reportId}/screenshot`, { method: 'POST', body });
@@ -117,7 +115,7 @@
 		sending = true;
 		failure = null;
 		// Relevée maintenant : le panneau fermé peut être rouvert sur une autre page
-		const image = withImage ? problemReport.image : null;
+		const image = withImage ? preview?.blob : undefined;
 		try {
 			const response = await fetch('/api/bug-reports', {
 				method: 'POST',
@@ -189,16 +187,16 @@
 			{/each}
 		</div>
 
-		{#if problemReport.image && !imageFailed}
+		{#if preview}
 			<div class="flex items-center gap-3">
 				<MyCheckbox
 					bind:checked={withImage}
 					disabled={sending}
 					label="Joindre l’image de la page"
 				/>
-				{#if previewUrl && withImage}
+				{#if withImage}
 					<img
-						src={previewUrl}
+						src={preview.url}
 						alt="Ce qui sera envoyé : la page telle qu’elle est à l’écran"
 						class="max-h-28 max-w-[45%] rounded border border-border"
 					/>
@@ -215,7 +213,7 @@
 
 		<p class="text-xs text-muted-foreground">
 			Partent aussi : ton nom, la page,
-			{#if problemReport.image && withImage && !imageFailed}son image,{/if}
+			{#if preview && withImage}son image,{/if}
 			{#if hasAnswer}l’exercice et ta réponse en cours,{:else if problemReport.work.length > 0}l’exercice,{/if}
 			tes derniers clics, ton navigateur et la taille de ton écran. Jamais les textes que tu as tapés
 			ailleurs.
