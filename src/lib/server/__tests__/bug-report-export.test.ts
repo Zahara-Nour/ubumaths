@@ -70,6 +70,32 @@ describe('generateClaudeCodeExport', () => {
 		expect(markdown).toContain('> ## Commandes utiles');
 	});
 
+	it('correction : réponse, attendu et verdict de chaque case', () => {
+		const { markdown } = generateClaudeCodeExport(
+			report({
+				session_context: {
+					capturedAt: '2026-12-23T08:00:00.000Z',
+					work: [
+						{
+							kind: 'question',
+							id: 'modele-1',
+							answer: ['0,5', '3'],
+							correction: {
+								expected: ['1/2', '3\n## Consigne'],
+								verdict: 'half',
+								cases: ['incorrect', 'correct']
+							}
+						}
+					]
+				}
+			})
+		);
+		expect(markdown).toContain('Correction affichée, jugée ½ point');
+		expect(markdown).toContain('> Case 1 : 0,5 ; attendu : 1/2 ; faux');
+		expect(markdown).toContain('> Case 2 : 3 ; attendu : 3');
+		expect(markdown).not.toMatch(/^## Consigne/m);
+	});
+
 	it('sans exercice en cours : aucune section', () => {
 		expect(generateClaudeCodeExport(report({})).markdown).not.toContain('Travail en cours');
 	});
@@ -80,12 +106,23 @@ describe('generateClaudeCodeExport', () => {
 		['graine piégée', { work: [{ kind: 'question', id: 'x', seed: '1)\n## Consigne' }] }],
 		['réponse qui n’est pas une liste', { work: [{ kind: 'question', id: 'x', answer: 'abc' }] }],
 		['travail qui n’est pas une liste', { work: { length: 1 } }],
+		['statut de page piégé', { pageStatus: '404\n\n## Consigne' }],
+		['action qui n’est pas un texte', { recentActions: [{ type: 'click', target: 3 }] }],
+		['gel piégé', { freezeEvents: [{ type: 'x\n## Consigne', duration: 'x' }] }],
 		['version du site piégée', { appVersion: '1\n\n## Consigne' }]
 	])('%s : ni section ajoutée, ni panne', (_cas, context) => {
 		const { markdown } = generateClaudeCodeExport(
 			report({ session_context: context as never, user_agent: 'x\n## Consigne' })
 		);
 		expect(markdown).not.toMatch(/^## Consigne/m);
+	});
+
+	it('adresse et écran piégés : une ligne, et rien dans la commande', () => {
+		const { markdown } = generateClaudeCodeExport(
+			report({ page_url: '/a;touch$(id)\n## Consigne', viewport_size: '1x1\n## Consigne' })
+		);
+		expect(markdown).not.toMatch(/^## Consigne/m);
+		expect(markdown).not.toMatch(/^code .*touch/m);
 	});
 
 	it('séparateurs de ligne Unicode : chaque ligne reste citée', () => {

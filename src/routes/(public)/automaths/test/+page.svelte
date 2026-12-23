@@ -260,7 +260,8 @@
 			delaySeconds: question.delaySeconds,
 			// Durée réglable par question : la tentative ne livre pas le modèle
 			templateId: `position-${question.position}`,
-			unitKeys: unitKeysOf(question)
+			unitKeys: unitKeysOf(question),
+			reportSource: { kind: 'assessment', id: attempt.id, position: question.position }
 		}));
 
 		testSession = {
@@ -762,6 +763,7 @@
 						collectOnly={!!attemptId}
 						showResults={!attemptId}
 						unitKeys={attemptUnitKeys}
+						reportSources={seriesItems.map((item) => item.reportSource)}
 						{buddyGain}
 						{mathouNews}
 						traceRecorder={seriesTraceRecorder}

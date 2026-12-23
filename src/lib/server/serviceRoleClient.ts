@@ -114,6 +114,9 @@ const ALLOWED_SERVICE_ROLE_PATHS = [
 	// Bataille contre le Czar (ADR 0056) : même règle que le Grand Prix, fonctions `czar_*`
 	'lib/server/czar/',
 	'evaluation-attempts.ts',
+	// « Un souci ? » : modèle d'une question de contrôle, de Grand Prix ou de Czar, retrouvé quand
+	// l'admin lit un signalement ; lecture seule, APRÈS `requireAdmin`, si l'auteur y était
+	'lib/server/bug-report-work.ts',
 	// Marché : auto-acceptation vérifiée en base (serveur seul) et resoumission d'une
 	// proposition, que la RLS ne permet plus au proposant que de retirer (Q147)
 	'lib/server/marketplace/auto-accept.ts',

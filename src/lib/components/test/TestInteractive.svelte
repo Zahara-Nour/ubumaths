@@ -409,6 +409,7 @@
 						size="lg"
 						{collectOnly}
 						unitKeys={currentItem.unitKeys}
+						reportSource={currentItem.reportSource}
 						showCalculator
 						centerBlanks
 					/>

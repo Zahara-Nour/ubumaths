@@ -47,6 +47,7 @@
 	import { computeTestScore } from '#lib/utils/test-score.ts';
 	import type { TestSession, TestResult, TestAnswerResult } from '#lib/types/test.ts';
 	import type { AnswerData } from '#lib/types/question-display.ts';
+	import type { QuestionSource } from '#lib/types/bug-reports.ts';
 	import QuestionCard from '#lib/components/questions/QuestionCard.svelte';
 	import TestTimer from './TestTimer.svelte';
 	import TestResults from './TestResults.svelte';
@@ -81,6 +82,8 @@
 		collectOnly?: boolean;
 		showResults?: boolean;
 		unitKeys?: (string[] | undefined)[];
+		/** Contrôle : où le serveur garde chaque question, pour « Un souci ? » */
+		reportSources?: (QuestionSource | undefined)[];
 		buddyGain?: BuddyGainView | null;
 		mathouNews?: MathouNews | null;
 		traceRecorder?: TraceRecorder | null;
@@ -99,6 +102,7 @@
 		collectOnly = false,
 		showResults = true,
 		unitKeys = [],
+		reportSources = [],
 		buddyGain = null,
 		mathouNews = null,
 		traceRecorder = null,
@@ -430,6 +434,7 @@
 							size="sm"
 							{collectOnly}
 							unitKeys={unitKeys[index]}
+							reportSource={reportSources[index]}
 							centerBlanks
 						/>
 					</div>

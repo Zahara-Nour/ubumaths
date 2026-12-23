@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 420" width="660" height="420" font-family="Helvetica, Arial, sans-serif">
+<title>Le rectangle d'or</title>
+<desc>Un rectangle de 1,618 sur 1. On en retire un carré de 1 sur 1 : il reste un rectangle de 1 sur 0,618, qui a exactement la même forme, car 1 divisé par 0,618 donne encore 1,618. On recommence sans fin ; les quarts de cercle tracés dans les carrés successifs dessinent une spirale.</desc>
+<rect x="0" y="0" width="660" height="420" rx="18" fill="#ffffff"/>
+<rect x="60.0" y="60.0" width="320.0" height="320.0" fill="#fef7e0" stroke="#3c4043" stroke-width="2"/>
+<rect x="380.0" y="60.0" width="197.8" height="197.8" fill="#fce8b2" stroke="#3c4043" stroke-width="2"/>
+<rect x="455.5" y="257.8" width="122.2" height="122.2" fill="#fde293" stroke="#3c4043" stroke-width="2"/>
+<rect x="380.0" y="304.5" width="75.5" height="75.5" fill="#f9cb6b" stroke="#3c4043" stroke-width="2"/>
+<rect x="380.0" y="257.8" width="46.7" height="46.7" fill="#fef7e0" stroke="#3c4043" stroke-width="2"/>
+<rect x="426.7" y="257.8" width="28.9" height="28.9" fill="#fce8b2" stroke="#3c4043" stroke-width="2"/>
+<rect x="437.7" y="286.6" width="17.8" height="17.8" fill="#fde293" stroke="#3c4043" stroke-width="2"/>
+<rect x="426.7" y="293.4" width="11.0" height="11.0" fill="#f9cb6b" stroke="#3c4043" stroke-width="2"/>
+<rect x="426.7" y="286.6" width="6.8" height="6.8" fill="#fef7e0" stroke="#3c4043" stroke-width="2"/>
+<path d="M60.0,380.0 A320.0,320.0 0 0 1 380.0,60.0 A197.8,197.8 0 0 1 577.8,257.8 A122.2,122.2 0 0 1 455.5,380.0 A75.5,75.5 0 0 1 380.0,304.5 A46.7,46.7 0 0 1 426.7,257.8 A28.9,28.9 0 0 1 455.5,286.6 A17.8,17.8 0 0 1 437.7,304.5 A11.0,11.0 0 0 1 426.7,293.4 A6.8,6.8 0 0 1 433.5,286.6" fill="none" stroke="#d93025" stroke-width="3"/>
+<rect x="60" y="60" width="517.8" height="320" fill="none" stroke="#3c4043" stroke-width="3"/>
+<line x1="60" y1="38" x2="577.8" y2="38" stroke="#3c4043" stroke-width="1.5"/>
+<text x="318.9" y="30.0" font-size="18" font-weight="bold" fill="#3c4043" text-anchor="middle">1,618</text>
+<text x="45.0" y="226.0" font-size="18" font-weight="bold" fill="#3c4043" text-anchor="end">1</text>
+<text x="220.0" y="410.0" font-size="18" font-weight="bold" fill="#3c4043" text-anchor="middle">1</text>
+<text x="478.9" y="410.0" font-size="18" font-weight="bold" fill="#d93025" text-anchor="middle">0,618</text>
+</svg>

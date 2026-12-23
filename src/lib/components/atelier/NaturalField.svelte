@@ -24,16 +24,15 @@
 	import {
 		cleanedShortcuts,
 		denominatorOf,
-		exponentOf,
 		fieldLatexFromText,
 		finishedWordLatex,
-		leavesExponent,
 		lineKindOf,
 		proposalsFor,
 		wordAtCaret,
 		type CommandWord,
 		type Proposal
 	} from '#lib/atelier/natural-input.ts';
+	import { leaveNumberExponent, typesCharacter } from '#lib/atelier/leave-exponent.ts';
 	import { CALC_LAYOUT, commandsLayout } from '#lib/atelier/virtual-keyboard.ts';
 	import { withDecimalCommas } from '#lib/atelier/mathfield.ts';
 	import type { KeyAction } from '#lib/calculator/keyboard.ts';
@@ -181,20 +180,6 @@
 		if (/^(?:\d+|[A-Za-z])$/.test(denominator ?? '')) field.position = field.position + 1;
 	}
 
-	/**
-	 * `2^20+1` tapé d'une traite (V357) : le curseur est au bout d'un exposant
-	 * fait d'un nombre, et `typed` ne le continue pas → on redescend. MathLive le
-	 * faisait dès le premier chiffre (`smartSuperscript`, coupé) : « 2²0 ».
-	 */
-	function leaveNumberExponent(typed: string) {
-		if (!field || !field.selectionIsCollapsed) return;
-		const here = field.getElementInfo(field.position);
-		const next = field.getElementInfo(field.position + 1);
-		if (!here?.depth || next?.depth !== here.depth - 1) return;
-		const exponent = exponentOf(next.latex ?? '');
-		if (exponent !== null && leavesExponent(exponent, typed)) field.position = field.position + 1;
-	}
-
 	/** « sur [0;+∞[ » : `smartFence` refermerait le crochet (mesuré, comme les cartes) */
 	function updateSmartFence() {
 		if (field) field.smartFence = !/\\text\{(?:sur|dans)\}/.test(field.value);
@@ -261,7 +246,7 @@
 		}
 		if (action.kind !== 'insert') return;
 		updateSmartFence();
-		if (digitTyped) leaveNumberExponent(action.latex);
+		if (digitTyped) leaveNumberExponent(field, action.latex);
 		digitTyped = false;
 		const terminator = action.latex.length === 1 && '+-=<>'.includes(action.latex);
 		// × et ÷ sortent aussi d'un dénominateur simple (`1/4 × 3` = 3/4, pas 1/12)
@@ -302,7 +287,7 @@
 	/** Valider la ligne : Entrée, le ⏎ du clavier virtuel, ou le bouton du parent. */
 	export function submit() {
 		if (!field) return;
-		leaveNumberExponent('Enter');
+		leaveNumberExponent(field, 'Enter');
 		// Le dernier mot, fini par Entrée (`5 km + 300 m`)
 		finishWord('');
 		if (field.value.trim() === '') return;
@@ -365,11 +350,9 @@
 		const take = () => event.preventDefault();
 		updateSmartFence();
 		// Un caractère, ou ↑ / ↓ (l'historique) : sortir d'un exposant fini, avant MathLive
-		// AltGr de Windows = Ctrl + Alt : `]`, `|`, `}` sont des caractères, pas des raccourcis
-		const shortcut = event.metaKey || (event.ctrlKey && !event.altKey);
-		const character = event.key.length === 1 && !shortcut;
+		const character = typesCharacter(event);
 		if (character || event.key === 'ArrowUp' || event.key === 'ArrowDown') {
-			leaveNumberExponent(event.key);
+			leaveNumberExponent(field, event.key);
 		}
 		if (character) digitTyped = /^\d$/.test(event.key);
 		if (['ArrowUp', 'ArrowDown', 'Enter', 'Tab'].includes(event.key)) updateProposals();

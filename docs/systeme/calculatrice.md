@@ -387,7 +387,8 @@ _Vérifié le 2026-12-08._
   non plus (MathLive écoute un élément `inputmode="none"`). Les touches passent par
   `NaturalField.press(action)`, qui insère comme une frappe (un opérateur finit le mot et sort d'un
   dénominateur simple). Les touches ne prennent pas le focus (`pointerdown` empêché).
-- **Exposant au clavier de l'ordinateur** (V357, `leaveNumberExponent` de `NaturalField`) : un nombre
+- **Exposant au clavier de l'ordinateur** (V357, `leaveNumberExponent`,
+  `src/lib/atelier/leave-exponent.ts`) : un nombre
   reste en haut en entier, signe et virgule compris (`2^20`, `2^-3`, `2^0,5`) ; ce qui suit redescend
   seul (`2^20+1` → 2²⁰ + 1, `x^2+1` → x² + 1). Un exposant avec une lettre (`x^n+1`) ou rempli aux
   touches dessinées (▢^▢) se quitte par →. `smartSuperscript` de MathLive est coupé : il sortait

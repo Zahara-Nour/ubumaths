@@ -12,7 +12,8 @@ couvre:
   - 'src/lib/server/web-vitals/**'
   - src/lib/stores/bugReportsConfig.svelte.ts
   - src/lib/types/bug-reports.ts
-  - 'src/lib/server/{errorMonitoring,healthStats,bug-report-errors,bug-report-export,bug-report-screenshots,docs-scanner,doc-index,doc-search,markdown-parser,search}.ts'
+  - src/lib/utils/bug-report-work.ts
+  - 'src/lib/server/{errorMonitoring,healthStats,bug-report-errors,bug-report-export,bug-report-screenshots,bug-report-work,docs-scanner,doc-index,doc-search,markdown-parser,search}.ts'
   - 'scripts/docs-index/**'
   - src/virtual-docs-index.d.ts
   - 'src/lib/server/validation/{errors,bug-reports,health,search}.ts'
@@ -60,7 +61,9 @@ pas », « Erreur dans l'exercice », « Autre »). **Le choix envoie aussitôt*
 seul (« Ça ne marche pas : Révisions »). Partent sans rien demander : l'adresse de la page, le
 navigateur, la taille de l'écran, la version du site et les dernières actions (sur quel bouton on a
 cliqué, jamais ce qu'on a tapé, ni un nom). **Dans un exercice**, partent aussi la question ou
-l'exercice affiché et la réponse commencée : le panneau l'annonce. **Une image de la page** est jointe
+l'exercice affiché et la réponse commencée : le panneau l'annonce. **Sur une correction**, partent la
+réponse validée, la réponse attendue et le verdict ; en fin de série ou de contrôle, chaque correction
+a son lien « Un souci avec cette correction ? », qui vise celle-là. **Une image de la page** est jointe
 aussi : on la voit en petit, et une case la retire. Ce qu'on a écrit dans la page y reste
 lisible, sauf un mot de passe, remplacé par des points ; dans la messagerie, le chat et la modération, il n'y a jamais d'image, et une conversation avec le
 tuteur n'y paraît pas. L'admin reçoit une notification à chaque signalement neuf.
@@ -90,13 +93,17 @@ une évaluation, une série, un chapitre ou un document par son titre ou ses tag
 
 - **Signaler un problème** : « Un souci ? », dans la barre du haut, puis un des trois choix. Pendant
   une séance, où cette barre est couverte, le bouton est à côté de « Quitter » ; il est aussi sur la
-  page d'erreur. Si l'envoi échoue, la phrase reste : il suffit de réessayer.
+  page d'erreur, et sous chaque correction de fin de série. Si l'envoi échoue, la phrase reste : il suffit de réessayer.
 - **Suivre ses signalements** : « Mes Signalements » (menu de l'élève ; le prof n'a pas ce lien,
   mais la page s'ouvre pour lui aussi). Chacun montre son état (en attente, pris en compte, en
   cours, résolu, non corrigé, doublon) et la réponse de l'admin.
 
 **L'admin** :
 
+- **Comprendre un signalement fait dans une question** : sa fiche montre le modèle, le tirage, et pour
+  chaque case la réponse de l'élève, l'attendu et le verdict. « Rejouer cette question » rouvre le même
+  tirage avec sa réponse, corrigée de nouveau, puis la question à refaire. En contrôle, en Grand Prix
+  et contre le Czar, l'élève ne connaît pas le modèle : l'admin seul le voit.
 - **Lire les erreurs** : « Suivi des erreurs ». En haut, les chiffres des dernières 24 h ;
   puis des filtres (type, gravité, résolue ou non, recherche dans le message) ; puis les erreurs,
   regroupées, la plus fréquente d'abord. « Voir détails » ouvre une erreur ; on la marque
@@ -395,6 +402,17 @@ _Vérifié le 2026-12-08._
   d'une proposition d'échange, mot de passe provisoire d'un élève). ⚠️ `maskSecrets` ne masque que
   les mots de passe, affichés compris (`data-secret`, posé par `MyPasswordInput`) : tous les textes tapés
   masqués, on ne comprenait plus le problème (David, 2026-12-23).
+- **Correction** (`WorkInProgress.correction`, `values`, `source`) : `CorrectionCard` ne joint la réponse
+  que si `own` (la copie d'un élève lue par le prof n'est jamais jointe) ; `FlashCard`, une fois validée,
+  ou par `ownAnswer` (question ratée d'un jeu). `values` est la réponse brute, pour rejouer.
+- **Modèle caché** (`bug-report-work.ts`) : contrôle, Grand Prix et Czar ne joignent qu'un repère
+  (`source` : partie et rang). ⚠️ L'auteur relit son signalement : le modèle retrouvé ne s'y écrit
+  **pas** (corrigée, la question a déjà donné son modèle à l'élève, jamais sa graine), `attachReportWork` le joint à la lecture, après `requireAdmin`, et seulement si l'auteur
+  était dans la partie. `/dashboard/admin/bug-reports/[reportId]/rejouer` : question gardée telle
+  quelle si elle existe, sinon tirage refait (modèle modifié depuis : la page le dit).
+- **Cartes à deux faces sur l'image** : l'image ignore `backface-visibility` et dessinait le verso, donc
+  la réponse. Toute carte qui se retourne pose `data-capture-flip` et `data-capture-face` (un test le
+  vérifie).
 - **Travail en cours** (`work-in-progress.svelte.ts`, `session_context.work`) : `QuestionCard`,
   `FlashCard`, `ExerciseDisplay`, la fenêtre d'un exercice de fiche et la page d'un exercice Python se
   déclarent par `provideWorkInProgress`. Relevé **à l'ouverture** du panneau (`openProblemReport`),
@@ -735,6 +753,10 @@ _Vérifié le 2026-12-08._
 - `src/lib/server/__tests__/bug-report-screenshots.test.ts` : URL signées.
 - `src/lib/components/bug-reports/__tests__/work-in-progress.svelte.test.ts` : question, exercice et
   réponse relevés ; à l'écran, `e2e/verifs/un-souci-question.spec.ts`.
+- `src/lib/components/bug-reports/__tests__/correction-work.svelte.test.ts` : réponse, attendu et
+  verdict d'une correction, lien qui vise la sienne, jamais la réponse d'un autre ;
+  `src/lib/server/__tests__/bug-report-work.test.ts` : modèle caché retrouvé, refusé si l'auteur
+  n'était pas dans la partie ; à l'écran, `e2e/verifs/un-souci-correction.spec.ts`.
 - `src/lib/components/bug-reports/__tests__/page-capture.svelte.test.ts` : pages sans image, textes
   lisibles, mots de passe masqués ; à l'écran, `e2e/verifs/un-souci-image.spec.ts`.
 - `src/routes/api/bug-reports/__tests__/rate-limit.test.ts` : le 11ᵉ signalement reçoit 429.

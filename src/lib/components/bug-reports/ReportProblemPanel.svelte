@@ -45,7 +45,15 @@
 	/** L'image montrée, et son adresse d'affichage */
 	let preview = $state.raw<{ blob: Blob; url: string } | null>(null);
 
-	const hasAnswer = $derived(problemReport.work.some((work) => work.answer));
+	/** Ce qui part de l'exercice affiché, dit à l'élève */
+	const workSent = $derived.by(() => {
+		const { work } = problemReport;
+		if (work.length === 0) return '';
+		const answer = work.some((w) => w.answer);
+		if (work.some((w) => w.correction))
+			return answer ? 'l’exercice, ta réponse et sa correction,' : 'l’exercice et sa correction,';
+		return answer ? 'l’exercice et ta réponse en cours,' : 'l’exercice,';
+	});
 
 	// Aperçu de l'image, dès qu'elle est prête ; cochée de nouveau à chaque ouverture
 	$effect(() => {
@@ -214,7 +222,7 @@
 		<p class="text-xs text-muted-foreground">
 			Partent aussi : ton nom, la page,
 			{#if preview && withImage}son image telle que tu la vois,{/if}
-			{#if hasAnswer}l’exercice et ta réponse en cours,{:else if problemReport.work.length > 0}l’exercice,{/if}
+			{workSent}
 			tes derniers clics, ton navigateur et la taille de ton écran. Jamais tes mots de passe.
 		</p>
 	</Dialog.Content>

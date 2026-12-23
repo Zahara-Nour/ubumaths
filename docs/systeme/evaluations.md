@@ -371,6 +371,10 @@ sont centrées dans Contrôle blanc, Course aux nombres et Saisie (`centerBlanks
 (écart E103), puis « Un souci ? » (`ReportProblemButton`, signaler un problème). Au téléphone, l'écusson du Palotin suit dans la même ligne (écart E122, voir
 [buddy-palotins.md § Maison et passages](buddy-palotins.md#maison-et-passages-2026-11-11)). Clavier de maths ouvert : le calque réserve sa hauteur en bas et fait remonter la
 carte de la case (voir [questions.md](questions.md), clavier de MathLive ; écart E102).
+Sous chaque correction de fin de série ou de contrôle, « Un souci avec cette correction ? » signale
+celle-là, réponse et verdict compris ; en contrôle, `reportSource` dit au serveur quelle question
+c'était, sans donner le modèle au navigateur
+([surveillance-des-erreurs.md](surveillance-des-erreurs.md)).
 _Vérifié le 2026-12-09 ; bouton et clavier vérifiés au format iPhone 15 le 2026-12-13._
 
 **Coup de pouce** (chantier `idees-format`, idée 5) : Flash-cards et Saisie montrent le bouton

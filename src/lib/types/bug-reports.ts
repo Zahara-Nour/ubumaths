@@ -145,6 +145,30 @@ export const MAX_WORK_ANSWER_CHARS = 10_000;
 /** Questions visibles jointes au plus, quand l'élève n'en a touché aucune */
 export const MAX_WORK_ITEMS = 4;
 
+/** Verdict tel que l'élève le lit ; `ungraded` : figure de travail, jamais notée */
+export type WorkVerdict = 'correct' | 'half' | 'incorrect';
+
+/** Correction affichée : présente seulement si l'élève l'avait sous les yeux */
+export interface WorkCorrection {
+	/** Réponse attendue de chaque case */
+	expected?: string[];
+	/** Absent : correction sans réponse (flash-card retournée, carte de cours) */
+	verdict?: WorkVerdict;
+	/** Verdict de chaque case, si l'écran le donnait */
+	cases?: (WorkVerdict | 'ungraded')[];
+}
+
+/**
+ * Où le serveur garde une question dont il cache le modèle ou la graine. ⚠️ Le modèle retrouvé ne
+ * s'écrit jamais dans le signalement, que son auteur peut relire : il se joint quand l'admin lit.
+ */
+export interface QuestionSource {
+	kind: 'assessment' | 'grand-prix' | 'czar';
+	/** Tentative, course ou bataille */
+	id: string;
+	position: number;
+}
+
 /** Ce que l'élève a sous les yeux ; graine et variation redonnent le même tirage */
 export interface WorkInProgress {
 	kind: 'question' | 'exercise' | 'python';
@@ -157,6 +181,12 @@ export interface WorkInProgress {
 	variation?: number;
 	/** Une entrée par case ; absente si rien n'est commencé */
 	answer?: string[];
+	/** Réponse brute, pour rejouer ; absente si trop longue : `answer`, écrite pour être lue, ne se rejoue pas */
+	values?: string[];
+	/** Question répondue en QCM (réglage de la série), que la graine seule ne redonne pas */
+	asChoice?: true;
+	correction?: WorkCorrection;
+	source?: QuestionSource;
 }
 
 /** Complete session context attached to bug reports */

@@ -10,6 +10,7 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BugReportList from '#lib/components/bug-reports/BugReportList.svelte';
 	import BugReportStatusBadge from '#lib/components/bug-reports/BugReportStatusBadge.svelte';
+	import ReportedWork from '#lib/components/bug-reports/ReportedWork.svelte';
 	import ExportClaudeCodeButton from '#lib/components/bug-reports/ExportClaudeCodeButton.svelte';
 	import BugReportsConfigCard from '#lib/components/bug-reports/BugReportsConfigCard.svelte';
 	import MySelect from '#lib/components/MySelect.svelte';
@@ -25,6 +26,7 @@
 		BugReportStatus,
 		BugReportCategory,
 		BugReportSeverity,
+		BugReportSessionContext,
 		UserAction
 	} from '#lib/types/bug-reports.ts';
 	import {
@@ -106,6 +108,10 @@
 		resolutionNotes = report.resolution_notes || '';
 		detailDialogOpen = true;
 	}
+
+	const reportedWork = $derived(
+		(selectedReport?.session_context as unknown as BugReportSessionContext | null | undefined)?.work
+	);
 
 	// Format date
 	function formatDate(dateString: string): string {
@@ -484,6 +490,11 @@
 							{/if}
 						</div>
 					</div>
+				{/if}
+
+				<!-- Question ou exercice que l'auteur avait sous les yeux -->
+				{#if reportedWork}
+					<ReportedWork work={reportedWork} reportId={selectedReport.id} />
 				{/if}
 
 				<!-- Session context preview -->

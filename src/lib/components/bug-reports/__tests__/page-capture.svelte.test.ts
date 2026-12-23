@@ -5,6 +5,8 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { page as screen } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
+import { createRawSnippet } from 'svelte';
+import FlipCard from '#lib/components/FlipCard.svelte';
 import MyPasswordInput from '#lib/components/MyPasswordInput.svelte';
 import { canCapturePage, capturePage, maskSecrets } from '../page-capture.ts';
 
@@ -72,6 +74,21 @@ describe('textes tapés et mots de passe', () => {
 	});
 });
 
+it('toute carte à deux faces dit laquelle est montrée', () => {
+	const sources = import.meta.glob<string>('/src/**/*.svelte', {
+		query: '?raw',
+		import: 'default',
+		eager: true
+	});
+	// Retournée par une rotation d'un demi-tour ET deux faces : pas une simple icône qui tourne
+	const cards = Object.entries(sources).filter(
+		([, source]) => source.includes('backface-visibility') && source.includes('rotateY(180deg)')
+	);
+	expect(cards.length).toBeGreaterThanOrEqual(5);
+	const silent = cards.filter(([, s]) => (s.match(/data-capture-face=/g) ?? []).length < 2);
+	expect(silent.map(([path]) => path)).toEqual([]);
+});
+
 describe('capture', () => {
 	async function darkPixels(blob: Blob): Promise<number> {
 		const bitmap = await createImageBitmap(blob);
@@ -111,5 +128,38 @@ describe('capture', () => {
 		const blob = (await capturePage())!;
 		const bitmap = await createImageBitmap(blob);
 		expect(await darkPixels(blob)).toBeLessThan((bitmap.width * bitmap.height) / 10);
+	});
+
+	// Recto rouge puis vert, verso bleu puis jaune : la face ET son sens se lisent aux couleurs
+	const face = (left: string, right: string) =>
+		createRawSnippet(() => ({
+			render: () =>
+				`<div style="display:flex;height:200px"><div style="flex:1;background:${left}"></div><div style="flex:1;background:${right}"></div></div>`
+		}));
+
+	it.each([
+		['recto', false, ['rouge', 'vert']],
+		['verso', true, ['bleu', 'jaune']]
+	])('carte à deux faces, %s : la face montrée, à l’endroit', async (_face, flipped, expected) => {
+		const { container } = await render(FlipCard, {
+			flipped,
+			front: face('#f00', '#0f0'),
+			back: face('#00f', '#ff0')
+		});
+		const box = container.querySelector('.flip-card')!.getBoundingClientRect();
+		const bitmap = await createImageBitmap((await capturePage())!);
+		const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+		const context = canvas.getContext('2d')!;
+		context.drawImage(bitmap, 0, 0);
+		const ratio = bitmap.width / innerWidth;
+		const colorAt = (part: number) => {
+			const x = (box.left + box.width * part) * ratio;
+			const y = (box.top + box.height / 2) * ratio;
+			const [r, g, b] = context.getImageData(x, y, 1, 1).data;
+			if (b > 128) return 'bleu';
+			if (r > 128) return g > 128 ? 'jaune' : 'rouge';
+			return g > 128 ? 'vert' : 'autre';
+		};
+		expect([colorAt(0.25), colorAt(0.75)]).toEqual(expected);
 	});
 });

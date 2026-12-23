@@ -2,20 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 : lot mergé (#4489) et rangé en prod, relecture par David._
+_Mis à jour le 2026-12-23 : chantier clos, journal archivé._
 
-- **État** : 26 brouillons créés et rangés en prod (nœud et point), erreurs prévues de `4d716358` et `abd1eeb7` en
-  prod ; PR #4489 mergée, migration `20261223102614` appliquée
-- **Prochaine action** : après la relecture, corriger ce que David relève, lui donner `publier-lot.ts --dir
-scripts/questions/4e-series-probabilites --publier` (simuler d'abord), puis le fichier des séries (skill § 5, lire
-  § 8 et 6 des pièges) dans un worktree neuf
-- **En attente de David** : relire les 26 brouillons dans `/dev/modeles?noeud=4&statut=draft`
-- **Pièges en cours** : aucun
-- **Worktree / branche** : aucun (journal sur `main`)
+- **État** : clos. 26 modèles neufs publiés ; `4d716358` et `abd1eeb7` complétés (erreurs prévues) ; 28 séries (dont 1
+  de Préparation) écrites en prod et rattachées au modèle de chapitre (0 chapitre de classe lié pour l'instant), fichier
+  `4-probabilites.json`
+- **Prochaine action** : aucune · **En attente de David** : rien · **Worktree** : aucun
 
 ---
 
-Skill `series-chapitre`, niveau `4`, chapitre 14 du journal d'année ([quatrieme-progress.md](quatrieme-progress.md)).
+Skill `series-chapitre`, niveau `4`, chapitre 14 du journal d'année ([quatrieme-progress.md](../../wip/quatrieme-progress.md)).
 
 ## Chapitre (prod, lecture seule, 2026-12-23)
 
@@ -51,7 +47,7 @@ Skill `series-chapitre`, niveau `4`, chapitre 14 du journal d'année ([quatrieme
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-23)
 
-Données : [`questions/series-4e-probabilites-composition.py`](questions/series-4e-probabilites-composition.py) (`--total`).
+Données : [`questions/series-4e-probabilites-composition.py`](../../wip/questions/series-4e-probabilites-composition.py) (`--total`).
 Page unique : https://claude.ai/artifact/AyH2qLbw24QnpYiD2QC43H
 
 | Partie                    | Groupe                           | Notion                    | Types                                       |
@@ -180,3 +176,8 @@ dit « on s'attend à un compteur proche de ? » (la valeur donnée par la proba
 - 2026-12-23 : 26 brouillons créés et 2 publiés complétés en prod par David ; migration de rangement écrite (26 rangés,
   0 refus), `security-auditor` sans point bloquant.
 - 2026-12-23 : PR #4489 mergée ; `db:migrate` (seule migration en attente) ; rangement vérifié en prod.
+- 2026-12-23 : relecture validée par David (« je valide »), sans correction ; fichier des 28 séries généré.
+- 2026-12-23 : 26 modèles publiés par David ; séries : simulation prod sans refus, essai local vert (4 modèles de 5e
+  absents en local ôtés de la copie), page du chapitre vue côté prof.
+- 2026-12-23 : 28 séries créées en prod par David, vérifiées (28 rattachées, 27 typées avec notion et partie, 1 en
+  « Préparation ») ; journal archivé.
