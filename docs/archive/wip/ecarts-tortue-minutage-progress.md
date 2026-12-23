@@ -1,7 +1,7 @@
 ---
 title: Lot d'écarts tortue-minutage (L243)
 date: 2026-12-23
-status: PR à ouvrir
+status: clos (#4507, 2026-12-23)
 ---
 
 # Lot `tortue-minutage`
@@ -10,7 +10,7 @@ status: PR à ouvrir
 
 _Mis à jour le 2026-12-23._
 
-- **État** : correctif écrit et prouvé, PR à merger. · **Prochaine action** : merger, puis clore le lot (registre, `ecarts-lots.md`, archivage de ce journal). · **En attente de David** : rien. · **Pièges en cours** : aucun. · **Worktree / branche** : `../ubumaths-wt-ecarts-tortue-minutage`, `fix/ecarts-tortue-minutage`.
+- **État** : lot clos, #4507 mergée le 2026-12-23. Rien à reprendre.
 
 ## L243 : test de minutage instable
 
