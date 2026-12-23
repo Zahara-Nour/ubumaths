@@ -70,7 +70,7 @@ describe('un nombre reste en haut, la suite redescend (V359)', () => {
 		const { atelier } = await openFunction();
 		await userEvent.keyboard('9^0,5+1{Enter}');
 		await vi.waitFor(() => expect(atelier.get('f')?.definition).toBe('9^{0{,}5}+1'));
-		expect(atelier.get('f')?.error).toBeUndefined();
+		expect(atelier.get('f')?.status).toBe('ok');
 	});
 
 	it('« x^12 sur [0;1] » : l’espace redescend, « sur » devient un mot', async () => {
