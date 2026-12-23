@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, PR 1 en prod (v0.173.0)._
+_Mis à jour le 2026-12-23, PR 1 en prod, durcissement mergé._
 
-- **État** : PR 1 (#4498) mergée, migration `20261223105745` jouée, code en prod. Contrôlé : 195 états,
-  2 acquis, 78 « à remédier », comme simulé.
+- **État** : PR 1 (#4498) en prod (v0.173.0) ; 195 états, 2 acquis, 78 « à remédier », comme simulé.
+  Durcissement (#4502) mergé, migration `20261223171642` jouée ; son code (notes 1 et 3 seules) part au
+  prochain `deploy:prod`.
 - **Prochaine action** : PR 2, « Revoir » enregistré (`FlashSeries.svelte`, `TypingSeries.svelte`, condition
   `isFirstRound`) et réponses d'une Course envoyée hors délai (`evaluation-attempts.ts`, variable `late`) ;
   phase 0 déjà validée (points 4 et 9). Puis PR 3, puis la récréation des Épures.
-- **En attente de David** : une petite PR de durcissement côté serveur (deux défauts relevés par l'audit,
-  détail dans la mémoire de session `durcissement-reponses-eleve`), avant ou après la PR 2 ?
+- **En attente de David** : rien.
 - **Pièges** : `student_point_state` se recalcule à chaque trace (trigger).
 - **Worktree** : aucun ; en ouvrir un pour la PR 2.
 
