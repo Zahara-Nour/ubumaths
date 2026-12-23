@@ -1,12 +1,15 @@
+---
+title: Lot d'écarts consentement-gardes
+date: 2026-12-22
+---
+
 # Lot d'écarts `consentement-gardes`
 
 ## Reprendre ici
 
-- **État** : PR 1 (#4449, T55) en prod le 2026-12-22 (v0.170.0). PR 2 (#4454, T54, migration `20261222151115`) ouverte, CI verte, pas mergée.
-- **Prochaine action** : relire en prod, par le MCP Supabase, les droits de `parental_consents`, les policies DELETE/ALL de `profiles` et `cron.job` ; puis merger la PR 2, `db:migrate`, barrer T54 et T55 et clore le lot.
-- **En attente de David** : rien. Le jeton du MCP Supabase est valide ; « Unauthorized » venait de la session, lancée par `zsh -lc` qui ne lit pas `~/.zshrc` (variable `SUPABASE_ACCESS_TOKEN` absente). Même erreur → relancer la session par `zsh -ilc`.
-- **Pièges** : ne pas merger la PR 2 avant cette relecture : une fois sur `main`, sa migration part au prochain `db:migrate` de n'importe quelle session.
-- **Worktree** : `../ubumaths-wt-ecarts-consentement-gardes`, branche `fix/ecarts-consentement-gardes-2`.
+- **État** : lot fini le 2026-12-23. PR 1 (#4449, T55) en prod (v0.170.0) ; PR 2 (#4454, T54) mergée, migration `20261222151115` appliquée en prod. T54 et T55 barrés au registre.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
 
 ## Écarts (vérifiés par lecture du code le 2026-12-22, toujours vrais)
 
@@ -43,3 +46,4 @@ Découpage si la proposition est retenue :
 - 2026-12-22 : PR 1. Rouges puis verts : tests unitaires des deux points d'entrée et `consentement-creation-serveur` (élève hors classe, 409 reproduit). Revues : rien de bloquant en sécurité. `code-reviewer` : la page ne listait aucun élève hors classe, donc l'exemple donné à David était faux ; rubrique « Non assignés » ajoutée. Corrigé aussi : accord porté par une demande plus ancienne ignoré par `updateParentEmail`, envoi réservé sur une demande accordée ou fermée entre-temps, adresse du parent dans les journaux, onglets et bouton « Envoyer » qui débordaient sur téléphone. Vu à l'écran (iPhone et ordi, élève fictif créé puis supprimé) : adresse changée depuis « Non assignés ».
 - 2026-12-22 : PR 2. 17 tests rouges sans la migration (dont la course du clic du parent pendant la fermeture, reproduite avec deux connexions), verts avec : 14 fichiers d'intégration, 723 tests. Deux anciens tests affirmaient le trou T54 (`securite-points-mineurs`, `anon-preparation`) : inversés.
 - 2026-12-22 : revues de la PR 2, rien de bloquant. Corrigé : garde prouvée seule (droit rendu dans une transaction annulée), droits vérifiés rôle par rôle, attente de verrou ciblée sur la fermeture, commentaires périmés. Laissé : `get_consent_info` ne regarde que l'échéance, sans effet (le serveur pose toujours statut et échéance ensemble). Après `db:migrate`, relire en prod `has_any_column_privilege(…, 'UPDATE')`. PR 2 en brouillon jusqu'au `deploy:prod`.
+- 2026-12-23 : prod relue avant le merge (UPDATE et DELETE ouverts à `anon` et `authenticated` ; aucune policy DELETE ou ALL sur `profiles` ; tâches cron en `postgres`, non concernées). PR 2 mergée, `db:migrate --include-all` (trois migrations plus récentes déjà en prod). Relu après : `anon` et `authenticated` sans UPDATE, colonnes comprises, ni DELETE ; lecture inchangée ; `service_role` garde ses droits.
