@@ -12,9 +12,10 @@ import { describe, it, expect, vi } from 'vitest';
 import { createWriteVerdictSupabase } from '#tests/helpers/write-verdict-supabase.ts';
 
 vi.mock('#lib/server/middleware/auth.ts', () => ({
-	requireAuth: vi.fn().mockResolvedValue({
-		user: { id: '550e8400-e29b-41d4-a716-446655440001' },
-		profile: { id: '550e8400-e29b-41d4-a716-446655440001', role: 'student' }
+	// Un compte par envoi : le plafond de 10 par heure n'est pas le sujet de ce fichier
+	requireAuth: vi.fn(async () => {
+		const id = crypto.randomUUID();
+		return { user: { id }, profile: { id, role: 'student' } };
 	})
 }));
 vi.mock('#lib/server/notifications.ts', () => ({ notifyAdminsOfNewBugReport: vi.fn() }));
@@ -84,6 +85,32 @@ describe('POST /api/bug-reports, signalement rapide', () => {
 		expect(row.page_url).not.toMatch(/abc123|zzz/);
 	});
 
+	it('le lien « nouveau mot de passe de l’enfant » perd compte et jeton', async () => {
+		const row = await envoyer({
+			category: 'bug',
+			pageUrl: 'https://chiph.re/auth/reset-password/parent?u=compte-enfant&t=JETON'
+		});
+		expect(row.page_url).toBe('https://chiph.re/auth/reset-password/parent?u=masque&t=masque');
+	});
+
+	it.each([
+		['objet d’un message privé', '/messages/compose?subject=PRIVE'],
+		['recherche du prof', '/dashboard/teacher/recherche?q=PRIVE'],
+		['jeton encodé dans une redirection', '/auth/login?onglet=1&redirectTo=%2Fcarnet%2FPRIVE']
+	])('%s : masqué', async (_cas, path) => {
+		const row = await envoyer({ category: 'bug', pageUrl: `https://chiph.re${path}` });
+		expect(row.page_url).not.toContain('PRIVE');
+	});
+
+	it.each(['javascript:alert(1)', 'about:blank', 'pas une adresse'])(
+		'adresse inutilisable (%s) : écartée, le signalement part',
+		async (pageUrl) => {
+			const row = await envoyer({ category: 'bug', pageUrl });
+			expect(row.page_url).toBeUndefined();
+			expect(row.title).toBe('Ça ne marche pas');
+		}
+	);
+
 	it('le jeton d’un lien personnel est masqué, dans les actions aussi', async () => {
 		const row = await envoyer({
 			category: 'bug',
@@ -100,17 +127,18 @@ describe('POST /api/bug-reports, signalement rapide', () => {
 	it('une adresse de plus de 500 caractères est coupée, pas refusée', async () => {
 		const row = await envoyer({
 			category: 'bug',
-			pageUrl: `https://chiph.re/atelier?etat=${'a'.repeat(3000)}`
+			pageUrl: `https://chiph.re/atelier?vue=${'a'.repeat(3000)}`
 		});
 		expect(row.page_url).toHaveLength(500);
 	});
 
-	it('un contexte mal formé est écarté, le signalement part', async () => {
+	it('une partie mal formée du contexte est écartée seule', async () => {
 		const row = await envoyer({
 			category: 'bug',
-			sessionContext: { recentActions: [{ type: 'inconnu' }] }
+			sessionContext: { recentActions: [{ type: 'inconnu' }], appVersion: '1.2.3' }
 		});
-		expect(row.session_context).not.toHaveProperty('recentActions');
+		expect(row.session_context.recentActions).toBeUndefined();
+		expect(row.session_context.appVersion).toBe('1.2.3');
 	});
 
 	it('la version du site et l’erreur affichée sont gardées', async () => {

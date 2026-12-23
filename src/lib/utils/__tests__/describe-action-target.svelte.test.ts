@@ -40,6 +40,10 @@ describe('describeActionTarget', () => {
 		);
 	});
 
+	it('un lien de courriel ne donne pas l’adresse', () => {
+		expect(describeActionTarget(el('<a href="mailto:alix@exemple.test">x</a>', 'a'))).toBe('lien');
+	});
+
 	it('un champ ne donne jamais ce qui est saisi', () => {
 		expect(describeActionTarget(el('<input value="42" />', 'input'))).toBe('champ');
 	});

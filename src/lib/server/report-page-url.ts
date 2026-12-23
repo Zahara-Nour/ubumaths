@@ -2,15 +2,42 @@
  * Adresse de la page d'un signalement, sans ses secrets
  * =====================================================
  *
- * Les paramètres utiles (`?onglet=2`, une graine) restent ; les codes d'accès, le fragment et
- * les jetons des liens personnels sont masqués. Coupée ensuite : une adresse trop longue
- * (l'Atelier y range son état) ne doit pas faire refuser le signalement.
+ * ⚠️ Liste BLANCHE : seuls les réglages d'affichage connus gardent leur valeur. Tout autre
+ * paramètre est masqué, car il peut porter un jeton (`/auth/reset-password/parent?u=…&t=…` ouvre
+ * le compte d'un enfant), l'objet d'un message privé (`subject`) ou un nom cherché (`q`). Un
+ * paramètre ajouté demain est masqué d'office. Le nom du paramètre reste : il aide à comprendre.
  */
 
 import { redactSecretUrl } from '#lib/utils/analytics-redact.ts';
 
 // Constantes
-const SECRET_PARAM = /token|key|secret|password|auth|session|code|state|email/i;
+const DISPLAY_PARAMS: ReadonlySet<string> = new Set([
+	'categories',
+	'chapitre',
+	'corrections',
+	'graine',
+	'grades',
+	'inferieurs',
+	'kinds',
+	'limit',
+	'mode',
+	'niveau',
+	'notion',
+	'offset',
+	'onglet',
+	'order',
+	'page',
+	'point',
+	'sort',
+	'sortBy',
+	'states',
+	'status',
+	'tab',
+	'time',
+	'variation',
+	'vue'
+]);
+const MASK = 'masque';
 const MAX_LENGTH = 500;
 
 // Functions
@@ -22,8 +49,12 @@ export function reportPageUrl(raw: string | undefined): string | undefined {
 	} catch {
 		return undefined;
 	}
-	for (const name of [...url.searchParams.keys()]) {
-		if (SECRET_PARAM.test(name)) url.searchParams.set(name, 'masque');
+	if (url.protocol !== 'https:' && url.protocol !== 'http:') return undefined;
+
+	const params = new URLSearchParams();
+	for (const [name, value] of url.searchParams) {
+		params.append(name, DISPLAY_PARAMS.has(name) ? value : MASK);
 	}
-	return redactSecretUrl(`${url.origin}${url.pathname}${url.search}`).slice(0, MAX_LENGTH);
+	const search = params.size > 0 ? `?${params}` : '';
+	return `${redactSecretUrl(`${url.origin}${url.pathname}`)}${search}`.slice(0, MAX_LENGTH);
 }

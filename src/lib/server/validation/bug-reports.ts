@@ -42,7 +42,7 @@ const freezeEventSchema = z.object({
 	context: z
 		.object({
 			url: recordedTargetSchema.optional(),
-			lastAction: z.string().optional()
+			lastAction: z.string().max(200).optional()
 		})
 		.optional()
 });
@@ -66,11 +66,13 @@ const sessionContextSchema = z.object({
 	capturedAt: z.string().optional(),
 	// Pas de `recentErrors` ni de `slowRequests` : lus dans le journal par
 	// l'admin à la lecture du signalement, jamais fournis par le client.
-	freezeEvents: z.array(freezeEventSchema).max(50).optional(),
-	recentActions: z.array(userActionSchema).max(30).optional(),
-	webVitals: webVitalsSchema.optional(),
-	appVersion: z.string().max(40).optional(),
-	pageStatus: z.number().int().min(400).max(599).optional(),
+	// Chaque partie est écartée seule si elle est mal formée : une action illisible ne doit
+	// pas faire perdre la version du site ni les gels
+	freezeEvents: z.array(freezeEventSchema).max(50).optional().catch(undefined),
+	recentActions: z.array(userActionSchema).max(30).optional().catch(undefined),
+	webVitals: webVitalsSchema.optional().catch(undefined),
+	appVersion: z.string().max(40).optional().catch(undefined),
+	pageStatus: z.number().int().min(400).max(599).optional().catch(undefined),
 	exerciseId: z.string().uuid().optional(),
 	exerciseType: z.string().max(100).optional(),
 	classId: z.string().uuid().optional(),

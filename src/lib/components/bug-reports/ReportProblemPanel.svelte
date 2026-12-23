@@ -26,6 +26,7 @@
 	import { getFreezeDetectionContext } from '#lib/utils/freezeDetection.ts';
 	import { getRawVersion } from '#lib/utils/version.ts';
 	import { problemReport } from './problem-report.svelte.ts';
+	import { reportPageTitle } from './report-page-title.ts';
 
 	// Constantes
 	const MAX_NOTE = 5000;
@@ -43,7 +44,7 @@
 		return {
 			category,
 			description: note.trim(),
-			pageTitle: document.title.replace(/\s*[|–-]\s*Chiphre$/, '').slice(0, 500),
+			pageTitle: reportPageTitle(document.title, page.route.id),
 			pageUrl: location.href.slice(0, 20_000),
 			userAgent: navigator.userAgent.slice(0, 500),
 			viewportSize: `${Math.round(window.innerWidth)}x${Math.round(window.innerHeight)}`,
@@ -91,7 +92,13 @@
 	}
 </script>
 
-<Dialog.Root bind:open={problemReport.open}>
+<Dialog.Root
+	bind:open={problemReport.open}
+	onOpenChange={() => {
+		// Rouvert plus tard : l'ancien échec ne s'affiche plus (la phrase, elle, reste)
+		failure = null;
+	}}
+>
 	<Dialog.Content
 		bind:ref={content}
 		class="top-4 max-h-[calc(100dvh-2rem)] translate-y-0 overflow-y-auto"

@@ -15,6 +15,8 @@
 --   ALTER TABLE public.bug_reports DROP CONSTRAINT bug_reports_description_check;
 --   ALTER TABLE public.bug_reports ADD CONSTRAINT bug_reports_description_check
 --     CHECK (char_length(description) >= 20 AND char_length(description) <= 5000);
+--   COMMENT ON COLUMN public.bug_reports.description IS
+--     'Detailed description with steps to reproduce (20-5000 characters)';
 
 ALTER TABLE public.bug_reports DROP CONSTRAINT bug_reports_description_check;
 ALTER TABLE public.bug_reports ADD CONSTRAINT bug_reports_description_check

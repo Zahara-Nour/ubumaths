@@ -60,7 +60,8 @@ export function describeActionTarget(target: Element): string {
 	if (!control) return target.tagName.toLowerCase();
 
 	if (control instanceof HTMLAnchorElement) {
-		return control.href ? `lien ${control.pathname}` : 'lien';
+		// `mailto:` : le chemin serait l'adresse d'une personne
+		return control.protocol.startsWith('http') ? `lien ${control.pathname}` : 'lien';
 	}
 	const role = control.getAttribute('role');
 	if (control.tagName === 'BUTTON' || control.tagName === 'SUMMARY' || role) {

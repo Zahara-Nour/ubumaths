@@ -11,7 +11,8 @@ const { pageState } = vi.hoisted(() => ({
 	pageState: {
 		data: { user: { id: 'u1' } as { id: string } | null },
 		url: new URL('http://localhost/automaths'),
-		status: 200
+		status: 200,
+		route: { id: '/(public)/automaths' as string | null }
 	}
 }));
 vi.mock('$app/state', () => ({ page: pageState }));
@@ -19,6 +20,9 @@ vi.mock('$app/navigation', () => ({ refreshAll: vi.fn() }));
 
 import ReportProblemButton from '../ReportProblemButton.svelte';
 import ReportProblemPanel from '../ReportProblemPanel.svelte';
+import { reportPageTitle } from '../report-page-title.ts';
+import { createBugReportSchema } from '#lib/server/validation/bug-reports.ts';
+import { cleanupFreezeDetection, initFreezeDetection } from '#lib/utils/freezeDetection.ts';
 import { problemReport } from '../problem-report.svelte.ts';
 
 const button = () => screen.getByRole('button', { name: 'Un souci ?' });
@@ -64,6 +68,23 @@ describe('le bouton', () => {
 	});
 });
 
+describe('le nom de la page', () => {
+	it('page sans paramètre : son titre', () => {
+		expect(reportPageTitle('Révisions | Chiphre', '/(protected)/dashboard/revisions')).toBe(
+			'Révisions'
+		);
+	});
+
+	it('page d’un élève : jamais son nom, l’adresse générique', () => {
+		expect(
+			reportPageTitle(
+				'Suivi de Alix Exemple - Chiphre',
+				'/(protected)/dashboard/teacher/students/[studentId]'
+			)
+		).toBe('/dashboard/teacher/students/[studentId]');
+	});
+});
+
 describe('le panneau', () => {
 	async function openPanel() {
 		await render(ReportProblemPanel);
@@ -78,6 +99,31 @@ describe('le panneau', () => {
 		expect(fetchMock).toHaveBeenCalledOnce();
 		expect(sentBody()).toMatchObject({ category: 'bug', description: '' });
 		expect(sentBody().sessionContext.appVersion).toBeTruthy();
+	});
+
+	it('le vrai contexte relevé par le navigateur passe le schéma du serveur en entier', async () => {
+		initFreezeDetection();
+		await openPanel();
+		await choice('Autre').click();
+		await vi.waitFor(() => expect(problemReport.open).toBe(false));
+		cleanupFreezeDetection();
+
+		const { sessionContext } = sentBody();
+		expect(sessionContext.recentActions.at(-1)).toMatchObject({ type: 'click', target: 'bouton' });
+		expect(createBugReportSchema.parse(sentBody()).sessionContext).toEqual(sessionContext);
+	});
+
+	it('fermé après un échec, rouvert : l’ancien message a disparu, pas la phrase', async () => {
+		fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+		await openPanel();
+		await screen.getByRole('textbox').fill('gris');
+		await choice('Autre').click();
+		await expect.element(screen.getByRole('alert')).toBeVisible();
+		await choice('Fermer').click();
+		await vi.waitFor(() => expect(problemReport.open).toBe(false));
+		problemReport.open = true;
+		await expect.element(screen.getByRole('textbox')).toHaveValue('gris');
+		expect(screen.getByRole('alert').elements()).toHaveLength(0);
 	});
 
 	it('deux signalements sur deux pages : chacun porte la sienne', async () => {

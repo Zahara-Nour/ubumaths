@@ -395,8 +395,10 @@ _Vérifié le 2026-12-08._
   jamais 500 (L177).
 - **`/api/bug-reports`** : `GET` (les siens ; tout pour l'admin), `POST` (crée, 10 par heure
   et par compte, notifie les admins par `notifyAdminsOfNewBugReport`). Titre absent : composé
-  (choix et titre de la page). Adresse : `reportPageUrl` masque codes et jetons, puis coupe à 500
-  caractères. Un contexte technique mal formé est écarté, le signalement part. Le contexte envoyé
+  (choix et titre de la page). Adresse : `reportPageUrl` ne garde la valeur que des
+  réglages d'affichage connus (**liste blanche**, à compléter si un paramètre utile manque), masque
+  le reste et les jetons des liens personnels, puis coupe à 500 caractères. Titre de la page : jamais
+  celui d'une page à paramètre, qui peut nommer un élève (`report-page-title.ts`). Un contexte technique mal formé est écarté, le signalement part. Le contexte envoyé
   par le client ne peut pas porter d'erreurs (`recentErrors`, `slowRequests` absents du
   schéma).
 - **Erreurs jointes à la lecture** : `attachReportErrors` (`src/lib/server/bug-report-errors.ts`)
