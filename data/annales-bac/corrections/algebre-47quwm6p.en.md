@@ -1,0 +1,2 @@
+1. **False.** Let ~p~ and ~q~ be two distinct prime numbers. If the quotient $\dfrac{p}{q}$ were an integer, ~q~ would be a divisor of ~p~. But the only positive divisors of the prime number ~p~ are ~1~ and ~p~, and ~q~ is equal neither to ~1~ (which is not prime) nor to ~p~. So the quotient is never an integer.
+2. **True.** One example is enough: ~2~ and ~5~ are two distinct prime numbers and $\dfrac{2}{5}=0.4$ is a terminating decimal.
