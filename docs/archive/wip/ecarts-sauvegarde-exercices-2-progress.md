@@ -1,18 +1,16 @@
 ---
 title: Écarts — sauvegarde des exercices, suite (L244)
 date: 2026-12-23
-status: codé, revues puis PR
+status: terminé (#4515), prod à vérifier après deploy:prod
 ---
 
 # Écarts : sauvegarde des exercices, suite
 
 ## Reprendre ici
 
-- **État** : phase 0 validée (choix A) ; code, tests d'intégration et doc écrits.
-- **Prochaine action** : PR, `pnpm pr:merger`, puis clore L244.
-- **En attente de David** : rien.
-- **Pièges** : les points du programme s'écrivent APRÈS les notions (trigger `exercise_curriculum_points_rules`) et se retirent AVANT elles (`exercise_classifications_guard_point_tags`) ; une seule notion principale par exercice (index unique) ; `source` est réécrit par la base quand il y a un sujet.
-- **Worktree** : `../ubumaths-wt-ecarts-sauvegarde-exercices-2`, branche `fix/ecarts-sauvegarde-exercices-2`.
+_Clos le 2026-12-23, après #4515._
+
+- **État** : L244 corrigé et mergé. Reste l'essai en prod après `deploy:prod`, le même que L238 (`verifications-manuelles.md`).
 
 ## Constat (2026-12-23)
 
