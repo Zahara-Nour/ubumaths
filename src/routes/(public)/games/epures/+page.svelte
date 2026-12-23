@@ -1,0 +1,225 @@
+<!--
+	Les Épures d'Achras — jeu de récréation (chantier `epures-achras`, étape 4)
+	===========================================================================
+
+	Une campagne de 20 épures, jouable sans compte ; avancement dans le navigateur. Phase 0
+	validée par David le 2026-12-23. L'épure du jour et le classement viendront après le lot 2.
+-->
+<script lang="ts">
+	import { page } from '$app/state';
+	import { onMount } from 'svelte';
+	import EpurePartie from '#lib/components/game/epures/EpurePartie.svelte';
+	import BackLink from '#lib/components/navigation/BackLink.svelte';
+	import SeoHead from '#lib/seo/SeoHead.svelte';
+	import { NOMBRE_EPURES, type VerdictEpure } from '#lib/games/epures/campagne.ts';
+	import {
+		AVANCEMENT_VIDE,
+		avancer,
+		estOuverte,
+		garderAvancement,
+		lireAvancement,
+		type Avancement,
+		type Stockage
+	} from '#lib/games/epures/progression.ts';
+	import { hasValidConsent } from '#lib/utils/consent.ts';
+	import type { PageData } from './$types';
+
+	let { data }: { data: PageData } = $props();
+
+	// =========================================================================
+	// Constantes
+	// =========================================================================
+
+	const NUMEROS = Array.from({ length: NOMBRE_EPURES }, (_, i) => i + 1);
+
+	// =========================================================================
+	// Variables
+	// =========================================================================
+
+	let showRules = $state(false);
+	/** Lu après l'hydratation : le serveur ne connaît pas l'avancement */
+	let avancement = $state.raw<Avancement>(AVANCEMENT_VIDE);
+	let numero = $state(1);
+	/** Change à chaque épure choisie, même la même : recrée la partie ({#key}) */
+	let tour = $state(0);
+
+	let epures = $derived(new Map((data.epures ?? []).map((e) => [e.numero, e])));
+	let indisponibles = $derived(new Set(NUMEROS.filter((n) => !epures.has(n))));
+	let epure = $derived(epures.get(numero));
+	let suivanteOuverte = $derived(
+		numero < NOMBRE_EPURES && estOuverte(avancement, numero + 1, indisponibles)
+	);
+
+	let profile = $derived(page.data.profile);
+	let estEleve = $derived(profile?.role === 'student');
+	let peutGagner = $derived(estEleve && profile !== null && hasValidConsent(profile));
+
+	// =========================================================================
+	// Fonctions
+	// =========================================================================
+
+	/** Appelée dans le navigateur seulement (après le montage, ou sur un clic) */
+	function stockage(): Stockage | null {
+		try {
+			return window.localStorage;
+		} catch {
+			return null;
+		}
+	}
+
+	// L'avancement vit dans le navigateur : lu une fois la page montée
+	onMount(() => {
+		avancement = lireAvancement(stockage());
+	});
+
+	function choisir(n: number) {
+		numero = n;
+		tour++;
+	}
+
+	function noter(verdict: VerdictEpure) {
+		avancement = avancer(avancement, numero, verdict);
+		garderAvancement(stockage(), avancement);
+	}
+
+	function etatDe(n: number): string {
+		if (avancement.gagnees.has(n)) return ', gagnée';
+		if (avancement.justes.has(n)) return ', juste mais trop longue';
+		return estOuverte(avancement, n, indisponibles) ? '' : ', fermée';
+	}
+</script>
+
+<SeoHead
+	title="Les Épures d’Achras : constructions à la règle et au compas | Chiphre"
+	description="Médiatrice, bissectrice, hauteur, parallèle : construis chaque figure à la règle et au compas avec le moins de gestes possible. 20 épures, sans compte."
+/>
+
+<div class="container mx-auto max-w-3xl space-y-6 px-4 py-8">
+	<header class="space-y-2">
+		<BackLink href="/games" label="Retour aux jeux" />
+		<h1 class="text-3xl font-bold">Les Épures d’Achras</h1>
+		<p class="text-muted-foreground">
+			Le Professeur Achras, gouverneur du Bedonstan, n’aime pas le gâchis de crayon. Construis
+			chaque figure à la règle et au compas, avec le moins de gestes possible.
+		</p>
+		<button
+			type="button"
+			class="min-h-6 py-1 text-sm text-primary underline-offset-4 hover:underline"
+			aria-expanded={showRules}
+			aria-controls="regles"
+			onclick={() => (showRules = !showRules)}
+		>
+			{showRules ? 'Masquer les règles' : 'Comment jouer ?'}
+		</button>
+		{#if showRules}
+			<ul id="regles" class="list-inside list-disc space-y-1 text-sm text-muted-foreground">
+				<li>Règle : touche deux points, la droite passe par les deux.</li>
+				<li>Compas : touche le centre, puis un point du cercle.</li>
+				<li>Report : prends un écartement entre deux points, puis touche un centre.</li>
+				<li>
+					Un geste, c’est un trait encore là à la fin. Un trait effacé ou un point ne compte pas.
+				</li>
+				<li>
+					Pars des points de la figure et des croisements : un point placé à l’œil est refusé.
+				</li>
+				<li>
+					L’épure est gagnée si elle tient dans le nombre de gestes. Juste mais plus longue, elle
+					ouvre quand même la suivante.
+				</li>
+			</ul>
+		{/if}
+	</header>
+
+	{#if !profile}
+		<p class="text-sm text-muted-foreground">
+			<a href="/auth/login" class="text-primary underline-offset-4 hover:underline">Connecte-toi</a>
+			pour gagner des gidouilles.
+		</p>
+	{:else if estEleve && !peutGagner}
+		<p class="text-sm text-muted-foreground">
+			Consentement parental requis pour gagner des gidouilles.
+		</p>
+	{/if}
+
+	{#if data.epures === null}
+		<p class="text-destructive" role="alert">
+			Les épures n’ont pas pu être chargées. Recharge la page dans un instant.
+		</p>
+	{:else}
+		<section class="space-y-4" aria-labelledby="titre-campagne">
+			<h2 id="titre-campagne" class="text-xl font-semibold">Campagne</h2>
+			<ol class="grid grid-cols-5 gap-2 sm:grid-cols-10">
+				{#each NUMEROS as n (n)}
+					<li>
+						<button
+							type="button"
+							class="numero w-full"
+							class:numero-gagne={avancement.gagnees.has(n)}
+							class:numero-juste={avancement.justes.has(n)}
+							aria-current={numero === n ? 'true' : undefined}
+							disabled={!estOuverte(avancement, n, indisponibles)}
+							aria-label="Épure {n}{etatDe(n)}"
+							onclick={() => choisir(n)}
+						>
+							{n}
+						</button>
+					</li>
+				{/each}
+			</ol>
+			<p class="text-sm text-muted-foreground">
+				Une épure juste ouvre la suivante. Vert : gagnée. Pointillés : juste, mais trop longue. Ton
+				avancement est gardé sur cet appareil.
+			</p>
+
+			<h3 class="text-lg font-medium">Épure {numero}</h3>
+			{#if epure}
+				{#key tour}
+					<EpurePartie {epure} envoyer={peutGagner} onverdict={noter} />
+				{/key}
+			{:else}
+				<p
+					class="rounded-md border border-dashed border-border p-3 text-center text-sm text-muted-foreground"
+				>
+					Cette épure est indisponible pour le moment. Passe à la suivante.
+				</p>
+			{/if}
+			{#if numero < NOMBRE_EPURES}
+				<div class="flex justify-center">
+					<button
+						type="button"
+						class="numero px-4"
+						disabled={!suivanteOuverte}
+						onclick={() => choisir(numero + 1)}
+					>
+						Épure suivante
+					</button>
+				</div>
+			{/if}
+		</section>
+	{/if}
+</div>
+
+<style>
+	.numero {
+		min-height: 2.75rem;
+		min-width: 2.75rem;
+		border-radius: 0.375rem;
+		border: 1px solid var(--color-border);
+		font-variant-numeric: tabular-nums;
+	}
+	.numero:disabled {
+		opacity: 0.4;
+		cursor: not-allowed;
+	}
+	.numero[aria-current='true'] {
+		border-color: var(--color-primary);
+		border-width: 2px;
+	}
+	.numero-gagne {
+		background: color-mix(in srgb, var(--color-success) 25%, transparent);
+	}
+	.numero-juste {
+		border-style: dashed;
+		border-color: var(--color-success);
+	}
+</style>

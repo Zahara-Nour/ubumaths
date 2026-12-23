@@ -218,6 +218,14 @@ registre, graine ou date) et le geste de l'élève ; le serveur retire la grille
   `tests/integration/fixtures/fonctions-definer-verifiees.ts`, sinon la garde casse.
 - Revues : `code-reviewer` **et** `security-auditor`, sans exception.
 
+**Pièges vus avec les Épures** (2026-12-23) :
+
+- **Le contenu vient des modèles publiés** : la page et le serveur lisent la base (client anonyme) et tirent chaque
+  figure d'une variation et d'une graine fixe. La base locale n'a pas ces modèles : le test à l'écran les pose, puis les retire.
+- **Jamais `isCorrect: false`** au composant d'une figure à compléter dans un jeu : il dessinerait le corrigé.
+- **`pnpm test:verifs <sujet>` dans un worktree du même nom joue toute la suite** (le filtre porte sur le chemin
+  complet) : écrire `'verifs/<fichier>\.spec'`.
+
 **Pièges vus avec les Comptes.**
 
 - **Course sur la gidouille du jour** : 12 appels simultanés versaient 12 gidouilles (défaut

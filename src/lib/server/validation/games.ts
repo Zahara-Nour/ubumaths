@@ -5,6 +5,8 @@
  */
 
 import { z } from 'zod';
+import { NOMBRE_EPURES } from '#lib/games/epures/campagne.ts';
+import { CONSTRUCTION_ANSWER_LIMITS } from '#lib/questions/construction/answer.ts';
 import { GAME_LEADERBOARD_GAMES, GAME_LEADERBOARD_SCOPES } from '#lib/games/leaderboards.ts';
 
 // ============================================================================
@@ -248,4 +250,34 @@ export const comptesGrilleResponseSchema = z.object({
 	recompense: z.enum(['versee', 'deja_gagnee', 'sans_ecole', 'echec']).nullable(),
 	/** Compte du jour : réussi pour la première fois aujourd'hui (true), déjà réussi (false) */
 	compte_du_jour_nouveau: z.boolean().nullable()
+});
+
+// ============================================================================
+// ÉPURES D'ACHRAS
+// ============================================================================
+
+/**
+ * Une construction vérifiée, juste ou fausse
+ * POST /api/games/epures
+ *
+ * Le serveur retire l'épure de son numéro et rejuge la construction.
+ */
+export const epuresConstructionSchema = z
+	.object({
+		numero: z.number().int().min(1).max(NOMBRE_EPURES),
+		/** Ce que l'élève a tracé (`droite(…)|cercle(…)`) */
+		construction: z.string().min(1).max(CONSTRUCTION_ANSWER_LIMITS.chars),
+		/** « Réessayer » la gidouille : la réponse est déjà enregistrée, on ne la compte pas deux fois */
+		renvoi: z.boolean().default(false)
+	})
+	.strict();
+
+export type EpuresConstruction = z.infer<typeof epuresConstructionSchema>;
+
+/** Réponse de POST /api/games/epures */
+export const epuresConstructionResponseSchema = z.object({
+	/** Le verdict du serveur */
+	verdict: z.enum(['gagnee', 'trop_longue', 'fausse']),
+	/** Ce qu'il est advenu de la gidouille du jour ; null si l'épure n'est pas gagnée */
+	recompense: z.enum(['versee', 'deja_gagnee', 'sans_ecole', 'echec']).nullable()
 });
