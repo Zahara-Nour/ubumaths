@@ -2,17 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, avec la PR de la partie 3._
+_Mis à jour le 2026-12-23, après #4486._
 
-- **État** : parties 1 (#4479), 2 (#4484) et 3 (image de la page, politique v1.8) faites ; tout arrive
-  chez les élèves au prochain `pnpm deploy:prod`. Aucune migration en attente
-- **Prochaine action** : PR de la partie 3 mergée → clôture : recompter le découpage, verser le
-  durable (déjà dans `surveillance-des-erreurs.md`), archiver ce journal
-- **En attente de David** : `pnpm deploy:prod`, quand il le décide
+- **État** : les 3 parties du découpage sont mergées (#4479, #4484, #4486), politique de
+  confidentialité v1.8 comprise ; aucune migration en attente ; tout arrive chez les élèves au prochain
+  `pnpm deploy:prod`
+- **Prochaine action** : au feu vert de David, clore : archiver ce journal (le durable est déjà dans
+  `docs/systeme/surveillance-des-erreurs.md` et `tuteur-ia.md`)
+- **En attente de David** : clore le chantier ? ; `pnpm deploy:prod`, quand il le décide
 - **Pièges** : nouvelle page ou composant de conversation → `PRIVATE_SEGMENTS` ou
-  `data-capture="exclude"` ; rejouer aussi les tests des **pages** qui contiennent le bouton ;
-  `page_url` = liste blanche (`report-page-url.ts`)
-- **Worktree** : `ubumaths-wt-un-souci-image`, retiré par `pr:merger`
+  `data-capture="exclude"` ; image non essayée sur un vrai iPhone ni sous Firefox
+- **Worktree** : aucun (retiré par `pr:merger`)
 
 ## Pourquoi
 
