@@ -2,10 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, avec la PR du lot 7b._
+_Mis à jour le 2026-12-23, après #4485 (dernière PR mergée)._
 
-- **État** : lot 7a et réponses de David **en prod** (#4473, #4480, #4482). Lot 7b (93 exercices de 2nde et 3e) : PR de la
-  branche `feat/annales-bac-2de`, audit sans bloquant ; `db:migrate` au merge, puis compter 93 exercices classés.
+- **État** : lots 7a (#4473, #4480, #4482) et 7b (#4485, 93 exercices de 2nde et 3e) **en base de prod**. Rien d'ouvert.
 - **Prochaine action** : lot 7c, 1re spé (295, en deux fois), worktree neuf : reprendre la migration
   `20261223091032_exercices_classement_seconde.sql` et son test, autres valeurs ; suivre les réponses sur 7a.
   Ensuite **lot 7d** (titres, corrections, tous les champs), puis l'import (PR 8).
@@ -14,7 +13,7 @@ _Mis à jour le 2026-12-23, avec la PR du lot 7b._
   `translations.en`). `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la
   plateforme d'origine. Corps de commit : lignes ≤ 100 caractères. `db:migrate` refusé (« inserted before ») :
   `pnpm db:migrate --dry-run --include-all`, puis sans `--dry-run` si la liste ne contient que du mergé.
-- **Worktree** : `ubumaths-wt-annales-bac-2de`, retiré au merge (7c : `ubumaths-wt-annales-bac-1re`, à créer).
+- **Worktree** : aucun (7c : `ubumaths-wt-annales-bac-1re`, à créer).
 
 ## But
 
