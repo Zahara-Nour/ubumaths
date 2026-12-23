@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 : phase 0 écrite, rien de codé._
+_Mis à jour le 2026-12-23 : L239 corrigé, PR ouverte._
 
-- **État** : L239 vérifié dans le code, toujours vrai. Aucun code écrit.
-- **Prochaine action** : après la réponse de David, tests rouges puis correction (« Piste » ci-dessous).
-- **En attente de David** : valider B1 à B5, dont B4 (fiche publiée, toutes les corrections masquées une à une).
-- **Pièges** : `show_corrections` pilote aussi la fenêtre du PDF de l'élève (`handlePdfClick`), pas seulement le badge.
-  La même réponse sert à l'aperçu du prof (`…/preview/+server.ts`) : ne pas changer son sens là-bas.
+- **État** : code, tests (route, intégration), doc et revues faits. Rendu vérifié en local, élève fictif, carte et page.
+- **Prochaine action** : merger la PR une fois la CI verte, barrer L239, clore le lot, archiver ce journal.
+- **En attente de David** : rien. B1 à B5 validés le 2026-12-23, B4 compris.
+- **Pièges** : `show_corrections` de l'aperçu du prof (`…/preview/+server.ts`) reste son interrupteur, hors de ce lot.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-fiches-badge-corrections`, `fix/ecarts-fiches-badge-corrections`.
 
 ## Constat (lu dans le code, 2026-12-23)
@@ -23,12 +22,12 @@ _Mis à jour le 2026-12-23 : phase 0 écrite, rien de codé._
 - Autre conséquence de la même fausse information : le bouton PDF propose « Avec réponses » et « Avec corrigé ».
 - Défaut voisin, côté prof (case mal nommée, « Visibles » affiché à tort) : inscrit au registre, hors de ce lot.
 
-## Comportements attendus (à valider par David)
+## Comportements attendus (validés par David le 2026-12-23)
 
 - **B1** Corrections pas encore publiées (mode manuel) : pas de badge, ni sur la carte ni sur la page.
 - **B2** Corrections programmées : pas de badge avant la date, badge après.
 - **B3** Corrections publiées, ou mode immédiat : badge, comme aujourd'hui.
-- **B4** Corrections publiées mais masquées pour tous les exercices : pas de badge (proposé).
+- **B4** Corrections publiées mais masquées pour tous les exercices : pas de badge.
 - **B5** Sans badge, le bouton PDF télécharge la fiche directement ; avec badge, il propose les trois choix.
 
 ## Piste
@@ -39,3 +38,9 @@ _Mis à jour le 2026-12-23 : phase 0 écrite, rien de codé._
 - Tests : routes (B1 à B4, panne) et composants (badge, fenêtre du PDF). Revue : `code-reviewer` + `security-auditor`
   (API, données d'élèves).
 - Doc : `docs/systeme/fiches-et-pdf.md`, « Correction visible ».
+
+## Revues (2026-12-23)
+
+- `code-reviewer` et `security-auditor` : rien de bloquant.
+- Laissé : au-delà de 1 000 lignes lues d'un coup, un badge peut être faux (affichage seul ; 12 distributions en prod).
+- Défaut d'avant ce lot, inscrit au registre : ancien membre, correction masquée, puis changement de version.
