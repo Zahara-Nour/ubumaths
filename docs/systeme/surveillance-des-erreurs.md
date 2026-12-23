@@ -479,7 +479,10 @@ _Vérifié le 2026-12-08._
 - **Export** : `/api/bug-reports/[reportId]/export` (admin) → `generateClaudeCodeExport`
   (`src/lib/server/bug-report-export.ts`) : Markdown avec le rôle de l'auteur (ni nom ni
   e-mail, pas même lus par la route), contexte, travail en cours, erreurs,
-  fichiers déduits des piles et de l'URL, capture. Bouton : `ExportClaudeCodeButton`.
+  fichiers déduits des piles et de l'URL, capture. Bouton : `ExportClaudeCodeButton`. Message, type,
+  fichier et pile des erreurs viennent du navigateur : ils ne peuvent ni ouvrir une section, ni
+  fermer leur bloc de code, ni sortir des apostrophes des commandes `grep` et `code` proposées
+  (écart T59). D'une requête lente, seul le chemin sort, jamais les paramètres (écart T60).
 
 _Vérifié le 2026-12-19._
 
@@ -690,6 +693,9 @@ _Vérifié le 2026-12-08._
   erreurs récentes de l'auteur n'y sont **pas** enregistrées : son auteur peut le relire, et
   ces erreurs sont réservées à l'admin, qui les voit jointes à la lecture. La capture peut montrer n'importe quoi de l'écran (nom, copie d'un
   camarade) : d'où le bucket privé et les URL signées.
+- L'élève retrouve ses signalements dans son export de données (`/api/account/export`, section
+  `signalements`, écart T58), lien de l'image valable 1 jour, sans la copie du journal d'erreurs que
+  portent les plus anciens ni l'identité de l'admin.
 - L'export pour Claude Code ne donne que le rôle de l'auteur (« élève », « prof »), ni son nom ni son
   e-mail (décision de David, 2026-12-23 ; le nom reste visible sur la page admin). Il contient une URL
   de capture valable **1 jour** (7 jours jusqu'au 2026-12-19, écart D48) : l'image peut montrer un nom,
