@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 : lot écrit et relu à l'écran, brouillons à créer en prod._
+_Mis à jour le 2026-12-23 : brouillons créés, publiés complétés, migration de rangement écrite._
 
-- **État** : 18 modèles neufs (`scripts/questions/4e-series-espace/`) et 4 publiés complétés
-  (`scripts/questions/4e-series-espace-erreurs/`, lot `espace-erreurs-4`) ; simulations prod vertes ; rien d'écrit en prod
-- **Prochaine action** : quand David a lancé les deux commandes, vérifier les ids et la prod, écrire la migration de
-  rangement (`migration-rangement.ts --nom 4_series_espace`), test, `security-auditor`, puis une seule PR
-- **En attente de David** : `create-questions --publier` et `update-published-questions --lot espace-erreurs-4 --publier`
+- **État** : 18 brouillons en prod et 4 publiés complétés (lancés par David) ; migration
+  `20261223170546_questions_4_series_espace_rangement_tags` écrite, rouge sans elle (5 échecs), verte avec (1 029)
+- **Prochaine action** : après `security-auditor` sans point bloquant, PR, merge, `db:migrate` (4 conditions, lister
+  avant), relecture par David dans `/dev/modeles?noeud=4&statut=draft`, puis fichier des séries
+- **En attente de David** : rien avant la relecture
 - **Pièges** : bloc `patron` sans cône (patron du cône à dessiner en `figure`) ; cône plat refusé (hauteur > 0,5 × rayon)
 - **Worktree** : `../ubumaths-wt-series-4e-espace`, branche `feat/series-4e-espace`
 
@@ -165,3 +165,5 @@ coïncide (r = 2 : πr² = 2πr) par une autre vraie erreur.
   les figures aussi en largeur de téléphone. Repris après l'écran : A1 dit que le patron n'est pas à l'échelle.
 - Précision à la phase 0 : gardes des publiés, `235df57a` v4 (r = 2), v5 (p + h = l) et `35002b15` v2 (r = 3) : l'erreur
   qui en vaudrait une autre reprend la première de la case.
+- 2026-12-23 : 18 brouillons créés et 4 publiés complétés en prod par David ; migration de rangement écrite (18 rangés,
+  0 refus), prouvée rouge puis verte.
