@@ -7,7 +7,7 @@ import { describe, it, expect } from 'vitest';
 import { existsSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { classementSchema, lireAnnales, lireBase } from '../annales/lecture';
-import { noeudsDesPoints } from '../annales/import';
+import { cleSujet, noeudsDesPoints } from '../annales/import';
 
 const RACINE = resolve(import.meta.dirname, '../../data/annales-bac');
 
@@ -20,10 +20,28 @@ describe('nom de fichier', () => {
 		expect(lireBase('2025-06-asie-j1-ex2').sujet.variant).toBeNull();
 	});
 
-	it.each(['2025-06-asie-ex2', '2025-06-atlantide-j1-ex1', '2025-06-asie-j4-ex1'])(
-		'refuse « %s »',
-		(base) => expect(() => lireBase(base)).toThrow(base)
-	);
+	it('connaît le sujet dévoilé et le sujet zéro (ni centre ni jour)', () => {
+		expect(lireBase('2024-06-metropole-j1-devoile-ex4')).toEqual({
+			sujet: { year: 2024, month: 6, centre: 'Métropole', day: 1, variant: 'devoile' },
+			numero: 4
+		});
+		expect(lireBase('2024-01-sujet-zero-ex8')).toEqual({
+			sujet: { year: 2024, month: 1, centre: null, day: null, variant: 'sujet-zero' },
+			numero: 8
+		});
+	});
+
+	it('distingue un sujet dévoilé du sujet du même jour', () => {
+		const cle = (base: string) => cleSujet(lireBase(base).sujet);
+		expect(cle('2024-06-metropole-j1-devoile-ex1')).not.toBe(cle('2024-06-metropole-j1-ex1'));
+	});
+
+	it.each([
+		'2025-06-sujet-zero-j1-ex2',
+		'2025-06-asie-ex2',
+		'2025-06-atlantide-j1-ex1',
+		'2025-06-asie-j4-ex1'
+	])('refuse « %s »', (base) => expect(() => lireBase(base)).toThrow(base));
 });
 
 describe('classement', () => {

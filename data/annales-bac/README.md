@@ -1,12 +1,13 @@
 # Rédiger une annale du bac
 
-Un exercice = trois fichiers dans `data/annales-bac/<année>/`, de même base `<année>-<mois>-<centre>-j<jour>[-secours]-ex<n>` :
+Un exercice = trois fichiers dans `data/annales-bac/<année>/`, de même base `<année>-<mois>-<centre>-j<jour>[-secours|-devoile]-ex<n>`,
+ou `<année>-<mois>-sujet-zero-ex<n>` :
 `.md` (énoncé), `.sol.md` (correction), `.json` (classement). Modèles validés par David : `2025-05-amerique-du-nord-j1-ex1` à `ex4`.
 `/data/` est ignoré par git : `git add -f`.
 
 ## Énoncé
 
-- Le texte officiel, mot pour mot. Source de travail : `extern/banque-bac/2025/tex/`, comparée au PDF officiel quand il existe
+- Le texte officiel, mot pour mot. Source de travail : `extern/banque-bac/<année>/tex/`, comparée au PDF officiel quand il existe
   (sinon à la version `typ/` et à l'image `tex/png/`). Une coquille évidente du sujet peut être corrigée : le noter dans le `.json`.
 - Seule la mise en forme est la nôtre. Pas de barème, de numéro d'exercice ni de source dans le texte.
 - Tableaux en Markdown, code en ` ```python `, arbres en ` ```probtree `, courbes en ` ```courbe `, autres dessins en ` ```figure `
@@ -60,7 +61,7 @@ Un exercice = trois fichiers dans `data/annales-bac/<année>/`, de même base `<
 
 ## Contrôles
 
-1. `pnpm check:ubumark data/annales-bac/2025` : 0 problème.
+1. `pnpm check:ubumark data/annales-bac/<année>` : 0 problème.
 2. Aperçu : `pnpm voir "/apercu-annales/<base>"` (image iPhone ; lire les tranches). Les formules du bas d'une page longue ne sont pas
    dessinées par la capture : `?fin=<texte de la correction>` (encodé ; texte exact, sinon correction vide) montre la suite à partir de ce texte.
 3. Relire la correction en élève : chaque question a sa réponse, rien n'est utilisé avant d'être établi.

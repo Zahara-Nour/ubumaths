@@ -9,6 +9,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
+import type { ExamPaperVariant } from '#lib/exercises/exam-papers.ts';
 
 // ============================================================================
 // Types
@@ -17,9 +18,10 @@ import { z } from 'zod';
 export interface Sujet {
 	year: number;
 	month: number;
-	centre: string;
-	day: number;
-	variant: 'secours' | null;
+	/** Absents d'un sujet zéro */
+	centre: string | null;
+	day: number | null;
+	variant: ExamPaperVariant | null;
 }
 
 export interface Annale extends Classement {
@@ -44,10 +46,13 @@ export const CENTRES: Record<string, string> = {
 	caledonie: 'Nouvelle-Calédonie',
 	'centres-etrangers': 'Centres étrangers',
 	metropole: 'Métropole',
-	polynesie: 'Polynésie'
+	polynesie: 'Polynésie',
+	suede: 'Suède'
 };
 
-const BASE_REGEX = /^(\d{4})-(\d{2})-([a-z-]+)-j([123])(-secours)?-ex(\d{1,2})$/;
+/** `<année>-<mois>-<centre>-j<jour>[-<précision>]-ex<n>`, ou `<année>-<mois>-sujet-zero-ex<n>` */
+const BASE_REGEX =
+	/^(\d{4})-(\d{2})-(?:(sujet-zero)|([a-z-]+)-j([123])(?:-(secours|devoile))?)-ex(\d{1,2})$/;
 
 export const classementSchema = z
 	.object({
@@ -78,17 +83,18 @@ export const classementSchema = z
 export function lireBase(base: string): { sujet: Sujet; numero: number } {
 	const m = BASE_REGEX.exec(base);
 	if (!m) throw new Error(`${base} : nom de fichier inattendu`);
-	const centre = CENTRES[m[3]];
-	if (!centre) throw new Error(`${base} : centre « ${m[3]} » inconnu`);
+	const [, annee, mois, sujetZero, cleCentre, jour, precision, numero] = m;
+	const centre = sujetZero ? null : CENTRES[cleCentre];
+	if (centre === undefined) throw new Error(`${base} : centre « ${cleCentre} » inconnu`);
 	return {
 		sujet: {
-			year: Number(m[1]),
-			month: Number(m[2]),
+			year: Number(annee),
+			month: Number(mois),
 			centre,
-			day: Number(m[4]),
-			variant: m[5] ? 'secours' : null
+			day: sujetZero ? null : Number(jour),
+			variant: ((sujetZero ?? precision) as ExamPaperVariant | undefined) ?? null
 		},
-		numero: Number(m[6])
+		numero: Number(numero)
 	};
 }
 

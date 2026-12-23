@@ -59,7 +59,7 @@ const GRADES = ['T_SPE'];
 // ============================================================================
 
 export const cleSujet = (s: Sujet) =>
-	[s.year, s.month, s.centre.toLowerCase(), s.day, s.variant ?? ''].join('|');
+	[s.year, s.month, (s.centre ?? '').toLowerCase(), s.day ?? '', s.variant ?? ''].join('|');
 
 /**
  * Nœuds de l'exercice, déduits de ses points dans l'ordre écrit (le premier est le principal).
@@ -117,7 +117,7 @@ async function lireSujets(supabase: Client, typeBac: string, annees: number[]) {
 	if (error) throw new Error(`Lecture des sujets impossible : ${error.message}`);
 	return new Map(
 		data.map((p) => [
-			[p.year, p.month, (p.centre ?? '').toLowerCase(), p.day, p.variant ?? ''].join('|'),
+			[p.year, p.month, (p.centre ?? '').toLowerCase(), p.day ?? '', p.variant ?? ''].join('|'),
 			p.id
 		])
 	);
