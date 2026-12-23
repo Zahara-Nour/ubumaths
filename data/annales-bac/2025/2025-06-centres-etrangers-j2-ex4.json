@@ -1,0 +1,19 @@
+{
+	"title": "Trois plans qui partagent une droite",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees"],
+	"points": [
+		"TSPE-567",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-552",
+		"TSPE-353",
+		"TSPE-374",
+		"TSPE-365",
+		"TSPE-551"
+	],
+	"tags": [],
+	"official": "25-MATJ2G11",
+	"notes": ["PDF comparé : version en caractères agrandis."]
+}

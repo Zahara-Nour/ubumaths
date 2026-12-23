@@ -32,7 +32,6 @@ Un exercice = trois fichiers dans `data/annales-bac/<année>/`, de même base `<
   deux formules séparées.
 - **Largeur d'un iPhone (393 px)** : pas de formule hors ligne plus longue qu'environ 35 signes ; couper avec un `array`. Aucune chaîne de trois fractions.
 - Tableau de variations : valeurs longues nommées (`x_1`, `f(x_1)`) et données dans le texte.
-
 - Après une flèche, une barre ou un vecteur, MathLive mange l'espace : `\overline{F}\,\cap\,S`, `\overrightarrow{AB}\,=`, `\vec{j}\,\cdot`.
 - Nombre et unité ne doivent pas se couper en fin de ligne : `$94\,\%$`, `$40~\text{°C}$`, `$750\,000$`.
 - Après un système : `\end{cases},\ t\in\mathbb{R}` (un `\quad,` laisse un grand trou). Deux formules `$$` de suite : un mot entre les deux.
@@ -44,6 +43,9 @@ Un exercice = trois fichiers dans `data/annales-bac/<année>/`, de même base `<
   branche sans poids : `R:\;`.
 - `courbe` : `nom=` = une lettre latine ou `\mathcal{C}`, avec indice ; `sur [a ; b]` dessine un rond aux bornes visibles : borne hors fenêtre.
 - Trop larges sur iPhone : `P(…)=P(…)×P_…(…)=…×…=…` sur une ligne ; une longue équation suivie de `&\iff&`.
+- `variation` : jamais `{,}` (la virgule coupe la colonne), écrire `6.5` ; case vide `+inf: \,, bottom`.
+- `courbe` : fonctions de `x` seulement ; point décimal dans `points:`. `\vec{n}_1` et `\vec{n}\,'`, jamais `\vec{n_1}`.
+- Dans une sous-question a), une formule hors ligne n'a que 300 px environ.
 
 ## Contrôles
 
