@@ -2,20 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, après #4473 (dernière PR mergée)._
+_Mis à jour le 2026-12-23, après #4480 (dernière PR mergée)._
 
-- **État** : lot 7a **en prod** (`db:migrate` du 2026-12-23) : 98 exercices avec points ET thèmes, relus (66 Tle spé et
-  complémentaires, 30 Tle spé, 2 1re spé), 6 annales reliées. Corrections des trois annales : migration
-  `20261223070807_annales_corrections_contenu.sql`, 7 tests verts, `security-auditor` sans bloquant, rendu vu à l'écran ; PR ouverte.
-- **Prochaine action** : (1) `pnpm pr:merger <n>` de la PR des corrections ; (2) vérifier qu'aucune autre migration
-  n'attend, `pnpm db:migrate`, relire en prod les trois textes ; (3) lot 7b, 2nde et 3e (93) : reprendre la migration
-  `20261223065731`, autres valeurs.
+- **État** : lot 7a **en prod** (#4473) : 98 exercices avec points ET thèmes (66 Tle spé et complémentaires, 30 Tle spé,
+  2 1re spé), 6 annales reliées. Trois annales corrigées **en prod** (#4480), textes relus en base.
+- **Prochaine action** : lot 7b, 2nde et 3e (93 exercices), worktree neuf : reprendre la migration
+  `20261223065731_exercices_classement_terminale.sql` et son test, autres valeurs ; puis 7c, 1re spé (295, deux fois).
 - **En attente de David** : `deploy:prod`, à sa demande explicite. Hésitations du lot 7a dites le 2026-12-23, sans réponse
   (elles ne bloquent pas).
 - **Pièges** : le contenu d'un exercice vit dans `exercise_versions.variations` (`statement_md`, `solution_md`). `extern/` :
   chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine.
-  Corps de commit : lignes ≤ 100 caractères.
-- **Worktree** : `ubumaths-wt-annales-bac-corrections`, branche `fix/annales-bac-corrections` ; 7b : worktree neuf.
+  Corps de commit : lignes ≤ 100 caractères. `db:migrate` refusé (« inserted before ») : `pnpm db:migrate --dry-run
+--include-all`, puis sans `--dry-run` si la liste ne contient que du mergé.
+- **Worktree** : aucun (7b : `ubumaths-wt-annales-bac-2de`, à créer).
 
 ## But
 
