@@ -141,19 +141,21 @@ describe('le clavier de la calculatrice, à la souris', () => {
 			const keys = appBlock(preset === 'Lycée' ? 'lycee' : 'college');
 			for (const key of keys) {
 				if (key.shortcut === undefined) continue;
-				// La touche, puis 3 dans la case ou les parenthèses qu'elle ouvre
+				// La touche, puis 3 dans la case ou les parenthèses qu'elle ouvre. Après
+				// `^2`, un chiffre continuerait l'exposant (`2^23` = 2²³, V357) : x
+				const next = /\d$/.test(key.shortcut) ? 'x' : '3';
 				field.value = '2';
 				field.position = field.lastOffset;
 				await tap(screen, key.name);
-				await userEvent.keyboard('3');
-				await vi.waitFor(() => expect(field.value).toContain('3'));
+				await userEvent.keyboard(next);
+				await vi.waitFor(() => expect(field.value).toContain(next));
 				const byKey = flat(field.value);
 
 				// Le raccourci tapé ; une fonction se tape avec sa parenthèse
 				field.value = '2';
 				field.position = field.lastOffset;
 				const fn = key.action.kind === 'insert' && key.action.latex.includes('\\left(');
-				await userEvent.keyboard(`${key.shortcut}${fn ? '(' : ''}3`);
+				await userEvent.keyboard(`${key.shortcut}${fn ? '(' : ''}${next}`);
 				await vi.waitFor(() =>
 					expect(flat(field.value), `${preset}, ${key.label} (${key.shortcut})`).toBe(byKey)
 				);
