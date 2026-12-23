@@ -116,7 +116,7 @@ une évaluation, une série, un chapitre ou un document par son titre ou ses tag
   écrit une réponse, que l'auteur lit dans « Mes signalements ». On peut aussi en traiter plusieurs
   à la fois (cases à cocher), ou en supprimer.
 - **Passer un signalement à Claude** : « Export Claude Code » prépare un texte avec tout le
-  contexte (auteur, page, erreurs, fichiers du code probablement en cause, lien vers la capture
+  contexte (rôle de l'auteur sans son nom, page, erreurs, fichiers du code probablement en cause, lien vers la capture
   valable 1 jour), à copier ou à télécharger. Un signalement est effacé, capture comprise,
   90 jours après son traitement et au plus tard 1 an après son envoi (tâche du dimanche
   `/api/cron/bug-reports-retention`, voir [conformite/rgpd.md](conformite/rgpd.md)).
@@ -477,7 +477,8 @@ _Vérifié le 2026-12-08._
   (`DISPLAY_SIGNED_URL_TTL` = 1 h ; `EXPORT_SIGNED_URL_TTL` = 1 jour, écart D48). Échec de signature
   → `null`, jamais une URL cassée.
 - **Export** : `/api/bug-reports/[reportId]/export` (admin) → `generateClaudeCodeExport`
-  (`src/lib/server/bug-report-export.ts`) : Markdown avec auteur, contexte, travail en cours, erreurs,
+  (`src/lib/server/bug-report-export.ts`) : Markdown avec le rôle de l'auteur (ni nom ni
+  e-mail, pas même lus par la route), contexte, travail en cours, erreurs,
   fichiers déduits des piles et de l'URL, capture. Bouton : `ExportClaudeCodeButton`.
 
 _Vérifié le 2026-12-19._
@@ -689,8 +690,11 @@ _Vérifié le 2026-12-08._
   erreurs récentes de l'auteur n'y sont **pas** enregistrées : son auteur peut le relire, et
   ces erreurs sont réservées à l'admin, qui les voit jointes à la lecture. La capture peut montrer n'importe quoi de l'écran (nom, copie d'un
   camarade) : d'où le bucket privé et les URL signées.
-- L'export pour Claude Code contient le nom (ou le mail) de l'auteur et une URL de capture
-  valable **1 jour** (7 jours jusqu'au 2026-12-19, écart D48).
+- L'export pour Claude Code ne donne que le rôle de l'auteur (« élève », « prof »), ni son nom ni son
+  e-mail (décision de David, 2026-12-23 ; le nom reste visible sur la page admin). Il contient une URL
+  de capture valable **1 jour** (7 jours jusqu'au 2026-12-19, écart D48) : l'image peut montrer un nom,
+  et le chemin de l'URL porte l'identifiant du compte de l'auteur. Le texte libre (phrase, réponses, notes
+  de résolution) sort tel quel : un élève qui y signe reste nommé.
 - Suppression de compte : tout le dossier `<son id>/` du bucket des captures est retiré du
   storage, fichiers qu'aucun rapport ne nomme compris (lu dans `storage.objects`, écart T34 :
   `supabase/migrations/20261128162608_suppression_compte_dossier_captures.sql`) ; rien du

@@ -2,19 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, partie 4 mergée._
+_Clos par David le 2026-12-23._
 
-- **État** : les quatre parties sont mergées (#4479, #4484, #4486, #4490, #4495), pas déployées
-- **Prochaine action** : retirer le nom et l'e-mail de l'auteur de l'export pour Claude Code
-  (`src/lib/server/bug-report-export.ts`, ligne « Auteur »), garder seulement son rôle (« élève »,
-  « prof ») ; le nom reste visible sur la page admin. **Validé par David le 2026-12-23** : coder sans
-  redemander (branche + PR, test d'abord, doc à jour). Ensuite, lui demander s'il clôt le chantier
-- **En attente de David** : rien qui bloque. `pnpm deploy:prod` quand il le décide
+- **État** : tout est mergé (#4479, #4484, #4486, #4490, #4495, #4496), pas déployé à cette date
+- **Où c'est décrit** : `docs/systeme/surveillance-des-erreurs.md`
+- **Reste** : image sur un vrai iPhone (`docs/wip/verifications-manuelles.md`) ; Grand Prix et Czar à
+  l’écran (écart E124) ; écarts T58, T59, T60, L246 au registre
 - **Pièges** : l'auteur relit son signalement → un modèle caché ne s'écrit jamais dans
   `session_context` ; nouvelle conversation → `PRIVATE_SEGMENTS` ou `data-capture="exclude"` ; nouvelle
   carte à deux faces → `data-capture-flip` et `data-capture-face` ; `test:verifs` : filtre
   `'verifs/un-souci'`, car « un-souci » seul lance TOUT si le worktree porte ce nom
-- **Pas essayé** : image sur un vrai iPhone ; Grand Prix et Czar à l'écran (tests automatiques seulement)
 - **Worktree** : aucun
 
 ## Pourquoi
@@ -126,6 +123,13 @@ et modèle caché.
 - Masquer tous les textes tapés était un choix de la session, pas de David ; tranché par lui : c'est
   trop (une recherche sans résultat était illisible sur l'image). Restent masqués les mots de passe
   seuls, même affichés (`data-secret`). Panneau, politique § 3.4, registre et AIPD accordés.
+
+### 2026-12-23 — export sans nom ni e-mail
+
+- L'export pour Claude Code ne donne que le rôle (« élève », « prof », « admin ») ; la route ne lit
+  plus nom ni e-mail. Test d'abord : 3 rouges, puis verts. Revue et audit sans finding bloquant.
+- Reste, antérieur : adresse complète des requêtes lentes → écart T60. Texte libre non filtré : dit
+  dans la doc.
 
 ### Confidentialité — phrase à publier
 

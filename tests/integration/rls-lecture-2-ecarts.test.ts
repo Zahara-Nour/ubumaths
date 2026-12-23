@@ -73,7 +73,12 @@ beforeAll(async () => {
 
 	const notion = (
 		await pg.query<{ id: string }>(
-			`select id from public.classification_nodes where kind = 'notion' order by id limit 1`
+			// Notion active seulement : un rangement vers un nœud archivé est refusé
+			// (classification_target_is_leafish), et d'autres fichiers de la suite
+			// archivent des notions en parallèle sur la même base.
+			`select id from public.classification_nodes
+			  where kind = 'notion' and archived_at is null
+			  order by id limit 1`
 		)
 	).rows[0];
 	if (!notion) throw new Error('décor : aucune notion dans classification_nodes');

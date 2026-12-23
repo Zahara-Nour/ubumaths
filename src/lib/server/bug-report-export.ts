@@ -257,10 +257,15 @@ function workLines(work: WorkInProgress): string[] {
 	return lines;
 }
 
+const ROLE_LABELS: Record<string, string> = { student: 'élève', teacher: 'prof', admin: 'admin' };
+
+/** L'export part chez Claude Code : de l'auteur, le rôle seulement, ni nom ni e-mail. */
+type ExportableReport = Omit<BugReportWithAuthor, 'author'> & { author?: { role: string } | null };
+
 /**
  * Generate Claude Code export markdown
  */
-export function generateClaudeCodeExport(report: BugReportWithAuthor): ClaudeCodeExport {
+export function generateClaudeCodeExport(report: ExportableReport): ClaudeCodeExport {
 	// Relu par le schéma : un signalement peut être inséré sans passer par la route. Les erreurs et
 	// requêtes lentes, elles, viennent du journal (`attachReportErrors`)
 	const raw = (report.session_context as unknown as BugReportSessionContext) || {};
@@ -301,8 +306,7 @@ export function generateClaudeCodeExport(report: BugReportWithAuthor): ClaudeCod
 	sections.push(`- **Créé le**: ${formatTimestamp(report.created_at)}`);
 
 	if (report.author) {
-		const authorInfo = report.author as { full_name: string | null; email: string; role: string };
-		sections.push(`- **Auteur**: ${authorInfo.full_name || authorInfo.email} (${authorInfo.role})`);
+		sections.push(`- **Auteur**: ${ROLE_LABELS[report.author.role] ?? 'rôle inconnu'}`);
 	}
 
 	if (report.auto_generated) {
