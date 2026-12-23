@@ -4,11 +4,9 @@
 
 _Mis à jour le 2026-12-23, PR 2 écrite._
 
-- **État** : PR 1 (#4478) mergée, pas en prod. PR 2 (migration `*_liens_fiche_sans_contenu.sql`) écrite, PR pas encore ouverte :
+- **État** : PR 1 (#4478) mergée, pas en prod. PR 2 (migration `*_liens_fiche_sans_contenu.sql`) écrite et relue, PR en brouillon :
   par un lien sans compte, la base ne rend de chaque exercice que `id`, `title`, `generic_functions`.
-- **Avant d'ouvrir la PR 2** (brouillon) : `pnpm db:types` et commiter `database.ts` s'il ne contient pas
-  `without_exercise_content` ; traiter l'audit `security-auditor` (le relancer si son rapport est perdu) ; pousser.
-- **Prochaine action ensuite** : une fois #4478 en prod (`git merge-base --is-ancestor 7246005dda origin/production`), sortir la
+- **Prochaine action** : une fois #4478 en prod (`git merge-base --is-ancestor 7246005dda origin/production`), sortir la
   PR 2 du brouillon, `pnpm check:migrations --pr <n>`, merger, `db:migrate`, puis fermer L237 et le lot.
 - **En attente de David** : un `deploy:prod` qui livre #4478, avant le merge de la PR 2.
 - **Pièges en cours** : migration jouée avant ce `deploy:prod` = PDF vides par un lien (le code en prod tire encore les
@@ -75,4 +73,7 @@ Revue des deux PR : `code-reviewer` + `security-auditor`.
 
 - Points 1, 2 et 4 faits ; point 3 ouvert (prod illisible). Liste blanche des clés (`without_exercise_content`).
 - Tests d'intégration : 9 rouges sans la migration, verts avec (14 fichiers, 825 tests).
-- `code-reviewer` : aucun défaut de code ; `database.ts` à régénérer.
+- `code-reviewer` : aucun défaut de code. `security-auditor` : rien de bloquant, personne ne gagne d'accès.
+- Laissé tel quel : `variant_config.parameter_overrides` part encore par un lien ; aucun code ne le lit ni ne l'écrit,
+  mais l'API l'accepte (`validation/worksheets.ts`).
+- Un exercice public d'une fiche reste lisible par tous, correction comprise : c'est le sens de « public ».

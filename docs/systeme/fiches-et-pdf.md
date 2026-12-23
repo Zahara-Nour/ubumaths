@@ -542,7 +542,8 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
   de chaque exercice que `id`, `title` et `generic_functions` (`without_exercise_content`,
   `20261223083932`), sauf sujet d'évaluation passée par le lien du cahier. Donc pas non plus les
   **formules des valeurs tirées** (« aire = L × l » donne la réponse) : le serveur lit le contenu
-  lui-même et la page d'un lien reçoit l'énoncé rempli, sans ses variables (L237).
+  lui-même et la page d'un lien reçoit l'énoncé rempli, sans ses variables (L237). Un exercice
+  **public** reste lisible par tous, correction comprise, même placé dans une fiche.
 - **Fiche d'automatismes** : exercices ordinaires dont l'énoncé est une série figée (graine fixe,
   même copie pour la classe), créés par script (sur le modèle de `scripts/create-automatismes-droites-1spe.ts`) —
   [ADR 0011](../adr/0011-fiche-d-automatismes-figee-par-graine.md),
