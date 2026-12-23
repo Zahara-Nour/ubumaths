@@ -2,16 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, PR 2 mergée._
+_Mis à jour le 2026-12-23, PR 3 ouverte._
 
-- **État** : PR 1 (#4498) en prod (v0.173.0). Durcissement (#4502, migration `20261223171642` jouée) et
-  PR 2 (#4503, « Revoir » et Course hors délai) mergés ; leur code part au prochain `deploy:prod`.
-- **Prochaine action** : PR 3, Comptes de Mère Ubu (phase 0 validée, points 5, 12 et 13) ; commencer par la
-  table registre → modèle (§ « À préciser pendant la PR 3 » ; 2 des 6 modèles `rayer` sans point). Puis la
-  récréation des Épures.
-- **En attente de David** : rien.
+- **État** : PR 1 (#4498) en prod (v0.173.0). Durcissement (#4502) et PR 2 (#4503) mergés, en attente du
+  prochain `deploy:prod`. PR 3 (Comptes de Mère Ubu) codée, revues faites, PR ouverte.
+- **Prochaine action** : après le merge de la PR 3, `db:migrate` de `20261223182011_trace_recreation.sql`
+  (additive, conditions remplies ; lister les migrations en attente avant), **avant** tout `deploy:prod`.
+  Puis la récréation des Épures (chantier `epures-achras`), et clore celui-ci.
+- **À inscrire au registre** (`pnpm ecarts ajouter V --domaine descente`) : une réponse tapée en combat de la
+  Descente ne laisse aucune trace, `chk_trace_answer_by_place` refuse `answer_parts` au lieu `descente` alors
+  que `src/lib/server/descente/combat.ts` les envoie (prouvé dans la pile de test, 23514).
+- **En attente de David** : son accord pour refaire `git pull --rebase` dans le dépôt principal (deux échecs
+  « Cannot rebase onto multiple branches », une autre session y travaillait).
 - **Pièges** : `student_point_state` se recalcule à chaque trace (trigger).
-- **Worktree** : aucun ; en ouvrir un pour la PR 3.
+- **Worktree** : `ubumaths-wt-regles-reponses-comptes`, retiré au merge.
 
 Né du chantier [epures-achras](epures-achras-progress.md) (§ État des lieux des réponses), dont la
 récréation attend celui-ci.
@@ -51,8 +55,7 @@ nombre de jours réussis d'un point. **Accès** : personne ne lit rien de plus.
 **Découpage** : PR 1, points, révisions et Mathoux (migration) · PR 2, « Revoir » et envoi hors délai ·
 PR 3, Comptes de Mère Ubu. Puis la récréation des Épures.
 
-**À préciser pendant la PR 3** : la table qui associe chaque registre des Comptes à son modèle ; 2 des 6
-modèles `rayer` n'ont pas de point.
+**Précisé pendant la PR 3** : la table qui associe chaque registre des Comptes à son modèle (§ PR 3).
 
 ## PR 1 : acquis, révisions, Mathoux
 
@@ -77,3 +80,22 @@ essayé sur des lignes réelles de la pile de test (transaction annulée).
 - Écran : « aucune réponse n'a pu être comptée **dans la note** ».
 - Revues sans finding bloquant ; ajoutés : test de deux envois tardifs simultanés, journal d'erreur sans la
   ligne refusée (`record-series-reviews.ts`). Vérifié dans la vraie page : `e2e/verifs/revoir-enregistre.spec.ts`.
+
+## PR 3 : Comptes de Mère Ubu
+
+- Table registre → modèle (sorte de nombres et taille, règle validée en phase 0) : registres 1 à 3 → entiers,
+  petite grille ; 4 à 9 et Compte du jour → entiers, grande ; 10 à 12 → décimaux, grande ; 13 à 15 et libre →
+  relatifs, grande (`src/lib/server/games/comptes-modele.ts`).
+- Les deux modèles d'entiers n'ont pas de point du programme : leurs grilles comptent pour les révisions, pas
+  pour un acquis. Rien d'inventé : aucun tag ajouté.
+- Lieu de trace `recreation` (migration `20261223182011`, additive), réservé au serveur ; il servira aussi à la
+  récréation des Épures.
+- Une même grille fausse, revérifiée sans rien toucher, ne compte qu'une fois. « Réessayer » la gidouille ne
+  recompte pas la réponse. Le Compte d'hier rendu après minuit compte comme réponse, sans gidouille.
+- Élève sans consentement parental : la campagne se joue, rien n'est envoyé ni enregistré (règle d'avant,
+  gardée).
+- « Grille forgée » (phase 0, point 13) = partie inconnue, case hors de la grille ou en double.
+- Vérifié dans la vraie page : `e2e/verifs/comptes-reponse-enregistree.spec.ts`.
+- Revues sans finding bloquant. Gardé tel quel : si la réponse du serveur se perd (délai de 15 s), « Réessayer »
+  renvoie tout et la réponse juste peut compter deux fois le même jour, sans effet sur un acquis ; un élève
+  peut rejouer une grille connue (20 par minute), pas plus que ce que les séries libres permettent déjà.
