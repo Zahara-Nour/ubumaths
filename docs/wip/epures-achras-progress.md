@@ -2,18 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, expressions imbriquées mergées (#4521), question L1 posée à David._
+_Mis à jour le 2026-12-24, L1 tranchée et codée (point au hasard sur un cercle), L2 à poser._
 
 - **État** : étapes 1 à 4 finies, récréation mergée (#4519), le jeu `/games/epures` part au prochain
   `deploy:prod`. Expressions imbriquées et libres admises dans une épure (#4521, mergée).
-- **Prochaine action** : réponse de David à L1 (posée, recommandé : oui), puis L2 et L3, une par une ; puis
+- **Prochaine action** : merger `feat/epures-achras-point-libre`, puis réponses à L2 et L3, une par une ; puis
   modèles, puis l'épure du jour et le classement de l'école.
-- **En attente de David** : § Lot 2, questions L1 à L3 (et le `deploy:prod`, quand il veut).
+- **En attente de David** : § Lot 2, questions L2 et L3 (et le `deploy:prod`, quand il veut).
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; tout point dont la solution se
   sert doit être dans la fenêtre ; centre d'un cercle : `c = cercle_circonscrit(A, B, D)`, jamais un centre
   O caché (« déjà dans la figure »).
-- **Worktree** : aucun ; en ouvrir un neuf pour la suite.
+- **Worktree** : `ubumaths-wt-epures-achras` jusqu'au merge ; en ouvrir un neuf pour les modèles.
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 3 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
@@ -337,9 +337,10 @@ Pas fait : aucune garde contre deux croisements presque confondus (droite et cer
 
 Ces nombres sont ceux des solutions essayées, pas des minimums prouvés.
 
-**Questions à poser à David** (sans réponse à ce jour) :
+**Questions à David** :
 
 - **L1** : l'élève peut-il prendre un point **au hasard sur un cercle** déjà tracé (tangente, centre) ? Le juge
-  le compte aujourd'hui « à l'œil ».
-- **L2** : quelles constructions dans le lot 2, et à quel niveau ?
-- **L3** : le carré : étendre l'épure à `carre`, ou le laisser hors du lot ?
+  le comptait « à l'œil ». → **Oui (David, 2026-12-24)**, dans les épures ; codé pour `droite` et `point`
+  (`freeOnCircles`), sauf un point posé sur la réponse elle-même.
+- **L2** (sans réponse) : quelles constructions dans le lot 2, et à quel niveau ?
+- **L3** (sans réponse) : le carré : étendre l'épure à `carre`, ou le laisser hors du lot ?

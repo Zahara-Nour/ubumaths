@@ -12,7 +12,14 @@ import { constructionExpected, constructionPositions, constructionShapes } from 
 import { assertConstructionChecks, judgeConstruction, ConstructionAuthorError } from '../judge';
 import { countGestures, tooManyGesturesFeedback } from '../epure';
 import { correctionSteps } from '../correction-steps';
-import { intersectTraits, perpendicularThrough, traitOf, type Trait } from '../instruments';
+import {
+	constructionOf,
+	intersectTraits,
+	perpendicularThrough,
+	snapInstrument,
+	traitOf,
+	type Trait
+} from '../instruments';
 import { serializeConstructionAnswer, type DrawnObject } from '../answer';
 import type { Position } from '../judge';
 import { readConstructionHeader } from '#lib/ubumark/parser/construction-parser.ts';
@@ -644,5 +651,110 @@ describe('épure : expression imbriquée (lot 2)', () => {
 			tracer: ['r = droite(O, A)']
 		});
 		expect(() => assertEpure(drawn)).toThrow(/déjà tracée/);
+	});
+});
+
+describe('épure : point pris au hasard sur un cercle déjà tracé (L1 de David, 2026-12-24)', () => {
+	const O = { x: 5, y: 4 };
+	const A = { x: 7, y: 5 };
+	const R = Math.hypot(2, 1);
+	const C = cercle(O, A);
+	/** Point du cercle C, choisi à l'œil : le toucher s'aimante sur le trait */
+	const sur = (t: number): P =>
+		snapInstrument(
+			{ x: O.x + (R + 0.05) * Math.cos(t), y: O.y + (R + 0.05) * Math.sin(t) },
+			{ points: [], intersections: [], traits: [traitOf(C)!] },
+			0.3
+		) as P;
+	const traitPoint = (o: DrawnObject, t: number): P => {
+		const trait = traitOf(o) as Extract<Trait, { kind: 'circle' }>;
+		return {
+			x: trait.center.x + trait.radius * Math.cos(t),
+			y: trait.center.y + trait.radius * Math.sin(t)
+		};
+	};
+	const mediatriceDe = (p: P, q: P) => {
+		const circles = [cercle(p, q), cercle(q, p)];
+		const [u, v] = cross(circles[0], circles[1]);
+		return [...circles, droite(u, v)];
+	};
+	const centre = epure({
+		verifier: 'point I = intersection(mediatrice(A, B), mediatrice(A, D))',
+		body: [
+			'A = point(7, 5)',
+			'B = point(6, 6)',
+			'D = point(3, 5, visible=faux)',
+			'c = cercle_circonscrit(A, B, D)'
+		],
+		tracer: [
+			'c1 = cercle(A, passant=B)',
+			'c2 = cercle(B, passant=A)',
+			'P = intersection(c1, c2, 1)',
+			'Q = intersection(c1, c2, 2)',
+			'E = intersection(c2, c, 2)',
+			'c3 = cercle(E, passant=B)',
+			'S = intersection(c2, c3, 1)',
+			'T = intersection(c2, c3, 2)',
+			'm = droite(P, Q)',
+			'n = droite(S, T)'
+		]
+	});
+	const tangente = (gestes: string | null) =>
+		epure({
+			verifier: 'droite t = perpendiculaire(A, droite(O, A))',
+			body: ['O = point(5, 4, visible=faux)', 'A = point(7, 5)', 'c = cercle(O, passant=A)'],
+			tracer: gestes === null ? [] : ['x = cercle(A, passant=O)'],
+			gestes
+		});
+
+	it('centre d’un cercle par trois points quelconques', () => {
+		const [p, q, r] = [sur(0.3), sur(1.9), sur(4)];
+		const first = mediatriceDe(p, q);
+		const second = mediatriceDe(q, r);
+		const [i] = cross(first[2], second[2]);
+		const traits = [...first, ...second];
+		expect(judge(centre, [...traits, { kind: 'point', x: i.x, y: i.y }]).status).toBe('correct');
+	});
+
+	it('centre posé à l’œil, même pile à sa place : faux', () => {
+		expect(judge(centre, [{ kind: 'point', x: O.x, y: O.y }]).status).toBe('incorrect');
+	});
+
+	it('tangente en 3 gestes, centre inconnu, par un point quelconque du cercle', () => {
+		const p = sur(1.4);
+		const first = cercle(p, A);
+		const far = (points: P[], from: P) =>
+			points.reduce((u, v) =>
+				Math.hypot(u.x - from.x, u.y - from.y) > Math.hypot(v.x - from.x, v.y - from.y) ? u : v
+			);
+		const b = far(cross(C, first), A);
+		const second = cercle(A, b);
+		const s = far(cross(first, second), b);
+		expect(judge(tangente('1'), [first, second, droite(A, s)]).status).toBe('correct');
+	});
+
+	it('tangente à l’œil par un point d’un cercle construit, pile dessus : fausse', () => {
+		const p = sur(1.4);
+		const first = cercle(p, A);
+		// Croisement de la tangente et du cercle construit, visé à l'œil
+		const seen = cross(droite(A, { x: A.x - 1, y: A.y + 2 }), first);
+		const aim = seen.find((q) => Math.hypot(q.x - A.x, q.y - A.y) > 0.1)!;
+		expect(judge(tangente('1'), [first, droite(A, aim)]).status).toBe('incorrect');
+	});
+
+	it('un cercle tracé à l’œil ne donne aucun point', () => {
+		const eye = cercle({ x: 1.23, y: 6.1 }, { x: 2.4, y: 6.6 });
+		const [p, q] = [traitPoint(eye, 0.4), traitPoint(eye, 2)];
+		const objects = [eye, ...mediatriceDe(p, q)];
+		const { built } = constructionOf(objects, [A], [], {
+			freeOnCircles: { isTarget: () => false }
+		});
+		expect(built.size).toBe(0);
+	});
+
+	it('sans gestes:, un point quelconque du cercle reste à l’œil', () => {
+		const [p, q] = [sur(0.3), sur(1.9)];
+		const objects = mediatriceDe(p, q);
+		expect(constructionOf(objects, [A], [traitOf(C)!]).built.size).toBe(0);
 	});
 });

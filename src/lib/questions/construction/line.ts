@@ -604,6 +604,11 @@ export function judgeLines(
 					...(freeTargets.length > 0 && {
 						freeOpening: { isTarget: (p: Position) => freeTargets.some((t) => isOnLine(p, t)) }
 					}),
+					...(shapes.epure && {
+						freeOnCircles: {
+							isTarget: (p: Position) => checks.some((c) => isOnLine(p, expectedOf(c, expected)))
+						}
+					}),
 					...(withRuler && { rulerLength: rulerLengthOf(shapes.window) })
 				})
 			: null;

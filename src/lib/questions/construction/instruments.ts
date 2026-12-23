@@ -424,7 +424,7 @@ export interface Construction {
 	readonly built: ReadonlySet<number>;
 	/** Traits de la figure et traits construits de l'élève */
 	readonly traits: readonly Trait[];
-	/** `p` est-il un point de départ ou l'intersection de deux traits construits ? */
+	/** `p` est-il un point de départ ou l'intersection de deux traits construits (ou un choix libre admis) ? */
 	isBuilt(p: Position): boolean;
 }
 
@@ -626,6 +626,12 @@ export interface ConstructionOptions {
 	 * ainsi (un pied posé à l'œil, pile à sa place, passerait pour construit)
 	 */
 	freeOpening?: { isTarget: (p: Position) => boolean };
+	/**
+	 * Épure (L1 de David, 2026-12-24) : un point pris au hasard SUR un cercle de la figure ou
+	 * un cercle construit est construit (trois points quelconques pour trouver le centre).
+	 * `isTarget` : la réponse cherchée, qu'un point à l'œil ne construit jamais
+	 */
+	freeOnCircles?: { isTarget: (p: Position) => boolean };
 }
 
 export function constructionOf(
@@ -642,7 +648,16 @@ export function constructionOf(
 	const isBuilt = (p: Position) => {
 		const eps = EPSILON * scaleOf(p);
 		const at = (q: Position) => Math.hypot(p.x - q.x, p.y - q.y) <= eps;
-		return base.some(at) || crossings.some(at) || paired.some(at);
+		if (base.some(at) || crossings.some(at) || paired.some(at)) return true;
+		const free = options.freeOnCircles;
+		return (
+			free !== undefined &&
+			!free.isTarget(p) &&
+			isOnSomeTrait(
+				p,
+				traits.filter((t) => !isStraight(t))
+			)
+		);
 	};
 	const marks = objects.filter((o): o is DrawnRepere => o.kind === 'repere');
 	/** Cercles à l'œil dont l'exception 4 a construit des points, et ces points */
