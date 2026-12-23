@@ -2,16 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, PR 2 codée et relue._
+_Mis à jour le 2026-12-23, PR 2 mergée._
 
-- **État** : PR 1 (#4498) en prod (v0.173.0) ; 195 états, 2 acquis, 78 « à remédier », comme simulé.
-  Durcissement (#4502) mergé, migration `20261223171642` jouée ; son code (notes 1 et 3 seules) part au
-  prochain `deploy:prod`.
-- **Prochaine action** : PR 2 (« Revoir » et Course hors délai) codée et relue, à merger (branche
-  `feat/regles-reponses-revoir`). Puis PR 3, Comptes de Mère Ubu, puis la récréation des Épures.
+- **État** : PR 1 (#4498) en prod (v0.173.0). Durcissement (#4502, migration `20261223171642` jouée) et
+  PR 2 (#4503, « Revoir » et Course hors délai) mergés ; leur code part au prochain `deploy:prod`.
+- **Prochaine action** : PR 3, Comptes de Mère Ubu (phase 0 validée, points 5, 12 et 13) ; commencer par la
+  table registre → modèle (§ « À préciser pendant la PR 3 » ; 2 des 6 modèles `rayer` sans point). Puis la
+  récréation des Épures.
 - **En attente de David** : rien.
 - **Pièges** : `student_point_state` se recalcule à chaque trace (trigger).
-- **Worktree** : `ubumaths-wt-regles-reponses` (PR 2) ; retiré au merge, en ouvrir un pour la PR 3.
+- **Worktree** : aucun ; en ouvrir un pour la PR 3.
 
 Né du chantier [epures-achras](epures-achras-progress.md) (§ État des lieux des réponses), dont la
 récréation attend celui-ci.
