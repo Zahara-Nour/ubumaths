@@ -174,7 +174,7 @@ dit « on s'attend à un compteur proche de ? » (la valeur donnée par la proba
 - 2026-12-23 : découpage et composition validés par David (« je valide »), recommandations comprises.
 - 2026-12-23 : phase 0 du lot proposée (26 neufs, 2 publiés à compléter) ; titres et nœuds vérifiés en prod.
 - 2026-12-23 : phase 0 validée par David (« oui »), écarts M4, A2 et C4 compris.
-- 2026-12-23 : lot écrit (`questions/series-4e-probabilites.py`, `questions/series-4e-probabilites-erreurs.py`), 144
+- 2026-12-23 : lot écrit (`questions/series-4e-probabilites.py`, `questions/series-4e-probabilites-erreurs.py`), 142
   tirages contrôlés, simulation verte, toutes les variations vues à l'écran (énoncés, versos, corrections ; A2 et ALG1
   sur téléphone). Repris après l'écran : A2 v2 (diagrammes A, B, C dans l'énoncé, place tirée), M3 v0 (options entre
   guillemets entiers), ALG2 v1 (« en écriture décimale », comme Scratch l'affiche).
