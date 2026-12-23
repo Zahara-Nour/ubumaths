@@ -7,7 +7,8 @@ _Mis à jour le 2026-12-23, partie 4 codée._
 - **État** : parties 1 à 3 mergées (#4479, #4484, #4486, #4490). Partie 4 (question et correction, pour
   déboguer) codée et vérifiée à l'écran, PR à merger
 - **Prochaine action** : CI et merge de la partie 4, puis demander à David s'il clôt le chantier
-- **En attente de David** : `pnpm deploy:prod`, quand il le décide
+- **En attente de David** : (1) l'export pour Claude Code porte le nom de l'élève (ou son e-mail) :
+  le retirer ? (2) `pnpm deploy:prod`, quand il le décide
 - **Pièges** : l'auteur relit son signalement → un modèle caché ne s'écrit jamais dans
   `session_context` ; nouvelle conversation → `PRIVATE_SEGMENTS` ou `data-capture="exclude"` ; nouvelle
   carte à deux faces → `data-capture-flip` et `data-capture-face` ; `test:verifs` : filtre
