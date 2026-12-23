@@ -55,6 +55,8 @@ Un exercice = trois fichiers dans `data/annales-bac/<année>/`, de même base `<
 - Un tableau Markdown après une liste à puces sort en texte brut (non signalé par le contrôle) : remplacer les puces par des lignes « – … ».
 - `\Big[{-}2{,}5` (sinon le moins est espacé comme une soustraction) ; `\mathcal{V}_1` perd sa cursive : `V_1`.
 - Défaut du sujet lui-même : énoncé gardé, noté dans le `.json`, et signalé à l'élève par une `*Remarque :*` courte.
+- `cases` : deux lignes voisines en `\dfrac` se touchent, écrire `\tfrac`. Bloc de code dans un item : 35 caractères par ligne environ.
+- `figure` : vecteurs `texte(x, y, "i⃗")` (flèche combinante) ; couleurs entre guillemets.
 
 ## Contrôles
 

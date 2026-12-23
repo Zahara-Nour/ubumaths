@@ -1,0 +1,21 @@
+{
+	"title": "Une suite d'évènements qui dépendent du précédent",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "suites", "recurrence", "limites-suites"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-386",
+		"TSPE-383",
+		"TSPE-577",
+		"1SPE-225"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"B.2 : la définition de la suite (u_n), placée entre a) et b), est rattachée au a).",
+		"Comme sur les arbres de la source, les branches à compléter n'ont pas de pointillés."
+	]
+}

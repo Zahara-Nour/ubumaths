@@ -1,0 +1,28 @@
+{
+	"title": "Permis de conduire et conduite accompagnée",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"probabilites-conditionnelles",
+		"loi-binomiale",
+		"variables-aleatoires",
+		"concentration"
+	],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-619",
+		"TSPE-525",
+		"TSPE-526",
+		"TSPE-527",
+		"TSPE-530"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"A.2 : la phrase « Dans la suite, on gardera la valeur 0,597… », placée entre a) et b), est rattachée au a).",
+		"B.4 : le sujet donne E(Y) = 22,53 ; le modèle de la partie A donnerait 40 × 0,568 = 22,72 (et V(Y) ≈ 9,82). Valeurs du sujet gardées, elles donnent E(Z) = 30."
+	]
+}

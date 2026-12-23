@@ -1,0 +1,22 @@
+{
+	"title": "Un exemple de droite d'Euler dans un cube",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-configurations"],
+	"points": [
+		"TSPE-365",
+		"TSPE-336",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-551",
+		"TSPE-355",
+		"TSPE-352",
+		"TSPE-339"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Repère écrit avec des virgules entre les vecteurs (points-virgules dans la source).",
+		"Comme sur la figure de la source, les points I et J ne sont pas placés."
+	]
+}
