@@ -853,7 +853,7 @@ Tout est gardé, sauf :
 - `fonctions-but4b3h2` (Lire le signe d'une fonction) reste en 2nde ; le point qui le dit mot pour mot est un automatisme
   de 1re spé (`1SPE-432`), non posé.
 - `algebre-dd9rkjap` : énoncé tout en image (tableau d'intervalles), donc illisible pour un lecteur d'écran.
-- 24 exercices d'algèbre n'ont **pas de titre**, et 31 exercices (algèbre, calcul) ont une **correction vide**.
+- 24 exercices d’algèbre n’ont **pas de titre** ; 31 (algèbre, calcul) ont pour **correction un seul caractère** (« * »).
 
 ## Corrections des fiches (décision de David, 2026-12-22)
 
