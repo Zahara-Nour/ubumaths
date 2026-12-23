@@ -10,15 +10,17 @@
 --
 -- QUESTION D'ACCÈS — qui pourra lire quoi, qu'il ne pouvait pas lire avant ?
 --   Aucune règle ne change, mais une vraie correction remplace un caractère : l'élève qui a l'un de ces
---   exercices dans une fiche la lira une fois la correction libérée. Limite connue (journal annales-bac,
---   « Corrections des fiches ») : l'API la donne déjà avant la libération. Aucune donnée d'élève.
---   Énoncés inchangés.
+--   exercices dans une fiche la lira une fois la correction libérée, par la page. L'API ne la donne pas
+--   avant (`20261222131834_corrections_fiches_base.sql`) : aucun des 41 n'est public ni donné seul.
+--   Aucune donnée d'élève. Énoncés inchangés.
 --
 -- Un `slug` absent (base locale, CI) est ignoré. Correction, titre, catégorie ou format changés depuis
 -- le relevé : tout s'arrête.
 -- Prouvée par tests/integration/exercices-champs-7d.test.ts.
 --
 -- Rollback (d'un seul envoi, entre `begin;` et `commit;`) : remet les valeurs d'avant, même retouchées depuis.
+-- Il efface aussi une traduction de titre ou un tag `python` ajoutés depuis à la main sur ces exercices.
+-- Après `db:migrate` : compter 41 corrections, 26 titres, 10 tags `python` (un absent passe en silence).
 -- ROLLBACK:BEGIN
 -- create temp table _rb_corrections (slug text, avant text, anglais boolean);
 -- insert into _rb_corrections values
@@ -1353,7 +1355,7 @@ begin
 	 where e.category is distinct from c.avant;
 	if v_liste is not null then raise exception 'categories changees depuis le releve : %', v_liste; end if;
 
-	if exists (select 1 from public.exercises where slug = 'calcul-usmurgdr' and format <> 'classic') then
+	if exists (select 1 from public.exercises where slug = 'calcul-usmurgdr' and format is distinct from 'classic') then
 		raise exception 'format change depuis le releve : calcul-usmurgdr';
 	end if;
 end

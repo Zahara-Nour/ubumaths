@@ -937,8 +937,8 @@ Après 7c, avant l'import des annales. Oubli du plan : seules les annales devaie
 - Revue faite sur l'énoncé condensé (début et fin) de chaque exercice, en entier pour les cas douteux.
 
 **Question d'accès posée à David (2026-12-23)** : 32 des 41 exercices sont dans des activités ouvertes. Correction déjà
-libérée pour 11 ; non libérée pour « Ensembles de nombres » (17) et « Automatismes : dérivation (2) » (4), où l'API la
-donnerait quand même (§ « Corrections des fiches »).
+libérée pour 11 (lue aussitôt) ; non libérée pour « Ensembles de nombres » (17) et « Automatismes : dérivation (2) » (4),
+où elle reste cachée, par la page **et** par l'API (policies vérifiées en prod). `security-auditor` : rien de bloquant.
 
 **Écarts à dire à David (énoncés non modifiés)**
 
@@ -954,6 +954,8 @@ donnerait quand même (§ « Corrections des fiches »).
   portent que sur les suites ; `fonctions-affines-n24f4vh3` et `-n7ra3c2f` laissés en Technique.
 
 ## Corrections des fiches (décision de David, 2026-12-22)
+
+**Fait** (`20261222131834_corrections_fiches_base.sql`, en prod ; chantier `corrections-fiches` archivé). Constat ci-dessous : l'état d'avant.
 
 À faire **avant l'import des annales**, dans un chantier à part (droits d'accès : phase 0, `security-auditor`).
 
