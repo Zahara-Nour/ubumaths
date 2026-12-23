@@ -63,7 +63,7 @@ describe('classement des exercices de 2nde et de 3e (migration de données)', ()
 
 	async function lireEtat() {
 		const { rows } = await pg.query(
-			`${CHEMINS} select e.slug, e.title, e.format, e.extra_grades,
+			`${CHEMINS} select e.slug, e.title, e.format,
 				array(select a.chemin from public.exercise_classifications c join arbre a on a.id = c.node_id
 				       where c.exercise_id = e.id order by a.chemin) as noeuds,
 				(select count(*)::int from public.exercise_classifications c
@@ -161,17 +161,6 @@ describe('classement des exercices de 2nde et de 3e (migration de données)', ()
 		expect(troisieme.map((e) => e.slug)).toEqual(EN_TROISIEME);
 	});
 
-	it('garde les 8 séries d’automatismes possibles aussi en 1re spé, elles seules', async () => {
-		await pg.query(sql);
-		const aussi = (await lireEtat()).filter((e) => e.extra_grades.length > 0);
-		expect(aussi).toHaveLength(8);
-		for (const e of aussi) {
-			expect(e.slug).toMatch(/^automatismes-/);
-			expect(e.extra_grades).toEqual(['1_SPE']);
-			expect(e.niveaux).toEqual(['2']);
-		}
-	});
-
 	it('pose le format « Vrai ou faux » sur quatre exercices seulement', async () => {
 		await pg.query(sql);
 		const vraiFaux = (await lireEtat()).filter((e) => e.format === 'true_false');
@@ -188,13 +177,6 @@ describe('classement des exercices de 2nde et de 3e (migration de données)', ()
 	it('refuse de repasser sur un exercice déjà classé', async () => {
 		await pg.query(sql);
 		await expect(pg.query(sql)).rejects.toThrow(/deja classes/);
-	});
-
-	it('refuse un exercice dont « possible aussi en… » a été rempli à la main', async () => {
-		await pg.query(
-			`update public.exercises set extra_grades = '{1_SPE}' where slug = 'algebre-auwazn7v'`
-		);
-		await expect(pg.query(sql)).rejects.toThrow(/niveaux ajoutes a la main/);
 	});
 
 	it('refuse un exercice dont le format a été changé à la main', async () => {

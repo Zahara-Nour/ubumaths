@@ -4,11 +4,10 @@
 --
 -- Même méthode que le lot 7a (`20261223065731`) : pose, par exercice (désigné par son `slug`), ses
 -- points du programme, ses thèmes et les nœuds de l'arbre qui lui manquent ; le format « Vrai ou
--- faux » de quatre exercices ; « possible aussi en 1re spé » pour les 8 séries d'automatismes
--- cochées 2nde ET 1re spé (un point de 1re spé les ôterait de la 2nde).
+-- faux » de quatre exercices.
 --
 -- Un exercice dont tout le contenu se voit en 3e ne reçoit que des points de collège : son niveau
--- calculé devient 3e (7 exercices, liste dans docs/wip/annales-bac-progress.md).
+-- calculé devient 3e (7 exercices). Le filtre « 2nde » les montre toujours, après ceux de 2nde.
 -- Nœuds : le nœud d'un point est ajouté quand aucun nœud ne le couvre. Aucun nœud existant retiré.
 --
 -- QUESTION D'ACCÈS — qui pourra lire quoi, qu'il ne pouvait pas lire avant ?
@@ -17,7 +16,7 @@
 --   catégorie, `topic` et `grades` inchangés.
 --
 -- Les exercices n'existent qu'en production (une copie partielle en base locale) : un `slug` absent
--- est ignoré. Gardes : un exercice qui a déjà un point, un thème ou un « possible aussi en… », un
+-- est ignoré. Gardes : un exercice qui a déjà un point ou un thème, un
 -- format changé à la main, un code ou un thème introuvable arrêtent tout.
 --
 -- Prouvée par tests/integration/exercices-classement-seconde.test.ts.
@@ -130,10 +129,6 @@
 -- 	 where a.slug = s.slug and a.chemin = concat_ws(' › ', g.name, p.name, n.name));
 -- update public.exercises set format = 'classic'
 --  where slug in ('algebre-47quwm6p', 'algebre-6hp8zggm', 'algebre-ncamrvc8', 'algebre-sbc3uxmt');
--- update public.exercises set extra_grades = '{}' where slug in (
--- 	'automatismes-5epdvw5r', 'automatismes-77hvgt8m', 'automatismes-bvxhh56n', 'automatismes-eega8ype',
--- 	'automatismes-eze24zrh', 'automatismes-mkbx6tts', 'automatismes-rtzpgmyb', 'automatismes-zrtzd67q'
--- );
 -- drop table _rb_slugs, _rb_avant;
 -- ROLLBACK:END
 -- ============================================================================
@@ -262,13 +257,6 @@ begin
 		raise exception 'exercices deja classes depuis le releve : %', v_liste;
 	end if;
 
-	select string_agg(e.slug, ', ') into v_liste
-	  from _cl_exercices c join public.exercises e on e.slug = c.slug
-	 where cardinality(e.extra_grades) > 0;
-	if v_liste is not null then
-		raise exception 'niveaux ajoutes a la main depuis le releve : %', v_liste;
-	end if;
-
 	select string_agg(slug, ', ') into v_liste from public.exercises
 	 where slug in ('algebre-47quwm6p', 'algebre-6hp8zggm', 'algebre-ncamrvc8', 'algebre-sbc3uxmt')
 	   and format <> 'classic';
@@ -324,13 +312,7 @@ select e.id, t.id
 update public.exercises set format = 'true_false'
  where slug in ('algebre-47quwm6p', 'algebre-6hp8zggm', 'algebre-ncamrvc8', 'algebre-sbc3uxmt');
 
--- ---- 4. Automatismes : possibles aussi en 1re spé --------------------------
-update public.exercises set extra_grades = '{1_SPE}' where slug in (
-	'automatismes-5epdvw5r', 'automatismes-77hvgt8m', 'automatismes-bvxhh56n', 'automatismes-eega8ype',
-	'automatismes-eze24zrh', 'automatismes-mkbx6tts', 'automatismes-rtzpgmyb', 'automatismes-zrtzd67q'
-);
-
--- ---- 5. Vérifications ------------------------------------------------------
+-- ---- 4. Vérifications ------------------------------------------------------
 do $check$
 declare v_liste text;
 begin
