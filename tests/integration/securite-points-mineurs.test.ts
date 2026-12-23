@@ -200,7 +200,7 @@ describe('sécurité : points mineurs Q76 / Q77 / Q78', () => {
 			expect(error?.code).toBe('42501');
 		});
 
-		it("le professeur change toujours l'e-mail du parent d'une demande en attente", async () => {
+		it("le professeur ne change pas l'e-mail du parent par l'API : le serveur seul (T54)", async () => {
 			// Demande créée par le serveur (client service) : le prof n'en crée plus (T53).
 			const cree = await insert('parental_consents', {
 				student_id: eleveId,
@@ -208,13 +208,12 @@ describe('sécurité : points mineurs Q76 / Q77 / Q78', () => {
 				status: 'pending',
 				consent_token_hash: newConsentLink().hash
 			});
-			const { data, error } = await enseignant
+			const { error } = await enseignant
 				.from('parental_consents')
 				.update({ parent_email: 'p3.zz-secu@example.com' })
 				.eq('id', cree)
 				.select('id');
-			expect(error).toBeNull();
-			expect(data).toHaveLength(1);
+			expect(error?.code).toBe('42501');
 		});
 
 		it('le lien du parent accorde toujours le consentement, avec sa preuve', async () => {
