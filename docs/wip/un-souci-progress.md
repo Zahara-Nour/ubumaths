@@ -4,11 +4,9 @@
 
 _Mis à jour le 2026-12-23, avant la PR de la partie 1._
 
-- **État** : partie 1 codée, testée, commitée en local (`6a1aba9cdc`), **ni poussée ni en PR**. Types 0 erreur
-- **Prochaine action** : 1) constats des revues `code-reviewer` et `security-auditor` (lancées le
-  2026-12-23 ; absents d'ici = les relancer sur `origin/main...HEAD`) ; 2) `pnpm types:cliquet`, pas encore
-  passé (verrou pris) ; 3) `git merge origin/main`, PR, `pnpm pr:merger` ; 4) `db:migrate` si la revue
-  de sécurité ne bloque pas ; 5) partie 2
+- **État** : partie 1 codée ; revues `code-reviewer` et `security-auditor` rendues, constats corrigés ;
+  **migration : aucun constat bloquant** (`security-auditor`)
+- **Prochaine action** : PR, `pnpm pr:merger`, puis `db:migrate` (lister avant), puis partie 2
 - **En attente de David** : rien
 - **Pièges** : la migration doit être en prod AVANT le code (phrase vide refusée sinon) ; base locale
   de dev sans la migration : y écrire une phrase d'au moins 20 caractères
@@ -58,3 +56,15 @@ arrivaient au journal après le signalement et n'y étaient pas jointes ; une ad
 - **Capture choisie à la main retirée** du panneau (jamais utilisée) ; la route reste, pour la partie 3.
 - Clics : le texte d'un bouton n'est repris que s'il est dans une liste fermée, car il peut porter
   le nom d'un camarade.
+
+### 2026-12-23 — revues
+
+- **Sécurité** : `page_url` laissait passer le lien « nouveau mot de passe de l'enfant » (`?u=…&t=…`),
+  l'objet d'un message privé et la recherche du prof → **liste blanche** de paramètres. Le titre d'une
+  page à paramètre pouvait nommer un élève → adresse générique à la place. Export : texte de l'auteur
+  cité, pour qu'il ne passe pas pour une consigne donnée à Claude Code.
+- **Code** : chaque partie du contexte est écartée seule ; vieux message d'échec effacé à la fermeture.
+- **Assumé** : chargement à froid d'une révision, le bouton de la barre est visible un instant en plus
+  de celui de « Quitter » (le serveur ne sait pas ce que la page contient) ; si le chargement du site
+  lui-même échoue (compte inconnu), la page d'erreur n'a pas de bouton ; vues plein écran choisies
+  (Python, tableau blanc, présentation d'un notebook) : en sortir pour signaler.
