@@ -47,7 +47,7 @@ import {
 } from '#lib/mathAST/expression-error-kind.ts';
 import type { CorrectedDetail } from '#lib/types/evaluation-attempt.ts';
 import type { BlankVerdict } from '#lib/utils/answer-validator.ts';
-import { expectedErrorOf } from './expected-errors';
+import { expectedErrorOf, expectedErrorsOf } from './expected-errors';
 import { rulesDecide } from './rules-suffice';
 import type {
 	InstanceBlank,
@@ -258,9 +258,10 @@ export function answerErrorKinds(
 	for (const verdict of judged) {
 		const blank = verdict.index + 1;
 		// L'erreur prévue prime sur le type deviné, comme pour l'élève
-		const expected = expectedErrorOf(instance, verdict);
-		if (expected) {
-			kinds.push({ blank, expected: expectedErrorName(expected) });
+		// (plusieurs sur une case choix à plusieurs réponses ; un même nom compte une fois)
+		const expected = new Set(expectedErrorsOf(instance, verdict).map(expectedErrorName));
+		if (expected.size > 0) {
+			for (const name of expected) kinds.push({ blank, expected: name });
 			continue;
 		}
 		const guess = blankErrorGuess(instance, verdict);
