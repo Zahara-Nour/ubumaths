@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, PR 6 ouverte._
+_Mis à jour le 2026-12-23, après #4499._
 
-- **État** : PR 1 (#4446), PR 2 (#4452), PR 3 (#4463), PR 4 (#4472) et PR 5 (#4497, partage des tests ciblés entre les shards au-delà de 50) mergées ; PR 6 en cours (branche `ci/tests-cibles-echec-rouge`) : calcul des tests liés en échec → job rouge au lieu de la suite entière (décision de David du 2026-12-23).
-- **Prochaine action** : (1) merger la PR 6 CI verte ; (2) regarder la première PR en portée « cible » avec plus de 50 tests liés : durée des deux shards client, et `--shard` avec des fichiers nommés sur le projet `client (chromium)` ; (3) compter les passages de `suite-entiere-main.yml` sur la deuxième nuit (du 23 au 24/12) : si des créneaux sautent encore, proposer à David un cron horaire ; (4) décision 2 de David (essai de « Vercel pendant la CI de la version », amende l'ADR 0021) ; puis décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards).
+- **État** : PR 1 (#4446), PR 2 (#4452), PR 3 (#4463), PR 4 (#4472), PR 5 (#4497, partage des tests ciblés entre les shards au-delà de 50) et PR 6 (#4499, calcul des tests liés en échec → job rouge au lieu de la suite entière) mergées.
+- **Prochaine action** : (1) regarder la première PR en portée « cible » avec plus de 50 tests liés : durée des deux shards client, et `--shard` avec des fichiers nommés sur le projet `client (chromium)` ; (2) compter les passages de `suite-entiere-main.yml` sur la deuxième nuit (du 23 au 24/12) : si des créneaux sautent encore, proposer à David un cron horaire ; (3) décision 2 de David (essai de « Vercel pendant la CI de la version », amende l'ADR 0021) ; puis décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards).
 - **En attente de David** : rien.
 - **Pièges en cours** : un job de tests rouge « Calcul des tests liés en échec » se relance (si l'échec revient : étiquette `ci-complete` puis « Re-run all jobs », pas « Re-run failed jobs ») ; vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`) ; un rouge de `suite-entiere-main.yml` est rejoué au passage suivant, qui peut venir 2 à 7 heures plus tard (créneaux sautés par GitHub) ; un test qui lit les séries doit écrire `scripts/series/chapitres` en clair ; une autre session tient `ubumaths-wt-faille-parse5` : ne pas y toucher.
-- **Worktree / branche** : `../ubumaths-wt-runners-satures-echec`, `ci/tests-cibles-echec-rouge`.
+- **Worktree / branche** : aucun.
 
 ## La demande (David, 2026-12-22)
 
