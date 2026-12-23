@@ -421,10 +421,12 @@ comprises, quittent vers `/dashboard/teacher/series` et le bouton de fin dit « 
 **Traces d'une série libre** (ADR 0038, chantier `formes-de-serie`, PR 4) : chaque question laisse
 sa trace **dès la réponse**, avec le **verdict du navigateur** : `buildSeriesTrace` et
 `createTraceRecorder` (`src/lib/questions/series-trace.ts`) postent à `api/skill-attempts`
-(voir [srs.md](srs.md#note--réussite)). Flash-cards : au clic « Réussi / Pas réussi » du premier tour
-(lieu `flash_cards`, « Revoir » n'écrit rien). Saisie (PR 5) : à « Valider » du premier tour (lieu
+(voir [srs.md](srs.md#note--réussite)). Flash-cards : au clic « Réussi / Pas réussi »
+(lieu `flash_cards`). Saisie (PR 5) : à « Valider » (lieu
 `typing`, réponse et verdict par case, **aucune durée** : N11) ; carte de cours au clic « Réussi / Pas
-réussi » (trace `student_self`, la route lit la nature « carte » en base) ; « Revoir » n'écrit rien.
+réussi » (trace `student_self`, la route lit la nature « carte » en base). « Revoir » laisse ses traces comme le
+premier tour ([ADR 0060](../adr/0060-reponses-comptees-partout-acquis-sur-deux-jours.md)), sans nouveau
+gain du Palotin ; `onReviewed` laisse la page dire, en fin de tour, qu'une trace s'est perdue.
 Visiteur non connecté (rien n'est enregistré) : la carte de cours retournée n'offre qu'un bouton
 « Suivante », et elle ne revient pas dans « Revoir » (décision de David du 2026-12-15). La
 carte ne se retourne qu'après « Valider » (`FlashCard` `flipOnSubmit`, `flippable` faux avant) : valider
@@ -560,8 +562,10 @@ d'attente).
    notée** (`readSubmittedCopy`), pour l'élève dont la réponse s'est perdue. Statut du contrôle relu
    sous RLS (`assertStillPublished`) : archivé depuis l'ouverture de la copie → 403 « Ce contrôle est
    archivé », rien d'écrit, la copie reste ouverte (elle s'envoie de nouveau si le prof désarchive).
-2. Course reçue après temps limite + 30 s (`COURSE_GRACE_SECONDS`) → `late` : note 0, aucune réponse
-   enregistrée.
+2. Course reçue après temps limite + 30 s (`COURSE_GRACE_SECONDS`) → `late` : note 0, rien dans
+   `test_answers`, aucun verdict montré. Une fois la séance close, les réponses **réellement données**
+   partent aux révisions et aux acquis (`lateReviewsOf`, ADR 0060, lieu `evaluation`) ; question vide,
+   case choix illisible ou budget épuisé → aucune trace. Pas d'XP.
 3. Case « choix » : les positions AFFICHÉES reçues sont ramenées aux indices d'origine
    (`toOriginalChoiceValues`) avant la correction et l'enregistrement (`test_answers.user_answer`
    en indices d'origine, « 0;2 ») ; une valeur illisible, hors bornes ou répétée → **400**, rien

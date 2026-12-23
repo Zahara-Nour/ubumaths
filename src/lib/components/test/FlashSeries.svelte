@@ -8,20 +8,21 @@
 	suivante. Les cartes de cours suivent la même mécanique.
 
 	Fin : bilan « k cartes trouvées sur n » (cartes de cours à part, comme
-	`computeTestScore`), puis revoir les cartes ratées (sans nouvelle
-	sauvegarde), recommencer avec de nouvelles questions, ou revenir au panier.
+	`computeTestScore`), puis revoir les cartes ratées (réponses
+	enregistrées aussi, ADR 0060), recommencer avec de nouvelles questions, ou revenir au panier.
 
 	Props:
 	- instances: QuestionInstance[] - Cartes de la série
 	- isLoggedIn: boolean - Visiteur non connecté : message « Connecte-toi… »
 	- loginNote?: boolean - false : pas de message « Connecte-toi… » (vitrine `/demo/questions`)
 	- onComplete: (result: TestResult) => void - Appelé une seule fois, à la fin du premier tour
+	- onReviewed?: () => void - Appelé à la fin de chaque tour « Revoir » (traces perdues à dire)
 	- onRestart: () => void - Nouvelles questions (la page régénère)
 	- onBack: () => void - Retour à l'origine de l'entraînement (`practice`)
 	- practice: page d'origine (panier par défaut, travail libre) et libellé du retour
-	- traceRecorder: élève connecté → une trace par carte du premier tour, envoyée
+	- traceRecorder: élève connecté → une trace par carte, « Revoir » compris, envoyée
 	  au clic « Réussi / Pas réussi » (lieu `flash_cards`, trace « déclarée »,
-	  ADR 0038) ; `null` → rien (visiteur, vitrine). « Revoir » n'en laisse pas.
+	  ADR 0038) ; `null` → rien (visiteur, vitrine).
 	  Coup de pouce ouvert (idée 5 du chantier `idees-format`) : la trace dit
 	  « avec indice » ; « Réussi » devient alors « Difficile » pour la révision.
 -->
@@ -50,6 +51,7 @@
 		isLoggedIn: boolean;
 		loginNote?: boolean;
 		onComplete: (result: TestResult) => void;
+		onReviewed?: () => void;
 		onRestart: () => void;
 		/** « Mêmes nombres pour tous » : Recommencer redonne les mêmes questions */
 		sameQuestions?: boolean;
@@ -63,6 +65,7 @@
 		isLoggedIn,
 		loginNote = true,
 		onComplete,
+		onReviewed,
 		onRestart,
 		sameQuestions = false,
 		onBack,
@@ -80,7 +83,7 @@
 	// La carte a été retournée au moins une fois : la réponse a été vue
 	let revealed = $state(false);
 	let isFinished = $state(false);
-	// Seul le premier tour est sauvegardé ; « Revoir » ne rappelle jamais onComplete
+	// « Revoir » laisse ses traces (ADR 0060) mais ne rappelle jamais onComplete
 	let isFirstRound = $state(true);
 	// Force un nouveau FlashCard (au recto) à chaque carte, même si une carte revient
 	let cardKey = $state(0);
@@ -132,8 +135,8 @@
 			timeSpent: Math.round((Date.now() - cardStart) / 1000),
 			attempts: 1
 		});
-		// Trace « déclarée » de la carte, tout de suite (premier tour seulement)
-		if (isFirstRound && traceRecorder) {
+		// Trace « déclarée » de la carte, tout de suite (« Revoir » compris, ADR 0060)
+		if (traceRecorder) {
 			const trace = buildSeriesTrace({
 				place: 'flash_cards',
 				instance: currentInstance,
@@ -160,6 +163,8 @@
 		if (isFirstRound) {
 			isFirstRound = false;
 			onComplete(buildResult());
+		} else {
+			onReviewed?.();
 		}
 	}
 

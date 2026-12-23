@@ -517,6 +517,14 @@
 		submitEvaluation().then(() => {});
 	}
 
+	/** Attend les dernières traces ; un seul message si certaines se sont perdues */
+	async function warnLostTraces() {
+		const { failed } = await traceRecorder.settle();
+		if (failed > 0) {
+			toaster.warning("Certaines réponses n'ont pas été enregistrées.");
+		}
+	}
+
 	/**
 	 * Fin de série : contrôle → envoi de la copie ; série libre → dernières
 	 * traces, puis gain du Palotin
@@ -539,10 +547,7 @@
 
 		// Traces envoyées question par question : attendre les dernières (E1),
 		// le gain et les nouvelles de la Chatterie lisent l'acquisition à jour
-		const { failed } = await traceRecorder.settle();
-		if (failed > 0) {
-			toaster.warning("Certaines réponses n'ont pas été enregistrées.");
-		}
+		await warnLostTraces();
 
 		// Flash-cards : auto-évaluées, aucun gain (et aucune séance écrite, N13).
 		// Saisie : corrigée par l'appli, gain comme le Contrôle blanc (David, 2026-11-11)
@@ -776,6 +781,7 @@
 						instances={testSession.instances}
 						isLoggedIn={!!data.user}
 						onComplete={handleTestComplete}
+						onReviewed={warnLostTraces}
 						sameQuestions={seriesSeed !== undefined}
 						onRestart={handleFlashRestart}
 						onBack={handleBackToCart}
@@ -790,6 +796,7 @@
 						instances={testSession.instances}
 						isLoggedIn={!!data.user}
 						onComplete={handleTestComplete}
+						onReviewed={warnLostTraces}
 						sameQuestions={seriesSeed !== undefined}
 						onRestart={handleFlashRestart}
 						onBack={handleBackToCart}

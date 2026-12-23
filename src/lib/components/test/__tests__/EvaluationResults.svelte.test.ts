@@ -93,7 +93,9 @@ describe('EvaluationResults', () => {
 
 	it('envoi trop tard (Course) : dit pourquoi la note est 0', async () => {
 		const { container } = await renderInMain(response({ late: true, grade: 0, correctCount: 0 }));
-		expect(container.textContent).toMatch(/temps/i);
+		expect(container.textContent).toContain(
+			"après la fin du temps : aucune réponse n'a pu être comptée dans la note"
+		);
 		expect(container.querySelector('[data-testid="evaluation-grade"]')?.textContent?.trim()).toBe(
 			'0/20'
 		);
