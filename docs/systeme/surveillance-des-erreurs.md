@@ -61,8 +61,8 @@ seul (« Ça ne marche pas : Révisions »). Partent sans rien demander : l'adre
 navigateur, la taille de l'écran, la version du site et les dernières actions (sur quel bouton on a
 cliqué, jamais ce qu'on a tapé, ni un nom). **Dans un exercice**, partent aussi la question ou
 l'exercice affiché et la réponse commencée : le panneau l'annonce. **Une image de la page** est jointe
-aussi : on la voit en petit, et une case la retire. Les textes tapés dans un champ y sont remplacés par
-des points ; dans la messagerie, le chat et la modération, il n'y a jamais d'image, et une conversation avec le
+aussi : on la voit en petit, et une case la retire. Ce qu'on a écrit dans la page y reste
+lisible, sauf un mot de passe, remplacé par des points ; dans la messagerie, le chat et la modération, il n'y a jamais d'image, et une conversation avec le
 tuteur n'y paraît pas. L'admin reçoit une notification à chaque signalement neuf.
 
 <!-- capture: /dashboard/bug-reports compte=eleve zone="[data-slot=card]:has([data-slot=card-content] button)" -->
@@ -391,8 +391,10 @@ _Vérifié le 2026-12-08._
   moteurs de Chrome et de Safari. Envoyée **après** le signalement (`/screenshot`), et seulement
   si elle a été montrée : ratée ou en retard, le signalement part sans elle. ⚠️ `PRIVATE_SEGMENTS` : pages sans image, à
   compléter pour toute nouvelle page de conversation ; un composant de conversation posé ailleurs
-  porte `data-capture="exclude"` (`TutorChat`, `ChatBot`). ⚠️ `maskTypedText` masque les champs sur la
-  copie, sauf `math-field` (réponse annoncée).
+  porte `data-capture="exclude"` (`TutorChat`, `ChatBot`, messages
+  d'une proposition d'échange, mot de passe provisoire d'un élève). ⚠️ `maskSecrets` ne masque que
+  les mots de passe, affichés compris (`data-secret`, posé par `MyPasswordInput`) : tous les textes tapés
+  masqués, on ne comprenait plus le problème (David, 2026-12-23).
 - **Travail en cours** (`work-in-progress.svelte.ts`, `session_context.work`) : `QuestionCard`,
   `FlashCard`, `ExerciseDisplay`, la fenêtre d'un exercice de fiche et la page d'un exercice Python se
   déclarent par `provideWorkInProgress`. Relevé **à l'ouverture** du panneau (`openProblemReport`),
@@ -734,7 +736,7 @@ _Vérifié le 2026-12-08._
 - `src/lib/components/bug-reports/__tests__/work-in-progress.svelte.test.ts` : question, exercice et
   réponse relevés ; à l'écran, `e2e/verifs/un-souci-question.spec.ts`.
 - `src/lib/components/bug-reports/__tests__/page-capture.svelte.test.ts` : pages sans image, textes
-  masqués, réponse en maths lisible ; à l'écran, `e2e/verifs/un-souci-image.spec.ts`.
+  lisibles, mots de passe masqués ; à l'écran, `e2e/verifs/un-souci-image.spec.ts`.
 - `src/routes/api/bug-reports/__tests__/rate-limit.test.ts` : le 11ᵉ signalement reçoit 429.
 - `src/lib/server/__tests__/bug-report-errors.test.ts` : erreurs de l'auteur dans la fenêtre de
   5 minutes, et seulement elles ; requêtes lentes à part ; copie ancienne remplacée ; une lecture

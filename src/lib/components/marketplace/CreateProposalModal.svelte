@@ -223,8 +223,8 @@
 				</div>
 			</div>
 
-			<!-- Message -->
-			<div class="space-y-2">
+			<!-- Message (`data-capture` : jamais sur l'image d'un signalement) -->
+			<div data-capture="exclude" class="space-y-2">
 				<Label for="message">Message (optionnel)</Label>
 				<Textarea
 					id="message"

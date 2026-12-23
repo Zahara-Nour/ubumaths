@@ -213,10 +213,9 @@
 
 		<p class="text-xs text-muted-foreground">
 			Partent aussi : ton nom, la page,
-			{#if preview && withImage}son image,{/if}
+			{#if preview && withImage}son image telle que tu la vois,{/if}
 			{#if hasAnswer}l’exercice et ta réponse en cours,{:else if problemReport.work.length > 0}l’exercice,{/if}
-			tes derniers clics, ton navigateur et la taille de ton écran. Jamais les textes que tu as tapés
-			ailleurs.
+			tes derniers clics, ton navigateur et la taille de ton écran. Jamais tes mots de passe.
 		</p>
 	</Dialog.Content>
 </Dialog.Root>
