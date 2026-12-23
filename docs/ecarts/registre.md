@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V358 · L242 · M81 · C71 · D62 · T57 · E123
+Derniers numéros : V358 · L243 · M81 · C71 · D62 · T57 · E123
 
 ## Écarts
 
@@ -801,3 +801,4 @@ Derniers numéros : V358 · L242 · M81 · C71 · D62 · T57 · E123
 - L241 · bug latent · fiches · Distribuer une fiche : la case « Activer la consultation en ligne » (WorksheetAssignmentForm.svelte) écrit en fait show_corrections, l'interrupteur des corrections. Décochée (défaut), avec le mode « Programme » ou « Immediat » choisi ensuite (CorrectionManager.svelte, qui n'y touche pas), l'élève ne reçoit aucune correction alors que le prof lit « Visibles » (getCorrectionReleaseStatus ignore show_corrections). Lu dans le code le 2026-12-23, pas rejoué à l'écran · preuve : à la main · à faire
 - V358 · bug visible · tableaux de variations · à l'écran, un nombre décimal d'un tableau de variations ou de signes s'affiche avec un point (0.6375) au lieu d'une virgule, alors que le texte autour l'écrit 0,6375 ; toLatex de src/lib/components/markdown/nodes/VariationTable.svelte ne convertit pas le séparateur, le PDF si (variation-table-typst.ts) ; vu le 2026-12-23 : domain 0, 1 puis variation f(x), 1: 0.6375, top · preuve : à la main · à faire
 - L242 · bug latent · fiches · Ancien membre d'une classe : une correction que le prof a masquée pour un exercice lui redevient lisible si la distribution passe ensuite à une autre version de la fiche. Le déclencheur worksheet_assignment_move_settings déplace ou efface le réglage, l'ancien membre lit encore l'ancienne version, et getCorrectionVisibilityMap retombe sur le défaut « visible ». Seulement si les corrections sont publiées. Déduit du code le 2026-12-23 (revue de L239), pas reproduit : commencer par un test d'intégration · preuve : à la main · à faire
+- L243 · bug latent · tests, blockly · tortue-telephone.svelte.test.ts, « Tout de suite pendant la pause » : test de minutage instable en CI ; le clic doit tomber pendant la courte pause du départ, sinon le bouton est désactivé et le clic attend jusqu'au délai (rouge sur #3952 puis #4470, 2026-12-23, sans lien avec leur contenu) · preuve : à la main · à faire
