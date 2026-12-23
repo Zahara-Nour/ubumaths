@@ -95,8 +95,8 @@ describe('AnswerEditor — erreurs prévues', () => {
 
 	describe('case choix (outil 124) : un message par mauvaise option', () => {
 		const TROIS = 'Lequel ?\n\n```choix\n- un\n- deux\n- trois\n```';
-		const open = (blank: TemplateBlank, statement = TROIS, statementShared = false) =>
-			render(AnswerEditorChoiceHarness, {
+		const open = async (blank: TemplateBlank, statement = TROIS, statementShared = false) =>
+			await render(AnswerEditorChoiceHarness, {
 				props: { initialStatement: statement, initialBlanks: [blank], statementShared }
 			});
 		const messageOf = (letter: string) =>
