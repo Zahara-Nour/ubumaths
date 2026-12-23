@@ -1,6 +1,7 @@
 ---
 rubrique: contenus
 couvre:
+  - 'src/lib/utils/datetime-local.ts'
   - 'src/lib/worksheets/**'
   - 'src/lib/typst/**'
   - 'scripts/typst-assets/**'
@@ -533,7 +534,8 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
   ne l'ouvre. L'interrupteur n'a pas de case à lui (L241) : il suit le mode enregistré dans
   `CorrectionManager` (« Immédiat » et « Programmé » l'allument, « Manuel » l'éteint jusqu'à
   « Publier », `correctionSwitchFor`) ; le formulaire de distribution n'y touche pas. « Visibles »
-  chez le prof (`getCorrectionReleaseStatus`) tient compte des deux. Le décompte des élèves touchés par une libération échoue (exception) plutôt que de
+  chez le prof (`getCorrectionReleaseStatus`) tient compte des deux. Les dates de ces écrans s'affichent
+  à l'heure du lieu (`toDatetimeLocal`, `src/lib/utils/datetime-local.ts`), jamais en UTC. Le décompte des élèves touchés par une libération échoue (exception) plutôt que de
   compter un sous-ensemble silencieux d'élèves.
   Le badge « Corrections disponibles » de l'élève (carte et page) et les choix « Avec réponses » /
   « Avec corrigé » de son PDF suivent cette règle : ils apparaissent si au moins un exercice de SA
