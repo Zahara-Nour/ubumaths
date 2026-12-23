@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 en fin de matinée, après #4472 et le relevé de CI._
+_Mis à jour le 2026-12-23, PR 5 ouverte._
 
-- **État** : PR 1 (#4446), PR 2 (#4452), PR 3 (#4463) et PR 4 (#4472) mergées. Relevé fait (section « Relevé du 2026-12-23, fin de matinée ») : la CI allégée des PR de séries marche (#4492, moins de 6 min) ; la portée « cible » marche (3 PR, 40 à 50 % de minutes de runner en moins) mais ne raccourcit presque pas l'attente (Type Check, et shard client 1 seul avec jusqu'à 200 fichiers).
-- **Prochaine action** : (1) CodeQL planifié : vert le 2026-12-23 (27 min, parti avec 7 h de retard), rien à faire sauf s'il saute une nuit ; (2) compter les passages de `suite-entiere-main.yml` sur la deuxième nuit (du 23 au 24/12) : si des créneaux sautent encore, proposer à David un cron horaire ; (3) réponse de David sur le partage des tests ciblés entre les shards ; (4) décision 2 de David (essai de « Vercel pendant la CI de la version », amende l'ADR 0021) ; puis décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards).
-- **En attente de David** : question posée le 2026-12-23 : en portée « cible », partager les tests liés entre les shards quand ils sont nombreux (aujourd'hui le shard 1 les lance tous, jusqu'à 200) ?
+- **État** : PR 1 (#4446), PR 2 (#4452), PR 3 (#4463) et PR 4 (#4472) mergées. PR 5 en cours (branche `ci/tests-cibles-partages`) : en portée « cible », de 51 à 200 tests liés, chaque shard lance sa part (décision de David du 2026-12-23).
+- **Prochaine action** : (1) merger la PR 5 CI verte, puis regarder la première PR en portée « cible » avec plus de 50 tests liés (durée des deux shards client) ; (2) compter les passages de `suite-entiere-main.yml` sur la deuxième nuit (du 23 au 24/12) : si des créneaux sautent encore, proposer à David un cron horaire ; (3) décision 2 de David (essai de « Vercel pendant la CI de la version », amende l'ADR 0021) ; puis décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards).
+- **En attente de David** : rien.
 - **Pièges en cours** : vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`) ; un rouge de `suite-entiere-main.yml` est rejoué au passage suivant, qui peut venir 2 à 7 heures plus tard (créneaux sautés par GitHub) ; un test qui lit les séries doit écrire `scripts/series/chapitres` en clair ; une autre session tient `ubumaths-wt-faille-parse5` : ne pas y toucher.
-- **Worktree / branche** : aucun.
+- **Worktree / branche** : `../ubumaths-wt-runners-satures`, `ci/tests-cibles-partages`.
 
 ## La demande (David, 2026-12-22)
 
@@ -189,3 +189,12 @@ Décision de David (2026-12-23) : oui, ranger `scripts/series/chapitres/*.json` 
   - **Attente de la PR : presque pas de gain.** Le job le plus long reste Type Check (525 à 672 s). Et sur 2 des 3 PR, le shard client 1 dure autant qu'en suite entière (674 s et 655 s) : c'est voulu par `ci-lancer-tests-cibles.sh` (« 200 au plus : le shard 1 les lance tous »), donc 197 fichiers client tournent sur un seul runner pendant que le shard 2 s'arrête au bout de 120 s. Piste à soumettre à David : au-delà d'un certain nombre de tests liés, les partager entre les shards.
 - **Suite entière sur `main`** : toujours 2 passages planifiés seulement (23:20 et 06:17 UTC) à 11:06 UTC ; les créneaux de 06:23, 08:23 et 10:23 n'ont laissé aucun run, alors qu'une vingtaine de PR ont été mergées depuis 06:17. La deuxième nuit reste à compter.
 - **CodeQL planifié** : le passage de 03:47 UTC est parti à 10:55 UTC, soit 7 heures de retard (run 51314655363). Vert en 1 618 s (27 min) : l'ancien délai de 20 min l'aurait coupé, celui de 60 min suffit.
+
+## PR 5 : tests ciblés partagés entre les shards (2026-12-23)
+
+Décision de David (2026-12-23, « je te suis » sur la recommandation) : en portée « cible », partager les tests liés entre les shards au-delà de 50.
+
+- `scripts/ci-lancer-tests-cibles.sh` : `SEUIL_PARTAGE=50`. 50 au plus : inchangé (shard 1 seul). De 51 à 200 : chaque shard lance `vitest run --project <projet> --shard=k/n <fichiers liés>`. Plus de 200 : suite entière, inchangé.
+- Vérifié avec le vrai vitest (6 fichiers nommés, `--shard=1/2` puis `2/2`, rapport JSON) : 3 fichiers chacun, sans doublon ni oubli. `vitest list --shard` ne dit rien d'utile : il affiche tous les fichiers sur chaque shard.
+- Tests : 3 cas ajoutés à `scripts/__tests__/ci-lancer-tests-cibles.test.ts` (50 → shard 1 seul, 51 → partage, code de sortie), rouges avant le changement.
+- La PR touche `quality.yml` (commentaire) : elle passe elle-même en suite entière ; le partage ne se verra que sur une PR suivante.

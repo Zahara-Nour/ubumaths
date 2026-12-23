@@ -2,8 +2,9 @@
  * Tests d'un shard sur une PR de code ciblée (quality.yml, jobs de tests)
  * ======================================================================
  *
- * `scripts/ci-lancer-tests-cibles.sh` lance les tests liés sur le shard 1, rien sur les
- * autres, et la suite entière dès que la liste est trop longue ou introuvable.
+ * `scripts/ci-lancer-tests-cibles.sh` lance les tests liés sur le shard 1 et rien sur les
+ * autres tant qu'il y en a 50 au plus, les partage entre tous les shards au-delà, et lance
+ * la suite entière dès que la liste est trop longue ou introuvable.
  *
  * `pnpm` est remplacé par un faux, dans un dossier jetable : il écrit la liste voulue à la
  * place de scripts/ci-tests-lies.ts et affiche la commande vitest au lieu de la lancer.
@@ -28,6 +29,11 @@ echo "LANCE : $*"
 `;
 
 let dossier: string;
+
+/** Une liste de `n` tests liés, telle que l'écrit scripts/ci-tests-lies.ts. */
+function listeDe(n: number): string {
+	return Array.from({ length: n }, (_, i) => `src/t${i + 1}.test.ts\n`).join('') + 'FIN\n';
+}
 
 function lancer(liste: string, shard: number, projet = 'server', nombre = 4) {
 	const r = spawnSync('bash', [SCRIPT, projet, String(shard), String(nombre)], {
@@ -65,6 +71,36 @@ describe('ci-lancer-tests-cibles', () => {
 		expect(r.code).toBe(0);
 		expect(r.sortie).not.toContain('LANCE');
 		expect(r.sortie).toContain('Le shard 1 lance');
+	});
+
+	it('50 tests liés : encore le shard 1 seul, sans --shard', () => {
+		const un = lancer(listeDe(50), 1, 'client', 2);
+		expect(un.code).toBe(0);
+		expect(un.sortie).toContain('LANCE : exec vitest run --project client src/t1.test.ts ');
+		expect(un.sortie).toContain(' src/t50.test.ts\n');
+		expect(un.sortie).not.toContain('--shard');
+		const deux = lancer(listeDe(50), 2, 'client', 2);
+		expect(deux.code).toBe(0);
+		expect(deux.sortie).not.toContain('LANCE');
+	});
+
+	it('51 tests liés : chaque shard lance sa part des tests liés, et eux seuls', () => {
+		for (const shard of [1, 2]) {
+			const r = lancer(listeDe(51), shard, 'client', 2);
+			expect(r.code).toBe(0);
+			expect(r.sortie).toContain(
+				`LANCE : exec vitest run --project client --shard=${shard}/2 src/t1.test.ts `
+			);
+			expect(r.sortie).toContain(' src/t51.test.ts\n');
+			expect(r.sortie).toContain('51 fichier(s) de test client');
+			expect(r.sortie).toContain(`partagés entre les 2 shards`);
+			expect(r.sortie).not.toContain('Le shard 1 lance');
+		}
+	});
+
+	it('partage : le code de sortie de vitest est celui du job', () => {
+		writeFileSync(join(dossier, 'pnpm'), FAUX_PNPM + 'exit 7\n');
+		expect(lancer(listeDe(60), 3).code).toBe(7);
 	});
 
 	it('aucun test lié : vert sans rien lancer, sur tous les shards, et le dit', () => {

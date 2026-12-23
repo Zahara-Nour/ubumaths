@@ -585,8 +585,10 @@ _Vérifié le 2026-12-08._
   comme `src/lib/zod-locale.ts` ou `scripts/lib/shards-equilibres.ts`) n'est relié à aucun test par
   les imports : s'il change, suite entière (le « socle », calculé à chaque fois).
 
-  Puis `scripts/ci-lancer-tests-cibles.sh` : aucun test lié → job vert qui le dit ; 200 au plus → le
-  shard 1 les lance, les autres s'arrêtent (après l'installation, ~1 min 30) ; plus de 200 pour ce
+  Puis `scripts/ci-lancer-tests-cibles.sh` : aucun test lié → job vert qui le dit ; 50 au plus → le
+  shard 1 les lance, les autres s'arrêtent (après l'installation, ~1 min 30) ; de 51 à 200 → chaque
+  shard lance sa part de ces tests (`--shard` de vitest, sans doublon ni oubli ; avant le
+  2026-12-23, 197 tests client liés occupaient le shard 1 seul pendant 603 s) ; plus de 200 pour ce
   projet, script en échec ou liste incomplète (pas de ligne `FIN`) → suite entière sur les shards. **Suite entière d'office** dès qu'un
   fichier de la PR n'est pas suivi par les imports : JSON (modèles compris), CSS, `.d.ts`, `data/`,
   `static/`, `tests/`, `package.json`, lockfile, `vite.config.ts`, `.github/`, `supabase/`, script
