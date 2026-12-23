@@ -1,0 +1,193 @@
+{
+	"id": "f5fad2c2-d931-46f5-a8b4-535031a3b997",
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions",
+		"point": "4-068"
+	},
+	"title": "Scratch : prévoir le résultat d'une simulation",
+	"description": "Lire une simulation de 1 000 tirages : le compteur attendu, puis la fréquence attendue",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"intent": "algorithm"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [compteur v] à (0)\nrépéter (1000) fois\nmettre [résultat v] à (nombre aléatoire entre (1) et (10))\nsi <(résultat) < ({{s}})> alors\najouter (1) à [compteur v]\nfin\nfin\ndire (compteur)\n```\n\nOn s'attend à un compteur proche de $?$.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "3|4|5|7|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*(s-1)}}",
+					"expectedErrors": [
+						{
+							"label": "s compris",
+							"answer": "{{eval:100*s}}",
+							"message": "Tu as compté ${{s}}$ avec les autres : « inférieur à ${{s}}$ » ne contient pas ${{s}}$."
+						},
+						{
+							"label": "Nombres favorables",
+							"answer": "{{eval:s-1}}",
+							"message": "C'est le nombre de résultats qui conviennent, sur $10$ : le programme recommence $1\\,000$ fois."
+						},
+						{
+							"label": "Contraire",
+							"answer": "{{eval:1000-100*(s-1)}}",
+							"message": "Tu as compté les nombres qui ne sont **pas** inférieurs à ${{s}}$ : pour eux, le compteur ne bouge pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $10$ nombres de même probabilité, ${{eval:s-1}}$ sont inférieurs à ${{s}}$ (de $1$ à ${{eval:s-1}}$) : la probabilité est $\\dfrac{ {{eval:s-1}} }{10}$.",
+					"Sur $1\\,000$ tirages, on s'attend à environ $1\\,000 \\times \\dfrac{ {{eval:s-1}} }{10} = \\textcolor{{{color:primary}}}{ {{eval:100*(s-1)}} }$. Le hasard fait varier un peu ce nombre."
+				]
+			},
+			"hint": "Parmi les nombres de $1$ à $10$, lesquels font monter le compteur ?"
+		},
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [compteur v] à (0)\nrépéter (1000) fois\nmettre [résultat v] à (nombre aléatoire entre (1) et (10))\nsi <(résultat) < ({{s}})> alors\najouter (1) à [compteur v]\nfin\nfin\ndire ((compteur) / (1000))\n```\n\nOn s'attend à ce qu'il affiche un nombre proche de $?$ (en écriture décimale).",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "3|4|5|7|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(s-1)/10;d}}",
+					"expectedErrors": [
+						{
+							"label": "s compris",
+							"answer": "{{eval:s/10}}",
+							"message": "Tu as compté ${{s}}$ avec les autres : « inférieur à ${{s}}$ » ne contient pas ${{s}}$."
+						},
+						{
+							"label": "Compteur",
+							"answer": "{{eval:100*(s-1)}}",
+							"message": "C'est la valeur du compteur : le programme le divise par $1\\,000$ avant de l'afficher."
+						},
+						{
+							"label": "Contraire",
+							"answer": "{{eval:1-(s-1)/10}}",
+							"message": "C'est la fréquence des nombres qui ne sont **pas** inférieurs à ${{s}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $10$ nombres de même probabilité, ${{eval:s-1}}$ sont inférieurs à ${{s}}$ (de $1$ à ${{eval:s-1}}$) : la probabilité est $\\dfrac{ {{eval:s-1}} }{10}$.",
+					"Le programme divise le compteur par le nombre de tirages : il affiche une **fréquence**, proche de cette probabilité, $\\textcolor{{{color:primary}}}{ {{eval:(s-1)/10;d}} }$."
+				]
+			},
+			"hint": "Le nombre affiché est-il un effectif ou une fréquence ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste : 300",
+			"variationIndex": 0,
+			"variables": {
+				"s": "4"
+			},
+			"answers": ["300"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : s compris",
+			"variationIndex": 0,
+			"variables": {
+				"s": "4"
+			},
+			"answers": ["400"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté $4$ avec les autres : « inférieur à $4$ » ne contient pas $4$."
+			}
+		},
+		{
+			"description": "Erreur prévue : nombres favorables",
+			"variationIndex": 0,
+			"variables": {
+				"s": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de résultats qui conviennent, sur $10$ : le programme recommence $1\\,000$ fois."
+			}
+		},
+		{
+			"description": "Erreur prévue : contraire",
+			"variationIndex": 0,
+			"variables": {
+				"s": "4"
+			},
+			"answers": ["700"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les nombres qui ne sont **pas** inférieurs à $4$ : pour eux, le compteur ne bouge pas."
+			}
+		},
+		{
+			"description": "Juste : 0{,}4",
+			"variationIndex": 1,
+			"variables": {
+				"s": "5"
+			},
+			"answers": ["0{,}4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : s compris",
+			"variationIndex": 1,
+			"variables": {
+				"s": "5"
+			},
+			"answers": ["0{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté $5$ avec les autres : « inférieur à $5$ » ne contient pas $5$."
+			}
+		},
+		{
+			"description": "Erreur prévue : compteur",
+			"variationIndex": 1,
+			"variables": {
+				"s": "5"
+			},
+			"answers": ["400"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur du compteur : le programme le divise par $1\\,000$ avant de l'afficher."
+			}
+		},
+		{
+			"description": "Erreur prévue : contraire",
+			"variationIndex": 1,
+			"variables": {
+				"s": "5"
+			},
+			"answers": ["0{,}6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la fréquence des nombres qui ne sont **pas** inférieurs à $5$."
+			}
+		}
+	]
+}

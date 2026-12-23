@@ -2,21 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, après #4487 (dernière PR mergée)._
+_Mis à jour le 2026-12-23, après #4488 (dernière PR mergée)._
 
-- **État** : lots 7a, 7b et 7c première moitié (#4487, 161 exercices de 1re spé) **en base de prod** : 352 exercices
-  classés, il en reste 134 (et « debug »). Rien d'ouvert.
-- **Prochaine action** : lot 7c, seconde moitié (`topic` Géométrie, Géométrie repérée, Fonctions trigonométriques,
-  Optimisation, Probabilités, Variables aléatoires), worktree neuf : reprendre la migration
-  `20261223095425_exercices_classement_premiere_1.sql` et son test, autres valeurs ; suivre les réponses sur 7a et 7c.
-  Annale `probabilites-zemf53fp` : « Jeunes et abonnés au cinéma », juin 2026 Antilles, ex. 2 (vérifié sur le sujet).
-  Ensuite **lot 7d** (titres, corrections, tous les champs), puis l'import (PR 8).
+- **État** : PR 7 finie côté classement : les 486 exercices existants sont classés **en base de prod** (seul « debug »
+  reste). Rien d'ouvert.
+- **Prochaine action** : **lot 7d** (§ « Lot 7d ») : titres, corrections, catégorie, format, tags de tous les exercices ;
+  écrire d'abord **deux corrections** et les faire relire à David avant le reste. Inclure les constats « Pour le lot 7d »
+  du lot 7c. Puis l'import (PR 8).
 - **En attente de David** : `deploy:prod`, à sa demande explicite ; son avis, non bloquant, sur les hésitations du lot 7c.
 - **Pièges** : le contenu d'un exercice vit dans `exercise_versions.variations` (`statement_md`, `solution_md`, et
   `translations.en`). `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la
   plateforme d'origine. Corps de commit : lignes ≤ 100 caractères. `db:migrate` refusé (« inserted before ») :
   `pnpm db:migrate --dry-run --include-all`, puis sans `--dry-run` si la liste ne contient que du mergé.
-- **Worktree** : aucun (à créer : `ubumaths-wt-annales-bac-1re-2`).
+- **Worktree** : aucun (à créer : `ubumaths-wt-annales-bac-champs`).
 
 ## But
 
@@ -886,6 +884,34 @@ Tout est gardé, sauf :
   Non corrigé.
 - Import à venir : un même centre et un même mois ont trois sujets d'épreuve anticipée (spécialité, hors spécialité,
   technologique) que `exam_papers` ne distingue pas.
+
+### Réalisé (2026-12-23) : lot 7c, seconde moitié (134 exercices de 1re spé)
+
+- Migration `20261223102229_exercices_classement_premiere_2.sql` (données seules), même méthode : points, thèmes, nœuds
+  manquants, format « Vrai ou faux » d'un exercice, une annale reliée à son sujet. Test
+  `exercices-classement-premiere-2.test.ts` (8 rouges sur 10 sans elle), rollback compris.
+  `security-auditor` : rien de bloquant, `db:migrate` permis.
+- Niveaux obtenus : **101 en 1re spé seule · 23 en 1re spé et 1re technologique · 5 dans les trois 1re · 5 en 2nde** ;
+  aucun sans niveau. **Le classement des exercices existants est complet** (486), « debug » à part.
+
+**À dire à David (hésitations et constats)**
+
+- **Cinq exercices cochés 1re descendent en 2nde**, rien n'y étant nouveau en 1re : `probabilites-edrfxvby` (Lire un
+  tableau croisé), `probabilites-n97v4zqg` (Compléter un arbre pondéré), `variables-aleatoires-6zstmr2c` (Calculer avec les
+  formules), `-rupju366` (Vocabulaire des probabilités), `-v3hvmb7t` (Équiprobabilité).
+- **Équations, inéquations et périodicité en trigonométrie** : seule la Terminale a ces points (`TSPE-457`, `-458`, `-598`).
+  Gardés en 1re spé, où le cercle trigonométrique suffit : `fonctions-trigonometriques-hgunefud`, `-jqu7j7jn`, `-pek9n8md`,
+  `-v9xec3hm`, `-2vcdsmqk`, `-g3ages6n`, `-qgt8n4ua`, `-u6dzgmde`.
+- Deux problèmes donnés aux trois 1re, la forme factorisée et la symétrie de la parabole y suffisant :
+  `optimisation-zt9q7f2y` (L'atelier de bougies) et `optimisation-82cmvnsg` (Construction d'une arche).
+- Variables aléatoires : 1re technologique quand il n'y a ni linéarité de l'espérance, ni variance, ni simulation.
+- `probabilites-trnxbxuz` (Monte-Carlo) garde un nœud de Terminale, « aire algébrique » : aucun nœud n'est retiré.
+- Thème Optimisation non posé sur `optimisation-gah5skzn`, `-rgv6dpsp`, `-82cmvnsg` : rien à y rendre maximal ou minimal.
+- **Pour le lot 7d** : dix exercices contiennent du Python sans le tag `python` (`fonction-exponentielle-93x65ada`,
+  `fonctions-trigonometriques-mnnd57gm`, `nombres-jnedqj4z`, `probabilites-trnxbxuz`, `suites-d7gcpbqh`, `suites-hjhk692s`,
+  `variables-aleatoires-ahtn9c2s`, `-b8ykh8r4`, `-qjwvsfvs`, `-spt436dt`) ; `geometrie-e58m48sh` et `-zh5qgpeh` sans titre ;
+  numérotation qui repart à 1 au milieu de `kqzh9gve`, `optimisation-gj85n6au` (deuxième version) et `-p8nygyvs` ;
+  `variables-aleatoires-sqxjsphx`, question 1c : « le résultat de la question 2) » est celui de la 1b.
 
 ### Lot 7d : compléter les champs des exercices existants (décidé par David, 2026-12-23)
 

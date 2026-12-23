@@ -2,14 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 : phase 0 du lot validée._
+_Mis à jour le 2026-12-23 : lot mergé (#4489) et rangé en prod, relecture par David._
 
-- **État** : découpage, composition et phase 0 du lot validés par David (26 modèles neufs, 2 publiés à compléter ; écarts
-  M4, A2 et C4 acceptés)
-- **Prochaine action** : ouvrir le worktree `series-4e-probabilites`, lire les § 4, 5 et 9 de
-  `series-chapitre-pieges.md`, écrire les générateurs (modèles neufs, puis erreurs des publiés)
-- **En attente de David** : rien
-- **Pièges en cours** : le bloc `calcul` n'a pas de nombre aléatoire (outil n° 125) · **Worktree / branche** : aucun (journal sur `main`)
+- **État** : 26 brouillons créés et rangés en prod (nœud et point), erreurs prévues de `4d716358` et `abd1eeb7` en
+  prod ; PR #4489 mergée, migration `20261223102614` appliquée
+- **Prochaine action** : après la relecture, corriger ce que David relève, lui donner `publier-lot.ts --dir
+scripts/questions/4e-series-probabilites --publier` (simuler d'abord), puis le fichier des séries (skill § 5, lire
+  § 8 et 6 des pièges) dans un worktree neuf
+- **En attente de David** : relire les 26 brouillons dans `/dev/modeles?noeud=4&statut=draft`
+- **Pièges en cours** : aucun
+- **Worktree / branche** : aucun (journal sur `main`)
 
 ---
 
@@ -171,3 +173,10 @@ dit « on s'attend à un compteur proche de ? » (la valeur donnée par la proba
 - 2026-12-23 : découpage et composition validés par David (« je valide »), recommandations comprises.
 - 2026-12-23 : phase 0 du lot proposée (26 neufs, 2 publiés à compléter) ; titres et nœuds vérifiés en prod.
 - 2026-12-23 : phase 0 validée par David (« oui »), écarts M4, A2 et C4 compris.
+- 2026-12-23 : lot écrit (`questions/series-4e-probabilites.py`, `questions/series-4e-probabilites-erreurs.py`), 142
+  tirages contrôlés, simulation verte, toutes les variations vues à l'écran (énoncés, versos, corrections ; A2 et ALG1
+  sur téléphone). Repris après l'écran : A2 v2 (diagrammes A, B, C dans l'énoncé, place tirée), M3 v0 (options entre
+  guillemets entiers), ALG2 v1 (« en écriture décimale », comme Scratch l'affiche).
+- 2026-12-23 : 26 brouillons créés et 2 publiés complétés en prod par David ; migration de rangement écrite (26 rangés,
+  0 refus), `security-auditor` sans point bloquant.
+- 2026-12-23 : PR #4489 mergée ; `db:migrate` (seule migration en attente) ; rangement vérifié en prod.

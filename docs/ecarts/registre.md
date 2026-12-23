@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V359 · L247 · M81 · C71 · D62 · T59 · E123
+Derniers numéros : V360 · L247 · M81 · C71 · D62 · T59 · E123
 
 ## Écarts
 
@@ -809,3 +809,4 @@ Derniers numéros : V359 · L247 · M81 · C71 · D62 · T59 · E123
 - T59 · RGPD · signalements · Export Claude Code (src/lib/server/bug-report-export.ts) : le message et la pile des erreurs jointes, fournis par le navigateur (/api/errors/log), sortent sans échappement ; une pile peut fermer son bloc de code et écrire une fausse consigne, un message peut piéger la commande grep proposée. Relevé par security-auditor, PR un-souci partie 2, 2026-12-23 · preuve : à la main · à faire
 - L246 · bug latent · python · Le brouillon d'un exercice Python (localStorage, clé chiphre-exercise-id) n'est pas lié au compte : sur un poste partagé, un élève retrouve le programme du précédent, et « Un souci ? » le joint comme sa réponse. Relevé par security-auditor, PR un-souci partie 2, 2026-12-23 · preuve : à la main · à faire
 - L247 · bug latent · fiches · Suite de L237 : l'ancien champ exercises.variables (racine de l'exercice, que le tirage ne lit pas) reste lisible par l'élève en appel direct à la base, et l'API de création l'accepte encore (validation/exercises.ts). Zéro exercice concerné d'après l'ADR 0044, non recompté en prod le 2026-12-23. De même, variant_config.parameter_overrides d'une ligne de fiche part par un lien sans compte alors qu'aucun code ne le lit ni ne l'écrit. Compter en prod, puis retirer les deux champs. · preuve : à la main · à faire
+- V360 · bug visible · Atelier (cartes) · un nombre décimal dans un calcul tapé au clavier dans la carte d'une VALEUR est refusé : a = 0,5+1 puis Entrée affiche « 0,5+1 » n'est pas une expression valide ; la carte d'une fonction l'accepte (flush de DefinitionField n'applique withDecimalCommas qu'aux fonctions et aux suites) ; antérieur à V359, vu dans Chrome le 2026-12-23 · preuve : à la main · à faire

@@ -141,6 +141,9 @@ _À lire : étape 4, avant d'écrire le premier modèle._
   coupe la phrase, « , range les étapes » part seul sur sa ligne. `$$…$$` seulement en fin de phrase ou seule ; sinon
   `$…$` (Priorités de 5e, 2026-12-18 : 10 énoncés repris après l'aperçu).
 - Étapes à ranger : deux étapes sans dépendance (« repérer la hauteur », « calculer l'aire de la base ») se permutent et l'élève qui a raison est refusé ; vérifier que chaque étape a besoin de la précédente.
+- Diagramme en barres dans une option de choix : coupé à droite, sur ordinateur comme sur téléphone, sans qu'aucune spec
+  le voie. Mettre les diagrammes dans l'énoncé (« Diagramme A », « B », « C », place tirée) et leurs noms en options
+  (Probabilités de 4e, 2026-12-23).
 - Variable `i` refusée comme `e` (« Complex numbers not supported ») : la renommer.
 
 ## 5. Erreurs prévues et specs

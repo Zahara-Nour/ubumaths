@@ -1,0 +1,206 @@
+{
+	"id": "5827512a-dc43-48bf-9c30-c8323e77525c",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > probabilité simple",
+		"point": "4-079"
+	},
+	"title": "Méthode : dire le contraire et s'en servir",
+	"description": "Dire le contraire de « supérieur ou égal », de « toutes », et passer par le contraire pour aller plus vite",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On tire au hasard un nombre entier entre $1$ et $20$.\n\nLe contraire de « obtenir un nombre supérieur ou égal à ${{k}}$ » est…\n\n```choix\n- « obtenir un nombre strictement inférieur à ${{k}}$ »\n- « obtenir un nombre inférieur ou égal à ${{k}}$ »\n- « obtenir ${{k}}$ »\n- « obtenir un nombre strictement supérieur à ${{k}}$ »\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "5..16"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Supérieur ou égal à ${{k}}$ » contient ${{k}}$ : son contraire ne le contient pas. C'est « $\\textcolor{{{color:primary}}}{\\text{strictement inférieur}}$ à ${{k}}$ ».",
+					"Avec « inférieur ou égal », le nombre ${{k}}$ serait dans les deux évènements à la fois."
+				]
+			},
+			"hint": "Dans lequel des deux évènements se trouve le nombre ${{k}}$ ?"
+		},
+		{
+			"statement": "On tire trois boules dans une urne qui contient des boules rouges et des boules vertes.\n\nLe contraire de « les trois boules sont rouges » est…\n\n```choix\n- « l'une au moins n'est pas rouge »\n- « aucune n'est rouge »\n- « une seule est rouge »\n- « deux boules sont rouges »\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Les trois boules sont rouges » est faux dès qu'il y a une boule verte : le contraire est « $\\textcolor{{{color:primary}}}{\\text{l'une au moins n'est pas rouge}}$ ».",
+					"« Aucune n'est rouge » oublie les tirages mélangés, comme deux rouges et une verte."
+				]
+			},
+			"hint": "Que se passe-t-il avec deux boules rouges et une verte ?"
+		},
+		{
+			"statement": "On tire un jeton au hasard parmi $50$ jetons numérotés de $1$ à $50$. On cherche la probabilité de **ne pas** tirer le ${{k}}$.\n\nLe plus rapide est de calculer…\n\n```choix\n- $1$ moins la probabilité de tirer le ${{k}}$\n- la somme des probabilités des $49$ autres jetons\n- la probabilité de tirer le ${{k}}$\n- $50$ moins la probabilité de tirer le ${{k}}$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..48"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Ne pas tirer le ${{k}}$ » est le contraire de « tirer le ${{k}}$ » : on calcule $\\textcolor{{{color:primary}}}{1 - \\dfrac{1}{50}}$.",
+					"Ajouter $49$ probabilités donne le même résultat, en bien plus long. $50$ est un nombre de jetons, pas une probabilité."
+				]
+			},
+			"hint": "De quel évènement très simple est-ce le contraire ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "< k",
+			"variationIndex": 0,
+			"variables": {
+				"k": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ≤ k",
+			"variationIndex": 0,
+			"variables": {
+				"k": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : = k",
+			"variationIndex": 0,
+			"variables": {
+				"k": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : > k",
+			"variationIndex": 0,
+			"variables": {
+				"k": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "l'une au moins n'est pas rouge",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : une seule",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "1 − P(tirer le 7)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme de 49 probabilités",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : P(tirer le 7)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 50 − P",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,180 @@
+{
+	"id": "7401f7f9-e50a-4391-a81b-7814868250a5",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > probabilité simple",
+		"point": "4-048"
+	},
+	"title": "Méthode : favorables ÷ total, quand et comment ?",
+	"description": "Savoir quand la formule s'applique (dé équilibré, punaise) et ce qu'on compte au dénominateur",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On lance un dé équilibré à six faces. On cherche la probabilité d'obtenir un nombre pair.\n\nPeut-on calculer « nombre d'issues favorables ÷ nombre total d'issues » ?\n\n```choix\n- Oui, car les six faces ont la même probabilité.\n- Oui, car on peut toujours le faire.\n- Non, car il y a plus de deux issues.\n- Non, car un dé donne un résultat au hasard.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le dé est **équilibré** : les six faces ont la même probabilité. $\\textcolor{{{color:primary}}}{\\text{Oui}}$, on peut compter les issues.",
+					"La formule ne marche pas toujours : c'est cette condition qui la permet, pas le nombre d'issues."
+				]
+			},
+			"hint": "Que veut dire « équilibré » ?"
+		},
+		{
+			"statement": "On lance une punaise. Elle tombe sur la pointe ou sur la tête.\n\nPeut-on dire que la probabilité de « pointe » est $\\dfrac{1}{2}$, en calculant « favorables ÷ total » ?\n\n```choix\n- Non, car rien ne dit que les deux issues ont la même probabilité.\n- Oui, car il y a une issue favorable sur deux.\n- Oui, car la punaise tombe au hasard.\n- Non, car une punaise n'a pas d'issues.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une punaise n'est pas symétrique : ses deux issues n'ont pas forcément la même probabilité. $\\textcolor{{{color:primary}}}{\\text{Non}}$, on ne peut pas utiliser la formule.",
+					"« Au hasard » ne veut pas dire « avec la même probabilité »."
+				]
+			},
+			"hint": "Les deux côtés d'une punaise se ressemblent-ils ?"
+		},
+		{
+			"statement": "On écrit chaque lettre du mot ALEATOIRE sur un carton, puis on tire un carton au hasard. On cherche la probabilité de tirer un A.\n\nLe nombre total d'issues, au dénominateur, est le nombre…\n\n```choix\n- de cartons\n- de lettres différentes du mot\n- de voyelles du mot\n- de lettres de l'alphabet\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ce sont les **cartons** qui ont tous la même probabilité d'être tirés : on compte les $\\textcolor{{{color:primary}}}{9}$ cartons.",
+					"Le A est écrit sur deux cartons : il a plus de chances que le L. Les lettres différentes n'ont donc pas toutes la même probabilité."
+				]
+			},
+			"hint": "Qu'est-ce qui a la même probabilité d'être tiré : une lettre ou un carton ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "oui, même probabilité",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : toujours",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : plus de deux issues",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : au hasard",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "non, rien ne le dit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : une sur deux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : au hasard",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pas d'issues",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "les cartons",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : lettres différentes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : voyelles",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : alphabet",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
