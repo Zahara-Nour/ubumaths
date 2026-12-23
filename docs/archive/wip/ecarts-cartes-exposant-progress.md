@@ -1,7 +1,7 @@
 ---
 title: Lot d'écarts cartes-exposant — exposant de plusieurs chiffres dans une carte
 date: 2026-12-23
-status: en cours
+status: clos
 ---
 
 # Lot `cartes-exposant` (V359)
@@ -10,14 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-23._
 
-- **État** : V359 corrigé, testé, vu à l'écran dans Chrome (x¹² + 3x) ; PR ouverte, merge par
-  `pnpm pr:merger`.
-- **Prochaine action** : après le merge, dans `docs/` sur `main` : V359 « en attente de David
-  (`deploy:prod`) » au registre, lot retiré de `ecarts-lots.md`, ce journal archivé.
-- **En attente de David** : le prochain `deploy:prod`.
-- **Pièges** : l'ordre des écouteurs de `DefinitionField` compte (sortir de l'exposant avant que
-  l'espace ne cherche « sur » ou « pour »).
-- **Worktree** : `../ubumaths-wt-ecarts-cartes-exposant`, branche `fix/ecarts-cartes-exposant`.
+- **État** : lot fini, V359 corrigé par #4491 (mergée le 2026-12-23).
+- **Prochaine action** : aucune.
+- **En attente de David** : le prochain `deploy:prod`, puis barrer V359 au registre.
 
 ## Écart
 
