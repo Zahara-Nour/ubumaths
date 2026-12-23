@@ -2,19 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, récréation codée._
+_Mis à jour le 2026-12-24, récréation mergée (#4519)._
 
-- **État** : étapes 1 à 3 finies (bloc en prod, 7 modèles du lot 1 publiés). **Récréation** (étape 4) codée sur
-  `feat/epures-achras-recreation` : page `/games/epures`, 20 épures, gidouille du jour, réponses enregistrées.
-- **Prochaine action** : merger la PR, jouer la migration `20261223215719` ; puis le lot 2 (tangente, centre, carré),
-  puis l'épure du jour et le classement de l'école.
-- **En attente de David** : le `deploy:prod`, quand il veut.
+- **État** : étapes 1 à 4 finies. Bloc en prod, 7 modèles du lot 1 publiés. **Récréation** mergée (#4519), migration
+  `20261223215719` jouée ; le jeu `/games/epures` part au prochain `deploy:prod`.
+- **Prochaine action** : lot 2 (tangente, centre d'un cercle, carré), après correction du piège des instructions
+  imbriquées ci-dessous ; puis l'épure du jour et le classement de l'école.
+- **En attente de David** : rien (le `deploy:prod`, quand il veut).
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; `hauteur(A, B, C)` refusée
   sur papier uni (écrire `perpendiculaire(A, BC)`) ; instruction imbriquée
   (`perpendiculaire(A, droite(O, A))`) : la droite attendue lue est l'intérieure (§ Les deux
   vérifications), à corriger avant le lot 2.
-- **Worktree** : `../ubumaths-wt-epures-achras`, retiré au merge ; en ouvrir un neuf pour la suite.
+- **Worktree** : aucun ; en ouvrir un neuf pour la suite.
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 3 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
