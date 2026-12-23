@@ -373,8 +373,7 @@ par `requireTeacherOfClass` (rôle `teacher` seul : le compte admin est refusé 
 
 (¹) `success = note ≥ 2`, note gardée dans `grade` (`recordSrsReviewAttempt`). Avant l'ADR 0038, la
 révision écrivait la source `srs` ; ces anciennes traces se lisent « déclaré », sans réécriture.
-L'API accepte encore les notes 2 et 4 (onglet ouvert avant la mise en prod) ; l'écran n'envoie plus
-que 1 ou 3. La heatmap d'activité et l'anti-triche (`srs_vs_quiz_gap`) traitent `student_self` au lieu
+L'écran n'envoie que 1 ou 3, et l'API refuse les autres notes (400). La heatmap d'activité et l'anti-triche (`srs_vs_quiz_gap`) traitent `student_self` au lieu
 `review` comme une ancienne trace `srs`.
 
 (²) Écrite au client service (`attemptsClient`) : la policy élève refuse le lieu `evaluation`. Durées
@@ -404,7 +403,7 @@ sans effet sur l'acquisition). En série (`api/skill-attempts`, Saisie et Flash-
 Zod refuse `with_help` en `mock_test` et `number_race`, qui n'ont pas de bouton), réussite → **Hard
 (2)** (`answerGrade(success, enQcm || avecIndice)`), Flash-cards comprises (« Réussi » après
 l'indice). En révision (`api/srs/review/submit`, `api/srs/chapters/[id]/submit`, champ `withHelp`,
-défaut faux), la note choisie passe par `helpedGrade` : 3 ou 4 → 2, 1 reste 1 ; trace `with_help`
+défaut faux), la note choisie passe par `helpedGrade` : 3 → 2, 1 reste 1 ; trace `with_help`
 (`recordSrsReviewAttempt`). Les statistiques de séance de révision comptent la note choisie par
 l'élève (« Réussi » reste réussi). Le navigateur le déclare, même limite que « Réussi ».
 
