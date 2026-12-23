@@ -24,6 +24,7 @@
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
 	import EasyReadingToggle from '#lib/components/EasyReadingToggle.svelte';
 	import PalotinSeanceBadge from '#lib/components/buddy/PalotinSeanceBadge.svelte';
+	import ReportProblemButton from '#lib/components/bug-reports/ReportProblemButton.svelte';
 	import { Play } from '@lucide/svelte';
 
 	// Types
@@ -63,6 +64,7 @@
 		<!-- L'en-tête du site est couvert : lecture facilitée ici (E103) -->
 		<EasyReadingToggle />
 		<PalotinSeanceBadge />
+		<ReportProblemButton place="page" />
 	</div>
 
 	<header class="space-y-1 text-center">

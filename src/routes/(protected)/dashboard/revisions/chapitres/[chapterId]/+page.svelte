@@ -10,7 +10,7 @@
 <script lang="ts">
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
 	import PalotinSeanceBadge from '#lib/components/buddy/PalotinSeanceBadge.svelte';
-	import BugReportSeanceButton from '#lib/components/bug-reports/BugReportSeanceButton.svelte';
+	import ReportProblemButton from '#lib/components/bug-reports/ReportProblemButton.svelte';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
@@ -45,7 +45,7 @@
 				class="mb-0"
 			/>
 			<PalotinSeanceBadge />
-			<BugReportSeanceButton />
+			<ReportProblemButton place="page" />
 		</div>
 		<h1 class="text-xl font-semibold">Réviser : {data.chapter.title}</h1>
 	</div>

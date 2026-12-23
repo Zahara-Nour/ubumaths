@@ -464,7 +464,7 @@ _Vérifié le 2026-12-08._
   champ réponse (carte de cours), pas de copie. Une réponse en texte, un refus, l'aide : rien.
 - **Ctrl + K** : la dernière calculatrice montée dont le bouton se voit (l'aperçu garde ses
   onglets cachés montés).
-- **Boutons flottants** marqués `data-sous-calculatrice` (signaler un bug, compagnon) : masqués
+- **Boutons flottants** marqués `data-sous-calculatrice` (compagnon) : masqués
   tant qu'elle est ouverte (`body.calculatrice-ouverte`) ; « Signaler » du serveur de dev
   (`data-au-dessus-de-la-barre`) remonte au-dessus de la barre.
 

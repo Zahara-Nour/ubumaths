@@ -4,11 +4,11 @@
 	 *
 	 * Displays user's own bug reports with filtering.
 	 */
-	import { goto, refreshAll } from '$app/navigation';
+	import { goto } from '$app/navigation';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BugReportList from '#lib/components/bug-reports/BugReportList.svelte';
-	import BugReportDialog from '#lib/components/bug-reports/BugReportDialog.svelte';
+	import { problemReport } from '#lib/components/bug-reports/problem-report.svelte.ts';
 	import * as Dialog from '#lib/components/ui/dialog/index.ts';
 	import { formatDistanceToNow } from 'date-fns';
 	import { fr } from 'date-fns/locale';
@@ -29,7 +29,6 @@
 	let { data } = $props();
 
 	// Dialog states
-	let createDialogOpen = $state(false);
 	let detailDialogOpen = $state(false);
 	let selectedReport = $state<BugReportWithAuthor | null>(null);
 
@@ -47,15 +46,6 @@
 		detailDialogOpen = true;
 	}
 
-	// Handle dialog close for create
-	function handleCreateDialogChange(open: boolean) {
-		createDialogOpen = open;
-		if (!open) {
-			// Refresh data after closing
-			refreshAll();
-		}
-	}
-
 	// Format date
 	function formatDate(dateString: string): string {
 		return formatDistanceToNow(new Date(dateString), { addSuffix: true, locale: fr });
@@ -69,7 +59,7 @@
 			<h1 class="text-3xl font-bold">Mes signalements</h1>
 			<p class="mt-1 text-muted-foreground">Suivez l'état de vos rapports de bugs</p>
 		</div>
-		<Button onclick={() => (createDialogOpen = true)}>
+		<Button onclick={() => (problemReport.open = true)}>
 			<Plus class="mr-2 h-4 w-4" />
 			Nouveau rapport
 		</Button>
@@ -129,9 +119,6 @@
 	</Card.Root>
 </div>
 
-<!-- Create dialog -->
-<BugReportDialog open={createDialogOpen} onOpenChange={handleCreateDialogChange} />
-
 <!-- Detail dialog -->
 <Dialog.Root bind:open={detailDialogOpen}>
 	<Dialog.Content class="max-h-[90vh] max-w-2xl overflow-y-auto">
@@ -162,7 +149,7 @@
 				<div class="space-y-2">
 					<h3 class="font-medium">Description</h3>
 					<p class="text-sm whitespace-pre-wrap text-muted-foreground">
-						{selectedReport.description}
+						{selectedReport.description || 'Sans précision'}
 					</p>
 				</div>
 

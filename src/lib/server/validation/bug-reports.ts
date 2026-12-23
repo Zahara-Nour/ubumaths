@@ -5,6 +5,7 @@
  */
 
 import { z } from 'zod';
+import { redactSecretUrl } from '#lib/utils/analytics-redact.ts';
 
 // =============================================================================
 // Enum Schemas
@@ -27,6 +28,12 @@ export const bugReportStatusSchema = z.enum([
 // Session Context Schemas
 // =============================================================================
 
+/** Adresse ou nom de contrôle relevé par le navigateur : jeton masqué, longueur coupée. */
+const recordedTargetSchema = z
+	.string()
+	.max(5000)
+	.transform((s) => redactSecretUrl(s).slice(0, 200));
+
 const freezeEventSchema = z.object({
 	id: z.string(),
 	timestamp: z.string(),
@@ -34,15 +41,15 @@ const freezeEventSchema = z.object({
 	type: z.enum(['long_task', 'unresponsive']),
 	context: z
 		.object({
-			url: z.string().optional(),
-			lastAction: z.string().optional()
+			url: recordedTargetSchema.optional(),
+			lastAction: z.string().max(200).optional()
 		})
 		.optional()
 });
 
 const userActionSchema = z.object({
 	type: z.enum(['click', 'input', 'navigation', 'scroll']),
-	target: z.string().max(200),
+	target: recordedTargetSchema,
 	timestamp: z.string()
 });
 
@@ -59,9 +66,13 @@ const sessionContextSchema = z.object({
 	capturedAt: z.string().optional(),
 	// Pas de `recentErrors` ni de `slowRequests` : lus dans le journal par
 	// l'admin à la lecture du signalement, jamais fournis par le client.
-	freezeEvents: z.array(freezeEventSchema).max(50).optional(),
-	recentActions: z.array(userActionSchema).max(30).optional(),
-	webVitals: webVitalsSchema.optional(),
+	// Chaque partie est écartée seule si elle est mal formée : une action illisible ne doit
+	// pas faire perdre la version du site ni les gels
+	freezeEvents: z.array(freezeEventSchema).max(50).optional().catch(undefined),
+	recentActions: z.array(userActionSchema).max(30).optional().catch(undefined),
+	webVitals: webVitalsSchema.optional().catch(undefined),
+	appVersion: z.string().max(40).optional().catch(undefined),
+	pageStatus: z.number().int().min(400).max(599).optional().catch(undefined),
 	exerciseId: z.string().uuid().optional(),
 	exerciseType: z.string().max(100).optional(),
 	classId: z.string().uuid().optional(),
@@ -79,20 +90,26 @@ export const createBugReportSchema = z.object({
 		.string()
 		.min(5, 'Le titre doit contenir au moins 5 caractères')
 		.max(200, 'Le titre ne peut pas dépasser 200 caractères')
-		.transform((s) => s.trim()),
+		.transform((s) => s.trim())
+		// Absent : la route le compose (choix de l'élève et titre de la page)
+		.optional(),
+	pageTitle: z.string().trim().max(500).optional(),
 	description: z
 		.string()
-		.min(20, 'La description doit contenir au moins 20 caractères')
 		.max(5000, 'La description ne peut pas dépasser 5000 caractères')
-		.transform((s) => s.trim()),
-	pageUrl: z.string().max(500).optional(),
+		.transform((s) => s.trim())
+		.default(''),
+	// Bornée large ici, masquée puis coupée par `reportPageUrl` : une adresse longue ne doit
+	// pas faire refuser le signalement
+	pageUrl: z.string().max(20_000).optional(),
 	userAgent: z.string().max(500).optional(),
 	viewportSize: z
 		.string()
 		.max(20)
 		.regex(/^\d+x\d+$/, 'Format viewport invalide (ex: 1920x1080)')
 		.optional(),
-	sessionContext: sessionContextSchema.optional(),
+	// Un contexte mal formé est écarté : le signalement part sans lui
+	sessionContext: sessionContextSchema.optional().catch(undefined),
 	// NOTE: screenshots are NOT set at creation. They are uploaded afterwards via
 	// POST /api/bug-reports/[reportId]/screenshot, which stores only screenshot_path
 	// (private bucket). Never accept a client-supplied URL here — it would be stored
@@ -116,7 +133,6 @@ export const updateBugReportUserSchema = z
 			.optional(),
 		description: z
 			.string()
-			.min(20, 'La description doit contenir au moins 20 caractères')
 			.max(5000, 'La description ne peut pas dépasser 5000 caractères')
 			.transform((s) => s.trim())
 			.optional()

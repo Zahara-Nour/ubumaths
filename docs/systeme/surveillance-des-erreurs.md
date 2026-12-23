@@ -7,7 +7,8 @@ couvre:
   - 'src/routes/(protected)/dev/erreurs/surveillance/**'
   - 'src/routes/(protected)/dashboard/bug-reports/**'
   - 'src/lib/components/bug-reports/**'
-  - 'src/lib/utils/{errorMonitoring,freezeDetection,errors,version,web-vitals-visibilite,web-vitals-mesures,inp-tracker,analytics-redact}.ts'
+  - src/lib/server/report-page-url.ts
+  - 'src/lib/utils/{errorMonitoring,freezeDetection,describe-action-target,errors,version,web-vitals-visibilite,web-vitals-mesures,inp-tracker,analytics-redact}.ts'
   - 'src/lib/server/web-vitals/**'
   - src/lib/stores/bugReportsConfig.svelte.ts
   - src/lib/types/bug-reports.ts
@@ -53,13 +54,12 @@ puis les efface.
 
 ![« Suivi des erreurs » : les chiffres du jour, les filtres, et les erreurs regroupées, la plus fréquente d'abord](images/surveillance-erreurs-admin.webp)
 
-**2. Les signalements, écrits par les utilisateurs.** Un bouton rond avec un insecte, en bas à
-droite du tableau de bord, ouvre « Signaler un problème » : type de problème (bug technique, erreur
-de contenu, ergonomie, suggestion, autre), importance, titre, description, et une capture d'écran si
-on veut (une image choisie par l'utilisateur ; Chiphre ne photographie jamais l'écran seul). Le
-signalement emporte sans rien demander l'adresse de la page, le navigateur, la taille de l'écran et
-les dernières actions (sur quel bouton on a cliqué, jamais ce qu'on a tapé). L'admin reçoit une
-notification à chaque signalement neuf.
+**2. Les signalements, envoyés par les utilisateurs.** Le bouton « Un souci ? », dans la barre du haut
+de toutes les pages, ouvre un petit panneau : une phrase si on veut, et trois choix (« Ça ne marche
+pas », « Erreur dans l'exercice », « Autre »). **Le choix envoie aussitôt** ; le titre se compose tout
+seul (« Ça ne marche pas : Révisions »). Partent sans rien demander : l'adresse de la page, le
+navigateur, la taille de l'écran, la version du site et les dernières actions (sur quel bouton on a
+cliqué, jamais ce qu'on a tapé, ni un nom). L'admin reçoit une notification à chaque signalement neuf.
 
 <!-- capture: /dashboard/bug-reports compte=eleve zone="[data-slot=card]:has([data-slot=card-content] button)" -->
 
@@ -84,9 +84,9 @@ une évaluation, une série, un chapitre ou un document par son titre ou ses tag
 
 **L'élève, le prof** (et tout compte connecté) :
 
-- **Signaler un problème** : le bouton rond en bas à droite, sur n'importe quelle page du tableau
-  de bord (en révision au téléphone ou à la tablette, il est en haut, à côté de « Quitter »). Un titre de 5 caractères au moins, une description de 20 caractères au moins, puis
-  « Envoyer ».
+- **Signaler un problème** : « Un souci ? », dans la barre du haut, puis un des trois choix. Pendant
+  une séance, où cette barre est couverte, le bouton est à côté de « Quitter » ; il est aussi sur la
+  page d'erreur. Si l'envoi échoue, la phrase reste : il suffit de réessayer.
 - **Suivre ses signalements** : « Mes Signalements » (menu de l'élève ; le prof n'a pas ce lien,
   mais la page s'ouvre pour lui aussi). Chacun montre son état (en attente, pris en compte, en
   cours, résolu, non corrigé, doublon) et la réponse de l'admin.
@@ -100,7 +100,7 @@ une évaluation, une série, un chapitre ou un document par son titre ou ses tag
   résolues qui répondent aux filtres ; « Supprimer les erreurs résolues » efface **toutes** les
   erreurs résolues, quels que soient les filtres.
 - **Traiter les signalements** : « Rapports de bugs » (menu « Signalements de bugs »). Un clic sur un
-  rapport l'ouvre : description, capture, informations techniques, et **les erreurs que son auteur
+  rapport l'ouvre : phrase, capture, informations techniques, et **les erreurs que son auteur
   a eues dans les 5 minutes d'avant**, retrouvées dans le journal. On y change le statut et on
   écrit une réponse, que l'auteur lit dans « Mes signalements ». On peut aussi en traiter plusieurs
   à la fois (cases à cocher), ou en supprimer.
@@ -134,7 +134,7 @@ Le prof passé en mode administration a les mêmes pages.
   avant d'être écrits, dans l'adresse comme dans la pile de l'erreur. Une erreur garde seulement qui
   l'a eue (le compte) et son rôle.
 - **Journal gardé 30 jours** (décision du 2026-10-11) ; mesures de vitesse 90 jours. Les
-  signalements, eux, restent jusqu'à ce que l'admin les supprime.
+  signalements : 90 jours après leur traitement, 1 an au plus.
 - **Des plafonds** : un navigateur n'envoie pas plus de 10 erreurs par minute (le serveur en
   reçoit 20 au plus par minute et par adresse), un compte pas plus de 10 signalements par heure. Une page qui plante en boucle ne noie pas le journal.
 - **Les mesures de vitesse sont gardées chez nous** (novembre 2026) : Vercel a rendu payant le
@@ -145,16 +145,17 @@ Le prof passé en mode administration a les mêmes pages.
   mesures lentes dans le journal, ce qui la chargeait encore. Elles restent toutes dans les
   mesures de vitesse. Un clic lent (INP) ou une page qui saute (CLS) y va encore, avec le bouton
   cliqué : c'est le seul endroit qui le dit.
+- **Signaler en deux gestes** (David, 2026-12-23, avant l'ouverture à tous les élèves) : l'ancien
+  formulaire (type, importance, titre, description de 20 caractères) n'avait reçu que 6 signalements
+  en un an. La phrase est devenue facultative, le bouton visible partout et jamais flottant.
 - **Plus de page publique « le site est-il en vie ? »** (David, 2026-10-13) : Vercel surveille le
   site.
 
 ### Ce qu'on pourrait améliorer
 
-- **La carte « Configuration »** parle encore de « FAB » et de « freezes ». Les gravités, les
+- **La carte « Configuration »** parle encore de « freezes ». Les gravités, les
   types d'erreur côté navigateur (« Navigateur (JS) ») et les titres sont en français depuis le lot
   `libelles-prof` (V321, V303).
-- **Aucune durée de conservation pour les signalements** ni pour leurs captures (écart D48, à
-  décider).
 - L'auteur d'un signalement n'est pas prévenu quand l'admin y répond : il doit aller voir « Mes
   Signalements ».
 - Tant qu'un signalement est en attente, son auteur aurait le droit d'en corriger le titre et la
@@ -168,8 +169,7 @@ Trois boucles distinctes :
 1. **Erreurs automatiques.** Le navigateur et le serveur écrivent dans `error_logs`
    sans rien demander à l'utilisateur. Un déclencheur regroupe les erreurs identiques
    dans `error_occurrences`. L'admin les lit sur `/dashboard/admin/errors`.
-2. **Signalements.** Un utilisateur connecté décrit un problème (bouton flottant du
-   tableau de bord). Le signalement va dans `bug_reports`, avec le contexte technique
+2. **Signalements.** Un utilisateur connecté signale un problème (bouton « Un souci ? »). Le signalement va dans `bug_reports`, avec le contexte technique
    et une capture d'écran facultative. L'admin les traite sur `/dashboard/admin/bug-reports`
    et peut les exporter en Markdown pour Claude Code.
 3. **Gels.** Une détection côté navigateur repère une interface bloquée. Elle envoie
@@ -374,13 +374,17 @@ _Vérifié le 2026-12-08._
 
 ### Signalements et captures d'écran
 
-- **Saisie** : `BugReportFAB` (bouton flottant, affiché si `fab_enabled`) et `BugReportDialog`,
-  posés dans le layout du tableau de bord pour tous les rôles ; `FreezeReportPrompt` après un gel. Le dialogue
-  envoie catégorie, gravité, titre, description, URL, user-agent, taille d'écran et
-  `getFreezeDetectionContext()`. En révision, au téléphone et sur écran tactile, le bouton flottant
-  s'efface : `BugReportSeanceButton` le remplace dans la ligne « Quitter », et les deux se parlent
-  par `seance-report.svelte.ts` (E123). La capture est un **fichier choisi** par l'utilisateur
-  (JPEG, PNG, GIF, WebP) : aucune capture automatique de l'écran.
+- **Saisie** : `ReportProblemButton` (affiché à tout compte connecté si `fab_enabled`) et
+  `ReportProblemPanel`, unique, posé par le layout racine et chargé d'avance pour un compte connecté.
+  `place="header"` : dans `Header.svelte` et l'en-tête du tableau de bord ; `place="page"` : lignes
+  « Quitter » des séances, fenêtre d'un exercice de fiche, Navadra, page d'erreur. Tant qu'un bouton est dans la
+  page, celui de la barre s'efface (`problem-report.svelte.ts`) ; aucun n'est en position fixe (E123).
+  Le contexte est lu **au moment de l'envoi** (un `$derived` sur `location.href` ne se recalcule
+  jamais : le deuxième signalement portait la page du premier). Pas de capture d'écran pour l'instant :
+  la route existe, le panneau ne la propose pas. `FreezeReportPrompt` s'ouvre après un gel.
+- **Dernières actions** (`describe-action-target.ts`) : « bouton « Valider » », « lien /automaths »,
+  « champ ». ⚠️ Le texte d'un bouton n'est repris que s'il est dans une **liste fermée** : un bouton
+  peut porter le nom d'un camarade.
 - **Qui est admin pour ces routes** (L178, 2026-12-19) : le vrai compte admin **et le prof en mode
   administration**. `GET` et `PATCH`, ouverts aussi à l'auteur, lisent `adminContext(locals)` ;
   `DELETE`, l'export et le lot passent par `requireAdmin` (`src/lib/server/middleware/auth.ts`).
@@ -390,12 +394,17 @@ _Vérifié le 2026-12-08._
   le compte admin. Un corps qui n'est pas du JSON rend 400 (`POST`, `PATCH`, et `api/errors/log`),
   jamais 500 (L177).
 - **`/api/bug-reports`** : `GET` (les siens ; tout pour l'admin), `POST` (crée, 10 par heure
-  et par compte, notifie les admins par `notifyAdminsOfNewBugReport`). Le contexte envoyé
+  et par compte, notifie les admins par `notifyAdminsOfNewBugReport`). Titre absent : composé
+  (choix et titre de la page). Adresse : `reportPageUrl` ne garde la valeur que des
+  réglages d'affichage connus (**liste blanche**, à compléter si un paramètre utile manque), masque
+  le reste et les jetons des liens personnels, puis coupe à 500 caractères. Titre de la page : jamais
+  celui d'une page à paramètre, qui peut nommer un élève (`report-page-title.ts`). Un contexte technique mal formé est écarté, le signalement part. Le contexte envoyé
   par le client ne peut pas porter d'erreurs (`recentErrors`, `slowRequests` absents du
   schéma).
 - **Erreurs jointes à la lecture** : `attachReportErrors` (`src/lib/server/bug-report-errors.ts`)
   lit dans `error_logs`, avec le client de l'admin, les erreurs de l'auteur des 5 minutes qui
-  précèdent le signalement, et les range dans `session_context.recentErrors` et `slowRequests`
+  précèdent le signalement et des 15 secondes qui le suivent (le navigateur garde une erreur jusqu'à
+  10 s avant de l'envoyer), et les range dans `session_context.recentErrors` et `slowRequests`
   (requêtes lentes, `error_type = 'performance'`). Appelée par la page
   `/dashboard/admin/bug-reports` (une seule lecture pour la liste) et par l'export. Rien n'est
   enregistré : un signalement de plus de 30 jours n'a plus d'erreurs (purge du journal).
@@ -685,7 +694,7 @@ _Vérifié le 2026-12-08._
   passent par le client service.
   `critical` réveille tous les admins : à garder pour le vrai critique.
 - **Nouveau champ de signalement** : colonne (migration), `createBugReportSchema`, type dans
-  `src/lib/types/bug-reports.ts`, `BugReportDialog`, puis l'export si utile.
+  `src/lib/types/bug-reports.ts`, `ReportProblemPanel`, puis l'export si utile.
 - **Nouveau drapeau de configuration** : colonne de `bug_reports_config`,
   `updateBugReportsConfigSchema`, `BugReportsConfig` + `DEFAULT_BUG_REPORTS_CONFIG`,
   libellés `BUG_REPORTS_CONFIG_LABELS`, store, `BugReportsConfigCard`.

@@ -4,7 +4,7 @@ import { acquireLock, LOCK_WAIT_MAX_MS, releaseLock } from './helpers/verrou';
 
 /**
  * Lot d'écarts `signaler-revision` (E123) : au téléphone, en révision, le bouton
- * « Signaler un problème » ne couvre aucun bouton de la carte.
+ * « Un souci ? » ne couvre aucun bouton de la carte.
  *
  *   VERIFS_PORT=5183 pnpm test:verifs signaler-revision-ecran --project=ordi-chrome
  *
@@ -86,9 +86,9 @@ async function settledBox(target: Locator) {
 	return last;
 }
 
-/** « Signaler un problème » : un seul bouton, sur la ligne « Quitter ». */
+/** « Un souci ? » : un seul bouton, sur la ligne « Quitter ». */
 async function expectInQuitLine(page: Page): Promise<void> {
-	const report = page.getByRole('button', { name: 'Signaler un problème' });
+	const report = page.getByRole('button', { name: 'Un souci ?' });
 	const link = page.getByRole('link', { name: 'Quitter' });
 	await expect(link).toBeVisible({ timeout: 60_000 });
 	await expect(report).toHaveCount(1);
@@ -100,11 +100,13 @@ async function expectInQuitLine(page: Page): Promise<void> {
 	expect(a.y + a.height).toBeGreaterThan(b.y);
 }
 
-/** Boutons, liens et champs que « Signaler un problème » recouvre (cadres qui se croisent). */
+/** Boutons, liens et champs que « Un souci ? » recouvre (cadres qui se croisent). */
 async function coveredControls(page: Page): Promise<string[]> {
 	return page.evaluate(() => {
-		const report = document.querySelector('button[aria-label="Signaler un problème"]');
-		if (!report) throw new Error('bouton « Signaler un problème » absent');
+		const report = [...document.querySelectorAll('button')].find(
+			(el) => el.textContent?.trim() === 'Un souci ?' && el.getClientRects().length > 0
+		);
+		if (!report) throw new Error('bouton « Un souci ? » absent');
 		const a = report.getBoundingClientRect();
 		return [...document.querySelectorAll<HTMLElement>('button, a, input, math-field')]
 			.filter((el) => el !== report && el.closest('main') !== null)
@@ -134,7 +136,7 @@ test('E123 — révision : « Voir la correction » se touche, même en bas de l
 		await page.goto(`/dashboard/revisions/decks/${deck.id}/study`);
 		const flip = page.getByRole('button', { name: 'Voir la correction' });
 		await expect(flip).toBeVisible({ timeout: 60_000 });
-		await expect(page.getByRole('button', { name: 'Signaler un problème' })).toBeVisible();
+		await expect(page.getByRole('button', { name: 'Un souci ?' })).toBeVisible();
 		const box = await settledBox(flip);
 		// L'écran finit là où l'ancien bouton tombait sur « Voir la correction »
 		const height = Math.round(box.y + box.height / 2 + OLD_BUTTON_CENTER);
@@ -167,7 +169,8 @@ test('E123 — révision d’un chapitre : bouton dans la ligne « Quitter », e
 		await page.goto(`/dashboard/revisions/chapitres/${chapter.id}`);
 		await expectInQuitLine(page);
 		await page.screenshot({ path: `${SHOTS}/chapitre.png` });
-		await page.getByRole('button', { name: 'Signaler un problème' }).click();
-		await expect(page.getByRole('dialog')).toBeVisible();
+		await page.getByRole('button', { name: 'Un souci ?' }).click();
+		await expect(page.getByRole('dialog', { name: 'Un souci sur cette page ?' })).toBeVisible();
+		await page.screenshot({ path: `${SHOTS}/panneau.png` });
 	});
 });

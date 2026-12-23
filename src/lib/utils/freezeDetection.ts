@@ -40,6 +40,7 @@
  */
 
 import { browser } from '$app/env';
+import { describeActionTarget } from '#lib/utils/describe-action-target.ts';
 import { bugReportsConfigStore } from '#lib/stores/bugReportsConfig.svelte.ts';
 
 // =============================================================================
@@ -531,18 +532,6 @@ function pageAddress(url: string): string {
 }
 
 /**
- * Get simple CSS selector for an element
- */
-function getSimpleSelector(el: HTMLElement): string {
-	if (el.id) return `#${el.id}`;
-	if (el.className && typeof el.className === 'string') {
-		const firstClass = el.className.split(' ')[0];
-		if (firstClass) return `.${firstClass}`;
-	}
-	return el.tagName.toLowerCase();
-}
-
-/**
  * Initialize Activity Tracking
  * Records user interactions for debugging context
  */
@@ -555,11 +544,10 @@ function initActivityTracking(): void {
 		'click',
 		(e) => {
 			lastUserInteractionTime = Date.now();
-			const target = e.target as HTMLElement;
-			if (target) {
+			if (e.target instanceof Element) {
 				addAction({
 					type: 'click',
-					target: getSimpleSelector(target)
+					target: describeActionTarget(e.target)
 				});
 			}
 		},
@@ -574,11 +562,10 @@ function initActivityTracking(): void {
 			lastUserInteractionTime = Date.now();
 			clearTimeout(inputTimeout);
 			inputTimeout = setTimeout(() => {
-				const target = e.target as HTMLElement;
-				if (target) {
+				if (e.target instanceof Element) {
 					addAction({
 						type: 'input',
-						target: getSimpleSelector(target)
+						target: describeActionTarget(e.target)
 					});
 				}
 			}, 500);

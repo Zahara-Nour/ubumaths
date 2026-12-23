@@ -177,7 +177,8 @@ regardé à la 2 567 241ème décimale ? » — avec trois changements de fond :
    en liens.
 6. Un seul bouton plein : « Se connecter » (401) ou « Réessayer » (5xx, 408, 429), sinon « Retour
    à l'accueil ». Le reste en simples liens : « Retour à l'accueil » (toujours présent) et
-   « ← Page précédente » (seulement s'il ramène sur Chiphre).
+   « ← Page précédente » (seulement s'il ramène sur Chiphre). Pour un compte connecté, « Un souci ? »
+   à côté : le signalement porte le code de l'erreur ([surveillance-des-erreurs.md](surveillance-des-erreurs.md)).
 7. Repliés sous « Détails techniques » : le message et le début de la pile d'une erreur
    inattendue côté client (`App.Error.detail`), ou le message d'une erreur 5xx — il peut venir
    brut de la base (noms de tables) et n'a pas à s'afficher en grand devant un élève.

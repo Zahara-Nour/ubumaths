@@ -546,8 +546,8 @@ carte de modèle la notion du modèle (`notionId`, `classification_node_id`), lu
 
 Au téléphone, l'écusson du Palotin est à côté de « Quitter » (`PalotinSeanceBadge`, écart E122 :
 [buddy-palotins.md § Maison et passages](buddy-palotins.md#maison-et-passages-2026-11-11)).
-Le bouton « Signaler un problème » l'y rejoint (`BugReportSeanceButton`, écart E123, décidé par David
-le 2026-12-22) : en bas à droite, il couvrait « Voir la correction ». Garde :
+Le bouton « Un souci ? » l'y rejoint (`ReportProblemButton`, `place="page"`, écart E123, décidé par
+David le 2026-12-22 ; sur ordinateur aussi depuis le 2026-12-23) : en bas à droite, il couvrait « Voir la correction ». Garde :
 `e2e/verifs/signaler-revision-ecran.spec.ts`.
 
 « Quitter », en tête de séance (`BackLink kind="quit"`, [composants-ui.md § BackLink](../pratiques/composants-ui.md#backlink--bouton-retour-obligatoire)), ramène là

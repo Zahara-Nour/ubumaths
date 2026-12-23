@@ -61,8 +61,7 @@
 	import { getSkeletonType } from '#lib/utils/skeleton-detector.ts';
 	import TestModeToggle from '#lib/components/teacher/TestModeToggle.svelte';
 	import MobileNavDrawer, { type NavItem } from '#lib/components/navigation/MobileNavDrawer.svelte';
-	import BugReportFAB from '#lib/components/bug-reports/BugReportFAB.svelte';
-	import BugReportDialog from '#lib/components/bug-reports/BugReportDialog.svelte';
+	import ReportProblemButton from '#lib/components/bug-reports/ReportProblemButton.svelte';
 	import FreezeReportPrompt from '#lib/components/bug-reports/FreezeReportPrompt.svelte';
 	import AchievementNotifications from '#lib/components/achievements/AchievementNotifications.svelte';
 	import {
@@ -91,7 +90,6 @@
 	let mobileMenuOpen = $state(false);
 
 	// Bug report dialog state
-	let bugReportDialogOpen = $state(false);
 
 	// Freeze prompt state
 	let freezePromptOpen = $state(false);
@@ -183,9 +181,6 @@
 		// Fetch initial activity counts (notifications + messages)
 		// No automatic polling - counters update on user actions only
 		activityStore.refresh();
-
-		// Load bug reports configuration
-		bugReportsConfigStore.load();
 
 		// Start real-time notifications
 		if (data.supabase && data.user) {
@@ -334,6 +329,8 @@
 					<TestModeToggle currentUserIsTest={data.profile.is_test} enabled={data.teacherTestMode} />
 				</div>
 			{/if}
+
+			<ReportProblemButton place="header" />
 
 			<!-- Right side: Avatar links directly to /dashboard/profile (Mon profil).
 				 Dropdown was removed in Phase 3; logout / GDPR / preferences now live
@@ -542,17 +539,6 @@
 {#if data.profile.role === 'student' && data.supabase && data.user}
 	<AchievementNotifications supabase={data.supabase} userId={data.user.id} />
 {/if}
-
-<!-- Bug Report FAB (visible on all dashboard pages, if enabled) -->
-{#if bugReportsConfigStore.fabEnabled}
-	<BugReportFAB onclick={() => (bugReportDialogOpen = true)} />
-{/if}
-
-<!-- Bug Report Dialog -->
-<BugReportDialog
-	bind:open={bugReportDialogOpen}
-	onOpenChange={(open) => (bugReportDialogOpen = open)}
-/>
 
 <!-- Freeze Report Prompt -->
 <FreezeReportPrompt
