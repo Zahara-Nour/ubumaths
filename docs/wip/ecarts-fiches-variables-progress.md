@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, avant toute PR._
+_Mis à jour le 2026-12-23, PR 1 en cours._
 
-- **État** : phase 0 écrite, rien de codé.
-- **Prochaine action** : après le oui de David, PR 1 (code), tests d'abord.
-- **En attente de David** : question d'accès et comportements B1 à B6 ci-dessous.
+- **État** : phase 0 validée (David, 2026-12-23) ; PR 1 codée, tests unitaires verts.
+- **Prochaine action** : revues, rendu à l'écran, PR 1 ; puis écrire la migration (PR 2).
+- **En attente de David** : rien avant le `deploy:prod` qui livrera la PR 1.
 - **Pièges en cours** : la migration (PR 2) ne se joue qu'après le `deploy:prod` qui livre la PR 1, sinon le PDF
   d'un lien imprime `{{a}}` au lieu d'un nombre.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-fiches-variables`, `fix/ecarts-fiches-variables`.
@@ -30,7 +30,7 @@ _Mis à jour le 2026-12-23, avant toute PR._
   d'évaluation passée.
 - **Qui pourra lire de plus** : personne.
 
-## Comportements attendus (à valider)
+## Comportements attendus (validés par David le 2026-12-23)
 
 - **B1** Lien, exercice à valeurs tirées : le PDF montre les mêmes nombres et les mêmes cadres qu'aujourd'hui.
 - **B2** Lien : ni la page ni la base ne donnent les formules.
@@ -41,7 +41,8 @@ _Mis à jour le 2026-12-23, avant toute PR._
 
 ## Découpage proposé
 
-1. **PR 1, code** : `forVisitor` calcule la copie sur le serveur et n'envoie que l'énoncé déjà rempli, sans variables.
+1. **PR 1, code** : `forVisitor` calcule la copie sur le serveur et n'envoie que l'énoncé déjà rempli, sans variables ni autres versions
+   (le lecteur d'un lien ne choisit ni la langue ni le niveau).
 2. `deploy:prod` (à la demande de David).
 3. **PR 2, migration** : les deux fonctions de lien rendent la fiche sans variables. Tests d'intégration rouges sans elle.
 
