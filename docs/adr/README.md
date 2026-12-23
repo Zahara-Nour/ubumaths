@@ -68,6 +68,7 @@ contourner en silence.
 | 0057 | [L'intention d'un modèle : un seul champ, à valeurs fermées](0057-intention-d-un-modele.md)                                                               | 2026-12-16 |
 | 0058 | [Classement des exercices : thèmes, catégorie, format, sujet d'examen, niveau calculé](0058-classement-des-exercices.md)                                  | 2026-12-21 |
 | 0059 | [Dans une formule d'énoncé en français, une virgule entre deux chiffres est décimale](0059-virgule-decimale-dans-les-formules-des-enonces.md)             | 2026-12-21 |
+| 0060 | [Toute réponse compte ; un acquis se prouve sur deux jours](0060-reponses-comptees-partout-acquis-sur-deux-jours.md)                                      | 2026-12-23 |
 
 ## Écrire un ADR
 

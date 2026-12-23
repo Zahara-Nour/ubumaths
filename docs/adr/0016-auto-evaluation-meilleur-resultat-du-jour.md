@@ -1,6 +1,6 @@
 # 0016 — Auto-évaluation : le meilleur résultat du jour
 
-- **Statut** : acceptée
+- **Statut** : remplacée par [0060](0060-reponses-comptees-partout-acquis-sur-deux-jours.md)
 - **Date** : 2026-09-30 · **Décidée par** : David
 
 ## Contexte
