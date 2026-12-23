@@ -35,7 +35,8 @@
  *    « niveaux exactement ceux du relevé », « tags exactement ceux du relevé » et « statut du
  *    relevé », TOUT ou RIEN, `updated_at` préservé, modèles absents (base locale) tolérés, rollback
  *    en commentaire (`ROLLBACK:BEGIN` / `ROLLBACK:END`), qui saute un modèle dont le statut a
- *    changé depuis (publié : les élèves le voient déjà rangé ainsi).
+ *    changé depuis (publié : les élèves le voient déjà rangé ainsi) et laisse nœud et tags à un
+ *    modèle rangé puis déplacé à la main.
  * SQL repris du gabarit éprouvé sur les lots écrits à la main
  * (`20261122183733_questions_6e_decimaux_rangement_tags.sql`).
  * Tests : scripts/__tests__/migration-rangement.test.ts (logique),
@@ -484,23 +485,29 @@ function commenter(sql: string): string {
 		.join('\n');
 }
 
-/** Les tags posés par la migration, avec le statut que le modèle avait alors */
-function tagsPoses({ ranges, tags }: Lot): { id: string; code: string; statut: string }[] {
-	return [
-		...ranges.flatMap((m) => m.points.map((code) => ({ id: m.id, code, statut: BROUILLON }))),
-		...tags.flatMap((m) => m.ajoutes.map((code) => ({ id: m.id, code, statut: m.statut })))
-	];
+/** Le chemin d'un modèle rangé, en colonnes SQL `branche, notion, sous_notion` */
+function cheminSql(m: ModeleRange): string {
+	return `${texte(m.branche)}, ${texte(m.notion)}, ${texte(m.sousNotion)}::text`;
 }
+
+/** Jointures qui résolvent le chemin de `r` (`cheminSql`), à suivre de `NOEUD_POSE` */
+const JOINTURES_CHEMIN = [
+	`  join public.classification_nodes b on b.kind = 'branch' and b.parent_id is null and b.name = r.branche`,
+	`  join public.classification_nodes n on n.parent_id = b.id and n.kind = 'notion' and n.name = r.notion`,
+	`  left join public.classification_nodes s on s.parent_id = n.id and s.kind = 'subnotion' and s.name = r.sous_notion`
+];
+
+/** Le modèle `t` est encore sur le nœud que la migration a posé */
+const NOEUD_POSE = `   and t.classification_node_id = case when r.sous_notion is null then n.id else s.id end;`;
 
 /**
  * Chaque instruction saute un modèle dont le statut n'est plus celui de la migration : nœud, tags
  * et niveaux restent ensemble, sinon il garderait un point d'un niveau qu'il n'a plus
  */
 function rollback(lot: Lot): string {
-	const { ranges, niveaux } = lot;
+	const { ranges, niveaux, tags } = lot;
 	const lignes: string[] = [`set local lock_timeout = '5s';`];
-	const poses = tagsPoses(lot);
-	const verrous = [...new Set([...ranges.map((m) => m.id), ...poses.map((t) => t.id)])].sort();
+	const verrous = [...new Set([...ranges, ...tags].map((m) => m.id))].sort();
 	if (verrous.length > 0) {
 		lignes.push(
 			`select pg_advisory_xact_lock(hashtextextended('question_template_points:' || r.id::text, 0))`,
@@ -509,16 +516,36 @@ function rollback(lot: Lot): string {
 		);
 	}
 	// Une publication en cours attend la fin : sans ce verrou, elle passerait entre deux instructions
-	const modeles = [...new Set([...ranges, ...niveaux, ...lot.tags].map((m) => m.id))].sort();
+	const modeles = [...new Set([...ranges, ...niveaux, ...tags].map((m) => m.id))].sort();
 	lignes.push(
 		`select 1 from public.question_templates`,
 		` where id in (${modeles.map((id) => `'${id}'`).join(', ')}) order by id for update;`
 	);
-	if (poses.length > 0) {
+	// Même garde que le nœud, plus bas : un modèle déplacé à la main garde aussi ses tags (L245)
+	const tagsRanges = ranges.flatMap((m) =>
+		m.points.map((code) => `	('${m.id}'::uuid, ${cheminSql(m)}, ${texte(code)})`)
+	);
+	if (tagsRanges.length > 0) {
 		lignes.push(
 			`delete from public.question_template_points q`,
 			` using public.curriculum_points p, public.question_templates t, (values`,
-			poses.map((t) => `	('${t.id}'::uuid, ${texte(t.code)}, ${texte(t.statut)})`).join(',\n'),
+			tagsRanges.join(',\n'),
+			` ) as r(id, branche, notion, sous_notion, code)`,
+			...JOINTURES_CHEMIN,
+			` where q.template_id = r.id and p.id = q.point_id and p.code = r.code`,
+			`   and t.id = r.id and t.status = ${texte(BROUILLON)}`,
+			NOEUD_POSE
+		);
+	}
+	// Tag ajouté à un modèle déjà rangé : la migration n'a pas posé son nœud, le statut seul compte
+	const tagsAjoutes = tags.flatMap((m) =>
+		m.ajoutes.map((code) => `	('${m.id}'::uuid, ${texte(code)}, ${texte(m.statut)})`)
+	);
+	if (tagsAjoutes.length > 0) {
+		lignes.push(
+			`delete from public.question_template_points q`,
+			` using public.curriculum_points p, public.question_templates t, (values`,
+			tagsAjoutes.join(',\n'),
 			` ) as r(id, code, statut)`,
 			` where q.template_id = r.id and p.id = q.point_id and p.code = r.code`,
 			`   and t.id = r.id and t.status = r.statut;`
@@ -532,19 +559,12 @@ function rollback(lot: Lot): string {
 		lignes.push(
 			`update public.question_templates t set classification_node_id = null`,
 			`  from (values`,
-			ranges
-				.map(
-					(m) =>
-						`	('${m.id}'::uuid, ${texte(m.branche)}, ${texte(m.notion)}, ${texte(m.sousNotion)}::text)`
-				)
-				.join(',\n'),
+			ranges.map((m) => `	('${m.id}'::uuid, ${cheminSql(m)})`).join(',\n'),
 			` ) as r(id, branche, notion, sous_notion)`,
-			`  join public.classification_nodes b on b.kind = 'branch' and b.parent_id is null and b.name = r.branche`,
-			`  join public.classification_nodes n on n.parent_id = b.id and n.kind = 'notion' and n.name = r.notion`,
-			`  left join public.classification_nodes s on s.parent_id = n.id and s.kind = 'subnotion' and s.name = r.sous_notion`,
+			...JOINTURES_CHEMIN,
 			` where t.id = r.id`,
 			`   and t.status = ${texte(BROUILLON)}`,
-			`   and t.classification_node_id = case when r.sous_notion is null then n.id else s.id end;`
+			NOEUD_POSE
 		);
 	}
 	for (const m of niveaux) {
@@ -855,10 +875,10 @@ ${lignes.join('\n')}
 -- modèle publié qui gagne un niveau est aussi proposé dans ce niveau, celui qui gagne un tag compte
 -- aussi pour ce point du programme. Données d'élèves : aucune.
 --
--- Rollback : retire les tags posés (ceux d'avant restent), rend les modèles sans nœud (gardé : seulement s'ils sont
--- encore sur le nœud posé ici), rend les niveaux d'avant (gardé : seulement si les niveaux sont
--- encore ceux posés ici). Un modèle dont le statut a changé depuis (publié : les élèves le voient)
--- n'est PAS touché : le défaire à la main. Bloc éprouvé par le test d'intégration.
+-- Rollback : retire les tags posés (ceux d'avant restent) et rend les modèles sans nœud (gardé :
+-- un modèle rangé ici puis déplacé à la main garde son nœud ET ses tags), rend les niveaux
+-- d'avant (gardé : seulement si les niveaux sont encore ceux posés ici). Un modèle dont le statut
+-- a changé depuis (publié : les élèves le voient) n'est PAS touché : le défaire à la main. Bloc éprouvé par le test d'intégration.
 -- ⚠️ Coller TOUT le bloc, d'un seul envoi, entre \`begin;\` et \`commit;\` (ou \`psql -1 -v
 -- ON_ERROR_STOP=1 -f\`). Le bloc éteint puis rallume le trigger \`updated_at\` : joué en partie, il
 -- le laisserait éteint. Il ne porte pas lui-même \`begin\`/\`commit\` : les tests le jouent dans leur
