@@ -1,21 +1,17 @@
 ---
 title: Outil 124 — erreur prévue sur une case choix écrite par l'auteur
 date: 2026-12-23
-status: phase 0 validée, code écrit
+status: livré (#4513, 2026-12-23), lot clos
 ---
 
 # Outil 124 : un message par mauvaise option d'une case choix
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, avant toute PR._
+_Mis à jour le 2026-12-23, après #4513._
 
-- **État** : phase 0 validée (« oui », 2026-12-23), code, tests, doc et rendu à l'écran faits ; revue Opus sans blocage, constats corrigés.
-- **Prochaine action** : merger la PR, puis clore le lot (une seule PR ; skill `/prendre-outil` § 4).
-- **En attente de David** : rien.
-- **Pièges en cours** : `expectedErrorOfChoice` lit `expectedErrors[k-1]` pour le QCM tiré des erreurs prévues
-  (`fromExpectedErrors`) ; une case choix d'auteur doit lire l'indice écrit dans `answer`, sans changer ce QCM.
-- **Worktree / branche** : `../ubumaths-wt-outil-124`, `feat/outil-124`.
+- **État** : livré et clos ; rien à reprendre. Doc : `docs/systeme/questions.md` § Erreurs prévues.
+- **Laissé tel quel** (revue) : bonne réponse en partie calculée, un message sur une option toujours juste est ignoré sans avertissement.
 
 ## Constat (2026-12-23)
 
