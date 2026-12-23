@@ -1,22 +1,22 @@
 ---
 title: Lot d'écarts calculatrice-exposant — exposant de plusieurs chiffres au clavier
 date: 2026-12-23
-status: en cours
+status: clos
 ---
 
 # Lot `calculatrice-exposant` (V357)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, PR ouverte._
+_Mis à jour le 2026-12-23, après #4477._
 
-- **État** : corrigé, relu (`code-reviewer`), vérifié à l'écran dans la calculatrice (Chrome).
-- **Prochaine action** : merger, puis clore le lot (registre, `ecarts-lots.md`, archiver ce journal).
-- **En attente de David** : rien avant le `deploy:prod`.
+- **État** : lot clos. #4477 mergée le 2026-12-23 ; V357 attend le `deploy:prod`.
+- **Prochaine action** : aucune. Après la mise en prod, barrer V357 au registre.
+- **En attente de David** : le `deploy:prod`.
 - **Pièges** : `NaturalField` sert aussi à la console de l'Atelier ; `smartSuperscript` y est coupé,
   c'est `leaveNumberExponent` qui fait redescendre. Les cartes de l'Atelier (`DefinitionField`) ont
   un autre champ, non touché.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-calculatrice-exposant`, `fix/ecarts-calculatrice-exposant`.
+- **Worktree** : retiré au merge.
 
 ## Écart
 
