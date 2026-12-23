@@ -2,14 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 : L241 codé._
+_Mis à jour le 2026-12-23, après #4509._
 
-- **État** : L241 validé par David (B1 à B5, 2026-12-23) et codé ; PR 1 à ouvrir après revue. L242 reproduit.
-- **Prochaine action** : merger la PR 1, puis poser Q2 (B6 à B8), puis la migration de L242.
-- **En attente de David** : Q2 (ancien membre), à poser après la PR 1.
-- **Test rouge de L242** : retiré de la PR 1, à reprendre par `git show 340df4dc59` (`versions-fiche-ancien-membre.test.ts`).
-- **Pièges** : MCP Supabase refusé (session sans jeton, L240) : comptes en prod non refaits.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-fiches-corrections-2`, `fix/ecarts-fiches-corrections-2`.
+- **État** : L241 corrigé et mergé (#4509), en ligne au prochain `deploy:prod`. L242 reproduit, pas corrigé.
+- **Prochaine action** : dès la réponse à Q2, PR 2 = migration de L242 (le déclencheur copie les réglages au lieu de
+  les déplacer), avec le test rouge à reprendre : `git show 340df4dc59` (`versions-fiche-ancien-membre.test.ts`).
+- **En attente de David** : Q2, comportements B6 à B8 (posée le 2026-12-23).
+- **À la clôture** : L241 au registre et dans « Attend David » (`deploy:prod`), comme les autres correctifs mergés.
+- **Pièges** : `versions-fiche-affectations.test.ts` attend l'ancien comportement (réglages déplacés, effacés) : à
+  adapter. MCP Supabase refusé (session sans jeton, L240) : comptes en prod non refaits.
+- **Worktree / branche** : retirés après #4509 ; à recréer (`../ubumaths-wt-ecarts-fiches-corrections-2`).
 
 ## Constat (2026-12-23)
 
