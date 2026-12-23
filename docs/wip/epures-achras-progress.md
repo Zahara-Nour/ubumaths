@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, état des lieux des réponses._
+_Mis à jour le 2026-12-23, règle générale validée._
 
 - **État** : étapes 1 à 3 finies. Bloc en prod (v0.171.0), 7 modèles du lot 1 publiés. David a choisi la
   **récréation** (étape 4) ; phase 0 commencée, arrêtée à la question 1 (compte comme du travail ?).
-- **Prochaine action** : trancher avec David la règle générale (§ État des lieux des réponses, en fin de
-  journal), puis reprendre les questions 2 à 5 de [nouveau-defi.md](../pratiques/nouveau-defi.md), une par
-  message. Le lot 2 (tangente, centre d'un cercle, carré) vient après.
-- **En attente de David** : quoi faire des trous et des trois règles « même jour » de l'état des lieux.
+- **Prochaine action** : règle commune « plusieurs essais le même jour » (§ Règle générale, en fin de
+  journal), puis les questions 2 à 5 de [nouveau-defi.md](../pratiques/nouveau-defi.md), une par message.
+  Le lot 2 (tangente, centre d'un cercle, carré) vient après.
+- **En attente de David** : valider la règle commune proposée pour les acquis et les révisions.
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; `hauteur(A, B, C)` refusée
   sur papier uni (écrire `perpendiculaire(A, BC)`) ; instruction imbriquée
@@ -240,3 +240,17 @@ n'alimente pas le suivi des points ; Python et Blockly, corrigés par l'appli, n
 paquet Programme ; la fiche de révision et la trace existent). Les 7 épures ont un point.
 
 Déjà décidé ([ADR 0038](../adr/0038-contenu-d-une-trace.md)) : une trace par essai ; jamais le tracé d'une figure.
+
+### Règle générale (2026-12-23)
+
+- **Validé par David** : toute réponse d'un élève connecté à un modèle est enregistrée, juste ou fausse,
+  **récréation comprise** (remplace « la récréation ne compte pas comme du travail », 2026-12-19). Les
+  Épures la suivent dès le départ ; les Comptes de Mère Ubu sont à corriger ensuite.
+- **Demandé par David** : une règle commune pour les essais du même jour, acquis **et** révisions.
+- **Proposé, pas encore validé** : acquis (série et point) = dernière réponse du jour par modèle, réussites
+  sur deux jours différents ; révisions = chaque réponse compte partout (fin du « meilleur du jour »,
+  [ADR 0016](../adr/0016-auto-evaluation-meilleur-resultat-du-jour.md)).
+- **Simulé sur le vrai moteur FSRS** (prochaine révision, question revue à 46 jours) : juste 163 j ; 10 justes
+  le même jour 163 j ; ratée 3 j ; ratée puis juste 3 j ; 3 ratées puis juste 1 j ; ratée puis juste au
+  « meilleur du jour » 163 j. L'abus qui motivait l'ADR 0016 (se déclarer juste plusieurs fois pour
+  repousser) ne marche plus depuis la correction de l'algorithme du 2026-11-15.
