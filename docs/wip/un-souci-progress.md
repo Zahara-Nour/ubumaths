@@ -5,9 +5,11 @@
 _Mis à jour le 2026-12-23, partie 4 mergée._
 
 - **État** : les quatre parties sont mergées (#4479, #4484, #4486, #4490, #4495), pas déployées
-- **Prochaine action** : selon la réponse de David sur l'export, puis lui demander s'il clôt le chantier
-- **En attente de David** : (1) l'export pour Claude Code porte le nom de l'élève (ou son e-mail) :
-  le retirer, en gardant « élève » ou « prof » ? (2) `pnpm deploy:prod`, quand il le décide
+- **Prochaine action** : retirer le nom et l'e-mail de l'auteur de l'export pour Claude Code
+  (`src/lib/server/bug-report-export.ts`, ligne « Auteur »), garder seulement son rôle (« élève »,
+  « prof ») ; le nom reste visible sur la page admin. **Validé par David le 2026-12-23** : coder sans
+  redemander (branche + PR, test d'abord, doc à jour). Ensuite, lui demander s'il clôt le chantier
+- **En attente de David** : rien qui bloque. `pnpm deploy:prod` quand il le décide
 - **Pièges** : l'auteur relit son signalement → un modèle caché ne s'écrit jamais dans
   `session_context` ; nouvelle conversation → `PRIVATE_SEGMENTS` ou `data-capture="exclude"` ; nouvelle
   carte à deux faces → `data-capture-flip` et `data-capture-face` ; `test:verifs` : filtre
