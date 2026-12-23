@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 : brouillons créés, publiés complétés, migration de rangement écrite._
+_Mis à jour le 2026-12-23 : lot mergé (#4500), brouillons rangés en prod, à relire._
 
-- **État** : 18 brouillons en prod et 4 publiés complétés (lancés par David) ; migration
-  `20261223170546_questions_4_series_espace_rangement_tags` écrite, rouge sans elle (5 échecs), verte avec (1 029)
-- **Prochaine action** : après `security-auditor` sans point bloquant, PR, merge, `db:migrate` (4 conditions, lister
-  avant), relecture par David dans `/dev/modeles?noeud=4&statut=draft`, puis fichier des séries
-- **En attente de David** : rien avant la relecture
+- **État** : 18 brouillons rangés en prod (4-027 : 3 ; 4-028, 4-029, 4-076 : 5 chacun) ; 4 publiés complétés ;
+  fichier des 16 séries généré (`scripts/series/chapitres/4-espace.json`), pas encore simulé avec des modèles publiés
+- **Prochaine action** : après la relecture, commande `publier-lot --publier` à David ; puis simulation
+  `creer-series-chapitre`, essai local, `--publier` par David, PR, clôture (journal d'année, préparations à revoir)
+- **En attente de David** : relecture des 18 brouillons dans `/dev/modeles?noeud=4&statut=draft`
 - **Pièges** : bloc `patron` sans cône (patron du cône à dessiner en `figure`) ; cône plat refusé (hauteur > 0,5 × rayon)
-- **Worktree** : `../ubumaths-wt-series-4e-espace`, branche `feat/series-4e-espace`
+- **Worktree** : `../ubumaths-wt-series-4e-espace-fichier`, branche `feat/series-4e-espace-fichier`
 
 ---
 
@@ -167,3 +167,5 @@ coïncide (r = 2 : πr² = 2πr) par une autre vraie erreur.
   qui en vaudrait une autre reprend la première de la case.
 - 2026-12-23 : 18 brouillons créés et 4 publiés complétés en prod par David ; migration de rangement écrite (18 rangés,
   0 refus), prouvée rouge puis verte.
+- 2026-12-23 : `security-auditor` sans point bloquant ; PR #4500 mergée ; `db:migrate` (seule migration en attente) ;
+  rangement vérifié en prod (18 modèles, 18 points, tous en brouillon).
