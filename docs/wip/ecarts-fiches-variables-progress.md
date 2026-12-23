@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, PR 2 écrite._
+_Mis à jour le 2026-12-23, PR 2 (#4483) en brouillon._
 
-- **État** : PR 1 (#4478) mergée, pas en prod. PR 2 (migration `*_liens_fiche_sans_contenu.sql`) écrite et relue, PR en brouillon :
+- **État** : PR 1 (#4478) mergée, pas en prod. PR 2 (migration `*_liens_fiche_sans_contenu.sql`) en brouillon (#4483), relue :
   par un lien sans compte, la base ne rend de chaque exercice que `id`, `title`, `generic_functions`.
 - **Prochaine action** : une fois #4478 en prod (`git merge-base --is-ancestor 7246005dda origin/production`), sortir la
-  PR 2 du brouillon, `pnpm check:migrations --pr <n>`, merger, `db:migrate`, puis fermer L237 et le lot.
+  PR 2 du brouillon, `pnpm check:migrations --pr 4483`, merger, `db:migrate`, puis fermer L237 et le lot.
 - **En attente de David** : un `deploy:prod` qui livre #4478, avant le merge de la PR 2.
 - **Pièges en cours** : migration jouée avant ce `deploy:prod` = PDF vides par un lien (le code en prod tire encore les
   valeurs dans le navigateur).
