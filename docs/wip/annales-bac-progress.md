@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-24, annales 2024 en rédaction (PR 9)._
 
-- **État** : les 76 annales de 2025 sont en prod. **2024 en cours** : 75 exercices à écrire (18 sujets ; Centres étrangers J2 ex. 2 est
+- **État** : les 76 annales de 2025 sont en prod. **2024 en cours** : 79 exercices à écrire (19 sujets ; Centres étrangers J2 ex. 2 est
   déjà en prod), un rédacteur par paire de sujets. L'import connaît maintenant `-devoile`, `sujet-zero` et le centre Suède.
 - **Prochaine action** : § « PR 9 » ; lancer les sujets sans fichier dans `data/annales-bac/2024/`, relire, commiter, PR, puis David
   importe (`pnpm annales 2024 --publier`). Ensuite 2023, 2022, 2021 et 2026.
@@ -1014,5 +1014,6 @@ sans classement par une coupure est maintenant signalée à la relance.
 - **PDF officiels trouvés** (11 sujets, codes `24-MATJ…`) : Amérique du Nord J1 `1AN1` et J2 `2AN1` ; Asie `1JA1`, `2JA1` ; Centres
   étrangers `1G11`, `2G11` (versions agrandies) ; Métropole juin `1ME1`, `2ME2` ; Polynésie `1PO1`, `2PO1` ; Métropole septembre `1ME3`.
 - **Sans PDF officiel** : sujet zéro, Suède, Métropole dévoilés J1 et J2, Polynésie septembre, Amérique du Sud J1 et J2.
-- **Hors de nos sources** : Métropole septembre J2 (`24-MATJ2ME3`, PDF officiel trouvé, 4 exercices), à proposer à David.
+- **Ajouté par David (2026-12-24)** : Métropole septembre J2 (`24-MATJ2ME3`), absent de nos sources, 4 exercices transcrits du PDF
+  officiel. Total : 79 exercices.
 - **Sujet zéro** : `2024-01-sujet-zero-ex1` à `ex8`, un seul sujet sans centre ni jour.
