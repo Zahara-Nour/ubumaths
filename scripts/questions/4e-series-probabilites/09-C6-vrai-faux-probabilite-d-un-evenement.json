@@ -1,0 +1,169 @@
+{
+	"rangement": {
+		"noeud": "probabilité simple",
+		"point": "4-048"
+	},
+	"title": "Cours : vrai ou faux sur la probabilité d'un évènement",
+	"description": "Vrai ou faux : évènement impossible, probabilité plus grande que 1, deux issues sans la même chance, somme égale à 1",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La probabilité d'un évènement impossible est $0$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Aucune issue ne le réalise : $P(\\varnothing) = 0$.",
+					"À l'opposé, un évènement certain a pour probabilité $1$."
+				]
+			},
+			"hint": "Combien d'issues réalisent un évènement impossible ?"
+		},
+		{
+			"statement": "On peut trouver un évènement $A$ tel que $P(A) = 1{,}{{d}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Une probabilité est toujours comprise entre $0$ et $1$.",
+					"Une probabilité plus grande que $1$ signale une erreur de calcul."
+				]
+			},
+			"hint": "Quelle est la plus grande probabilité possible ?"
+		},
+		{
+			"statement": "Une expérience a deux issues.\n\nChacune a donc une probabilité de $\\dfrac{1}{2}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Il faut que les deux issues aient la **même** probabilité, et rien ne le dit.",
+					"Une punaise qui tombe sur la pointe ou sur la tête a deux issues, mais pas une chance sur deux pour chacune."
+				]
+			},
+			"hint": "Pense à une punaise lancée en l'air."
+		},
+		{
+			"statement": "La somme des probabilités de toutes les issues d'une expérience est égale à $1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Toutes les issues réunies forment l'univers, dont la probabilité est $1$.",
+					"Avec un dé équilibré : $\\dfrac{1}{6} \\times 6 = 1$."
+				]
+			},
+			"hint": "Essaie avec les six faces d'un dé équilibré."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"d": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"d": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

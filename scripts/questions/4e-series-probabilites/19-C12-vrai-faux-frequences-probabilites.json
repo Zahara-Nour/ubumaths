@@ -1,0 +1,159 @@
+{
+	"rangement": {
+		"noeud": "fréquences",
+		"point": "4-050"
+	},
+	"title": "Cours : vrai ou faux sur les fréquences et les probabilités",
+	"description": "Vrai ou faux : ce qui change quand on recommence, somme égale à 1, observer ou calculer, proche n'est pas égal",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Si on recommence une expérience, les fréquences peuvent changer, mais pas les probabilités.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Les fréquences dépendent des résultats obtenus ; les probabilités se calculent sans faire l'expérience."
+				]
+			},
+			"hint": "Lesquelles dépendent des résultats obtenus ?"
+		},
+		{
+			"statement": "La somme des fréquences de toutes les issues est égale à $1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La somme des effectifs est le nombre de répétitions : divisée par ce nombre, elle donne $1$.",
+					"C'est vrai aussi pour les probabilités."
+				]
+			},
+			"hint": "Que donne la somme de tous les effectifs ?"
+		},
+		{
+			"statement": "On lance $50$ fois un dé équilibré.\n\nLa probabilité d'obtenir $6$ se calcule avec les résultats de ces $50$ lancers.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Les résultats donnent la **fréquence** du $6$.",
+					"La probabilité se calcule sans lancer le dé : six faces de même chance, donc $\\dfrac{1}{6}$."
+				]
+			},
+			"hint": "Faut-il lancer un dé équilibré pour connaître la probabilité du $6$ ?"
+		},
+		{
+			"statement": "On lance $1\\,000$ fois un dé équilibré.\n\nLes fréquences des faces sont toutes égales à leurs probabilités.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Elles en sont **proches**, mais presque jamais égales.",
+					"Ici, c'est même impossible : il faudrait $1\\,000 \\div 6$ lancers pour chaque face, et ce n'est pas un nombre entier."
+				]
+			},
+			"hint": "$1\\,000$ est-il divisible par $6$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

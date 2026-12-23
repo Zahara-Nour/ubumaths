@@ -1,0 +1,98 @@
+{
+	"rangement": {
+		"noeud": "Variables et instructions",
+		"point": "4-068"
+	},
+	"title": "Scratch : ranger les lignes d'une simulation",
+	"description": "Ranger les lignes d'un programme : 100 lancers d'une pièce et le nombre de Pile, 100 lancers d'un dé et le nombre de 6",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"intent": "algorithm"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Range les lignes du programme qui simule $100$ lancers d'une pièce et dit le nombre de Pile (Pile est codé par $1$, Face par $2$).\n\n```ranger\nsigne: aucun\n- mettre **compteur** à $0$\n- répéter $100$ fois :\n- dans la boucle : mettre **résultat** à un nombre aléatoire entre $1$ et $2$\n- dans la boucle : si **résultat** $= 1$, ajouter $1$ à **compteur**\n- après la boucle : dire **compteur**\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le compteur est remis à $0$ **avant** la boucle : dedans, il repartirait de $0$ à chaque lancer.",
+					"Dans la boucle, on tire le nombre, **puis** on le teste. On dit le compteur une seule fois, à la fin."
+				]
+			},
+			"hint": "Peut-on tester le résultat avant d'avoir tiré le nombre ?"
+		},
+		{
+			"statement": "Range les lignes du programme qui simule $100$ lancers d'un dé à six faces et dit combien de fois le $6$ est sorti.\n\n```ranger\nsigne: aucun\n- mettre **compteur** à $0$\n- répéter $100$ fois :\n- dans la boucle : mettre **résultat** à un nombre aléatoire entre $1$ et $6$\n- dans la boucle : si **résultat** $= 6$, ajouter $1$ à **compteur**\n- après la boucle : dire **compteur**\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le compteur est remis à $0$ **avant** la boucle : dedans, il repartirait de $0$ à chaque lancer.",
+					"Dans la boucle, on tire le nombre, **puis** on le teste. On dit le compteur une seule fois, à la fin."
+				]
+			},
+			"hint": "Peut-on tester le résultat avant d'avoir tiré le nombre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,167 @@
+{
+	"rangement": {
+		"noeud": "probabilité simple",
+		"point": "4-079"
+	},
+	"title": "Cours : vrai ou faux sur l'évènement contraire",
+	"description": "Vrai ou faux : somme égale à 1, contraire de « obtenir 6 », contraire de « au moins un », probabilités égales",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$P(A) + P(\\overline{A}) = 1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Chaque issue est soit dans $A$, soit dans $\\overline{A}$ : à eux deux, ils contiennent tout l'univers, de probabilité $1$."
+				]
+			},
+			"hint": "Que forment $A$ et $\\overline{A}$ réunis ?"
+		},
+		{
+			"statement": "On lance un dé à six faces.\n\nLe contraire de « obtenir $6$ » est « obtenir $1$ ».\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le contraire de « obtenir $6$ » est « **ne pas** obtenir $6$ » : $\\{1 ; 2 ; 3 ; 4 ; 5\\}$.",
+					"Si on obtient $3$, aucun des deux évènements « obtenir $6$ » et « obtenir $1$ » n'est réalisé."
+				]
+			},
+			"hint": "Si on obtient $3$, lequel des deux évènements est réalisé ?"
+		},
+		{
+			"statement": "On lance plusieurs fois une pièce.\n\nLe contraire de « obtenir au moins un Pile » est « n'obtenir aucun Pile ».\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. « Au moins un Pile », c'est un Pile ou plus. Si ce n'est pas le cas, il n'y a **aucun** Pile."
+				]
+			},
+			"hint": "Quand « au moins un Pile » n'est-il pas réalisé ?"
+		},
+		{
+			"statement": "Si $P(A) = 0{,}{{d}}$, alors $P(\\overline{A}) = 0{,}{{d}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "1|2|3|4|6|7|8|9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $P(\\overline{A}) = 1 - P(A) = 1 - 0{,}{{d}} = 0{,}{{eval:10-d}}$.",
+					"Les deux probabilités ne sont égales que si $P(A) = 0{,}5$."
+				]
+			},
+			"hint": "Combien doivent faire $P(A)$ et $P(\\overline{A})$ ensemble ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {
+				"d": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"d": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

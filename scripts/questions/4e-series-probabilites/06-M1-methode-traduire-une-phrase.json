@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "événements",
+		"point": "4-047"
+	},
+	"title": "Méthode : traduire une phrase avec ∩, ∪ ou la barre",
+	"description": "Choisir la notation : l'un au moins, les deux, ne se réalise pas",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$A$ et $B$ sont deux évènements d'une même expérience.\n\n« L'un au moins des deux évènements se réalise » s'écrit…\n\n```choix\n- $A \\cup B$\n- $A \\cap B$\n- $\\overline{A}$\n- $\\varnothing$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« L'un au moins », c'est $A$ **ou** $B$ (peut-être les deux) : $\\textcolor{{{color:primary}}}{A \\cup B}$.",
+					"$A \\cap B$ demande que les deux se réalisent ; $\\overline{A}$ ne parle que de $A$ ; $\\varnothing$ ne se réalise jamais."
+				]
+			},
+			"hint": "« L'un au moins » : est-ce « et » ou « ou » ?"
+		},
+		{
+			"statement": "$A$ et $B$ sont deux évènements d'une même expérience.\n\n« Les deux évènements se réalisent » s'écrit…\n\n```choix\n- $A \\cap B$\n- $A \\cup B$\n- $\\overline{A}$\n- $\\varnothing$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Les deux », c'est $A$ **et** $B$ à la fois : $\\textcolor{{{color:primary}}}{A \\cap B}$.",
+					"$A \\cup B$ se réalise aussi quand un seul des deux se réalise ; $\\overline{A}$ dit que $A$ ne se réalise pas ; $\\varnothing$ ne se réalise jamais."
+				]
+			},
+			"hint": "« Les deux » : est-ce « et » ou « ou » ?"
+		},
+		{
+			"statement": "$A$ et $B$ sont deux évènements d'une même expérience.\n\n« $A$ ne se réalise pas » s'écrit…\n\n```choix\n- $\\overline{A}$\n- $A \\cup B$\n- $A \\cap B$\n- $\\varnothing$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« $A$ ne se réalise pas », c'est le contraire de $A$ : $\\textcolor{{{color:primary}}}{\\overline{A}}$.",
+					"$A \\cup B$ et $A \\cap B$ peuvent se réaliser avec $A$ ; $\\varnothing$ ne se réalise jamais, alors que $\\overline{A}$ le peut."
+				]
+			},
+			"hint": "Quel est l'évènement qui se réalise quand $A$ ne se réalise pas ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "A ∪ B",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : A ∩ B",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : non A",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ∅",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "A ∩ B",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : A ∪ B",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : non A",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ∅",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "non A",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : A ∪ B",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : A ∩ B",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ∅",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

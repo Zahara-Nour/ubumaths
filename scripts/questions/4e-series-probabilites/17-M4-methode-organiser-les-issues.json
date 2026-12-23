@@ -1,0 +1,176 @@
+{
+	"rangement": {
+		"noeud": "Expériences aléatoires",
+		"point": "4-049"
+	},
+	"title": "Méthode : organiser les issues de deux épreuves",
+	"description": "Ranger les étapes pour la somme de deux dés ; taille du tableau d'une pièce et d'un dé ; numéroter les boules",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On lance deux dés équilibrés à six faces. Range les étapes pour trouver la probabilité que la somme soit égale à ${{s}}$.\n\n```ranger\nsigne: aucun\n- Je fais un tableau : les $6$ faces d'un dé en lignes, celles de l'autre en colonnes.\n- J'écris la somme dans chaque case du tableau.\n- Je compte les cases où la somme est ${{s}}$.\n- Je divise le nombre trouvé par $36$, le nombre total de cases.\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "4..10"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le tableau montre toutes les issues ; on y écrit les sommes **avant** de pouvoir compter celles qui conviennent.",
+					"On divise à la fin, quand on sait combien de cases conviennent."
+				]
+			},
+			"hint": "Peut-on compter les bonnes cases avant de les avoir remplies ?"
+		},
+		{
+			"statement": "On lance une pièce, puis un dé à six faces. On range les issues dans un tableau : la pièce en lignes, le dé en colonnes.\n\nSans compter les titres, ce tableau a…\n\n```choix\n- $2$ lignes et $6$ colonnes\n- $6$ lignes et $6$ colonnes\n- $2$ lignes et $2$ colonnes\n- $1$ ligne et $8$ colonnes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une ligne par résultat de la pièce, une colonne par face du dé : $\\textcolor{{{color:primary}}}{2}$ lignes et $\\textcolor{{{color:primary}}}{6}$ colonnes, soit $12$ issues.",
+					"$6 \\times 6$ conviendrait pour deux dés, $2 \\times 2$ pour deux pièces ; $8 = 2 + 6$ ajoute au lieu de multiplier."
+				]
+			},
+			"hint": "Combien de résultats a chaque épreuve ?"
+		},
+		{
+			"statement": "Une urne contient $2$ boules rouges et $1$ boule verte. On tire une boule, on la remet, puis on en tire une autre.\n\nPour que toutes les cases du tableau aient la même probabilité, on…\n\n```choix\n- numérote les boules : R1, R2 et V\n- écrit seulement les couleurs : R et V\n- écrit seulement les tirages de deux couleurs différentes\n- écrit une seule fois « R et V » et « V et R »\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque **boule** a la même probabilité d'être tirée : on les $\\textcolor{{{color:primary}}}{\\text{numérote}}$, R1, R2 et V, et le tableau a $9$ cases de même probabilité.",
+					"Avec seulement R et V, la case « R » compterait autant que la case « V », alors qu'il y a deux boules rouges."
+				]
+			},
+			"hint": "Une boule rouge et une boule verte : quelle couleur a le plus de chances de sortir ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"s": "8"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"s": "8"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"s": "8"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "2 lignes, 6 colonnes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux dés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux pièces",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2 + 6",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "boules numérotées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : couleurs seules",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : couleurs différentes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre oublié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

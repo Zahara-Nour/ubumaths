@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "probabilité simple",
+		"point": "4-048"
+	},
+	"title": "Cours : la probabilité d'un évènement",
+	"description": "Carte de cours : favorables sur total quand les issues ont la même probabilité, somme des issues, entre 0 et 1",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calculer la probabilité $P(A)$ d'un évènement $A$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Quand toutes les issues ont la **même probabilité** :\n\n$$P(A) = \\dfrac{\\text{nombre d'issues de } A}{\\text{nombre total d'issues}}$$",
+					"Avec un dé équilibré, la probabilité d'obtenir un multiple de $3$ est $\\dfrac{2}{6} = \\dfrac{1}{3}$.",
+					"Dans tous les cas, $P(A)$ est la **somme** des probabilités des issues de $A$.",
+					"Une probabilité est toujours comprise entre $0$ et $1$. Celle de l'évènement impossible $\\varnothing$ est $0$ ; celle de l'univers est $1$."
+				]
+			},
+			"hint": "Que compte-t-on, et par quoi divise-t-on ?"
+		}
+	],
+	"testSpecs": []
+}

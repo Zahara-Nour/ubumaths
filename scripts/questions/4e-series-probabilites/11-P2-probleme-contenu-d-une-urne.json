@@ -1,0 +1,328 @@
+{
+	"rangement": {
+		"noeud": "probabilité simple",
+		"point": "4-048"
+	},
+	"title": "Problème : retrouver le contenu d'une urne",
+	"description": "Remonter de la probabilité à l'urne : nombre de rouges, nombre total de boules, rouges à ajouter pour une chance sur deux",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une urne contient ${{n}}$ boules. On tire une boule au hasard : la probabilité qu'elle soit rouge est $\\dfrac{ {{a}} }{ {{b}} }$.\n\nL'urne contient $?$ boules rouges.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "5|7|8"
+				},
+				{
+					"name": "a",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "m",
+					"expression": "3..9"
+				},
+				{
+					"name": "n",
+					"expression": "eval:m*b"
+				}
+			],
+			"conditions": ["b-a>=2", "a*b!=16", "m!=a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m*a}}",
+					"expectedErrors": [
+						{
+							"label": "Une seule part",
+							"answer": "{{m}}",
+							"message": "Tu as trouvé une part, ${{n}} \\div {{b}}$ : il faut en prendre ${{a}}$."
+						},
+						{
+							"label": "Le numérateur",
+							"answer": "{{a}}",
+							"message": "${{a}}$ est le numérateur de la probabilité : l'urne contient ${{n}}$ boules, pas ${{b}}$."
+						},
+						{
+							"label": "Les autres boules",
+							"answer": "{{eval:n-m*a}}",
+							"message": "C'est le nombre de boules qui ne sont **pas** rouges."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une fraction $\\dfrac{ {{a}} }{ {{b}} }$ des boules sont rouges : on partage les ${{n}}$ boules en ${{b}}$ parts égales, ${{n}} \\div {{b}} = {{m}}$.",
+					"On en prend ${{a}}$ : ${{m}} \\times {{a}} = \\textcolor{{{color:primary}}}{ {{eval:m*a}} }$ boules rouges."
+				]
+			},
+			"hint": "Quelle fraction des boules est rouge ?"
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et d'autres boules. On tire une boule au hasard : la probabilité qu'elle soit rouge est $\\dfrac{ {{a}} }{ {{b}} }$.\n\nL'urne contient $?$ boules en tout.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "5|7|8"
+				},
+				{
+					"name": "a",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "m",
+					"expression": "3..9"
+				},
+				{
+					"name": "r",
+					"expression": "eval:m*a"
+				}
+			],
+			"conditions": ["b-a>=2", "a*b!=16", "m!=a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m*b}}",
+					"expectedErrors": [
+						{
+							"label": "Pas divisé par le numérateur",
+							"answer": "{{eval:r*b}}",
+							"message": "Tu as multiplié par ${{b}}$ sans diviser par ${{a}}$ : les ${{r}}$ boules rouges font ${{a}}$ parts, pas une seule."
+						},
+						{
+							"label": "Le dénominateur",
+							"answer": "{{b}}",
+							"message": "${{b}}$ est le dénominateur de la probabilité : l'urne contient déjà ${{r}}$ boules rouges, pas ${{a}}$."
+						},
+						{
+							"label": "Les autres boules",
+							"answer": "{{eval:m*b-r}}",
+							"message": "C'est le nombre de boules qui ne sont **pas** rouges : ajoute les rouges."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les ${{r}}$ boules rouges font ${{a}}$ parts sur ${{b}}$ : une part, c'est ${{r}} \\div {{a}} = {{m}}$ boules.",
+					"Il y a ${{b}}$ parts en tout : ${{m}} \\times {{b}} = \\textcolor{{{color:primary}}}{ {{eval:m*b}} }$ boules."
+				]
+			},
+			"hint": "Les boules rouges font ${{a}}$ parts sur ${{b}}$ : combien de boules dans une part ?"
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{n}}$ boules vertes. On veut que la probabilité de tirer une boule rouge soit $\\dfrac{1}{2}$, en ajoutant seulement des boules rouges.\n\nOn ajoute $?$ boules rouges.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "2|4|6|8"
+				},
+				{
+					"name": "n",
+					"expression": "eval:r+d"
+				}
+			],
+			"conditions": ["d!=2*r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"label": "Nombre final de rouges",
+							"answer": "{{n}}",
+							"message": "C'est le nombre de boules rouges **à la fin** : il y en a déjà ${{r}}$."
+						},
+						{
+							"label": "Total resté fixe",
+							"answer": "{{eval:d/2}}",
+							"message": "En ajoutant des boules, le **total** augmente aussi : compare le nombre de rouges au nombre de vertes."
+						},
+						{
+							"label": "Moitié du total",
+							"answer": "{{eval:(n+r)/2}}",
+							"message": "C'est la moitié du nombre de boules de départ. À la fin, il faut autant de rouges que de vertes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La probabilité est $\\dfrac{1}{2}$ quand il y a **autant** de boules rouges que de vertes : il faut ${{n}}$ boules rouges.",
+					"Il y en a déjà ${{r}}$ : on ajoute ${{n}} - {{r}} = \\textcolor{{{color:primary}}}{ {{d}} }$ boules rouges."
+				]
+			},
+			"hint": "Une chance sur deux : que peut-on dire du nombre de rouges et du nombre de vertes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste : 12",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"m": "6"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : une seule part",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"m": "6"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé une part, $30 \\div 5$ : il faut en prendre $2$."
+			}
+		},
+		{
+			"description": "Erreur prévue : le numérateur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"m": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2$ est le numérateur de la probabilité : l'urne contient $30$ boules, pas $5$."
+			}
+		},
+		{
+			"description": "Erreur prévue : les autres boules",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"m": "6"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de boules qui ne sont **pas** rouges."
+			}
+		},
+		{
+			"description": "Juste : 32",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"m": "4"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : pas divisé par le numérateur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"m": "4"
+			},
+			"answers": ["96"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par $8$ sans diviser par $3$ : les $12$ boules rouges font $3$ parts, pas une seule."
+			}
+		},
+		{
+			"description": "Erreur prévue : le dénominateur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"m": "4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$8$ est le dénominateur de la probabilité : l'urne contient déjà $12$ boules rouges, pas $3$."
+			}
+		},
+		{
+			"description": "Erreur prévue : les autres boules",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"m": "4"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de boules qui ne sont **pas** rouges : ajoute les rouges."
+			}
+		},
+		{
+			"description": "Juste : 4",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5",
+				"d": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : nombre final de rouges",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5",
+				"d": "4"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de boules rouges **à la fin** : il y en a déjà $5$."
+			}
+		},
+		{
+			"description": "Erreur prévue : total resté fixe",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5",
+				"d": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En ajoutant des boules, le **total** augmente aussi : compare le nombre de rouges au nombre de vertes."
+			}
+		},
+		{
+			"description": "Erreur prévue : moitié du total",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5",
+				"d": "4"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié du nombre de boules de départ. À la fin, il faut autant de rouges que de vertes."
+			}
+		}
+	]
+}

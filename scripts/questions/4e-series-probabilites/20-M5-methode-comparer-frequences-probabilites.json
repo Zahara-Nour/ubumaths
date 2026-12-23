@@ -1,0 +1,139 @@
+{
+	"rangement": {
+		"noeud": "fréquences",
+		"point": "4-050"
+	},
+	"title": "Méthode : comparer des fréquences à des probabilités",
+	"description": "Passer des effectifs aux fréquences avant de comparer ; comparer chaque barre à 1/6",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On a lancé un dé ${{n}}$ fois et noté l'**effectif** de chaque face. On veut comparer ces résultats aux probabilités.\n\nOn commence par…\n\n```choix\n- diviser chaque effectif par ${{n}}$\n- diviser chaque effectif par $6$\n- multiplier chaque probabilité par $6$\n- comparer directement les effectifs aux probabilités\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "200|300|400|500"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il faut comparer des nombres de même nature : on transforme les effectifs en fréquences, en les divisant par le nombre de lancers, $\\textcolor{{{color:primary}}}{ {{n}} }$.",
+					"$6$ est le nombre de faces, pas le nombre de lancers. Un effectif comme $35$ ne se compare pas à une probabilité, qui est plus petite que $1$."
+				]
+			},
+			"hint": "Comment calcule-t-on une fréquence ?"
+		},
+		{
+			"statement": "On a lancé un dé à six faces un grand nombre de fois et tracé le diagramme en barres des **fréquences**. On se demande si le dé est équilibré.\n\nOn compare la hauteur de chaque barre à…\n\n```choix\n- $\\dfrac{1}{6}$\n- $\\dfrac{1}{2}$\n- $1$\n- $6$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour un dé équilibré, chaque face a pour probabilité $\\textcolor{{{color:primary}}}{\\dfrac{1}{6}}$ : les barres doivent en être toutes proches.",
+					"$\\dfrac{1}{2}$ conviendrait pour une pièce ; $1$ est la somme de toutes les fréquences ; $6$ est le nombre de faces."
+				]
+			},
+			"hint": "Quelle est la probabilité de chaque face d'un dé équilibré ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "÷ 200",
+			"variationIndex": 0,
+			"variables": {
+				"n": "200"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 6",
+			"variationIndex": 0,
+			"variables": {
+				"n": "200"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : × 6",
+			"variationIndex": 0,
+			"variables": {
+				"n": "200"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : effectifs comparés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "200"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "1/6",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 1/2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 6",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

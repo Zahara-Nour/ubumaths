@@ -1,0 +1,158 @@
+{
+	"rangement": {
+		"noeud": "Expériences aléatoires",
+		"point": "4-049"
+	},
+	"title": "Cours : vrai ou faux sur deux épreuves",
+	"description": "Vrai ou faux : deux pièces, 36 issues avec deux dés, somme 7 et somme 12, on multiplie les nombres d'issues",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On lance deux pièces équilibrées.\n\n« Deux Pile », « deux Face » et « un Pile et un Face » ont la même probabilité.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Il y a quatre issues de même probabilité : PP, PF, FP, FF.",
+					"« Un Pile et un Face » s'obtient de deux façons, PF et FP : sa probabilité est $\\dfrac{1}{2}$, celle des deux autres $\\dfrac{1}{4}$."
+				]
+			},
+			"hint": "Écris les issues dans l'ordre : première pièce, puis deuxième pièce."
+		},
+		{
+			"statement": "On lance un dé rouge et un dé bleu, à six faces.\n\nIl y a $36$ issues.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Pour chacune des $6$ faces du dé rouge, il y a $6$ faces possibles du dé bleu : $6 \\times 6 = 36$."
+				]
+			},
+			"hint": "Combien de cases a le tableau des issues ?"
+		},
+		{
+			"statement": "On lance deux dés équilibrés à six faces.\n\nLa somme $7$ a plus de chances que la somme $12$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La somme $7$ s'obtient avec six couples : $(1 ; 6)$, $(2 ; 5)$, $(3 ; 4)$, $(4 ; 3)$, $(5 ; 2)$, $(6 ; 1)$.",
+					"La somme $12$ s'obtient avec un seul : $(6 ; 6)$."
+				]
+			},
+			"hint": "De combien de façons obtient-on $12$ ?"
+		},
+		{
+			"statement": "On lance une pièce, puis un dé à six faces.\n\nIl y a $2 + 6 = 8$ issues.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. On **multiplie** : $2 \\times 6 = 12$ issues, de P1 à P6 et de F1 à F6."
+				]
+			},
+			"hint": "Écris toutes les issues qui commencent par Pile."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

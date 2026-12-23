@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "fréquences",
+		"point": "4-051"
+	},
+	"title": "Cours : la fluctuation des fréquences",
+	"description": "Carte de cours : les fréquences changent d'une série à l'autre, un écart ne prouve pas un truquage",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On refait plusieurs fois la même série de $50$ lancers d'une pièce. Que deviennent les fréquences de Pile ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Elles **changent** d'une série à l'autre : c'est la **fluctuation**. Par exemple :\n\n| Série | Fréquence de Pile |\n|---|---|\n| 1 | $0{,}46$ |\n| 2 | $0{,}54$ |\n| 3 | $0{,}5$ |\n| 4 | $0{,}42$ |",
+					"Elles tournent autour de la probabilité, ici $0{,}5$, sans lui être égales en général.",
+					"Un petit écart avec la probabilité **ne prouve pas** que la pièce est truquée : le hasard suffit à l'expliquer."
+				]
+			},
+			"hint": "Deux élèves qui font $50$ lancers obtiennent-ils le même nombre de Pile ?"
+		}
+	],
+	"testSpecs": []
+}

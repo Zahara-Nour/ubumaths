@@ -1,0 +1,348 @@
+{
+	"rangement": {
+		"noeud": "fréquences",
+		"point": "4-050"
+	},
+	"title": "Comparer deux diagrammes : observé et calculé",
+	"description": "Comparer le diagramme des fréquences à celui des probabilités : plus grand écart, écart d'une couleur, diagramme le plus ressemblant",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On a fait tourner $40$ fois une roue de quatre couleurs.\n\n```barres\ntitre: Calculé : probabilités\naxes: Couleur ; Probabilité\naxe: 0 à 50, de 5 en 5\nRouge = 40 %\nBleu = 30 %\nVert = 20 %\nJaune = 10 %\n```\n\n```barres\ntitre: Observé : fréquences\naxes: Couleur ; Fréquence\naxe: 0 à 50, de 5 en 5\nRouge = {{if:k==0|25|{{if:k==1|45|{{if:k==2|35|35}}}}}} %\nBleu = {{if:k==0|35|{{if:k==1|15|{{if:k==2|25|25}}}}}} %\nVert = {{if:k==0|25|{{if:k==1|25|{{if:k==2|35|15}}}}}} %\nJaune = {{if:k==0|15|{{if:k==1|15|{{if:k==2|5|25}}}}}} %\n```\n\nPour quelle couleur l'écart entre la fréquence et la probabilité est-il le plus grand ?\n\n```choix\nmelanger: non\n- Rouge\n- Bleu\n- Vert\n- Jaune\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare, couleur par couleur, les hauteurs des deux barres.",
+					"Pour le {{if:k==0|rouge|{{if:k==1|bleu|{{if:k==2|vert|jaune}}}}}}, l'écart est de $\\textcolor{{{color:primary}}}{15~\\%}$ ({{if:k==0|$25~\\%$ observés, $40~\\%$ calculés|{{if:k==1|$15~\\%$ observés, $30~\\%$ calculés|{{if:k==2|$35~\\%$ observés, $20~\\%$ calculés|$25~\\%$ observés, $10~\\%$ calculés}}}}}}). Pour les trois autres couleurs, il est de $5~\\%$.",
+					"La plus haute barre n'est pas forcément celle où l'écart est le plus grand."
+				]
+			},
+			"hint": "Compare les deux barres de la même couleur, une couleur après l'autre."
+		},
+		{
+			"statement": "On a fait tourner $40$ fois une roue de quatre couleurs.\n\n```barres\ntitre: Calculé : probabilités\naxes: Couleur ; Probabilité\naxe: 0 à 50, de 5 en 5\nRouge = 40 %\nBleu = 30 %\nVert = 20 %\nJaune = 10 %\n```\n\n```barres\ntitre: Observé : fréquences\naxes: Couleur ; Fréquence\naxe: 0 à 50, de 5 en 5\nRouge = {{if:t==0|50|{{if:t==1|50|{{if:t==2|50|{{if:t==3|25|{{if:t==4|35|35}}}}}}}}}} %\nBleu = {{if:t==0|20|{{if:t==1|20|{{if:t==2|20|{{if:t==3|35|{{if:t==4|25|45}}}}}}}}}} %\nVert = {{if:t==0|25|{{if:t==1|25|{{if:t==2|25|{{if:t==3|25|{{if:t==4|15|15}}}}}}}}}} %\nJaune = {{if:t==0|5|{{if:t==1|5|{{if:t==2|5|{{if:t==3|15|{{if:t==4|25|5}}}}}}}}}} %\n```\n\nPour le {{if:t==0|rouge|{{if:t==1|bleu|{{if:t==2|vert|{{if:t==3|rouge|{{if:t==4|jaune|bleu}}}}}}}}}}, l'écart entre la fréquence et la probabilité est de $?~\\%$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:t==0|10|{{if:t==1|10|{{if:t==2|5|{{if:t==3|15|{{if:t==4|15|15}}}}}}}}}}",
+					"expectedErrors": [
+						{
+							"label": "Fréquence seule",
+							"answer": "{{if:t==0|50|{{if:t==1|20|{{if:t==2|25|{{if:t==3|25|{{if:t==4|25|45}}}}}}}}}}",
+							"message": "C'est la fréquence observée : compare-la à la probabilité."
+						},
+						{
+							"label": "Probabilité seule",
+							"answer": "{{if:t==0|40|{{if:t==1|30|{{if:t==2|20|{{if:t==3|40|{{if:t==4|10|30}}}}}}}}}}",
+							"message": "C'est la probabilité : compare-la à la fréquence observée."
+						},
+						{
+							"label": "Somme",
+							"answer": "{{if:t==0|90|{{if:t==1|50|{{if:t==2|45|{{if:t==3|65|{{if:t==4|35|75}}}}}}}}}}",
+							"message": "Tu as ajouté les deux pourcentages : l'écart est leur **différence**."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit la hauteur des deux barres du {{if:t==0|rouge|{{if:t==1|bleu|{{if:t==2|vert|{{if:t==3|rouge|{{if:t==4|jaune|bleu}}}}}}}}}} : ${{if:t==0|50|{{if:t==1|20|{{if:t==2|25|{{if:t==3|25|{{if:t==4|25|45}}}}}}}}}}~\\%$ observés et ${{if:t==0|40|{{if:t==1|30|{{if:t==2|20|{{if:t==3|40|{{if:t==4|10|30}}}}}}}}}}~\\%$ calculés.",
+					"L'écart est la différence : ${{if:t==0|50|{{if:t==1|30|{{if:t==2|25|{{if:t==3|40|{{if:t==4|25|45}}}}}}}}}} - {{if:t==0|40|{{if:t==1|20|{{if:t==2|20|{{if:t==3|25|{{if:t==4|10|30}}}}}}}}}} = \\textcolor{{{color:primary}}}{ {{if:t==0|10|{{if:t==1|10|{{if:t==2|5|{{if:t==3|15|{{if:t==4|15|15}}}}}}}}}} }$, soit ${{if:t==0|10|{{if:t==1|10|{{if:t==2|5|{{if:t==3|15|{{if:t==4|15|15}}}}}}}}}}~\\%$."
+				]
+			},
+			"hint": "Lis la hauteur de la barre de cette couleur sur chaque diagramme."
+		},
+		{
+			"statement": "On fait tourner de nombreuses fois une roue de quatre couleurs. Voici les probabilités.\n\n```barres\ntitre: Calculé : probabilités\naxes: Couleur ; Probabilité\naxe: 0 à 50, de 5 en 5\nRouge = 40 %\nBleu = 30 %\nVert = 20 %\nJaune = 10 %\n```\n\nQuel diagramme des fréquences ressemble le plus à celui des probabilités ?\n\n````choix\n- ```barres\n  titre: Fréquences\n  axes: Couleur ; Fréquence\n  axe: 0 à 50, de 5 en 5\n  Rouge = 45 %\n  Bleu = 25 %\n  Vert = 20 %\n  Jaune = 10 %\n  ```\n- ```barres\n  titre: Fréquences\n  axes: Couleur ; Fréquence\n  axe: 0 à 50, de 5 en 5\n  Rouge = 25 %\n  Bleu = 25 %\n  Vert = 25 %\n  Jaune = 25 %\n  ```\n- ```barres\n  titre: Fréquences\n  axes: Couleur ; Fréquence\n  axe: 0 à 50, de 5 en 5\n  Rouge = 10 %\n  Bleu = 20 %\n  Vert = 30 %\n  Jaune = 40 %\n  ```\n````",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans les probabilités, les barres descendent du rouge ($40~\\%$) au jaune ($10~\\%$).",
+					"Le diagramme où le rouge a $45~\\%$, le bleu $25~\\%$, le vert $20~\\%$ et le jaune $10~\\%$ en est le plus proche : l'écart ne dépasse pas $5~\\%$.",
+					"Quatre barres égales iraient avec une roue à secteurs égaux ; dans l'autre diagramme, l'ordre des couleurs est renversé."
+				]
+			},
+			"hint": "Repère d'abord la couleur la plus probable et la moins probable."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Rouge",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Bleu",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Vert",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Jaune",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bleu",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Rouge",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Vert",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Jaune",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Vert",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Rouge",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Bleu",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Jaune",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Jaune",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Rouge",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Bleu",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Vert",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Juste : 15",
+			"variationIndex": 1,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : fréquence seule",
+			"variationIndex": 1,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la fréquence observée : compare-la à la probabilité."
+			}
+		},
+		{
+			"description": "Erreur prévue : probabilité seule",
+			"variationIndex": 1,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité : compare-la à la fréquence observée."
+			}
+		},
+		{
+			"description": "Erreur prévue : somme",
+			"variationIndex": 1,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les deux pourcentages : l'écart est leur **différence**."
+			}
+		},
+		{
+			"description": "proche des probabilités",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : quatre barres égales",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre renversé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
