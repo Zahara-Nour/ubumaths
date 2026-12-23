@@ -20,7 +20,7 @@ verifie: 2026-12-08
 | **Représentant légal**                        | [À COMPLÉTER]                                                                      |
 | **Délégué à la protection des données (DPO)** | [À COMPLÉTER — facultatif sauf si désignation obligatoire ; sinon « Non désigné »] |
 | **Date de dernière mise à jour**              | 21 décembre 2026                                                                   |
-| **Version**                                   | 1.5                                                                                |
+| **Version**                                   | 1.7                                                                                |
 
 _Vérifié le 2026-12-08._
 

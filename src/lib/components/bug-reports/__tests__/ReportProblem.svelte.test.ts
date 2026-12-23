@@ -229,8 +229,9 @@ describe('l’image de la page', () => {
 		await choice('Autre').click();
 		await vi.waitFor(() => expect(uploads()).toHaveLength(1));
 		expect(fetchMock.mock.calls[0][0]).toBe('/api/bug-reports');
-		const file = (uploads()[0][1]?.body as FormData).get('image') as File;
-		expect(file.type).toBe('image/jpeg');
+		const body = uploads()[0][1]?.body;
+		const file = body instanceof FormData ? body.get('image') : null;
+		expect(file instanceof File && file.type).toBe('image/jpeg');
 	});
 
 	it('retirée : ni aperçu, ni annonce, ni envoi', async () => {
@@ -266,5 +267,35 @@ describe('l’image de la page', () => {
 		await openWith(Promise.resolve(jpeg), '/(protected)/messages/[id]');
 		expect(capturePage).not.toHaveBeenCalled();
 		expect(screen.getByRole('checkbox').elements()).toHaveLength(0);
+	});
+
+	it('le bouton transmet sa page : messagerie sans image, exercice avec', async () => {
+		vi.mocked(capturePage).mockResolvedValue(null);
+		const startRoute = pageState.route.id;
+		try {
+			pageState.route.id = '/(protected)/messages/[id]';
+			await render(ReportProblemButton, { place: 'header' });
+			await button().click();
+			expect(problemReport.open).toBe(true);
+			expect(capturePage).not.toHaveBeenCalled();
+
+			pageState.route.id = '/(public)/automaths/test';
+			await button().click();
+			expect(capturePage).toHaveBeenCalledOnce();
+		} finally {
+			pageState.route.id = startRoute;
+		}
+	});
+
+	it('fermée ou remplacée, l’image précédente est libérée', async () => {
+		const revoke = vi.spyOn(URL, 'revokeObjectURL');
+		await openWith(Promise.resolve(jpeg));
+		const preview = screen.getByRole('img', { name: /Ce qui sera envoyé/ });
+		await expect.element(preview).toBeVisible();
+		const url = (preview.element() as HTMLImageElement).src;
+		vi.mocked(capturePage).mockResolvedValue(null);
+		openProblemReport('/(public)/automaths');
+		await vi.waitFor(() => expect(revoke).toHaveBeenCalledWith(url));
+		revoke.mockRestore();
 	});
 });
