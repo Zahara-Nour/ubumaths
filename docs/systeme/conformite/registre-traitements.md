@@ -475,7 +475,7 @@ _Vérifié le 2026-12-08._
 
 | Date             | Version | Modification                                                                                                                                           |
 | ---------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 23 décembre 2026 | 1.8     | T7 : réponse validée, attendu et verdict d'une correction ; modèle d'un contrôle ou d'un jeu joint à la lecture par l'admin, jamais écrit.             |
+| 23 décembre 2026 | 1.8     | T7 : réponse validée, attendu et verdict d'une correction ; modèle d'un contrôle ou d'un jeu joint quand l'admin lit, pas écrit avant la correction.   |
 | 23 décembre 2026 | 1.7     | T7 : image de la page jointe à un signalement, retirable ; politique de confidentialité v1.8, § 3.4.                                                   |
 | 23 décembre 2026 | 1.6     | T7 : question affichée et réponse en cours jointes à un signalement (« Un souci ? »).                                                                  |
 | 21 décembre 2026 | 1.5     | T10 : accord des parents ; T11 : invitations de cours particulier (T50).                                                                               |

@@ -4,8 +4,9 @@
  *
  * En contrôle, en Grand Prix et contre le Czar, le serveur cache à l'élève le modèle, la graine, ou
  * les deux. Le signalement ne porte alors qu'un repère (`source` : la partie et le rang de la
- * question). Le modèle est retrouvé ICI, pour l'admin seul, et n'est jamais écrit dans le
- * signalement, que son auteur peut relire.
+ * question). Le modèle est retrouvé ICI, pour l'admin seul, et n'est pas écrit dans le signalement,
+ * que son auteur peut relire. (Une fois la question corrigée, le serveur donne lui-même le modèle à
+ * l'élève, jamais la graine : il peut alors figurer dans le signalement.)
  *
  * ⚠️ À n'appeler qu'après `requireAdmin` : ces tables ne sont lisibles que par le service.
  * ⚠️ Le repère vient du navigateur : il ne vaut que si l'auteur était dans cette partie.
@@ -47,12 +48,22 @@ export type Replay =
 	| {
 			ok: true;
 			instance: QuestionInstance;
-			/** Réponse de l'élève, au format des cartes ; absente s'il n'avait rien répondu */
+			/** Réponse de l'élève, au format des cartes ; absente s'il n'y en a pas de rejouable */
 			values: string[] | null;
+			/** Il avait répondu, mais sa réponse ne se rejoue pas à l'identique (trop longue…) */
+			unreplayable: boolean;
 			/** Le tirage affiché peut différer de celui de l'élève */
 			warning: string | null;
 	  }
 	| { ok: false; message: string };
+
+// Constantes
+/**
+ * Questions cachées cherchées au plus pour une liste, les plus récentes d'abord : la liste n'a pas
+ * de borne, et un compte peut insérer des signalements sans passer par la route.
+ */
+const MAX_LOOKUPS = 50;
+const LOOKUPS_AT_ONCE = 10;
 
 // Functions
 function contextOf(report: ReportLike): Record<string, unknown> {
@@ -117,7 +128,12 @@ async function readStored(
 }
 
 function withStored(work: WorkInProgress, stored: StoredQuestion | null): WorkInProgress {
-	if (!stored) return work;
+	if (!stored) {
+		// Repère sans suite (partie purgée, ou inventé) : une graine envoyée avec lui est forcément
+		// fabriquée. Sans graine, l'écran de l'admin dit que le modèle n'est pas vérifié.
+		const { seed: _seed, ...rest } = work;
+		return rest;
+	}
 	const variation = stored.instance?.selectedVariationIndex;
 	const title = stored.instance?.title;
 	return {
@@ -129,39 +145,51 @@ function withStored(work: WorkInProgress, stored: StoredQuestion | null): WorkIn
 	};
 }
 
+function keyOf(source: QuestionSource, userId: string): string {
+	return [source.kind, source.id, source.position, userId].join(' ');
+}
+
 /**
  * Relit la question de chaque signalement (mal formée : retirée) et y joint le modèle caché. Une
- * même question n'est lue qu'une fois. `service` : pour les tests.
+ * même question n'est lue qu'une fois ; au-delà de `MAX_LOOKUPS`, « Rejouer » la retrouve encore.
+ * `service` : pour les tests.
  */
 export async function attachReportWork(reports: ReportLike[], service?: Db): Promise<void> {
-	const reads = new Map<string, Promise<StoredQuestion | null>>();
-	const stored = (source: QuestionSource, userId: string) => {
-		const key = [source.kind, source.id, source.position, userId].join(' ');
-		const known = reads.get(key);
-		if (known) return known;
-		const read = (async () => readStored(service ?? createServiceRoleClient(), source, userId))();
-		const safe = read.catch((err: unknown) => {
-			logger.error('Modèle caché introuvable :', err);
-			return null;
-		});
-		reads.set(key, safe);
-		return safe;
-	};
+	const wanted = new Map<string, { source: QuestionSource; userId: string }>();
+	const works = reports.map((report) => {
+		const work = workListSchema.safeParse(contextOf(report).work).data;
+		for (const { source } of work ?? []) {
+			if (source && wanted.size < MAX_LOOKUPS) {
+				wanted.set(keyOf(source, report.user_id), { source, userId: report.user_id });
+			}
+		}
+		return work;
+	});
 
-	await Promise.all(
-		reports.map(async (report) => {
-			const { work: raw, ...context } = contextOf(report);
-			const work = workListSchema.safeParse(raw).data;
-			const joined =
-				work &&
-				(await Promise.all(
-					work.map(async (item) =>
-						item.source ? withStored(item, await stored(item.source, report.user_id)) : item
-					)
-				));
-			report.session_context = { ...context, ...(joined && { work: joined }) } as unknown as Json;
-		})
-	);
+	const found = new Map<string, StoredQuestion | null>();
+	const lookups = [...wanted];
+	for (let start = 0; start < lookups.length; start += LOOKUPS_AT_ONCE) {
+		await Promise.all(
+			lookups.slice(start, start + LOOKUPS_AT_ONCE).map(async ([key, { source, userId }]) => {
+				try {
+					const db = service ?? createServiceRoleClient();
+					found.set(key, await readStored(db, source, userId));
+				} catch (err) {
+					logger.error('Modèle caché introuvable :', err);
+				}
+			})
+		);
+	}
+
+	for (const [index, report] of reports.entries()) {
+		const { work: raw, ...context } = contextOf(report);
+		// Aucune question : le contexte reste tel quel (`null` compris)
+		if (raw === undefined) continue;
+		const work = works[index]?.map((item) =>
+			item.source ? withStored(item, found.get(keyOf(item.source, report.user_id)) ?? null) : item
+		);
+		report.session_context = { ...context, ...(work && { work }) } as unknown as Json;
+	}
 }
 
 /** Même tirage, refait depuis le modèle ; `null` si le modèle ou la génération manque */
@@ -199,6 +227,13 @@ export async function replayReportWork(
 		? await readStored(service ?? createServiceRoleClient(), source, report.user_id)
 		: null;
 
+	if (source && !stored) {
+		return {
+			ok: false,
+			message:
+				'Cette question n’est plus gardée : la partie a été effacée, ou l’élève n’y était pas.'
+		};
+	}
 	let instance = stored?.instance ?? null;
 	let warning: string | null = null;
 	if (!instance) {
@@ -207,9 +242,7 @@ export async function replayReportWork(
 		if (!templateId || seed === undefined) {
 			return {
 				ok: false,
-				message: source
-					? 'La partie a été effacée : cette question ne peut plus être retrouvée.'
-					: 'Le signalement ne donne pas le tirage de cette question.'
+				message: 'Le signalement ne donne pas le tirage de cette question.'
 			};
 		}
 		const redone = await regenerate(adminClient, { templateId, seed, asChoice: work.asChoice });
@@ -222,11 +255,12 @@ export async function replayReportWork(
 		}
 	}
 
-	let values = work.values ?? work.answer ?? null;
-	// Modèle caché, question en cours : les choix cochés sont des positions affichées
-	if (values && source && !work.correction) {
+	// Jamais `answer`, écrite pour être lue (texte d'un choix, code sans emballage)
+	let values = work.values ?? null;
+	// Modèle caché, question pas encore jugée : les choix cochés sont des positions affichées
+	if (values && source && !work.correction?.verdict) {
 		const converted = toOriginalChoiceValues(instance, values);
 		values = 'error' in converted ? null : converted.values;
 	}
-	return { ok: true, instance, values, warning };
+	return { ok: true, instance, values, unreplayable: !values && !!work.answer, warning };
 }

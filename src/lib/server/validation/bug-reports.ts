@@ -70,11 +70,14 @@ const storableText = (max: number) =>
 		.max(max)
 		.transform((s) => s.replaceAll('\0', '').replace(/\p{Surrogate}/gu, ''));
 
+/** Cases d'une question au plus : large, un grand tableau en a des dizaines */
+const MAX_WORK_CASES = 200;
+
 const workVerdictSchema = z.enum(['correct', 'half', 'incorrect']);
 
 const workCasesSchema = z
 	.array(storableText(MAX_WORK_ANSWER_CHARS))
-	.max(50)
+	.max(MAX_WORK_CASES)
 	.refine((parts) => parts.join('').length <= MAX_WORK_ANSWER_CHARS);
 
 const workCorrectionSchema = z.object({
@@ -82,7 +85,7 @@ const workCorrectionSchema = z.object({
 	verdict: workVerdictSchema.optional().catch(undefined),
 	cases: z
 		.array(z.union([workVerdictSchema, z.literal('ungraded')]))
-		.max(50)
+		.max(MAX_WORK_CASES)
 		.optional()
 		.catch(undefined)
 });
@@ -123,7 +126,7 @@ export const workListSchema = z
 		return kept.length > 0 ? kept : undefined;
 	});
 
-const sessionContextSchema = z.object({
+export const sessionContextSchema = z.object({
 	capturedAt: z.string().optional(),
 	// Pas de `recentErrors` ni de `slowRequests` : lus dans le journal par
 	// l'admin à la lecture du signalement, jamais fournis par le client.

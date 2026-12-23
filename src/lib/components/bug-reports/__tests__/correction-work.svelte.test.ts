@@ -96,6 +96,7 @@ describe('carte de correction de l’élève', () => {
 				seed: 7,
 				variation: 1,
 				answer: ['15'],
+				values: ['15'],
 				correction: { expected: ['14'], verdict: 'incorrect', cases: ['incorrect'] }
 			}
 		]);

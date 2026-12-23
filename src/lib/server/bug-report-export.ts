@@ -12,7 +12,7 @@ import type {
 	WorkInProgress
 } from '#lib/types/bug-reports.ts';
 import { WORK_VERDICT_LABELS, workCases, type WorkCase } from '#lib/utils/bug-report-work.ts';
-import { workListSchema } from '#lib/server/validation/bug-reports.ts';
+import { sessionContextSchema } from '#lib/server/validation/bug-reports.ts';
 import {
 	BUG_REPORT_CATEGORY_LABELS,
 	BUG_REPORT_SEVERITY_LABELS,
@@ -261,13 +261,23 @@ function workLines(work: WorkInProgress): string[] {
  * Generate Claude Code export markdown
  */
 export function generateClaudeCodeExport(report: BugReportWithAuthor): ClaudeCodeExport {
-	const context = (report.session_context as unknown as BugReportSessionContext) || {};
+	// Relu par le schéma : un signalement peut être inséré sans passer par la route. Les erreurs et
+	// requêtes lentes, elles, viennent du journal (`attachReportErrors`)
+	const raw = (report.session_context as unknown as BugReportSessionContext) || {};
+	const context: Partial<BugReportSessionContext> = {
+		...sessionContextSchema.safeParse(raw).data,
+		recentErrors: raw.recentErrors,
+		slowRequests: raw.slowRequests
+	};
 	const generatedAt = new Date().toISOString();
 
 	// Extract all potential file paths
 	const errorFilePaths = context.recentErrors ? extractAllFilePaths(context.recentErrors) : [];
 	const urlFilePaths = report.page_url ? inferFilesFromUrl(report.page_url) : [];
-	const allFilePaths = [...new Set([...errorFilePaths, ...urlFilePaths])];
+	// Repris dans une ligne de commande : rien d'autre qu'un chemin
+	const allFilePaths = [...new Set([...errorFilePaths, ...urlFilePaths])].filter((path) =>
+		/^[\w()[\]/+.:@-]+$/.test(path)
+	);
 
 	// Build markdown
 	const sections: string[] = [];
@@ -315,19 +325,20 @@ export function generateClaudeCodeExport(report: BugReportWithAuthor): ClaudeCod
 
 	// Page info
 	sections.push('### Page concernée');
-	sections.push(`- **URL**: ${report.page_url || 'Non capturée'}`);
+	sections.push(`- **URL**: ${report.page_url ? oneLine(report.page_url) : 'Non capturée'}`);
 	if (context.pageStatus) sections.push(`- **Page d'erreur affichée**: ${context.pageStatus}`);
 	sections.push(
 		`- **Version du site**: ${context.appVersion ? oneLine(String(context.appVersion)) : 'Non capturée'}`
 	);
-	sections.push(`- **Viewport**: ${report.viewport_size || 'Non capturé'}`);
+	sections.push(
+		`- **Viewport**: ${report.viewport_size ? oneLine(report.viewport_size) : 'Non capturé'}`
+	);
 	sections.push(`- **Navigateur**: ${oneLine(parseBrowserInfo(report.user_agent || ''))}`);
 	sections.push(`- **OS**: ${parseOsInfo(report.user_agent || '')}`);
 	sections.push('');
 
 	// Question ou exercice en cours
-	// Relu par le schéma : un signalement peut être inséré sans passer par la route
-	const work = workListSchema.safeParse(context.work).data;
+	const { work } = context;
 	if (work) {
 		sections.push('### Travail en cours');
 		sections.push(...work.flatMap(workLines));

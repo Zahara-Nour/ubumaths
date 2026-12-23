@@ -181,7 +181,7 @@ export interface WorkInProgress {
 	variation?: number;
 	/** Une entrée par case ; absente si rien n'est commencé */
 	answer?: string[];
-	/** Réponse brute, pour rejouer ; absente si `answer` la donne déjà */
+	/** Réponse brute, pour rejouer ; absente si trop longue : `answer`, écrite pour être lue, ne se rejoue pas */
 	values?: string[];
 	/** Question répondue en QCM (réglage de la série), que la graine seule ne redonne pas */
 	asChoice?: true;

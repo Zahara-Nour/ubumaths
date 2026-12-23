@@ -125,6 +125,28 @@ describe('attachReportWork', () => {
 		expect(service.asked.filter((table) => table === 'czar_questions')).toHaveLength(1);
 	});
 
+	it('repère sans suite : la graine envoyée avec lui est écartée', async () => {
+		const r = report([hidden('czar', { id: MODELE, seed: 7 })], AUTRE);
+		await attachReportWork([r], fakeService(TABLES).client);
+		expect(workOf(r)?.[0]).toMatchObject({ id: MODELE });
+		expect(workOf(r)?.[0]).not.toHaveProperty('seed');
+	});
+
+	it('liste démesurée : lectures bornées', async () => {
+		const service = fakeService(TABLES);
+		const reports = Array.from({ length: 300 }, (_, position) =>
+			report([hidden('czar', { source: { kind: 'czar', id: PARTIE, position } })])
+		);
+		await attachReportWork(reports, service.client);
+		expect(service.asked.length).toBeLessThanOrEqual(100);
+	});
+
+	it('signalement sans contexte : inchangé', async () => {
+		const r = { user_id: ELEVE, session_context: null };
+		await attachReportWork([r], fakeService(TABLES).client);
+		expect(r.session_context).toBeNull();
+	});
+
 	it('question ordinaire : aucune lecture', async () => {
 		const service = fakeService(TABLES);
 		const r = report([{ kind: 'question', id: MODELE, seed: 5 }]);
@@ -162,9 +184,15 @@ describe('replayReportWork', () => {
 	});
 
 	it('jeu corrigé : le serveur a déjà remis les choix dans l’ordre', async () => {
-		const corrected = { ...work, correction: { verdict: 'incorrect' as const } };
+		const corrected: WorkInProgress = { ...work, correction: { verdict: 'incorrect' as const } };
 		const replay = await replayReportWork(service(), REPORT, corrected, service());
 		expect(replay).toMatchObject({ ok: true, values: ['0'] });
+	});
+
+	it('réponse sans sa forme brute : annoncée, jamais rejouée de travers', async () => {
+		const { values: _values, ...readable } = work;
+		const replay = await replayReportWork(service(), REPORT, readable, service());
+		expect(replay).toMatchObject({ ok: true, values: null, unreplayable: true });
 	});
 
 	it('auteur absent de la partie : refus', async () => {

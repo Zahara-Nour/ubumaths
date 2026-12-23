@@ -76,7 +76,8 @@ test('contrôle blanc : le lien d’une correction, puis l’admin la rejoue', a
 
 	for (const typed of ['12', '13']) {
 		const question = page.getByTestId('interactive-question').last();
-		// La carte précédente glisse encore : attendre la nouvelle, vide
+		// La carte précédente glisse encore : attendre la nouvelle, case vide (le champ porte
+		// toute la formule, énoncé compris)
 		await expect(page.getByTestId('interactive-question')).toHaveCount(1);
 		await expect
 			.poll(() =>
@@ -85,7 +86,7 @@ test('contrôle blanc : le lien d’une correction, puis l’admin la rejoue', a
 					.first()
 					.evaluate((el) => (el as HTMLElement & { value: string }).value)
 			)
-			.toBe('');
+			.toMatch(/\\placeholder\[0\]\{\}/);
 		await expect(async () => {
 			await question.locator('math-field').first().click();
 			await page.keyboard.type(typed, { delay: 80 });
@@ -98,7 +99,7 @@ test('contrôle blanc : le lien d’une correction, puis l’admin la rejoue', a
 							.evaluate((el) => (el as HTMLElement & { value: string }).value),
 					{ timeout: 2_000 }
 				)
-				.toContain(typed);
+				.toMatch(new RegExp(`\\{\\d*${typed}\\}`));
 		}).toPass({ timeout: 30_000 });
 		await question.getByRole('button', { name: 'Valider' }).click();
 		await page.waitForTimeout(1_200);
@@ -180,6 +181,7 @@ test('contrôle : le modèle caché, pour l’admin seulement', async ({ browser
 								kind: 'question',
 								statement: 'Énoncé vu',
 								answer: ['13'],
+								values: ['13'],
 								source: { kind: 'assessment', id, position: 0 }
 							}
 						]

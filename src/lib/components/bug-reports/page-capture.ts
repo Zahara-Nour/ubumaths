@@ -74,7 +74,7 @@ export function flattenFlipCards(copy: ParentNode): void {
 }
 
 /** Barres de défilement : dessinées en gros traits gris par-dessus les formules, jamais à l'écran */
-function hideScrollbars(copy: HTMLElement): void {
+function hideScrollbars(copy: ParentNode): void {
 	const style = document.createElement('style');
 	style.textContent =
 		'*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important}';

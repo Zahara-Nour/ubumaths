@@ -56,8 +56,10 @@
 			{#if drawOf(item)}
 				<p class="text-xs text-muted-foreground">{drawOf(item)}</p>
 			{/if}
-			{#if !item.id}
-				<p class="text-xs text-muted-foreground">Modèle introuvable : seul l’énoncé est connu.</p>
+			{#if item.source && item.seed === undefined}
+				<p class="text-xs text-muted-foreground">
+					{item.id ? 'Modèle non vérifié' : 'Modèle introuvable'} : la partie n’a pas été retrouvée ici.
+				</p>
 			{/if}
 			{#if item.statement}
 				<p class="text-xs break-words whitespace-pre-wrap">{item.statement}</p>
@@ -74,6 +76,7 @@
 			{/if}
 
 			{#if cases.length > 0}
+				<p class="text-xs text-muted-foreground">Tel qu’envoyé par le navigateur de l’élève :</p>
 				<ul class="space-y-1">
 					{#each cases as line, i (i)}
 						<li class="break-words">

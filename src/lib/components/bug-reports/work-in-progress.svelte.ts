@@ -180,10 +180,7 @@ export function questionWork(
 ): WorkInProgress {
 	const answer = values && readableCases(instance, values);
 	// Coupée, une réponse brute ne se rejouerait pas : tout ou rien
-	const replayable =
-		values &&
-		values.join('').length <= MAX_WORK_ANSWER_CHARS &&
-		values.some((value, index) => value !== answer?.[index]);
+	const replayable = values && values.join('').length <= MAX_WORK_ANSWER_CHARS;
 	return {
 		kind: 'question',
 		// Contrôle, Grand Prix, Czar : le serveur cache le modèle, l'énoncé dit la question

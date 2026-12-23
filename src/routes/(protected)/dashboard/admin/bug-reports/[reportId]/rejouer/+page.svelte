@@ -4,6 +4,7 @@
 -->
 
 <script lang="ts">
+	import { browser } from '$app/env';
 	import type { PageData } from './$types';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
 	import ReportedWork from '#lib/components/bug-reports/ReportedWork.svelte';
@@ -55,11 +56,16 @@
 
 		<section class="space-y-2">
 			<h2 class="text-xl font-bold">Sa réponse, corrigée aujourd’hui</h2>
-			{#if answerResult}
+			<!-- Dans le navigateur seulement : une réponse coûteuse à corriger ne bloque pas le serveur -->
+			{#if answerResult && browser}
 				{#key answerResult}
 					<CorrectionCard {answerResult} />
 				{/key}
-			{:else}
+			{:else if data.replay.unreplayable}
+				<p class="text-muted-foreground">
+					Sa réponse ne peut pas être rejouée à l’identique : la lire ci-dessus.
+				</p>
+			{:else if !answerResult}
 				<p class="text-muted-foreground">L’élève n’avait pas répondu.</p>
 			{/if}
 		</section>

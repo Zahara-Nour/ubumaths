@@ -406,7 +406,7 @@ _Vérifié le 2026-12-08._
   ou par `ownAnswer` (question ratée d'un jeu). `values` est la réponse brute, pour rejouer.
 - **Modèle caché** (`bug-report-work.ts`) : contrôle, Grand Prix et Czar ne joignent qu'un repère
   (`source` : partie et rang). ⚠️ L'auteur relit son signalement : le modèle retrouvé ne s'y écrit
-  **jamais**, `attachReportWork` le joint à la lecture, après `requireAdmin`, et seulement si l'auteur
+  **pas** (corrigée, la question a déjà donné son modèle à l'élève, jamais sa graine), `attachReportWork` le joint à la lecture, après `requireAdmin`, et seulement si l'auteur
   était dans la partie. `/dashboard/admin/bug-reports/[reportId]/rejouer` : question gardée telle
   quelle si elle existe, sinon tirage refait (modèle modifié depuis : la page le dit).
 - **Cartes à deux faces sur l'image** : l'image ignore `backface-visibility` et dessinait le verso, donc

@@ -310,8 +310,9 @@
 	let cardElement = $state<HTMLElement>();
 	function reportedWork() {
 		if (!own) return questionWork(instance);
-		const value = answerResult.userAnswer?.value;
-		return questionWork(instance, Array.isArray(value) ? value.map(String) : undefined, {
+		// Sans case (carte de cours), la « réponse » est une auto-évaluation : rien à joindre
+		const value = instance.blanks?.length ? answerResult.userAnswer?.value : undefined;
+		return questionWork(instance, value === undefined ? undefined : [value].flat().map(String), {
 			source: reportSource,
 			correction: { detail: verdict ?? detailedVerdict }
 		});
