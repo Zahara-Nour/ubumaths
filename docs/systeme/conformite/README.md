@@ -240,6 +240,11 @@ l'export ne plante pas mais renvoie ces catégories **systématiquement vides**.
 > (`worn_avatar`) et la photo Google gardée (`google_avatar_url`). Une lecture en échec rend 500.
 > `format_version` inchangé (`1.4`).
 >
+> ➕ **2026-12-23.** `signalements` exporte les signalements « Un souci ? » de l'élève
+> (`bug_reports` : phrase, page, réponse en cours, réponse de l'admin, lien d'un jour vers l'image ;
+> écart T58), sans l'identité de l'admin ni le journal d'erreurs. Une lecture en échec rend 500.
+> `format_version` inchangé (`1.4`).
+>
 > ➕ **2026-12-19.** `gaming.comptes_du_jour` exporte les Comptes du jour réussis des Comptes de
 > Mère Ubu (`comptes_daily_wins` : date, moment). Une lecture en échec rend 500.
 > `format_version` inchangé (`1.4`).

@@ -2,6 +2,13 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import { assertLocalServerEnv, login, sql, TEACHER } from './helpers/carnet';
+import { openSeriesLaunch } from './helpers/lancer-serie';
+import {
+	checkReportAsAdmin,
+	removeReports,
+	reportFromHeader,
+	resetReportLimit
+} from './helpers/signalement';
 import { acquireLock, LOCK_WAIT_MAX_MS, releaseLock } from './helpers/verrou';
 import { playedSounds, spyOnSounds } from './helpers/sons-czar';
 
@@ -33,6 +40,9 @@ const TEMPLATE_ID = '6a9d0000-0000-4000-8000-0000000072e7';
 const SERIES_TITLE = 'Czar verifs';
 const STUDENTS = ['eleve26@local.test', 'eleve27@local.test'];
 const STUDENT_PASSWORD = 'local-eleve';
+const NOTE_ASKED = 'Vérification automatique : souci en bataille, à effacer.';
+const NOTE_CORRECTED =
+	'Vérification automatique : souci sur une correction de bataille, à effacer.';
 const LOCK = 'eleves-26-27';
 const PHONE = { width: 390, height: 844 };
 const BOARD = { width: 1440, height: 900 };
@@ -137,11 +147,7 @@ async function teacherBoard(browser: Browser): Promise<Page> {
 
 /** Fenêtre de lancement depuis « Mes séries » : classe du décor, courte, 5 min */
 async function launchFromSeries(prof: Page): Promise<{ battleId: string; code: string }> {
-	await prof.goto('/dashboard/teacher/series');
-	// Clic avant l'hydratation = fenêtre jamais ouverte
-	await prof.waitForLoadState('networkidle');
-	await prof.getByPlaceholder(/Rechercher/).fill(SERIES_TITLE);
-	await prof.getByRole('button', { name: 'Lancer' }).first().click();
+	await openSeriesLaunch(prof, SERIES_TITLE);
 	await prof.getByRole('button', { name: /Bataille contre le Czar/ }).click();
 	await prof.getByRole('combobox', { name: 'Classe qui affronte le Czar' }).click();
 	await prof.getByRole('option', { name: /Czar verifs/ }).click();
@@ -484,6 +490,95 @@ test('depuis le panier : la bataille part sans série enregistrée, nommée « M
 		const rows = await sql('select 1 from czar_battles where id = $1', [battleId]);
 		expect(rows).toHaveLength(0);
 	} finally {
+		await cleanDecor();
+		releaseLock(LOCK);
+	}
+});
+
+/** Réponse tapée, pas validée : MathLive perd parfois la première frappe */
+async function typeWrongAnswer(page: Page): Promise<void> {
+	const validate = page.getByRole('button', { name: 'Valider' });
+	const field = page.locator('math-field').first();
+	for (let attempt = 1; attempt <= 3 && !(await validate.isEnabled()); attempt++) {
+		await field.focus();
+		await expect
+			.poll(() => page.evaluate(() => document.activeElement?.tagName.toLowerCase()))
+			.toBe('math-field');
+		await page.keyboard.type('987654', { delay: 80 });
+	}
+	await expect(validate).toBeEnabled();
+	const close = page.locator('.math-keyboard-close');
+	if ((await close.count()) > 0) await close.click();
+}
+
+// Écart E124
+test('« Un souci ? » en jeu : question et réponse jointes, modèle retrouvé pour l’admin seul', async ({
+	browser
+}) => {
+	test.setTimeout(LOCK_WAIT_MAX_MS + 180_000);
+	assertLocalServerEnv();
+	await acquireLock(LOCK);
+	try {
+		await prepareDecor();
+		await removeReports([NOTE_ASKED, NOTE_CORRECTED]);
+		await resetReportLimit(STUDENTS[0]);
+		const prof = await teacherBoard(browser);
+		const { battleId: gameId, code } = await launchFromSeries(prof);
+		const a = await phone(browser, STUDENTS[0]);
+		await joinByQr(a, code);
+		await expect(prof.getByText('1 Galopin prêt')).toBeVisible();
+		await prof.getByRole('button', { name: 'Lancer la bataille' }).click();
+		await expect(a.getByRole('button', { name: 'Valider' })).toBeVisible({ timeout: 15_000 });
+		const [stored] = await sql<{ seed: number }>(
+			'select seed from czar_questions where battle_id = $1 and position = 0',
+			[gameId]
+		);
+
+		// 1. Question en cours, réponse tapée : ni modèle, ni graine, ni bonne réponse
+		await typeWrongAnswer(a);
+		const asked = await reportFromHeader(a, {
+			note: NOTE_ASKED,
+			shots: SHOTS,
+			name: 'souci-question'
+		});
+		expect(asked.source).toEqual({ kind: 'czar', id: gameId, position: 0 });
+		expect(asked.statement).toBeTruthy();
+		expect(asked.answer?.join('')).toContain('987654');
+		expect(asked).not.toHaveProperty('id');
+		expect(asked).not.toHaveProperty('seed');
+		expect(asked).not.toHaveProperty('correction');
+
+		// 2. La partie continue où elle en était ; sous la correction, l'attendu et le verdict
+		await a.getByRole('button', { name: 'Valider' }).click();
+		await expect(a.getByRole('heading', { name: 'Pas tout à fait…' })).toBeVisible();
+		await a.waitForTimeout(700);
+		const corrected = await reportFromHeader(a, {
+			note: NOTE_CORRECTED,
+			shots: SHOTS,
+			name: 'souci-correction'
+		});
+		expect(corrected.source).toEqual({ kind: 'czar', id: gameId, position: 0 });
+		expect(corrected).not.toHaveProperty('seed');
+		expect(corrected.correction).toMatchObject({ verdict: 'incorrect' });
+		await a.getByRole('button', { name: 'Reprendre' }).click({ timeout: 10_000 });
+		await expect(a.getByRole('button', { name: 'Valider' })).toBeVisible();
+
+		// 3. L'admin : le tirage retrouvé, puis la question rejouée
+		const found = ['Czar, question 1', `graine ${stored.seed}`, '987654'];
+		await checkReportAsAdmin(browser, {
+			note: NOTE_ASKED,
+			shots: SHOTS,
+			name: 'souci-question',
+			seen: [...found, 'Réponse en cours, pas encore corrigée']
+		});
+		await checkReportAsAdmin(browser, {
+			note: NOTE_CORRECTED,
+			shots: SHOTS,
+			name: 'souci-correction',
+			seen: [...found, 'attendu']
+		});
+	} finally {
+		await removeReports([NOTE_ASKED, NOTE_CORRECTED]).catch(() => {});
 		await cleanDecor();
 		releaseLock(LOCK);
 	}
