@@ -8,14 +8,12 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, avant la PR._
+_Mis à jour le 2026-12-23, PR ouverte._
 
-- **État** : T58, T59, T60 corrigés, relus par les deux revues, 151 tests unitaires verts. E124 : Czar
-  vu à l'écran et vert une fois ; **Grand Prix jamais vert**, pas encore vu
-- **Prochaine action** : rejouer les deux tests « Un souci ? » **l'un après l'autre**, regarder les images
-  du Grand Prix, `check:incremental` et `types:cliquet`, puis PR unique du lot
-- **Commande** : `VERIFS_PORT=5190 pnpm test:verifs e2e/verifs/grand-prix.spec -g 'Un souci'
---project=ordi-chrome --workers=1` (serveur à relancer sur 5190 ; idem `czar.spec`)
+- **État** : T58, T59, T60 corrigés et relus (deux revues) ; E124 vu à l'écran et vert dans les deux
+  jeux. Types, tests unitaires et 9 tests à l'écran verts
+- **Prochaine action** : merger la PR du lot (`pnpm pr:merger`), puis clore : barrer les quatre écarts
+  au registre, `fait` dans `ecarts-lots.md`, archiver ce journal
 - **En attente de David** : rien
 - **Pièges** : `session_context` d'un vieux signalement peut porter une copie des erreurs du journal,
   réservées à l'admin (2026-10-13) : jamais dans l'export de l'élève
@@ -43,12 +41,11 @@ _Mis à jour le 2026-12-23, avant la PR._
 
 ### 2026-12-23 — E124 à l'écran
 
-- **À finir.** Un test par jeu (`czar.spec.ts`, `grand-prix.spec.ts`, « Un souci ? » en jeu), téléphone simulé :
+- Un test par jeu (`czar.spec.ts`, `grand-prix.spec.ts`, « Un souci ? » en jeu), téléphone simulé :
   question en cours (ni modèle, ni graine, ni bonne réponse, image comprise), puis sous la correction,
   puis l'admin (graine retrouvée, « Rejouer cette question »).
 - Vu en passant et corrigé : la fenêtre d'un signalement, côté admin, débordait en largeur à cause de
-  l'adresse et du navigateur. Le test mesure maintenant sa largeur
-  (mesure pas encore jouée jusqu'au bout).
+  l'adresse et du navigateur. Le test mesure maintenant sa largeur.
 - Essais : Czar vert en 2,3 min. Les deux en parallèle, machine chargée : rouges tous les deux au même
   endroit, clic sur « Lancer » sans fenêtre ouverte. Cause supposée : clic avant l'hydratation, pas
   prouvée. Course : deux cavaliers au moins pour donner le départ (`MIN_RIDERS`), test corrigé.
@@ -62,3 +59,4 @@ _Mis à jour le 2026-12-23, avant la PR._
 - « Un souci ? » en course : **vert en 38 s**, images regardées. Question en cours : pas de bonne
   réponse, ni en base ni sur l'image. Correction : attendu et verdict. Admin : graine retrouvée,
   fenêtre sans débordement, question rejouée.
+- Les deux fichiers entiers joués côte à côte : 9 tests verts.
