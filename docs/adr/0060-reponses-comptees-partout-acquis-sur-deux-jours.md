@@ -14,7 +14,7 @@ les 3 ou 5 dernières sans regarder le jour (suivi d'un point), le meilleur du j
 (révisions, selon l'endroit).
 
 L'ADR 0016 voulait empêcher un élève de repousser une question en se déclarant juste plusieurs fois.
-Depuis la correction de l'algorithme (2026-11-15), répéter le même jour ne repousse plus rien. Mesuré sur
+Depuis la correction de l'algorithme (2026-11-15), répéter « Réussi » le même jour ne repousse plus rien. Mesuré sur
 une question revue à 46 jours : juste une fois ou dix fois, 163 jours ; ratée puis juste, 3 jours, contre
 163 avec « le meilleur du jour ».
 
@@ -28,6 +28,8 @@ Le jour même, on apprend ; c'est un autre jour qu'on montre qu'on sait.
 - **Acquis** (série d'un chapitre et point du programme) : pour chaque modèle, la **dernière réponse du
   jour** (heure de Paris) ; il faut des réussites sur **deux jours différents**. Les autres conditions
   d'un point restent (deux modèles différents, ou cinq réussites, sans échecs récents).
+- **Point « à remédier »** : au moins deux échecs parmi les dernières réponses (3 ou 5 selon le point),
+  **chacune comptée**, sauf un échec **rattrapé le même jour** sur le même modèle.
 - **Révisions** : **chaque réponse compte**, partout, auto-évaluation comprise.
 - Les points déjà acquis en un seul jour sont **recalculés**.
 
@@ -36,6 +38,8 @@ Le jour même, on apprend ; c'est un autre jour qu'on montre qu'on sait.
 - **Seul le premier essai compte** : refusé par David.
 - **Le meilleur du jour pour les révisions** : une question oubliée, refaite juste après avoir lu la
   correction, ne reviendrait que cinq mois plus tard.
+- **« À remédier » sur les seuls résultats de jour** : trois échecs le même soir n'en feraient plus qu'un ;
+  en prod, 89 points signalés tomberaient à 16, et l'élève bloqué ne se verrait plus.
 - **Garder acquis les points d'avant** : il faudrait une exception dans un calcul refait à chaque réponse.
 
 ## Conséquences

@@ -250,7 +250,7 @@ Liens : `observable_id` → `observables` · `student_id` → `profiles`
 
 ### `student_point_state`
 
-`distinct_template_successes` · `is_acquired` · `last_attempt_at?` · `last_success_at?` · `needs_remediation` · `point_id` · `student_id` · `total_successes` · `updated_at`
+`distinct_template_successes` · `is_acquired` · `last_attempt_at?` · `last_success_at?` · `needs_remediation` · `point_id` · `student_id` · `success_days` · `total_successes` · `updated_at`
 
 Liens : `point_id` → `curriculum_points` · `student_id` → `profiles`
 

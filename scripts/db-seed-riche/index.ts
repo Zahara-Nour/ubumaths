@@ -1011,7 +1011,7 @@ async function ecrireMathoux(db: pg.Client, maintenant: Date): Promise<number> {
 		const points = parNiveau.get(e.grade) ?? [];
 		const etats = (
 			await db.query(
-				`select point_id, is_acquired, total_successes, distinct_template_successes, last_success_at
+				`select point_id, is_acquired, total_successes, distinct_template_successes, success_days, last_success_at
 				   from public.student_point_state where student_id = $1 and point_id = any($2)`,
 				[e.id, points.map((p) => p.id)]
 			)

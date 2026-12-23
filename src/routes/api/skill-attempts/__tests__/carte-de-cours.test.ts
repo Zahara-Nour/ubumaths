@@ -116,17 +116,12 @@ describe('POST /api/skill-attempts — source', () => {
 		});
 	});
 
-	it('carte de cours : FSRS garde le meilleur résultat du jour (décision 2026-09-30)', async () => {
+	it('carte de cours : chaque réponse replanifie la question, écriture vérifiée (ADR 0060)', async () => {
 		optionsDuModele = { courseCard: true };
+		await poster({ template_id: MODELE, success: false });
 		await poster({ template_id: MODELE, success: true });
-		const options = applyFsrsReview.mock.calls[0][7] as {
-			bestOfDay?: { now: Date };
-			skipIf?: unknown;
-			verifyWrite?: boolean;
-		};
-		expect(options.bestOfDay?.now).toBeInstanceOf(Date);
-		expect(options.skipIf).toBeUndefined();
-		expect(options.verifyWrite).toBe(true);
+		expect(applyFsrsReview.mock.calls.map((call) => call[5])).toEqual([1, 3]);
+		expect(applyFsrsReview.mock.calls[1][7]).toEqual({ verifyWrite: true });
 	});
 
 	// Carte repassée en brouillon pendant la série (décision de David, 2026-09-28) :
@@ -159,7 +154,7 @@ describe('POST /api/skill-attempts — source', () => {
 	});
 
 	// Flash-cards (ADR 0038, N8) : l'élève retourne la carte et dit s'il a réussi —
-	// une trace « déclarée », comme une carte de cours, au meilleur résultat du jour.
+	// une trace « déclarée », comme une carte de cours.
 	it('flash-cards, question ordinaire : source student_self', async () => {
 		await poster({ template_id: MODELE, success: true, place: 'flash_cards' });
 		expect(attemptsInseres[0]).toMatchObject({
@@ -170,14 +165,9 @@ describe('POST /api/skill-attempts — source', () => {
 		});
 	});
 
-	it('flash-cards : FSRS garde le meilleur résultat du jour, écriture vérifiée', async () => {
+	it('flash-cards : chaque réponse replanifie la question, écriture vérifiée (ADR 0060)', async () => {
 		await poster({ template_id: MODELE, success: false, place: 'flash_cards' });
-		const options = applyFsrsReview.mock.calls[0][7] as {
-			bestOfDay?: { now: Date };
-			verifyWrite?: boolean;
-		};
-		expect(options.bestOfDay?.now).toBeInstanceOf(Date);
-		expect(options.verifyWrite).toBe(true);
+		expect(applyFsrsReview.mock.calls[0][7]).toEqual({ verifyWrite: true });
 	});
 
 	it('flash-cards, question taguée : ajoutée au paquet Programme (comme avant)', async () => {
@@ -196,7 +186,7 @@ describe('POST /api/skill-attempts — source', () => {
 			response_ms: 1200
 		});
 		expect(attemptsInseres[0]).toMatchObject({ source: 'auto', place: 'mock_test' });
-		expect(applyFsrsReview.mock.calls[0][7]).toBeUndefined();
+		expect(applyFsrsReview.mock.calls[0][7]).toEqual({ verifyWrite: true });
 	});
 
 	it('question publiée taguée : ajoutée au paquet Programme (inchangé)', async () => {

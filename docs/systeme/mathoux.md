@@ -202,7 +202,9 @@ Points travaillables par niveau en prod (2026-10-18, modèles publiés / tous le
   point de la notion est **perdu** (`isPointLost`, règle tranchée par David le 2026-10-18) : le
   seuil de réussites de son régime est atteint mais il n'est plus acquis (échecs récents) —
   régime `diversite` (`curriculum_points.regime_acquisition`) : `distinct_template_successes ≥ 2` ;
-  régime `fluence` (répétition) : `total_successes ≥ 5` (seuils de `update_student_point_state`, migration `20260928160000`). Un point
+  régime `fluence` (répétition) : `total_successes ≥ 5` (seuils de `update_student_point_state`), et dans les deux cas des réussites
+  sur au moins deux jours (`success_days ≥ 2`, ADR 0060) : un point réussi un seul jour n'a jamais été
+  acquis, il n'endort pas. Un point
   **jamais acquis** (neuf, ou en apprentissage sous le seuil) n'endort pas : il empêche seulement
   l'étoile de sa classe. Un stade calculé sous le stade mémorisé n'endort pas à lui seul (un point
   nouvellement tagué le fait baisser sans oubli). Une silhouette ne dort jamais : elle n'est pas

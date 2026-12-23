@@ -106,7 +106,7 @@ export const GET: RequestHandler = async ({ locals }) => {
 			supabase
 				.from('student_point_state')
 				.select(
-					'point_id, is_acquired, total_successes, distinct_template_successes, needs_remediation, last_success_at, last_attempt_at'
+					'point_id, is_acquired, total_successes, distinct_template_successes, success_days, needs_remediation, last_success_at, last_attempt_at'
 				)
 				.eq('student_id', userId),
 

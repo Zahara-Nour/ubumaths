@@ -1,6 +1,6 @@
 /**
- * Jour de l'élève (Europe/Paris), sur lequel repose le garde-fou FSRS des
- * cartes de cours (`srs/best-of-day.ts`).
+ * Jour de l'élève (Europe/Paris) : la maîtrise des séries garde la dernière réponse
+ * de chaque jour (`series-mastery.ts`, ADR 0060).
  */
 import { describe, it, expect } from 'vitest';
 import { schoolDay } from '../course-card-attempts';
