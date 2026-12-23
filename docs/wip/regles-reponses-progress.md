@@ -2,17 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, PR 1 en prod, durcissement mergé._
+_Mis à jour le 2026-12-23, PR 2 codée._
 
 - **État** : PR 1 (#4498) en prod (v0.173.0) ; 195 états, 2 acquis, 78 « à remédier », comme simulé.
   Durcissement (#4502) mergé, migration `20261223171642` jouée ; son code (notes 1 et 3 seules) part au
   prochain `deploy:prod`.
-- **Prochaine action** : PR 2, « Revoir » enregistré (`FlashSeries.svelte`, `TypingSeries.svelte`, condition
-  `isFirstRound`) et réponses d'une Course envoyée hors délai (`evaluation-attempts.ts`, variable `late`) ;
-  phase 0 déjà validée (points 4 et 9). Puis PR 3, puis la récréation des Épures.
+- **Prochaine action** : PR 2 (« Revoir » et Course hors délai) codée, à relire puis merger (branche
+  `feat/regles-reponses-revoir`). Puis PR 3, Comptes de Mère Ubu, puis la récréation des Épures.
 - **En attente de David** : rien.
 - **Pièges** : `student_point_state` se recalcule à chaque trace (trigger).
-- **Worktree** : aucun ; en ouvrir un pour la PR 2.
+- **Worktree** : `ubumaths-wt-regles-reponses` (PR 2) ; retiré au merge, en ouvrir un pour la PR 3.
 
 Né du chantier [epures-achras](epures-achras-progress.md) (§ État des lieux des réponses), dont la
 récréation attend celui-ci.
@@ -67,3 +66,12 @@ Simulé sur la prod (lecture seule, 195 états) avec la migration telle qu'écri
 
 Revues : tests ajoutés (fenêtre de 3 et de 5 réponses, heure d'été), `lock_timeout` posé, bloc de recalcul
 essayé sur des lignes réelles de la pile de test (transaction annulée).
+
+## PR 2 : « Revoir » et Course hors délai
+
+- « Revoir » (Saisie, Flash-cards) : une trace par réponse, comme au premier tour ; pas de second gain du
+  Palotin. Une trace perdue pendant « Revoir » est dite en fin de tour (`onReviewed`).
+- Course hors délai : note 0, copie rendue vide, rien dans `test_answers`. Seules les réponses réellement
+  données partent aux révisions (`lateReviewsOf`) : une question vide n'est pas comptée ratée, alors qu'elle
+  l'est dans une copie envoyée à temps. Une case choix illisible est ignorée au lieu de refuser l'envoi.
+- Écran : « aucune réponse n'a pu être comptée **dans la note** ».

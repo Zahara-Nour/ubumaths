@@ -71,6 +71,7 @@ async function open(
 	mains.push(main);
 	const onComplete = vi.fn<(result: TestResult) => void>();
 	const onRestart = vi.fn();
+	const onReviewed = vi.fn();
 	const onBack = vi.fn();
 	const record = vi.fn<(trace: SeriesTraceBody) => void>();
 	const result = await render(TypingSeries, {
@@ -80,6 +81,7 @@ async function open(
 			isLoggedIn,
 			onComplete,
 			onRestart,
+			onReviewed,
 			onBack,
 			...(practice ? { practice } : {}),
 			traceRecorder: { record, settle: async () => ({ failed: 0 }) }
@@ -87,7 +89,7 @@ async function open(
 	});
 	flushSync();
 	await tick();
-	return { ...result, onComplete, onRestart, onBack, record };
+	return { ...result, onComplete, onRestart, onReviewed, onBack, record };
 }
 
 function findButton(container: HTMLElement, label: string): HTMLButtonElement | undefined {
@@ -244,14 +246,27 @@ describe('TypingSeries — traces (N9, N10, N11)', () => {
 		});
 	});
 
-	it('« Revoir » les ratées : aucune nouvelle trace', async () => {
-		const { container, record } = await open([question(0), question(1)]);
+	it('« Revoir » les ratées : une trace par question, comme au premier tour (ADR 0060)', async () => {
+		const { container, record, onReviewed } = await open([question(0), question(1)]);
 		await answerAndNext(container);
 		await answerAndNext(container);
 		expect(record).toHaveBeenCalledTimes(2);
+		expect(onReviewed).not.toHaveBeenCalled();
 		await click(container, REVIEW);
+		await answerAndNext(container, '4');
+		expect(record).toHaveBeenCalledTimes(3);
+		expect(record.mock.calls[2][0]).toEqual({
+			template_id: MODELES[0],
+			success: true,
+			place: 'typing',
+			seed: 100,
+			answer_parts: ['4'],
+			part_verdicts: [true]
+		});
 		await answerAndNext(container);
-		expect(record).toHaveBeenCalledTimes(2);
+		expect(record).toHaveBeenCalledTimes(4);
+		// La page peut alors dire si une trace s'est perdue
+		expect(onReviewed).toHaveBeenCalledTimes(1);
 	});
 });
 
