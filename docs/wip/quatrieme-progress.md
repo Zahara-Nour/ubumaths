@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 : chapitre 14 (probabilités) en cours, découpage et composition proposés._
+_Mis à jour le 2026-12-23 : chapitre 14 (probabilités) en cours, découpage et composition validés._
 
 - **État** : 15 modèles `4` en prod (`draft`, aucune classe liée), 82 points reliés ; chapitres 1 (relatifs, 20
   séries), 2 (fractions, 15 séries), 3 (translation, 13 séries), 4 (inverse, 14 séries) 5 (puissances, 12 séries), 6 (programmes de calcul, 16 séries) 7 (Pythagore, 16 séries) 8 (développer et factoriser, 16 séries) 9 (statistiques, 18 séries) 10 (équations, 19 séries), 11 (droite des milieux et cercle, 14 séries), 12 (ratios, 18 séries) et 13 (pourcentages, 17 séries) faits · **Prochaine
-  action** : chapitre 14, probabilités, en cours (`/reprendre series-4e-probabilites`) · **En attente de David** : validation du découpage et de la composition du chapitre 14 (4 questions, [journal](series-4e-probabilites-progress.md)) · **Pièges en cours** : modèles en `draft`, liés à aucune classe
+  action** : chapitre 14, probabilités, en cours (`/reprendre series-4e-probabilites`) · **En attente de David** : rien (chapitre 14 : phase 0 du lot à écrire, [journal](series-4e-probabilites-progress.md)) · **Pièges en cours** : modèles en `draft`, liés à aucune classe
   (David les publiera et les liera en préparant ses classes) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---

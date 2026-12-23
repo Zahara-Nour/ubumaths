@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 : découpage et composition proposés._
+_Mis à jour le 2026-12-23 : découpage et composition validés._
 
-- **État** : découpage et composition proposés sur une seule page (28 séries, 110 questions et 10 cartes, 26 modèles à écrire)
-- **Prochaine action** : après le « oui » de David, phase 0 du lot (une ligne par modèle)
-- **En attente de David** : validation du découpage et de la composition (4 questions ci-dessous)
+- **État** : découpage et composition validés par David (28 séries, 110 questions et 10 cartes, 26 modèles à écrire)
+- **Prochaine action** : écrire la phase 0 du lot (une ligne par modèle, erreurs prévues comprises), après lecture du
+  § 3 de `series-chapitre-pieges.md`, puis la faire valider
+- **En attente de David** : rien
 - **Pièges en cours** : le bloc `calcul` n'a pas de nombre aléatoire (outil n° 125) · **Worktree / branche** : aucun (journal sur `main`)
 
 ---
@@ -74,6 +75,14 @@ Page unique : https://claude.ai/artifact/AyH2qLbw24QnpYiD2QC43H
 3. Préparation « Le hasard en 5e » (3 cartes, 5 questions), `niveauxPreparation: ["5"]` ? Recommandation : oui.
 4. Erreurs prévues de `4d716358` (v0 à v2) et `abd1eeb7` (v0, v3) dans le même lot ? Recommandation : oui.
 
+### Réponse de David (2026-12-23)
+
+« je valide » : découpage et composition validés tels que proposés sur la page, avec les quatre recommandations
+(**1.** quatre parties, un bilan pour les trois premières ; **2.** programmes Scratch à compléter, à lire et à ranger,
+sans attendre l'outil n° 125 ; **3.** Préparation « Le hasard en 5e », `niveauxPreparation: ["5"]` ; **4.** erreurs
+prévues de `4d716358` v0 à v2 et `abd1eeb7` v0, v3 dans le lot).
+
 ## Journal
 
 - 2026-12-23 : chapitre retrouvé (8 points, 0 classe liée), inventaire, découpage et composition proposés.
+- 2026-12-23 : découpage et composition validés par David (« je valide »), recommandations comprises.
