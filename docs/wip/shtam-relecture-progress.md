@@ -5,10 +5,10 @@ Branche `relecture/shtam` (worktree `ubumaths-wt-relecture`).
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, après l'article 41._
+_Mis à jour le 2026-12-23, après l'article 42._
 
-- **État** : articles 1 à 41 relus (40 validés, 1 abandonné), chacun commité et poussé sur `main`. Journal sorti des archives le 2026-12-20 (archivé par erreur le 2026-10-10).
-- **Prochaine action** : article 42, `bedonstan-carte-echelle-un`, puis les 13 suivants dans l'ordre des dates. Afficher **le texte complet** de chaque article (David le demande), puis les remarques.
+- **État** : articles 1 à 42 relus (41 validés, 1 abandonné), chacun commité et poussé sur `main`. Journal sorti des archives le 2026-12-20 (archivé par erreur le 2026-10-10).
+- **Prochaine action** : article 43, `bedonstan-carreleur-pentagones`, puis les 12 suivants dans l'ordre des dates. Afficher **le texte complet** de chaque article (David le demande), puis les remarques.
 - **En attente de David** : animation du tri à bulles pour l'article 34 (nouveau bloc ubumark `tri`, sur le modèle d'`engrenages`) : la veut-il, et chantier tout de suite (phase 0) ou ligne dans `outils-manquants.md` ?
 - **Titres** : David préfère les titres **courts** à double sens (« La Garde joue les dominos », « La tortue partait favorite », « Mère Ubu fait demi-tour ») aux titres en deux moitiés.
 - **Pièges** : la course au push (`main` avance pendant les vérifs) → un seul nouvel essai, rebase puis push ; prettier du hook n'abîme pas les articles (`.prettierignore`) ; une personne vivante peut être citée dans le vrai du faux, jamais parodiée (règle du 2026-12-20).
@@ -57,6 +57,7 @@ _Mis à jour le 2026-12-23, après l'article 41._
 | 39  | 2027-02-01 | e veut sa part du gâteau (`nombrilie-e-jaloux-de-pi`)                                           | ✅ validé — e ne « croît » plus (c'est une constante) : il menace de se retirer des calculs d'intérêts ; dates 2 juillet / 7 février expliquées ; π absent car il n'a pas fini ses décimales ; chute : deux journées pour e, π porte plainte ; chapô de la tarte ; vrai du faux : intérêts pas à pas (1 fois, 2 fois, chaque mois, plafond e), Bernoulli 1683 et Euler                                                                                                                        |
 | 40  | 2027-02-04 | Mère Ubu se taille la part du lion (`nombrilie-tarte-fractions`)                                | ✅ validé — réécrit (l'ancien était « incompréhensible » : vol sans erreur de maths) : Mère Ubu additionne 1/3 + 1/4 = 2/7, garde 5/7, Bougrelas refait le calcul en douzièmes (5/12) ; chute « tiers de confiance » gardée ; chapô « jamais si bien servi que par soi-même » ; vrai du faux : erreur classique chiffrée, fractions égyptiennes                                                                                                                                               |
 | 41  | 2027-02-08 | Mère Ubu fait demi-tour (`bedonstan-ruban-de-moebius`)                                          | ✅ validé — réécrit entièrement à la demande de David (peintres et procès remplacés) : courroie du moulin de Mère Ubu, un demi-tour d'Achras la fait durer deux mois, deux demi-tours lui rendent ses deux faces ; chute « Mère Ubu a fait demi-tour », Achras paie la courroie ; vrai du faux : ligne de 60 cm sur 30 cm, tour complet = deux faces, courroies et rubans encreurs réels, Listing                                                                                             |
+| 42  | 2027-02-11 | La carte qui couvre le Royaume (`bedonstan-carte-echelle-un`)                                   | ✅ validé — « frontière russe » remplacée par « la mer jusqu'à la frontière de l'Empire du Czar » ; titre court à double sens (couvrir) ; chute « une carte du Royaume couvre largement un lit » ; vrai du faux : Borges (1946) ajouté après Carroll                                                                                                                                                                                                                                          |
 
 ## Outillage ajouté pendant la relecture
 
