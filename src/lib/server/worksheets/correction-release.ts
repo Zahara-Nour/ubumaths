@@ -371,16 +371,18 @@ export async function revokeCorrections(
 	}
 
 	// Clear the correction_release_at timestamp AND show_corrections
-	const { error: updateError } = await supabase
+	// `.select('id')` : un refus de la RLS rend zéro ligne sans erreur
+	const { data: updated, error: updateError } = await supabase
 		.from('worksheet_assignments')
 		.update({
 			correction_release_at: null,
 			show_corrections: false, // Sync with correction_release_at
 			updated_at: new Date().toISOString()
 		})
-		.eq('id', assignmentId);
+		.eq('id', assignmentId)
+		.select('id');
 
-	if (updateError) {
+	if (updateError || !updated?.length) {
 		return {
 			success: false,
 			message: 'Erreur lors de la revocation des corrections'

@@ -45,3 +45,14 @@ Piste L242 : le déclencheur copie les réglages au lieu de les déplacer (migra
 Question d'accès : personne ne lit plus qu'avant ; l'ancien membre ne lit plus une correction masquée.
 
 Revue des deux PR : `code-reviewer` + `security-auditor`.
+
+## PR 1 (L241) : revues et vérification à l'écran (2026-12-23)
+
+- `code-reviewer` et `security-auditor` : rien de bloquant. Corrigé après leur passage :
+  - dates : le champ rouvert affichait l'heure UTC ; enregistrer avançait la publication programmée (et « Disponible à
+    partir de », « Visible jusqu'au » dans le formulaire) d'une ou deux heures. `toDatetimeLocal` ;
+  - aperçu « vue élève » du prof : le badge suit la date, pas l'interrupteur seul ;
+  - « Masquer » : un refus de la base n'est plus annoncé comme fait.
+- Laissé : une date passée restée en base est préremplie en mode « Programmé » (elle se voit, il faut « OK »).
+- À l'écran (base locale, comptes fictifs) : « Immédiat » coupé, élève 0 correction sur 11, prof « Masquées » ; « OK »,
+  prof « Visibles », élève 11 sur 11 et badge ; modification de la distribution, corrections inchangées.

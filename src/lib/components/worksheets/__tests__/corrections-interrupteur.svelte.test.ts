@@ -87,6 +87,21 @@ describe('gestionnaire de corrections', () => {
 			.toMatchObject({ correction_release_mode: 'immediate' });
 	});
 
+	it('programmé mais coupé : « OK » garde la date enregistrée, à la minute près', async () => {
+		stubFetch();
+		const at = '2027-01-10T08:00:00.000Z';
+		await render(CorrectionManager, {
+			props: {
+				assignment: { ...assignment(false, 'scheduled'), correction_release_at: at },
+				worksheetId: FICHE
+			}
+		});
+		await ok().click();
+		await expect
+			.poll(() => sent.find((request) => request.method === 'PATCH')?.body)
+			.toMatchObject({ correction_release_mode: 'scheduled', correction_release_at: at });
+	});
+
 	it.each([
 		[true, 'immediate'],
 		[false, 'manual']

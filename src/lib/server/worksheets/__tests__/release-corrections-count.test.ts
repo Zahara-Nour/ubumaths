@@ -9,7 +9,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { releaseCorrections } from '../correction-release';
+import { releaseCorrections, revokeCorrections } from '../correction-release';
 import { tableMock } from './table-mock';
 
 const PROF = '00000000-0000-4000-8000-000000000001';
@@ -76,5 +76,17 @@ describe('releaseCorrections — refus silencieux de la RLS (L157)', () => {
 		await releaseCorrections(mock.client, AFFECTATION, PROF);
 		const selectsAffectation = mock.selects.filter((s) => s.table === 'worksheet_assignments');
 		expect(selectsAffectation.map((s) => s.columns)).toContain('id');
+	});
+});
+
+describe('revokeCorrections', () => {
+	it('aucune ligne modifiée (refus de la RLS) : échec annoncé, pas « révoqué »', async () => {
+		const mock = decor({ classe: [], designes: [] }, 0);
+		expect((await revokeCorrections(mock.client, AFFECTATION, PROF)).success).toBe(false);
+	});
+
+	it('une ligne modifiée : révoqué', async () => {
+		const mock = decor({ classe: [], designes: [] });
+		expect((await revokeCorrections(mock.client, AFFECTATION, PROF)).success).toBe(true);
 	});
 });

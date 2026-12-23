@@ -42,6 +42,7 @@
 	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import MultiClassStudentSelector from '#lib/components/worksheets/MultiClassStudentSelector.svelte';
 	import AssignmentGroupsEditor from '#lib/components/worksheets/AssignmentGroupsEditor.svelte';
+	import { toDatetimeLocal } from '#lib/utils/datetime-local.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { Loader2, Users, Calendar, Info } from '@lucide/svelte';
 	import type {
@@ -172,13 +173,11 @@
 	// Availability dates
 	let availableFrom = $state<string>(
 		initialAssignment?.available_from
-			? new Date(initialAssignment.available_from).toISOString().slice(0, 16)
-			: new Date().toISOString().slice(0, 16)
+			? toDatetimeLocal(initialAssignment.available_from)
+			: toDatetimeLocal(new Date())
 	);
 	let closesAt = $state<string>(
-		initialAssignment?.closes_at
-			? new Date(initialAssignment.closes_at).toISOString().slice(0, 16)
-			: ''
+		initialAssignment?.closes_at ? toDatetimeLocal(initialAssignment.closes_at) : ''
 	);
 
 	// Version de la fiche (ADR 0050, Q13) : celle de l'affectation, sinon la dernière prête
