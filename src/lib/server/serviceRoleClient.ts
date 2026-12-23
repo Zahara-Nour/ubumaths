@@ -124,6 +124,9 @@ const ALLOWED_SERVICE_ROLE_PATHS = [
 	// Invitations de cours particulier : la table n'est écrite que par le serveur, APRÈS
 	// la garde `requireAdmin` de la page (aucune écriture ouverte aux comptes connectés)
 	'/dashboard/admin/cours-particuliers/+page.server',
+	// Sauvegarde des exercices : privés du prof compris, que la RLS cache à l'admin ; APRÈS
+	// la garde `requireAdmin` (L238)
+	'lib/server/admin/backup-access.ts',
 	// Élévation admin : e-mail du compte admin, invisible au prof par la RLS (B5)
 	'/api/admin/elevate/+server',
 	// Énigmes : la justesse d'une tentative est calculée par le serveur, jamais par l'élève
