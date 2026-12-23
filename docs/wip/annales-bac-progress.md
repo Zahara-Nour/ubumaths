@@ -9,13 +9,13 @@ _Mis à jour le 2026-12-23, après #4494 (dernière PR mergée)._
   sans correction.
 - **Prochaine action** : l'import des annales (PR 8), 2025 d'abord (76 exercices), sans correction, en brouillon : relire
   les décisions B, D, E, F ci-dessous et le découpage, puis ouvrir un worktree neuf.
-- **En attente de David** (rien de bloquant) : son avis sur les écarts d'énoncé et les hésitations des lots 7c et 7d
-  (§ « Réalisé : lot 7d ») ; `deploy:prod`, à sa demande explicite.
+- **En attente de David** : son accord pour corriger **9 énoncés** et les envoyer en prod (§ « Réalisé : lot 7d », Écarts) ;
+  ensuite, non bloquant, les hésitations de classement des lots 7c et 7d ; `deploy:prod`, à sa demande explicite.
 - **Pièges** : le contenu d'un exercice vit dans `exercise_versions.variations` (`statement_md`, `solution_md`, et
   `translations.en`). `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la
   plateforme d'origine. Corps de commit : lignes ≤ 100 caractères. `db:migrate` refusé (« inserted before ») :
   `pnpm db:migrate --dry-run --include-all`, puis sans `--dry-run` si la liste ne contient que du mergé.
-- **Worktree** : aucun (retiré après #4494).
+- **Worktree** : `ubumaths-wt-annales-bac-enonces`, branche `fix/annales-bac-enonces` (vide, pour les 9 énoncés).
 
 ## But
 
@@ -911,7 +911,7 @@ Tout est gardé, sauf :
 - **Pour le lot 7d** : dix exercices contiennent du Python sans le tag `python` (`fonction-exponentielle-93x65ada`,
   `fonctions-trigonometriques-mnnd57gm`, `nombres-jnedqj4z`, `probabilites-trnxbxuz`, `suites-d7gcpbqh`, `suites-hjhk692s`,
   `variables-aleatoires-ahtn9c2s`, `-b8ykh8r4`, `-qjwvsfvs`, `-spt436dt`) ; `geometrie-e58m48sh` et `-zh5qgpeh` sans titre ;
-  numérotation qui repart à 1 au milieu de `kqzh9gve`, `optimisation-gj85n6au` (deuxième version) et `-p8nygyvs` ;
+  numérotation de `kqzh9gve`, `optimisation-gj85n6au` et `-p8nygyvs` (**faux constat**, voir lot 7d) ;
   `variables-aleatoires-sqxjsphx`, question 1c : « le résultat de la question 2) » est celui de la 1b.
 
 ### Lot 7d : compléter les champs des exercices existants (décidé par David, 2026-12-23)
@@ -948,8 +948,10 @@ où elle reste cachée, par la page **et** par l'API (policies vérifiées en pr
 - `fonctions-5m4hvrqh`, `fonctions-aawtnexm` : « ## » affiché en fin d'énoncé. `fonctions-tfjsnp3d` : « une primitives ».
 - `geometrie-vfujj8dm` : ligne des coordonnées de A' trop large sur téléphone.
 - `fonctions-76b52cqf` : « les intégrale suivantes » ; `fonctions-98hrspae` : « orthonormée ».
-- Constats du lot 7c toujours vrais : numérotation de `kqzh9gve`, `optimisation-gj85n6au`, `-p8nygyvs` ; renvoi faux de
-  `variables-aleatoires-sqxjsphx`, 1c.
+- Constat du lot 7c toujours vrai : renvoi faux de `variables-aleatoires-sqxjsphx`, 1) c) : « question 2) » → « 1) b) ».
+- **Faux constat, retiré (2026-12-23)** : numérotation de `kqzh9gve`, `optimisation-gj85n6au`, `-p8nygyvs`. Le « 1. » repris
+  dans le texte source prolonge la liste, l'élève voit une numérotation continue. Rien à corriger.
+- Les 9 autres défauts sont revus à l'écran (format iPhone, 2026-12-23) : tous réels.
 - Neuf exercices s'appellent « Bilan technique », cinq « Vrai ou faux » : titres laissés, à préciser si David le veut.
 - Hésitations : les deux exercices « ville qui s'agrandit » (`suites-stjrxpea`, `-b7c3hfjz`) sont en Synthèse alors qu'ils ne
   portent que sur les suites ; `fonctions-affines-n24f4vh3` et `-n7ra3c2f` laissés en Technique.
