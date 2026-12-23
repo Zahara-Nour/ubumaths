@@ -24,6 +24,7 @@ const FAUX_PNPM = `#!/bin/bash
 if [ "$2" = tsx ]; then
 	[ "$FAUSSE_LISTE" != ECHEC ] || exit 1
 	printf '%s' "$FAUSSE_LISTE" > "$6"
+	[ -z "$FAUX_CODE_TSX" ] || exit "$FAUX_CODE_TSX"
 	exit 0
 fi
 echo "LANCE : $*"
@@ -40,10 +41,15 @@ function listeDe(n: number): string {
 	return fichiers(n).join('\n') + '\nFIN\n';
 }
 
-function lancer(liste: string, shard: number, projet = 'server', nombre = 4) {
+function lancer(liste: string, shard: number, projet = 'server', nombre = 4, codeTsx = '') {
 	const r = spawnSync('bash', [SCRIPT, projet, String(shard), String(nombre)], {
 		cwd: dossier,
-		env: { ...process.env, PATH: `${dossier}:${process.env.PATH}`, FAUSSE_LISTE: liste },
+		env: {
+			...process.env,
+			PATH: `${dossier}:${process.env.PATH}`,
+			FAUSSE_LISTE: liste,
+			FAUX_CODE_TSX: codeTsx
+		},
 		encoding: 'utf8'
 	});
 	return { code: r.status, sortie: r.stdout + r.stderr };
@@ -134,7 +140,15 @@ describe('ci-lancer-tests-cibles', () => {
 			expect(r.sortie).toContain('::error title=Tests client::');
 			expect(r.sortie).toContain('relancer le job');
 			expect(r.sortie).toContain('ci-complete');
+			expect(r.sortie).toContain('Re-run all jobs');
 		}
+	});
+
+	it('liste complète mais script sorti en erreur : rouge quand même, rien de lancé', () => {
+		const r = lancer('src/a.test.ts\nFIN\n', 1, 'server', 4, '1');
+		expect(r.code).toBe(1);
+		expect(r.sortie).not.toContain('LANCE');
+		expect(r.sortie).toContain('Calcul des tests liés en échec');
 	});
 
 	it('liste sans ligne FIN (script coupé, fichier vide) : rouge, rien de lancé', () => {

@@ -31,7 +31,7 @@ suite_entiere() {
 }
 
 calcul_en_echec() {
-	echo "::error title=Tests $projet::$1 (shard $shard/$nombre) : rien n'a été lancé. Panne passagère : relancer le job. Si l'échec revient : étiquette ci-complete sur la PR (suite entière), puis corriger scripts/ci-tests-lies.ts."
+	echo "::error title=Tests $projet::$1 (shard $shard/$nombre) : rien n'a été lancé. Panne passagère : relancer le job. Si l'échec revient : étiquette ci-complete sur la PR puis « Re-run all jobs » ou un push (« Re-run failed jobs » ne relit pas l'étiquette), et corriger scripts/ci-tests-lies.ts."
 	exit 1
 }
 
@@ -39,8 +39,9 @@ pnpm exec tsx scripts/ci-tests-lies.ts "$projet" --sortie "$liste" || calcul_en_
 [ "$(tail -1 "$liste")" = "FIN" ] || calcul_en_echec "Liste des tests liés incomplète"
 [ "$(head -1 "$liste")" != "TOUT" ] || suite_entiere "Plus de 200 tests liés, ou fichier chargé par tous les tests"
 
-tests="$(mktemp)"
-grep -v -x 'FIN' "$liste" | grep . >"$tests" || true
+# sed et non grep : sans ligne à garder, grep sort en 1 comme sur une vraie erreur.
+tests="$(mktemp)" || calcul_en_echec "Fichier temporaire impossible à créer"
+sed -e '/^FIN$/d' -e '/^$/d' "$liste" >"$tests" || calcul_en_echec "Liste des tests liés illisible"
 liste="$tests"
 lies="$(grep -c . "$liste" || true)"
 if [ "$lies" -eq 0 ]; then

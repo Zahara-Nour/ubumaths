@@ -589,7 +589,7 @@ _Vérifié le 2026-12-08._
   shard 1 les lance, les autres s'arrêtent (après l'installation, ~1 min 30) ; de 51 à 200 → chaque
   shard lance sa part de ces tests (`--shard` de vitest, sans doublon ni oubli ; avant le
   2026-12-23, 197 tests client liés occupaient le shard 1 seul pendant 603 s) ; plus de 200 pour ce
-  projet → suite entière sur les shards ; script en échec ou liste incomplète (pas de ligne `FIN`) → le job finit en **rouge** sans rien lancer : le relancer, et si l'échec revient, étiquette `ci-complete` (un shard qui passerait seul en suite entière laisserait des tests liés sans runner). **Suite entière d'office** dès qu'un
+  projet → suite entière sur les shards ; script en échec ou liste incomplète (pas de ligne `FIN`) → le job finit en **rouge** sans rien lancer : le relancer, et si l'échec revient, étiquette `ci-complete` puis « Re-run all jobs » ou un push (un shard qui passerait seul en suite entière laisserait des tests liés sans runner). **Suite entière d'office** dès qu'un
   fichier de la PR n'est pas suivi par les imports : JSON (modèles compris), CSS, `.d.ts`, `data/`,
   `static/`, `tests/`, `package.json`, lockfile, `vite.config.ts`, `.github/`, `supabase/`, script
   shell. **Étiquette `ci-complete`** sur la PR : suite entière (lue par l'API : la poser puis
