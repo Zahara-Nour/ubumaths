@@ -2,17 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, après #4478._
+_Mis à jour le 2026-12-23, PR 2 écrite._
 
-- **État** : PR 1 (#4478) mergée, pas encore en prod. Par un lien sans compte, la page ne reçoit plus que l'énoncé rempli.
-- **Prochaine action** : écrire la PR 2 (migration) dans un worktree neuf, avec les quatre points de « À couvrir par la
-  PR 2 » ; tests d'intégration rouges sans elle, `code-reviewer` + `security-auditor`, PR en **brouillon**.
+- **État** : PR 1 (#4478) mergée, pas en prod. PR 2 (migration `*_liens_fiche_sans_contenu.sql`) écrite, PR pas encore ouverte :
+  par un lien sans compte, la base ne rend de chaque exercice que `id`, `title`, `generic_functions`.
+- **Avant d'ouvrir la PR 2** (brouillon) : `pnpm db:types` et commiter `database.ts` s'il ne contient pas
+  `without_exercise_content` ; traiter l'audit `security-auditor` (le relancer si son rapport est perdu) ; pousser.
+- **Prochaine action ensuite** : une fois #4478 en prod (`git merge-base --is-ancestor 7246005dda origin/production`), sortir la
+  PR 2 du brouillon, `pnpm check:migrations --pr <n>`, merger, `db:migrate`, puis fermer L237 et le lot.
 - **En attente de David** : un `deploy:prod` qui livre #4478, avant le merge de la PR 2.
-- **Pièges en cours** : migration jouée avant ce `deploy:prod` = le code en prod tire encore les valeurs dans le
-  navigateur, donc PDF vides ou `{{a}}` par un lien. L237 reste ouvert jusqu'à la migration jouée.
-- **Prod non lue** : le MCP Supabase refusait l'accès (session sans jeton) ; compter `exercises.variables` non vides.
-- **Worktree / branche** : aucun (retirés au merge) ; recréer `../ubumaths-wt-ecarts-fiches-variables`, branche
-  `fix/ecarts-fiches-variables-base`.
+- **Pièges en cours** : migration jouée avant ce `deploy:prod` = PDF vides par un lien (le code en prod tire encore les
+  valeurs dans le navigateur).
+- **Prod non lue** : le MCP Supabase refuse l'accès (jeton) ; compter `exercises.variables` non vides, puis décider avec
+  David (point 3 de « À couvrir par la PR 2 »).
+- **Worktree / branche** : `../ubumaths-wt-ecarts-fiches-variables`, `fix/ecarts-fiches-variables-base`.
 
 ## Constat (lecture du code, 2026-12-23)
 
@@ -67,3 +70,9 @@ Revue des deux PR : `code-reviewer` + `security-auditor`.
 3. `exercises.variables` (ancien format) : lisible par l'élève en appel direct, vide d'après l'ADR 0044, mais l'API de
    création l'accepte encore. Compter en prod, puis décider avec David.
 4. `api/student/worksheets/[assignmentId]` : retirer `variables` du `select` (lu, jamais transmis).
+
+## PR 2 (2026-12-23)
+
+- Points 1, 2 et 4 faits ; point 3 ouvert (prod illisible). Liste blanche des clés (`without_exercise_content`).
+- Tests d'intégration : 9 rouges sans la migration, verts avec (14 fichiers, 825 tests).
+- `code-reviewer` : aucun défaut de code ; `database.ts` à régénérer.
