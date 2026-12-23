@@ -28,6 +28,7 @@
 -- Rollback (tout le bloc d'un seul envoi, entre `begin;` et `commit;`) : retire TOUS les points et
 -- thèmes de ces exercices et les nœuds absents du relevé, y compris ceux ajoutés depuis à la main.
 -- Tardif : comparer d'abord les nœuds actuels à la liste (un nœud renommé n'y serait plus reconnu).
+-- Il remet aussi format, titre et source d'avant, même retouchés depuis (`updated_at` n'est pas rendu).
 -- Après `db:migrate` : compter 161 exercices avec points ET thèmes (un `slug` absent passe en silence).
 -- ROLLBACK:BEGIN
 -- create temp table _rb_slugs as select unnest(array[

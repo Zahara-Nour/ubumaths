@@ -863,6 +863,7 @@ Tout est gardé, sauf :
 - Migration `20261223095425_exercices_classement_premiere_1.sql` (données seules), même méthode : points, thèmes, nœuds
   manquants, format « Vrai ou faux » de cinq exercices et « QCM » de quatre, deux annales reliées à leur sujet. Test
   `exercices-classement-premiere-1.test.ts` (8 rouges sur 10 sans elle), rollback compris.
+  `security-auditor` : rien de bloquant, `db:migrate` permis.
 - Niveaux obtenus : **120 en 1re spé seule · 22 en 1re spé et 1re technologique · 10 dans les trois 1re · 9 en 2nde** ;
   aucun sans niveau.
 
