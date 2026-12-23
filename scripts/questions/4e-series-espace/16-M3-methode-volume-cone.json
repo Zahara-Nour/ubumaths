@@ -1,0 +1,165 @@
+{
+	"id": "2d0716f1-ea2f-4822-9a75-da854f904e71",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > pyramide et cône",
+		"point": "4-076"
+	},
+	"title": "Méthode : volume d'un cône",
+	"description": "Étapes à ranger à partir du diamètre ; que chercher d'abord avec la génératrice ; calcul de la hauteur quand le volume est connu",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On connaît le **diamètre** de la base d'un cône et sa hauteur. Pour calculer son volume, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Calculer le rayon : la moitié du diamètre\n- Calculer l'aire du disque de base avec ce rayon\n- Multiplier cette aire par la hauteur\n- Diviser ce produit par $3$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"L'aire du disque demande le **rayon**. On multiplie ensuite cette aire par la hauteur, puis on prend le tiers du produit."
+				]
+			},
+			"hint": "Quelle longueur faut-il pour calculer l'aire d'un disque ?"
+		},
+		{
+			"statement": "On connaît le rayon de la base d'un cône de révolution et la longueur de sa génératrice. Pour calculer son volume, on cherche d'abord…\n\n```choix\n- sa hauteur, avec le théorème de Pythagore\n- le périmètre de sa base\n- le tiers de sa génératrice\n- son diamètre, en doublant le rayon\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La formule demande le rayon et la **hauteur** : il manque la hauteur.",
+					"Hauteur, rayon et génératrice sont les côtés d'un triangle rectangle dont la génératrice est l'hypoténuse."
+				]
+			},
+			"hint": "Quelle longueur de la formule n'est pas donnée ?"
+		},
+		{
+			"statement": "On connaît le volume $\\mathcal{V}$ d'un cône et le rayon $r$ de sa base. Sa hauteur se calcule par…\n\n```choix\n- $\\dfrac{3 \\times \\mathcal{V}}{\\pi \\times r^2}$\n- $\\dfrac{\\mathcal{V}}{\\pi \\times r^2}$\n- $\\dfrac{3 \\times \\mathcal{V}}{\\pi \\times r}$\n- $\\dfrac{\\mathcal{V} \\times \\pi \\times r^2}{3}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathcal{V}$ est le tiers de $\\pi \\times r^2 \\times h$, donc $\\pi \\times r^2 \\times h = 3 \\times \\mathcal{V}$.",
+					"On divise par $\\pi \\times r^2$, l'aire de la base, pour trouver $h$."
+				]
+			},
+			"hint": "$\\mathcal{V}$ est le tiers de $\\pi \\times r^2 \\times h$ : que vaut ce produit ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "La hauteur par Pythagore",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : périmètre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tiers de la génératrice",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diamètre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "3 V sur l'aire de la base",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : tiers oublié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : carré oublié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
