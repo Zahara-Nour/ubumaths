@@ -116,7 +116,7 @@ une évaluation, une série, un chapitre ou un document par son titre ou ses tag
   écrit une réponse, que l'auteur lit dans « Mes signalements ». On peut aussi en traiter plusieurs
   à la fois (cases à cocher), ou en supprimer.
 - **Passer un signalement à Claude** : « Export Claude Code » prépare un texte avec tout le
-  contexte (auteur, page, erreurs, fichiers du code probablement en cause, lien vers la capture
+  contexte (rôle de l'auteur sans son nom, page, erreurs, fichiers du code probablement en cause, lien vers la capture
   valable 1 jour), à copier ou à télécharger. Un signalement est effacé, capture comprise,
   90 jours après son traitement et au plus tard 1 an après son envoi (tâche du dimanche
   `/api/cron/bug-reports-retention`, voir [conformite/rgpd.md](conformite/rgpd.md)).
