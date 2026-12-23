@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, PR 8 (import 2025) mergée ; import à lancer._
+_Mis à jour le 2026-12-24, PR 8 (#4518) en prod, import 2025 fait._
 
-- **État** : 486 exercices classés, lot 7d en prod. **PR 8 : les 73 annales de 2025 sont rédigées, relues et prêtes à importer**
-  (`data/annales-bac/2025/`, commande `pnpm annales`). Pas encore en prod.
-- **En attente de David** : lancer l'import, dans le dépôt principal à jour : `! pnpm annales 2025 --publier` (73 exercices
-  privés, 17 sujets d'examen créés ; relançable). `deploy:prod` fait le 2026-12-24 : les hachures sont en prod.
-- **Prochaine action** : après l'import, vérifier en prod (73 annales, points, thèmes, niveau), puis rédiger 2021–2024 et 2026
-  sur le même modèle (guide : `data/annales-bac/README.md`).
+- **État** : **les 76 annales du bac 2025 sont en prod**, dont 73 importées le 2026-12-24 par David (v0.174.0). Vérifié en base :
+  73 privées, avec énoncé, correction, points, thèmes et nœud principal ; 73 de Tle spé, dont 7 aussi de Tle complémentaires.
+- **En attente de David** : rien. S'il fournit un jour les PDF des 8 sujets introuvables (liste § « PR 8 »), comparer les énoncés.
+- **Prochaine action** : annales suivantes sur le même modèle (guide : `data/annales-bac/README.md` ; un rédacteur par paire de
+  sujets, relu avant commit ; import par `pnpm annales <année>`). Commencer par 2024, puis 2023, 2022, 2021 et 2026.
 - **Avec correction** : l'ADR 0058 (point 10) amende la décision E. « Sans correction », écrit ici avant, était une erreur.
 - **Non bloquant** : hésitations de classement des lots 7c et 7d ; `deploy:prod`, à la demande de David.
 - **Pièges** : contenu dans `exercise_versions.variations`. `extern/` : `/Users/david/Coding/js/ubumaths/extern/banque-bac/`.
