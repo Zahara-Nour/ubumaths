@@ -355,7 +355,7 @@ describe('changement de version d’une affectation', () => {
 		const affectation = await affecter(fiche.id, fiche.v1);
 		await sql(
 			`insert into public.worksheet_assignment_exercise_settings (assignment_id, worksheet_exercise_id, show_correction)
-			 values ($1, $2, true), ($1, $3, true)`,
+			 values ($1, $2, false), ($1, $3, false)`,
 			[affectation, fiche.ligneA, fiche.ligneB]
 		);
 		const v2 = await nouvelleVersion(fiche.id, false);
@@ -380,7 +380,22 @@ describe('changement de version d’une affectation', () => {
 		// A suit en v2 ; B, retiré de la v2, n'y a pas de réglage (Q14) ; la v1 est intacte
 		const attendus = [fiche.ligneA, fiche.ligneB, await ligneDansVersion(fiche.ligneA, v2)];
 		expect(reglages.map((r) => r.worksheet_exercise_id).sort()).toEqual(attendus.sort());
-		expect(reglages.every((r) => r.show_correction)).toBe(true);
+		expect(reglages.map((r) => r.show_correction)).toEqual([false, false, false]);
+
+		// Retour à la v1 : B, absent entre-temps, reste masqué ; aucun réglage en double
+		const { error: retour } = await prof
+			.from('worksheet_assignments')
+			.update({ worksheet_version_id: fiche.v1 })
+			.eq('id', affectation)
+			.select('id');
+		expect(retour).toBeNull();
+		const apres = await sql<{ worksheet_exercise_id: string; show_correction: boolean }>(
+			`select worksheet_exercise_id, show_correction
+			 from public.worksheet_assignment_exercise_settings where assignment_id = $1`,
+			[affectation]
+		);
+		expect(apres.map((r) => r.worksheet_exercise_id).sort()).toEqual(attendus);
+		expect(apres.map((r) => r.show_correction)).toEqual([false, false, false]);
 	});
 
 	it('l’admin passe l’affectation d’un prof à la v2 : les réglages suivent aussi', async () => {
