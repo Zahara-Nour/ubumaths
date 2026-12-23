@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 : lot mergé (#4500), brouillons rangés en prod, à relire._
+_Mis à jour le 2026-12-23 : 18 modèles publiés, séries essayées en local, à créer en prod._
 
-- **État** : 18 brouillons rangés en prod (4-027 : 3 ; 4-028, 4-029, 4-076 : 5 chacun) ; 4 publiés complétés ;
-  fichier des 16 séries généré (`scripts/series/chapitres/4-espace.json`), pas encore simulé avec des modèles publiés
-- **Prochaine action** : après la relecture, commande `publier-lot --publier` à David ; puis simulation
-  `creer-series-chapitre`, essai local, `--publier` par David, PR, clôture (journal d'année, préparations à revoir)
-- **En attente de David** : relecture des 18 brouillons dans `/dev/modeles?noeud=4&statut=draft`
+- **État** : 18 modèles publiés en prod (vérifié) ; `4-espace.json` : simulation prod 16 séries prêtes, 0 refus ;
+  essai local : 16 créées et rattachées, relance sans écriture, page du chapitre vue (0 erreur de console)
+- **Prochaine action** : après la création en prod, vérifier (16 séries, 16 rattachements), commiter le fichier avec
+  ses ids, PR, `pr:merger`, clôture (journal d'année, préparations à revoir des niveaux suivants)
+- **En attente de David** : `creer-series-chapitre.ts --fichier …/4-espace.json --publier` (chemins absolus du worktree)
 - **Pièges** : bloc `patron` sans cône (patron du cône à dessiner en `figure`) ; cône plat refusé (hauteur > 0,5 × rayon)
 - **Worktree** : `../ubumaths-wt-series-4e-espace-fichier`, branche `feat/series-4e-espace-fichier`
 
