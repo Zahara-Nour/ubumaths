@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, après #4468._
+_Mis à jour le 2026-12-23, avec la PR 4 (branche `ci/series-contenu`)._
 
-- **État** : PR 1 (#4446), PR 2 (#4452) et PR 3 (#4463) mergées. Relevé du 2026-12-23 fait (section en fin de journal) : le chemin « cible » n'a **toujours pas été vu** en CI ; les passages planifiés de GitHub sont retardés ou sautés ; le CodeQL de 03:47 UTC n'était pas parti à 07:00 UTC. #4468 (pnpm 12.10.1, hors chantier) a débloqué le Security Audit, rouge sur toutes les PR depuis la nuit.
-- **Prochaine action** : selon la réponse de David à la question ci-dessous, ranger `scripts/series/chapitres/*.json` dans le chemin « contenu » de `scripts/ci-nature-changement.sh` (tests d'abord, `scripts/__tests__/ci-nature-changement.test.ts`). Puis : revérifier le CodeQL planifié (`gh run list --workflow codeql.yml --event schedule`) ; regarder la première PR en portée « cible » ; décision 2 de David (essai de « Vercel pendant la CI de la version », amende l'ADR 0021) ; décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards).
-- **En attente de David** : une PR qui ne touche que les fichiers de séries (`scripts/series/chapitres/*.json`, plus de la doc) doit-elle passer par la CI allégée des PR de contenu, comme les JSON de modèles ? Exemple : #4465 (5 fichiers de séries) a lancé la suite entière, 13 jobs, 10 min, alors qu'aucun test ne lit ces fichiers.
-- **Pièges en cours** : vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`) ; un rouge de `suite-entiere-main.yml` est rejoué au passage suivant, qui peut venir 2 à 7 heures plus tard (créneaux sautés par GitHub) ; une autre session tient `ubumaths-wt-faille-parse5` (avis « high » sur `parse5`, non bloquant) : ne pas y toucher.
-- **Worktree / branche** : aucun.
+- **État** : PR 1 (#4446), PR 2 (#4452), PR 3 (#4463) mergées ; PR 4 : les fichiers de séries (`scripts/series/chapitres/*.json`) passent par la CI allégée des PR de contenu, avec un test qui relit chaque fichier (validé par David le 2026-12-23). #4468 (pnpm 12.10.1, hors chantier) a débloqué le Security Audit.
+- **Prochaine action** : (1) regarder la CI de la première PR de séries après la PR 4 : porte « contenu=true », jobs sautés, durée du shard 1 ; (2) revérifier le CodeQL planifié (`gh run list --workflow codeql.yml --event schedule`) et compter les passages de `suite-entiere-main.yml` sur une deuxième nuit : si des créneaux sautent encore, proposer à David un cron horaire ; (3) regarder la première PR en portée « cible » ; (4) décision 2 de David (essai de « Vercel pendant la CI de la version », amende l'ADR 0021) ; puis décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards).
+- **En attente de David** : rien.
+- **Pièges en cours** : le chemin « cible » n'a pas encore été vu en CI ; vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`) ; un rouge de `suite-entiere-main.yml` est rejoué au passage suivant, qui peut venir 2 à 7 heures plus tard (créneaux sautés par GitHub) ; un test qui lit les séries doit écrire `scripts/series/chapitres` en clair ; une autre session tient `ubumaths-wt-faille-parse5` : ne pas y toucher.
+- **Worktree / branche** : aucun après le merge de la PR 4 (`ubumaths-wt-runners-satures`, `ci/series-contenu`, retirés par `pnpm pr:merger`).
 
 ## La demande (David, 2026-12-22)
 
@@ -168,3 +168,14 @@ Piège trouvé en corrigeant : en mode navigateur, vitest nomme le projet `clien
 - **Suite entière sur `main`** (cron `23 */2 * * *`) : 2 passages planifiés sur 6 créneaux entre 19:23 et 05:23 UTC. 23:20 UTC : vert, 7 jobs, le plus long 663 s (tests client 2/2). 06:17 UTC : tests sautés, aucun code changé depuis le dernier vert. Les autres créneaux n'ont laissé aucun run.
 - **CodeQL** (cron `47 3 * * *`) : aucun run planifié à 07:00 UTC le 2026-12-23. Les anciens passages hebdomadaires partaient déjà avec des heures de retard (11:33, 20:28, 14:45 UTC). À revérifier.
 - **Security Audit** : rouge sur #4466 et #4467 dans la nuit, avis critique GHSA-jg5c-8mvg-5wph sur pnpm 12.0 à 12.9 (publié le 2026-12-22). Trié « pas exploitable », corrigé par #4468 (pnpm 12.6.0 → 12.10.1), ligne ajoutée à l'historique de `docs/pratiques/failles-de-dependances.md`. Les PR ouvertes avant doivent fusionner `origin/main` pour repasser au vert.
+
+## PR 4 : fichiers de séries en CI allégée (2026-12-23)
+
+Décision de David (2026-12-23) : oui, ranger `scripts/series/chapitres/*.json` dans la CI allégée des PR de contenu, avec le test de format.
+
+- `scripts/ci-nature-changement.sh` : le motif des séries rejoint celui des modèles (contenu ; mêlé à du code : suite entière).
+- `scripts/ci-tests-contenu.sh` : la liste prend aussi les tests qui écrivent `scripts/series/chapitres` (29 fichiers de tests en tout).
+- `scripts/__tests__/series-chapitre.test.ts` : bloc « fichiers de séries du dépôt », chaque fichier (sous-dossiers compris) relu par `lireChapitre`, sans base. Vérifié : un `series_type` inconnu dans `5-volumes.json` le fait rougir. C'est la première vérification de ces fichiers en CI.
+- Revue (`code-reviewer`) : ni bloquant ni défaut à corriger ; 4 détails, tous corrigés (lecture récursive, forme découpée du chemin `'series', 'chapitres'`, deux phrases de doc).
+- Doc : `docs/pratiques/environnement-de-dev.md`, `docs/pratiques/git-workflow.md`.
+- Cette PR touche `.github/` : elle-même passe par la suite entière.

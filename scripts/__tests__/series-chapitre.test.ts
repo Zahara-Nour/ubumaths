@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -263,6 +263,24 @@ describe('ecartsSerie', () => {
 		const r = lireChapitre(fichier(chapitre([serie({ items: avecVariations })]))).series[0];
 		expect(ecartsSerie(base, r)).toEqual(['items']);
 		expect(ecartsSerie({ ...base, items: avecVariations }, r)).toEqual([]);
+	});
+});
+
+describe('fichiers de séries du dépôt', () => {
+	// Seule vérification de ces fichiers en CI : une PR qui ne touche qu'eux passe par la CI
+	// allégée (scripts/ci-nature-changement.sh), qui trouve ce test par le chemin écrit ici.
+	const DOSSIER = join(process.cwd(), 'scripts/series/chapitres');
+	// Récursif : la porte de la CI classe aussi « contenu » un fichier d'un sous-dossier.
+	const noms = readdirSync(DOSSIER, { recursive: true, encoding: 'utf8' }).filter((nom) =>
+		nom.endsWith('.json')
+	);
+
+	it('le dossier contient des fichiers', () => {
+		expect(noms.length).toBeGreaterThan(0);
+	});
+
+	it.each(noms)('%s se lit sans erreur', (nom) => {
+		expect(() => lireChapitre(join(DOSSIER, nom))).not.toThrow();
 	});
 });
 
