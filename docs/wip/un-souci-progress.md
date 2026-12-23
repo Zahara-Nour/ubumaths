@@ -2,17 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, partie 2 en PR._
+_Mis à jour le 2026-12-23, après #4484._
 
-- **État** : partie 1 mergée (#4479), migration en prod ; partie 2 (question et réponse en cours) sur
-  `feat/un-souci-contexte`, sans migration ; tout arrive chez les élèves au prochain `pnpm deploy:prod`
-- **Prochaine action** : partie 2 mergée, passer à la partie 3 (image de la page, retirable) :
-  commencer par l'essai sur de vraies pages avec formules
-- **En attente de David** : `pnpm deploy:prod`, quand il le décide
+- **État** : parties 1 (#4479) et 2 (#4484, question et réponse en cours) mergées ; migration de la
+  partie 1 en prod ; tout arrive chez les élèves au prochain `pnpm deploy:prod`
+- **Prochaine action** : partie 3 (image de la page, retirable), nouveau worktree : commencer par
+  l'essai sur de vraies pages avec formules
+- **En attente de David** : `pnpm deploy:prod`, quand il le décide ; ajouter ou non à la page de
+  confidentialité que les signalements contiennent la question et la réponse en cours
 - **Pièges** : rejouer aussi les tests des **pages** qui contiennent le bouton (`automaths/test`), leur
   page simulée doit avoir `data` ; `page_url` = liste blanche de paramètres (`report-page-url.ts`) ;
   deux suites client et le typecheck ensemble = échecs au délai de 20 s, rejouer seul avant de conclure
-- **Worktree** : `ubumaths-wt-un-souci` (retiré par `pr:merger`)
+- **Worktree** : aucun (retiré par `pr:merger`)
 
 ## Pourquoi
 
