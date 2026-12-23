@@ -2,19 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, après #4488 (dernière PR mergée)._
+_Mis à jour le 2026-12-23, après #4494 (dernière PR mergée)._
 
-- **État** : les 486 exercices existants sont classés en prod. **Lot 7d écrit** (modèle validé par David) : 41 corrections,
-  26 titres, 29 catégories, tags ; migration `20261223111003` prête et testée, **pas encore en prod**.
-- **Prochaine action** : réponse de David à la question d'accès → merger la PR du lot 7d, `db:migrate`, compter 41
-  corrections ; puis l'import des annales (PR 8). **Ne pas merger avant** : une autre session pousserait la migration.
-- **En attente de David** : **question d'accès du lot 7d** (§ « Réalisé : lot 7d ») ; son avis, non bloquant, sur les écarts
-  du lot 7d et les hésitations du lot 7c ; `deploy:prod`, à sa demande explicite.
+- **État** : les 486 exercices existants sont classés, et **le lot 7d est en prod** (migration `20261223111003`, contenu
+  comparé aux fichiers) : 41 corrections, 26 titres, 29 catégories, 10 tags `python`. Seul `maxh722u` (« debug ») reste
+  sans correction.
+- **Prochaine action** : l'import des annales (PR 8), 2025 d'abord (76 exercices), sans correction, en brouillon : relire
+  les décisions B, D, E, F ci-dessous et le découpage, puis ouvrir un worktree neuf.
+- **En attente de David** (rien de bloquant) : son avis sur les écarts d'énoncé et les hésitations des lots 7c et 7d
+  (§ « Réalisé : lot 7d ») ; `deploy:prod`, à sa demande explicite.
 - **Pièges** : le contenu d'un exercice vit dans `exercise_versions.variations` (`statement_md`, `solution_md`, et
   `translations.en`). `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la
   plateforme d'origine. Corps de commit : lignes ≤ 100 caractères. `db:migrate` refusé (« inserted before ») :
   `pnpm db:migrate --dry-run --include-all`, puis sans `--dry-run` si la liste ne contient que du mergé.
-- **Worktree** : `ubumaths-wt-annales-bac-champs`, branche `feat/annales-bac-champs`, serveur 5178.
+- **Worktree** : aucun (retiré après #4494).
 
 ## But
 
