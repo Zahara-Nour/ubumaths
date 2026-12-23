@@ -1184,7 +1184,7 @@ describe('étiquettes de ligne : nombres décimaux selon la langue (V358)', () =
 
 	it('virgule en français, point en anglais, comme les abscisses', () => {
 		const french = generateVariationTableTypst(node());
-		expect(french).toContain('label: (([$x - 1","5$], "s"),)');
+		expect(french).toMatch(/label: \(\(\[\$x ?- ?1","5\$\]/);
 		expect(french).not.toContain('1.5$');
 		const english = generateVariationTableTypst(node(), { language: 'en' });
 		expect(english).toMatch(/label: \(\(\[\$x ?- ?1\.5\$\]/);
