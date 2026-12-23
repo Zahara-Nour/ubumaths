@@ -29,10 +29,16 @@ export const problemReport = $state<{
  * Ouvre le panneau. Le travail en cours est relevé ici, pas à l'envoi : le chrono d'un contrôle
  * blanc peut faire passer à la question suivante pendant que l'élève écrit. L'image aussi, sans
  * faire attendre le panneau.
+ *
+ * `work` : ce que vise un lien posé sous une correction, plutôt que ce qui est à l'écran.
  */
-export function openProblemReport(routeId?: string | null): void {
+export function openProblemReport(
+	routeId?: string | null,
+	work?: () => WorkInProgress | null
+): void {
 	try {
-		problemReport.work = currentWork();
+		const target = work?.();
+		problemReport.work = target ? [target] : currentWork();
 	} catch {
 		// Un relevé en panne ne doit jamais empêcher de signaler
 		problemReport.work = [];

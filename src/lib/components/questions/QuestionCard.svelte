@@ -62,6 +62,8 @@
 		questionWork
 	} from '#lib/components/bug-reports/work-in-progress.svelte.ts';
 
+	import type { QuestionSource } from '#lib/types/bug-reports.ts';
+
 	// Props
 	interface Props {
 		interactive?: boolean;
@@ -75,6 +77,8 @@
 		showCalculator?: boolean;
 		/** Séries : cases de réponse centrées sous l'énoncé (`FillBlanksInput`) ; défaut : non */
 		centerBlanks?: boolean;
+		/** « Un souci ? » : où le serveur garde cette question, s'il en cache le modèle */
+		reportSource?: QuestionSource;
 	}
 
 	let {
@@ -86,7 +90,8 @@
 		collectOnly = false,
 		unitKeys,
 		showCalculator = false,
-		centerBlanks = false
+		centerBlanks = false,
+		reportSource
 	}: Props = $props();
 
 	// La calculatrice y cherche le champ réponse (K3)
@@ -232,7 +237,10 @@
 
 	// « Un souci ? » : cette question et la réponse commencée, lues à l'ouverture du panneau
 	provideWorkInProgress(
-		() => questionWork(instance, interactive && hasStartedAnswer() ? fillBlankValues : undefined),
+		() =>
+			questionWork(instance, interactive && hasStartedAnswer() ? fillBlankValues : undefined, {
+				source: reportSource
+			}),
 		() => cardElement
 	);
 

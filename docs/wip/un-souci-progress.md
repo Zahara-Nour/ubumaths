@@ -2,18 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, avec la PR des textes tapés visibles._
+_Mis à jour le 2026-12-23, partie 4 codée._
 
-- **État** : les 3 parties du découpage sont mergées (#4479, #4484, #4486), puis
-  textes tapés visibles sur l'image, mots de passe seuls masqués ; politique de
-  confidentialité v1.8 comprise ; aucune migration en attente ; tout arrive chez les élèves au prochain
-  `pnpm deploy:prod`
-- **Prochaine action** : au feu vert de David, clore : archiver ce journal (le durable est déjà dans
-  `docs/systeme/surveillance-des-erreurs.md` et `tuteur-ia.md`)
-- **En attente de David** : clore le chantier ? ; `pnpm deploy:prod`, quand il le décide
-- **Pièges** : nouvelle page ou composant de conversation → `PRIVATE_SEGMENTS` ou
-  `data-capture="exclude"` ; image non essayée sur un vrai iPhone ni sous Firefox
-- **Worktree** : aucun (retiré par `pr:merger`)
+- **État** : parties 1 à 3 mergées (#4479, #4484, #4486, #4490). Partie 4 (question et correction, pour
+  déboguer) codée et vérifiée à l'écran, PR à merger
+- **Prochaine action** : CI et merge de la partie 4, puis demander à David s'il clôt le chantier
+- **En attente de David** : (1) l'export pour Claude Code porte le nom de l'élève (ou son e-mail) :
+  le retirer ? (2) `pnpm deploy:prod`, quand il le décide
+- **Pièges** : l'auteur relit son signalement → un modèle caché ne s'écrit jamais dans
+  `session_context` ; nouvelle conversation → `PRIVATE_SEGMENTS` ou `data-capture="exclude"` ; nouvelle
+  carte à deux faces → `data-capture-flip` et `data-capture-face` ; `test:verifs` : filtre
+  `'verifs/un-souci'`, car « un-souci » est dans le nom du worktree et lance TOUT ; image non essayée
+  sur un vrai iPhone
+- **Worktree** : `ubumaths-wt-un-souci-correction`
 
 ## Pourquoi
 
@@ -41,11 +42,27 @@ arrivaient au journal après le signalement et n'y étaient pas jointes ; une ad
 5. **Accès** : personne ne gagne de lecture. L'admin reçoit deux données de plus (image, réponse en
    cours), effacées avec le signalement.
 
+## Phase 0 bis — question et correction (validée par David le 2026-12-23)
+
+Constat : une correction ne joint ni modèle ni réponse ; en contrôle, Grand Prix et Czar, seul le début de
+l'énoncé part ; la page de l'admin n'affiche rien de tout cela (export seulement).
+
+1. **En correction** : modèle, tirage exact, réponse validée case par case, réponse attendue, verdict affiché.
+2. **La bonne question** : chaque correction a son lien « Un souci avec cette correction ? ».
+3. **Modèle caché** (contrôle, Grand Prix, Czar) : retrouvé par le serveur, montré à l'admin seul.
+4. **Page de l'admin** : tout cela, et « Rejouer cette question » (même tirage, réponse de l'élève).
+5. **Limites** : information manquante → le signalement part quand même ; carte de révision écrite par
+   l'élève : pas concernée.
+
+Accès : personne ne lit plus de signalements qu'avant ; l'admin y voit en plus réponse validée, verdict
+et modèle caché.
+
 ## Découpage
 
 1. Bouton, panneau, envoi fiable (+ migration : phrase courte ou vide acceptée).
 2. Exercice et réponse en cours.
 3. Image de la page, retirable, après essai sur de vraies pages avec formules.
+4. Question et correction, pour déboguer (phase 0 bis).
 
 ## Journal
 

@@ -20,7 +20,7 @@ verifie: 2026-12-08
 | **Représentant légal**                        | [À COMPLÉTER]                                                                      |
 | **Délégué à la protection des données (DPO)** | [À COMPLÉTER — facultatif sauf si désignation obligatoire ; sinon « Non désigné »] |
 | **Date de dernière mise à jour**              | 21 décembre 2026                                                                   |
-| **Version**                                   | 1.7                                                                                |
+| **Version**                                   | 1.8                                                                                |
 
 _Vérifié le 2026-12-08._
 
@@ -263,16 +263,16 @@ _Vérifié le 2026-12-08._
 
 ### T7 — Support et signalement de bugs
 
-| Champ                              | Contenu                                                                                                                                                                                                                        |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Finalité(s)**                    | Recevoir et traiter les signalements de bugs et demandes de support.                                                                                                                                                           |
-| **Base légale**                    | Intérêt légitime (art. 6.1.f).                                                                                                                                                                                                 |
-| **Personnes concernées**           | Tous les utilisateurs.                                                                                                                                                                                                         |
-| **Catégories de données**          | Description du problème, image de la page (retirable avant l'envoi, mots de passe masqués, jamais en messagerie), identifiant utilisateur, contexte technique ; dans un exercice, la question affichée et la réponse en cours. |
-| **Destinataires / sous-traitants** | Supabase (BDD + Storage privé pour captures).                                                                                                                                                                                  |
-| **Transferts hors UE**             | Néant (UE/France).                                                                                                                                                                                                             |
-| **Durée de conservation**          | 90 jours après le traitement, 1 an au plus après l'envoi (tâche du dimanche `/api/cron/bug-reports-retention`, D48, 2026-12-19 : fichiers du dossier puis ligne) ; plus tôt à la main par l'admin, ou avec le compte.          |
-| **Mesures de sécurité**            | Bucket privé `bug-report-screenshots` (l'auteur lit son dossier, l'admin tout), liens signés d'1 h (24 h dans un export), RLS.                                                                                                 |
+| Champ                              | Contenu                                                                                                                                                                                                                              |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Finalité(s)**                    | Recevoir et traiter les signalements de bugs et demandes de support.                                                                                                                                                                 |
+| **Base légale**                    | Intérêt légitime (art. 6.1.f).                                                                                                                                                                                                       |
+| **Personnes concernées**           | Tous les utilisateurs.                                                                                                                                                                                                               |
+| **Catégories de données**          | Description du problème, image de la page (retirable avant l'envoi, mots de passe masqués, jamais en messagerie), identifiant utilisateur, contexte technique ; dans un exercice, la question affichée, la réponse et sa correction. |
+| **Destinataires / sous-traitants** | Supabase (BDD + Storage privé pour captures).                                                                                                                                                                                        |
+| **Transferts hors UE**             | Néant (UE/France).                                                                                                                                                                                                                   |
+| **Durée de conservation**          | 90 jours après le traitement, 1 an au plus après l'envoi (tâche du dimanche `/api/cron/bug-reports-retention`, D48, 2026-12-19 : fichiers du dossier puis ligne) ; plus tôt à la main par l'admin, ou avec le compte.                |
+| **Mesures de sécurité**            | Bucket privé `bug-report-screenshots` (l'auteur lit son dossier, l'admin tout), liens signés d'1 h (24 h dans un export), RLS.                                                                                                       |
 
 _Vérifié le 2026-12-08._
 
@@ -475,6 +475,7 @@ _Vérifié le 2026-12-08._
 
 | Date             | Version | Modification                                                                                                                                           |
 | ---------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 23 décembre 2026 | 1.8     | T7 : réponse validée, attendu et verdict d'une correction ; modèle d'un contrôle ou d'un jeu joint quand l'admin lit, pas écrit avant la correction.   |
 | 23 décembre 2026 | 1.7     | T7 : image de la page jointe à un signalement, retirable ; politique de confidentialité v1.8, § 3.4.                                                   |
 | 23 décembre 2026 | 1.6     | T7 : question affichée et réponse en cours jointes à un signalement (« Un souci ? »).                                                                  |
 | 21 décembre 2026 | 1.5     | T10 : accord des parents ; T11 : invitations de cours particulier (T50).                                                                               |

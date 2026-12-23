@@ -109,6 +109,12 @@
 						verdict={result.questions[index].detail}
 						questionNumber={index + 1}
 						size="md"
+						own
+						reportSource={{
+							kind: 'assessment',
+							id: result.attemptId,
+							position: result.questions[index].position
+						}}
 					/>
 				</div>
 			{/each}
