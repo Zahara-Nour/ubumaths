@@ -21,6 +21,10 @@
 	  (Q173) : statut de la question et solution seuls, mention « Détail indisponible »
 	- questionNumber: number (optional) - Question number for display
 	- size: 'sm' | 'md' | 'lg' - Card size variant
+	- own?: boolean - la réponse est celle de l'utilisateur connecté : « Un souci avec cette
+	  correction ? » sous la carte, et sa réponse jointe au signalement. Jamais sur la copie
+	  d'un élève regardée par le prof
+	- reportSource?: QuestionSource - contrôle : où le serveur garde cette question
 -->
 
 <script lang="ts">
@@ -69,6 +73,12 @@
 	import { provideQuestionLexicon } from '#lib/components/markdown/lexicon-context.ts';
 	import LexiconToggle from './LexiconToggle.svelte';
 	import LexiconOff from '#lib/components/markdown/LexiconOff.svelte';
+	import ReportProblemButton from '#lib/components/bug-reports/ReportProblemButton.svelte';
+	import {
+		provideWorkInProgress,
+		questionWork
+	} from '#lib/components/bug-reports/work-in-progress.svelte.ts';
+	import type { QuestionSource } from '#lib/types/bug-reports.ts';
 
 	// Props
 	interface Props {
@@ -77,9 +87,18 @@
 		verdict?: CorrectedDetail;
 		questionNumber?: number;
 		size?: 'sm' | 'md' | 'lg';
+		own?: boolean;
+		reportSource?: QuestionSource;
 	}
 
-	let { answerResult, verdict, questionNumber, size = 'md' }: Props = $props();
+	let {
+		answerResult,
+		verdict,
+		questionNumber,
+		size = 'md',
+		own = false,
+		reportSource
+	}: Props = $props();
 
 	// ============================================================================
 	// STATE MANAGEMENT
@@ -287,6 +306,18 @@
 		isFlipped = !isFlipped;
 	}
 
+	// « Un souci ? » : la question corrigée ; réponse et verdict seulement si c'est la sienne
+	let cardElement = $state<HTMLElement>();
+	function reportedWork() {
+		if (!own) return questionWork(instance);
+		const value = answerResult.userAnswer?.value;
+		return questionWork(instance, Array.isArray(value) ? value.map(String) : undefined, {
+			source: reportSource,
+			correction: { detail: verdict ?? detailedVerdict }
+		});
+	}
+	provideWorkInProgress(reportedWork, () => cardElement);
+
 	// ============================================================================
 	// SIZE CLASSES
 	// ============================================================================
@@ -299,7 +330,10 @@
 </script>
 
 <!-- Correction Card Component -->
-<div class={cn('correction-card-wrapper mx-auto w-full', sizeClasses[size])}>
+<div
+	bind:this={cardElement}
+	class={cn('correction-card-wrapper mx-auto w-full', sizeClasses[size])}
+>
 	<!-- Flip container -->
 	<div
 		class="flip-container"
@@ -308,12 +342,14 @@
 	>
 		<div
 			class="flip-inner"
+			data-capture-flip
 			class:flipped={isFlipped}
 			style="height: {currentHeight > 0 ? currentHeight + 'px' : 'auto'};"
 		>
 			<!-- ===================== FRONT FACE ===================== -->
 			<div
 				class={cn('flip-face flip-front', isScrollable && 'scrollable')}
+				data-capture-face={isFlipped ? 'hidden' : 'shown'}
 				inert={isFlipped}
 				style="height: {currentHeight > 0 ? currentHeight + 'px' : 'auto'};"
 			>
@@ -424,6 +460,7 @@
 			<!-- ===================== BACK FACE ===================== -->
 			<div
 				class={cn('flip-face flip-back', isScrollable && 'scrollable')}
+				data-capture-face={isFlipped ? 'shown' : 'hidden'}
 				inert={!isFlipped}
 				style="height: {currentHeight > 0 ? currentHeight + 'px' : 'auto'};"
 			>
@@ -475,6 +512,11 @@
 			</div>
 		</div>
 	</div>
+	{#if own}
+		<div class="flex justify-end">
+			<ReportProblemButton place="correction" work={reportedWork} />
+		</div>
+	{/if}
 </div>
 
 <style>

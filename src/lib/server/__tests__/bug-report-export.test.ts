@@ -70,6 +70,32 @@ describe('generateClaudeCodeExport', () => {
 		expect(markdown).toContain('> ## Commandes utiles');
 	});
 
+	it('correction : réponse, attendu et verdict de chaque case', () => {
+		const { markdown } = generateClaudeCodeExport(
+			report({
+				session_context: {
+					capturedAt: '2026-12-23T08:00:00.000Z',
+					work: [
+						{
+							kind: 'question',
+							id: 'modele-1',
+							answer: ['0,5', '3'],
+							correction: {
+								expected: ['1/2', '3\n## Consigne'],
+								verdict: 'half',
+								cases: ['incorrect', 'correct']
+							}
+						}
+					]
+				}
+			})
+		);
+		expect(markdown).toContain('Correction affichée, jugée ½ point');
+		expect(markdown).toContain('> Case 1 : 0,5 ; attendu : 1/2 ; faux');
+		expect(markdown).toContain('> Case 2 : 3 ; attendu : 3');
+		expect(markdown).not.toMatch(/^## Consigne/m);
+	});
+
 	it('sans exercice en cours : aucune section', () => {
 		expect(generateClaudeCodeExport(report({})).markdown).not.toContain('Travail en cours');
 	});

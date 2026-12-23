@@ -11,6 +11,7 @@ import type {
 	ClaudeCodeExport,
 	WorkInProgress
 } from '#lib/types/bug-reports.ts';
+import { WORK_VERDICT_LABELS, workCases, type WorkCase } from '#lib/utils/bug-report-work.ts';
 import { workListSchema } from '#lib/server/validation/bug-reports.ts';
 import {
 	BUG_REPORT_CATEGORY_LABELS,
@@ -216,6 +217,17 @@ const WORK_LABELS: Record<WorkInProgress['kind'], string> = {
 	python: 'Exercice Python'
 };
 
+/** « Case 1 : 0,5 ; attendu : 1/2 ; faux » : dans une citation, le texte vient du navigateur */
+function caseLine({ answer, expected, verdict }: WorkCase, index: number): string {
+	return [
+		`Case ${index + 1} : ${answer ?? 'sans réponse'}`,
+		expected !== undefined && `attendu : ${oneLine(expected)}`,
+		verdict
+	]
+		.filter(Boolean)
+		.join(' ; ');
+}
+
 /** Question ou exercice affiché ; graine et variation redonnent le même tirage. */
 function workLines(work: WorkInProgress): string[] {
 	const draw = [
@@ -232,8 +244,15 @@ function workLines(work: WorkInProgress): string[] {
 	const details = [
 		work.title && `Titre : ${oneLine(work.title)}`,
 		work.statement && `Énoncé : ${work.statement}`,
-		...(work.answer?.map((part, i) => `Case ${i + 1} : ${part}`) ?? [])
+		...workCases(work).map(caseLine)
 	].filter(Boolean);
+	const verdict = work.correction?.verdict;
+	if (work.correction) {
+		lines.push(
+			`- Correction affichée${verdict ? `, jugée ${WORK_VERDICT_LABELS[verdict]}` : ', sans réponse jugée'}`
+		);
+	}
+	if (work.asChoice) lines.push('- Répondue en QCM (réglage de la série)');
 	if (details.length > 0) lines.push('', quoteAuthor(details.join('\n')), '');
 	return lines;
 }

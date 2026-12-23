@@ -53,12 +53,42 @@ export function maskSecrets(copy: ParentNode): void {
 	}
 }
 
+/**
+ * Cartes à deux faces, sur la COPIE seulement : l'image ignore `backface-visibility` et dessinait
+ * le verso, à l'envers, par-dessus le recto (la réponse d'une question en cours). Chaque carte dit
+ * sa face montrée par `data-capture-face` ; `data-capture-flip` est ce qui tourne.
+ */
+export function flattenFlipCards(copy: ParentNode): void {
+	const set = (selector: string, styles: Record<string, string>) => {
+		for (const element of copy.querySelectorAll<HTMLElement>(selector)) {
+			for (const [name, value] of Object.entries(styles)) {
+				element.style.setProperty(name, value, 'important');
+			}
+		}
+	};
+	const flat = { transform: 'none', transition: 'none' };
+	set('[data-capture-flip]', { ...flat, 'transform-style': 'flat' });
+	set('[data-capture-face="shown"]', { ...flat, 'backface-visibility': 'visible' });
+	// Transparente plutôt que retirée : la carte garde sa hauteur
+	set('[data-capture-face="hidden"]', { ...flat, opacity: '0' });
+}
+
+/** Barres de défilement : dessinées en gros traits gris par-dessus les formules, jamais à l'écran */
+function hideScrollbars(copy: HTMLElement): void {
+	const style = document.createElement('style');
+	style.textContent =
+		'*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important}';
+	copy.prepend(style);
+}
+
 const maskPlugin: SnapdomPlugin = {
 	name: 'mask-secrets',
 	afterClone({ clone }) {
 		// Copie absente : mieux vaut pas d'image qu'une image non masquée
 		if (!clone) throw new Error('Copie de la page absente');
 		maskSecrets(clone);
+		flattenFlipCards(clone);
+		hideScrollbars(clone);
 	}
 };
 

@@ -1,5 +1,6 @@
-import { mkdir, writeFile } from 'node:fs/promises';
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { mkdir } from 'node:fs/promises';
+import { expect, test, type Page } from '@playwright/test';
+import { savePreview } from './helpers/signalement';
 import { assertLocalServerEnv, login, sql } from './helpers/carnet';
 
 /**
@@ -42,19 +43,6 @@ async function openPanel(page: Page) {
 		await expect(dialog).toBeVisible({ timeout: 2_000 });
 	}).toPass({ timeout: 30_000 });
 	return dialog;
-}
-
-/** L'aperçu, pour le relire à l'œil (la CSP interdit `fetch` sur une adresse `blob:`). */
-async function savePreview(preview: Locator, name: string) {
-	const url = await preview.evaluate((node) => {
-		const img = node as HTMLImageElement;
-		const canvas = document.createElement('canvas');
-		canvas.width = img.naturalWidth;
-		canvas.height = img.naturalHeight;
-		canvas.getContext('2d')?.drawImage(img, 0, 0);
-		return canvas.toDataURL('image/png');
-	});
-	await writeFile(`${SHOTS}/${name}.png`, Buffer.from(url.split(',')[1], 'base64'));
 }
 
 /** Efface les signalements du test par l'admin, seule voie qui efface aussi l'image. */
@@ -103,7 +91,7 @@ test('en pleine question : l’image montrée arrive avec le signalement', async
 	// Le clavier de maths se ferme sous le panneau
 	await page.waitForTimeout(800);
 	await page.screenshot({ path: `${SHOTS}/panneau.png` });
-	await savePreview(preview, 'image-envoyee');
+	await savePreview(preview, `${SHOTS}/image-envoyee.png`);
 
 	await dialog.getByRole('textbox', { name: /précision/ }).fill(NOTE);
 	await dialog.getByRole('button', { name: 'Ça ne marche pas' }).click();
@@ -143,7 +131,7 @@ test('page défilée : l’image montre ce qui est à l’écran ; retirée, ell
 	const dialog = await openPanel(page);
 	const preview = dialog.getByRole('img', { name: /Ce qui sera envoyé/ });
 	await expect(preview).toBeVisible();
-	await savePreview(preview, 'glossaire-image');
+	await savePreview(preview, `${SHOTS}/glossaire-image.png`);
 	await dialog.getByRole('checkbox', { name: 'Joindre l’image de la page' }).click();
 	await expect(preview).toHaveCount(0);
 	await dialog.getByRole('textbox', { name: /précision/ }).fill(NOTE);

@@ -191,10 +191,10 @@
 			<p>
 				Quand vous signalez un problème avec « Un souci ? », nous recevons votre nom, la page, vos
 				derniers clics, votre navigateur, la taille de votre écran et, dans un exercice, la question
-				affichée et votre réponse en cours. Une image de la page est jointe, sauf dans la messagerie
-				et le chat ; elle vous est montrée avant l'envoi et vous pouvez la retirer. Elle montre la
-				page telle que vous la voyez : ce que vous y avez écrit et le nom d'un camarade affiché
-				peuvent y figurer, jamais vos mots de passe. Seul l'administrateur du site lit ces
+				affichée, votre réponse et sa correction. Une image de la page est jointe, sauf dans la
+				messagerie et le chat ; elle vous est montrée avant l'envoi et vous pouvez la retirer. Elle
+				montre la page telle que vous la voyez : ce que vous y avez écrit et le nom d'un camarade
+				affiché peuvent y figurer, jamais vos mots de passe. Seul l'administrateur du site lit ces
 				signalements.
 			</p>
 

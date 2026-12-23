@@ -74,7 +74,7 @@ describe('la question en cours', () => {
 		expect(currentWork()).toEqual([identity]);
 
 		choose(container, 1);
-		expect(currentWork()).toEqual([{ ...identity, answer: ['4'] }]);
+		expect(currentWork()).toEqual([{ ...identity, answer: ['4'], values: ['1'] }]);
 	});
 
 	it('carte quittée : plus rien', async () => {

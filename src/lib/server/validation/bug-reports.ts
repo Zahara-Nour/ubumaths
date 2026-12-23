@@ -70,6 +70,29 @@ const storableText = (max: number) =>
 		.max(max)
 		.transform((s) => s.replaceAll('\0', '').replace(/\p{Surrogate}/gu, ''));
 
+const workVerdictSchema = z.enum(['correct', 'half', 'incorrect']);
+
+const workCasesSchema = z
+	.array(storableText(MAX_WORK_ANSWER_CHARS))
+	.max(50)
+	.refine((parts) => parts.join('').length <= MAX_WORK_ANSWER_CHARS);
+
+const workCorrectionSchema = z.object({
+	expected: workCasesSchema.optional().catch(undefined),
+	verdict: workVerdictSchema.optional().catch(undefined),
+	cases: z
+		.array(z.union([workVerdictSchema, z.literal('ungraded')]))
+		.max(50)
+		.optional()
+		.catch(undefined)
+});
+
+const questionSourceSchema = z.object({
+	kind: z.enum(['assessment', 'grand-prix', 'czar']),
+	id: z.string().uuid(),
+	position: z.number().int().min(0).max(10_000)
+});
+
 /** Question ou exercice en cours : la réponse mal formée est écartée seule. */
 const workSchema = z.object({
 	kind: z.enum(['question', 'exercise', 'python']),
@@ -81,12 +104,11 @@ const workSchema = z.object({
 	title: storableText(200).optional().catch(undefined),
 	seed: z.number().int().optional().catch(undefined),
 	variation: z.number().int().min(0).max(1000).optional().catch(undefined),
-	answer: z
-		.array(storableText(MAX_WORK_ANSWER_CHARS))
-		.max(50)
-		.refine((parts) => parts.join('').length <= MAX_WORK_ANSWER_CHARS)
-		.optional()
-		.catch(undefined)
+	answer: workCasesSchema.optional().catch(undefined),
+	values: workCasesSchema.optional().catch(undefined),
+	asChoice: z.literal(true).optional().catch(undefined),
+	correction: workCorrectionSchema.optional().catch(undefined),
+	source: questionSourceSchema.optional().catch(undefined)
 });
 
 /** Chaque entrée est jugée seule : une question illisible n'emporte pas les autres. */

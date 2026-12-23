@@ -2,15 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, partie 4 commencée._
+_Mis à jour le 2026-12-23, partie 4 codée._
 
-- **État** : parties 1 à 3 mergées (#4479, #4484, #4486), textes tapés visibles (#4490). Partie 4
-  (question et correction, pour déboguer) validée par David le 2026-12-23, en cours
-- **Prochaine action** : partie 4, § Phase 0 bis
+- **État** : parties 1 à 3 mergées (#4479, #4484, #4486, #4490). Partie 4 (question et correction, pour
+  déboguer) codée et vérifiée à l'écran, PR à merger
+- **Prochaine action** : CI et merge de la partie 4, puis demander à David s'il clôt le chantier
 - **En attente de David** : `pnpm deploy:prod`, quand il le décide
-- **Pièges** : l'auteur relit son signalement → un modèle caché (contrôle, Grand Prix, Czar) ne s'écrit
-  jamais dans `session_context`, il se joint à la lecture par l'admin ; nouvelle conversation →
-  `PRIVATE_SEGMENTS` ou `data-capture="exclude"` ; image non essayée sur un vrai iPhone
+- **Pièges** : l'auteur relit son signalement → un modèle caché ne s'écrit jamais dans
+  `session_context` ; nouvelle conversation → `PRIVATE_SEGMENTS` ou `data-capture="exclude"` ; nouvelle
+  carte à deux faces → `data-capture-flip` et `data-capture-face` ; `test:verifs` : filtre
+  `'verifs/un-souci'`, car « un-souci » est dans le nom du worktree et lance TOUT ; image non essayée
+  sur un vrai iPhone
 - **Worktree** : `ubumaths-wt-un-souci-correction`
 
 ## Pourquoi
