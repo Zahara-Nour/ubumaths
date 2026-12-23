@@ -1,16 +1,16 @@
 ---
 title: Écarts — sauvegarde des exercices, suite (L244)
 date: 2026-12-23
-status: phase 0 à valider par David
+status: codé, revues puis PR
 ---
 
 # Écarts : sauvegarde des exercices, suite
 
 ## Reprendre ici
 
-- **État** : L244 vérifié dans le code et le schéma, vrai. Rien de codé.
-- **Prochaine action** : après la réponse de David, tests d'intégration rouges, puis `exercise-backup.ts` et `validation/backup.ts`.
-- **En attente de David** : la question de la phase 0 (« remplacer »).
+- **État** : phase 0 validée (choix A) ; code, tests d'intégration et doc écrits.
+- **Prochaine action** : revues `code-reviewer` et `security-auditor`, PR, `pnpm pr:merger`, puis clore L244.
+- **En attente de David** : rien.
 - **Pièges** : les points du programme s'écrivent APRÈS les notions (trigger `exercise_curriculum_points_rules`) et se retirent AVANT elles (`exercise_classifications_guard_point_tags`) ; une seule notion principale par exercice (index unique) ; `source` est réécrit par la base quand il y a un sujet.
 - **Worktree** : `../ubumaths-wt-ecarts-sauvegarde-exercices-2`, branche `fix/ecarts-sauvegarde-exercices-2`.
 
@@ -23,12 +23,12 @@ Compté en prod (lecture seule) : 487 exercices, dont 486 avec notions, thèmes 
 - Exercice supprimé puis restauré : il revient sans rien de tout cela.
 - Exercice encore en base, « remplacer » : son rangement actuel reste, la sauvegarde n'y touche pas.
 
-## Phase 0 (à valider)
+## Phase 0 (validée par David le 2026-12-23, choix A)
 
 **Question d'accès** : qui pourra lire quoi, qu'il ne pouvait pas lire avant ? L'admin, par le fichier de sauvegarde seulement : le rangement des exercices privés du prof, dont il a déjà le contenu dans ce fichier. Personne d'autre. Pas de migration.
 
 - **Nominal** : le fichier contient, pour chaque exercice, ses notions (la principale, l'ordre), ses thèmes, ses points du programme, son sujet d'examen avec le numéro, son type de source. Un exercice supprimé puis restauré les retrouve tous. JSON et SQL.
 - **Limite** : ancien fichier, sans ces informations → l'exercice revient comme aujourd'hui, et un exercice encore en base garde son rangement.
-- **Erreur** : une notion, un thème, un point ou un sujet disparu depuis, un thème archivé, ou un numéro de sujet pris par un autre exercice → l'exercice revient quand même, sans cet élément, et le compte rendu le nomme.
+- **Erreur** : une notion, un thème, un point ou un sujet disparu depuis, un thème archivé, ou un numéro de sujet pris par un autre exercice → l'exercice revient quand même, sans cet élément, et le compte rendu le signale (en JSON ; le fichier SQL l'écarte sans rien dire).
 - **« Ignorer »** : un exercice encore en base n'est pas touché, rangement compris (inchangé).
-- **« Remplacer », question ouverte** : le rangement ajouté depuis la sauvegarde est-il retiré (A, recommandé : les étiquettes font déjà ainsi, `syncResourceTags`) ou gardé (B) ?
+- **« Remplacer »** (choix A) : le rangement redevient celui du fichier, ce qui a été ajouté depuis est retiré, comme les étiquettes (`syncResourceTags`).

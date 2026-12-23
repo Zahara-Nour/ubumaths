@@ -149,8 +149,9 @@ prof n'approuve et ne modifie que des comptes d'élèves.
   niveau). Le parent reçoit un lien valable 7 jours qui crée le compte de l'enfant, sa classe à lui,
   et enregistre l'accord parental. « Renvoyer » (5 courriels au plus ; l'ancien lien ne marche
   plus), « Annuler ».
-- **Sauvegarde des exercices** : télécharger tous les exercices, privés du prof compris, et leurs
-  modèles, et les restaurer (taper `RESTAURER`). Ce n'est pas une sauvegarde de toute la base.
+- **Sauvegarde des exercices** : télécharger tous les exercices, privés du prof compris, avec
+  leur rangement (notions, thèmes, points du programme, sujet d'examen), et leurs modèles, et les
+  restaurer (taper `RESTAURER`). Ce n'est pas une sauvegarde de toute la base.
 
 **L'élève de Seconde** : à sa première visite, la fenêtre « As-tu 15 ans ou plus ? ». « Oui » : pas
 besoin de l'accord des parents. « Non » : l'accord est demandé, avec 30 jours pour l'obtenir. Il ne
@@ -463,6 +464,17 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   révoqué depuis la sauvegarde reste révoqué. Tests :
   `tests/integration/sauvegarde-exercices-admin.test.ts`.
   Quatre tables : `exercises`, `exercise_templates`, `exercise_favorites`, `exercise_share_tokens`.
+  Rangement de l'exercice (L244, 2026-12-23 ; `src/lib/server/admin/exercise-backup-placement.ts`) :
+  ses notions, ses thèmes, ses points du programme, son sujet d'examen avec le numéro et son type de
+  source partent dans son enregistrement (`classifications`, `theme_ids`, `point_ids`,
+  `exam_paper_id`, `exam_exercise_number`, `source_type_id`), en JSON comme en SQL. « Remplacer »
+  remet le rangement exactement comme dans le fichier : ce qui a été ajouté depuis est retiré
+  (David, 2026-12-23). Un fichier antérieur, sans ces clés, laisse le rangement en place. Un élément
+  qui ne peut pas revenir (disparu, thème archivé, point hors des notions de l'exercice, numéro de
+  sujet pris par un autre exercice) est écarté et l'exercice revient sans lui : le compte rendu JSON
+  le signale, le fichier SQL l'écarte sans rien dire. Les listes de référence elles-mêmes (arbre,
+  thèmes, points, sujets) ne sont pas sauvegardées. Test :
+  `tests/integration/sauvegarde-exercices-rangement.test.ts`.
   Le titre anglais (`exercises.translations`) est sauvegardé et restauré ; une sauvegarde antérieure
   à la colonne ne l'efface pas à la restauration. De même pour « possible aussi en… »
   (`exercises.extra_grades`, ADR 0058) : sauvegardé (JSON et SQL), restauré, gardé en place quand
