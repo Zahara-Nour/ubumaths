@@ -2,16 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, après #4509._
+_Mis à jour le 2026-12-23, PR 2 en cours._
 
-- **État** : L241 corrigé et mergé (#4509), en ligne au prochain `deploy:prod`. L242 reproduit, pas corrigé.
-- **Prochaine action** : dès la réponse à Q2, PR 2 = migration de L242 (le déclencheur copie les réglages au lieu de
-  les déplacer), avec le test rouge à reprendre : `git show 340df4dc59` (`versions-fiche-ancien-membre.test.ts`).
-- **En attente de David** : Q2, comportements B6 à B8 (posée le 2026-12-23).
+- **État** : L241 mergé (#4509). L242 : B6 à B8 validés par David le 2026-12-23, migration `20261223213441` et tests
+  écrits, verts en local.
+- **Prochaine action** : revues, PR 2, merge, `db:migrate` (additive, question d'accès tranchée), puis clôture du lot.
+- **En attente de David** : rien.
 - **À la clôture** : L241 au registre et dans « Attend David » (`deploy:prod`), comme les autres correctifs mergés.
-- **Pièges** : `versions-fiche-affectations.test.ts` attend l'ancien comportement (réglages déplacés, effacés) : à
-  adapter. MCP Supabase refusé (session sans jeton, L240) : comptes en prod non refaits.
-- **Worktree / branche** : retirés après #4509 ; à recréer (`../ubumaths-wt-ecarts-fiches-corrections-2`).
+- **Pièges** : MCP Supabase refusé (session sans jeton, L240) : comptes en prod non refaits.
+- **Worktree / branche** : `../ubumaths-wt-ecarts-fiches-corrections-2`, `fix/ecarts-fiches-corrections-2-l242`.
 
 ## Constat (2026-12-23)
 
@@ -37,7 +36,7 @@ L241 (Q1, **validés par David le 2026-12-23**) :
 - **B5** Distributions existantes : rien ne s'ouvre tout seul ; il faut un geste du prof. Modifier le titre ou les dates
   ne touche plus aux corrections.
 
-L242 (Q2) :
+L242 (Q2, **validés par David le 2026-12-23**) :
 
 - **B6** Correction masquée avant le changement de version : elle reste masquée pour l'ancien membre.
 - **B7** Il garde les réglages du jour du changement ; ceux que le prof change ensuite valent pour la nouvelle version.
@@ -58,3 +57,10 @@ Revue des deux PR : `code-reviewer` + `security-auditor`.
 - Laissé : une date passée restée en base est préremplie en mode « Programmé » (elle se voit, il faut « OK »).
 - À l'écran (base locale, comptes fictifs) : « Immédiat » coupé, élève 0 correction sur 11, prof « Masquées » ; « OK »,
   prof « Visibles », élève 11 sur 11 et badge ; modification de la distribution, corrections inchangées.
+
+## PR 2 (L242)
+
+- Le déclencheur recopie les réglages au lieu de les déplacer. Tests rouges sans la migration (relevé avant de l'écrire,
+  et rejoué par le test du rollback).
+- Retour à une version déjà servie : une seule ligne de réglage par exercice et par version, donc les réglages actuels
+  s'appliquent aussi à l'ancien membre ; une correction masquée d'un exercice absent entre-temps reste masquée.

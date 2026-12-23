@@ -8,8 +8,8 @@
  * 1. Reprise : le rollback écrit en commentaire retire les règles ; la migration rejouée les remet.
  * 2. Une affectation ne désigne qu'une version PRÊTE de sa fiche (VF006), à la création comme au
  *    changement de version, par PostgREST direct aussi.
- * 3. Changement de version : les réglages « correction visible » suivent la référence fixe ; celui
- *    d'un exercice absent de la nouvelle version est effacé (Q14) ; les signalements restent sur
+ * 3. Changement de version : les réglages « correction visible » suivent la référence fixe ; la
+ *    version quittée garde les siens (L242) ; les signalements restent sur
  *    la ligne de l'ancienne version (A10) ; l'élève lit la nouvelle version, plus l'ancienne.
  * 4. Référence fixe et version d'une ligne ou d'une section ne changent plus (VF007).
  * 5. Routes : POST et PATCH d'une affectation choisissent la version (prête, de la fiche, sinon
@@ -350,7 +350,7 @@ describe('une affectation ne désigne qu’une version prête de sa fiche (VF006
 // ============================================================================
 
 describe('changement de version d’une affectation', () => {
-	it('les réglages suivent la référence fixe ; celui d’un exercice retiré est effacé (Q14)', async () => {
+	it('les réglages suivent la référence fixe ; la version quittée garde les siens (L242)', async () => {
 		const fiche = await nouvelleFiche();
 		const affectation = await affecter(fiche.id, fiche.v1);
 		await sql(
@@ -377,9 +377,10 @@ describe('changement de version d’une affectation', () => {
 			 from public.worksheet_assignment_exercise_settings where assignment_id = $1`,
 			[affectation]
 		);
-		expect(reglages).toEqual([
-			{ worksheet_exercise_id: await ligneDansVersion(fiche.ligneA, v2), show_correction: true }
-		]);
+		// A suit en v2 ; B, retiré de la v2, n'y a pas de réglage (Q14) ; la v1 est intacte
+		const attendus = [fiche.ligneA, fiche.ligneB, await ligneDansVersion(fiche.ligneA, v2)];
+		expect(reglages.map((r) => r.worksheet_exercise_id).sort()).toEqual(attendus.sort());
+		expect(reglages.every((r) => r.show_correction)).toBe(true);
 	});
 
 	it('l’admin passe l’affectation d’un prof à la v2 : les réglages suivent aussi', async () => {
@@ -398,11 +399,11 @@ describe('changement de version d’une affectation', () => {
 			.select('id');
 		expect(error).toBeNull();
 		expect(data).toHaveLength(1);
-		const reglage = await un<{ worksheet_exercise_id: string }>(
-			'select worksheet_exercise_id from public.worksheet_assignment_exercise_settings where assignment_id = $1',
-			[affectation]
+		await un(
+			`select 1 from public.worksheet_assignment_exercise_settings
+			 where assignment_id = $1 and worksheet_exercise_id = $2`,
+			[affectation, await ligneDansVersion(fiche.ligneA, v2)]
 		);
-		expect(reglage.worksheet_exercise_id).toBe(await ligneDansVersion(fiche.ligneA, v2));
 	});
 
 	it('un signalement reste sur la ligne de l’ancienne version ; l’élève lit la nouvelle (A10)', async () => {
