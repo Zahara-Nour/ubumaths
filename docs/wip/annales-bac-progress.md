@@ -2,20 +2,21 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, après #4485 (dernière PR mergée)._
+_Mis à jour le 2026-12-23, après #4487 (dernière PR mergée)._
 
-- **État** : lots 7a (#4473, #4480, #4482) et 7b (#4485) en base de prod ; lot 7c, première moitié (161 exercices de
-  1re spé : calcul, second degré, dérivation, exponentielle, fonctions, suites, automatismes) : PR ouverte.
-- **Prochaine action** : lot 7c, seconde moitié (134 : géométrie, géométrie repérée, trigonométrie, optimisation,
-  probabilités, variables aléatoires ; dont l'annale `probabilites-zemf53fp`), worktree neuf : reprendre la migration
+- **État** : lots 7a, 7b et 7c première moitié (#4487, 161 exercices de 1re spé) **en base de prod** : 352 exercices
+  classés, il en reste 134 (et « debug »). Rien d'ouvert.
+- **Prochaine action** : lot 7c, seconde moitié (`topic` Géométrie, Géométrie repérée, Fonctions trigonométriques,
+  Optimisation, Probabilités, Variables aléatoires), worktree neuf : reprendre la migration
   `20261223095425_exercices_classement_premiere_1.sql` et son test, autres valeurs ; suivre les réponses sur 7a et 7c.
+  Annale `probabilites-zemf53fp` : « Jeunes et abonnés au cinéma », juin 2026 Antilles, ex. 2 (vérifié sur le sujet).
   Ensuite **lot 7d** (titres, corrections, tous les champs), puis l'import (PR 8).
-- **En attente de David** : `deploy:prod`, à sa demande explicite.
+- **En attente de David** : `deploy:prod`, à sa demande explicite ; son avis, non bloquant, sur les hésitations du lot 7c.
 - **Pièges** : le contenu d'un exercice vit dans `exercise_versions.variations` (`statement_md`, `solution_md`, et
   `translations.en`). `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la
   plateforme d'origine. Corps de commit : lignes ≤ 100 caractères. `db:migrate` refusé (« inserted before ») :
   `pnpm db:migrate --dry-run --include-all`, puis sans `--dry-run` si la liste ne contient que du mergé.
-- **Worktree** : `ubumaths-wt-annales-bac-1re` jusqu'au merge ; ensuite aucun (à créer : `ubumaths-wt-annales-bac-1re-2`).
+- **Worktree** : aucun (à créer : `ubumaths-wt-annales-bac-1re-2`).
 
 ## But
 
