@@ -1,0 +1,182 @@
+{
+	"title": "Perpendiculaire au compas, avec le moins de traits possible",
+	"description": "Épure : construire la perpendiculaire à une droite passant par un point, hors de la droite puis sur la droite, à la règle et au compas ; le nombre de traits est comparé à la construction la plus courte connue",
+	"grades": ["6"],
+	"level": 5,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "À la règle et au compas, construis la perpendiculaire à la droite $(BC)$ qui passe par $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite p = perpendiculaire(A, BC)\ngestes: 3\ntracer: c1 = cercle(B, passant=A)\ntracer: c2 = cercle(C, passant=A)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: p = droite(P, Q)\n---\nB = point({{b}}, 4, etiquette=\"bas\")\nC = point({{c}}, {{eval:3+h/2;d}}, etiquette=\"bas\")\nA = point({{a}}, 6.5)\nBC = droite(B, C)\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..2"
+				},
+				{
+					"name": "c",
+					"expression": "8..9"
+				},
+				{
+					"name": "h",
+					"expression": "0..4"
+				},
+				{
+					"name": "a",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Deux cercles qui passent par $A$.** On trace le cercle de centre $B$ et le cercle de centre $C$ qui passent par $A$ : ils se recoupent en un point $P$.",
+					"**La droite.** $BA = BP$ et $CA = CP$ : $B$ et $C$ sont sur la médiatrice de $[AP]$. La droite $(BC)$ est donc cette médiatrice, et $(AP)$ lui est perpendiculaire."
+				]
+			},
+			"hint": "Cherche un point $P$ pour que $(BC)$ soit la médiatrice de $[AP]$."
+		},
+		{
+			"statement": "Le point $A$ est sur la droite $(BC)$. À la règle et au compas, construis la perpendiculaire à $(BC)$ qui passe par $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite p = perpendiculaire(A, BC)\ngestes: 4\ntracer: c = cercle(A, passant=B)\ntracer: M = intersection(c, BC, 2)\ntracer: c1 = cercle(B, passant=M)\ntracer: c2 = cercle(M, passant=B)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: p = droite(P, Q)\n---\nB = point({{eval:p-2;d}}, {{eval:4-h/2;d}}, etiquette=\"bas\")\nA = point({{p}}, 4, etiquette=\"bas\")\nC = point({{eval:p+3;d}}, {{eval:4+3*h/4;d}}, etiquette=\"bas\")\nBC = droite(B, C)\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "4..6"
+				},
+				{
+					"name": "h",
+					"expression": "0..1"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**$A$ devient un milieu.** Le cercle de centre $A$ qui passe par $B$ recoupe $(BC)$ en un point $M$ : $A$ est le milieu de $[BM]$.",
+					"**La médiatrice de $[BM]$.** On trace le cercle de centre $B$ qui passe par $M$, le cercle de centre $M$ qui passe par $B$, puis la droite qui joint leurs deux croisements. Elle est perpendiculaire à $(BC)$ et passe par le milieu $A$."
+				]
+			},
+			"hint": "Construis sur $(BC)$ un segment dont $A$ est le milieu."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "A hors de (BC) : deux cercles et la droite",
+			"variationIndex": 0,
+			"variables": {
+				"b": "1",
+				"c": "9",
+				"h": "4",
+				"a": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(1;4;4;6.5)|cercle(9;5;4;6.5)|droite(4;6.5;4.52307692307692;2.31538461538462)"
+			]
+		},
+		{
+			"description": "Un trait de trop : juste quand même",
+			"variationIndex": 0,
+			"variables": {
+				"b": "1",
+				"c": "9",
+				"h": "4",
+				"a": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(1;4;4;6.5)|cercle(9;5;4;6.5)|droite(4;6.5;4.52307692307692;2.31538461538462)|droite(4;6.5;1;4)"
+			]
+		},
+		{
+			"description": "Droite bien placée, mais à l’œil",
+			"variationIndex": 0,
+			"variables": {
+				"b": "1",
+				"c": "9",
+				"h": "4",
+				"a": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(4;6.5;4.26153846153846;4.40769230769231)"]
+		},
+		{
+			"description": "Médiatrice de [BC] à la place",
+			"variationIndex": 0,
+			"variables": {
+				"b": "1",
+				"c": "9",
+				"h": "4",
+				"a": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"cercle(1;4;9;5)|cercle(9;5;1;4)|droite(4.13397459621556;11.42820323027551;5.86602540378444;-2.42820323027551)"
+			]
+		},
+		{
+			"description": "Rien de tracé",
+			"variationIndex": 0,
+			"variables": {
+				"b": "1",
+				"c": "9",
+				"h": "4",
+				"a": "4"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "A sur (BC) : trois cercles et la droite",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"h": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(5;4;3;3.5)|cercle(3;3.5;7;4.5)|cercle(7;4.5;3;3.5)|droite(4.13397459621556;7.46410161513776;5.86602540378444;0.53589838486225)"
+			]
+		},
+		{
+			"description": "A sur (BC) : droite bien placée, mais à l’œil",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"h": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(5;4;4.13397459621556;7.46410161513776)"]
+		},
+		{
+			"description": "A sur (BC) : médiatrice de [BC] à la place",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"h": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"cercle(3;3.5;8;4.75)|cercle(8;4.75;3;3.5)|droite(4.41746824526945;8.45512701892219;6.58253175473055;-0.20512701892219)"
+			]
+		}
+	],
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > médiatrice et bissectrice",
+		"point": "6-167"
+	}
+}

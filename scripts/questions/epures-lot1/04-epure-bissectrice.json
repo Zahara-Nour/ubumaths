@@ -1,0 +1,235 @@
+{
+	"title": "Bissectrice au compas, avec le moins de traits possible",
+	"description": "Épure : construire la bissectrice d’un angle (aigu, obtus, angle d’un triangle) à la règle et au compas ; le nombre de traits est comparé à la construction la plus courte connue",
+	"grades": ["6"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "À la règle et au compas, construis la bissectrice de l’angle $\\widehat{AOB}$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite d = bissectrice(A, O, B)\ngestes: 4\ntracer: c = cercle(O, passant=A)\ntracer: P = intersection(c, v, 2)\ntracer: c1 = cercle(A, passant=O)\ntracer: c2 = cercle(P, passant=O)\ntracer: R = intersection(c1, c2, 1)\ntracer: S = intersection(c1, c2, 2)\ntracer: d = droite(R, S)\n---\nO = point(1.5, 1, etiquette=\"bas\")\nH = point(4.5, 1, visible=faux)\nK = point(6.0, 1, visible=faux)\nA = rotation(H, angle={{f}}, centre=O, etiquette=\"bas\")\nB = rotation(K, angle={{eval:f+a}}, centre=O)\nu = demidroite(O, A)\nv = demidroite(O, B)\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "40..80"
+				},
+				{
+					"name": "f",
+					"expression": "0..15"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Deux points à égale distance de $O$.** Le cercle de centre $O$ qui passe par $A$ coupe $[OB)$ en un point $P$ : $OP = OA$.",
+					"**Deux cercles de même rayon.** On trace le cercle de centre $A$ et le cercle de centre $P$ qui passent par $O$ : ils se recoupent en un point $R$. Le quadrilatère $OARP$ a quatre côtés de même longueur.",
+					"**La droite.** La droite $(OR)$ est un axe de symétrie de l’angle : elle le partage en deux angles de même mesure, c’est la bissectrice."
+				]
+			},
+			"hint": "Commence par un cercle de centre $O$ : il donne deux points à égale distance de $O$, un sur chaque côté."
+		},
+		{
+			"statement": "À la règle et au compas, construis la bissectrice de l’angle $\\widehat{AOB}$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite d = bissectrice(A, O, B)\ngestes: 4\ntracer: c = cercle(O, passant=A)\ntracer: P = intersection(c, v, 2)\ntracer: c1 = cercle(A, passant=O)\ntracer: c2 = cercle(P, passant=O)\ntracer: R = intersection(c1, c2, 1)\ntracer: S = intersection(c1, c2, 2)\ntracer: d = droite(R, S)\n---\nO = point(5, 1.5, etiquette=\"bas\")\nH = point(8, 1.5, visible=faux)\nK = point(9.5, 1.5, visible=faux)\nA = rotation(H, angle={{f}}, centre=O, etiquette=\"bas\")\nB = rotation(K, angle={{eval:f+a}}, centre=O)\nu = demidroite(O, A)\nv = demidroite(O, B)\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "100..140"
+				},
+				{
+					"name": "f",
+					"expression": "0..20"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Deux points à égale distance de $O$.** Le cercle de centre $O$ qui passe par $A$ coupe $[OB)$ en un point $P$ : $OP = OA$.",
+					"**Deux cercles de même rayon.** On trace le cercle de centre $A$ et le cercle de centre $P$ qui passent par $O$ : ils se recoupent en un point $R$. Le quadrilatère $OARP$ a quatre côtés de même longueur.",
+					"**La droite.** La droite $(OR)$ est un axe de symétrie de l’angle : elle le partage en deux angles de même mesure, c’est la bissectrice."
+				]
+			},
+			"hint": "Commence par un cercle de centre $O$ : il donne deux points à égale distance de $O$, un sur chaque côté."
+		},
+		{
+			"statement": "À la règle et au compas, construis la bissectrice de l’angle $\\widehat{BAC}$ du triangle $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite d = bissectrice(B, A, C)\ngestes: 4\ntracer: c = cercle(A, passant=B)\ntracer: P = intersection(c, v, 2)\ntracer: c1 = cercle(B, passant=A)\ntracer: c2 = cercle(P, passant=A)\ntracer: R = intersection(c1, c2, 1)\ntracer: S = intersection(c1, c2, 2)\ntracer: d = droite(R, S)\n---\nA = point(1.5, 1.5, etiquette=\"bas-gauche\")\nB = point({{eval:5+g/2;d}}, {{eval:1.5+h/2;d}}, etiquette=\"droite\")\nC = point({{eval:3+j/2;d}}, 7)\nsegment(A, B)\nv = segment(A, C)\nsegment(B, C)\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "0..1"
+				},
+				{
+					"name": "h",
+					"expression": "0..2"
+				},
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Deux points à égale distance de $A$.** Le cercle de centre $A$ qui passe par $B$ coupe $[AC)$ en un point $P$ : $AP = AB$.",
+					"**Deux cercles de même rayon.** On trace le cercle de centre $B$ et le cercle de centre $P$ qui passent par $A$ : ils se recoupent en un point $R$. Le quadrilatère $ABRP$ a quatre côtés de même longueur.",
+					"**La droite.** La droite $(AR)$ est un axe de symétrie de l’angle : elle le partage en deux angles de même mesure, c’est la bissectrice."
+				]
+			},
+			"hint": "Commence par un cercle de centre $A$ : il donne deux points à égale distance de $A$, un sur chaque côté."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Angle aigu : trois cercles et la droite",
+			"variationIndex": 0,
+			"variables": {
+				"a": "60",
+				"f": "10"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(1.5;1;4.45442325903662;1.52094453300079)|cercle(4.45442325903662;1.52094453300079;1.5;1)|cercle(2.52606042997701;3.81907786235772;1.5;1)|droite(1.5;1;5.48048368901363;4.34002239535852)"
+			]
+		},
+		{
+			"description": "Angle aigu : droite bien placée, mais à l’œil",
+			"variationIndex": 0,
+			"variables": {
+				"a": "60",
+				"f": "10"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(1.5;1;5.48048368901363;4.34002239535852)"]
+		},
+		{
+			"description": "Angle aigu : médiatrice du segment à la place",
+			"variationIndex": 0,
+			"variables": {
+				"a": "60",
+				"f": "10"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"cercle(4.45442325903662;1.52094453300079;3.03909064496551;5.22861679353659)|cercle(3.03909064496551;5.22861679353659;4.45442325903662;1.52094453300079)|droite(0.53581858547019;2.14906666467847;6.95769531853194;4.60049466185891)"
+			]
+		},
+		{
+			"description": "Un trait de trop : juste quand même",
+			"variationIndex": 0,
+			"variables": {
+				"a": "60",
+				"f": "10"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(1.5;1;4.45442325903662;1.52094453300079)|cercle(4.45442325903662;1.52094453300079;1.5;1)|cercle(2.52606042997701;3.81907786235772;1.5;1)|droite(1.5;1;5.48048368901363;4.34002239535852)|droite(4.45442325903662;1.52094453300079;3.03909064496551;5.22861679353659)"
+			]
+		},
+		{
+			"description": "Rien de tracé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "60",
+				"f": "10"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Angle obtus : trois cercles et la droite",
+			"variationIndex": 1,
+			"variables": {
+				"a": "120",
+				"f": "10"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(5;1.5;7.95442325903662;2.02094453300079)|cercle(7.95442325903662;2.02094453300079;5;1.5)|cercle(3.07163717094038;3.79813332935693;5;1.5)|droite(5;1.5;6.026060429977;4.31907786235772)"
+			]
+		},
+		{
+			"description": "Angle obtus : droite bien placée, mais à l’œil",
+			"variationIndex": 1,
+			"variables": {
+				"a": "120",
+				"f": "10"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(5;1.5;6.026060429977;4.31907786235772)"]
+		},
+		{
+			"description": "Angle obtus : médiatrice du segment à la place",
+			"variationIndex": 1,
+			"variables": {
+				"a": "120",
+				"f": "10"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"cercle(7.95442325903662;2.02094453300079;2.10745575641057;4.9471999940354)|cercle(2.10745575641057;4.9471999940354;7.95442325903662;2.02094453300079)|droite(2.49672794050468;-1.57955012885812;7.56515107494251;8.54769465589431)"
+			]
+		},
+		{
+			"description": "Angle d’un triangle : trois cercles et la droite",
+			"variationIndex": 2,
+			"variables": {
+				"g": "1",
+				"h": "1",
+				"j": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(1.5;1.5;5.5;2)|cercle(5.5;2;1.5;1.5)|cercle(2.87761032914903;5.28842840515984;1.5;1.5)|droite(1.5;1.5;6.87761032914903;5.78842840515984)"
+			]
+		},
+		{
+			"description": "Angle d’un triangle : droite bien placée, mais à l’œil",
+			"variationIndex": 2,
+			"variables": {
+				"g": "1",
+				"h": "1",
+				"j": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(1.5;1.5;6.87761032914903;5.78842840515984)"]
+		},
+		{
+			"description": "Angle d’un triangle : médiatrice du segment à la place",
+			"variationIndex": 2,
+			"variables": {
+				"g": "1",
+				"h": "1",
+				"j": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"cercle(5.5;2;3.5;7)|cercle(3.5;7;5.5;2)|droite(0.16987298107781;2.76794919243112;8.83012701892219;6.23205080756888)"
+			]
+		}
+	],
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > médiatrice et bissectrice",
+		"point": "6-172"
+	}
+}
