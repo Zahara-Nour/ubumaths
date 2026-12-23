@@ -447,6 +447,12 @@
 					"delay": 0
 				},
 				{
+					"modele": "Carte : effectif et fréquence",
+					"templateId": "4a53c856-ba33-4cce-bafd-16f1456385d0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Exprimer une proportion en pourcentage",
 					"templateId": "ade95ae4-5374-4bb3-b31b-02b61e3c1ccc",
 					"quantity": 2,

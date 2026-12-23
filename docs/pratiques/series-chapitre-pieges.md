@@ -160,10 +160,9 @@ _À lire : étape 4, avant d'écrire les erreurs prévues._
   `expectedErrors` et les specs ajoutées changent, avant la simulation d'`update-published-questions`. Les titres
   recopiés en commentaire dans `LOTS` peuvent porter une espace insécable : le lint du pre-push la refuse.
 - Message d'erreur prévu qui contient une exponentielle seule (`$e^{x}$`, `$x = e^{X}$`) : `question:specs` le réécrit avec `\exponentialE` et la spec reste rouge ; l'écrire en mots (« l'exponentielle de $x$ ») (Logarithme de Tle spé, 2026-12-13).
-- **Case choix ou vrai/faux écrite par l'auteur : pas d'erreur prévue** (le générateur la refuse : « une erreur prévue
-  ne va que dans une case à écriture mathématique ordinaire… » ; `expectedErrorOfChoice` ne sert qu'au QCM tiré des
-  erreurs prévues ; outil n° 124). Ne pas promettre en phase 0 « un message par mauvaise option » : le piège de chaque
-  option va dans la correction (Produit scalaire de Tle spé, 2026-12-14).
+- **Case choix ou vrai/faux écrite par l'auteur : un message par mauvaise option** depuis l'outil n° 124 (2026-12-23) :
+  `expectedErrors` de la case, `answer` = indice de l'option dans l'ordre écrit (0 = la première), jamais une bonne
+  réponse. Les modèles publiés avant n'en ont pas (Produit scalaire de Tle spé : piège dit dans la correction).
 - Erreurs prévues de modèles publiés à coordonnées tirées : beaucoup de candidates égalent la bonne réponse sur un tirage
   (produit scalaire nul, longueur 1, coordonnée nulle, triangle isocèle). Les faire parcourir sur les tirages par
   script (l'agent du Produit scalaire : 120 000 à 400 000 tirages par erreur) ; il reste parfois une erreur, ou aucune
@@ -400,3 +399,7 @@ _À lire : étape 6._
 - Dernier chapitre d'un niveau : relire **toutes** les lignes « quand elle existera » des niveaux suivants, pas seulement
   celle du chapitre ; les cartes publiées par les chapitres précédents y restaient en attente (5e, 2026-12-22 : cinq
   Préparations de 3e et de 4e).
+- Fin d'un niveau : ne pas s'en tenir aux lignes « À revoir » des journaux. Lister dans les fichiers
+  `scripts/series/chapitres/*.json` les séries de section « Préparation » sans carte de Cours, et les croiser avec les
+  Cours et Cartes publiés du niveau fini (titres « Cours : » **et** « Carte : ») : des lignes dites « rien ne manque »
+  datent d'avant ces cartes.

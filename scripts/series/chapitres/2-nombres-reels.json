@@ -992,6 +992,24 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : la droite graduée et les nombres relatifs",
+					"templateId": "cce7d1c9-81b2-4660-ab9d-fb11643e8f5c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : comparer deux nombres relatifs",
+					"templateId": "9fa2af06-fc63-481c-94ed-e97ec715393c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : comparer deux fractions de dénominateurs quelconques",
+					"templateId": "77a921eb-6127-4743-96af-ed4f49a3f9e5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Lire l'abscisse d'un point sur une droite graduée",
 					"templateId": "2f1302fe-9caf-42b8-823d-a33dcd9c7681",
 					"quantity": 1,
@@ -1028,6 +1046,12 @@
 			"title": "2nde · Préparation · Racines carrées et rationnels",
 			"section": "Préparation",
 			"items": [
+				{
+					"modele": "Cours : la racine carrée d'un nombre (carte)",
+					"templateId": "62812376-ae70-4fb9-9234-9f528c8ba21b",
+					"quantity": 1,
+					"delay": 0
+				},
 				{
 					"modele": "Existence d'une racine carrée",
 					"templateId": "ee4e4979-12cf-46c6-b631-ac148b1df005",

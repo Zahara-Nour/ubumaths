@@ -10,7 +10,7 @@ _Mis à jour le 2026-12-22 : chantier clos, journal archivé._
 
 ---
 
-Skill `series-chapitre`, niveau `4`, chapitre 12 du journal d'année ([quatrieme-progress.md](../../wip/quatrieme-progress.md)).
+Skill `series-chapitre`, niveau `4`, chapitre 12 du journal d'année ([quatrieme-progress.md](quatrieme-progress.md)).
 
 ## Chapitre (prod, lecture seule, 2026-12-21)
 

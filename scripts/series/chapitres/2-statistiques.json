@@ -722,6 +722,18 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : la moyenne pondérée d'une série (carte)",
+					"templateId": "9dc7c5b6-312e-441a-9ff6-fe067375c1b4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la médiane d'une petite série (carte)",
+					"templateId": "81861649-3b7e-465d-b9b1-247192212fb7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Cours : la boîte à moustaches (carte)",
 					"templateId": "db441365-b5e1-462a-b351-08688b7f34bd",
 					"quantity": 1,

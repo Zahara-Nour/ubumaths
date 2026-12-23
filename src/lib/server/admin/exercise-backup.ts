@@ -2,7 +2,8 @@
  * Admin Exercise Backup/Restore Functions
  *
  * Handles exporting and importing complete exercise backups including:
- * - exercises
+ * - exercises, with their versions, tags and placement (notions, themes, curriculum points, exam
+ *   paper, source type: `exercise-backup-placement.ts`)
  * - exercise_templates
  * - exercise_favorites
  * - exercise_share_tokens
@@ -29,6 +30,15 @@ import {
 } from '#lib/server/validation/backup.ts';
 import { fetchTagNamesForResources, syncResourceTags } from '#lib/server/resource-tags.ts';
 import { consistentSearchIndexed } from '#lib/server/exercise-search-indexed.ts';
+import { fetchAllPages } from '#lib/server/admin/backup-pages.ts';
+import {
+	createPlacementRestorer,
+	emptyPlacement,
+	fetchAllPlacements,
+	linksSQL,
+	sourceColumnsSQL,
+	type PlacementRestorer
+} from '#lib/server/admin/exercise-backup-placement.ts';
 import { asExerciseFormat } from '#lib/types/exercise-row.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
@@ -188,6 +198,9 @@ export async function exportBackupJSON(
 	// Toutes les versions de tous les exercices (ADR 0044), par numéro croissant
 	const versionsByExercise = await fetchAllVersions(supabase);
 
+	// Notions, thèmes et points du programme
+	const placements = await fetchAllPlacements(supabase);
+
 	// Tags depuis `resource_tags`, en requêtes groupées.
 	const tagsByExercise = await fetchAllTagNames(
 		supabase,
@@ -268,7 +281,11 @@ export async function exportBackupJSON(
 			updated_at: ex.updated_at,
 			created_by: ex.created_by,
 			_created_by_email: profile?.email,
-			versions
+			versions,
+			exam_paper_id: ex.exam_paper_id,
+			exam_exercise_number: ex.exam_exercise_number,
+			source_type_id: ex.source_type_id,
+			...(placements.get(ex.id) ?? emptyPlacement())
 		};
 	});
 
@@ -321,6 +338,9 @@ export async function exportBackupJSON(
 		metadata: {
 			tables_included: [
 				'exercises',
+				'exercise_classifications',
+				'exercise_theme_links',
+				'exercise_curriculum_points',
 				'exercise_templates',
 				'exercise_favorites',
 				'exercise_share_tokens'
@@ -393,10 +413,12 @@ export async function exportBackupSQL(
 			// tag-normalization migration); they are emitted as exercise_tags junction rows below.
 			// Le contenu (variations, shared, generic_functions) ne vit plus sur `exercises` : il part dans
 			// les INSERT INTO exercise_versions qui suivent (ADR 0044).
+			const sourceColumns = sourceColumnsSQL(ex, escapeSQL);
 			lines.push(`INSERT INTO exercises (
   id, slug, title, source, category, format,
   grades, extra_grades, topic, is_public, search_indexed, distribution_mode, variables,
-  resources, translations, created_at, updated_at, created_by
+  resources, translations, exam_paper_id, exam_exercise_number, source_type_id,
+  created_at, updated_at, created_by
 ) VALUES (
   ${escapeSQL(ex.id)},
   ${escapeSQL(ex.slug)},
@@ -413,6 +435,9 @@ export async function exportBackupSQL(
   ${escapeSQL(ex.variables)},
   ${escapeSQL(ex.resources)},
   ${escapeSQL(ex.translations ?? null)},
+  ${sourceColumns.exam_paper_id},
+  ${sourceColumns.exam_exercise_number},
+  ${sourceColumns.source_type_id},
   ${escapeSQL(ex.created_at)},
   ${escapeSQL(ex.updated_at)},
   ${escapeSQL(ex.created_by)}
@@ -431,6 +456,9 @@ export async function exportBackupSQL(
   variables = EXCLUDED.variables,
   resources = EXCLUDED.resources,
   translations = EXCLUDED.translations,
+  exam_paper_id = EXCLUDED.exam_paper_id,
+  exam_exercise_number = EXCLUDED.exam_exercise_number,
+  source_type_id = EXCLUDED.source_type_id,
   updated_at = EXCLUDED.updated_at;`);
 			lines.push('');
 
@@ -456,6 +484,10 @@ export async function exportBackupSQL(
   updated_at = EXCLUDED.updated_at;`);
 				lines.push('');
 			}
+
+			// Notions, points du programme, thèmes
+			lines.push(linksSQL(ex, escapeSQL));
+			lines.push('');
 
 			// Tags via the exercise_tags junction (source of truth since the
 			// tag-normalization migration). For each tag name we: (1) ensure the
@@ -655,7 +687,8 @@ export async function restoreFromBackup(
 	const validUserIds = new Set(existingUsers.map((u) => u.id));
 
 	// 1. Restore exercises (no FK dependencies in backup scope)
-	await restoreExercises(supabase, backup.data.exercises, opts, validUserIds, result);
+	const placement = createPlacementRestorer(supabase, result);
+	await restoreExercises(supabase, backup.data.exercises, opts, validUserIds, placement, result);
 
 	// Get existing exercise IDs after restore
 	const existingExercises = await fetchAllPages('Exercices illisibles', (from, to) =>
@@ -692,29 +725,8 @@ export async function restoreFromBackup(
 	return result;
 }
 
-/** Lignes par lecture : PostgREST plafonne une lecture non bornée, sans erreur */
-const PAGE_SIZE = 1000;
-
 /** Identifiants par lecture des étiquettes : ils partent dans l'adresse, dont la taille est bornée */
 const TAGS_BATCH_SIZE = 50;
-
-/** Toutes les lignes d'une requête, page par page (ordre total exigé dans `readPage`). */
-async function fetchAllPages<Row>(
-	failure: string,
-	readPage: (
-		from: number,
-		to: number
-	) => PromiseLike<{ data: Row[] | null; error: { message: string } | null }>
-): Promise<Row[]> {
-	const rows: Row[] = [];
-	for (let from = 0; ; from += PAGE_SIZE) {
-		const { data, error } = await readPage(from, from + PAGE_SIZE - 1);
-		if (error) throw new Error(`${failure} : ${error.message}`);
-		const page = data ?? [];
-		for (const row of page) rows.push(row);
-		if (page.length < PAGE_SIZE) return rows;
-	}
-}
 
 /** Les étiquettes de tous les exercices, par lots d'identifiants. */
 async function fetchAllTagNames(
@@ -869,6 +881,7 @@ async function restoreExercises(
 	records: ExerciseBackupRecord[],
 	options: RestoreOptions,
 	validUserIds: Set<string>,
+	placement: PlacementRestorer,
 	result: RestoreResult
 ): Promise<void> {
 	for (const record of records) {
@@ -915,6 +928,8 @@ async function restoreExercises(
 					continue;
 				}
 
+				const sourceColumns = await placement.sourceColumns(record);
+
 				// Replace - Note: statement_md and solution_md are no longer in DB schema.
 				// Tags are NOT written here; they go through the junction below.
 				const { data: updated, error } = await supabase
@@ -941,6 +956,7 @@ async function restoreExercises(
 						...(record.translations !== undefined && {
 							translations: record.translations as Json | null
 						}),
+						...sourceColumns,
 						updated_at: new Date().toISOString()
 					})
 					.eq('id', record.id)
@@ -956,6 +972,7 @@ async function restoreExercises(
 				} else {
 					await restoreVersions(supabase, record, createdBy, result);
 					await attachBackupTags(supabase, record.id, recordTags, result, record.id);
+					await placement.restoreLinks(record);
 					result.stats.exercises.replaced++;
 				}
 			} else {
@@ -978,6 +995,7 @@ async function restoreExercises(
 					variables: record.variables as Json,
 					resources: record.resources as Json | null,
 					translations: (record.translations ?? null) as Json | null,
+					...(await placement.sourceColumns(record)),
 					created_at: record.created_at,
 					updated_at: record.updated_at,
 					created_by: createdBy
@@ -990,6 +1008,7 @@ async function restoreExercises(
 				} else {
 					await restoreVersions(supabase, record, createdBy, result);
 					await attachBackupTags(supabase, record.id, recordTags, result, record.id);
+					await placement.restoreLinks(record);
 					result.stats.exercises.imported++;
 				}
 			}

@@ -724,7 +724,8 @@ répondu ainsi, sans les nommer.
   erreur, à la place du type deviné et même quand la case a une remarque : son nom court (`label`),
   sinon le message de l'élève (« Types d'erreur : Soustraction au lieu d'addition : 3 · Erreur de
   signe : 2 »). Les comptes se font par nom (`ErrorKindCount.label`) : deux tirages de la même erreur
-  prévue nommée comptent ensemble ; sans nom court, un message qui dit les nombres du tirage fait un
+  prévue nommée comptent ensemble ; une case choix à plusieurs réponses compte chaque mauvaise option
+  cochée qui a un message, un même nom une seule fois par case ; sans nom court, un message qui dit les nombres du tirage fait un
   compte par tirage ; une erreur prévue nommée comme un type deviné partage son compte. À égalité,
   les erreurs prévues d'abord, puis les types devinés dans leur ordre. Formules `$…$` du nom rendues
   comme dans la remarque de l'élève (`remarkSegments`).

@@ -500,7 +500,7 @@ modèle), envoie la note par `submitRequest` (`answeredAsChoice` quand la carte 
 `studySessionHref`, `chapterRevisionHref` dans `src/lib/navigation/return-links.ts`). En QCM, les
 deux adresses des cartes dues reçoivent `mode=qcm` (Zod : `qcm` seul, sinon 400) et tirent par
 `generateSRSInstance(template, { asChoice: true })` (`src/lib/srs/generator.ts` : variation où
-`mayBeChoice`, graine par `seedForVariation`, puis `asChoiceInstance`, cinq tirages au plus avant de
+`mayBeChoice` — jamais une case choix écrite par l'auteur, énoncé partagé compris —, graine par `seedForVariation`, puis `asChoiceInstance`, cinq tirages au plus avant de
 garder la question en saisie). Les deux `submit` lisent `answeredAsChoice` (booléen, défaut faux ;
 ignoré pour une carte personnelle) : `helpedGrade(grade, withHelp || answeredAsChoice)`. Côté paquet, `srs_review_sessions` cumule par jour
 cartes revues, bonnes réponses (note ≥ 3) et temps ; une panne de ces statistiques n'annule pas

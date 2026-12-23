@@ -572,6 +572,24 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Carte : la définition d'une puissance",
+					"templateId": "7f0b4870-0309-40b9-8bf1-e47190d70733",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : multiplier des puissances",
+					"templateId": "383a034e-e2eb-4122-a70d-d4970d28d914",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : les puissances de 10",
+					"templateId": "26faa0a5-18d1-485c-bd31-c2f95065b6a3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Traduire une puissance en produit",
 					"templateId": "3fe98dd9-7545-4287-8301-7d87e8c1976f",
 					"quantity": 2,
@@ -614,6 +632,12 @@
 			"title": "3e · Préparation · Inverse d'un nombre",
 			"section": "Préparation",
 			"items": [
+				{
+					"modele": "Carte : l'inverse d'un nombre",
+					"templateId": "cc4196f2-9b1d-4f3d-83cb-7b08ab79ccb9",
+					"quantity": 1,
+					"delay": 0
+				},
 				{
 					"modele": "L'inverse d'un nombre",
 					"templateId": "62eae788-7844-4b17-a9fa-9b938d566dc7",
