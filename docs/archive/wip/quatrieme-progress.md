@@ -2,16 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 : chapitre 15 (pyramides et cônes) fait, les 15 chapitres ont leurs séries._
+_Clos le 2026-12-23 : les 15 chapitres ont leurs séries, Préparations des niveaux suivants complétées._
 
-- **État** : 15 modèles `4` en prod (`draft`, aucune classe liée), 82 points reliés ; chapitres 1 à 15 faits (252
-  séries, fichiers `scripts/series/chapitres/4-*.json`, journaux archivés)
-- **Fait** : 11 Préparations de 3e, 2de et 1re complétées en prod (17 cartes, vérifié), PR #4512
-- **Prochaine action** : si David dit oui, compléter de même les quatre Préparations qui attendent des cartes de 5e
-  (sous le tableau « Préparations des niveaux suivants »), puis clore ce journal
-- **En attente de David** : son accord sur ces quatre Préparations
-- **Pièges en cours** : modèles en `draft`, liés à aucune classe (David les publiera et les liera en préparant ses
-  classes) · **Worktree / branche** : aucun après le merge de #4512
+- **État** : 15 modèles `4` en prod (`draft`, aucune classe liée), 82 points reliés ; 252 séries, fichiers
+  `scripts/series/chapitres/4-*.json`, journaux de chapitre archivés ; 15 Préparations de 3e, 2de, 1re et Terminale
+  complétées de cartes de Cours (#4512, #4514)
+- **Prochaine action** : aucune · **En attente de David** : rien
+- **À savoir** : modèles en `draft`, liés à aucune classe (David les publiera et les liera en préparant ses classes)
 
 ---
 
@@ -222,8 +219,8 @@ Cartes de Cours publiées qui manquent en tête d'une Préparation déjà en pro
 | `1_GEN-ajustement.json`       | Proportions et moyennes                         | `9dc7c5b6` (moyenne pondérée)                                                           |
 | `1_SPE-produit-scalaire.json` | Cosinus et Pythagore dans un triangle rectangle | `1044ba78` (cosinus, sinus, tangente, 3e), `df0ecc71` (théorème de Pythagore)           |
 
-Ces onze ajouts sont faits (2026-12-23, #4512). Relecture des journaux : quatre autres Préparations attendent des cartes
-de **5e**, publiées depuis (à proposer à David) :
+Ces onze ajouts sont faits (2026-12-23, #4512). Relecture des journaux : quatre autres Préparations attendaient des cartes
+de **5e**, publiées depuis ; ajout validé par David (« oui »), fait le 2026-12-23 (#4514) :
 
 - `2-tableaux-croises.json`, « Fréquences et pourcentages » : `4a53c856` (effectif et fréquence)
 - `2-nombres-reels.json`, « Droite graduée et comparaison » : `cce7d1c9` (droite graduée et relatifs), `9fa2af06`

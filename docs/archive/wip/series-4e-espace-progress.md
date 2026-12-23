@@ -6,11 +6,11 @@ _Clos le 2026-12-23 : 16 séries en prod, dernier chapitre de 4e._
 
 - **État** : 18 modèles neufs publiés, 4 publiés complétés (erreurs prévues), 16 séries créées et rattachées au modèle
   de chapitre (15 typées avec notion et partie, 1 en Préparation ; vérifié en prod)
-- **Suite** : Préparations des niveaux suivants, dans le journal de 4e (`docs/wip/quatrieme-progress.md`)
+- **Suite** : Préparations des niveaux suivants, dans le journal de 4e (`docs/archive/wip/quatrieme-progress.md`)
 
 ---
 
-Skill `series-chapitre`, niveau `4`, chapitre 15 (le dernier) du [journal d'année](../../wip/quatrieme-progress.md).
+Skill `series-chapitre`, niveau `4`, chapitre 15 (le dernier) du [journal d'année](quatrieme-progress.md).
 
 ## Chapitre (prod, lecture seule, 2026-12-23)
 
