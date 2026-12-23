@@ -10,8 +10,8 @@ status: phase 0 validée, code écrit
 
 _Mis à jour le 2026-12-23, avant toute PR._
 
-- **État** : phase 0 validée (« oui », 2026-12-23), code et tests écrits.
-- **Prochaine action** : rendu à l'écran, revue, PR, merge, puis clore le lot (une seule PR).
+- **État** : phase 0 validée (« oui », 2026-12-23), code, tests, doc et rendu à l'écran faits ; revue Opus sans blocage, constats corrigés.
+- **Prochaine action** : merger la PR, puis clore le lot (une seule PR ; skill `/prendre-outil` § 4).
 - **En attente de David** : rien.
 - **Pièges en cours** : `expectedErrorOfChoice` lit `expectedErrors[k-1]` pour le QCM tiré des erreurs prévues
   (`fromExpectedErrors`) ; une case choix d'auteur doit lire l'indice écrit dans `answer`, sans changer ce QCM.

@@ -100,8 +100,11 @@
 		choiceCount === null ? [] : (expectedErrors ?? []).filter((e) => isStray(e, choiceCount))
 	);
 
+	// D'aucun choix, ou second message d'un choix (la carte ne montre que le premier)
 	function isStray(error: ExpectedError, count: number): boolean {
-		return !isComputedChoice(error.answer) && choiceOfError(error.answer, count) === null;
+		if (isComputedChoice(error.answer)) return false;
+		const index = choiceOfError(error.answer, count);
+		return index === null || errorOf(index) !== error;
 	}
 
 	function errorOf(index: number): ExpectedError | undefined {
@@ -112,13 +115,22 @@
 		expectedErrors = next.length > 0 ? next : undefined;
 	}
 
+	// Noms courts des messages vidés : rendus si le prof récrit le message
+	let clearedLabels: Record<number, string> = {};
+
 	// Message effacé : l'erreur prévue disparaît (Zod refuse un message vide)
 	function setMessage(index: number, message: string) {
 		const current = errorOf(index);
 		const all = expectedErrors ?? [];
-		if (message.trim() === '') setErrors(all.filter((e) => e !== current));
-		else if (current) setErrors(all.map((e) => (e === current ? { ...e, message } : e)));
-		else setErrors([...all, { answer: String(index), message }]);
+		if (message.trim() === '') {
+			if (current?.label) clearedLabels[index] = current.label;
+			setErrors(all.filter((e) => e !== current));
+		} else if (current) setErrors(all.map((e) => (e === current ? { ...e, message } : e)));
+		else {
+			const label = clearedLabels[index];
+			delete clearedLabels[index];
+			setErrors([...all, { answer: String(index), message, ...(label && { label }) }]);
+		}
 	}
 
 	function setLabel(index: number, label: string) {
@@ -170,6 +182,7 @@
 	function removeChoice(index: number) {
 		if (!block || checked === null) return;
 		const draft = draftOf(block);
+		clearedLabels = {};
 		if (expectedErrors) setErrors(errorsAfterRemoval(index, draft.choices.length));
 		draft.choices.splice(index, 1);
 		expectedAnswer = formatChoiceAnswer(choiceIndexesAfterRemoval(checked, index));
@@ -362,7 +375,7 @@
 				data-testid="erreurs-prevues-orphelines"
 			>
 				<p>
-					Erreur(s) prévue(s) qui ne vont avec aucun choix ({strayErrors
+					Erreur(s) prévue(s) d'aucun choix, ou en double sur un choix ({strayErrors
 						.map((e) => e.answer)
 						.join(' ; ')}) : le modèle ne se générera pas.
 				</p>

@@ -113,6 +113,9 @@ describe('AnswerEditor — erreurs prévues', () => {
 			expect(readErrors()).toEqual([[{ answer: '2', message: 'Piège.', label: 'P' }]]);
 			await userEvent.fill(messageOf('C'), '');
 			expect(readErrors()).toEqual([null]);
+			// Récrit : le nom court revient
+			await userEvent.fill(messageOf('C'), 'Autre.');
+			expect(readErrors()).toEqual([[{ answer: '2', message: 'Autre.', label: 'P' }]]);
 		});
 
 		it('modèle ouvert : messages à leur place, modèle inchangé', async () => {
@@ -175,6 +178,22 @@ describe('AnswerEditor — erreurs prévues', () => {
 			await stray.getByRole('button', { name: 'Retirer' }).click();
 			expect(readErrors()).toEqual([[{ answer: '1', message: 'Deux.' }]]);
 			await expect.element(stray).not.toBeInTheDocument();
+		});
+
+		it('deux messages pour un choix : le second est signalé et se retire', async () => {
+			await open({
+				expectedAnswer: '0',
+				expectedErrors: [
+					{ answer: '1', message: 'Premier.' },
+					{ answer: '1', message: 'Second.' }
+				]
+			});
+			await expect.element(messageOf('B')).toHaveValue('Premier.');
+			await page
+				.getByTestId('erreurs-prevues-orphelines')
+				.getByRole('button', { name: 'Retirer' })
+				.click();
+			expect(readErrors()).toEqual([[{ answer: '1', message: 'Premier.' }]]);
 		});
 
 		it('numéro calculé : montré, jamais dit fautif', async () => {

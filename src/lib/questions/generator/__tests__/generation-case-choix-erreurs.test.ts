@@ -275,5 +275,8 @@ describe('Case choix : ce qui ne bouge pas', () => {
 
 	it('jamais proposée « en QCM » : elle l’est déjà', () => {
 		expect(mayBeChoice(simple.variations[0])).toBe(false);
+		// Énoncé partagé par les variations
+		const { statement, ...inherited } = simple.variations[0];
+		expect(mayBeChoice(inherited, statement)).toBe(false);
 	});
 });

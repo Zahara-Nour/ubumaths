@@ -163,13 +163,15 @@ export function canBeChoice(instance: QuestionInstance): boolean {
  * La variation PEUT-elle se poser en QCM, d'après le modèle seul (sans tirage) ?
  * Une seule case, à erreurs prévues, sans veto de l'auteur. Lecture légère pour
  * savoir s'il faut montrer le réglage ; l'exemple tiré tranche (`canBeChoice`).
+ * `sharedStatement` : l'énoncé partagé du modèle, lu quand la variation n'a pas le sien.
  */
-export function mayBeChoice(variation: QuestionVariation): boolean {
+export function mayBeChoice(variation: QuestionVariation, sharedStatement?: string): boolean {
 	const blanks = variation.blanks ?? [];
 	if (blanks.length !== 1) return false;
 	const [blank] = blanks;
 	// Case choix écrite par l'auteur (outil 124) : ses erreurs prévues sont ses options
-	if (findChoiceBlocks(String(variation.statement ?? '').split('\n')).length > 0) return false;
+	if (findChoiceBlocks(String(variation.statement ?? sharedStatement ?? '').split('\n')).length > 0)
+		return false;
 	return blank.neverChoice !== true && (blank.expectedErrors?.length ?? 0) > 0;
 }
 

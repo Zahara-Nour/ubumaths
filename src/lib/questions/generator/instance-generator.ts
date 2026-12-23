@@ -2157,7 +2157,7 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 					!isTypedTextCase(blankResult, i)
 				) {
 					throw new Error(
-						`Case ${i + 1} : une erreur prévue ne va que dans une case à écriture mathématique ordinaire une case texte tapée ou une case choix (ni figure, ni case de tableau)`
+						`Case ${i + 1} : une erreur prévue ne va que dans une case à écriture mathématique ordinaire, une case texte tapée ou une case choix (ni figure, ni case de tableau)`
 					);
 				}
 			});
