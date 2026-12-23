@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23._
+_Mis à jour le 2026-12-23, après #4508 : lot fini, journal archivé._
 
-- **État** : V358 corrigé sur la branche, tests rouges puis verts.
-- **Prochaine action** : PR, CI, merge, puis clore V358 au registre et archiver ce journal.
+- **État** : V358 corrigé et mergé (#4508), barré au registre ; en ligne au prochain `deploy:prod`.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
 - **Pièges** : aucun.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-tableaux-virgule`, `fix/ecarts-tableaux-virgule`.
+- **Worktree / branche** : retirés au merge.
 
 ## Journal
 

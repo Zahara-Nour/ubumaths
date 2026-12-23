@@ -1,20 +1,13 @@
 # Règles des réponses — journal
 
-## Reprendre ici
+> **Clos le 2026-12-23** : acquis sur deux jours, révisions et Mathoux (#4498), durcissement (#4502), « Revoir » et
+> Course hors délai (#4503), Comptes de Mère Ubu (#4504). Décision :
+> [ADR 0060](../../adr/0060-reponses-comptees-partout-acquis-sur-deux-jours.md). Le durable est dans `docs/systeme/`
+> (`srs.md`, `base-de-donnees.md`, `evaluations.md`, `jeux-et-economie.md`, `mathoux.md`) et
+> [nouveau-defi.md](../../pratiques/nouveau-defi.md). À la clôture, #4502 à #4504 attendaient le `deploy:prod`.
 
-_Mis à jour le 2026-12-23, PR 3 mergée._
-
-- **État** : PR 1 (#4498) en prod (v0.173.0). Durcissement (#4502), PR 2 (#4503) et PR 3 (#4504, Comptes de
-  Mère Ubu) mergés, migrations jouées ; leur code part au prochain `deploy:prod`. Découpage terminé.
-- **Prochaine action** : clore le chantier (recompter le découpage validé contre les PR, verser le durable dans
-  `docs/systeme/`, archiver ce journal), puis la récréation des Épures (chantier `epures-achras`).
-- **En attente de David** : rien (le `deploy:prod`, quand il veut).
-- **Pièges** : `student_point_state` se recalcule à chaque trace (trigger). Lieu de trace d'un jeu de
-  récréation : `recreation`, écrit par le serveur seul ; les Épures le réutilisent, sans migration.
-- **Worktree** : aucun.
-
-Né du chantier [epures-achras](epures-achras-progress.md) (§ État des lieux des réponses), dont la
-récréation attend celui-ci.
+Né du chantier [epures-achras](../../wip/epures-achras-progress.md) (§ État des lieux des réponses), dont la
+récréation attendait celui-ci.
 
 ## Phase 0 (validée par David le 2026-12-23)
 
