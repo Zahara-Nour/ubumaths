@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, PR 5 ouverte._
+_Mis à jour le 2026-12-23, PR 6 ouverte._
 
-- **État** : PR 1 (#4446), PR 2 (#4452), PR 3 (#4463) et PR 4 (#4472) mergées. PR 5 en cours (branche `ci/tests-cibles-partages`) : en portée « cible », de 51 à 200 tests liés, chaque shard lance sa part (décision de David du 2026-12-23).
-- **Prochaine action** : (1) merger la PR 5 CI verte, puis regarder la première PR en portée « cible » avec plus de 50 tests liés (durée des deux shards client) ; (2) compter les passages de `suite-entiere-main.yml` sur la deuxième nuit (du 23 au 24/12) : si des créneaux sautent encore, proposer à David un cron horaire ; (3) décision 2 de David (essai de « Vercel pendant la CI de la version », amende l'ADR 0021) ; puis décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards).
+- **État** : PR 1 (#4446), PR 2 (#4452), PR 3 (#4463), PR 4 (#4472) mergées ; PR 5 (#4497, partage des tests ciblés entre les shards au-delà de 50) ; PR 6 en cours (branche `ci/tests-cibles-echec-rouge`, partie de la branche de la PR 5) : calcul des tests liés en échec → job rouge au lieu de la suite entière (décision de David du 2026-12-23).
+- **Prochaine action** : (1) merger la PR 6 CI verte (après #4497) ; (2) regarder la première PR en portée « cible » avec plus de 50 tests liés : durée des deux shards client, et `--shard` avec des fichiers nommés sur le projet `client (chromium)` ; (3) compter les passages de `suite-entiere-main.yml` sur la deuxième nuit (du 23 au 24/12) : si des créneaux sautent encore, proposer à David un cron horaire ; (4) décision 2 de David (essai de « Vercel pendant la CI de la version », amende l'ADR 0021) ; puis décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards).
 - **En attente de David** : rien.
-- **Pièges en cours** : si le calcul des tests liés échoue sur un seul shard, des tests liés peuvent n'être lancés nulle part (section « Revue de la PR 5 », à soumettre à David) ; vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`) ; un rouge de `suite-entiere-main.yml` est rejoué au passage suivant, qui peut venir 2 à 7 heures plus tard (créneaux sautés par GitHub) ; un test qui lit les séries doit écrire `scripts/series/chapitres` en clair ; une autre session tient `ubumaths-wt-faille-parse5` : ne pas y toucher.
-- **Worktree / branche** : `../ubumaths-wt-runners-satures`, `ci/tests-cibles-partages`.
+- **Pièges en cours** : un job de tests rouge « Calcul des tests liés en échec » se relance (étiquette `ci-complete` si l'échec revient) ; vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`) ; un rouge de `suite-entiere-main.yml` est rejoué au passage suivant, qui peut venir 2 à 7 heures plus tard (créneaux sautés par GitHub) ; un test qui lit les séries doit écrire `scripts/series/chapitres` en clair ; une autre session tient `ubumaths-wt-faille-parse5` : ne pas y toucher.
+- **Worktree / branche** : `../ubumaths-wt-runners-satures-echec`, `ci/tests-cibles-echec-rouge`.
 
 ## La demande (David, 2026-12-22)
 
@@ -205,3 +205,16 @@ Décision de David (2026-12-23, « je te suis » sur la recommandation) : en por
 - **Limite connue, non corrigée** (établie par lecture, pas reproduite) : chaque shard calcule sa propre liste. Si `ci-tests-lies.ts` échoue sur un seul shard, celui-ci lance sa part de la suite entière pendant que les autres lancent leur part des tests liés : des tests liés peuvent n'être lancés nulle part, jobs verts. Le même trou existe depuis la PR 3 à 50 tests au plus (shard 1 en échec → sa part de la suite entière, les autres ne font rien). Correction possible : calculer la liste une seule fois dans la porte de la CI et la passer aux shards. Filet actuel : la suite entière sur `main`. À soumettre à David.
 - Vérifié par l'agent : le séquenceur maison répartit une liste filtrée de façon déterministe ; un shard vide sort en code 1 (rouge, pas vert) ; au-delà de 50 fichiers aucun shard ne peut être vide.
 - Non vérifié : le projet `client (chromium)` avec `--shard` et des fichiers nommés (même code de vitest) : à voir sur la première PR concernée.
+
+## PR 6 : calcul des tests liés en échec → job rouge (2026-12-23)
+
+Limite relevée par la revue de la PR 5, soumise à David le 2026-12-23. Deux corrections proposées :
+
+- A, calculer la liste une seule fois avant les shards. Mesuré : le calcul prend environ 70 s après 1 min d'installation (shard client 1 de `fix/ecarts-calculatrice-exposant`), et la porte de la CI n'installe rien : il faudrait un ou deux jobs de plus dans la file des runners, des tests qui démarrent 2 min plus tard, environ 80 lignes de workflow.
+- B, finir en rouge quand le calcul échoue : quelques lignes, aucun job en plus.
+
+**Décision de David (2026-12-23) : B** (« je suis tes recos »). Elle revient sur un point de la phase 0 de la PR 3 (« script en échec → suite entière »).
+
+- `scripts/ci-lancer-tests-cibles.sh` : script en échec ou liste sans `FIN` → `::error`, code 1, rien de lancé ; le message dit de relancer le job, puis de poser `ci-complete` si l'échec revient. `TOUT` (plus de 200, socle touché) reste la suite entière : tous les shards le lisent de la même façon.
+- Tests : les deux cas « échec » et « sans FIN » réécrits (rouges avant le changement), 10/10 verts.
+- Supposé, non vérifié : le calcul donne la même liste sur tous les runners (même commit, même code).

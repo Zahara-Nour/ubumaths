@@ -3,8 +3,9 @@
  * ======================================================================
  *
  * `scripts/ci-lancer-tests-cibles.sh` lance les tests liés sur le shard 1 et rien sur les
- * autres tant qu'il y en a 50 au plus, les partage entre tous les shards au-delà, et lance
- * la suite entière dès que la liste est trop longue ou introuvable.
+ * autres tant qu'il y en a 50 au plus, les partage entre tous les shards au-delà, lance la
+ * suite entière quand la liste le demande (`TOUT`), et finit en rouge sans rien lancer quand
+ * la liste est introuvable ou incomplète.
  *
  * `pnpm` est remplacé par un faux, dans un dossier jetable : il écrit la liste voulue à la
  * place de scripts/ci-tests-lies.ts et affiche la commande vitest au lieu de la lancer.
@@ -45,7 +46,7 @@ function lancer(liste: string, shard: number, projet = 'server', nombre = 4) {
 		env: { ...process.env, PATH: `${dossier}:${process.env.PATH}`, FAUSSE_LISTE: liste },
 		encoding: 'utf8'
 	});
-	return { code: r.status, sortie: r.stdout };
+	return { code: r.status, sortie: r.stdout + r.stderr };
 }
 
 beforeEach(() => {
@@ -123,17 +124,25 @@ describe('ci-lancer-tests-cibles', () => {
 		}
 	});
 
-	it('script des tests liés en échec : suite entière, jamais zéro test', () => {
-		const r = lancer('ECHEC', 2, 'client', 2);
-		expect(r.code).toBe(0);
-		expect(r.sortie).toContain('LANCE : exec vitest run --project client --shard=2/2\n');
+	// Un shard qui passerait seul en suite entière ne lancerait pas sa part des tests liés que
+	// les autres shards se partagent : des tests liés ne tourneraient nulle part, tout vert.
+	it('script des tests liés en échec : rouge sur ce shard, rien de lancé, et dit quoi faire', () => {
+		for (const shard of [1, 2]) {
+			const r = lancer('ECHEC', shard, 'client', 2);
+			expect(r.code).toBe(1);
+			expect(r.sortie).not.toContain('LANCE');
+			expect(r.sortie).toContain('::error title=Tests client::');
+			expect(r.sortie).toContain('relancer le job');
+			expect(r.sortie).toContain('ci-complete');
+		}
 	});
 
-	it('liste sans ligne FIN (script coupé, fichier vide) : suite entière', () => {
-		for (const liste of ['', 'src/a.test.ts\n']) {
+	it('liste sans ligne FIN (script coupé, fichier vide) : rouge, rien de lancé', () => {
+		for (const liste of ['', 'src/a.test.ts\n', 'TOUT\n']) {
 			const r = lancer(liste, 1);
-			expect(r.code).toBe(0);
-			expect(r.sortie).toContain('LANCE : exec vitest run --project server --shard=1/4\n');
+			expect(r.code).toBe(1);
+			expect(r.sortie).not.toContain('LANCE');
+			expect(r.sortie).toContain('::error title=Tests server::');
 		}
 	});
 
