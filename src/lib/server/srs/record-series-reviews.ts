@@ -143,7 +143,11 @@ export async function recordSeriesReviews(
 			.select('id');
 
 		if (attemptsError) {
-			logger.error(`${label} skill_attempts INSERT failed:`, attemptsError);
+			logger.error(`${label} skill_attempts INSERT failed:`, {
+				// Jamais `details` : il recopie la ligne refusée (données d'élève)
+				code: attemptsError.code,
+				message: attemptsError.message
+			});
 		} else if ((attemptsRows?.length ?? 0) !== attemptsToInsert.length) {
 			logger.error(`${label} skill_attempts : lignes écrites ≠ lignes envoyées`, {
 				sent: attemptsToInsert.length,

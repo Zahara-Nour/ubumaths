@@ -777,7 +777,11 @@ describe('évaluation notée, corrigée par le serveur (chantier 5)', () => {
 						]
 					}
 				);
-			const result = await send();
+			// Deux envois en même temps : un seul clôt la copie, un seul laisse des traces
+			const settled = await Promise.allSettled([send(), send()]);
+			const won = settled.filter((s) => s.status === 'fulfilled');
+			expect(won).toHaveLength(1);
+			const result = won[0].value;
 			expect(result).toMatchObject({ late: true, grade: 0, pointsEarned: 0, correctCount: 0 });
 			// La copie rendue reste vide : aucun verdict montré, rien dans `test_answers`
 			expect(result.questions.map((q) => [q.status, q.answer])).toEqual([
