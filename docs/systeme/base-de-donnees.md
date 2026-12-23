@@ -1548,7 +1548,9 @@ garde tous ses droits de traitement ; le serveur (`service_role`) garde la main.
 stockage des captures (bucket `bug-report-screenshots`, `20261126060050`) sont celles de la prod :
 l'auteur lit, dépose, remplace et efface dans son dossier `<son id>/…`, l'admin gère tout,
 personne d'autre n'y accède ; le bucket lui-même est créé par `supabase/seed.sql`.
-Preuve : `tests/integration/rapports-de-bug-non-reecrits.test.ts`.
+Preuve : `tests/integration/rapports-de-bug-non-reecrits.test.ts`. La description est facultative,
+vide si l'auteur n'a rien écrit (`20261223071735`, 5 000 caractères au plus ; preuve :
+`tests/integration/signalement-phrase-facultative.test.ts`).
 Conservation (`20261218235423`, écart D48) : `list_expired_bug_reports(p_limit)` (serveur seul,
 `SECURITY INVOKER`, 1000 lignes au plus) rend les rapports traités depuis plus de 90 jours
 (`resolved_at`) ou créés il y a plus d'un an, avec **tous les fichiers de leur dossier**

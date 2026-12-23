@@ -226,7 +226,8 @@ cahier ; un sujet d'évaluation n'y apparaît qu'une fois l'évaluation passée,
 Le professeur compose une **fiche** (`worksheets`) à partir d'**exercices** rédigés en ubumark
 (`exercises`), rangés en **sections** ; il la **distribue** à des classes ou à des élèves
 (**affectation**, `worksheet_assignments`) et règle quand la **correction** leur devient visible.
-L'élève la lit à l'écran, la télécharge en PDF et peut **signaler une erreur**. Le professeur
+L'élève la lit à l'écran, la télécharge en PDF et peut **signaler une erreur** au professeur
+(« Un souci ? », dans la fenêtre de l'exercice, signale un problème du site à l'admin). Le professeur
 imprime la fiche, son corrigé, ou un lot de PDF par élève (ZIP). Tout PDF est compilé **dans le
 navigateur** par Typst (WASM).
 
