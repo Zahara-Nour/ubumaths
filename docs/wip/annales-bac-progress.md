@@ -835,6 +835,26 @@ Tout est gardé, sauf :
   1re ; « schéma de Bernoulli » est de Terminale : retiré du titre et des textes, français et anglais. À suivre pour 7c.
 - **Tag `python`** ajouté à `continuite-fghns62g`.
 
+### Réalisé (2026-12-23) : lot 7b, les 93 exercices de 2nde et de 3e
+
+- Migration `20261223091032_exercices_classement_seconde.sql` (données seules), même méthode que 7a : points, thèmes,
+  nœuds manquants, format « Vrai ou faux » de quatre exercices. Test `exercices-classement-seconde.test.ts` (8 rouges
+  sur 9 sans elle), rollback compris. Aucune annale dans ce lot, aucun titre changé.
+- Niveaux obtenus : **86 en 2nde · 7 en 3e** ; aucun sans niveau.
+- **« Possible aussi en 1re spé »** posé sur les 8 séries d'automatismes cochées 2nde et 1re spé : un point de 1re spé
+  les ferait sortir de la 2nde, et l'exception existe pour ce cas.
+
+**Hésitations (à dire à David)**
+
+- **Six exercices cochés 2nde descendent en 3e**, tout leur contenu y étant au programme : `algebre-k6vxn2sn` (développer),
+  `algebre-mp6edf35` (factoriser avec a² − b²), `fonctions-8dwf3bfr` (Images par trois fonctions),
+  `fonctions-affines-fsmprk4p` (Affine après calcul), `-j6ytq77h` (Images par une fonction affine), `-jcsjzyrb` (Lire m
+  et p sur un graphique). Ils quittent le filtre « 2nde ». Le septième, `calcul-mdrban9w`, était coché 3e.
+- `fonctions-but4b3h2` (Lire le signe d'une fonction) reste en 2nde ; le point qui le dit mot pour mot est un automatisme
+  de 1re spé (`1SPE-432`), non posé.
+- `algebre-dd9rkjap` : énoncé tout en image (tableau d'intervalles), donc illisible pour un lecteur d'écran.
+- 24 exercices d'algèbre n'ont **pas de titre**, et 31 exercices (algèbre, calcul) ont une **correction vide**.
+
 ## Corrections des fiches (décision de David, 2026-12-22)
 
 À faire **avant l'import des annales**, dans un chantier à part (droits d'accès : phase 0, `security-auditor`).
