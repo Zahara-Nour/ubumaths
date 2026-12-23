@@ -653,6 +653,12 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : l'aire d'un triangle",
+					"templateId": "a7cd6a1a-29f9-4735-9746-5b2b750860e3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Calcul de l'aire d'un triangle rectangle.",
 					"templateId": "f3ae46e9-f305-429e-b9e9-f33d0062b7f0",
 					"quantity": 1,

@@ -12,14 +12,14 @@
 	import FlashCard from '#lib/components/questions/FlashCard.svelte';
 	import CorrectionCard from '#lib/components/questions/CorrectionCard.svelte';
 	import { generateInstance } from '#lib/questions/generator/instance-generator.ts';
-	import type { QuestionInstance, QuestionTemplate } from '#lib/questions/types.ts';
+	import type { QuestionInstance, QuestionTemplate, TemplateBlank } from '#lib/questions/types.ts';
 	import type { TestAnswerResult } from '#lib/types/test.ts';
 
 	// Types
 	interface Case {
 		title: string;
 		statement: string;
-		blanks: { expectedAnswer: string; type?: string }[];
+		blanks: TemplateBlank[];
 		wrong: string[];
 	}
 
@@ -48,8 +48,41 @@
 		{
 			title: 'Énoncé d’une seule ligne (inchangé)',
 			statement: 'Le nombre $?$ est [_].',
-			blanks: [{ expectedAnswer: '4' }, { expectedAnswer: 'pair', type: 'text' }],
+			blanks: [{ expectedAnswer: '4' }, { expectedAnswer: 'pair' }],
 			wrong: ['4', 'impair']
+		},
+		{
+			title: 'Case choix : message de la mauvaise option (outil 124)',
+			statement:
+				'$H$ est le projeté orthogonal de $M$ sur la droite $d$ de vecteur directeur $\\vec{u}$ si et seulement si…\n\n```choix\n- $H \\in d$ et $\\overrightarrow{MH} \\cdot \\vec{u} = 0$\n- $H \\in d$ et $\\overrightarrow{MH}$ colinéaire à $\\vec{u}$\n- $\\overrightarrow{MH} \\cdot \\vec{u} = 0$\n```',
+			blanks: [
+				{
+					expectedAnswer: '0',
+					expectedErrors: [
+						{
+							answer: '1',
+							message:
+								'Colinéaire à $\\vec{u}$ voudrait dire que $(MH)$ est parallèle à $d$, pas orthogonale.'
+						}
+					]
+				}
+			],
+			wrong: ['1']
+		},
+		{
+			title: 'Case choix à plusieurs réponses : un message par mauvaise option cochée',
+			statement:
+				'Quels nombres sont premiers ?\n\n```choix\nplusieurs: oui\n- 2\n- 9\n- 11\n- 15\n```',
+			blanks: [
+				{
+					expectedAnswer: '0;2',
+					expectedErrors: [
+						{ answer: '1', message: '$9 = 3 \\times 3$ : 9 est divisible par 3.' },
+						{ answer: '3', message: '$15 = 3 \\times 5$ : 15 est divisible par 3 et par 5.' }
+					]
+				}
+			],
+			wrong: ['0;1;3']
 		}
 	];
 

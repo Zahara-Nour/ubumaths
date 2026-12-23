@@ -769,8 +769,10 @@ _Vérifié le 2026-12-13._
   (`reorder_worksheet_exercises` / `_sections`) : brouillon, ou lignes d'une version en préparation.
   **Affectations** (PR 1c, `20261204055137`, déclencheurs invoker) : une affectation ne désigne
   qu'une version **prête** de sa fiche, à la création comme au changement (`VF006`) ; au changement
-  de version, les réglages « correction visible » (`worksheet_assignment_exercise_settings`) passent
-  sur la ligne de même `line_id`, celui d'un exercice absent de la nouvelle version est effacé
+  de version, les réglages « correction visible » (`worksheet_assignment_exercise_settings`) sont
+  recopiés sur la ligne de même `line_id` (`20261223213441`) : la version quittée garde les siens,
+  qu'un ancien membre lit encore (une correction masquée le reste pour lui, L242) ; un exercice
+  absent de la nouvelle version n'y a pas de réglage et reprend le défaut s'il revient ensuite
   (Q14) ; les signalements restent sur la ligne de l'ancienne version. `line_id` et
   `worksheet_version_id` d'une ligne ou d'une section ne changent plus après création (`VF007`).
   Une version prête d'une fiche publiée garde sa **composition** (`20261204133101`) : ni ajout, ni
