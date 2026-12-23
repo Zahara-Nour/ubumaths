@@ -1,0 +1,744 @@
+{
+	"calcul-e64dqtj8": {
+		"nodes": ["Fonctions › Dérivation › fonctions dérivées"],
+		"levels": ["1_SPE"]
+	},
+	"calcul-2hk6cbfu": {
+		"nodes": ["Fonctions › Dérivation › fonctions dérivées"],
+		"levels": ["1_SPE"]
+	},
+	"calcul-vdj6t6md": {
+		"nodes": ["Algèbre › Équations : second degré › discriminant"],
+		"levels": ["1_SPE"]
+	},
+	"calcul-te7brb9g": {
+		"nodes": ["Fonctions › Second degré › racines"],
+		"levels": ["1_SPE"]
+	},
+	"calcul-t8s7njqw": {
+		"nodes": ["Fonctions › Second degré › formes"],
+		"levels": ["1_SPE"]
+	},
+	"calcul-qfkxvhr7": {
+		"nodes": ["Fonctions › Dérivation › fonctions dérivées"],
+		"levels": ["1_SPE"]
+	},
+	"calcul-jjccg6pw": {
+		"nodes": [
+			"Fonctions › Dérivation › fonctions dérivées",
+			"Fonctions › Dérivation › nombre dérivé"
+		],
+		"levels": ["1_SPE"]
+	},
+	"calcul-z2guvu3d": {
+		"nodes": ["Fonctions › Dérivation › fonctions dérivées"],
+		"levels": ["1_SPE"]
+	},
+	"calcul-hum6gbqv": {
+		"nodes": ["Fonctions › Dérivation › fonctions dérivées"],
+		"levels": ["1_SPE"]
+	},
+	"calcul-sd62b6v6": {
+		"nodes": [
+			"Algèbre › Calcul littéral › réduction",
+			"Fonctions › Dérivation › opérations sur les dérivées"
+		],
+		"levels": ["1_SPE"]
+	},
+	"calcul-dfg4nhdj": {
+		"nodes": [
+			"Algèbre › Calcul littéral › réduction",
+			"Fonctions › Dérivation › opérations sur les dérivées"
+		],
+		"levels": ["1_SPE"]
+	},
+	"calcul-zkzczv9q": {
+		"nodes": ["Fonctions › Dérivation › fonctions dérivées"],
+		"levels": ["1_SPE"]
+	},
+	"calcul-b572a694": {
+		"nodes": ["Fonctions › Dérivation › fonctions dérivées"],
+		"levels": ["1_SPE"]
+	},
+	"b9kxfw6a": {
+		"nodes": ["Fonctions › Dérivation › variations et extremums"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"calcul-xw7a5rf5": {
+		"nodes": ["Fonctions › Dérivation › variations et extremums"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"calcul-fane3ga6": {
+		"nodes": ["Fonctions › Dérivation › variations et extremums"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"calcul-vyjt4g2r": {
+		"nodes": [
+			"Algèbre › Calcul littéral › factorisation",
+			"Fonctions › Dérivation › fonctions dérivées"
+		],
+		"levels": ["1_SPE"]
+	},
+	"calcul-mrhtvpfn": {
+		"nodes": [
+			"Algèbre › Calcul littéral › factorisation",
+			"Fonctions › Dérivation › fonctions dérivées"
+		],
+		"levels": ["1_SPE"]
+	},
+	"calcul-9kjdde53": {
+		"nodes": ["Algèbre › Calcul littéral › identités remarquables"],
+		"levels": ["2"]
+	},
+	"calcul-f4hwecak": {
+		"nodes": ["Algèbre › Équations : produit et quotient › x² = a"],
+		"levels": ["2"]
+	},
+	"calcul-venxwrrx": {
+		"nodes": ["Fonctions › Dérivation › fonctions dérivées"],
+		"levels": ["1_SPE"]
+	},
+	"calcul-sd8mcbdc": {
+		"nodes": [
+			"Algèbre › Calcul littéral › factorisation",
+			"Algèbre › Calcul littéral › identités remarquables"
+		],
+		"levels": ["2"]
+	},
+	"calcul-nps43faj": {
+		"nodes": ["Fonctions › Second degré › formes"],
+		"levels": ["1_SPE"]
+	},
+	"calcul-sc6eg4w2": {
+		"nodes": ["Fonctions › Second degré › formes"],
+		"levels": ["1_SPE"]
+	},
+	"calcul-nr7ga92g": {
+		"nodes": ["Fonctions › Second degré › formes"],
+		"levels": ["1_SPE"]
+	},
+	"calcul-esyawq5b": {
+		"nodes": ["Fonctions › Second degré › formes"],
+		"levels": ["1_SPE"]
+	},
+	"calcul-x2jr6gkm": {
+		"nodes": [
+			"Fonctions › Second degré › formes",
+			"Géométrie › Géométrie repérée › équation de cercle"
+		],
+		"levels": ["1_SPE"]
+	},
+	"calcul-gtu2by8h": {
+		"nodes": ["Fonctions › Second degré › formes", "Fonctions › Second degré › signe"],
+		"levels": ["1_SPE"]
+	},
+	"calcul-xh8ubnq3": {
+		"nodes": ["Algèbre › Inéquations : second degré"],
+		"levels": ["1_SPE"]
+	},
+	"calcul-89tducv8": {
+		"nodes": ["Algèbre › Inéquations : second degré"],
+		"levels": ["1_SPE"]
+	},
+	"calcul-pg6933qm": {
+		"nodes": ["Fonctions › Dérivation › nombre dérivé", "Fonctions › Dérivation › tangente"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"calcul-ps5rx5nw": {
+		"nodes": ["Fonctions › Dérivation › nombre dérivé", "Fonctions › Dérivation › tangente"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"calcul-78nkyjaf": {
+		"nodes": ["Fonctions › Second degré › racines"],
+		"levels": ["1_SPE"]
+	},
+	"calcul-fun84s4n": {
+		"nodes": ["Algèbre › Équations : second degré › discriminant"],
+		"levels": ["1_SPE"]
+	},
+	"calcul-erbmqs6r": {
+		"nodes": ["Fonctions › Second degré › signe"],
+		"levels": ["1_SPE"]
+	},
+	"calcul-x8rqr6u2": {
+		"nodes": ["Fonctions › Second degré › signe"],
+		"levels": ["1_SPE"]
+	},
+	"calcul-e6sm47db": {
+		"nodes": ["Fonctions › Second degré › formes", "Fonctions › Second degré › parabole"],
+		"levels": ["1_SPE"]
+	},
+	"calcul-usmurgdr": {
+		"nodes": ["Fonctions › Second degré › formes", "Fonctions › Second degré › parabole"],
+		"levels": ["1_SPE"]
+	},
+	"6mj7h7hh": {
+		"nodes": ["Fonctions › Second degré › formes", "Fonctions › Second degré › parabole"],
+		"levels": ["1_SPE"]
+	},
+	"calcul-4d3p8usn": {
+		"nodes": [
+			"Algèbre › Inéquations : second degré",
+			"Fonctions › Dérivation › variations et extremums"
+		],
+		"levels": ["1_SPE"]
+	},
+	"calcul-bft274su": {
+		"nodes": ["Nombres et calculs › Puissances : calculs"],
+		"levels": ["2"]
+	},
+	"calcul-jhbc6nhc": {
+		"nodes": [
+			"Algèbre › Équations : second degré › discriminant",
+			"Fonctions › Second degré › racines"
+		],
+		"levels": ["1_SPE"]
+	},
+	"calcul-2hscaakt": {
+		"nodes": [
+			"Algèbre › Équations : second degré › discriminant",
+			"Fonctions › Second degré › racines"
+		],
+		"levels": ["1_SPE"]
+	},
+	"calcul-my6ds9cg": {
+		"nodes": [
+			"Algèbre › Équations : second degré › discriminant",
+			"Fonctions › Second degré › racines"
+		],
+		"levels": ["1_SPE"]
+	},
+	"calcul-bv3btjb3": {
+		"nodes": [
+			"Algèbre › Équations : second degré › se ramener au second degré",
+			"Géométrie › Géométrie repérée › équation de cercle"
+		],
+		"levels": ["1_SPE"]
+	},
+	"equations-2ebx2uxp": {
+		"nodes": ["Fonctions › Fonction exponentielle › équations et inéquations"],
+		"levels": ["1_SPE"]
+	},
+	"inequations-89t6m48c": {
+		"nodes": ["Fonctions › Fonction exponentielle › équations et inéquations"],
+		"levels": ["1_SPE"]
+	},
+	"nombres-jnedqj4z": {
+		"nodes": [
+			"Fonctions › Dérivation › position relative de deux courbes",
+			"Fonctions › Fonction exponentielle › variations"
+		],
+		"levels": ["1_SPE"]
+	},
+	"second-degre-x62ewkem": {
+		"nodes": ["Fonctions › Second degré"],
+		"levels": ["1_SPE"]
+	},
+	"second-degre-de25zaxc": {
+		"nodes": ["Algèbre › Équations : second degré › discriminant"],
+		"levels": ["1_SPE"]
+	},
+	"second-degre-3qwzd4pb": {
+		"nodes": ["Fonctions › Second degré › formes"],
+		"levels": ["1_SPE"]
+	},
+	"second-degre-6qasqc89": {
+		"nodes": ["Fonctions › Second degré › formes"],
+		"levels": ["1_SPE"]
+	},
+	"second-degre-b3jwq5qf": {
+		"nodes": [
+			"Fonctions › Dérivation › position relative de deux courbes",
+			"Fonctions › Second degré"
+		],
+		"levels": ["1_SPE"]
+	},
+	"second-degre-fsnhdbnt": {
+		"nodes": ["Fonctions › Second degré › signe"],
+		"levels": ["1_SPE"]
+	},
+	"second-degre-8wgbt2vu": {
+		"nodes": ["Fonctions › Second degré › variations"],
+		"levels": ["1_SPE"]
+	},
+	"second-degre-67uwf4mh": {
+		"nodes": ["Fonctions › Second degré › formes"],
+		"levels": ["1_SPE"]
+	},
+	"second-degre-n7ug5vcx": {
+		"nodes": ["Fonctions › Second degré › formes"],
+		"levels": ["1_SPE"]
+	},
+	"second-degre-5b545thv": {
+		"nodes": ["Fonctions › Second degré › formes"],
+		"levels": ["1_SPE"]
+	},
+	"second-degre-e2rxv64y": {
+		"nodes": ["Algèbre › Équations : second degré"],
+		"levels": ["1_SPE"]
+	},
+	"second-degre-krg99hbd": {
+		"nodes": ["Algèbre › Inéquations : second degré"],
+		"levels": ["1_SPE"]
+	},
+	"second-degre-w22z5yja": {
+		"nodes": ["Fonctions › Second degré › formes", "Fonctions › Second degré › racines"],
+		"levels": ["1_SPE"]
+	},
+	"second-degre-stmf2hmg": {
+		"nodes": ["Fonctions › Second degré"],
+		"levels": ["1_SPE"]
+	},
+	"derivation-hxb3tkwk": {
+		"nodes": [
+			"Fonctions › Dérivation › taux de variation",
+			"Fonctions › Dérivation › variations et extremums"
+		],
+		"levels": ["1_SPE"]
+	},
+	"derivation-8v9gvt5d": {
+		"nodes": ["Fonctions › Dérivation › variations et extremums"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"derivation-42fday66": {
+		"nodes": ["Fonctions › Dérivation › variations et extremums"],
+		"levels": ["1_SPE"]
+	},
+	"derivation-e2nbh5je": {
+		"nodes": ["Fonctions › Dérivation › variations et extremums"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"derivation-m6ssu73x": {
+		"nodes": ["Fonctions › Dérivation › variations et extremums"],
+		"levels": ["1_SPE"]
+	},
+	"derivation-m5uc9aga": {
+		"nodes": ["Fonctions › Dérivation › fonctions dérivées"],
+		"levels": ["1_SPE"]
+	},
+	"derivation-kw83neef": {
+		"nodes": ["Fonctions › Dérivation › fonctions dérivées"],
+		"levels": ["1_SPE"]
+	},
+	"derivation-w83qfyya": {
+		"nodes": ["Fonctions › Dérivation › fonctions composées"],
+		"levels": ["1_SPE"]
+	},
+	"derivation-8mgnjhm7": {
+		"nodes": ["Fonctions › Dérivation › tangente"],
+		"levels": ["1_SPE"]
+	},
+	"derivation-mh8uy3qb": {
+		"nodes": ["Fonctions › Dérivation › variations et extremums"],
+		"levels": ["1_SPE"]
+	},
+	"derivation-rckkhmj6": {
+		"nodes": ["Fonctions › Dérivation › variations et extremums"],
+		"levels": ["1_SPE"]
+	},
+	"derivation-uny2c6zf": {
+		"nodes": ["Fonctions › Dérivation › nombre dérivé"],
+		"levels": ["1_SPE"]
+	},
+	"derivation-9wzkjdxa": {
+		"nodes": ["Fonctions › Dérivation › tangente"],
+		"levels": ["1_SPE"]
+	},
+	"derivation-dq2yadkv": {
+		"nodes": ["Fonctions › Dérivation › tangente"],
+		"levels": ["1_SPE"]
+	},
+	"derivation-2j86srpb": {
+		"nodes": ["Fonctions › Dérivation › tangente"],
+		"levels": ["1_SPE"]
+	},
+	"derivation-ue4xnxng": {
+		"nodes": ["Fonctions › Dérivation › variations et extremums"],
+		"levels": ["1_SPE"]
+	},
+	"derivation-7hqnwpmb": {
+		"nodes": [
+			"Fonctions › Dérivation › nombre dérivé",
+			"Fonctions › Dérivation › variations et extremums"
+		],
+		"levels": ["1_SPE"]
+	},
+	"derivation-fzngpx83": {
+		"nodes": ["Fonctions › Dérivation › variations et extremums"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"derivation-aahjquvh": {
+		"nodes": ["Fonctions › Dérivation › variations et extremums"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"derivation-55ppwep7": {
+		"nodes": ["Fonctions › Dérivation › variations et extremums"],
+		"levels": ["1_SPE"]
+	},
+	"derivation-h6s5ud8e": {
+		"nodes": ["Fonctions › Dérivation"],
+		"levels": ["1_SPE"]
+	},
+	"fonction-exponentielle-xa2y9bz3": {
+		"nodes": [
+			"Fonctions › Fonction exponentielle › dérivée",
+			"Fonctions › Fonction exponentielle › variations"
+		],
+		"levels": ["1_SPE"]
+	},
+	"fonction-exponentielle-vbqtggtk": {
+		"nodes": ["Fonctions › Fonction exponentielle › croissance et décroissance exponentielles"],
+		"levels": ["1_SPE"]
+	},
+	"fonction-exponentielle-4xrrus3k": {
+		"nodes": [
+			"Fonctions › Dérivation › position relative de deux courbes",
+			"Fonctions › Fonction exponentielle › variations"
+		],
+		"levels": ["1_SPE"]
+	},
+	"fonction-exponentielle-hswbfb8c": {
+		"nodes": ["Fonctions › Fonction exponentielle › croissance et décroissance exponentielles"],
+		"levels": ["1_SPE"]
+	},
+	"fonction-exponentielle-nrgxwav3": {
+		"nodes": ["Fonctions › Fonction exponentielle › dérivée"],
+		"levels": ["1_SPE"]
+	},
+	"fonction-exponentielle-3jfmnkhb": {
+		"nodes": ["Fonctions › Dérivation › tangente", "Fonctions › Fonction exponentielle › dérivée"],
+		"levels": ["1_SPE"]
+	},
+	"fonction-exponentielle-6w437p5q": {
+		"nodes": ["Fonctions › Fonction exponentielle › propriétés algébriques"],
+		"levels": ["1_SPE"]
+	},
+	"fonction-exponentielle-vzfsg8ue": {
+		"nodes": ["Fonctions › Fonction exponentielle › croissance et décroissance exponentielles"],
+		"levels": ["1_SPE"]
+	},
+	"fonction-exponentielle-fdba3uft": {
+		"nodes": [
+			"Algèbre › Inéquations : produit et quotient › tableau de signes",
+			"Fonctions › Fonction exponentielle"
+		],
+		"levels": ["1_SPE"]
+	},
+	"fonction-exponentielle-5admxs2n": {
+		"nodes": ["Fonctions › Fonction exponentielle › variations"],
+		"levels": ["1_SPE"]
+	},
+	"fonction-exponentielle-ekewwgty": {
+		"nodes": [
+			"Fonctions › Fonction exponentielle › croissance et décroissance exponentielles",
+			"Suites › Suites géométriques"
+		],
+		"levels": ["1_SPE"]
+	},
+	"fonction-exponentielle-vjqrbntf": {
+		"nodes": ["Fonctions › Fonction exponentielle › croissance et décroissance exponentielles"],
+		"levels": ["1_SPE"]
+	},
+	"fonction-exponentielle-pr2ha97s": {
+		"nodes": [
+			"Fonctions › Fonction exponentielle › dérivée",
+			"Fonctions › Fonction exponentielle › variations"
+		],
+		"levels": ["1_SPE"]
+	},
+	"fonction-exponentielle-vzfx65hu": {
+		"nodes": ["Fonctions › Fonction exponentielle › croissance et décroissance exponentielles"],
+		"levels": ["1_SPE"]
+	},
+	"fonction-exponentielle-pmd2mdhd": {
+		"nodes": ["Fonctions › Fonction exponentielle › croissance et décroissance exponentielles"],
+		"levels": ["1_SPE"]
+	},
+	"fonction-exponentielle-93x65ada": {
+		"nodes": ["Fonctions › Fonction exponentielle › croissance et décroissance exponentielles"],
+		"levels": ["1_SPE"]
+	},
+	"fonction-exponentielle-xesn4att": {
+		"nodes": [
+			"Fonctions › Dérivation › variations et extremums",
+			"Fonctions › Fonction exponentielle › croissance et décroissance exponentielles"
+		],
+		"levels": ["1_SPE"]
+	},
+	"fonction-exponentielle-bksqknqk": {
+		"nodes": ["Fonctions › Fonction exponentielle › équations et inéquations"],
+		"levels": ["1_SPE"]
+	},
+	"fonction-exponentielle-rj4p8gdf": {
+		"nodes": ["Fonctions › Fonction exponentielle › équations et inéquations"],
+		"levels": ["1_SPE"]
+	},
+	"fonction-exponentielle-h8dzt7ta": {
+		"nodes": ["Fonctions › Fonction exponentielle › croissance et décroissance exponentielles"],
+		"levels": ["1_SPE"]
+	},
+	"fonction-exponentielle-7w3wa3bm": {
+		"nodes": ["Fonctions › Fonction exponentielle › propriétés algébriques"],
+		"levels": ["1_SPE"]
+	},
+	"fonction-exponentielle-sxyym64m": {
+		"nodes": ["Fonctions › Fonction exponentielle › croissance et décroissance exponentielles"],
+		"levels": ["1_SPE"]
+	},
+	"fonction-exponentielle-3mvcm6p2": {
+		"nodes": ["Fonctions › Fonction exponentielle › croissance et décroissance exponentielles"],
+		"levels": ["1_SPE"]
+	},
+	"fonction-exponentielle-qvrxe9en": {
+		"nodes": ["Fonctions › Fonction exponentielle › propriétés algébriques"],
+		"levels": ["1_SPE"]
+	},
+	"fonctions-a5qwdsj9": {
+		"nodes": [
+			"Fonctions › Dérivation › variations et extremums",
+			"Fonctions › Fonction exponentielle › variations"
+		],
+		"levels": ["1_SPE"]
+	},
+	"fonctions-yxv7w7jx": {
+		"nodes": [
+			"Fonctions › Convexité › inégalités de convexité",
+			"Fonctions › Fonction exponentielle › propriétés algébriques"
+		],
+		"levels": ["1_SPE"]
+	},
+	"fonctions-4demmyu7": {
+		"nodes": ["Fonctions › Fonction exponentielle › dérivée"],
+		"levels": ["1_SPE"]
+	},
+	"mqn7cs87": {
+		"nodes": [
+			"Fonctions › Fonction exponentielle › courbe",
+			"Fonctions › Fonction exponentielle › variations"
+		],
+		"levels": ["1_SPE"]
+	},
+	"fonctions-s3xf9u6c": {
+		"nodes": ["Fonctions › Fonction exponentielle › courbe"],
+		"levels": ["1_SPE"]
+	},
+	"fonctions-3rfm2ujx": {
+		"nodes": [
+			"Fonctions › Fonction exponentielle › croissance et décroissance exponentielles",
+			"Fonctions › Fonction exponentielle › variations"
+		],
+		"levels": ["1_SPE"]
+	},
+	"fonctions-2hz4w555": {
+		"nodes": ["Fonctions › Fonction exponentielle › propriétés algébriques"],
+		"levels": ["1_SPE"]
+	},
+	"suites-yq4mgpv7": {
+		"nodes": ["Suites › Modèles d'évolution", "Suites › Suites géométriques"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"suites-mpmecdf5": {
+		"nodes": ["Suites › Suites arithmétiques"],
+		"levels": ["1_SPE"]
+	},
+	"suites-39weyew4": {
+		"nodes": ["Suites › Généralités sur les suites › explicite ou par récurrence"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"suites-9z2cvjv7": {
+		"nodes": ["Suites › Généralités sur les suites › explicite ou par récurrence"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"suites-hjhk692s": {
+		"nodes": ["Suites › Modèles d'évolution", "Suites › Suites géométriques"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"suites-jm7uypx8": {
+		"nodes": [
+			"Suites › Modèles d'évolution",
+			"Suites › Suites arithmétiques",
+			"Suites › Suites géométriques"
+		],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"suites-stjrxpea": {
+		"nodes": ["Suites › Suites arithmético-géométriques › suite auxiliaire"],
+		"levels": ["1_SPE"]
+	},
+	"suites-b7c3hfjz": {
+		"nodes": [
+			"Suites › Modèles d'évolution",
+			"Suites › Suites arithmético-géométriques › suite auxiliaire"
+		],
+		"levels": ["1_SPE"]
+	},
+	"suites-wqp9abzy": {
+		"nodes": ["Suites › Modèles d'évolution", "Suites › Suites arithmétiques › somme des termes"],
+		"levels": ["1_SPE"]
+	},
+	"suites-myxd6jgv": {
+		"nodes": ["Suites › Généralités sur les suites › sens de variation"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"suites-rdtddc5n": {
+		"nodes": ["Suites › Modèles d'évolution", "Suites › Suites arithmétiques"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"suites-p4he8tga": {
+		"nodes": [
+			"Fonctions › Fonction exponentielle › croissance et décroissance exponentielles",
+			"Suites › Suites géométriques › définition"
+		],
+		"levels": ["1_SPE"]
+	},
+	"suites-npye435m": {
+		"nodes": ["Suites › Suites arithmétiques › terme général"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"suites-5ge3ydtc": {
+		"nodes": [],
+		"levels": ["1_SPE"]
+	},
+	"suites-nytdf7e6": {
+		"nodes": [],
+		"levels": ["1_SPE"]
+	},
+	"suites-b33kvzvw": {
+		"nodes": ["Suites › Modèles d'évolution"],
+		"levels": ["1_GEN", "1_SPE", "1_TECHNO"]
+	},
+	"suites-7ugxq7vu": {
+		"nodes": ["Suites › Suites géométriques › somme des termes"],
+		"levels": ["1_SPE"]
+	},
+	"suites-d7gcpbqh": {
+		"nodes": ["Suites › Modèles d'évolution", "Suites › Modèles d'évolution › seuil"],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"suites-7p4uj934": {
+		"nodes": ["Suites › Modèles d'évolution", "Suites › Suites arithmético-géométriques"],
+		"levels": ["1_SPE"]
+	},
+	"suites-xefcx3sd": {
+		"nodes": ["Suites › Suites arithmétiques › somme des termes"],
+		"levels": ["1_SPE"]
+	},
+	"suites-yjdyq2nd": {
+		"nodes": [
+			"Suites › Suites arithmétiques › définition",
+			"Suites › Suites géométriques › définition"
+		],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"suites-ux48u7jq": {
+		"nodes": [],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"suites-58cmgxkk": {
+		"nodes": [],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"suites-v9u3rjth": {
+		"nodes": ["Suites › Suites arithmétiques › somme des termes"],
+		"levels": ["1_SPE"]
+	},
+	"suites-hgxprm3e": {
+		"nodes": ["Suites › Suites géométriques › somme des termes"],
+		"levels": ["1_SPE"]
+	},
+	"suites-nxctwwap": {
+		"nodes": [],
+		"levels": ["1_GEN", "1_SPE", "1_TECHNO"]
+	},
+	"suites-kz694z5d": {
+		"nodes": [],
+		"levels": ["1_GEN", "1_SPE", "1_TECHNO"]
+	},
+	"suites-wkrsy8mp": {
+		"nodes": [],
+		"levels": ["1_SPE"]
+	},
+	"suites-yxrqbm2n": {
+		"nodes": [],
+		"levels": ["1_SPE"]
+	},
+	"suites-wrtd2gur": {
+		"nodes": ["Suites › Modèles d'évolution", "Suites › Suites arithmético-géométriques"],
+		"levels": ["1_SPE"]
+	},
+	"suites-jr3c46tn": {
+		"nodes": ["Suites › Suites arithmétiques › terme général"],
+		"levels": ["1_GEN", "1_SPE", "1_TECHNO"]
+	},
+	"suites-eg8metp3": {
+		"nodes": ["Suites › Suites géométriques › terme général"],
+		"levels": ["1_GEN", "1_SPE", "1_TECHNO"]
+	},
+	"suites-4bkavrwv": {
+		"nodes": [
+			"Suites › Suites arithmético-géométriques › suite auxiliaire",
+			"Suites › Suites géométriques"
+		],
+		"levels": ["1_SPE"]
+	},
+	"suites-eyu2dsaq": {
+		"nodes": [
+			"Suites › Généralités sur les suites › sens de variation",
+			"Suites › Suites arithmétiques",
+			"Suites › Suites géométriques"
+		],
+		"levels": ["1_SPE"]
+	},
+	"suites-2bebbc45": {
+		"nodes": ["Suites › Généralités sur les suites"],
+		"levels": ["1_SPE"]
+	},
+	"automatismes-s4rwf63r": {
+		"nodes": [],
+		"levels": ["1_GEN", "1_SPE", "1_TECHNO"]
+	},
+	"automatismes-9zmmfu5k": {
+		"nodes": [],
+		"levels": ["1_SPE"]
+	},
+	"automatismes-jvp545qa": {
+		"nodes": [],
+		"levels": ["1_GEN", "1_SPE", "1_TECHNO"]
+	},
+	"automatismes-nwfnxvtb": {
+		"nodes": [],
+		"levels": ["1_GEN", "1_SPE", "1_TECHNO"]
+	},
+	"automatismes-sk57aat6": {
+		"nodes": ["Proportionnalité › Évolutions › variations en pourcentage"],
+		"levels": ["2"]
+	},
+	"automatismes-rz7ekahk": {
+		"nodes": ["Proportionnalité › Évolutions › variations en pourcentage"],
+		"levels": ["2"]
+	},
+	"automatismes-3w6tqrg8": {
+		"nodes": [],
+		"levels": ["1_GEN", "1_SPE", "1_TECHNO"]
+	},
+	"automatismes-6k2dvj33": {
+		"nodes": [],
+		"levels": ["1_GEN", "1_SPE", "1_TECHNO"]
+	},
+	"automatismes-b7np3vpf": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"automatismes-5yxxt7r5": {
+		"nodes": [],
+		"levels": ["1_SPE", "1_TECHNO"]
+	},
+	"automatismes-6zgdcjw7": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"automatismes-28fwsamw": {
+		"nodes": [],
+		"levels": ["2"]
+	}
+}

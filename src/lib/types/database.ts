@@ -19463,6 +19463,7 @@ export type Database = {
 				}[];
 			};
 			without_corrections: { Args: { p_value: Json }; Returns: Json };
+			without_exercise_content: { Args: { p_worksheet: Json }; Returns: Json };
 			worksheet_line_version_editable: { Args: { p_line_id: string }; Returns: boolean };
 			worksheet_reader_payload: { Args: { p_worksheet_id: string }; Returns: Json };
 			worksheet_track_line_labels: {

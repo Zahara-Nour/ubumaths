@@ -8,6 +8,7 @@
  */
 
 import type { WorkInProgress } from '#lib/types/bug-reports.ts';
+import { canCapturePage, capturePage } from './page-capture.ts';
 import { currentWork } from './work-in-progress.svelte.ts';
 
 // Variables
@@ -18,20 +19,24 @@ export const problemReport = $state<{
 	inPage: number;
 	/** Question ou exercice affiché à l'ouverture du panneau */
 	work: WorkInProgress[];
-}>({ open: false, inPage: 0, work: [] });
+	/** Image de la page, en préparation ou prête ; `null` : page sans image (messagerie…) */
+	image: Promise<Blob | null> | null;
+}>({ open: false, inPage: 0, work: [], image: null });
 
 // Functions
 
 /**
  * Ouvre le panneau. Le travail en cours est relevé ici, pas à l'envoi : le chrono d'un contrôle
- * blanc peut faire passer à la question suivante pendant que l'élève écrit.
+ * blanc peut faire passer à la question suivante pendant que l'élève écrit. L'image aussi, sans
+ * faire attendre le panneau.
  */
-export function openProblemReport(): void {
+export function openProblemReport(routeId?: string | null): void {
 	try {
 		problemReport.work = currentWork();
 	} catch {
 		// Un relevé en panne ne doit jamais empêcher de signaler
 		problemReport.work = [];
 	}
+	problemReport.image = canCapturePage(routeId) ? capturePage() : null;
 	problemReport.open = true;
 }

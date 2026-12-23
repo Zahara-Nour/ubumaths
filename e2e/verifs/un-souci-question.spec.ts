@@ -15,7 +15,15 @@ test.skip(process.env.VERIFS_URL !== undefined, 'serveur de dev et base locale s
 const SHOTS = '.captures/verifs/un-souci-question';
 const NOTE = 'Vérification automatique de un-souci en question, à effacer.';
 
-test.beforeAll(() => assertLocalServerEnv());
+test.beforeAll(async () => {
+	assertLocalServerEnv();
+	// 10 signalements par heure : sans remise à zéro, des passages rapprochés finissent en 429
+	await sql(
+		`delete from rate_limits where key in (
+		   select prefix || id from profiles, unnest(array['bug-report:', 'bug-report-screenshot:']) prefix
+		    where email = 'eleve01@local.test')`
+	);
+});
 test.beforeEach(() => {
 	test.skip(test.info().project.name !== 'ordi-chrome', 'téléphone simulé sous Chrome seul');
 });

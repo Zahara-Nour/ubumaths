@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 : découpage et composition validés._
+_Mis à jour le 2026-12-23 : phase 0 du lot validée._
 
-- **État** : découpage et composition validés par David (28 séries, 110 questions et 10 cartes, 26 modèles à écrire)
-- **Prochaine action** : écrire la phase 0 du lot (une ligne par modèle, erreurs prévues comprises), après lecture du
-  § 3 de `series-chapitre-pieges.md`, puis la faire valider
+- **État** : découpage, composition et phase 0 du lot validés par David (26 modèles neufs, 2 publiés à compléter ; écarts
+  M4, A2 et C4 acceptés)
+- **Prochaine action** : ouvrir le worktree `series-4e-probabilites`, lire les § 4, 5 et 9 de
+  `series-chapitre-pieges.md`, écrire les générateurs (modèles neufs, puis erreurs des publiés)
 - **En attente de David** : rien
 - **Pièges en cours** : le bloc `calcul` n'a pas de nombre aléatoire (outil n° 125) · **Worktree / branche** : aucun (journal sur `main`)
 
@@ -82,7 +83,91 @@ Page unique : https://claude.ai/artifact/AyH2qLbw24QnpYiD2QC43H
 sans attendre l'outil n° 125 ; **3.** Préparation « Le hasard en 5e », `niveauxPreparation: ["5"]` ; **4.** erreurs
 prévues de `4d716358` v0 à v2 et `abd1eeb7` v0, v3 dans le lot).
 
+## Lot des modèles : phase 0 (proposée et validée le 2026-12-23)
+
+26 modèles neufs, en brouillon, `grades: ['4']`, un point de 4e par modèle, rangés sur le nœud de leur point (lu en
+base, aucun archivé) : 4-046, 4-047 → « événements » `bf76cfc3` ; 4-048, 4-079 → « probabilité simple » `a96ca5c4` ;
+4-049 → « Expériences aléatoires » `ef42f135` ; 4-050, 4-051 → « fréquences » `fee494e2` ; 4-068 → « Variables et
+instructions » `506c3771`. Titres libres en prod (vérifiés). Question d'accès : personne ne lit rien de neuf
+(brouillons, visibles des seuls admin et prof).
+
+Formes : **Cours** = 7 cartes (`courseCard`, chacune un modèle à part, non évaluable) et 7 vrai/faux, `intent:
+"course"` ; **Méthodes** = choix **simple** ou étapes à ranger, sans calcul, `intent: "method"` ; **Algorithmes** =
+programmes Scratch affichés, `intent: "algorithm"`. Énoncés : phrases à trou, aucune consigne commune. Les cases choix,
+vrai/faux et ranger n'ont pas d'erreur prévue (le piège de chaque option va dans la correction) ; chaque case à écrire
+en a trois, vérifiées sur tous les tirages (aucune égale à la bonne réponse ni à une autre erreur de la case).
+
+| Id   | Titre                                                       | Point | Variations                                                                                                                                                                  |
+| ---- | ----------------------------------------------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| C1   | Cours : l'univers et les évènements                         | 4-046 | carte : univers, issue, évènement entre accolades, évènement réalisé ; exemple du dé                                                                                        |
+| C2   | Cours : vrai ou faux sur l'univers et les évènements        | 4-046 | 4 : ensemble d'issues (vrai) ; univers d'un dé = {6} (faux) ; on obtient 5, {4 ; 5 ; 6} réalisé (vrai) ; {3} pas un évènement (faux)                                        |
+| A1   | Choisir l'univers d'une expérience                          | 4-046 | 3, choix : couleur d'une boule ; nombre de Pile avec deux pièces ; somme de deux dés                                                                                        |
+| C3   | Cours : contraire, réunion, intersection                    | 4-047 | carte : contraire, A ∩ B, A ∪ B, ∅ ; exemple du dé, A pair, B multiple de 3                                                                                                 |
+| C4   | Cours : vrai ou faux sur le contraire, « et », « ou »       | 4-047 | 4 : dé, A = {2 ; 4 ; 6}, B = {3 ; 6}, A ∪ B = {6} (faux) ; A et non A sans issue commune (vrai) ; A ∩ B = ∅, pas ensemble (vrai) ; issues communes écrites deux fois (faux) |
+| M1   | Méthode : traduire une phrase avec ∩, ∪ ou la barre         | 4-047 | 3, choix : l'un au moins → A ∪ B ; les deux → A ∩ B ; A ne se réalise pas → non A                                                                                           |
+| P1   | Problème : les dossards des joueurs                         | 4-047 | 3, un ensemble à écrire : gaucher ou capitaine ; gaucher mais pas capitaine ; ni gaucher ni capitaine                                                                       |
+| C5   | Cours : la probabilité d'un évènement                       | 4-048 | carte : favorables ÷ total si les issues ont la même probabilité ; entre 0 et 1 ; P(∅) = 0 ; univers 1 ; somme des issues                                                   |
+| C6   | Cours : vrai ou faux sur la probabilité d'un évènement      | 4-048 | 4 : impossible, 0 (vrai) ; P(A) = 1,2 (faux) ; deux issues, donc une chance sur deux (faux) ; somme 1 (vrai)                                                                |
+| M2   | Méthode : favorables ÷ total, quand et comment ?            | 4-048 | 3, choix : dé équilibré → oui ; punaise → non ; lettres d'ALEATOIRE → 9 cartons                                                                                             |
+| P2   | Problème : retrouver le contenu d'une urne                  | 4-048 | 3 : nombre de rouges ; nombre total de boules ; rouges à ajouter pour une probabilité de 1/2                                                                                |
+| C7   | Cours : la probabilité de l'évènement contraire             | 4-079 | carte : P(non A) = 1 − P(A) ; ne pas obtenir 6, 5/6 ; « au moins un » ↔ « aucun »                                                                                           |
+| C8   | Cours : vrai ou faux sur l'évènement contraire              | 4-079 | 4 : P(A) + P(non A) = 1 (vrai) ; contraire de « 6 », « 1 » (faux) ; « au moins un Pile » ↔ « aucun » (vrai) ; 0,3 et 0,3 (faux)                                             |
+| M3   | Méthode : dire le contraire et s'en servir                  | 4-079 | 3, choix : ≥ k → < k ; trois boules toutes rouges → l'une au moins n'est pas rouge ; ne pas tirer le 7 parmi 50 → 1 − P(tirer le 7)                                         |
+| C9   | Cours : une expérience à deux épreuves                      | 4-049 | carte : tableau ou arbre ; couple dans l'ordre ; pièce et dé, 2 × 6 = 12 issues                                                                                             |
+| C10  | Cours : vrai ou faux sur deux épreuves                      | 4-049 | 4 : deux pièces, trois issues de même chance (faux) ; deux dés, 36 (vrai) ; somme 7 plus que 12 (vrai) ; 2 + 6 = 8 issues (faux)                                            |
+| M4   | Méthode : organiser les issues de deux épreuves             | 4-049 | 3 : étapes à ranger, somme de deux dés ; choix : tableau pièce et dé → 2 lignes, 6 colonnes ; choix : urne avec remise → numéroter les boules                               |
+| C11  | Cours : distribution des fréquences et des probabilités     | 4-050 | carte : l'une s'observe (effectif ÷ répétitions), l'autre se calcule ; deux diagrammes de même échelle                                                                      |
+| C12  | Cours : vrai ou faux sur les fréquences et les probabilités | 4-050 | 4 : les fréquences changent, pas les probabilités (vrai) ; somme 1 (vrai) ; probabilité tirée des résultats (faux) ; 1 000 lancers, égales (faux)                           |
+| M5   | Méthode : comparer des fréquences à des probabilités        | 4-050 | 2, choix : effectifs de 200 lancers → diviser chacun par 200 ; dé équilibré → comparer chaque barre à 1/6                                                                   |
+| A2   | Comparer deux diagrammes : observé et calculé               | 4-050 | 3 : couleur au plus grand écart (choix) ; écart d'une couleur (case) ; diagramme qui ressemble le plus à la roue (choix)                                                    |
+| C13  | Cours : la fluctuation des fréquences                       | 4-051 | carte : même série refaite, fréquences changées ; un écart ne prouve rien ; quatre séries de 50 lancers                                                                     |
+| C14  | Cours : vrai ou faux sur la fluctuation des fréquences      | 4-051 | 4 : deux séries, toujours la même fréquence (faux) ; 0,46 prouve le truquage (faux) ; deux groupes différents (vrai) ; cinq Face, donc Pile (faux)                          |
+| ALG1 | Scratch : compléter une simulation                          | 4-068 | 2, choix : condition « résultat > 4 » ; nombre aléatoire entre 1 et 8                                                                                                       |
+| ALG2 | Scratch : prévoir le résultat d'une simulation              | 4-068 | 2, une case : 1 000 tirages de 1 à 10, « inférieur à s » : compteur attendu ; fréquence attendue                                                                            |
+| ALG3 | Scratch : ranger les lignes d'une simulation                | 4-068 | 2, à ranger : 100 lancers d'une pièce, nombre de Pile ; 100 lancers d'un dé, nombre de 6                                                                                    |
+
+Pièges des options : ceux de la composition (`questions/series-4e-probabilites-composition.py`).
+
+**Écarts à la composition** (annoncés à David) :
+
+- **M4**, étapes à ranger : « compter toutes les cases » et « compter celles qui conviennent » se permutent, un élève
+  qui a raison serait refusé. Étapes : faire le tableau → écrire la somme dans chaque case → compter les cases qui
+  conviennent → diviser ce nombre par 36.
+- **A2** : le bloc `barres` refuse les fréquences décimales ; diagrammes **en pourcentages** (axe de 5 en 5), et v2
+  demande le diagramme qui **ressemble le plus** aux probabilités (le hasard n'en exclut aucun).
+- **C4** v0 : l'affirmation générale est vraie quand A = B ; remplacée par l'exemple du dé.
+
+**Erreurs prévues des modèles neufs** :
+
+| Modèle | Case                                                        | Erreurs prévues                                                                                |
+| ------ | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| P1     | v0 gaucher ou capitaine (G ∪ C)                             | G ∩ C ; G seul ; C seul                                                                        |
+| P1     | v1 gaucher mais pas capitaine                               | G entier ; G ∩ C ; capitaine mais pas gaucher                                                  |
+| P1     | v2 ni gaucher ni capitaine (contraire de G ∪ C)             | G ∪ C ; contraire de G seul ; contraire de C seul                                              |
+| P2     | v0 rouges parmi N, probabilité a/b (N ÷ b × a)              | N ÷ b, une seule part ; a, le numérateur ; N − rouges, les autres                              |
+| P2     | v1 total, r rouges, probabilité a/b (r ÷ a × b)             | r × b, sans ÷ a ; b, le dénominateur ; total − r, les autres                                   |
+| P2     | v2 rouges à ajouter, r rouges et n autres, r < n (n − r)    | n, le nombre final de rouges ; (n − r) ÷ 2, total resté fixe ; (n + r) ÷ 2, la moitié du total |
+| A2     | v1 écart entre fréquence f et probabilité p, en % (positif) | f ; p ; f + p                                                                                  |
+| ALG2   | v0 compteur attendu (100 × (s − 1))                         | 100 × s, s compris ; s − 1, les nombres favorables ; 1 000 − compteur, le contraire            |
+| ALG2   | v1 fréquence attendue ((s − 1) ÷ 10)                        | s ÷ 10, s compris ; le compteur, sans diviser ; 1 − fréquence, le contraire                    |
+
+Tirages restreints pour garder les erreurs distinctes, contrôlés par le script du générateur, notamment : P2 avec
+a ≥ 2, b − a ≥ 2 et a ≠ b − a, v2 avec n + r pair et n ≠ 3r ; A2 avec f ≠ p, f ≠ 2p et p ≠ 2f ; ALG2 avec s ≠ 6. ALG2
+dit « on s'attend à un compteur proche de ? » (la valeur donnée par la probabilité).
+
+**Erreurs prévues des publiés de 4e** (`export-question-templates.ts`, puis `update-published-questions.ts` par David) :
+
+| Modèle     | Var.                           | Erreurs prévues                                                                                            |
+| ---------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| `4d716358` | v0 univers (6, 8 ou 10 issues) | dernière issue oubliée ; 0 en trop ; {n}, le nombre de faces seul                                          |
+| `4d716358` | v1 évènement, dé à six faces   | le contraire ; une issue oubliée (≥ 4 : le 4) ; une en trop (0 parmi les multiples, 3 dans « < 3 »…)       |
+| `4d716358` | v2 évènement, dé à douze faces | le contraire ; une issue oubliée (le 2 premier ; 1 et 12 diviseurs) ; une en trop (1 premier, 0 multiple…) |
+| `abd1eeb7` | v0 contraire de A              | A ; B ; le contraire de B                                                                                  |
+| `abd1eeb7` | v3 A ∩ B vide                  | A ∪ B ; A ; B                                                                                              |
+
 ## Journal
 
 - 2026-12-23 : chapitre retrouvé (8 points, 0 classe liée), inventaire, découpage et composition proposés.
 - 2026-12-23 : découpage et composition validés par David (« je valide »), recommandations comprises.
+- 2026-12-23 : phase 0 du lot proposée (26 neufs, 2 publiés à compléter) ; titres et nœuds vérifiés en prod.
+- 2026-12-23 : phase 0 validée par David (« oui »), écarts M4, A2 et C4 compris.

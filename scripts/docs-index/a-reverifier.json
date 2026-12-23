@@ -4,12 +4,12 @@
 		{
 			"doc": "systeme/questions.md",
 			"verifie": "2026-12-13",
-			"count": 207
+			"count": 212
 		},
 		{
 			"doc": "systeme/base-de-donnees.md",
 			"verifie": "2026-12-10",
-			"count": 206
+			"count": 211
 		},
 		{
 			"doc": "systeme/ubumark.md",
@@ -29,12 +29,12 @@
 		{
 			"doc": "systeme/fiches-et-pdf.md",
 			"verifie": "2026-12-08",
-			"count": 101
+			"count": 106
 		},
 		{
 			"doc": "systeme/jeux-et-economie.md",
 			"verifie": "2026-12-08",
-			"count": 96
+			"count": 97
 		},
 		{
 			"doc": "systeme/geometrie/README.md",
@@ -44,7 +44,12 @@
 		{
 			"doc": "systeme/atelier.md",
 			"verifie": "2026-12-08",
-			"count": 83
+			"count": 86
+		},
+		{
+			"doc": "systeme/surveillance-des-erreurs.md",
+			"verifie": "2026-12-08",
+			"count": 72
 		},
 		{
 			"doc": "systeme/mathast/panel-simplifications.md",
@@ -52,14 +57,9 @@
 			"count": 56
 		},
 		{
-			"doc": "systeme/surveillance-des-erreurs.md",
-			"verifie": "2026-12-08",
-			"count": 54
-		},
-		{
 			"doc": "systeme/exercices.md",
 			"verifie": "2026-12-08",
-			"count": 50
+			"count": 53
 		},
 		{
 			"doc": "systeme/srs.md",
@@ -89,7 +89,7 @@
 		{
 			"doc": "systeme/comptes-classes-ecoles.md",
 			"verifie": "2026-12-11",
-			"count": 26
+			"count": 32
 		},
 		{
 			"doc": "systeme/outils-prof.md",
@@ -114,7 +114,7 @@
 		{
 			"doc": "systeme/calculatrice.md",
 			"verifie": "2026-12-08",
-			"count": 17
+			"count": 18
 		},
 		{
 			"doc": "systeme/serveur.md",
@@ -124,7 +124,7 @@
 		{
 			"doc": "systeme/univers-chiphre.md",
 			"verifie": "2026-12-08",
-			"count": 15
+			"count": 16
 		},
 		{
 			"doc": "pratiques/tests.md",
@@ -139,7 +139,7 @@
 		{
 			"doc": "systeme/evaluations.md",
 			"verifie": "2026-12-13",
-			"count": 13
+			"count": 14
 		},
 		{
 			"doc": "systeme/geometrie/constructions.md",
@@ -262,6 +262,11 @@
 			"count": 4
 		},
 		{
+			"doc": "systeme/tableaux-de-bord-et-navigation.md",
+			"verifie": "2026-12-13",
+			"count": 4
+		},
+		{
 			"doc": "pratiques/css-color-tokens.md",
 			"verifie": "2026-12-08",
 			"count": 3
@@ -284,11 +289,6 @@
 		{
 			"doc": "systeme/mathast/tidy-spec.md",
 			"verifie": "2026-12-08",
-			"count": 3
-		},
-		{
-			"doc": "systeme/tableaux-de-bord-et-navigation.md",
-			"verifie": "2026-12-13",
 			"count": 3
 		},
 		{

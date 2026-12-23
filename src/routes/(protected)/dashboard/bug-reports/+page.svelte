@@ -5,6 +5,7 @@
 	 * Displays user's own bug reports with filtering.
 	 */
 	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BugReportList from '#lib/components/bug-reports/BugReportList.svelte';
@@ -59,7 +60,7 @@
 			<h1 class="text-3xl font-bold">Mes signalements</h1>
 			<p class="mt-1 text-muted-foreground">Suivez l'état de vos rapports de bugs</p>
 		</div>
-		<Button onclick={openProblemReport}>
+		<Button onclick={() => openProblemReport(page.route.id)}>
 			<Plus class="mr-2 h-4 w-4" />
 			Nouveau rapport
 		</Button>

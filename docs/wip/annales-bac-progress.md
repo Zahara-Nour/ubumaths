@@ -2,18 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, après #4482 (dernière PR mergée)._
+_Mis à jour le 2026-12-23, après #4488 (dernière PR mergée)._
 
-- **État** : lot 7a **en prod** (#4473), trois annales corrigées **en prod** (#4480), réponses de David sur le lot 7a
-  **en prod** (#4482, § « Réponses de David sur le lot 7a »). Rien d'ouvert.
-- **Prochaine action** : lot 7b, 2nde et 3e (93 exercices), worktree neuf : reprendre la migration
-  `20261223065731_exercices_classement_terminale.sql` et son test, autres valeurs ; puis 7c, 1re spé (295, deux fois).
-- **En attente de David** : `deploy:prod`, à sa demande explicite.
+- **État** : PR 7 finie côté classement : les 486 exercices existants sont classés **en base de prod** (seul « debug »
+  reste). Rien d'ouvert.
+- **Prochaine action** : **lot 7d** (§ « Lot 7d ») : titres, corrections, catégorie, format, tags de tous les exercices ;
+  écrire d'abord **deux corrections** et les faire relire à David avant le reste. Inclure les constats « Pour le lot 7d »
+  du lot 7c. Puis l'import (PR 8).
+- **En attente de David** : `deploy:prod`, à sa demande explicite ; son avis, non bloquant, sur les hésitations du lot 7c.
 - **Pièges** : le contenu d'un exercice vit dans `exercise_versions.variations` (`statement_md`, `solution_md`, et
   `translations.en`). `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la
   plateforme d'origine. Corps de commit : lignes ≤ 100 caractères. `db:migrate` refusé (« inserted before ») :
   `pnpm db:migrate --dry-run --include-all`, puis sans `--dry-run` si la liste ne contient que du mergé.
-- **Worktree** : aucun (7b : `ubumaths-wt-annales-bac-2de`, à créer).
+- **Worktree** : aucun (à créer : `ubumaths-wt-annales-bac-champs`).
 
 ## But
 
@@ -834,6 +835,93 @@ Tout est gardé, sauf :
   répétition de n épreuves de Bernoulli pour n ⩽ 4 (`1SPE-339`, `-343`, `-426`). « Épreuve de Bernoulli » est un terme de
   1re ; « schéma de Bernoulli » est de Terminale : retiré du titre et des textes, français et anglais. À suivre pour 7c.
 - **Tag `python`** ajouté à `continuite-fghns62g`.
+
+### Réalisé (2026-12-23) : lot 7b, les 93 exercices de 2nde et de 3e
+
+- Migration `20261223091032_exercices_classement_seconde.sql` (données seules), même méthode que 7a : points, thèmes,
+  nœuds manquants, format « Vrai ou faux » de quatre exercices. Test `exercices-classement-seconde.test.ts` (8 rouges
+  sur 9 sans elle), rollback compris. `security-auditor` : rien de bloquant, `db:migrate` permis ; garde ajoutée sur `format`. Aucune annale dans ce lot, aucun titre changé.
+- Niveaux obtenus : **86 en 2nde · 7 en 3e** ; aucun sans niveau.
+- Aucun « possible aussi en… » : le filtre Niveau montre déjà un niveau **et ceux d'avant** (le niveau exact en tête, sauf
+  case « Seulement ce qui est nouveau à ce niveau »). Les 8 séries d'automatismes de 2nde se voient donc en 1re spé.
+
+**À noter**
+
+- **Six exercices cochés 2nde descendent en 3e**, tout leur contenu y étant au programme : `algebre-k6vxn2sn` (développer),
+  `algebre-mp6edf35` (factoriser avec a² − b²), `fonctions-8dwf3bfr` (Images par trois fonctions),
+  `fonctions-affines-fsmprk4p` (Affine après calcul), `-j6ytq77h` (Images par une fonction affine), `-jcsjzyrb` (Lire m
+  et p sur un graphique).
+  Le filtre « 2nde » les montre toujours, après ceux de 2nde. Le septième, `calcul-mdrban9w`, était coché 3e.
+- `fonctions-but4b3h2` (Lire le signe d'une fonction) reste en 2nde ; le point qui le dit mot pour mot est un automatisme
+  de 1re spé (`1SPE-432`), non posé.
+- `algebre-dd9rkjap` : énoncé tout en image (tableau d'intervalles), donc illisible pour un lecteur d'écran.
+- 24 exercices d’algèbre n’ont **pas de titre** ; 31 (algèbre, calcul) ont pour **correction un seul caractère** (« * ») : lot 7d.
+
+### Réalisé (2026-12-23) : lot 7c, première moitié (161 exercices de 1re spé)
+
+- Migration `20261223095425_exercices_classement_premiere_1.sql` (données seules), même méthode : points, thèmes, nœuds
+  manquants, format « Vrai ou faux » de cinq exercices et « QCM » de quatre, deux annales reliées à leur sujet. Test
+  `exercices-classement-premiere-1.test.ts` (8 rouges sur 10 sans elle), rollback compris.
+  `security-auditor` : rien de bloquant, `db:migrate` permis.
+- Niveaux obtenus : **120 en 1re spé seule · 22 en 1re spé et 1re technologique · 10 dans les trois 1re · 9 en 2nde** ;
+  aucun sans niveau.
+
+**À dire à David (hésitations et constats)**
+
+- **Neuf exercices cochés 1re descendent en 2nde**, rien n'y étant nouveau en 1re : `calcul-9kjdde53` (Développements),
+  `calcul-sd8mcbdc` (Factorisations), `calcul-f4hwecak` (Equations x² = a), `calcul-bft274su` (Simplification de
+  puissances) et cinq séries d'automatismes : Évolutions 1 et 2, Probabilités 1, Statistiques 1 et 2. Le filtre « 1re spé »
+  les montre toujours, après ceux de 1re.
+- `derivation-w83qfyya` (dériver g(ax + b)) : ce n'est plus un point de 1re spé, mais de Terminale (`TCOMP-341`,
+  `TSPE-408`). Gardé en 1re, l'énoncé rappelant la formule.
+- Équations et inéquations avec exponentielle (4 exercices) : aucun point ne les nomme en 1re ; classées par le sens de
+  variation et les propriétés algébriques.
+- Suites arithmético-géométriques avec suite auxiliaire donnée (5 exercices, dont le sujet zéro) : 1re spé.
+- **Sujet zéro de l'épreuve anticipée** : le mois est obligatoire et la source ne le dit pas ; **juin 2025** est supposé.
+- `suites-b7c3hfjz` est le **même exercice** que le sujet zéro `suites-stjrxpea` : non relié (numéro unique par sujet).
+  `fonctions-s3xf9u6c` est le début de `mqn7cs87` (fonctions hyperboliques).
+- `calcul-2hk6cbfu`, question 2 : **énoncé faux**, la somme commence à k = 0 alors qu'on divise par k (il faut k = 1).
+  Non corrigé.
+- Import à venir : un même centre et un même mois ont trois sujets d'épreuve anticipée (spécialité, hors spécialité,
+  technologique) que `exam_papers` ne distingue pas.
+
+### Réalisé (2026-12-23) : lot 7c, seconde moitié (134 exercices de 1re spé)
+
+- Migration `20261223102229_exercices_classement_premiere_2.sql` (données seules), même méthode : points, thèmes, nœuds
+  manquants, format « Vrai ou faux » d'un exercice, une annale reliée à son sujet. Test
+  `exercices-classement-premiere-2.test.ts` (8 rouges sur 10 sans elle), rollback compris.
+  `security-auditor` : rien de bloquant, `db:migrate` permis.
+- Niveaux obtenus : **101 en 1re spé seule · 23 en 1re spé et 1re technologique · 5 dans les trois 1re · 5 en 2nde** ;
+  aucun sans niveau. **Le classement des exercices existants est complet** (486), « debug » à part.
+
+**À dire à David (hésitations et constats)**
+
+- **Cinq exercices cochés 1re descendent en 2nde**, rien n'y étant nouveau en 1re : `probabilites-edrfxvby` (Lire un
+  tableau croisé), `probabilites-n97v4zqg` (Compléter un arbre pondéré), `variables-aleatoires-6zstmr2c` (Calculer avec les
+  formules), `-rupju366` (Vocabulaire des probabilités), `-v3hvmb7t` (Équiprobabilité).
+- **Équations, inéquations et périodicité en trigonométrie** : seule la Terminale a ces points (`TSPE-457`, `-458`, `-598`).
+  Gardés en 1re spé, où le cercle trigonométrique suffit : `fonctions-trigonometriques-hgunefud`, `-jqu7j7jn`, `-pek9n8md`,
+  `-v9xec3hm`, `-2vcdsmqk`, `-g3ages6n`, `-qgt8n4ua`, `-u6dzgmde`.
+- Deux problèmes donnés aux trois 1re, la forme factorisée et la symétrie de la parabole y suffisant :
+  `optimisation-zt9q7f2y` (L'atelier de bougies) et `optimisation-82cmvnsg` (Construction d'une arche).
+- Variables aléatoires : 1re technologique quand il n'y a ni linéarité de l'espérance, ni variance, ni simulation.
+- `probabilites-trnxbxuz` (Monte-Carlo) garde un nœud de Terminale, « aire algébrique » : aucun nœud n'est retiré.
+- Thème Optimisation non posé sur `optimisation-gah5skzn`, `-rgv6dpsp`, `-82cmvnsg` : rien à y rendre maximal ou minimal.
+- **Pour le lot 7d** : dix exercices contiennent du Python sans le tag `python` (`fonction-exponentielle-93x65ada`,
+  `fonctions-trigonometriques-mnnd57gm`, `nombres-jnedqj4z`, `probabilites-trnxbxuz`, `suites-d7gcpbqh`, `suites-hjhk692s`,
+  `variables-aleatoires-ahtn9c2s`, `-b8ykh8r4`, `-qjwvsfvs`, `-spt436dt`) ; `geometrie-e58m48sh` et `-zh5qgpeh` sans titre ;
+  numérotation qui repart à 1 au milieu de `kqzh9gve`, `optimisation-gj85n6au` (deuxième version) et `-p8nygyvs` ;
+  `variables-aleatoires-sqxjsphx`, question 1c : « le résultat de la question 2) » est celui de la 1b.
+
+### Lot 7d : compléter les champs des exercices existants (décidé par David, 2026-12-23)
+
+Après 7c, avant l'import des annales. Oubli du plan : seules les annales devaient recevoir titre et correction.
+
+- **Mesure en prod (2026-12-23)** : 26 sans titre (24 en 2nde, 2 en 1re spé) ; 42 sans vraie correction, un caractère au
+  plus (31 en 2nde et 3e, 2 en 1re spé, 8 en Terminale, 1 sans niveau coché, sans doute « debug », à écarter).
+- **À faire** : passer en revue **tous les champs des 487 exercices** (titre, correction, catégorie, format, tags), écrire
+  les titres et corrections manquants, calculs vérifiés ; énoncés inchangés, écarts signalés à David en une liste.
+- David relit les deux premières corrections, puis Claude fait le reste.
 
 ## Corrections des fiches (décision de David, 2026-12-22)
 

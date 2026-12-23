@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, lot 1 publié._
+_Mis à jour le 2026-12-23, règle générale validée._
 
-- **État** : étapes 1 à 3 finies. Bloc en prod (v0.171.0) ; les 7 modèles du lot 1 sont **publiés** (validés
-  par David le 2026-12-23, médiatrice et bissectrice comprises).
-- **Prochaine action** : selon la réponse de David, étape 4 (récréation : phase 0 avec les cinq questions
-  de [nouveau-defi.md](../pratiques/nouveau-defi.md), une par message) ou lot 2 (tangente, centre d'un
-  cercle, carré : corriger d'abord l'instruction imbriquée, voir Pièges).
-- **En attente de David** : par quoi continuer, la récréation (recommandé) ou le lot 2 ?
+- **État** : étapes 1 à 3 finies. Bloc en prod (v0.171.0), 7 modèles du lot 1 publiés. David a choisi la
+  **récréation** (étape 4) ; phase 0 commencée, arrêtée à la question 1 (compte comme du travail ?).
+- **Prochaine action** : règle commune « plusieurs essais le même jour » (§ Règle générale, en fin de
+  journal), puis les questions 2 à 5 de [nouveau-defi.md](../pratiques/nouveau-defi.md), une par message.
+  Le lot 2 (tangente, centre d'un cercle, carré) vient après.
+- **En attente de David** : valider la règle commune proposée pour les acquis et les révisions.
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; `hauteur(A, B, C)` refusée
   sur papier uni (écrire `perpendiculaire(A, BC)`) ; instruction imbriquée
@@ -202,3 +202,55 @@ Validé par David le 2026-12-23 : 7 modèles, leurs niveaux et leurs variations.
 - **Preuves** : 71 specs vertes, réponses calculées en Python sans le moteur ; 300 tirages par
   variation, la solution de l'auteur jugée à chacun ; écran 390 px (énoncé et corrigé des 20 variations,
   médiatrice juste, trop longue et fausse).
+
+## État des lieux des réponses (2026-12-23, demandé par David)
+
+Principe posé par David : un élève connecté qui répond à un modèle lié à un point du programme, **où que
+ce soit**, doit voir sa réponse traitée (révisions, suivi des acquis). Il refuse « seul le premier essai
+compte ». Lu dans le code ; chiffres de prod du jour.
+
+**Une réponse enregistrée** = fiche de révision (FSRS), trace `skill_attempts`, suivi du point par trigger,
+entrée au paquet Programme. Deux cœurs : `recordStudentAttempt` et `recordSeriesReviews` ; la révision
+écrit la sienne (`recordSrsReviewAttempt`).
+
+| Où l'élève répond à un modèle                          | Pris en compte                                 |
+| ------------------------------------------------------ | ---------------------------------------------- |
+| Saisie, Flash-cards, Contrôle blanc, Course (libres)   | oui, juste et faux                             |
+| « Revoir » les ratées (Saisie, Flash-cards)            | **non**, premier tour seulement                |
+| Contrôle envoyé à l'heure                              | oui                                            |
+| Contrôle en retard, ou commencé et jamais envoyé       | **non**                                        |
+| Révision d'un paquet ou d'un chapitre                  | oui                                            |
+| Bataille contre le Czar, Grand Prix                    | oui, sans garder la réponse tapée              |
+| Descente (aucun lien n'y mène)                         | oui                                            |
+| Comptes de Mère Ubu (bloc `rayer`, modèle non cité)    | **non** ; 4 des 6 modèles `rayer` ont un point |
+| En classe (écran du prof), fiche imprimée, sans compte | non, pas d'élève identifié                     |
+
+**Hors modèles** : les exercices ont des points (`exercise_curriculum_points`) mais une maîtrise à part, qui
+n'alimente pas le suivi des points ; Python et Blockly, corrigés par l'appli, n'ont aucun point.
+
+**Plusieurs essais le même jour : trois règles.**
+
+- Série d'un chapitre (`series-mastery.ts`) : dernière réponse du jour, juste sur les deux derniers jours.
+- Suivi d'un point (`update_student_point_state`) : les 3 dernières réponses (5 en `fluence`), **sans
+  regarder le jour** ; un point peut être acquis en une soirée.
+- Révisions : meilleur du jour pour Flash-cards, cartes de cours et révision d'un chapitre ; **chaque
+  réponse** pour tout le reste (Saisie, Contrôle blanc, Course, contrôle, jeux, paquets).
+
+**Modèles publiés** : 4 898, dont 430 cartes de cours, 4 347 avec un point, **121 sans point** (ni suivi ni
+paquet Programme ; la fiche de révision et la trace existent). Les 7 épures ont un point.
+
+Déjà décidé ([ADR 0038](../adr/0038-contenu-d-une-trace.md)) : une trace par essai ; jamais le tracé d'une figure.
+
+### Règle générale (2026-12-23)
+
+- **Validé par David** : toute réponse d'un élève connecté à un modèle est enregistrée, juste ou fausse,
+  **récréation comprise** (remplace « la récréation ne compte pas comme du travail », 2026-12-19). Les
+  Épures la suivent dès le départ ; les Comptes de Mère Ubu sont à corriger ensuite.
+- **Demandé par David** : une règle commune pour les essais du même jour, acquis **et** révisions.
+- **Proposé, pas encore validé** : acquis (série et point) = dernière réponse du jour par modèle, réussites
+  sur deux jours différents ; révisions = chaque réponse compte partout (fin du « meilleur du jour »,
+  [ADR 0016](../adr/0016-auto-evaluation-meilleur-resultat-du-jour.md)).
+- **Simulé sur le vrai moteur FSRS** (prochaine révision, question revue à 46 jours) : juste 163 j ; 10 justes
+  le même jour 163 j ; ratée 3 j ; ratée puis juste 3 j ; 3 ratées puis juste 1 j ; ratée puis juste au
+  « meilleur du jour » 163 j. L'abus qui motivait l'ADR 0016 (se déclarer juste plusieurs fois pour
+  repousser) ne marche plus depuis la correction de l'algorithme du 2026-11-15.

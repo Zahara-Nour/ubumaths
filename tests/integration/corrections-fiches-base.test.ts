@@ -57,13 +57,17 @@ const VARIATIONS = [
 		statement_md: 'ENONCE zzcorr',
 		solution_md: 'SECRET',
 		answers_md: 'SECRET',
-		translations: { en: { statement_md: 'STATEMENT', solution_md: 'SECRET', answers_md: 'SECRET' } }
+		translations: {
+			en: { statement_md: 'STATEMENT', solution_md: 'SECRET', answers_md: 'SECRET' }
+		},
+		variables: [{ name: 'aire', expression: 'FORMULE' }]
 	}
 ];
 const SHARED = {
 	statement_md: 'COMMUN',
 	solution_md: 'SECRET',
-	translations: { en: { statement_md: 'COMMON', solution_md: 'SECRET' } }
+	translations: { en: { statement_md: 'COMMON', solution_md: 'SECRET' } },
+	variables: [{ name: 'cote', expression: 'FORMULE' }]
 };
 
 const service = createServiceRoleClient();
@@ -114,6 +118,12 @@ async function exercise(): Promise<string> {
 		.update({ variations: VARIATIONS as never, shared: SHARED as never })
 		.eq('exercise_id', id);
 	if (error) throw new Error(`version : ${error.message}`);
+	// Ancien format, à la racine de l'exercice : l'API de création l'accepte encore
+	const root = await service
+		.from('exercises')
+		.update({ variables: [{ name: 'vieux', expression: 'FORMULE' }] as never })
+		.eq('id', id);
+	if (root.error) throw new Error(`exercice : ${root.error.message}`);
 	return id;
 }
 
@@ -509,32 +519,49 @@ it('B6 : le prof lit le contenu de tous ses exercices', async () => {
 // ============================================================================
 
 describe('liens sans compte', () => {
-	async function byJournal(): Promise<string> {
+	async function byJournal(): Promise<unknown> {
 		const { data, error } = await visitor.rpc('get_worksheet_by_share_token', {
 			p_token: JOURNAL_TOKEN,
 			p_worksheet_id: worksheetId
 		});
 		expect(error).toBeNull();
-		return JSON.stringify(data);
+		return data;
 	}
 
-	function expectStatementsOnly(text: string): void {
-		for (const kept of ['ENONCE', 'STATEMENT', 'COMMUN', 'COMMON']) expect(text).toContain(kept);
-		expect(text).not.toContain('SECRET');
-	}
-
-	it('Q1 : le lien de cours donne l’énoncé, jamais la correction', async () => {
+	async function byCourse(): Promise<unknown> {
 		const { data, error } = await visitor.rpc('get_course_worksheet_by_share_token', {
 			p_token: COURSE_TOKEN,
 			p_worksheet_id: worksheetId
 		});
 		expect(error).toBeNull();
-		expectStatementsOnly(JSON.stringify(data));
-		expect((data as { exercises: unknown[] }).exercises).toHaveLength(3);
+		return data;
+	}
+
+	/** Trois exercices, dans l'ordre, réduits à leur identité (L237) */
+	function expectNoContent(data: unknown): void {
+		const { exercises } = data as {
+			exercises: { position: number; exercise_id: string; exercise: Record<string, unknown> }[];
+		};
+		expect(exercises).toHaveLength(3);
+		expect(exercises.map(({ position }) => position)).toEqual(
+			exercises.map(({ position }) => position).sort((a, b) => a - b)
+		);
+		for (const line of exercises) {
+			expect(Object.keys(line.exercise).sort()).toEqual(['generic_functions', 'id', 'title']);
+			expect(line.exercise.id).toBe(line.exercise_id);
+		}
+		const text = JSON.stringify(data);
+		for (const hidden of ['SECRET', 'FORMULE', 'ENONCE', 'STATEMENT', 'COMMUN', 'COMMON']) {
+			expect(text).not.toContain(hidden);
+		}
+	}
+
+	it('L237 : le lien de cours ne donne ni correction, ni formules, ni énoncé à trous', async () => {
+		expectNoContent(await byCourse());
 	});
 
-	it('Q1 : le lien de cahier aussi', async () => {
-		expectStatementsOnly(await byJournal());
+	it('L237 : le lien de cahier non plus', async () => {
+		expectNoContent(await byJournal());
 	});
 
 	it('B7 : sujet d’évaluation passée, la correction reste, par le lien et avec compte', async () => {
@@ -544,18 +571,15 @@ describe('liens sans compte', () => {
 			.eq('class_id', classId);
 		expect(error).toBeNull();
 
-		expect(await byJournal()).toContain('SECRET');
+		const subject = JSON.stringify(await byJournal());
+		for (const kept of ['ENONCE', 'COMMUN', 'SECRET', 'FORMULE']) expect(subject).toContain(kept);
 		const own = await student.rpc('get_assessment_worksheet_for_student', {
 			p_worksheet_id: worksheetId
 		});
 		expect(own.error).toBeNull();
 		expect(JSON.stringify(own.data)).toContain('SECRET');
-		// Le lien de COURS n'ouvre jamais la correction
-		const course = await visitor.rpc('get_course_worksheet_by_share_token', {
-			p_token: COURSE_TOKEN,
-			p_worksheet_id: worksheetId
-		});
-		expectStatementsOnly(JSON.stringify(course.data));
+		// Le lien de COURS n'ouvre jamais le contenu
+		expectNoContent(await byCourse());
 	});
 });
 
