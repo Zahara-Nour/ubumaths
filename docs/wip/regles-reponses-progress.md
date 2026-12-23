@@ -2,20 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, PR 3 ouverte._
+_Mis à jour le 2026-12-23, PR 3 mergée._
 
-- **État** : PR 1 (#4498) en prod (v0.173.0). Durcissement (#4502) et PR 2 (#4503) mergés, en attente du
-  prochain `deploy:prod`. PR 3 (Comptes de Mère Ubu) codée, revues faites, PR ouverte.
-- **Prochaine action** : après le merge de la PR 3, `db:migrate` de `20261223182011_trace_recreation.sql`
-  (additive, conditions remplies ; lister les migrations en attente avant), **avant** tout `deploy:prod`.
-  Puis la récréation des Épures (chantier `epures-achras`), et clore celui-ci.
-- **À inscrire au registre** (`pnpm ecarts ajouter V --domaine descente`) : une réponse tapée en combat de la
-  Descente ne laisse aucune trace, `chk_trace_answer_by_place` refuse `answer_parts` au lieu `descente` alors
-  que `src/lib/server/descente/combat.ts` les envoie (prouvé dans la pile de test, 23514).
-- **En attente de David** : son accord pour refaire `git pull --rebase` dans le dépôt principal (deux échecs
-  « Cannot rebase onto multiple branches », une autre session y travaillait).
-- **Pièges** : `student_point_state` se recalcule à chaque trace (trigger).
-- **Worktree** : `ubumaths-wt-regles-reponses-comptes`, retiré au merge.
+- **État** : PR 1 (#4498) en prod (v0.173.0). Durcissement (#4502), PR 2 (#4503) et PR 3 (#4504, Comptes de
+  Mère Ubu) mergés, migrations jouées ; leur code part au prochain `deploy:prod`. Découpage terminé.
+- **Prochaine action** : clore le chantier (recompter le découpage validé contre les PR, verser le durable dans
+  `docs/systeme/`, archiver ce journal), puis la récréation des Épures (chantier `epures-achras`).
+- **En attente de David** : rien (le `deploy:prod`, quand il veut).
+- **Pièges** : `student_point_state` se recalcule à chaque trace (trigger). Lieu de trace d'un jeu de
+  récréation : `recreation`, écrit par le serveur seul ; les Épures le réutilisent, sans migration.
+- **Worktree** : aucun.
 
 Né du chantier [epures-achras](epures-achras-progress.md) (§ État des lieux des réponses), dont la
 récréation attend celui-ci.
