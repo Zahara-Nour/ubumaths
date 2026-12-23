@@ -8,8 +8,10 @@ _Mis à jour le 2026-12-23, après #4484._
   partie 1 en prod ; tout arrive chez les élèves au prochain `pnpm deploy:prod`
 - **Prochaine action** : partie 3 (image de la page, retirable), nouveau worktree : commencer par
   l'essai sur de vraies pages avec formules
-- **En attente de David** : `pnpm deploy:prod`, quand il le décide ; ajouter ou non à la page de
-  confidentialité que les signalements contiennent la question et la réponse en cours
+- **Page de confidentialité** (tranché par David, 2026-12-23) : une phrase sur le contenu des
+  signalements, dans la PR de la partie 3, image comprise. ⚠️ `deploy:prod` demandé avant la partie 3
+  → livrer d'abord la phrase seule (texte au journal, « Confidentialité »)
+- **En attente de David** : `pnpm deploy:prod`, quand il le décide
 - **Pièges** : rejouer aussi les tests des **pages** qui contiennent le bouton (`automaths/test`), leur
   page simulée doit avoir `data` ; `page_url` = liste blanche de paramètres (`report-page-url.ts`) ;
   deux suites client et le typecheck ensemble = échecs au délai de 20 s, rejouer seul avant de conclure
@@ -89,3 +91,11 @@ arrivaient au journal après le signalement et n'y étaient pas jointes ; une ad
   neutralisés aussi.
 - Au registre : T58, T59, L246 (antérieurs). Filtre de `test:verifs` : `e2e/verifs/un-souci-`, car
   `un-souci` seul correspond au nom du worktree et lance toute la suite.
+
+### Confidentialité — phrase à publier
+
+> Quand tu signales un problème avec « Un souci ? », nous recevons ton nom, la page, tes derniers
+> clics, ton navigateur, la taille de ton écran et, dans un exercice, la question affichée et ta
+> réponse en cours. Seul l'administrateur du site les lit.
+
+À compléter avec l'image de la page (partie 3) ; nouvelle version de la politique, et AIPD à accorder.
