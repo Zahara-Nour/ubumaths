@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, PR #4474 (fichiers des 7 modèles) mergée, v0.171.0 en prod._
+_Mis à jour le 2026-12-23, migration de rangement (PR à ouvrir)._
 
-- **État** : bloc (PR #4459) **en prod** depuis la v0.171.0 ; les 7 modèles du lot 1 sont écrits
-  (`scripts/questions/epures-lot1`, script `docs/wip/questions/lot-epures-1.py`), pas encore créés en prod.
-- **Prochaine action** : une fois les brouillons créés, commiter les `id` écrits dans les fichiers du
-  worktree, générer la migration de rangement (`migration-rangement.ts --dir scripts/questions/epures-lot1`),
-  PR, `db:migrate`, puis relecture de David dans `/dev/modeles`.
-- **En attente de David** : créer les 7 brouillons, `!pnpm tsx scripts/create-questions.ts --dir
-/Users/david/Coding/js/ubumaths-wt-epures-achras/scripts/questions/epures-lot1 --publier`.
+- **État** : bloc en prod (v0.171.0) ; les 7 modèles du lot 1 sont en **brouillon** en prod (`id` dans
+  `scripts/questions/epures-lot1`) ; migration `20261223082950_questions_epures_lot1_rangement_tags`.
+- **Prochaine action** : après le merge, `db:migrate` (lister avant les migrations en attente), vérifier en
+  prod nœud, tag et statut brouillon, puis relecture de David dans `/dev/modeles` et publication.
+- **En attente de David** : la relecture des 7 modèles (médiatrice et bissectrice : doublon ou non avec
+  `ed444b1d` et `03bf0d26` ?).
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; `hauteur(A, B, C)` refusée
   sur papier uni (écrire `perpendiculaire(A, BC)`) ; instruction imbriquée

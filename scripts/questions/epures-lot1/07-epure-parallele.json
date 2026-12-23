@@ -1,4 +1,5 @@
 {
+	"id": "2575b031-1c02-41a3-8698-e10cb7df902c",
 	"title": "Parallèle au compas, avec le moins de traits possible",
 	"description": "Épure : construire la parallèle à une droite (ou à un côté d’un triangle) passant par un point, à la règle et au compas, par un parallélogramme ; le nombre de traits est comparé à la construction la plus courte connue",
 	"grades": ["5"],

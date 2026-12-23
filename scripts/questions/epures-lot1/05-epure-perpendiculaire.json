@@ -1,4 +1,5 @@
 {
+	"id": "08c43f21-1cf8-4007-a6db-34cd017c0730",
 	"title": "Perpendiculaire au compas, avec le moins de traits possible",
 	"description": "Épure : construire la perpendiculaire à une droite passant par un point, hors de la droite puis sur la droite, à la règle et au compas ; le nombre de traits est comparé à la construction la plus courte connue",
 	"grades": ["6"],
