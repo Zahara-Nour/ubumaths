@@ -61,6 +61,22 @@ afterEach(() => {
 });
 
 describe('ci-tests-contenu', () => {
+	it('liste aussi les tests qui lisent les fichiers de séries de scripts/series/chapitres', () => {
+		ecrire('scripts/__tests__/series.test.ts', "join(process.cwd(), 'scripts/series/chapitres')");
+		ecrire('scripts/__tests__/decoupe.test.ts', "join(cwd, 'scripts', 'series', 'chapitres')");
+		ecrire('src/lib/q/__tests__/corpus.test.ts', LIT);
+		ecrire('scripts/__tests__/sans-rapport.test.ts', "run('scripts/series/creer.ts');");
+
+		expect(lancer()).toEqual({
+			status: 0,
+			lignes: [
+				'scripts/__tests__/decoupe.test.ts',
+				'scripts/__tests__/series.test.ts',
+				'src/lib/q/__tests__/corpus.test.ts'
+			]
+		});
+	});
+
 	it('liste les tests serveur de src/ et scripts/ qui lisent scripts/questions', () => {
 		ecrire('src/lib/q/__tests__/corpus.test.ts', LIT);
 		ecrire('scripts/__tests__/lot.test.ts', "run(['--dir', 'scripts/questions/cp-c']);");

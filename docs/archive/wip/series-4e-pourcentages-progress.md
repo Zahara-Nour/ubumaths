@@ -2,21 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22 : « Ana et Léo » corrigé sur `main` (#4462), brouillon à mettre à jour en prod._
+_Mis à jour le 2026-12-23 : chantier clos, journal archivé._
 
-- **État** : 16 brouillons rangés et tagués en prod ; `4f599434` complété en prod ; P1 v0 (Ana et Léo) corrigée dans le
-  générateur et le JSON, PR #4462 mergée · **Prochaine action** : mise à
-  jour du brouillon en prod par David → relecture → publication (`publier-lot.ts`, lot
-  `scripts/questions/4e-series-pourcentages`) ; ensuite fichier des séries dans un worktree neuf
-  (`series-4e-pourcentages-fichier`, sur le modèle de `questions/series-4e-ratios-fichier.py`) · **En attente de
-  David** : depuis le dépôt principal, `pnpm tsx scripts/create-questions.ts --dir
-scripts/questions/4e-series-pourcentages --publier --mettre-a-jour` (1 modèle change) ; puis relire
-  `/dev/modeles?noeud=4&statut=draft` (seuls brouillons de 4e) · **Pièges** : une correction se fait dans le
-  générateur (qui garde les ids) ; jamais un titre changé · **Worktree** : aucun.
+- **État** : clos. 16 modèles neufs publiés ; `4f599434` complété (erreurs prévues) ; 17 séries écrites en prod et
+  rattachées au modèle de chapitre (0 chapitre de classe lié pour l'instant), fichier `4-pourcentages.json`
+- **Prochaine action** : aucune · **En attente de David** : rien · **Worktree** : aucun
 
 ---
 
-Skill `series-chapitre`, niveau `4`, chapitre 13 du journal d'année ([quatrieme-progress.md](quatrieme-progress.md)).
+Skill `series-chapitre`, niveau `4`, chapitre 13 du journal d'année ([quatrieme-progress.md](../../wip/quatrieme-progress.md)).
 
 ## Chapitre (prod, lecture seule, 2026-12-22)
 
@@ -50,7 +44,7 @@ seulement (le rapport dit « variation 1 (case 1) ; variation 3 (case 1) », num
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-22)
 
-Données : [`questions/series-4e-pourcentages-composition.py`](questions/series-4e-pourcentages-composition.py).
+Données : [`questions/series-4e-pourcentages-composition.py`](../../wip/questions/series-4e-pourcentages-composition.py).
 Page unique : https://claude.ai/artifact/Nr7w3TtUqPfhiWSZYA2Fys
 
 | Partie                         | Groupe                           | Notion                    | Types                                       |
@@ -172,3 +166,9 @@ David) :
   David à la recommandation) ; la somme de Léo vaut a − 10, a + 10 ou a. Salaire de 1 400 à 1 900 € gardé. M1, C4, M2,
   A3, P2 et P1 v0 regardés à l'écran, toutes leurs variations : rendu bon. Une capture de P2 v0 sans ses nombres (prise
   avant le rendu des formules) : quatre reprises correctes, sous Safari et Chrome.
+- 2026-12-23 : relecture des 16 brouillons validée par David. Fichier des séries généré (17 séries, 86 questions et 5
+  cartes) ; essai local (modèle « Pourcentages 4e (essai) », 4 modèles de 5e absents en local ôtés de la copie) bon.
+- 2026-12-23 : `publier-lot --publier` puis `creer-series-chapitre --publier` par David : 16/16 publiés, 17 séries
+  enregistrées et rattachées. Vérifié en prod (lecture seule) : 17 rattachements, 2 bilans, 1 Préparation dans sa
+  section, aucune série sans type, notion ni partie, 52 modèles comme dans le fichier. Préparations des niveaux
+  suivants relues : aucune n'attendait ce chapitre. Chantier clos.
