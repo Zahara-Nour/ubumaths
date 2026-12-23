@@ -122,6 +122,12 @@ export interface FigureScene {
 	locale?: ContentLocale;
 	/** Pièces déplacées (`deplacer(…)`, outil n° 70) : absent sans pièce */
 	moves?: FigureMove[];
+	/**
+	 * Id de l'objet que vaut un nom du script ; null pour un nombre ou un nom inconnu. À préférer
+	 * à l'étiquette : dans `p = perpendiculaire(A, droite(O, A))`, la droite intérieure porte
+	 * aussi l'étiquette p.
+	 */
+	elementIdOf: (name: string) => string | null;
 }
 
 export interface FigureSceneResult {
@@ -949,6 +955,7 @@ export function buildFigureScene(
 			positions,
 			ariaLabel: node.header.description ?? autoAriaLabel(elements, node.header.axes),
 			locale: options.locale,
+			elementIdOf: (name) => symbols.get(name)?.figureId ?? null,
 			...(resolved.moves.length > 0 ? { moves: resolved.moves } : {})
 		},
 		errors: [],
