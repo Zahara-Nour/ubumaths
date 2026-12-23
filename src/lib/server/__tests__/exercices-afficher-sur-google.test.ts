@@ -408,7 +408,13 @@ function restoreClient(rowExists: boolean) {
 
 	const from = vi.fn((table: string) => {
 		if (table === 'profiles') {
-			return { select: () => Promise.resolve({ data: [{ id: TEACHER_ID }], error: null }) };
+			return {
+				select: () => ({
+					order: () => ({
+						range: () => Promise.resolve({ data: [{ id: TEACHER_ID }], error: null })
+					})
+				})
+			};
 		}
 		if (table === 'exercise_versions') {
 			return {
