@@ -922,8 +922,8 @@ export async function submitEvaluationAttempt(
 	}
 
 	if (!late) {
-		// Q39 : le verdict du SERVEUR alimente le SRS (révision corrigée par
-		// l'application : ni meilleur-du-jour ni auto-évaluation, ADR 0016).
+		// Q39 : le verdict du SERVEUR alimente le SRS (corrigé par
+		// l'application, jamais une auto-évaluation).
 		// PR 4 bis : traces au lieu `evaluation`, écrites au client service (la
 		// policy élève refuse ce lieu) ; FSRS et paquet au client de l'élève.
 		const form = session.mode === 'course' ? 'course' : 'interactive';

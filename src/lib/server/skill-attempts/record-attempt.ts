@@ -97,8 +97,7 @@ export async function recordStudentAttempt(
 	const pointIds = links.map((l) => l.point_id);
 
 	// 2. FSRS AVANT la trace (fail-loud) : sinon désynchro durable fiche ↔ suivi.
-	// Auto-évaluation (« déclaré ») : carte de cours (#617) ou Flash-cards (ADR 0038),
-	// fiche au MEILLEUR résultat du jour (décision de David, 2026-09-30).
+	// Auto-évaluation (« déclaré ») : carte de cours (#617) ou Flash-cards (ADR 0038).
 	const selfAssessed =
 		input.place === 'flash_cards' || attemptSourceForTemplate(templateRow) === 'student_self';
 	// Réussi → Good, raté → Again (spec §1.1) ; réussi en QCM (idée 4) ou après un
@@ -108,20 +107,17 @@ export async function recordStudentAttempt(
 	const answeredAsChoice = input.answeredAsChoice === true && !selfAssessed;
 	const grade: Grade = answerGrade(success, answeredAsChoice || input.withHelp);
 	try {
-		if (selfAssessed) {
-			await applyFsrsReview(
-				studentClient,
-				new FSRS(),
-				studentId,
-				'template',
-				templateId,
-				grade,
-				undefined,
-				{ bestOfDay: { now: new Date() }, verifyWrite: true }
-			);
-		} else {
-			await applyFsrsReview(studentClient, new FSRS(), studentId, 'template', templateId, grade);
-		}
+		// Chaque réponse replanifie la question, auto-évaluation comprise (ADR 0060)
+		await applyFsrsReview(
+			studentClient,
+			new FSRS(),
+			studentId,
+			'template',
+			templateId,
+			grade,
+			undefined,
+			{ verifyWrite: true }
+		);
 	} catch (fsrsErr) {
 		logger.error('[skill-attempts] FSRS update failed (fail-loud):', {
 			userId: studentId,

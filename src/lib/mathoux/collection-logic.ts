@@ -131,6 +131,8 @@ export interface PointLossInput {
 	isAcquired: boolean;
 	totalSuccesses: number;
 	distinctTemplateSuccesses: number;
+	/** Jours où un modèle du point a été réussi (ADR 0060) */
+	successDays: number;
 }
 
 /** Une notion vue depuis UN niveau du parcours. */
@@ -300,12 +302,13 @@ export function memoryCovers(have: MathouMemory, want: MathouMemory): boolean {
 /**
  * Un point est-il PERDU : déjà réussi au seuil de son régime d'acquisition, mais
  * plus acquis (échecs récents) ? Seuils de `update_student_point_state`
- * (migration 20260928160000) : régime `diversite` → au moins 2 modèles distincts
- * réussis ; sinon (`fluence`, répétition) → au moins 5 réussites. Un point jamais
- * acquis sous le seuil (neuf, en apprentissage) n'est pas perdu.
+ * (migration `acquis_sur_deux_jours`) : des réussites sur au moins 2 jours, et régime
+ * `diversite` → au moins 2 modèles distincts réussis ; sinon (`fluence`, répétition) →
+ * au moins 5 réussites. Un point jamais acquis (neuf, réussi un seul jour, sous le
+ * seuil) n'est pas perdu.
  */
 export function isPointLost(regime: string, state: PointLossInput): boolean {
-	if (state.isAcquired) return false;
+	if (state.isAcquired || state.successDays < 2) return false;
 	return regime === 'diversite' ? state.distinctTemplateSuccesses >= 2 : state.totalSuccesses >= 5;
 }
 

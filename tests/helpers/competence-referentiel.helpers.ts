@@ -39,6 +39,7 @@ export type StudentSkillStateARow = {
 	is_acquired: boolean;
 	total_successes: number;
 	distinct_template_successes: number;
+	success_days: number;
 	last_success_at: string | null;
 	last_attempt_at: string | null;
 	needs_remediation: boolean;
@@ -269,6 +270,8 @@ export async function insertKnowledgeAttempt(
 		templateId: string;
 		success: boolean;
 		source?: 'auto' | 'srs' | 'teacher' | 'student_self';
+		/** Instant de la réponse (défaut : maintenant) ; un acquis demande deux jours (ADR 0060) */
+		createdAt?: Date;
 	}
 ): Promise<void> {
 	// Family A: the attempt references a template; the after-insert trigger derives
@@ -289,12 +292,18 @@ export async function insertKnowledgeAttempt(
 		student_id: params.studentId,
 		template_id: params.templateId,
 		success: params.success,
-		source: params.source ?? 'auto'
+		source: params.source ?? 'auto',
+		...(params.createdAt && { created_at: params.createdAt.toISOString() })
 	});
 
 	if (error) {
 		throw new Error(`insertKnowledgeAttempt failed: ${error.message}`);
 	}
+}
+
+/** Il y a `days` jours, à la même heure : une réponse d'un autre jour (ADR 0060) */
+export function daysAgo(days: number): Date {
+	return new Date(Date.now() - days * 24 * 60 * 60 * 1000);
 }
 
 /** Insert a single Family B (competence) skill_attempt via service role. */

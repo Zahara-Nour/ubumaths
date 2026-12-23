@@ -2,20 +2,21 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, phase 0 écrite._
+_Mis à jour le 2026-12-23, PR 1 codée, une question ouverte._
 
-- **État** : règles décidées ([ADR 0060](../adr/0060-reponses-comptees-partout-acquis-sur-deux-jours.md)),
-  phase 0 écrite, rien de codé.
-- **Prochaine action** : après validation de la phase 0, ouvrir le worktree et écrire les tests de la PR 1.
-- **En attente de David** : valider la phase 0 ci-dessous.
-- **Pièges** : `isPointLost` (Mathoux) prendrait pour « perdu » un point réussi un seul jour ;
-  `student_point_state` se recalcule à chaque trace (trigger), et à l'effacement d'une trace.
-- **Worktree** : aucun ; `ubumaths-wt-regles-reponses` à créer.
+- **État** : phase 0 validée par David ; PR 1 codée sur la branche, tests verts (1 358 d'intégration ciblés,
+  2 496 unitaires ciblés, types à 0 erreur) ; ni revue ni PR.
+- **Prochaine action** : appliquer la réponse sur « à remédier » (migration et tests), puis revues
+  `code-reviewer` et `security-auditor`, PR, CI.
+- **En attente de David** : quand un point est-il « à remédier » ? (§ PR 1)
+- **Pièges** : migration `20261223105745` à pousser **avec** la mise en prod du code (l'ancien code endormirait
+  des Mathoux : `isPointLost`) ; `student_point_state` se recalcule à chaque trace (trigger).
+- **Worktree** : `ubumaths-wt-regles-reponses`, branche `feat/regles-reponses`.
 
 Né du chantier [epures-achras](epures-achras-progress.md) (§ État des lieux des réponses), dont la
 récréation attend celui-ci.
 
-## Phase 0 (à valider par David)
+## Phase 0 (validée par David le 2026-12-23)
 
 **Nominal**
 
@@ -52,3 +53,13 @@ PR 3, Comptes de Mère Ubu. Puis la récréation des Épures.
 
 **À préciser pendant la PR 3** : la table qui associe chaque registre des Comptes à son modèle ; 2 des 6
 modèles `rayer` n'ont pas de point.
+
+## PR 1 : acquis, révisions, Mathoux
+
+Simulé sur la prod (lecture seule, 195 états) avec la migration telle qu'écrite :
+
+- acquis : 16 avant, **2** après, aucun nouveau (3 ont deux jours de réussite, l'un a un échec récent) ;
+- « à remédier » : 89 avant, **16** après. Plusieurs échecs du même soir sur un modèle ne font plus qu'un
+  résultat, et 165 points n'ont été vus qu'un seul jour. Effet non annoncé en phase 0.
+- **Variante proposée** : « à remédier » continue de compter chaque échec récent, sauf ceux rattrapés le même
+  jour (dernière réponse du jour juste) → 78 points.

@@ -8,7 +8,7 @@
  * Réussi » (ADR 0038, chantier `formes-de-serie`), la note vaut 1 (Again) ou
  * 3 (Good) ; `srs` n'est plus écrit, les anciennes traces `srs` se lisent
  * « déclaré ». Le trigger de `skill_attempts` recalcule ensuite le suivi
- * des points du programme liés au modèle (ADR 0016 : les traces auto-évaluées
+ * des points du programme liés au modèle (ADR 0060 : les traces auto-évaluées
  * alimentent le référentiel ; Q169 a pour le chapitre).
  *
  * Coup de pouce ouvert (idée 5 du chantier `idees-format`) : la note reçue est
@@ -16,8 +16,7 @@
  * « avec indice » (`with_help`). Question répondue en QCM (chantier `revision-qcm`) :
  * note ramenée de même, trace « répondu en QCM » (`answered_as_choice`).
  *
- * Toutes les traces sont gardées, même quand la planification FSRS ne retient
- * que le meilleur résultat du jour (ADR 0016).
+ * Toutes les traces sont gardées, et chaque réponse replanifie la question (ADR 0060).
  *
  * Non bloquant : la révision FSRS est déjà enregistrée ; l'échec est tracé et
  * rendu à l'appelant (le Programme n'ajoute alors pas la carte à son paquet).

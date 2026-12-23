@@ -205,9 +205,9 @@ se juge : « Pas réussi » ou « Réussi ». Le même jeu de boutons sert pour 
   trouver une expression, l'auteur assouplit, question par question.
 - **Carte de cours** (2026-09-28, ADR 0009) : reprise des questions « Flash » de l'ancienne
   application ; jamais notée, donc retirée du Contrôle blanc, de la Course et des contrôles.
-- **Auto-évaluation : le meilleur résultat du jour** (2026-09-30, ADR 0016) : l'élève peut
-  refaire une carte, mais un seul résultat par jour compte pour ses révisions, pour qu'il ne les
-  repousse pas en se déclarant juste en boucle, sans le pénaliser s'il réussit le soir.
+- **Auto-évaluation : chaque réponse compte** (2026-12-23, ADR 0060) : refaire une carte le même jour
+  ne la repousse pas plus loin, et une carte ratée puis réussie revient vite. Avant (ADR 0016), seul le
+  meilleur résultat du jour comptait.
 - **Correction courte, détail à la demande** (2026-10-02, ADR 0017) : demandé par David ; le
   détail est marqué dans le texte de la correction par l'auteur.
 - **Le QCM est une case** (2026-10-26, ADR 0033) : pour répondre oui ou non à côté d'une figure,

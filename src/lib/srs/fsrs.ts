@@ -28,7 +28,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 /** Bornes de la stabilité (celles de FSRS-6) */
 const S_MIN = 0.001;
 const S_MAX = 36500;
-/** Jour civil des élèves (le même que `best-of-day.ts`) */
+/** Jour civil des élèves (le même que `schoolDay`) */
 const PARIS_DAY = new Intl.DateTimeFormat('en-CA', {
 	timeZone: 'Europe/Paris',
 	year: 'numeric',
