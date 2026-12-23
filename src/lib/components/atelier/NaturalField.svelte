@@ -356,11 +356,17 @@
 	 * l'état sauvé de la ligne précédente dans le champ vidé.
 	 */
 	function handleKeydown(event: KeyboardEvent) {
-		if (!field || event.isComposing) return;
+		if (!field) return;
+		if (event.isComposing) {
+			// `^` est une touche morte en AZERTY : « ^2 » s'écrit d'un coup, sans autre frappe
+			digitTyped = true;
+			return;
+		}
 		const take = () => event.preventDefault();
 		updateSmartFence();
 		// Un caractère, ou ↑ / ↓ (l'historique) : sortir d'un exposant fini, avant MathLive
-		const shortcut = event.ctrlKey || event.metaKey;
+		// AltGr de Windows = Ctrl + Alt : `]`, `|`, `}` sont des caractères, pas des raccourcis
+		const shortcut = event.metaKey || (event.ctrlKey && !event.altKey);
 		const character = event.key.length === 1 && !shortcut;
 		if (character || event.key === 'ArrowUp' || event.key === 'ArrowDown') {
 			leaveNumberExponent(event.key);

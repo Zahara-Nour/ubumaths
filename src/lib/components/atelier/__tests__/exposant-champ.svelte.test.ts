@@ -62,9 +62,30 @@ describe('un nombre reste en haut, la suite redescend (V357)', () => {
 		['2^10/4', '\\frac{2^{10}}{4}'],
 		['2^10x', '2^{10}x'],
 		['(2^10+1)*3', '\\left(2^{10}+1\\right)\\times3'],
+		// Comme `e^2x` : la lettre redescend, signe ou pas
+		['e^-2x', 'e^{-2}x'],
 		['u_1{ArrowRight}^20+1', 'u_1^{20}+1']
 	])('%s', async (keys, latex) => {
 		expect(await typed(keys)).toBe(latex);
+	});
+});
+
+describe('claviers français', () => {
+	it('`]` par AltGr sous Windows (Ctrl + Alt) sort de l’exposant', async () => {
+		const { field } = await openField();
+		await userEvent.keyboard('10^3');
+		field.dispatchEvent(
+			new KeyboardEvent('keydown', { key: ']', ctrlKey: true, altKey: true, bubbles: true })
+		);
+		expect(field.position).toBe(field.lastOffset);
+	});
+
+	it('`^` touche morte : « ^2 » écrit d’un coup, puis 0 et +', async () => {
+		const { field } = await openField();
+		await userEvent.keyboard('2');
+		field.executeCommand(['typedText', '^2'] as never);
+		await userEvent.keyboard('0+1');
+		expect(field.value).toBe('2^{20}+1');
 	});
 });
 

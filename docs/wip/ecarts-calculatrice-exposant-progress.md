@@ -8,15 +8,14 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, avant tout code._
+_Mis à jour le 2026-12-23, PR ouverte._
 
-- **État** : écart vérifié (toujours vrai), phase 0 posée.
-- **Prochaine action** : après la réponse, tests rouges dans le vrai champ (Chromium), puis
-  `NaturalField.svelte`.
-- **En attente de David** : question 1 ci-dessous (comment on sort de l'exposant).
-- **Pièges** : `NaturalField` sert aussi à l'Atelier ; couper `smartSuperscript` seul casse
-  `x^2+1` (→ `x^{2+1}`). `src/lib/components/atelier/__tests__/sonde-exposant.svelte.test.ts` est
-  une sonde non suivie, à remplacer par le vrai test.
+- **État** : corrigé, relu (`code-reviewer`), vérifié à l'écran dans la calculatrice (Chrome).
+- **Prochaine action** : merger, puis clore le lot (registre, `ecarts-lots.md`, archiver ce journal).
+- **En attente de David** : rien avant le `deploy:prod`.
+- **Pièges** : `NaturalField` sert aussi à la console de l'Atelier ; `smartSuperscript` y est coupé,
+  c'est `leaveNumberExponent` qui fait redescendre. Les cartes de l'Atelier (`DefinitionField`) ont
+  un autre champ, non touché.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-calculatrice-exposant`, `fix/ecarts-calculatrice-exposant`.
 
 ## Écart
@@ -43,9 +42,12 @@ le code, pas mesuré).
 
 ## Phase 0
 
-**Question 1 (en attente)** : comment sort-on de l'exposant au clavier ?
+**Question 1 (tranchée : A, David, 2026-12-23)** : comment sort-on de l'exposant au clavier ?
 
 - **A (recommandée)** : un nombre entier ou à virgule, avec ou sans signe, reste en haut ; ce qui
   suit (`+`, `=`, `×`, `/`, une lettre…) redescend tout seul. `2^20+1` → 2²⁰ + 1, `2^-3+1` →
   2⁻³ + 1. Exposant avec une lettre (`x^n+1`) : inchangé, on sort par →.
 - **B** : tout reste en haut jusqu'à la flèche →. `x^2+1` tapé d'une traite donne x²⁺¹.
+
+Conséquences de A, vues au codage : `^2` puis un chiffre continue l'exposant (`2^23` = 2²³, avant
+2²3) ; `e^-2x` donne e⁻² x (avant e⁻²ˣ), comme `e^2x` donnait déjà e² x.

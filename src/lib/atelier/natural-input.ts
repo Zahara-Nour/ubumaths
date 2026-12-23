@@ -356,7 +356,9 @@ export function denominatorOf(fraction: string): string | null {
 export function exponentOf(script: string): string | null {
 	if (/^\\(?:sum|prod|i{1,3}nt|oint|lim|big[a-z]+)(?![a-z])/.test(script)) return null;
 	const match =
-		/^(?:\\[A-Za-z]+)?(?:_(?:[^{\\]|\{[^{}]*\}))?\^(?:(\d)|\{((?:[^{}]|\{,\})*)\})$/.exec(script);
+		/^(?:\\[A-Za-z]+)?(?:_(?:[^{\\]|\{(?:[^{}]|\{[^{}]*\})*\}))?\^(?:(\d)|\{((?:[^{}]|\{,\})*)\})$/.exec(
+			script
+		);
 	return match === null ? null : (match[1] ?? match[2]);
 }
 

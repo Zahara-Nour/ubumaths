@@ -9,6 +9,7 @@ describe('exponentOf', () => {
 		['^{0{,}5}', '0{,}5'],
 		['_1^{20}', '20'],
 		['_{n+1}^2', '2'],
+		['_{\\text{max}}^2', '2'],
 		['\\sin^{2}', '2'],
 		['^{n+1}', 'n+1']
 	])('%s → %s', (script, exponent) => expect(exponentOf(script)).toBe(exponent));
