@@ -1,0 +1,25 @@
+{
+	"title": "L'orthocentre d'un triangle de l'espace",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-avec-coordonnees",
+		"geometrie-configurations",
+		"geometrie-mesures",
+		"derivation"
+	],
+	"points": [
+		"TSPE-365",
+		"TSPE-355",
+		"TSPE-416",
+		"TSPE-356",
+		"TSPE-352",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": "25-MATJ1AS1",
+	"notes": []
+}
