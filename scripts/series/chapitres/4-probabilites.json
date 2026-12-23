@@ -1,0 +1,737 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Calculer ses chances : les probabilités",
+		"id": "6cd052a2-227c-4c42-8364-21a46925bd2b"
+	},
+	"grade": "4",
+	"niveauxPreparation": ["5"],
+	"series": [
+		{
+			"title": "4e · Univers et évènements · Cours",
+			"series_type": "course",
+			"notion": "événements",
+			"notion_node_id": "bf76cfc3-c293-417c-a623-2a7cb502072a",
+			"group_name": "Univers et évènements",
+			"part_name": "Décrire le hasard",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Décrire une expérience aléatoire",
+					"templateId": "4d716358-ccc6-42c1-a862-f738aa134357",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Cours : l'univers et les évènements",
+					"templateId": "bbd725c3-26c1-40d4-90b7-627c368d38f0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'univers et les évènements",
+					"templateId": "94752ff5-cf72-4c3d-b967-f4a7dea8747b",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Univers et évènements · Applications",
+			"series_type": "applications",
+			"notion": "événements",
+			"notion_node_id": "bf76cfc3-c293-417c-a623-2a7cb502072a",
+			"group_name": "Univers et évènements",
+			"part_name": "Décrire le hasard",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Décrire une expérience aléatoire",
+					"templateId": "4d716358-ccc6-42c1-a862-f738aa134357",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Choisir l'univers d'une expérience",
+					"templateId": "6a8f947a-8022-4050-b670-5140762dc3b4",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Contraire, réunion, intersection · Cours",
+			"series_type": "course",
+			"notion": "événements",
+			"notion_node_id": "bf76cfc3-c293-417c-a623-2a7cb502072a",
+			"group_name": "Contraire, réunion, intersection",
+			"part_name": "Décrire le hasard",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Contraire, réunion, intersection",
+					"templateId": "abd1eeb7-24dd-4f51-bb29-0c85223cd553",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [4]
+				},
+				{
+					"modele": "Cours : contraire, réunion, intersection",
+					"templateId": "c59cfdf0-3b8b-4908-bedf-c4b2b604a632",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le contraire, « et », « ou »",
+					"templateId": "c87743f4-9516-48c7-b4b8-f0972d8a6ed7",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Contraire, réunion, intersection · Méthodes",
+			"series_type": "methods",
+			"notion": "événements",
+			"notion_node_id": "bf76cfc3-c293-417c-a623-2a7cb502072a",
+			"group_name": "Contraire, réunion, intersection",
+			"part_name": "Décrire le hasard",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : traduire une phrase avec ∩, ∪ ou la barre",
+					"templateId": "d9dd3ea3-4bef-4ed9-a837-560ef156875e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Contraire, réunion, intersection · Applications",
+			"series_type": "applications",
+			"notion": "événements",
+			"notion_node_id": "bf76cfc3-c293-417c-a623-2a7cb502072a",
+			"group_name": "Contraire, réunion, intersection",
+			"part_name": "Décrire le hasard",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Contraire, réunion, intersection",
+					"templateId": "abd1eeb7-24dd-4f51-bb29-0c85223cd553",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				}
+			]
+		},
+		{
+			"title": "4e · Contraire, réunion, intersection · Problèmes",
+			"series_type": "problems",
+			"notion": "événements",
+			"notion_node_id": "bf76cfc3-c293-417c-a623-2a7cb502072a",
+			"group_name": "Contraire, réunion, intersection",
+			"part_name": "Décrire le hasard",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : les dossards des joueurs",
+					"templateId": "51eae167-4577-4a69-a584-96802c56606f",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Décrire le hasard · Bilan",
+			"series_type": "review",
+			"notion": "événements",
+			"notion_node_id": "bf76cfc3-c293-417c-a623-2a7cb502072a",
+			"group_name": null,
+			"part_name": "Décrire le hasard",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Décrire une expérience aléatoire",
+					"templateId": "4d716358-ccc6-42c1-a862-f738aa134357",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Contraire, réunion, intersection",
+					"templateId": "abd1eeb7-24dd-4f51-bb29-0c85223cd553",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'univers et les évènements",
+					"templateId": "94752ff5-cf72-4c3d-b967-f4a7dea8747b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Choisir l'univers d'une expérience",
+					"templateId": "6a8f947a-8022-4050-b670-5140762dc3b4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le contraire, « et », « ou »",
+					"templateId": "c87743f4-9516-48c7-b4b8-f0972d8a6ed7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : traduire une phrase avec ∩, ∪ ou la barre",
+					"templateId": "d9dd3ea3-4bef-4ed9-a837-560ef156875e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : les dossards des joueurs",
+					"templateId": "51eae167-4577-4a69-a584-96802c56606f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Probabilité d'un évènement · Cours",
+			"series_type": "course",
+			"notion": "probabilité simple",
+			"notion_node_id": "a96ca5c4-229b-48af-87ae-119c7e7610f0",
+			"group_name": "Probabilité d'un évènement",
+			"part_name": "Calculer une probabilité",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la probabilité d'un évènement",
+					"templateId": "38f4e971-24fe-4255-a2b1-804e24c7dbfc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la probabilité d'un évènement",
+					"templateId": "b458a0e6-e5bb-4981-8086-0e5d1ea3fb40",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Probabilité d'un évènement · Méthodes",
+			"series_type": "methods",
+			"notion": "probabilité simple",
+			"notion_node_id": "a96ca5c4-229b-48af-87ae-119c7e7610f0",
+			"group_name": "Probabilité d'un évènement",
+			"part_name": "Calculer une probabilité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : favorables ÷ total, quand et comment ?",
+					"templateId": "7401f7f9-e50a-4391-a81b-7814868250a5",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Probabilité d'un évènement · Applications",
+			"series_type": "applications",
+			"notion": "probabilité simple",
+			"notion_node_id": "a96ca5c4-229b-48af-87ae-119c7e7610f0",
+			"group_name": "Probabilité d'un évènement",
+			"part_name": "Calculer une probabilité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Probabilité d'un évènement",
+					"templateId": "e73b947f-b2c7-4003-97b3-32ec00ffdaf4",
+					"quantity": 5,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4]
+				}
+			]
+		},
+		{
+			"title": "4e · Probabilité d'un évènement · Problèmes",
+			"series_type": "problems",
+			"notion": "probabilité simple",
+			"notion_node_id": "a96ca5c4-229b-48af-87ae-119c7e7610f0",
+			"group_name": "Probabilité d'un évènement",
+			"part_name": "Calculer une probabilité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : retrouver le contenu d'une urne",
+					"templateId": "491512a0-5d19-4b3f-9aa0-6f1ed44f96b7",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Évènement contraire · Cours",
+			"series_type": "course",
+			"notion": "probabilité simple",
+			"notion_node_id": "a96ca5c4-229b-48af-87ae-119c7e7610f0",
+			"group_name": "Évènement contraire",
+			"part_name": "Calculer une probabilité",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la probabilité de l'évènement contraire",
+					"templateId": "8e25b3bb-f8ff-4d74-8375-1b6166934e3c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'évènement contraire",
+					"templateId": "d6ae6f3c-13ad-46cb-800d-382d611ccc2e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Évènement contraire · Méthodes",
+			"series_type": "methods",
+			"notion": "probabilité simple",
+			"notion_node_id": "a96ca5c4-229b-48af-87ae-119c7e7610f0",
+			"group_name": "Évènement contraire",
+			"part_name": "Calculer une probabilité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : dire le contraire et s'en servir",
+					"templateId": "5827512a-dc43-48bf-9c30-c8323e77525c",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Évènement contraire · Applications",
+			"series_type": "applications",
+			"notion": "probabilité simple",
+			"notion_node_id": "a96ca5c4-229b-48af-87ae-119c7e7610f0",
+			"group_name": "Évènement contraire",
+			"part_name": "Calculer une probabilité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Évènement contraire",
+					"templateId": "247fddd1-1467-46db-888a-0871b02617c5",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				}
+			]
+		},
+		{
+			"title": "4e · Évènement contraire · Problèmes",
+			"series_type": "problems",
+			"notion": "probabilité simple",
+			"notion_node_id": "a96ca5c4-229b-48af-87ae-119c7e7610f0",
+			"group_name": "Évènement contraire",
+			"part_name": "Calculer une probabilité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Évènement contraire",
+					"templateId": "247fddd1-1467-46db-888a-0871b02617c5",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [4, 5, 6]
+				}
+			]
+		},
+		{
+			"title": "4e · Deux épreuves · Cours",
+			"series_type": "course",
+			"notion": "Expériences aléatoires",
+			"notion_node_id": "ef42f135-69a9-41ce-a7d5-9b2c5df5d0cb",
+			"group_name": "Deux épreuves",
+			"part_name": "Calculer une probabilité",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : une expérience à deux épreuves",
+					"templateId": "0ce1912d-80fb-45a9-a65d-e2e7204f51e9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur deux épreuves",
+					"templateId": "075517a9-d583-4538-907b-35f6bc8a057f",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Deux épreuves · Méthodes",
+			"series_type": "methods",
+			"notion": "Expériences aléatoires",
+			"notion_node_id": "ef42f135-69a9-41ce-a7d5-9b2c5df5d0cb",
+			"group_name": "Deux épreuves",
+			"part_name": "Calculer une probabilité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : organiser les issues de deux épreuves",
+					"templateId": "805fc434-f46c-4830-97c9-243d1de1daf5",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Deux épreuves · Applications",
+			"series_type": "applications",
+			"notion": "Expériences aléatoires",
+			"notion_node_id": "ef42f135-69a9-41ce-a7d5-9b2c5df5d0cb",
+			"group_name": "Deux épreuves",
+			"part_name": "Calculer une probabilité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Deux épreuves",
+					"templateId": "b28ed4fa-8a9c-4aaa-986f-00da7fde2215",
+					"quantity": 5,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 8]
+				}
+			]
+		},
+		{
+			"title": "4e · Deux épreuves · Problèmes",
+			"series_type": "problems",
+			"notion": "Expériences aléatoires",
+			"notion_node_id": "ef42f135-69a9-41ce-a7d5-9b2c5df5d0cb",
+			"group_name": "Deux épreuves",
+			"part_name": "Calculer une probabilité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Deux épreuves",
+					"templateId": "b28ed4fa-8a9c-4aaa-986f-00da7fde2215",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [4, 5, 6, 7]
+				}
+			]
+		},
+		{
+			"title": "4e · Calculer une probabilité · Bilan",
+			"series_type": "review",
+			"notion": "Expériences aléatoires",
+			"notion_node_id": "ef42f135-69a9-41ce-a7d5-9b2c5df5d0cb",
+			"group_name": null,
+			"part_name": "Calculer une probabilité",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Probabilité d'un évènement",
+					"templateId": "e73b947f-b2c7-4003-97b3-32ec00ffdaf4",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4]
+				},
+				{
+					"modele": "Évènement contraire",
+					"templateId": "247fddd1-1467-46db-888a-0871b02617c5",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5, 6]
+				},
+				{
+					"modele": "Deux épreuves",
+					"templateId": "b28ed4fa-8a9c-4aaa-986f-00da7fde2215",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la probabilité d'un évènement",
+					"templateId": "b458a0e6-e5bb-4981-8086-0e5d1ea3fb40",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : favorables ÷ total, quand et comment ?",
+					"templateId": "7401f7f9-e50a-4391-a81b-7814868250a5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : retrouver le contenu d'une urne",
+					"templateId": "491512a0-5d19-4b3f-9aa0-6f1ed44f96b7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'évènement contraire",
+					"templateId": "d6ae6f3c-13ad-46cb-800d-382d611ccc2e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : dire le contraire et s'en servir",
+					"templateId": "5827512a-dc43-48bf-9c30-c8323e77525c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur deux épreuves",
+					"templateId": "075517a9-d583-4538-907b-35f6bc8a057f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : organiser les issues de deux épreuves",
+					"templateId": "805fc434-f46c-4830-97c9-243d1de1daf5",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Fréquences et probabilités · Cours",
+			"series_type": "course",
+			"notion": "fréquences",
+			"notion_node_id": "fee494e2-ff92-4406-bde4-f7debea7ddea",
+			"group_name": "Fréquences et probabilités",
+			"part_name": "Répéter l'expérience",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : distribution des fréquences et des probabilités",
+					"templateId": "a6bc7caf-1923-409f-86a1-6ca200f7c597",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les fréquences et les probabilités",
+					"templateId": "c0090a3d-ead0-4c55-9fb1-a5a7a851f84d",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Fréquences et probabilités · Méthodes",
+			"series_type": "methods",
+			"notion": "fréquences",
+			"notion_node_id": "fee494e2-ff92-4406-bde4-f7debea7ddea",
+			"group_name": "Fréquences et probabilités",
+			"part_name": "Répéter l'expérience",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : comparer des fréquences à des probabilités",
+					"templateId": "73a3f6d0-b3b3-486c-a82f-50e3c1e9bc48",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Fréquences et probabilités · Applications",
+			"series_type": "applications",
+			"notion": "fréquences",
+			"notion_node_id": "fee494e2-ff92-4406-bde4-f7debea7ddea",
+			"group_name": "Fréquences et probabilités",
+			"part_name": "Répéter l'expérience",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Fréquences et probabilités",
+					"templateId": "bb4dc318-4dbc-4411-92f2-5c27a67763e0",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Comparer deux diagrammes : observé et calculé",
+					"templateId": "3b5c3798-0859-47c1-be01-233afbe1ba78",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Fluctuation des fréquences · Cours",
+			"series_type": "course",
+			"notion": "fréquences",
+			"notion_node_id": "fee494e2-ff92-4406-bde4-f7debea7ddea",
+			"group_name": "Fluctuation des fréquences",
+			"part_name": "Répéter l'expérience",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la fluctuation des fréquences",
+					"templateId": "27ff1c98-c970-413c-b899-a0785579063b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la fluctuation des fréquences",
+					"templateId": "e701e279-2bc3-412a-bcb8-dff53ed41e74",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Fluctuation des fréquences · Applications",
+			"series_type": "applications",
+			"notion": "fréquences",
+			"notion_node_id": "fee494e2-ff92-4406-bde4-f7debea7ddea",
+			"group_name": "Fluctuation des fréquences",
+			"part_name": "Répéter l'expérience",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Fluctuation des fréquences",
+					"templateId": "17a469bb-bfb8-4c3d-b11b-8e9e87929f5f",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				}
+			]
+		},
+		{
+			"title": "4e · Répéter l'expérience · Bilan",
+			"series_type": "review",
+			"notion": "fréquences",
+			"notion_node_id": "fee494e2-ff92-4406-bde4-f7debea7ddea",
+			"group_name": null,
+			"part_name": "Répéter l'expérience",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Fréquences et probabilités",
+					"templateId": "bb4dc318-4dbc-4411-92f2-5c27a67763e0",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Fluctuation des fréquences",
+					"templateId": "17a469bb-bfb8-4c3d-b11b-8e9e87929f5f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les fréquences et les probabilités",
+					"templateId": "c0090a3d-ead0-4c55-9fb1-a5a7a851f84d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : comparer des fréquences à des probabilités",
+					"templateId": "73a3f6d0-b3b3-486c-a82f-50e3c1e9bc48",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer deux diagrammes : observé et calculé",
+					"templateId": "3b5c3798-0859-47c1-be01-233afbe1ba78",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la fluctuation des fréquences",
+					"templateId": "e701e279-2bc3-412a-bcb8-dff53ed41e74",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Simuler avec un programme · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "Variables et instructions",
+			"notion_node_id": "506c3771-9751-41eb-9608-6a318fc7c280",
+			"group_name": "Simuler avec un programme",
+			"part_name": "Programmer une simulation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Scratch : compléter une simulation",
+					"templateId": "982e0271-f2b4-4f32-9803-02bb7dc0ed60",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Scratch : prévoir le résultat d'une simulation",
+					"templateId": "f5fad2c2-d931-46f5-a8b4-535031a3b997",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Scratch : ranger les lignes d'une simulation",
+					"templateId": "017bb29c-0163-459e-9c7b-12051aa9f11e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Préparation · Le hasard en 5e",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Carte : le vocabulaire du hasard",
+					"templateId": "c62697f1-d528-49ca-9f73-e2ed3e5c67da",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : calculer une probabilité",
+					"templateId": "18f354de-ba1e-40c8-b859-e17bd915e060",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : répéter une expérience",
+					"templateId": "a3d686e2-28e5-4ae2-b7ea-551ca50e10fa",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Expérience aléatoire, issue, évènement",
+					"templateId": "0d7dca16-40f1-4718-8e94-af13433dcf4f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Probabilité : issues équiprobables",
+					"templateId": "5d0dc0e5-2de4-4528-abd3-a6627f076af1",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Probabilité en décimal ou en pourcentage",
+					"templateId": "f4f0d076-e95e-4662-b0a4-d04b0b5416c9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Remplir un tableau d’effectifs et de fréquences",
+					"templateId": "573e296b-a1f1-46f9-ba73-6f2c63b212b7",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		}
+	]
+}

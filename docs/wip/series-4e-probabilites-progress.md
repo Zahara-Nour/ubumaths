@@ -2,16 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 : lot mergé (#4489) et rangé en prod, relecture par David._
+_Mis à jour le 2026-12-23 : relecture validée, publication et séries._
 
-- **État** : 26 brouillons créés et rangés en prod (nœud et point), erreurs prévues de `4d716358` et `abd1eeb7` en
-  prod ; PR #4489 mergée, migration `20261223102614` appliquée
-- **Prochaine action** : après la relecture, corriger ce que David relève, lui donner `publier-lot.ts --dir
-scripts/questions/4e-series-probabilites --publier` (simuler d'abord), puis le fichier des séries (skill § 5, lire
-  § 8 et 6 des pièges) dans un worktree neuf
-- **En attente de David** : relire les 26 brouillons dans `/dev/modeles?noeud=4&statut=draft`
+- **État** : relecture des 26 brouillons validée par David (« je valide ») ; fichier des 28 séries généré
+  (`scripts/series/chapitres/4-probabilites.json`), refusé seulement parce que les 26 modèles sont en brouillon
+- **Prochaine action** : après la publication, simuler `creer-series-chapitre.ts --fichier …` (0 refus attendu), essai
+  en base locale sur une copie, puis David lance `--publier` (chemins absolus de ce worktree) ; commiter les ids, PR
+- **En attente de David** : `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/4e-series-probabilites
+--publier` (simulation : 26 sur 26)
 - **Pièges en cours** : aucun
-- **Worktree / branche** : aucun (journal sur `main`)
+- **Worktree / branche** : `../ubumaths-wt-series-4e-probabilites-fichier`, `feat/series-4e-probabilites-fichier`
 
 ---
 
@@ -180,3 +180,4 @@ dit « on s'attend à un compteur proche de ? » (la valeur donnée par la proba
 - 2026-12-23 : 26 brouillons créés et 2 publiés complétés en prod par David ; migration de rangement écrite (26 rangés,
   0 refus), `security-auditor` sans point bloquant.
 - 2026-12-23 : PR #4489 mergée ; `db:migrate` (seule migration en attente) ; rangement vérifié en prod.
+- 2026-12-23 : relecture validée par David (« je valide »), sans correction ; fichier des 28 séries généré.
