@@ -6,12 +6,12 @@ _Mis à jour le 2026-12-23 : chapitre 15 (pyramides et cônes) fait, les 15 chap
 
 - **État** : 15 modèles `4` en prod (`draft`, aucune classe liée), 82 points reliés ; chapitres 1 à 15 faits (252
   séries, fichiers `scripts/series/chapitres/4-*.json`, journaux archivés)
-- **Prochaine action** : après la commande de David, vérifier en prod les 11 Préparations complétées (17 ajouts),
-  PR et merge de `feat/preparations-cours-4e`, noter les ajouts dans les journaux de 3e, 2de et 1re, clore
-- **En attente de David** : `creer-series-chapitre.ts --publier` sur 9 fichiers (liste validée, simulation sans refus)
+- **Fait** : 11 Préparations de 3e, 2de et 1re complétées en prod (17 cartes, vérifié), PR #4512
+- **Prochaine action** : si David dit oui, compléter de même les quatre Préparations qui attendent des cartes de 5e
+  (sous le tableau « Préparations des niveaux suivants »), puis clore ce journal
+- **En attente de David** : son accord sur ces quatre Préparations
 - **Pièges en cours** : modèles en `draft`, liés à aucune classe (David les publiera et les liera en préparant ses
-  classes)
-- **Worktree / branche** : `../ubumaths-wt-preparations-cours-4e`, `feat/preparations-cours-4e` (poussée, sans PR)
+  classes) · **Worktree / branche** : aucun après le merge de #4512
 
 ---
 
@@ -221,6 +221,14 @@ Cartes de Cours publiées qui manquent en tête d'une Préparation déjà en pro
 | `2-statistiques.json`         | Moyenne, médiane et quartiles                   | `9dc7c5b6` (moyenne pondérée), `81861649` (médiane)                                     |
 | `1_GEN-ajustement.json`       | Proportions et moyennes                         | `9dc7c5b6` (moyenne pondérée)                                                           |
 | `1_SPE-produit-scalaire.json` | Cosinus et Pythagore dans un triangle rectangle | `1044ba78` (cosinus, sinus, tangente, 3e), `df0ecc71` (théorème de Pythagore)           |
+
+Ces onze ajouts sont faits (2026-12-23, #4512). Relecture des journaux : quatre autres Préparations attendent des cartes
+de **5e**, publiées depuis (à proposer à David) :
+
+- `2-tableaux-croises.json`, « Fréquences et pourcentages » : `4a53c856` (effectif et fréquence)
+- `2-nombres-reels.json`, « Droite graduée et comparaison » : `cce7d1c9` (droite graduée et relatifs), `9fa2af06`
+  (comparer deux relatifs), `77a921eb` (comparer deux fractions)
+- `T_SPE-integrales.json` et `T_COMP-integration.json`, « Aires des figures usuelles » : `a7cd6a1a` (aire d'un triangle)
 
 ## Remarques pour les chapitres suivants
 
