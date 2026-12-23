@@ -3,11 +3,10 @@
 ## Reprendre ici
 
 - **État** : phase 0 de la PR 7 close (Q1 à Q5 tranchées) ; calcul du niveau mergé le 2026-12-22 (#4460), migration
-  `20261222171436` **pas encore en prod** (part avec le prochain `db:migrate`, lancé par David).
+  `20261222171436` en prod, vérifiée le 2026-12-23.
 - **Prochaine action** : lot 7a, les 98 exercices de Terminale (Bac et Concours général compris), § « PR 7 »,
   réponses de David. Commun à spé et complémentaires : `docs/systeme/programmes/correspondance-tspe-tcomp.md`.
-- **En attente de David** : `! pnpm db:migrate` (vue `exercise_levels`), **avant** la migration du lot 7a ; `deploy:prod`,
-  à sa demande explicite (filtre « Pas encore donné », bilan de séance par niveau).
+- **En attente de David** : `deploy:prod`, à sa demande explicite (filtre « Pas encore donné », bilan de séance par niveau).
 - **Pièges** : `categories.ts` et `themes.ts` sans import. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Zod de réponse : déclarer toute clé neuve. Corps de commit : lignes ≤ 100 caractères.
 - **Worktree** : aucun (celui de #4460 retiré au merge).
 
