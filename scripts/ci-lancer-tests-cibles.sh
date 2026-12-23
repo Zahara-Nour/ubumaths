@@ -7,9 +7,13 @@
 #  - aucun : rien à lancer, le job est vert et le dit ;
 #  - 50 au plus : le shard 1 les lance tous, les autres s'arrêtent ;
 #  - de 51 à 200 : chaque shard lance sa part de ces tests (vitest les répartit, --shard) ;
-#  - plus de 200, ou le script en échec : suite entière, chaque shard prend sa part.
-# La liste finit toujours par une ligne `FIN` : sans elle (script coupé avant d'avoir écrit),
-# suite entière. Jamais « aucun test » par accident : dans le doute, suite entière.
+#  - plus de 200, ou un fichier chargé par tous les tests (ligne `TOUT`) : suite entière,
+#    chaque shard prend sa part ;
+#  - le script en échec, ou une liste sans sa dernière ligne `FIN` (script coupé avant
+#    d'avoir écrit) : le job finit en ROUGE sans rien lancer. Chaque shard calcule sa liste :
+#    un shard qui passerait seul en suite entière ne lancerait pas sa part des tests liés
+#    que les autres se partagent, et des tests liés ne tourneraient nulle part, tout vert.
+#    Jamais « aucun test » par accident, jamais un vert douteux.
 set -uo pipefail
 
 projet="$1"
@@ -19,9 +23,6 @@ liste="$(mktemp)"
 # Seuil choisi, pas mesuré : en dessous, le partage ne gagnerait presque rien. Un seul point
 # de mesure (2026-12-23) : 197 tests client liés, 603 s sur le shard 1, autant que la suite
 # entière, et rien sur le shard 2.
-# Limite connue : chaque shard calcule sa liste. Si le calcul échoue sur un seul shard, il
-# lance sa part de la suite entière et les autres leur part des tests liés : quelques tests
-# liés peuvent n'être lancés nulle part (docs/wip/runners-satures-progress.md, PR 5).
 SEUIL_PARTAGE=50
 
 suite_entiere() {
@@ -29,12 +30,18 @@ suite_entiere() {
 	exec pnpm exec vitest run --project "$projet" --shard="$shard/$nombre"
 }
 
-pnpm exec tsx scripts/ci-tests-lies.ts "$projet" --sortie "$liste" || suite_entiere "Tests liés introuvables"
-[ "$(tail -1 "$liste")" = "FIN" ] || suite_entiere "Liste des tests liés incomplète"
+calcul_en_echec() {
+	echo "::error title=Tests $projet::$1 (shard $shard/$nombre) : rien n'a été lancé. Panne passagère : relancer le job. Si l'échec revient : étiquette ci-complete sur la PR puis « Re-run all jobs » ou un push (« Re-run failed jobs » ne relit pas l'étiquette), et corriger scripts/ci-tests-lies.ts."
+	exit 1
+}
+
+pnpm exec tsx scripts/ci-tests-lies.ts "$projet" --sortie "$liste" || calcul_en_echec "Calcul des tests liés en échec"
+[ "$(tail -1 "$liste")" = "FIN" ] || calcul_en_echec "Liste des tests liés incomplète"
 [ "$(head -1 "$liste")" != "TOUT" ] || suite_entiere "Plus de 200 tests liés, ou fichier chargé par tous les tests"
 
-tests="$(mktemp)"
-grep -v -x 'FIN' "$liste" | grep . >"$tests" || true
+# sed et non grep : sans ligne à garder, grep sort en 1 comme sur une vraie erreur.
+tests="$(mktemp)" || calcul_en_echec "Fichier temporaire impossible à créer"
+sed -e '/^FIN$/d' -e '/^$/d' "$liste" >"$tests" || calcul_en_echec "Liste des tests liés illisible"
 liste="$tests"
 lies="$(grep -c . "$liste" || true)"
 if [ "$lies" -eq 0 ]; then

@@ -456,7 +456,8 @@ jobs:
   # PR de code ciblée (`cible`, scripts/ci-nature-changement.sh) : chaque shard demande à
   # scripts/ci-tests-lies.ts les tests liés aux fichiers changés. 50 au plus : le shard 1
   # les lance, les autres s'arrêtent ; de 51 à 200 : chaque shard en lance sa part ;
-  # au-delà, ou si le script échoue : suite entière.
+  # au-delà : suite entière. Script en échec : job rouge, à relancer (un shard seul en
+  # suite entière laisserait des tests liés sans runner).
   test-server:
     name: Server Tests (shard ${{ matrix.shard }}/4)
     needs: version
