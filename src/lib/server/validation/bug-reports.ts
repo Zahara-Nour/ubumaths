@@ -5,6 +5,7 @@
  */
 
 import { z } from 'zod';
+import { MAX_WORK_ANSWER_CHARS, MAX_WORK_ITEMS } from '#lib/types/bug-reports.ts';
 import { redactSecretUrl } from '#lib/utils/analytics-redact.ts';
 
 // =============================================================================
@@ -62,6 +63,21 @@ const webVitalsSchema = z.object({
 	INP: z.number().optional()
 });
 
+/** Question ou exercice en cours : la réponse mal formée est écartée seule. */
+const workSchema = z.object({
+	kind: z.enum(['question', 'exercise', 'python']),
+	id: z.string().regex(/^[\w-]{1,100}$/),
+	title: z.string().max(200).optional().catch(undefined),
+	seed: z.number().int().optional().catch(undefined),
+	variation: z.number().int().min(0).max(1000).optional().catch(undefined),
+	answer: z
+		.array(z.string().max(MAX_WORK_ANSWER_CHARS))
+		.max(50)
+		.refine((parts) => parts.join('').length <= MAX_WORK_ANSWER_CHARS)
+		.optional()
+		.catch(undefined)
+});
+
 const sessionContextSchema = z.object({
 	capturedAt: z.string().optional(),
 	// Pas de `recentErrors` ni de `slowRequests` : lus dans le journal par
@@ -72,9 +88,8 @@ const sessionContextSchema = z.object({
 	recentActions: z.array(userActionSchema).max(30).optional().catch(undefined),
 	webVitals: webVitalsSchema.optional().catch(undefined),
 	appVersion: z.string().max(40).optional().catch(undefined),
+	work: z.array(workSchema).min(1).max(MAX_WORK_ITEMS).optional().catch(undefined),
 	pageStatus: z.number().int().min(400).max(599).optional().catch(undefined),
-	exerciseId: z.string().uuid().optional(),
-	exerciseType: z.string().max(100).optional(),
 	classId: z.string().uuid().optional(),
 	assignmentId: z.string().uuid().optional()
 });

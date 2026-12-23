@@ -140,6 +140,23 @@ export interface WebVitalsMetrics {
 	INP?: number;
 }
 
+/** Réponse en cours : caractères au plus, toutes cases comprises */
+export const MAX_WORK_ANSWER_CHARS = 10_000;
+/** Questions visibles jointes au plus, quand l'élève n'en a touché aucune */
+export const MAX_WORK_ITEMS = 4;
+
+/** Ce que l'élève a sous les yeux ; graine et variation redonnent le même tirage */
+export interface WorkInProgress {
+	kind: 'question' | 'exercise' | 'python';
+	/** Modèle de question, exercice, ou exercice Python */
+	id: string;
+	title?: string;
+	seed?: number;
+	variation?: number;
+	/** Une entrée par case ; absente si rien n'est commencé */
+	answer?: string[];
+}
+
 /** Complete session context attached to bug reports */
 export interface BugReportSessionContext {
 	// Captured at submission time
@@ -166,9 +183,10 @@ export interface BugReportSessionContext {
 	/** Page d'erreur affichée : son code (404, 500…) */
 	pageStatus?: number;
 
+	/** Question ou exercice affiché à l'ouverture du panneau, et réponse commencée */
+	work?: WorkInProgress[];
+
 	// Additional context
-	exerciseId?: string;
-	exerciseType?: string;
 	classId?: string;
 	assignmentId?: string;
 }

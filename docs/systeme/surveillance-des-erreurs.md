@@ -59,7 +59,8 @@ de toutes les pages, ouvre un petit panneau : une phrase si on veut, et trois ch
 pas », « Erreur dans l'exercice », « Autre »). **Le choix envoie aussitôt** ; le titre se compose tout
 seul (« Ça ne marche pas : Révisions »). Partent sans rien demander : l'adresse de la page, le
 navigateur, la taille de l'écran, la version du site et les dernières actions (sur quel bouton on a
-cliqué, jamais ce qu'on a tapé, ni un nom). L'admin reçoit une notification à chaque signalement neuf.
+cliqué, jamais ce qu'on a tapé, ni un nom). **Dans un exercice**, partent aussi la question ou
+l'exercice affiché et la réponse commencée : le panneau l'annonce. L'admin reçoit une notification à chaque signalement neuf.
 
 <!-- capture: /dashboard/bug-reports compte=eleve zone="[data-slot=card]:has([data-slot=card-content] button)" -->
 
@@ -382,6 +383,14 @@ _Vérifié le 2026-12-08._
   Le contexte est lu **au moment de l'envoi** (un `$derived` sur `location.href` ne se recalcule
   jamais : le deuxième signalement portait la page du premier). Pas de capture d'écran pour l'instant :
   la route existe, le panneau ne la propose pas. `FreezeReportPrompt` s'ouvre après un gel.
+- **Travail en cours** (`work-in-progress.svelte.ts`, `session_context.work`) : `QuestionCard`,
+  `FlashCard`, `ExerciseDisplay`, la fenêtre d'un exercice de fiche et la page d'un exercice Python se
+  déclarent par `provideWorkInProgress`. Relevé **à l'ouverture** du panneau (`openProblemReport`),
+  pas à l'envoi : un chrono peut faire passer à la question suivante. Plusieurs questions à l'écran :
+  celle que l'élève a touchée en dernier, sinon les visibles (4 au plus). Identifiant, titre, graine et
+  variation redonnent le tirage ; réponse case par case, 10 000 caractères en tout, absente si rien
+  n'est commencé. ⚠️ Un nouvel écran de question qui n'emploie aucun de ces composants doit se
+  déclarer lui-même. Non déclarées : cartes de révision personnelles (contenu écrit par l'élève), jeux.
 - **Dernières actions** (`describe-action-target.ts`) : « bouton « Valider » », « lien /automaths »,
   « champ ». ⚠️ Le texte d'un bouton n'est repris que s'il est dans une **liste fermée** : un bouton
   peut porter le nom d'un camarade.
@@ -436,7 +445,7 @@ _Vérifié le 2026-12-08._
   (`DISPLAY_SIGNED_URL_TTL` = 1 h ; `EXPORT_SIGNED_URL_TTL` = 1 jour, écart D48). Échec de signature
   → `null`, jamais une URL cassée.
 - **Export** : `/api/bug-reports/[reportId]/export` (admin) → `generateClaudeCodeExport`
-  (`src/lib/server/bug-report-export.ts`) : Markdown avec auteur, contexte, erreurs,
+  (`src/lib/server/bug-report-export.ts`) : Markdown avec auteur, contexte, travail en cours, erreurs,
   fichiers déduits des piles et de l'URL, capture. Bouton : `ExportClaudeCodeButton`.
 
 _Vérifié le 2026-12-19._
@@ -642,7 +651,9 @@ _Vérifié le 2026-12-08._
   `sanitizeObject`, depuis le 2026-11-25) : `freezeDetection` y range l'URL de la page
   (`context.url` d'une tâche longue ou d'un gel), que le masquage de `url` ne voyait pas.
 - Une erreur porte `user_id` et `user_role` si l'utilisateur est connecté.
-- Un signalement porte l'URL, le user-agent, les sélecteurs des dernières actions. Les
+- Un signalement porte l'URL, le user-agent, les sélecteurs des dernières actions et, dans un
+  exercice, la réponse en cours (texte libre d'un mineur, lu par son auteur et l'admin, effacé avec le
+  signalement ; cité ligne à ligne dans l'export). Les
   erreurs récentes de l'auteur n'y sont **pas** enregistrées : son auteur peut le relire, et
   ces erreurs sont réservées à l'admin, qui les voit jointes à la lecture. La capture peut montrer n'importe quoi de l'écran (nom, copie d'un
   camarade) : d'où le bucket privé et les URL signées.
@@ -708,6 +719,8 @@ _Vérifié le 2026-12-08._
 - `src/lib/utils/__tests__/errorMonitoring-dedup.svelte.test.ts` : dédoublonnage côté navigateur.
 - `src/lib/utils/__tests__/read-api-error-message.test.ts` : `readApiErrorMessage`.
 - `src/lib/server/__tests__/bug-report-screenshots.test.ts` : URL signées.
+- `src/lib/components/bug-reports/__tests__/work-in-progress.svelte.test.ts` : question, exercice et
+  réponse relevés ; à l'écran, `e2e/verifs/un-souci-question.spec.ts`.
 - `src/routes/api/bug-reports/__tests__/rate-limit.test.ts` : le 11ᵉ signalement reçoit 429.
 - `src/lib/server/__tests__/bug-report-errors.test.ts` : erreurs de l'auteur dans la fenêtre de
   5 minutes, et seulement elles ; requêtes lentes à part ; copie ancienne remplacée ; une lecture

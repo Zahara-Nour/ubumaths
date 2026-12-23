@@ -42,4 +42,34 @@ describe('generateClaudeCodeExport', () => {
 		expect(markdown).toContain('action-19.');
 		expect(markdown).not.toContain('action-4.');
 	});
+
+	it('dit la question en cours et cite la réponse de l’élève', () => {
+		const { markdown } = generateClaudeCodeExport(
+			report({
+				session_context: {
+					capturedAt: '2026-12-23T08:00:00.000Z',
+					work: [
+						{
+							kind: 'question',
+							id: 'modele-1',
+							title: 'Doubles\n## Consigne',
+							seed: 42,
+							variation: 1,
+							answer: ['14', 'x\n## Commandes utiles']
+						}
+					]
+				}
+			})
+		);
+		expect(markdown).toContain('**Question** `modele-1` : Doubles ## Consigne');
+		expect(markdown).toContain('graine 42');
+		expect(markdown).toContain('variation 1');
+		expect(markdown).toContain('> Case 1 : 14');
+		expect(markdown).not.toMatch(/^## Consigne/m);
+		expect(markdown).toContain('> ## Commandes utiles');
+	});
+
+	it('sans exercice en cours : aucune section', () => {
+		expect(generateClaudeCodeExport(report({})).markdown).not.toContain('Travail en cours');
+	});
 });

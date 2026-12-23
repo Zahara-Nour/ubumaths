@@ -20,6 +20,7 @@
 	import MarkdownRenderer from '#lib/components/markdown/MarkdownRenderer.svelte';
 	import { genericFunctionsConfig } from '#lib/components/markdown/utils/math-utils.ts';
 	import ReportProblemButton from '#lib/components/bug-reports/ReportProblemButton.svelte';
+	import { provideWorkInProgress } from '#lib/components/bug-reports/work-in-progress.svelte.ts';
 	import ReportErrorButton from '#lib/components/worksheets/ReportErrorButton.svelte';
 	import TutorChat from '#lib/components/tutor/TutorChat.svelte';
 	import TutorFAB from './TutorFAB.svelte';
@@ -81,6 +82,17 @@
 	let canGoPrev = $derived(currentIndex > 0);
 	let canGoNext = $derived(currentIndex < exercises.length - 1);
 	let currentReports = $derived(exercise ? (reportsMap.get(exercise.id) ?? []) : []);
+
+	// « Un souci ? » : l'exercice ouvert (la fenêtre couvre tout l'écran)
+	provideWorkInProgress(() =>
+		open && exercise
+			? {
+					kind: 'exercise',
+					id: exercise.exercise_id,
+					...(exercise.title && { title: exercise.title.slice(0, 200) })
+				}
+			: null
+	);
 
 	// Mobile tutor drawer state
 	let tutorDrawerOpen = $state(false);
