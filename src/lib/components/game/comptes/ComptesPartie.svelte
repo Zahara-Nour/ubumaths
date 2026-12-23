@@ -126,10 +126,17 @@
 		const corps = $state.snapshot({ partie, rayees });
 		dernierEnvoi = dernierEnvoi
 			.then(() => poster(corps))
+			.then((reponse) => {
+				if (!reponse.ok) logger.warn(`Grille fausse non enregistrée (${reponse.status})`);
+			})
 			.catch((e: unknown) => logger.warn('Grille fausse non enregistrée :', e));
 	}
 
-	/** `renvoi` : le serveur a déjà enregistré la réponse, seule la gidouille est redemandée */
+	/**
+	 * `renvoi` : le serveur a déjà enregistré la réponse, seule la gidouille est redemandée.
+	 * Sans réponse du serveur (coupure, délai dépassé), on ne sait pas : tout repart. Une réponse
+	 * juste comptée deux fois le même jour ne change pas un acquis ; une réponse perdue, si.
+	 */
 	async function envoyerReussite(renvoi = false) {
 		envoi = { etat: 'en-cours' };
 		const corps = $state.snapshot({ partie, rayees });
