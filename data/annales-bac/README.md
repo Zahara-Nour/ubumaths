@@ -69,6 +69,7 @@ ou `<année>-<mois>-sujet-zero-ex<n>` :
 - `courbe` : `ln(x^2)` trace aussi la branche x < 0, écrire `2*ln(x)`. Intégrale : `=\,\Big[…\Big]_0^{\pi}\;-\;n\,J_n` (signes collés sinon).
 - `\dots` sort en code brut sans alerte : `\cdots` ou `\ldots`. Une adresse web longue déborde. Deux intégrales voisines d'un `array` se touchent.
 - `probtree` dans une sous-question a) avec de longues étiquettes (`G_{n+1}`) sort de l'écran : le placer au niveau de la question.
+- `variation` : un libellé de ligne long fait défiler le tableau sur iPhone. Unité composée : `\text{mg}{\cdot}\text{L}^{-1}`.
 
 ## Contrôles
 

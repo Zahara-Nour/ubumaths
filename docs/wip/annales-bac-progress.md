@@ -4,10 +4,11 @@
 
 _Mis à jour le 2026-12-24, annales 2024 en rédaction (PR 9)._
 
-- **État** : les 76 annales de 2025 sont en prod. **2024 en cours** : 79 exercices à écrire (19 sujets ; Centres étrangers J2 ex. 2 est
-  déjà en prod), un rédacteur par paire de sujets. L'import connaît maintenant `-devoile`, `sujet-zero` et le centre Suède.
-- **Prochaine action** : § « PR 9 » ; lancer les sujets sans fichier dans `data/annales-bac/2024/`, relire, commiter, PR, puis David
-  importe (`pnpm annales 2024 --publier`). Ensuite 2023, 2022, 2021 et 2026.
+- **État** : les 76 annales de 2025 sont en prod. **2024 en cours** : 79 exercices (19 sujets). Relus et commités : Centres étrangers (7),
+  Polynésie juin (8), Amérique du Nord (8), Asie (8), Métropole juin (8), soit 39. En rédaction : Métropole septembre J1 J2, Métropole
+  dévoilés J1 J2, Amérique du Sud J1 J2, Polynésie septembre + Suède, sujet zéro (40).
+- **Prochaine action** : relire les lots rendus (un sujet sans ses fichiers commités = à relancer, § « PR 9 »), puis test de lecture,
+  PDF, revue `code-reviewer` de l'outil, PR ; David importe (`pnpm annales 2024 --publier`). Ensuite 2023, 2022, 2021 et 2026.
 - **En attente de David** : rien.
 - **Pièges** : contenu dans `exercise_versions.variations`. `extern/` : `/Users/david/Coding/js/ubumaths/extern/banque-bac/`.
   Ne jamais nommer la plateforme d'origine. Corps de commit ≤ 100 caractères. `data/` est ignoré : `git add -f`.
@@ -1017,3 +1018,5 @@ sans classement par une coupure est maintenant signalée à la relance.
 - **Ajouté par David (2026-12-24)** : Métropole septembre J2 (`24-MATJ2ME3`), absent de nos sources, 4 exercices transcrits du PDF
   officiel. Total : 79 exercices.
 - **Sujet zéro** : `2024-01-sujet-zero-ex1` à `ex8`, un seul sujet sans centre ni jour.
+- **Relecture de chaque lot** : `\dots` (code brut) et `0: ||, right, \,, top` (double barre perdue) à greper, le contrôle ne les voit pas.
+  Écart V363 inscrit (`\dots`, 4 exercices en prod).
