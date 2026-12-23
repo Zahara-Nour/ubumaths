@@ -2,19 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, PR 8 (import 2025) commencée._
+_Mis à jour le 2026-12-23, PR 8 (import 2025) mergée ; import à lancer._
 
 - **État** : 486 exercices classés, lot 7d en prod. **PR 8 : les 73 annales de 2025 sont rédigées, relues et prêtes à importer**
   (`data/annales-bac/2025/`, commande `pnpm annales`). Pas encore en prod.
-- **En attente de David** : lancer l'import dans le dépôt principal, à jour : `! pnpm annales 2025 --publier` (73 exercices
-  privés, 17 sujets d'examen créés). Relançable. Puis `deploy:prod` pour les hachures de l'annale AN J2 ex. 4.
+- **En attente de David**, dans cet ordre : (1) demander `deploy:prod` (l'annale AN J2 ex. 4 utilise les hachures du bloc
+  `courbe`, en erreur sans ce déploiement) ; (2) dans le dépôt principal à jour, `! pnpm annales 2025 --publier`
+  (73 exercices privés, 17 sujets d'examen créés ; relançable).
 - **Prochaine action** : après l'import, vérifier en prod (73 annales, points, thèmes, niveau), puis rédiger 2021–2024 et 2026
   sur le même modèle (guide : `data/annales-bac/README.md`).
 - **Avec correction** : l'ADR 0058 (point 10) amende la décision E. « Sans correction », écrit ici avant, était une erreur.
 - **Non bloquant** : hésitations de classement des lots 7c et 7d ; `deploy:prod`, à la demande de David.
 - **Pièges** : contenu dans `exercise_versions.variations`. `extern/` : `/Users/david/Coding/js/ubumaths/extern/banque-bac/`.
   Ne jamais nommer la plateforme d'origine. Corps de commit ≤ 100 caractères. `data/` est ignoré : `git add -f`.
-- **Worktree** : `ubumaths-wt-annales-bac-import-2025`, branche `feat/annales-bac-import-2025`, port 5176 (`pnpm lien` ouvert).
+- **Worktree** : aucun (retiré au merge de la PR 8).
 
 ## But
 
