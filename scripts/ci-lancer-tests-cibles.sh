@@ -16,8 +16,12 @@ projet="$1"
 shard="$2"
 nombre="$3"
 liste="$(mktemp)"
-# Au-delà, un seul runner mettrait autant de temps que la suite entière (mesuré le
-# 2026-12-23 : 197 tests client liés, 603 s sur le shard 1, rien sur le shard 2).
+# Seuil choisi, pas mesuré : en dessous, le partage ne gagnerait presque rien. Un seul point
+# de mesure (2026-12-23) : 197 tests client liés, 603 s sur le shard 1, autant que la suite
+# entière, et rien sur le shard 2.
+# Limite connue : chaque shard calcule sa liste. Si le calcul échoue sur un seul shard, il
+# lance sa part de la suite entière et les autres leur part des tests liés : quelques tests
+# liés peuvent n'être lancés nulle part (docs/wip/runners-satures-progress.md, PR 5).
 SEUIL_PARTAGE=50
 
 suite_entiere() {

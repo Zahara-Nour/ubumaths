@@ -30,9 +30,13 @@ echo "LANCE : $*"
 
 let dossier: string;
 
+function fichiers(n: number): string[] {
+	return Array.from({ length: n }, (_, i) => `src/t${i + 1}.test.ts`);
+}
+
 /** Une liste de `n` tests liés, telle que l'écrit scripts/ci-tests-lies.ts. */
 function listeDe(n: number): string {
-	return Array.from({ length: n }, (_, i) => `src/t${i + 1}.test.ts\n`).join('') + 'FIN\n';
+	return fichiers(n).join('\n') + '\nFIN\n';
 }
 
 function lancer(liste: string, shard: number, projet = 'server', nombre = 4) {
@@ -76,9 +80,9 @@ describe('ci-lancer-tests-cibles', () => {
 	it('50 tests liés : encore le shard 1 seul, sans --shard', () => {
 		const un = lancer(listeDe(50), 1, 'client', 2);
 		expect(un.code).toBe(0);
-		expect(un.sortie).toContain('LANCE : exec vitest run --project client src/t1.test.ts ');
-		expect(un.sortie).toContain(' src/t50.test.ts\n');
-		expect(un.sortie).not.toContain('--shard');
+		expect(un.sortie).toContain(
+			`LANCE : exec vitest run --project client ${fichiers(50).join(' ')}\n`
+		);
 		const deux = lancer(listeDe(50), 2, 'client', 2);
 		expect(deux.code).toBe(0);
 		expect(deux.sortie).not.toContain('LANCE');
@@ -89,9 +93,8 @@ describe('ci-lancer-tests-cibles', () => {
 			const r = lancer(listeDe(51), shard, 'client', 2);
 			expect(r.code).toBe(0);
 			expect(r.sortie).toContain(
-				`LANCE : exec vitest run --project client --shard=${shard}/2 src/t1.test.ts `
+				`LANCE : exec vitest run --project client --shard=${shard}/2 ${fichiers(51).join(' ')}\n`
 			);
-			expect(r.sortie).toContain(' src/t51.test.ts\n');
 			expect(r.sortie).toContain('51 fichier(s) de test client');
 			expect(r.sortie).toContain(`partagés entre les 2 shards`);
 			expect(r.sortie).not.toContain('Le shard 1 lance');
