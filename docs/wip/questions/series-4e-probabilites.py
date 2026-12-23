@@ -1,7 +1,7 @@
 """Écrit les 26 modèles neufs du chantier series-4e-probabilites (4e, « Calculer ses chances : les
 probabilités ») dans scripts/questions/4e-series-probabilites/.
 
-Phase 0 validée par David le 2026-12-23 : journal series-4e-probabilites-progress.md, section
+Phase 0 validée par David le 2026-12-23 : docs/archive/wip/series-4e-probabilites-progress.md, section
 « Lot des modèles : phase 0 ».
 
 Formes (comme le lot series-4e-pourcentages) :

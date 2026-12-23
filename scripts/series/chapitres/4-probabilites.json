@@ -5,8 +5,10 @@
 	},
 	"grade": "4",
 	"niveauxPreparation": ["5"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "e39ece2e-2d15-4791-9064-4c9d763b2467",
 			"title": "4e · Univers et évènements · Cours",
 			"series_type": "course",
 			"notion": "événements",
@@ -37,6 +39,7 @@
 			]
 		},
 		{
+			"id": "490fff62-eb8f-4c84-9350-f85e0c454c10",
 			"title": "4e · Univers et évènements · Applications",
 			"series_type": "applications",
 			"notion": "événements",
@@ -61,6 +64,7 @@
 			]
 		},
 		{
+			"id": "3a17a072-94d1-4b86-98df-ddb98a352e12",
 			"title": "4e · Contraire, réunion, intersection · Cours",
 			"series_type": "course",
 			"notion": "événements",
@@ -91,6 +95,7 @@
 			]
 		},
 		{
+			"id": "46166eaa-3ccb-479a-afcd-a865be359bda",
 			"title": "4e · Contraire, réunion, intersection · Méthodes",
 			"series_type": "methods",
 			"notion": "événements",
@@ -108,6 +113,7 @@
 			]
 		},
 		{
+			"id": "68e3ae4e-5f60-4e8d-a388-ce1635f5a321",
 			"title": "4e · Contraire, réunion, intersection · Applications",
 			"series_type": "applications",
 			"notion": "événements",
@@ -126,6 +132,7 @@
 			]
 		},
 		{
+			"id": "f1d5f32e-b4ff-47e3-b234-ef98b4f46769",
 			"title": "4e · Contraire, réunion, intersection · Problèmes",
 			"series_type": "problems",
 			"notion": "événements",
@@ -143,6 +150,7 @@
 			]
 		},
 		{
+			"id": "1b568c80-5d3a-4e57-a5fd-279c39a31f9a",
 			"title": "4e · Décrire le hasard · Bilan",
 			"series_type": "review",
 			"notion": "événements",
@@ -198,6 +206,7 @@
 			]
 		},
 		{
+			"id": "e921819c-01ba-490d-9286-9050950ae69b",
 			"title": "4e · Probabilité d'un évènement · Cours",
 			"series_type": "course",
 			"notion": "probabilité simple",
@@ -221,6 +230,7 @@
 			]
 		},
 		{
+			"id": "246eb023-7777-4cce-8089-4599cc8d988b",
 			"title": "4e · Probabilité d'un évènement · Méthodes",
 			"series_type": "methods",
 			"notion": "probabilité simple",
@@ -238,6 +248,7 @@
 			]
 		},
 		{
+			"id": "2bbdfb93-b1df-499e-bb49-12d84fd5b75f",
 			"title": "4e · Probabilité d'un évènement · Applications",
 			"series_type": "applications",
 			"notion": "probabilité simple",
@@ -256,6 +267,7 @@
 			]
 		},
 		{
+			"id": "4a26fccd-9945-4fc9-ba80-195ec792c0d5",
 			"title": "4e · Probabilité d'un évènement · Problèmes",
 			"series_type": "problems",
 			"notion": "probabilité simple",
@@ -273,6 +285,7 @@
 			]
 		},
 		{
+			"id": "12de5817-92c9-46fc-bda4-36cdda103220",
 			"title": "4e · Évènement contraire · Cours",
 			"series_type": "course",
 			"notion": "probabilité simple",
@@ -296,6 +309,7 @@
 			]
 		},
 		{
+			"id": "79ac8b3f-9483-4e60-b5b3-04414e115990",
 			"title": "4e · Évènement contraire · Méthodes",
 			"series_type": "methods",
 			"notion": "probabilité simple",
@@ -313,6 +327,7 @@
 			]
 		},
 		{
+			"id": "bcb924c5-f43e-4fe5-a6ec-ea92b5e9cc3f",
 			"title": "4e · Évènement contraire · Applications",
 			"series_type": "applications",
 			"notion": "probabilité simple",
@@ -331,6 +346,7 @@
 			]
 		},
 		{
+			"id": "d8dc1180-97c3-4ef7-82c2-a539d2e3f858",
 			"title": "4e · Évènement contraire · Problèmes",
 			"series_type": "problems",
 			"notion": "probabilité simple",
@@ -349,6 +365,7 @@
 			]
 		},
 		{
+			"id": "83cf304c-b73b-4e56-b88e-795429db38c8",
 			"title": "4e · Deux épreuves · Cours",
 			"series_type": "course",
 			"notion": "Expériences aléatoires",
@@ -372,6 +389,7 @@
 			]
 		},
 		{
+			"id": "e4af0e61-5974-4fd1-8ea0-2ab1a521454b",
 			"title": "4e · Deux épreuves · Méthodes",
 			"series_type": "methods",
 			"notion": "Expériences aléatoires",
@@ -389,6 +407,7 @@
 			]
 		},
 		{
+			"id": "eb148d0a-b42e-4c3c-aa8b-32e0b0c2bcaa",
 			"title": "4e · Deux épreuves · Applications",
 			"series_type": "applications",
 			"notion": "Expériences aléatoires",
@@ -407,6 +426,7 @@
 			]
 		},
 		{
+			"id": "5850f003-07ff-42b7-8c9b-4d1f2aee2d11",
 			"title": "4e · Deux épreuves · Problèmes",
 			"series_type": "problems",
 			"notion": "Expériences aléatoires",
@@ -425,6 +445,7 @@
 			]
 		},
 		{
+			"id": "0043119f-fc5a-4f4f-a358-7925fb84610e",
 			"title": "4e · Calculer une probabilité · Bilan",
 			"series_type": "review",
 			"notion": "Expériences aléatoires",
@@ -499,6 +520,7 @@
 			]
 		},
 		{
+			"id": "6e051566-c14d-42ce-9546-253aa15d7257",
 			"title": "4e · Fréquences et probabilités · Cours",
 			"series_type": "course",
 			"notion": "fréquences",
@@ -522,6 +544,7 @@
 			]
 		},
 		{
+			"id": "ff0fbe1e-0368-42dd-a9a8-b4fe97e4264b",
 			"title": "4e · Fréquences et probabilités · Méthodes",
 			"series_type": "methods",
 			"notion": "fréquences",
@@ -539,6 +562,7 @@
 			]
 		},
 		{
+			"id": "c478fe28-eb87-4b5a-b419-150ff1bb9366",
 			"title": "4e · Fréquences et probabilités · Applications",
 			"series_type": "applications",
 			"notion": "fréquences",
@@ -563,6 +587,7 @@
 			]
 		},
 		{
+			"id": "3e6fa8ae-2d35-4bd3-bdcd-ce0f3af08e4c",
 			"title": "4e · Fluctuation des fréquences · Cours",
 			"series_type": "course",
 			"notion": "fréquences",
@@ -586,6 +611,7 @@
 			]
 		},
 		{
+			"id": "6b23d37b-159e-4472-9dc0-7a226e4487d8",
 			"title": "4e · Fluctuation des fréquences · Applications",
 			"series_type": "applications",
 			"notion": "fréquences",
@@ -604,6 +630,7 @@
 			]
 		},
 		{
+			"id": "27be05f2-6f90-4798-9892-c22a3ebcf09c",
 			"title": "4e · Répéter l'expérience · Bilan",
 			"series_type": "review",
 			"notion": "fréquences",
@@ -653,6 +680,7 @@
 			]
 		},
 		{
+			"id": "a9a7ffbd-dd8a-4d69-a119-72728cfe32b0",
 			"title": "4e · Simuler avec un programme · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "Variables et instructions",
@@ -682,6 +710,7 @@
 			]
 		},
 		{
+			"id": "4b2aa30b-1354-4fc1-a48d-3b15169c646f",
 			"title": "4e · Préparation · Le hasard en 5e",
 			"section": "Préparation",
 			"items": [

@@ -2,19 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 : 26 modèles publiés, séries prêtes à créer en prod._
+_Mis à jour le 2026-12-23 : chantier clos, journal archivé._
 
-- **État** : 26 modèles publiés en prod ; fichier des 28 séries simulé contre la prod (0 refus) et essayé en base locale
-  (28 enregistrées, relance sans écriture, page du chapitre vue)
-- **Prochaine action** : après la commande de David, vérifier en prod 28 séries et 28 rattachements
-  (`chapter_series.template_id`), commiter les ids du fichier, PR, merge, puis finir (skill § 6 : § 10 des pièges)
-- **En attente de David** : `creer-series-chapitre.ts --fichier … --publier`, chemins absolus de ce worktree
-- **Pièges en cours** : aucun
-- **Worktree / branche** : `../ubumaths-wt-series-4e-probabilites-fichier`, `feat/series-4e-probabilites-fichier`
+- **État** : clos. 26 modèles neufs publiés ; `4d716358` et `abd1eeb7` complétés (erreurs prévues) ; 28 séries (dont 1
+  de Préparation) écrites en prod et rattachées au modèle de chapitre (0 chapitre de classe lié pour l'instant), fichier
+  `4-probabilites.json`
+- **Prochaine action** : aucune · **En attente de David** : rien · **Worktree** : aucun
 
 ---
 
-Skill `series-chapitre`, niveau `4`, chapitre 14 du journal d'année ([quatrieme-progress.md](quatrieme-progress.md)).
+Skill `series-chapitre`, niveau `4`, chapitre 14 du journal d'année ([quatrieme-progress.md](../../wip/quatrieme-progress.md)).
 
 ## Chapitre (prod, lecture seule, 2026-12-23)
 
@@ -50,7 +47,7 @@ Skill `series-chapitre`, niveau `4`, chapitre 14 du journal d'année ([quatrieme
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-23)
 
-Données : [`questions/series-4e-probabilites-composition.py`](questions/series-4e-probabilites-composition.py) (`--total`).
+Données : [`questions/series-4e-probabilites-composition.py`](../../wip/questions/series-4e-probabilites-composition.py) (`--total`).
 Page unique : https://claude.ai/artifact/AyH2qLbw24QnpYiD2QC43H
 
 | Partie                    | Groupe                           | Notion                    | Types                                       |
@@ -182,3 +179,5 @@ dit « on s'attend à un compteur proche de ? » (la valeur donnée par la proba
 - 2026-12-23 : relecture validée par David (« je valide »), sans correction ; fichier des 28 séries généré.
 - 2026-12-23 : 26 modèles publiés par David ; séries : simulation prod sans refus, essai local vert (4 modèles de 5e
   absents en local ôtés de la copie), page du chapitre vue côté prof.
+- 2026-12-23 : 28 séries créées en prod par David, vérifiées (28 rattachées, 27 typées avec notion et partie, 1 en
+  « Préparation ») ; journal archivé.
