@@ -53,3 +53,17 @@ describeSansMathLive([
 	{ name: 'sanitizeNotificationHtml (client)', sanitize: sanitizeNotificationClient },
 	{ name: 'sanitizeNotificationHtml (serveur)', sanitize: sanitizeNotificationServer }
 ]);
+
+// GHSA-wp8c-jm64-5g84 : parse5 < 8.1.1 lève une RangeError sur deux substituts bas à la suite ;
+// DOMPurify l'absorbe, mais rend un texte VIDE. Le texte autour doit rester.
+describe('deux substituts bas à la suite (parse5)', () => {
+	it.each([
+		['sanitizeHtml', sanitizeHtml],
+		['sanitizeNotificationHtml (client)', sanitizeNotificationClient],
+		['sanitizeNotificationHtml (serveur)', sanitizeNotificationServer]
+	])('%s garde le texte autour', (_nom, sanitize) => {
+		const propre = sanitize('<p>avant\uDC00\uDC00après</p>');
+		expect(propre).toMatch(/^<p>avant/);
+		expect(propre).toMatch(/après<\/p>$/);
+	});
+});

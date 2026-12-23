@@ -2,11 +2,12 @@
 # package.json : overrides et autorisations de build vivent ici
 # (https://pnpm.io/migration, https://pnpm.io/settings/build).
 
-# Correctifs de sécurité : planchers de version, et deux épinglages exacts.
+# Correctifs de sécurité : planchers de version.
 overrides:
   esbuild: '>=0.28.1'
-  parse5: 7.2.1
-  jsdom: 26.1.0
+  # parse5 (plantage sur deux substituts bas, GHSA-wp8c-jm64-5g84) : arrive par jsdom
+  parse5@<8.1.1: ^8.1.1
+  jsdom: ^31.3.0
   dompurify@3: ^3.4.12
   form-data@4: ^4.0.6
   js-yaml@4: ^4.3.2
