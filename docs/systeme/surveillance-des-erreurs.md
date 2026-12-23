@@ -693,7 +693,8 @@ _Vérifié le 2026-12-08._
 - L'export pour Claude Code ne donne que le rôle de l'auteur (« élève », « prof »), ni son nom ni son
   e-mail (décision de David, 2026-12-23 ; le nom reste visible sur la page admin). Il contient une URL
   de capture valable **1 jour** (7 jours jusqu'au 2026-12-19, écart D48) : l'image peut montrer un nom,
-  et le chemin de l'URL porte l'identifiant du compte de l'auteur.
+  et le chemin de l'URL porte l'identifiant du compte de l'auteur. Le texte libre (phrase, réponses, notes
+  de résolution) sort tel quel : un élève qui y signe reste nommé.
 - Suppression de compte : tout le dossier `<son id>/` du bucket des captures est retiré du
   storage, fichiers qu'aucun rapport ne nomme compris (lu dans `storage.objects`, écart T34 :
   `supabase/migrations/20261128162608_suppression_compte_dossier_captures.sql`) ; rien du
