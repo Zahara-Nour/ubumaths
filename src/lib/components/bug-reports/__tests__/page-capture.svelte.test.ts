@@ -1,9 +1,12 @@
 /**
- * Image de la page d'un signalement : pages exclues, textes tapés masqués, vraie page intacte.
+ * Image de la page d'un signalement : pages exclues, textes tapés lisibles, mots de passe masqués, vraie page intacte.
  */
 
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { canCapturePage, capturePage, maskTypedText } from '../page-capture.ts';
+import { afterEach, describe, expect, it } from 'vitest';
+import { page as screen } from 'vitest/browser';
+import { render } from 'vitest-browser-svelte';
+import MyPasswordInput from '#lib/components/MyPasswordInput.svelte';
+import { canCapturePage, capturePage, maskSecrets } from '../page-capture.ts';
 
 /** Toutes les pages du site, sous leur forme générique */
 const routeIds = Object.keys(import.meta.glob('/src/routes/**/+page.svelte')).map((path) =>
@@ -44,46 +47,28 @@ describe('conversations posées dans une autre page', () => {
 	});
 });
 
-describe('textes tapés', () => {
-	it('champs, zones et éditeurs masqués ; le reste de la page lisible', () => {
+describe('textes tapés et mots de passe', () => {
+	it('les textes tapés restent, les mots de passe non', () => {
 		const copy = document.createElement('div');
-		copy.innerHTML = `<p>Énoncé</p><input value="Alix 12"><input type="number" value="42">
-			<input type="checkbox" value="oui"><textarea>mon secret</textarea>
-			<div contenteditable="true">une <b>note</b></div>`;
-		maskTypedText(copy);
-		const [text, number, box] = copy.querySelectorAll('input');
-		expect(text.value).toBe('•••• ••');
-		expect(number.value).toBe('••');
-		expect(box.value).toBe('oui');
-		expect(copy.querySelector('textarea')?.value).toBe('••• ••••••');
-		expect(copy.querySelector('[contenteditable]')?.textContent).toBe('••• ••••');
-		expect(copy.querySelector('p')?.textContent).toBe('Énoncé');
+		copy.innerHTML = `<input value="nombre"><textarea>ma phrase</textarea>
+			<div contenteditable="true">une note</div><input type="password" value="abc12">`;
+		maskSecrets(copy);
+		const [text, password] = copy.querySelectorAll('input');
+		expect(text.value).toBe('nombre');
+		expect(copy.querySelector('textarea')?.value).toBe('ma phrase');
+		expect(copy.querySelector('[contenteditable]')?.textContent).toBe('une note');
+		expect(password.value).toBe('•••••');
 	});
-});
 
-describe('réponse en maths', () => {
-	it('un vrai champ de maths reste lisible sur la copie', async () => {
-		const { snapdom } = await import('@zumer/snapdom');
-		await import('mathlive');
-		document.body.innerHTML = '<math-field>12+x</math-field><p contenteditable="true">secret</p>';
-		await vi.waitFor(() =>
-			expect(document.querySelector('math-field')?.shadowRoot?.textContent).toContain('12')
-		);
-		let text = '';
-		await snapdom(document.body, {
-			plugins: [
-				{
-					name: 'lecture',
-					afterClone({ clone }) {
-						maskTypedText(clone!);
-						text = clone!.textContent ?? '';
-					}
-				}
-			]
-		});
-		expect(text).toContain('12');
-		expect(text).toContain('••••••');
-		expect(text).not.toContain('secret');
+	it('mot de passe affiché par le bouton « œil » : masqué quand même', async () => {
+		await render(MyPasswordInput, { id: 'mdp', value: 'abc12' });
+		await screen.getByRole('button').click();
+		const shown = document.querySelector<HTMLInputElement>('#mdp');
+		expect(shown?.type).toBe('text');
+		const copy = document.createElement('div');
+		copy.append(shown!.cloneNode(true));
+		maskSecrets(copy);
+		expect(copy.querySelector('input')?.value).toBe('•••••');
 	});
 });
 
@@ -109,14 +94,14 @@ describe('capture', () => {
 		expect(document.querySelector('input')?.value).toBe('MMMMMM');
 	});
 
-	it('le texte tapé ne se lit pas sur l’image, un texte affiché si', async () => {
+	it('un texte tapé se lit sur l’image, un mot de passe affiché non', async () => {
 		const style = 'font:bold 60px sans-serif;width:400px;border:0;color:#000;background:#fff';
 		document.body.innerHTML = `<input style="${style}" value="MMMMMM">`;
 		const typed = await darkPixels((await capturePage())!);
-		document.body.innerHTML = `<div style="${style}">MMMMMM</div>`;
-		const shown = await darkPixels((await capturePage())!);
-		expect(shown).toBeGreaterThan(0);
-		expect(typed).toBeLessThan(shown / 2);
+		document.body.innerHTML = `<input data-secret style="${style}" value="MMMMMM">`;
+		const secret = await darkPixels((await capturePage())!);
+		expect(typed).toBeGreaterThan(0);
+		expect(secret).toBeLessThan(typed / 2);
 	});
 
 	it('le panneau du signalement n’est pas sur l’image', async () => {

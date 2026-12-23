@@ -561,7 +561,7 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   « Changer mon mot de passe » → `/auth/update-password?depuis=profil`, export des données,
   suppression du compte, déconnexion). Pour un enfant inscrit par son parent, elle affiche
   « Identifiant : noelie042 » au lieu de l'adresse fictive (`childLoginIdOf`).
-- Champ mot de passe : `src/lib/components/MyPasswordInput.svelte` (afficher/masquer), utilisé par
+- Champ mot de passe : `src/lib/components/MyPasswordInput.svelte` (afficher/masquer ; `data-secret` : masqué sur l’image d’un signalement), utilisé par
   les pages de connexion, d'inscription, de nouveau mot de passe (dont celle du lien du parent) et d'élévation. Jauge de force :
   `src/lib/utils/passwordStrength.ts`, **indicative** ; la règle qui fait foi est côté serveur dans
   `src/lib/server/passwordPolicy.ts` (voir [auth.md](auth.md)).
