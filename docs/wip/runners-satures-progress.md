@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, après #4499._
+_Mis à jour le 2026-12-23 au soir, après #4499 et la lecture de la doc de Vercel._
 
 - **État** : PR 1 (#4446), PR 2 (#4452), PR 3 (#4463), PR 4 (#4472), PR 5 (#4497, partage des tests ciblés entre les shards au-delà de 50) et PR 6 (#4499, calcul des tests liés en échec → job rouge au lieu de la suite entière) mergées.
 - **Prochaine action** : (1) regarder la première PR en portée « cible » avec plus de 50 tests liés : durée des deux shards client, et `--shard` avec des fichiers nommés sur le projet `client (chromium)` ; (2) compter les passages de `suite-entiere-main.yml` sur la deuxième nuit (du 23 au 24/12) : si des créneaux sautent encore, proposer à David un cron horaire ; (3) décision 2 de David (essai de « Vercel pendant la CI de la version », amende l'ADR 0021) ; puis décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards).
-- **En attente de David** : rien.
+- **En attente de David** : l'essai de la décision 2 demande une vraie mise en prod (protocole dans « Essai de la décision 2 », en fin de journal) : le faire à sa prochaine mise en prod, oui ou non ? Les points (1) et (2) de la prochaine action n'attendent pas sa réponse.
 - **Pièges en cours** : un job de tests rouge « Calcul des tests liés en échec » se relance (si l'échec revient : étiquette `ci-complete` puis « Re-run all jobs », pas « Re-run failed jobs ») ; vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`) ; un rouge de `suite-entiere-main.yml` est rejoué au passage suivant, qui peut venir 2 à 7 heures plus tard (créneaux sautés par GitHub) ; un test qui lit les séries doit écrire `scripts/series/chapitres` en clair ; une autre session tient `ubumaths-wt-faille-parse5` : ne pas y toucher.
 - **Worktree / branche** : aucun.
 
@@ -224,3 +224,24 @@ Limite relevée par la revue de la PR 5, soumise à David le 2026-12-23. Deux co
 1. Le message d'erreur et la doc disaient seulement « étiquette `ci-complete` » : or « Re-run failed jobs » réutilise la sortie `cible=true` de la porte déjà verte. Ils disent maintenant « Re-run all jobs » ou un push.
 2. Chemin vert divergent restant (antérieur à la PR) : second `mktemp` en échec, ou `grep` qui ne peut pas écrire, lus comme « aucun test lié ». Les deux finissent maintenant en rouge (`sed` au lieu de `grep … || true`).
 3. Test ajouté : liste complète avec `FIN` mais script sorti en 1 → rouge.
+
+## Relevé du 2026-12-23 au soir
+
+- **Portée « cible » au-delà de 50 tests** : aucune PR concernée depuis la PR 5 (mergée à 16 h 51 UTC). Seule PR ouverte depuis : #4500, des modèles de questions (contenu).
+- **`suite-entiere-main.yml`** : 3 passages programmés en 15 heures (22/12 23 h 20, 23/12 6 h 17 et 14 h 04 UTC), tous verts, pour un cron toutes les 2 heures. La deuxième nuit reste à compter le 24/12.
+
+## Essai de la décision 2 : ce que la doc de Vercel dit, et ne dit pas (2026-12-23)
+
+Pages lues : `vercel.com/docs/deployment-checks`, `…/system-environment-variables`, `…/promoting-a-deployment`.
+
+- **Écrit** : un déploiement de production est construit tout de suite, et seule l'attribution du domaine attend les contrôles ; contrôles verts → domaine attribué sans geste ; « Force Promote » passe outre.
+- **Pas écrit** : ce qui arrive quand le contrôle GitHub est rouge puis relancé et vert sur le même commit ; un délai maximal d'attente ; le statut « Vercel » posé sur le commit pendant l'attente (`deploy-prod.sh` le lit) ; si `VERCEL_GIT_PREVIOUS_SHA` (« last successful deployment ») compte un déploiement construit mais jamais mis en ligne (`vercel-ignore-build.sh` en dépend : règles 1, 3 et 4).
+
+Ces points ne se tranchent que par un essai sur le vrai projet, donc pendant une mise en prod demandée par David. Protocole proposé, à la main, sans changer `deploy-prod.sh` :
+
+1. `deploy:prod` crée la version comme d'habitude ; dès le tag poussé, avancer `production` à la main sans attendre la CI.
+2. Relever : heure de fin de construction, statut « Vercel » du commit, site encore sur l'ancienne version tant que la CI tourne.
+3. Annuler un job de la CI de la version (« CI Summary » rouge), relever ce que fait Vercel, puis « Re-run failed jobs » : la bascule se fait-elle seule ?
+4. À la mise en prod suivante, lire dans le journal de construction la ligne `ignoreCommand : … dernier déploiement …`.
+
+Risque : si Vercel ne bascule pas seul après la relance, un « Promote » dans le tableau de bord (geste de David) ; l'ancienne version reste en ligne entre-temps. Coût : une mise en prod plus longue d'environ 10 minutes (la CI relancée).
