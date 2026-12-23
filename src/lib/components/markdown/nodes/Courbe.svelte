@@ -250,6 +250,10 @@
 		return SCRIPT_HOLES[upper] ?? String.fromCodePoint(0x1d49c + upper.charCodeAt(0) - 65);
 	}
 
+	/** Motif des aires hachurées : un identifiant par figure de la page */
+	const uid = $props.id();
+	const hatchId = `courbe-hachures-${uid}`;
+
 	function areaFill(color: CourbeColor): string {
 		return `color-mix(in srgb, ${COLOR_VAR[color]} 22%, transparent)`;
 	}
@@ -282,10 +286,29 @@
 
 			<!-- Aires sous la courbe -->
 			{#each scene.areas as area, i (i)}
+				{#if area.hatched}
+					<pattern
+						id="{hatchId}-{i}"
+						width="7"
+						height="7"
+						patternUnits="userSpaceOnUse"
+						patternTransform="rotate(-45)"
+					>
+						<line
+							x1="0"
+							y1="0"
+							x2="0"
+							y2="7"
+							stroke-width="2"
+							style:stroke={COLOR_VAR[area.color]}
+						/>
+					</pattern>
+				{/if}
 				<polygon
 					class="courbe-aire"
 					points={pointsAttr(area.polygon)}
-					style:fill={areaFill(area.color)}
+					style:fill={area.hatched ? `url(#${hatchId}-${i})` : areaFill(area.color)}
+					style:stroke={area.hatched ? COLOR_VAR[area.color] : undefined}
 				/>
 			{/each}
 
@@ -655,7 +678,11 @@
 
 			<!-- Noms des courbes -->
 			{#each scene.curveLabels as l, i (i)}
-				<text class="courbe-nom" x={sx(l.x) + 6} y={sy(l.y) - 6} style:fill={COLOR_VAR[l.color]}
+				<text
+					class="courbe-nom"
+					x={sx(l.x) + 6}
+					y={sy(l.y) + (l.below ? 14 : -6)}
+					style:fill={COLOR_VAR[l.color]}
 					>{baseLetter(l.label)}{#if l.label.sub}<tspan class="courbe-indice" dy="4"
 							>{l.label.sub}</tspan
 						>{/if}</text

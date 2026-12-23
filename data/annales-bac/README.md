@@ -1,0 +1,98 @@
+# Rédiger une annale du bac
+
+Un exercice = trois fichiers dans `data/annales-bac/<année>/`, de même base `<année>-<mois>-<centre>-j<jour>[-secours]-ex<n>` :
+`.md` (énoncé), `.sol.md` (correction), `.json` (classement). Modèles validés par David : `2025-05-amerique-du-nord-j1-ex1` à `ex4`.
+`/data/` est ignoré par git : `git add -f`.
+
+## Énoncé
+
+- Le texte officiel, mot pour mot. Source de travail : `extern/banque-bac/2025/tex/`, comparée au PDF officiel quand il existe
+  (sinon à la version `typ/` et à l'image `tex/png/`). Une coquille évidente du sujet peut être corrigée : le noter dans le `.json`.
+- Seule la mise en forme est la nôtre. Pas de barème, de numéro d'exercice ni de source dans le texte.
+- Tableaux en Markdown, code en ` ```python `, arbres en ` ```probtree `, courbes en ` ```courbe `, autres dessins en ` ```figure `
+  (syntaxe : `docs/systeme/ubumark.md`, chercher le bloc voulu, ne pas tout lire). **Chaque figure est refaite avec nos outils**,
+  fidèle à l'officiel (mêmes points, noms, fenêtre), avec `description:`. Figure irréalisable : le signaler, ne pas la remplacer en silence.
+
+## Correction
+
+- Rédigée de zéro. **Ne jamais ouvrir ni reprendre un corrigé existant.**
+- Voix d'un professeur : phrases courtes, chaque étape justifiée par le nom du théorème ou de la propriété, hypothèses vérifiées,
+  conclusion claire. Seulement ce qu'un élève de Terminale connaît. Ni commentaire sur le barème, ni « facile », ni « il suffit de ».
+- Mêmes numéros que l'énoncé. Récurrence en trois puces : **Initialisation.** / **Hérédité.** / **Conclusion.** Vrai-faux : `**Affirmation 1 : vraie.**`
+- Résultats de calculatrice : dire « À la calculatrice » et arrondir comme demandé (`\approx`).
+- **Tout calcul est vérifié par un script Python** (sympy ou numérique), valeurs approchées et arrondis compris.
+
+## Écriture
+
+- Listes numérotées Markdown `1.` ; sous-questions en `1.` avec 3 espaces de retrait (affichées a), b)). Un bloc dans un item suit son retrait.
+- Décimales `0{,}12` ; milliers `1\,000` ; `\mathrm{e}^{x}` ; `\mathrm{d}x` ; `\geqslant`, `\leqslant` ; `\dfrac` ; `\overrightarrow{AB}` ;
+  repère `(O\,;\vec{i},\vec{j},\vec{k})` (jamais `\imath`, flèche décalée) ; coordonnées `A(3\,;\,-3\,;\,-2)` et `\vec{u}\,(1\,;\,0\,;\,3)`.
+- Système : `\begin{cases}x=3-2t\\ …\end{cases}` (jamais `\left\{\begin{array}`, accolade décentrée).
+- Calcul en plusieurs lignes : `\begin{array}{rcl}…&=&…\end{array}`. Des fractions hautes sur deux lignes voisines se touchent :
+  deux formules séparées.
+- **Largeur d'un iPhone (393 px)** : pas de formule hors ligne plus longue qu'environ 35 signes ; couper avec un `array`. Aucune chaîne de trois fractions.
+- Tableau de variations : valeurs longues nommées (`x_1`, `f(x_1)`) et données dans le texte.
+- Après une flèche, une barre ou un vecteur, MathLive mange l'espace : `\overline{F}\,\cap\,S`, `\overrightarrow{AB}\,=`, `\vec{j}\,\cdot`.
+- Nombre et unité ne doivent pas se couper en fin de ligne : `$94\,\%$`, `$40~\text{°C}$`, `$750\,000$`.
+- Après un système : `\end{cases},\ t\in\mathbb{R}` (un `\quad,` laisse un grand trou). Deux formules `$$` de suite : un mot entre les deux.
+- Dans un sous-item a), un paragraphe ou un tableau placé après une liste à puces est avalé par la dernière puce : des phrases
+  ou des paragraphes à titre gras à la place de la liste.
+- `\widehat{OAB}` : le chapeau est décalé à l'écran (défaut connu du rendu) ; l'écrire quand même.
+- Norme : `\lVert\vec{n}\rVert` (`\left\|` n'affiche qu'une barre). `\\[2ex]` n'espace pas les lignes d'un `array`.
+- `probtree` : aucune virgule dans une probabilité (`0.25`), sinon le bloc sort en code brut **sans que `check:ubumark` le dise** ;
+  branche sans poids : `R:\;`.
+- `courbe` : `nom=` = une lettre latine ou `\mathcal{C}`, avec indice ; `sur [a ; b]` dessine un rond aux bornes visibles : borne hors fenêtre.
+- Trop larges sur iPhone : `P(…)=P(…)×P_…(…)=…×…=…` sur une ligne ; une longue équation suivie de `&\iff&`.
+- `variation` : jamais `{,}` (la virgule coupe la colonne), écrire `6.5` ; case vide `+inf: \,, bottom`.
+- `courbe` : aire entre deux courbes `aire: f ; g ; 0 ; pi/2 hachures` (ou `aire: f ; 0 ; 2`) ; jamais de fausse fonction pour dessiner
+  des hachures ou placer un nom. 10 fonctions au plus ; pas d'indice dans un nom de point (`A0`).
+- `courbe` : fonctions de `x` seulement ; point décimal dans `points:`. `\vec{n}_1` et `\vec{n}\,'`, jamais `\vec{n_1}`.
+- Dans une sous-question a), une formule hors ligne n'a que 300 px environ.
+- Limite à droite : `\lim\limits_{\begin{array}{c}x\to2\\x>2\end{array}}` (`\substack` n'est pas rendu, et le contrôle ne le dit pas).
+- `figure` : ni `courbe()` ni `aire()` ; `segment(point(x, y, visible=faux), …)`. `probtree` : racine nommée par `root: V_1` puis une ligne vide.
+- `variation`, borne ouverte : `domain: ]2, …`, `2: ||` (signe), `2: ||, right, +inf, top` (variation).
+- Le point final après une formule en bout de ligne peut passer seul à la ligne : le mettre dans la formule.
+- Un tableau Markdown après une liste à puces sort en texte brut (non signalé par le contrôle) : remplacer les puces par des lignes « – … ».
+- `\Big[{-}2{,}5` (sinon le moins est espacé comme une soustraction) ; `\mathcal{V}_1` perd sa cursive : `V_1`.
+- Défaut du sujet lui-même : énoncé gardé, noté dans le `.json`, et signalé à l'élève par une `*Remarque :*` courte.
+- `cases` : deux lignes voisines en `\dfrac` se touchent, écrire `\tfrac`. Bloc de code dans un item : 35 caractères par ligne environ.
+- `figure` : vecteurs `texte(x, y, "i⃗")` (flèche combinante) ; couleurs entre guillemets.
+
+## Contrôles
+
+1. `pnpm check:ubumark data/annales-bac/2025` : 0 problème.
+2. Aperçu : `pnpm voir "/apercu-annales/<base>"` (image iPhone ; lire les tranches). Les formules du bas d'une page longue ne sont pas
+   dessinées par la capture : `?fin=<texte de la correction>` (encodé ; texte exact, sinon correction vide) montre la suite à partir de ce texte.
+3. Relire la correction en élève : chaque question a sa réponse, rien n'est utilisé avant d'être établi.
+
+## Classement (`.json`)
+
+```json
+{
+	"title": "Connexions stables à un réseau",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale", "concentration"],
+	"points": ["TSPE-506", "TSPE-616"],
+	"tags": [],
+	"official": "25-MATJ1AN1",
+	"notes": []
+}
+```
+
+- `title` : évoque le sujet de l'exercice, jamais la source ; 60 caractères au plus ; deux annales n'ont pas le même titre.
+- `category` : `application` (un seul domaine, guidé), `synthese` (plusieurs chapitres mêlés), `recherche` (la démarche n'est pas donnée), `technique` (rare au bac).
+- `format` : `classic`, `mcq`, `true_false`.
+- `points` : tout ce que l'exercice fait vraiment travailler, pas ce qu'il frôle. Points `TSPE-…` ; un point `1SPE-…` quand une
+  question entière en relève ; des points `TCOMP-…` **seulement si le programme de Tle complémentaires couvre TOUT l'exercice**.
+  De préférence des points « savoir_faire » ; 3 à 10 par exercice.
+- `themes` : clés des thèmes ; ceux des questions, pas des outils de passage.
+- `tags` : `python` s'il y a un programme à lire ou à écrire, `tableur` s'il y a une feuille de calcul.
+- `official` : code du sujet officiel comparé, ou `null` si aucun PDF officiel n'a été trouvé.
+- `notes` : écart au texte officiel, hésitation de classement, figure impossible.
+
+## Import
+
+`pnpm annales <année>` : simulation (rien d'écrit) ; `--publier` : écrit en prod, David seul ; `--locale` : base locale.
+Une annale déjà en base est sautée, **jamais mise à jour** : après l'import, une correction se fait dans l'éditeur (ou par
+migration de données), et dans ces fichiers pour garder la trace.

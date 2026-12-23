@@ -1,0 +1,20 @@
+{
+	"title": "Asymptote, inflexion et tangentes de pente 3",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["logarithme", "limites-fonctions", "derivation", "convexite", "continuite-tvi"],
+	"points": [
+		"TSPE-404",
+		"TSPE-446",
+		"TSPE-581",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-420",
+		"TSPE-430"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Question 1 : virgule ajoutée dans « le sens de variation de f, ses limites aux bornes »."
+	]
+}

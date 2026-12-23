@@ -1,0 +1,24 @@
+{
+	"title": "Allergies alimentaires à la ville et à la campagne",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale", "variables-aleatoires", "concentration"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-619",
+		"TSPE-526",
+		"TSPE-527",
+		"TSPE-531"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Titre de la revue : « Clinical Pediatries » corrigé en « Clinical Pediatrics ».",
+		"Partie A : « R L'évènement » écrit « R l'évènement » ; virgule finale du 2.a remplacée par un point.",
+		"Partie C : « …, ,A20 » (virgule en double) corrigé.",
+		"Le sujet note p la probabilité en partie A et P en partie C : conservé."
+	]
+}

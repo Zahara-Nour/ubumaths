@@ -1,0 +1,22 @@
+{
+	"title": "Un tétraèdre et un triangle rectangle à trouver",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-336",
+		"TSPE-366",
+		"TSPE-352",
+		"TSPE-367",
+		"TSPE-567",
+		"TSPE-369",
+		"TSPE-562",
+		"TSPE-565"
+	],
+	"tags": [],
+	"official": "25-MATJ2ME1",
+	"notes": [
+		"Numérotation du PDF officiel (2.a, b, c puis 3.a, b) ; la source de travail en a une autre.",
+		"Coordonnées du vecteur normal écrites en ligne (en colonne dans le sujet), selon nos conventions."
+	]
+}

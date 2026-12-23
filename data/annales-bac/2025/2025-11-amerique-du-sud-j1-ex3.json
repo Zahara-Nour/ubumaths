@@ -1,0 +1,29 @@
+{
+	"title": "Concentration d'un médicament dans le sang",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"equations-differentielles",
+		"derivation",
+		"limites-fonctions",
+		"continuite-tvi",
+		"convexite",
+		"calcul-integral"
+	],
+	"points": [
+		"TSPE-419",
+		"TSPE-464",
+		"TSPE-470",
+		"TSPE-580",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-488",
+		"TSPE-493"
+	],
+	"tags": [],
+	"official": "25-MATJ1AS1",
+	"notes": [
+		"Courbe : le quadrillage fin de l'officiel (pas de 0,1) n'est pas repris, seulement le pas de 0,5 ; l'axe « temps en heures » est titré « t (h) », faute de place."
+	]
+}

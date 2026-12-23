@@ -24,6 +24,7 @@ couvre:
   - 'src/lib/components/{TagBadgeSelector,GradeBadgeSelector}.svelte'
   - 'src/routes/(protected)/dashboard/student/exercises/**'
   - 'src/routes/(public)/exercice/**'
+  - 'scripts/annales/**'
 verifie: 2026-12-08
 ---
 
@@ -273,6 +274,15 @@ de guidage** (`guided`, `intermediate`, `autonomous`), pas des « variations » 
 | `exercise_theme_nodes`                     | Correspondance thème ↔ nœud de l'arbre, **dépliée** (une ligne par nœud et par thème, 593 lignes sur 513 nœuds) : la table validée (« un nœud et sa descendance », avec des « sauf ») est lue une fois par la migration ; la géométrie des complexes et des matrices propose aussi « Géométrie avec coordonnées » (`20261221162159`). Sert seulement à **proposer** des thèmes (`proposeThemes`, `src/lib/exercises/themes.ts`, avec la règle « Géométrie sans coordonnées », qui n'a pas de nœud). Un nœud ajouté plus tard à l'arbre ne propose rien tant qu'on ne l'y ajoute pas.                                                                                                                                                                                                                                                                    |
 | `exam_papers`                              | Sujets d'examen (ADR 0058, `20261221170522`) : examen (`source_type_id` → `source_types`), `year`, `month`, `centre`, `day`, `variant` (liste fermée), facultatifs sauf les trois premiers ; index unique sur les six (centre sans casse, absents égaux). Nom fabriqué par la base, champ calculé `exam_paper_label` (« Bac 2025 Amérique du Nord mai J2 (secours) »). `exercises.exam_paper_id` + `exam_exercise_number` (1 à 20, unique par sujet, ensemble ou absents) : le trigger `exercises_exam_source` écrit alors `exercises.source` (« … · exercice 2 »), et `exam_papers_rewrite_sources` (SECURITY DEFINER) le réécrit quand l'admin corrige le sujet. Toutes les lectures de `source` restent telles quelles. Lu par `src/lib/server/exam-papers.ts`, créé par `POST /api/exam-papers`.                                                    |
 | `exercise_favorites`, `exercise_templates` | Lues seulement par la sauvegarde admin (`src/lib/server/admin/exercise-backup.ts`) ; aucun écran.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+
+**Import des annales** (`scripts/annales/`, ADR 0058 point 10) — `pnpm annales <année>` lit
+`data/annales-bac/<année>/` (trois fichiers par exercice : énoncé `.md`, correction `.sol.md`, classement `.json` ;
+règle d'écriture dans `data/annales-bac/README.md`) et **n'écrit rien** : simulation sur la prod. `--publier` écrit
+(David seul), `--locale` vise la base locale. Chaque annale devient un exercice **privé** avec sa version 1, son sujet
+d'examen (créé s'il manque), ses tags, ses points, ses thèmes et les nœuds déduits des points (`noeudsDesPoints` : une
+notion dont une sous-notion est posée ne s'ajoute pas). Points et thèmes inconnus sont refusés avant la première
+écriture ; une annale déjà en base (même sujet, même numéro) est sautée, donc relancer reprend ; un échec retire
+l'exercice commencé et arrête. Preuves : `tests/integration/annales-import.test.ts`, `scripts/__tests__/annales-lecture.test.ts`.
 
 `src/lib/types/exercise-row.ts` (`toExercise`) convertit la ligne brute en type métier `Exercise` :
 une catégorie inconnue (et l'ancien `automatisme`) devient `technique`, un format inconnu `classic`,

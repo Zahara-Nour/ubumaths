@@ -16,6 +16,7 @@
  * points: A(-2;0), B(4;0), M(2 ; f(2))
  * asymptotes: x=2 ; y=1
  * aire: f ; -2 ; 4
+ * aire: f ; g ; 0 ; 3 hachures
  * taille: moyenne
  * description: Parabole tournée vers le bas.
  * ```
@@ -748,17 +749,38 @@ function parseAsymptotes(value: string, line: number): CourbeAsymptote[] {
 		});
 }
 
+/** `aire: … hachures` : motif hachuré au lieu du fond uni */
+const AREA_HATCH_REGEX = /\s+hachures$/;
+
 function parseArea(value: string, functionNames: Set<string>, line: number): CourbeArea {
-	const parts = splitTopLevel(value, ';');
-	if (parts.length !== 3) throw new LineError('aire attend « fonction ; a ; b » (ex. f ; 0 ; 2)');
-	const [functionName, a, b] = parts;
-	if (!functionNames.has(functionName)) {
-		throw new LineError(`aire : fonction « ${functionName} » inconnue`);
+	const body = value.replace(AREA_HATCH_REGEX, '');
+	const parts = splitTopLevel(body, ';');
+	if (parts.length !== 3 && parts.length !== 4) {
+		throw new LineError(
+			'aire attend « fonction ; a ; b » (ex. f ; 0 ; 2) ou « fonction ; fonction ; a ; b »'
+		);
+	}
+	const names = parts.slice(0, -2);
+	const [a, b] = parts.slice(-2);
+	const unknown = names.find((name) => !functionNames.has(name));
+	if (unknown !== undefined) throw new LineError(`aire : fonction « ${unknown} » inconnue`);
+	const [functionName, secondName] = names;
+	if (secondName === functionName) {
+		throw new LineError(
+			`aire : deux courbes différentes attendues (« ${functionName} » deux fois)`
+		);
 	}
 	const from = evaluateConstant(a);
 	const to = evaluateConstant(b);
 	if (!(from < to)) throw new LineError(`aire : la borne a (${a}) doit être inférieure à b (${b})`);
-	return { functionName, from, to, line };
+	return {
+		functionName,
+		...(secondName === undefined ? {} : { secondName }),
+		...(body === value ? {} : { hatched: true }),
+		from,
+		to,
+		line
+	};
 }
 
 /**

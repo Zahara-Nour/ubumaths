@@ -1,0 +1,19 @@
+{
+	"title": "Les paniers à trois points de Victor",
+	"category": "application",
+	"format": "classic",
+	"themes": ["loi-binomiale", "variables-aleatoires", "concentration"],
+	"points": [
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-619",
+		"TSPE-620",
+		"TSPE-526",
+		"TSPE-527",
+		"TSPE-531",
+		"TSPE-533"
+	],
+	"tags": [],
+	"official": null,
+	"notes": []
+}

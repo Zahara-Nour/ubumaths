@@ -1,0 +1,23 @@
+{
+	"title": "Une fonction avec logarithme et sa suite récurrente",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["logarithme", "derivation", "continuite-tvi", "suites", "recurrence", "limites-suites"],
+	"points": [
+		"TSPE-581",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432"
+	],
+	"tags": ["python"],
+	"official": "25-MATJ1G11",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"B.1 : « ⩽ 6,5 » comme dans le PDF officiel (la source de travail écrit « < 6,5 »).",
+		"Tableau de h : nombres écrits avec un point (6.5) dans le bloc variation ; la virgule s'affiche avec le correctif 2539eecc86 de main, absent de cette branche au moment de la rédaction."
+	]
+}

@@ -2,20 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, après #4501 (dernière PR mergée)._
+_Mis à jour le 2026-12-23, PR 8 (import 2025) mergée ; import à lancer._
 
-- **État** : les 486 exercices existants sont classés, et **le lot 7d est en prod** (migration `20261223111003`, contenu
-  comparé aux fichiers) : 41 corrections, 26 titres, 29 catégories, 10 tags `python`. Seul `maxh722u` (« debug ») reste
-  sans correction.
-- **Prochaine action** : l'import des annales (PR 8), 2025 d'abord (76 exercices), sans correction, en brouillon : relire
-  les décisions B, D, E, F ci-dessous et le découpage, puis ouvrir un worktree neuf.
-- **Énoncés corrigés** : les 9 défauts relevés sont corrigés en prod (#4501, migration `20261223171824`).
-- **En attente de David**, non bloquant : les hésitations de classement des lots 7c et 7d ; `deploy:prod`, à sa demande.
-- **Pièges** : le contenu d'un exercice vit dans `exercise_versions.variations` (`statement_md`, `solution_md`, et
-  `translations.en`). `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la
-  plateforme d'origine. Corps de commit : lignes ≤ 100 caractères. `db:migrate` refusé (« inserted before ») :
-  `pnpm db:migrate --dry-run --include-all`, puis sans `--dry-run` si la liste ne contient que du mergé.
-- **Worktree** : aucun (retiré après #4501).
+- **État** : 486 exercices classés, lot 7d en prod. **PR 8 : les 73 annales de 2025 sont rédigées, relues et prêtes à importer**
+  (`data/annales-bac/2025/`, commande `pnpm annales`). Pas encore en prod.
+- **En attente de David**, dans cet ordre : (1) demander `deploy:prod` (l'annale AN J2 ex. 4 utilise les hachures du bloc
+  `courbe`, en erreur sans ce déploiement) ; (2) dans le dépôt principal à jour, `! pnpm annales 2025 --publier`
+  (73 exercices privés, 17 sujets d'examen créés ; relançable).
+- **Prochaine action** : après l'import, vérifier en prod (73 annales, points, thèmes, niveau), puis rédiger 2021–2024 et 2026
+  sur le même modèle (guide : `data/annales-bac/README.md`).
+- **Avec correction** : l'ADR 0058 (point 10) amende la décision E. « Sans correction », écrit ici avant, était une erreur.
+- **Non bloquant** : hésitations de classement des lots 7c et 7d ; `deploy:prod`, à la demande de David.
+- **Pièges** : contenu dans `exercise_versions.variations`. `extern/` : `/Users/david/Coding/js/ubumaths/extern/banque-bac/`.
+  Ne jamais nommer la plateforme d'origine. Corps de commit ≤ 100 caractères. `data/` est ignoré : `git add -f`.
+- **Worktree** : aucun (retiré au merge de la PR 8).
 
 ## But
 
@@ -968,3 +968,44 @@ où elle reste cachée, par la page **et** par l'API (policies vérifiées en pr
 - **Décidé** : cacher la correction aux élèves pour les exercices donnés **par une fiche** ; la base ne la donne plus, le
   serveur l'envoie une fois libérée. Exercice public ou donné seul : inchangé (sa page montre déjà la solution).
 - **Exception connue** : 11 exercices publics sont aussi dans des fiches, leur correction reste lisible par tous.
+
+## PR 8 — import des annales 2025
+
+- **Sources** : `data/annales-bac/2025/<année>-<mois>-<centre>-j<jour>-ex<n>.md` (énoncé) et `.sol.md` (correction).
+- **Énoncé vérifié contre le sujet officiel** : Eduscol publie les PDF, à chercher par leur code (`25-MATJ1AN1` = Amérique du
+  Nord J1 ; `G11` = Centres étrangers, `JA1` = Asie, `NC1` = Calédonie, `AS1` = Amérique du Sud, `ME1` = Métropole juin,
+  `ME3` = septembre). Les PDF des sites de révision sont la transcription APMEP : ils ne prouvent rien.
+- **Aperçu** : page temporaire `/apercu-annales/<fichier>` (non commitée, à supprimer avant la PR ; `?fin=<texte>` montre la
+  correction à partir de ce texte, car `pnpm voir` ne dessine pas les formules du bas d'une page longue).
+- **Largeur iPhone** : couper une chaîne de trois fractions ; dans un `array`, deux lignes de fractions se touchent (`\\[8pt]`
+  sans effet), préférer deux formules séparées.
+- **Écart voulu au texte officiel** : ex. 1, B.2, « égale aux nombres de connexions » → « égale au nombre ».
+
+| Annale          | Titre                            | Catégorie   | Thèmes                                                                               | Points                                      | Tag      |
+| --------------- | -------------------------------- | ----------- | ------------------------------------------------------------------------------------ | ------------------------------------------- | -------- |
+| AN mai J1 ex. 1 | Connexions stables à un réseau   | Application | Probabilités conditionnelles, Loi binomiale, Concentration et loi des grands nombres | TSPE-506, 616, 617, 618, 619, 509, 526, 530 |          |
+| AN mai J1 ex. 2 | Une suite et sa suite auxiliaire | Application | Suites, Récurrence, Limites de suites                                                | TSPE-386, 392, 577, 578, 1SPE-377           | `python` |
+
+Aucun point de Tle complémentaires : ni Bienaymé-Tchebychev ni la récurrence n'y sont au programme.
+
+**Relus et acceptés (2026-12-23)** : les 19 sujets, 73 annales.
+
+**Classement** : il vit désormais dans le `.json` de chaque annale (le tableau ci-dessus n'est plus tenu).
+
+**Sujets sans PDF officiel** (énoncé recoupé avec nos sources seulement, `"official": null`) : Amérique du Nord J2 et J2 secours,
+Asie J2 et septembre, Polynésie J1, J2 et septembre, Amérique du Sud J2. L'index d'Eduscol refuse les accès automatiques :
+David peut les y télécharger à la main ; non bloquant.
+
+**Outil complété au passage** : bloc `courbe`, aire entre deux courbes et hachures (`aire: f ; g ; a ; b hachures`), nom de
+courbe à l'écart des axes, des autres courbes et de son propre trait.
+
+**Inscrits au registre** : V362 (`\widehat{ABC}` au chapeau décalé), L248 (`check:ubumark` muet sur un `probtree` invalide).
+
+**Écarts à connaître** : Centres étrangers J2 ex. 2 suit notre source (le seul PDF trouvé est la version adaptée en gros
+caractères) ; Amérique du Nord J2 secours ex. 2, « orthonormé » ajouté ; Métropole septembre J2 ex. 2, affirmation 5 : hypothèse
+impossible du sujet, signalée à l'élève ; Amérique du Sud J2 ex. 1, « Décrire l'évènement S » gardé tel quel. Le détail est dans
+les `notes` des `.json`.
+
+**Import** (`scripts/annales/`) : essayé sur la base locale (73 créées, relance = 0), simulé sur la prod (73 à créer). PDF :
+19 fiches et 19 corrigés compilés par le compilateur de la prod. Revue `code-reviewer` : aucun bloquant ; une annale laissée
+sans classement par une coupure est maintenant signalée à la relance.
