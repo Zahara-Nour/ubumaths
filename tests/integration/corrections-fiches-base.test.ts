@@ -13,6 +13,7 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js';
 
+import { GET as listStudentWorksheets } from '../../src/routes/api/student/worksheets/+server';
 import { GET as getStudentWorksheet } from '../../src/routes/api/student/worksheets/[assignmentId]/+server';
 import { load as loadPublicExercise } from '../../src/routes/(public)/exercice/[slug]/+page.server';
 import {
@@ -139,6 +140,26 @@ async function studentPage(): Promise<string> {
 	} as never);
 	expect(response.status).toBe(200);
 	return JSON.stringify(await response.json());
+}
+
+/** Le badge « Corrections disponibles », sur la carte de la liste et sur la page de la fiche */
+async function badges(): Promise<{ card: boolean | undefined; page: boolean }> {
+	const response = await listStudentWorksheets({
+		locals: {
+			supabase: student,
+			safeGetSession: vi.fn().mockResolvedValue({ user: { id: studentId } as User }),
+			user: { id: studentId } as User,
+			requestId: crypto.randomUUID()
+		},
+		url: new URL('http://localhost/api/student/worksheets')
+	} as never);
+	const list = (await response.json()) as {
+		worksheets: { assignment_id: string; show_corrections: boolean }[];
+	};
+	return {
+		card: list.worksheets.find((w) => w.assignment_id === assignmentId)?.show_corrections,
+		page: (JSON.parse(await studentPage()) as { show_corrections: boolean }).show_corrections
+	};
 }
 
 async function setAssignment(
@@ -384,6 +405,73 @@ it('B5 : l’ancien membre relit sa fiche, aux mêmes règles', async () => {
 	} finally {
 		await setStatus('active');
 	}
+});
+
+describe('badge « Corrections disponibles » : la carte et la page disent la même chose (L239)', () => {
+	const day = 86_400_000;
+	const at = (offset: number) => new Date(Date.now() + offset * day).toISOString();
+	let lineIds: string[];
+
+	/** Masque ou montre la correction de ces lignes, pour cette distribution */
+	async function setLines(ids: string[], show: boolean): Promise<void> {
+		const { data, error } = await service
+			.from('worksheet_assignment_exercise_settings')
+			.upsert(
+				ids.map((id) => ({
+					assignment_id: assignmentId,
+					worksheet_exercise_id: id,
+					show_correction: show
+				})),
+				{ onConflict: 'assignment_id,worksheet_exercise_id' }
+			)
+			.select('id');
+		expect(error).toBeNull();
+		expect(data).toHaveLength(ids.length);
+	}
+
+	beforeAll(async () => {
+		const { data } = await service
+			.from('worksheet_exercises')
+			.select('id')
+			.eq('worksheet_id', worksheetId);
+		lineIds = (data ?? []).map((line) => line.id);
+		expect(lineIds).toHaveLength(3);
+	});
+
+	afterAll(async () => {
+		await service
+			.from('worksheet_assignment_exercise_settings')
+			.delete()
+			.eq('assignment_id', assignmentId);
+		await setAssignment({
+			show_corrections: false,
+			correction_release_mode: 'immediate',
+			correction_release_at: null
+		});
+	});
+
+	it.each([
+		['manuel, pas publiées', 'manual', null, false],
+		['manuel, publiées', 'manual', -1, true],
+		['programmées, avant la date', 'scheduled', 1, false],
+		['programmées, après la date', 'scheduled', -1, true],
+		['immédiat', 'immediate', null, true]
+	] as const)('%s', async (_name, mode, offset, expected) => {
+		await setAssignment({
+			show_corrections: true,
+			correction_release_mode: mode,
+			correction_release_at: offset === null ? null : at(offset)
+		});
+		expect(await badges()).toEqual({ card: expected, page: expected });
+	});
+
+	it('publiées, en partie masquées : badge ; toutes masquées : plus de badge', async () => {
+		await setAssignment({ show_corrections: true, correction_release_mode: 'immediate' });
+		await setLines(lineIds.slice(1), false);
+		expect(await badges()).toEqual({ card: true, page: true });
+		await setLines(lineIds, false);
+		expect(await badges()).toEqual({ card: false, page: false });
+	});
 });
 
 describe('B4 : public ou donné seul, même s’il est aussi dans une fiche', () => {
