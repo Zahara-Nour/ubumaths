@@ -4,7 +4,7 @@
 
 - **État** : PR 1 (#4449, T55) en prod le 2026-12-22 (v0.170.0). PR 2 (#4454, T54, migration `20261222151115`) ouverte, CI verte, pas mergée.
 - **Prochaine action** : relire en prod, par le MCP Supabase, les droits de `parental_consents`, les policies DELETE/ALL de `profiles` et `cron.job` ; puis merger la PR 2, `db:migrate`, barrer T54 et T55 et clore le lot.
-- **En attente de David** : jeton du MCP Supabase à renouveler (« Unauthorized » le 2026-12-22, encore après le `deploy:prod`), puis session à relancer.
+- **En attente de David** : rien. Le jeton du MCP Supabase est valide ; « Unauthorized » venait de la session, lancée par `zsh -lc` qui ne lit pas `~/.zshrc` (variable `SUPABASE_ACCESS_TOKEN` absente). Même erreur → relancer la session par `zsh -ilc`.
 - **Pièges** : ne pas merger la PR 2 avant cette relecture : une fois sur `main`, sa migration part au prochain `db:migrate` de n'importe quelle session.
 - **Worktree** : `../ubumaths-wt-ecarts-consentement-gardes`, branche `fix/ecarts-consentement-gardes-2`.
 
