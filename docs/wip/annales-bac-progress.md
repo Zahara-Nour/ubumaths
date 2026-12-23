@@ -4,16 +4,18 @@
 
 _Mis à jour le 2026-12-23, après #4485 (dernière PR mergée)._
 
-- **État** : lots 7a (#4473, #4480, #4482) et 7b (#4485, 93 exercices de 2nde et 3e) **en base de prod**. Rien d'ouvert.
-- **Prochaine action** : lot 7c, 1re spé (295, en deux fois), worktree neuf : reprendre la migration
-  `20261223091032_exercices_classement_seconde.sql` et son test, autres valeurs ; suivre les réponses sur 7a.
+- **État** : lots 7a (#4473, #4480, #4482) et 7b (#4485) en base de prod ; lot 7c, première moitié (161 exercices de
+  1re spé : calcul, second degré, dérivation, exponentielle, fonctions, suites, automatismes) : PR ouverte.
+- **Prochaine action** : lot 7c, seconde moitié (134 : géométrie, géométrie repérée, trigonométrie, optimisation,
+  probabilités, variables aléatoires ; dont l'annale `probabilites-zemf53fp`), worktree neuf : reprendre la migration
+  `20261223095425_exercices_classement_premiere_1.sql` et son test, autres valeurs ; suivre les réponses sur 7a et 7c.
   Ensuite **lot 7d** (titres, corrections, tous les champs), puis l'import (PR 8).
 - **En attente de David** : `deploy:prod`, à sa demande explicite.
 - **Pièges** : le contenu d'un exercice vit dans `exercise_versions.variations` (`statement_md`, `solution_md`, et
   `translations.en`). `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la
   plateforme d'origine. Corps de commit : lignes ≤ 100 caractères. `db:migrate` refusé (« inserted before ») :
   `pnpm db:migrate --dry-run --include-all`, puis sans `--dry-run` si la liste ne contient que du mergé.
-- **Worktree** : aucun (7c : `ubumaths-wt-annales-bac-1re`, à créer).
+- **Worktree** : `ubumaths-wt-annales-bac-1re` jusqu'au merge ; ensuite aucun (à créer : `ubumaths-wt-annales-bac-1re-2`).
 
 ## But
 
@@ -855,6 +857,33 @@ Tout est gardé, sauf :
   de 1re spé (`1SPE-432`), non posé.
 - `algebre-dd9rkjap` : énoncé tout en image (tableau d'intervalles), donc illisible pour un lecteur d'écran.
 - 24 exercices d’algèbre n’ont **pas de titre** ; 31 (algèbre, calcul) ont pour **correction un seul caractère** (« * ») : lot 7d.
+
+### Réalisé (2026-12-23) : lot 7c, première moitié (161 exercices de 1re spé)
+
+- Migration `20261223095425_exercices_classement_premiere_1.sql` (données seules), même méthode : points, thèmes, nœuds
+  manquants, format « Vrai ou faux » de cinq exercices et « QCM » de quatre, deux annales reliées à leur sujet. Test
+  `exercices-classement-premiere-1.test.ts` (8 rouges sur 10 sans elle), rollback compris.
+- Niveaux obtenus : **120 en 1re spé seule · 22 en 1re spé et 1re technologique · 10 dans les trois 1re · 9 en 2nde** ;
+  aucun sans niveau.
+
+**À dire à David (hésitations et constats)**
+
+- **Neuf exercices cochés 1re descendent en 2nde**, rien n'y étant nouveau en 1re : `calcul-9kjdde53` (Développements),
+  `calcul-sd8mcbdc` (Factorisations), `calcul-f4hwecak` (Equations x² = a), `calcul-bft274su` (Simplification de
+  puissances) et cinq séries d'automatismes : Évolutions 1 et 2, Probabilités 1, Statistiques 1 et 2. Le filtre « 1re spé »
+  les montre toujours, après ceux de 1re.
+- `derivation-w83qfyya` (dériver g(ax + b)) : ce n'est plus un point de 1re spé, mais de Terminale (`TCOMP-341`,
+  `TSPE-408`). Gardé en 1re, l'énoncé rappelant la formule.
+- Équations et inéquations avec exponentielle (4 exercices) : aucun point ne les nomme en 1re ; classées par le sens de
+  variation et les propriétés algébriques.
+- Suites arithmético-géométriques avec suite auxiliaire donnée (5 exercices, dont le sujet zéro) : 1re spé.
+- **Sujet zéro de l'épreuve anticipée** : le mois est obligatoire et la source ne le dit pas ; **juin 2025** est supposé.
+- `suites-b7c3hfjz` est le **même exercice** que le sujet zéro `suites-stjrxpea` : non relié (numéro unique par sujet).
+  `fonctions-s3xf9u6c` est le début de `mqn7cs87` (fonctions hyperboliques).
+- `calcul-2hk6cbfu`, question 2 : **énoncé faux**, la somme commence à k = 0 alors qu'on divise par k (il faut k = 1).
+  Non corrigé.
+- Import à venir : un même centre et un même mois ont trois sujets d'épreuve anticipée (spécialité, hors spécialité,
+  technologique) que `exam_papers` ne distingue pas.
 
 ### Lot 7d : compléter les champs des exercices existants (décidé par David, 2026-12-23)
 
