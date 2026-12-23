@@ -6,9 +6,9 @@ _Mis à jour le 2026-12-23, PR 8 (import 2025) commencée._
 
 - **État** : 486 exercices classés, lot 7d en prod. **PR 8 ouverte sur sa branche** : les deux premières annales (Amérique
   du Nord mai J1, ex. 1 et 2) sont rédigées, énoncé et correction, dans `data/annales-bac/2025/`. Rien en base.
-- **En attente de David** : son avis sur ces deux annales (rédaction de la correction, présentation). Ensuite, plus de relecture.
-- **Prochaine action** : après son avis, rédiger les 71 autres (73 à importer : Asie juin J1 ex. 3 et 4 et Métropole juin J1
-  ex. 2 sont déjà en base), puis l'import. Détail : § « PR 8 ».
+- **En attente de David** : rien. Les deux annales sont validées comme modèle (2026-12-23) : plus de relecture une par une.
+- **Prochaine action** : rédiger les 71 autres (73 à importer : Asie juin J1 ex. 3 et 4 et Métropole juin J1 ex. 2 sont
+  déjà en base), sujet par sujet, puis l'import. Fait = fichiers présents dans `data/annales-bac/2025/`. § « PR 8 ».
 - **Avec correction** : l'ADR 0058 (point 10) amende la décision E. « Sans correction », écrit ici avant, était une erreur.
 - **Non bloquant** : hésitations de classement des lots 7c et 7d ; `deploy:prod`, à la demande de David.
 - **Pièges** : contenu dans `exercise_versions.variations`. `extern/` : `/Users/david/Coding/js/ubumaths/extern/banque-bac/`.
