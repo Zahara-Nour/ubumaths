@@ -28,6 +28,8 @@ Le jour même, on apprend ; c'est un autre jour qu'on montre qu'on sait.
 - **Acquis** (série d'un chapitre et point du programme) : pour chaque modèle, la **dernière réponse du
   jour** (heure de Paris) ; il faut des réussites sur **deux jours différents**. Les autres conditions
   d'un point restent (deux modèles différents, ou cinq réussites, sans échecs récents).
+- **Point « à remédier »** : au moins deux échecs parmi les dernières réponses (3 ou 5 selon le point),
+  **chacune comptée**, sauf un échec **rattrapé le même jour** sur le même modèle.
 - **Révisions** : **chaque réponse compte**, partout, auto-évaluation comprise.
 - Les points déjà acquis en un seul jour sont **recalculés**.
 
@@ -36,6 +38,8 @@ Le jour même, on apprend ; c'est un autre jour qu'on montre qu'on sait.
 - **Seul le premier essai compte** : refusé par David.
 - **Le meilleur du jour pour les révisions** : une question oubliée, refaite juste après avoir lu la
   correction, ne reviendrait que cinq mois plus tard.
+- **« À remédier » sur les seuls résultats de jour** : trois échecs le même soir n'en feraient plus qu'un ;
+  en prod, 89 points signalés tomberaient à 16, et l'élève bloqué ne se verrait plus.
 - **Garder acquis les points d'avant** : il faudrait une exception dans un calcul refait à chaque réponse.
 
 ## Conséquences

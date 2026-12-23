@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, PR 1 codée, une question ouverte._
+_Mis à jour le 2026-12-23, règle « à remédier » tranchée._
 
-- **État** : phase 0 validée par David ; PR 1 codée sur la branche, tests verts (1 358 d'intégration ciblés,
-  2 496 unitaires ciblés, types à 0 erreur) ; ni revue ni PR.
-- **Prochaine action** : appliquer la réponse sur « à remédier » (migration et tests), puis revues
-  `code-reviewer` et `security-auditor`, PR, CI.
-- **En attente de David** : quand un point est-il « à remédier » ? (§ PR 1)
+- **État** : phase 0 validée ; PR 1 codée sur la branche, règle « à remédier » comprise ; revues à passer.
+- **Prochaine action** : revues `code-reviewer` et `security-auditor`, PR, CI.
+- **En attente de David** : rien.
 - **Pièges** : migration `20261223105745` à pousser **avec** la mise en prod du code (l'ancien code endormirait
   des Mathoux : `isPointLost`) ; `student_point_state` se recalcule à chaque trace (trigger).
 - **Worktree** : `ubumaths-wt-regles-reponses`, branche `feat/regles-reponses`.
@@ -61,5 +59,5 @@ Simulé sur la prod (lecture seule, 195 états) avec la migration telle qu'écri
 - acquis : 16 avant, **2** après, aucun nouveau (3 ont deux jours de réussite, l'un a un échec récent) ;
 - « à remédier » : 89 avant, **16** après. Plusieurs échecs du même soir sur un modèle ne font plus qu'un
   résultat, et 165 points n'ont été vus qu'un seul jour. Effet non annoncé en phase 0.
-- **Variante proposée** : « à remédier » continue de compter chaque échec récent, sauf ceux rattrapés le même
-  jour (dernière réponse du jour juste) → 78 points.
+- **Tranché par David (2026-12-23)** : « à remédier » compte chaque échec récent, sauf ceux rattrapés le même
+  jour (dernière réponse du jour juste, même modèle) → 78 points.

@@ -356,8 +356,10 @@ Deux référentiels, deux usages (la famille A, ex-`skills`, n'existe plus :
   derniers résultats ; `diversite` = ≥ 2 modèles distincts réussis et aucun échec sur les 3 derniers.
   Un **résultat** = la dernière réponse du jour (Paris) à un modèle, et il faut dans les deux cas des
   réussites sur **deux jours** (`success_days`, migration `20261223105745`,
-  [ADR 0060](../adr/0060-reponses-comptees-partout-acquis-sur-deux-jours.md)) : un modèle refait dix fois le même soir compte une fois. Les cartes de cours
-  ne comptent pas.
+  [ADR 0060](../adr/0060-reponses-comptees-partout-acquis-sur-deux-jours.md)) : un modèle refait dix fois le même soir compte une fois.
+  **À remédier** (`needs_remediation`) se lit autrement : point non acquis et au moins 2 échecs parmi les 3
+  ou 5 dernières **réponses**, chacune comptée, sauf un échec rattrapé le même jour (dernière réponse du jour
+  juste, même modèle). Les cartes de cours ne comptent pas.
 - **`curriculum_point_automatismes`** : un point « automatisme » l'est **pour un niveau** (liste
   publiée par un programme), pas dans l'absolu.
 - **`skill_attempts` est la source unique des faits**, immuable (aucune policy UPDATE hors admin ;

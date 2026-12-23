@@ -4,9 +4,12 @@
 -- Suivi d'un point du programme (`student_point_state`) :
 --   * pour chaque modèle, seule la DERNIÈRE réponse de chaque jour (heure de Paris) est
 --     retenue, comme dans la maîtrise des séries (`src/lib/server/series-mastery.ts`) ;
---   * les seuils du régime (2 modèles différents, ou 5 réussites ; échecs récents) se lisent
+--   * les seuils de l'acquis (2 modèles différents, ou 5 réussites ; échecs récents) se lisent
 --     sur ces résultats de jour ;
---   * en plus, il faut des réussites sur 2 jours différents (colonne `success_days`).
+--   * en plus, il faut des réussites sur 2 jours différents (colonne `success_days`) ;
+--   * « à remédier » se lit, lui, sur CHAQUE réponse récente (3 ou 5 dernières) : 2 échecs au
+--     moins, sans compter un échec rattrapé le même jour (dernière réponse du jour juste, même
+--     modèle). Trois échecs le même soir restent donc un signal.
 -- `last_success_at` et `last_attempt_at` restent lus sur toutes les réponses : un Mathou né
 -- d'une réussite ne redevient pas une silhouette.
 --
@@ -50,6 +53,7 @@ declare
 	v_last_attempt_at  timestamptz;
 	v_recent_successes integer;
 	v_recent_failures  integer;
+	v_open_failures    integer;
 	v_is_acquired      boolean;
 	v_needs_remed      boolean;
 begin
@@ -89,6 +93,13 @@ begin
 		  from day_results
 		 order by created_at desc, id desc
 		 limit v_window
+	),
+	recent_answers as (
+		-- Les dernières réponses, toutes comptées (« à remédier »)
+		select template_id, school_day, success
+		  from answers
+		 order by created_at desc, id desc
+		 limit v_window
 	)
 	select (select count(*) from day_results where success),
 	       (select count(distinct template_id) from day_results where success),
@@ -96,9 +107,15 @@ begin
 	       (select max(created_at) from answers where success),
 	       (select max(created_at) from answers),
 	       (select count(*) from recent where success),
-	       (select count(*) from recent where not success)
+	       (select count(*) from recent where not success),
+	       -- Échecs récents non rattrapés le même jour, sur le même modèle
+	       (select count(*)
+	          from recent_answers ra
+	          join day_results dr using (template_id, school_day)
+	         where not ra.success and not dr.success)
 	  into v_total_successes, v_distinct_tpl, v_success_days, v_last_success_at,
-	       v_last_attempt_at, v_recent_successes, v_recent_failures;
+	       v_last_attempt_at, v_recent_successes, v_recent_failures,
+	       v_open_failures;
 
 	-- Aucune réponse : pas d'état
 	if v_last_attempt_at is null then
@@ -115,7 +132,7 @@ begin
 	end if;
 	v_is_acquired := v_is_acquired and v_success_days >= 2;
 
-	v_needs_remed := (not v_is_acquired) and v_recent_failures >= 2;
+	v_needs_remed := (not v_is_acquired) and v_open_failures >= 2;
 
 	insert into public.student_point_state (
 		student_id, point_id, is_acquired, total_successes, distinct_template_successes,

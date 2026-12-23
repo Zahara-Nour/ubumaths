@@ -138,13 +138,49 @@ describe('régime diversité (2 modèles)', () => {
 		expect(await stateOf()).toMatchObject({ is_acquired: true, success_days: 2 });
 	});
 
-	it('deux modèles ratés : à remédier ; un seul modèle raté trois fois le même jour : non', async () => {
+	it('un modèle raté trois fois le même soir : à remédier', async () => {
+		const a = await createFakeTemplate(service, studentId);
+		await answer(a, false, MONDAY, '15:00');
+		expect((await stateOf()).needs_remediation).toBe(false);
+		await answer(a, false, MONDAY, '15:10');
+		await answer(a, false, MONDAY, '15:20');
+		expect((await stateOf()).needs_remediation).toBe(true);
+	});
+
+	it('deux échecs rattrapés le même jour : pas à remédier', async () => {
+		const a = await createFakeTemplate(service, studentId);
+		await answer(a, false, MONDAY, '15:00');
+		await answer(a, false, MONDAY, '15:10');
+		expect((await stateOf()).needs_remediation).toBe(true);
+		await answer(a, true, MONDAY, '15:20');
+		expect((await stateOf()).needs_remediation).toBe(false);
+	});
+
+	it('deux échecs suivis d’une réussite un AUTRE jour : toujours à remédier', async () => {
+		const a = await createFakeTemplate(service, studentId);
+		await answer(a, false, MONDAY, '15:00');
+		await answer(a, false, MONDAY, '15:10');
+		await answer(a, true, TUESDAY);
+		expect((await stateOf()).needs_remediation).toBe(true);
+	});
+
+	it('deux échecs suivis d’une réussite sur un AUTRE modèle : toujours à remédier', async () => {
 		const [a, b] = [
 			await createFakeTemplate(service, studentId),
 			await createFakeTemplate(service, studentId)
 		];
-		for (const time of ['15:00', '15:10', '15:20']) await answer(a, false, MONDAY, time);
-		expect((await stateOf()).needs_remediation).toBe(false);
+		await answer(a, false, MONDAY, '15:00');
+		await answer(a, false, MONDAY, '15:10');
+		await answer(b, true, MONDAY, '15:20');
+		expect((await stateOf()).needs_remediation).toBe(true);
+	});
+
+	it('deux modèles ratés, deux jours différents : à remédier', async () => {
+		const [a, b] = [
+			await createFakeTemplate(service, studentId),
+			await createFakeTemplate(service, studentId)
+		];
+		await answer(a, false, MONDAY);
 		await answer(b, false, TUESDAY);
 		expect((await stateOf()).needs_remediation).toBe(true);
 	});
