@@ -596,7 +596,7 @@ code, Q64).
 - `motif` — Nœud (`type`) : `motif` · Parseur (`src/lib/ubumark/parser/`) : `motif-parser.ts` · Rendu écran : `Motif.svelte` (dessin `MotifDessin.svelte` ; corrigé : le même, `BuildAnswer`) · Générateur PDF : `motif-typst.ts`
 - `python-a-ecrire` — Nœud (`type`) : `python-a-ecrire` · Parseur (`src/lib/ubumark/parser/`) : `python-a-ecrire-parser.ts` · Rendu écran : `PythonAEcrire.svelte` (case `PythonCaseInput.svelte` ; corrigé `PythonCorrige.svelte`) · Générateur PDF : `python-a-ecrire-typst.ts`
 - `engrenages` — Nœud (`type`) : `engrenages` · Parseur (`src/lib/ubumark/parser/`) : `engrenages-parser.ts` · Rendu écran : `Engrenages.svelte` (dessin `utils/engrenages-moteur.ts`) · Générateur PDF : `engrenages-typst.ts`
-- `tri` — Nœud (`type`) : `tri` · Parseur (`src/lib/ubumark/parser/`) : `tri-parser.ts` · Rendu écran : `Tri.svelte` (déroulé `utils/tri-moteur.ts`) · Générateur PDF : `tri-typst.ts`
+- `tri` — Nœud (`type`) : `tri` · Parseur (`src/lib/ubumark/parser/`) : `tri-parser.ts` · Rendu écran : `Tri.svelte` (barres et boutons `TriBarres.svelte`, déroulé `utils/tri-moteur.ts`) · Générateur PDF : `tri-typst.ts`
 - `operation` — Nœud (`type`) : `operation` · Parseur (`src/lib/ubumark/parser/`) : `operation-parser.ts` · Rendu écran : `Operation.svelte` · Générateur PDF : `operation-typst.ts`
 - `collection` — Nœud (`type`) : `collection` · Parseur (`src/lib/ubumark/parser/`) : `collection-parser.ts` · Rendu écran : `Collection.svelte` · Générateur PDF : `collection-typst.ts`
 - `monnaie` — Nœud (`type`) : `monnaie` · Parseur (`src/lib/ubumark/parser/`) : `monnaie-parser.ts` · Rendu écran : `Monnaie.svelte` · Générateur PDF : `monnaie-typst.ts`
@@ -2678,7 +2678,7 @@ Déroulé (`utils/tri-moteur.ts`, `sortSteps`) : la liste de tous les pas (paire
 ordre obtenu, barres rangées). Chaque passage s'arrête avant les barres déjà rangées ; un passage
 sans échange termine le tri. Deux valeurs égales ne s'échangent pas.
 
-Écran (`Tri.svelte`) : **animé partout, énoncé compris** (décision de David, 2026-12-23), à la
+Écran (`Tri.svelte`, qui recrée `TriBarres.svelte` quand les nombres changent) : **animé partout, énoncé compris** (décision de David, 2026-12-23), à la
 différence des engrenages : un article du Shtam n'est pas une correction. Conséquence écrite dans la
 fiche du catalogue : une question sur le nombre d'échanges garde le bloc pour la correction. Rien
 ne démarre tout seul ; Lecture / Pause (le pas commencé se termine), Pas suivant, Recommencer. Un

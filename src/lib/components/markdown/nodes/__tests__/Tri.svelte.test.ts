@@ -39,6 +39,9 @@ const drawn = (container: HTMLElement) =>
 		.map((b) => b.value)
 		.join(' ');
 
+/** La phrase affichée sous les barres (sa copie pour lecteurs d'écran est à part) */
+const phrase = (container: HTMLElement) => container.querySelector<HTMLElement>('.tri-phrase');
+
 const button = (name: string) => page.getByRole('button', { name, exact: true });
 
 describe('bloc ```tri à l’écran', () => {
@@ -49,7 +52,7 @@ describe('bloc ```tri à l’écran', () => {
 		await expect.element(page.getByText('Comparaisons : 0')).toBeVisible();
 		await expect.element(page.getByText('Échanges : 0')).toBeVisible();
 		await expect.element(page.getByText('Trois Palotins')).toBeVisible();
-		await expect.element(button('Recommencer')).toBeDisabled();
+		await expect.element(button('Recommencer')).toHaveAttribute('aria-disabled', 'true');
 		const heights = [...container.querySelectorAll('.tri-barre rect')].map(
 			(r) => r.getBoundingClientRect().height
 		);
@@ -62,7 +65,7 @@ describe('bloc ```tri à l’écran', () => {
 		const container = await show('valeurs: 40 ; 10 ; 20');
 		await button('Pas suivant').click();
 		await expect.poll(() => container.querySelectorAll('.tri-comparee').length).toBe(2);
-		await expect.element(page.getByText('40 et 10 : échange')).toBeVisible();
+		await expect.element(phrase(container)).toHaveTextContent('40 et 10 : échange');
 		await expect.poll(() => drawn(container)).toBe('10 40 20');
 		await new Promise((r) => setTimeout(r, 1500));
 		expect(drawn(container)).toBe('10 40 20');
@@ -84,12 +87,12 @@ describe('bloc ```tri à l’écran', () => {
 		await button('Lecture').click();
 		await expect.element(button('Pause')).toBeVisible();
 		await expect
-			.element(page.getByText('Rangé : 3 comparaisons et 2 échanges.'), { timeout: 8000 })
-			.toBeVisible();
+			.element(phrase(container), { timeout: 8000 })
+			.toHaveTextContent('Rangé : 3 comparaisons et 2 échanges.');
 		await expect.poll(() => drawn(container)).toBe('10 20 40');
 		expect(container.querySelectorAll('.tri-rangee')).toHaveLength(3);
-		await expect.element(button('Lecture')).toBeDisabled();
-		await expect.element(button('Pas suivant')).toBeDisabled();
+		await expect.element(button('Lecture')).toHaveAttribute('aria-disabled', 'true');
+		await expect.element(button('Pas suivant')).toHaveAttribute('aria-disabled', 'true');
 		await button('Recommencer').click();
 		await expect.poll(() => drawn(container)).toBe('40 10 20');
 		await expect.element(page.getByText('Comparaisons : 0')).toBeVisible();
@@ -105,7 +108,57 @@ describe('bloc ```tri à l’écran', () => {
 		const frozen = drawn(container);
 		await new Promise((r) => setTimeout(r, 1500));
 		expect(drawn(container)).toBe(frozen);
-		await expect.element(button('Lecture')).toBeEnabled();
+		await expect.element(button('Lecture')).toHaveAttribute('aria-disabled', 'false');
+	});
+
+	it('bloc modifié après la fin du tri : repart du départ, sans planter', async () => {
+		const container = mainElement();
+		const content = (values: string) => `\`\`\`tri\nvaleurs: ${values}\n\`\`\``;
+		const view = await render(MarkdownRenderer, {
+			target: container,
+			props: { content: content('3 ; 2 ; 1') }
+		});
+		for (let i = 0; i < 3; i++) await button('Pas suivant').click();
+		await expect.element(phrase(container)).toHaveTextContent('Rangé : 3 comparaisons');
+		await view.rerender({ content: content('20 ; 10') });
+		await expect.poll(() => drawn(container)).toBe('20 10');
+		await expect.element(page.getByText('Comparaisons : 0')).toBeVisible();
+	});
+
+	it('texte modifié ailleurs : le tri en cours continue', async () => {
+		const container = mainElement();
+		const content = (text: string) => `${text}\n\n\`\`\`tri\nvaleurs: 40 ; 10 ; 20\n\`\`\``;
+		const view = await render(MarkdownRenderer, {
+			target: container,
+			props: { content: content('Regarde.') }
+		});
+		await button('Pas suivant').click();
+		await expect.poll(() => drawn(container)).toBe('10 40 20');
+		await view.rerender({ content: content('Regarde bien.') });
+		await expect.element(page.getByText('Regarde bien.')).toBeVisible();
+		expect(drawn(container)).toBe('10 40 20');
+		await expect.element(page.getByText('Comparaisons : 1')).toBeVisible();
+	});
+
+	it('au clavier : le bouton pressé garde le focus quand il ne sert plus', async () => {
+		await show('valeurs: 2 ; 1');
+		await button('Pas suivant').click();
+		await expect.element(button('Pas suivant')).toHaveAttribute('aria-disabled', 'true');
+		await expect.element(button('Pas suivant')).toHaveFocus();
+		await button('Recommencer').click();
+		await expect.element(button('Recommencer')).toHaveAttribute('aria-disabled', 'true');
+		await expect.element(button('Recommencer')).toHaveFocus();
+	});
+
+	it('lecteur d’écran : muet pendant la lecture, le bilan est annoncé à la fin', async () => {
+		const container = await show('valeurs: 40 ; 10 ; 20');
+		const live = container.querySelector('[aria-live="polite"]');
+		await button('Lecture').click();
+		await expect.element(page.getByText('Comparaisons : 2')).toBeVisible();
+		expect(live?.textContent?.trim()).toBe('');
+		await expect
+			.poll(() => live?.textContent?.trim(), { timeout: 8000 })
+			.toBe('Rangé : 3 comparaisons et 2 échanges.');
 	});
 
 	it('bloc en erreur : cadre neutre pour l’élève', async () => {
