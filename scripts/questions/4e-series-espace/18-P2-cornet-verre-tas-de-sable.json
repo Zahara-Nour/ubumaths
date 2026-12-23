@@ -1,0 +1,361 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > pyramide et cône",
+		"point": "4-076"
+	},
+	"title": "Problème : cornet, verre et tas de sable",
+	"description": "Cônes en situation : contenance d'un cornet, eau versée dans un cylindre de même rayon, tas de sable dont la hauteur se trouve par Pythagore",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un cornet a la forme d'un cône de ${{d}}~\\unit{cm}$ de **diamètre** et de ${{h}}~\\unit{cm}$ de haut.\n\nRempli à ras bord, il contient environ $?~\\unit{mL}$ (arrondis à l'unité).",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..4"
+				},
+				{
+					"name": "d",
+					"expression": "eval:2*r"
+				},
+				{
+					"name": "h",
+					"expression": "9..14"
+				}
+			],
+			"conditions": ["abs(\\pi*r^2*h/3 - round(\\pi*r^2*h/3)) < 0.4"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(\\pi*r^2*h/3)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(\\pi*r^2*h)}}",
+							"message": "Tu as oublié de diviser par $3$ : c'est le volume du cylindre.",
+							"label": "Tiers oublié"
+						},
+						{
+							"answer": "{{eval:round(4*\\pi*r^2*h/3)}}",
+							"message": "Tu as pris le diamètre pour le rayon : le rayon en est la moitié.",
+							"label": "Diamètre pour rayon"
+						},
+						{
+							"answer": "{{eval:round(\\pi*r*h/3)}}",
+							"message": "Tu n'as pas mis le rayon au **carré**.",
+							"label": "Carré oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Rayon : ${{d}} \\div 2 = {{r}}~\\unit{cm}$.",
+					"Volume : $\\dfrac{\\pi \\times {{r}}^2 \\times {{h}}}{3} \\approx {{eval:round(\\pi*r^2*h/3)}}~\\unit{cm^3}$.",
+					"$1~\\unit{cm^3} = 1~\\unit{mL}$ : le cornet contient environ $\\textcolor{{{color:primary}}}{{{eval:round(\\pi*r^2*h/3)}}}~\\unit{mL}$."
+				]
+			},
+			"hint": "Le diamètre n'est pas le rayon. Et $1~\\unit{cm^3}$, c'est combien de $\\unit{mL}$ ?"
+		},
+		{
+			"statement": "On remplit d'eau un cône de ${{h}}~\\unit{cm}$ de haut, puis on verse toute cette eau dans un verre vide, en forme de cylindre de même rayon.\n\nDans le verre, l'eau monte à $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..8"
+				},
+				{
+					"name": "h",
+					"expression": "eval:3*m"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h/3;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h;d}}",
+							"message": "L'eau ne monte pas aussi haut : le cône contient moins d'eau que le cylindre de même hauteur.",
+							"label": "Hauteur du cône"
+						},
+						{
+							"answer": "{{eval:h/2;d}}",
+							"message": "Le cône n'est pas la moitié du cylindre : il en est le tiers.",
+							"label": "Moitié"
+						},
+						{
+							"answer": "{{eval:3*h;d}}",
+							"message": "Tu as multiplié par $3$ : l'eau du cône ne remplit que le tiers du cylindre de même hauteur.",
+							"label": "Triple"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le cône contient le **tiers** du cylindre de même rayon et de même hauteur.",
+					"Dans le verre, l'eau monte donc au tiers de ${{h}}~\\unit{cm}$ : ${{h}} \\div 3 = \\textcolor{{{color:primary}}}{{{eval:h/3}}}~\\unit{cm}$."
+				]
+			},
+			"hint": "Compare le cône au cylindre de même rayon et de même hauteur."
+		},
+		{
+			"statement": "Un tas de sable a la forme d'un cône de révolution de sommet $S$ ; $O$ est le centre de sa base et $M$ un point du bord. On mesure $OM = {{r}}~\\unit{dm}$ et $SM = {{g}}~\\unit{dm}$.\n\n```solide\nforme: cone {{r}} {{h}}\nsommets: S O\n```\n\nLa hauteur $SO$ mesure $?~\\unit{dm}$.\n\nLe volume exact du tas de sable est $?~\\unit{dm^3}$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..2"
+				},
+				{
+					"name": "r",
+					"expression": "eval:12*k"
+				},
+				{
+					"name": "h",
+					"expression": "eval:9*k"
+				},
+				{
+					"name": "g",
+					"expression": "eval:15*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:g-r;d}}",
+							"message": "Tu as soustrait les longueurs : avec Pythagore, on soustrait leurs **carrés**.",
+							"label": "Différence des longueurs"
+						},
+						{
+							"answer": "{{eval:g*g-r*r;d}}",
+							"message": "C'est le **carré** de la hauteur : il reste à prendre sa racine carrée.",
+							"label": "Racine oubliée"
+						},
+						{
+							"answer": "{{eval:g*g+r*r;d}}",
+							"message": "Tu as ajouté les carrés : la génératrice est l'hypoténuse, on soustrait. Et il reste à prendre la racine carrée.",
+							"label": "Carrés ajoutés"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:r*r*h/3}}\\pi",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r*r*h;d}}\\pi",
+							"message": "Tu as oublié de diviser par $3$ : c'est le volume du cylindre.",
+							"label": "Tiers oublié"
+						},
+						{
+							"answer": "{{eval:r*r*g/3;d}}\\pi",
+							"message": "Tu as utilisé la génératrice : la formule demande la hauteur.",
+							"label": "Génératrice pour hauteur"
+						},
+						{
+							"answer": "{{eval:r*r*h/3;d}}",
+							"message": "On demande la valeur exacte : garde $\\pi$ dans le résultat.",
+							"label": "Sans π"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le triangle $SOM$ est rectangle en $O$, d'hypoténuse $[SM]$. D'après le théorème de Pythagore : $SO^2 = SM^2 - OM^2 = {{eval:g*g}} - {{eval:r*r}} = {{eval:h*h}}$, donc $SO = \\textcolor{{{color:primary}}}{{{h}}}~\\unit{dm}$.",
+					"Volume : $\\dfrac{\\pi \\times {{r}}^2 \\times {{h}}}{3} = \\textcolor{{{color:primary}}}{{{eval:r*r*h/3}}\\pi}~\\unit{dm^3}$."
+				]
+			},
+			"hint": "Le triangle $SOM$ est rectangle en $O$ : quel théorème donne $SO$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"h": "11"
+			},
+			"answers": ["104"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Tiers oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"h": "11"
+			},
+			"answers": ["311"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par $3$ : c'est le volume du cylindre."
+			}
+		},
+		{
+			"description": "Erreur : Diamètre pour rayon (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"h": "11"
+			},
+			"answers": ["415"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le diamètre pour le rayon : le rayon en est la moitié."
+			}
+		},
+		{
+			"description": "Erreur : Carré oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"h": "11"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas mis le rayon au **carré**."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Hauteur du cône (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'eau ne monte pas aussi haut : le cône contient moins d'eau que le cylindre de même hauteur."
+			}
+		},
+		{
+			"description": "Erreur : Moitié (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cône n'est pas la moitié du cylindre : il en est le tiers."
+			}
+		},
+		{
+			"description": "Erreur : Triple (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6"
+			},
+			"answers": ["54"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par $3$ : l'eau du cône ne remplit que le tiers du cylindre de même hauteur."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["18", "3456\\pi"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Différence des longueurs (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["6", "3456\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les longueurs : avec Pythagore, on soustrait leurs **carrés**."
+			}
+		},
+		{
+			"description": "Erreur : Racine oubliée (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["324", "3456\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le **carré** de la hauteur : il reste à prendre sa racine carrée."
+			}
+		},
+		{
+			"description": "Erreur : Carrés ajoutés (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["1476", "3456\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les carrés : la génératrice est l'hypoténuse, on soustrait. Et il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Erreur : Tiers oublié (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["18", "10368\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par $3$ : c'est le volume du cylindre."
+			}
+		},
+		{
+			"description": "Erreur : Génératrice pour hauteur (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["18", "5760\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la génératrice : la formule demande la hauteur."
+			}
+		},
+		{
+			"description": "Erreur : Sans π (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["18", "3456"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On demande la valeur exacte : garde $\\pi$ dans le résultat."
+			}
+		}
+	]
+}

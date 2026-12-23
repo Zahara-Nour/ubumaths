@@ -1,0 +1,167 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > pyramide et cône",
+		"point": "4-076"
+	},
+	"title": "Cours : vrai ou faux sur le volume d'un cône",
+	"description": "Vrai ou faux : trois cônes dans un cylindre ; rayon doublé, volume × 4 ; h et la génératrice (faux) ; tiers oublié (faux)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Avec l'eau de trois cônes pleins, on remplit exactement le cylindre de même base et de même hauteur.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le volume du cône est le **tiers** de celui du cylindre : il en faut trois."
+				]
+			},
+			"hint": "Quelle fraction du cylindre le cône représente-t-il ?"
+		},
+		{
+			"statement": "Si on double le rayon de la base d'un cône sans changer sa hauteur, son volume est multiplié par $4$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le rayon est au **carré** dans la formule : quand il double, $r^2$ est multiplié par $2 \\times 2 = 4$."
+				]
+			},
+			"hint": "Compare $3^2$ et $6^2$."
+		},
+		{
+			"statement": "Dans la formule du volume d'un cône, $h$ est la longueur de la génératrice.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $h$ est la **hauteur** : la distance du sommet au centre de la base.",
+					"La génératrice joint le sommet au bord de la base : elle est plus longue."
+				]
+			},
+			"hint": "Quel segment est perpendiculaire à la base ?"
+		},
+		{
+			"statement": "Un cône de rayon $3~\\unit{cm}$ et de hauteur ${{h}}~\\unit{cm}$ a un volume de ${{eval:9*h}}\\pi~\\unit{cm^3}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "4..10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $\\pi \\times 3^2 \\times {{h}} = {{eval:9*h}}\\pi$ est le volume du **cylindre** de même base et de même hauteur.",
+					"Le cône en est le tiers : ${{eval:3*h}}\\pi~\\unit{cm^3}$."
+				]
+			},
+			"hint": "Refais le calcul : toutes les opérations de la formule y sont-elles ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {
+				"h": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"h": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,158 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Solides > propriétés",
+		"point": "4-027"
+	},
+	"title": "Cours : vrai ou faux sur la pyramide et le cône",
+	"description": "Vrai ou faux : triangle rectangle qui tourne ; tétraèdre ; arête latérale prise pour la hauteur (faux) ; autant de sommets que le prisme (faux)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quand un triangle rectangle tourne autour d'un côté de son angle droit, il décrit un cône de révolution.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le côté autour duquel il tourne devient la hauteur du cône, l'autre côté de l'angle droit devient le rayon de la base."
+				]
+			},
+			"hint": "Que dessine, en tournant, l'autre côté de l'angle droit ?"
+		},
+		{
+			"statement": "Une pyramide dont la base est un triangle s'appelle un tétraèdre.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Elle a $4$ faces, toutes triangulaires : la base et les trois faces latérales."
+				]
+			},
+			"hint": "Combien cette pyramide a-t-elle de faces ?"
+		},
+		{
+			"statement": "$SABCD$ est une pyramide régulière de base $ABCD$.\n\n```solide\nforme: pyramide carree 4 4\nsommets: S A B C D\npoints: O centre ABCD\nsegments: [SO]\n```\n\nL'arête $[SA]$ est la hauteur de cette pyramide.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La hauteur part du sommet et est **perpendiculaire** à la base : ici, c'est $[SO]$.",
+					"$[SA]$ est une arête latérale : elle est penchée, donc plus longue que la hauteur."
+				]
+			},
+			"hint": "Quel segment est perpendiculaire à la base ?"
+		},
+		{
+			"statement": "Une pyramide et un prisme droit qui ont la même base ont le même nombre de sommets.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le prisme a **deux** bases : avec une base carrée, il a $4 + 4 = 8$ sommets.",
+					"La pyramide n'a qu'une base et une pointe : avec une base carrée, elle a $4 + 1 = 5$ sommets."
+				]
+			},
+			"hint": "Compare un cube et une pyramide à base carrée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

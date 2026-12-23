@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Solides > propriétés",
+		"point": "4-027"
+	},
+	"title": "Cours : la hauteur d'une pyramide, d'un cône",
+	"description": "Carte de cours : segment issu du sommet, perpendiculaire à la base ; ni arête latérale, ni génératrice",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que la **hauteur** d'une pyramide ? Et celle d'un cône ?\n\n```solide\nforme: pyramide carree 4 4\nsommets: S A B C D\npoints: O centre ABCD\nsegments: [SO], [OA]\nangles-droits: SOA\n```\n\n```solide\nforme: cone 2 4\nsommets: S O\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La **hauteur** est le segment qui part du sommet et qui est **perpendiculaire** à la base. On appelle aussi hauteur la longueur de ce segment.",
+					"Dans un cône de révolution, elle arrive au **centre** du disque : c'est $[SO]$. Dans une pyramide **régulière**, elle arrive au centre de la base.",
+					"À ne pas confondre, dans la pyramide, avec une **arête latérale**, comme $[SA]$.",
+					"À ne pas confondre, dans le cône, avec une **génératrice** : un segment qui joint le sommet à un point du cercle de base."
+				]
+			},
+			"hint": "Imagine un fil à plomb accroché au sommet."
+		}
+	],
+	"testSpecs": []
+}

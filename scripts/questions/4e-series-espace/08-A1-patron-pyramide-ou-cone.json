@@ -1,0 +1,260 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Solides > perspective cavalière",
+		"point": "4-028"
+	},
+	"title": "Patron d'une pyramide ou d'un cône",
+	"description": "Contour du patron en étoile d'une pyramide à base carrée ; longueur exacte de l'arc du patron d'un cône ; reconnaître le patron d'un cône",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une pyramide régulière a pour base un carré de ${{a}}~\\unit{cm}$ de côté. Ses arêtes latérales mesurent ${{b}}~\\unit{cm}$. Voici la forme de son patron.\n\n```patron\nsolide: pyramide carree 3 3\n```\n\nLe contour de ce patron mesure $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..8"
+				},
+				{
+					"name": "b",
+					"expression": "6..12"
+				}
+			],
+			"conditions": ["b>a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:8*b;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*a;d}}",
+							"message": "C'est le tour du carré : ses côtés sont des plis, à l'intérieur du patron.",
+							"label": "Tour de la base"
+						},
+						{
+							"answer": "{{eval:4*b;d}}",
+							"message": "Tu n'as compté qu'un côté par triangle : chacun en a deux sur le contour.",
+							"label": "Un côté par triangle"
+						},
+						{
+							"answer": "{{eval:4*a+8*b;d}}",
+							"message": "Tu as aussi compté les côtés du carré : ce sont des plis, pas le contour.",
+							"label": "Plis comptés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le contour passe par deux côtés de chacun des $4$ triangles : $8$ arêtes latérales.",
+					"$8 \\times {{b}} = \\textcolor{{{color:primary}}}{{{eval:8*b}}}~\\unit{cm}$.",
+					"Les côtés du carré sont des plis : ils ne sont pas sur le contour."
+				]
+			},
+			"hint": "Suis le bord du dessin avec le doigt : quels segments rencontres-tu ?"
+		},
+		{
+			"statement": "Un cône de révolution a une base de rayon ${{r}}~\\unit{cm}$ et une génératrice de ${{g}}~\\unit{cm}$. Voici la forme de son patron.\n\n```figure\nfenetre: -4.5 ; 4.5 ; -7 ; 0.8\ngrille: non\ndescription: Une portion de disque de centre S et, au bout de son arc, un disque.\n---\nS = point(0, 0, etiquette=\"haut\")\nA = point(-3.236, -2.351, visible=faux)\nB = point(3.236, -2.351, visible=faux)\nO = point(0, -5.2, visible=faux)\narc(S, rayon=4, debut=216, fin=324, couleur=\"noir\", epaisseur=2)\nsegment(S, A, couleur=\"noir\", epaisseur=2)\nsegment(S, B, couleur=\"noir\", epaisseur=2)\ncercle(O, rayon=1.2, couleur=\"noir\", epaisseur=2)\n```\n\nLa longueur exacte de l'arc de la portion de disque est $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..9"
+				},
+				{
+					"name": "g",
+					"expression": "10..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*r}}\\pi",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r*r;d}}\\pi",
+							"message": "C'est l'aire du disque de base : on cherche une longueur, celle de son cercle.",
+							"label": "Aire du disque"
+						},
+						{
+							"answer": "{{eval:2*g;d}}\\pi",
+							"message": "C'est le tour du disque entier qui a pour rayon la génératrice : l'arc n'en est qu'une partie, longue comme le cercle de base.",
+							"label": "Génératrice"
+						},
+						{
+							"answer": "{{eval:r;d}}\\pi",
+							"message": "C'est la moitié du cercle de base : sa longueur est $2 \\times \\pi \\times r$.",
+							"label": "Moitié du cercle"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'arc s'enroule autour de la base : il a la longueur du **cercle de base**.",
+					"$2 \\times \\pi \\times {{r}} = \\textcolor{{{color:primary}}}{{{eval:2*r}}\\pi}~\\unit{cm}$."
+				]
+			},
+			"hint": "Quand on forme le cône, sur quoi l'arc vient-il se coller ?"
+		},
+		{
+			"statement": "Voici un patron.\n\n```figure\nfenetre: -4.5 ; 4.5 ; -7 ; 0.8\ngrille: non\ndescription: Une portion de disque de centre S et, au bout de son arc, un disque.\n---\nS = point(0, 0, etiquette=\"haut\")\nA = point(-3.236, -2.351, visible=faux)\nB = point(3.236, -2.351, visible=faux)\nO = point(0, -5.2, visible=faux)\narc(S, rayon=4, debut=216, fin=324, couleur=\"noir\", epaisseur=2)\nsegment(S, A, couleur=\"noir\", epaisseur=2)\nsegment(S, B, couleur=\"noir\", epaisseur=2)\ncercle(O, rayon=1.2, couleur=\"noir\", epaisseur=2)\n```\n\nC'est le patron…\n\n```choix\n- d'un cône\n- d'un cylindre\n- d'une pyramide\n- d'un prisme droit\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un disque, la base, et une portion de disque qui s'enroule jusqu'au sommet : c'est un **cône**.",
+					"Un cylindre a **deux** disques et un rectangle ; une pyramide et un prisme n'ont que des polygones."
+				]
+			},
+			"hint": "Combien de disques entiers ? Quelle forme a l'autre morceau ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "10"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Tour de la base (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "10"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le tour du carré : ses côtés sont des plis, à l'intérieur du patron."
+			}
+		},
+		{
+			"description": "Erreur : Un côté par triangle (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "10"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté qu'un côté par triangle : chacun en a deux sur le contour."
+			}
+		},
+		{
+			"description": "Erreur : Plis comptés (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "10"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as aussi compté les côtés du carré : ce sont des plis, pas le contour."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"g": "13"
+			},
+			"answers": ["12\\pi"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Aire du disque (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"g": "13"
+			},
+			"answers": ["36\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire du disque de base : on cherche une longueur, celle de son cercle."
+			}
+		},
+		{
+			"description": "Erreur : Génératrice (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"g": "13"
+			},
+			"answers": ["26\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le tour du disque entier qui a pour rayon la génératrice : l'arc n'en est qu'une partie, longue comme le cercle de base."
+			}
+		},
+		{
+			"description": "Erreur : Moitié du cercle (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"g": "13"
+			},
+			"answers": ["6\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié du cercle de base : sa longueur est $2 \\times \\pi \\times r$."
+			}
+		},
+		{
+			"description": "Cône",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : cylindre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pyramide",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : prisme droit",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

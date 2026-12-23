@@ -1,0 +1,158 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > pyramide et cône",
+		"point": "4-029"
+	},
+	"title": "Cours : vrai ou faux sur le volume d'une pyramide",
+	"description": "Vrai ou faux : même aire de base et même hauteur ; hauteur doublée ; côté de la base doublé (faux : × 4) ; hauteur d'une face latérale (faux)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Deux pyramides ont des bases de même aire et la même hauteur. Elles ont donc le même volume, même si leurs bases n'ont pas la même forme.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le volume ne dépend que de l'**aire** de la base et de la hauteur, pas de la forme de la base."
+				]
+			},
+			"hint": "Quelles grandeurs faut-il connaître pour appliquer la formule ?"
+		},
+		{
+			"statement": "Si on double la hauteur d'une pyramide sans changer sa base, son volume double.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le produit aire de la base $\\times$ hauteur double, et son tiers aussi."
+				]
+			},
+			"hint": "Essaie avec une base d'aire $6~\\unit{cm^2}$ et une hauteur de $2~\\unit{cm}$, puis de $4~\\unit{cm}$."
+		},
+		{
+			"statement": "Si on double le côté de la base carrée d'une pyramide sans changer sa hauteur, son volume double.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Quand le côté double, l'**aire** du carré est multipliée par $2 \\times 2 = 4$.",
+					"Le volume est donc multiplié par $4$."
+				]
+			},
+			"hint": "Compare l'aire d'un carré de $3~\\unit{cm}$ de côté et celle d'un carré de $6~\\unit{cm}$ de côté."
+		},
+		{
+			"statement": "Dans la formule du volume d'une pyramide, la hauteur est celle d'une des faces latérales.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. C'est la hauteur **de la pyramide** : le segment qui part du sommet, perpendiculaire à la base.",
+					"Les faces latérales sont penchées : leur hauteur est plus longue."
+				]
+			},
+			"hint": "À quoi la hauteur d'une pyramide est-elle perpendiculaire ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Solides > perspective cavalière",
+		"point": "4-028"
+	},
+	"title": "Cours : le patron d'une pyramide, d'un cône",
+	"description": "Carte de cours : la base et un triangle par côté ; un disque et une portion de disque (rayon : génératrice ; arc : cercle de base)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "De quoi est formé le **patron** d'une pyramide ? Et celui d'un cône ?\n\n```patron\nsolide: pyramide carree 3 3\n```\n\n```figure\nfenetre: -4.5 ; 4.5 ; -7 ; 0.8\ngrille: non\ndescription: Une portion de disque de centre S et, au bout de son arc, un disque.\n---\nS = point(0, 0, etiquette=\"haut\")\nA = point(-3.236, -2.351, visible=faux)\nB = point(3.236, -2.351, visible=faux)\nO = point(0, -5.2, visible=faux)\narc(S, rayon=4, debut=216, fin=324, couleur=\"noir\", epaisseur=2)\nsegment(S, A, couleur=\"noir\", epaisseur=2)\nsegment(S, B, couleur=\"noir\", epaisseur=2)\ncercle(O, rayon=1.2, couleur=\"noir\", epaisseur=2)\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Pyramide** : la base, et un **triangle** pour chaque côté de la base.",
+					"Deux côtés qui se collent quand on plie ont la même longueur : celle d'une arête latérale.",
+					"**Cône** : un **disque**, la base, et une **portion de disque**.",
+					"Le rayon de cette portion est la **génératrice** du cône. Son arc s'enroule autour de la base : il a la même longueur que le cercle de base, $2 \\times \\pi \\times r$."
+				]
+			},
+			"hint": "Imagine que tu déplies chaque solide."
+		}
+	],
+	"testSpecs": []
+}

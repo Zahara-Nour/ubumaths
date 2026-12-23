@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Solides > perspective cavalière",
+		"point": "4-028"
+	},
+	"title": "Cours : dessiner une pyramide, un cône en perspective cavalière",
+	"description": "Carte de cours : base carrée en parallélogramme, disque en ovale, hauteur verticale, arêtes cachées en pointillés",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment dessine-t-on une **pyramide** ou un **cône** en perspective cavalière ?\n\n```solide\nforme: pyramide carree 4 4\nsommets: S A B C D\npoints: O centre ABCD\nsegments: [SO]\n```\n\n```solide\nforme: cone 2 4\nsommets: S O\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une base **carrée ou rectangulaire**, posée à plat, se dessine comme un **parallélogramme**.",
+					"Un **disque** posé à plat se dessine comme un **ovale**.",
+					"La hauteur se dessine **verticale**, à partir du centre de la base si le solide est régulier.",
+					"On relie le sommet à la base ; ce que le solide cache est en **pointillés**."
+				]
+			},
+			"hint": "Regarde comment la base est déformée, puis où se place le sommet."
+		}
+	],
+	"testSpecs": []
+}

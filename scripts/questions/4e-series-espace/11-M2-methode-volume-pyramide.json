@@ -1,0 +1,164 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > pyramide et cône",
+		"point": "4-029"
+	},
+	"title": "Méthode : volume d'une pyramide",
+	"description": "Étapes à ranger ; choisir la hauteur sur un dessin ; choisir le calcul de la hauteur quand le volume est connu",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une pyramide a une base carrée dont le côté est donné en $\\unit{mm}$ et une hauteur donnée en $\\unit{cm}$. On cherche son volume en $\\unit{cm^3}$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Écrire le côté de la base en $\\unit{cm}$\n- Calculer l'aire de la base, en $\\unit{cm^2}$\n- Multiplier cette aire par la hauteur\n- Diviser ce produit par $3$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Pour obtenir l'aire de la base en $\\unit{cm^2}$, il faut son côté en $\\unit{cm}$. On multiplie ensuite l'aire par la hauteur, puis on prend le tiers du produit."
+				]
+			},
+			"hint": "Dans quelle unité faut-il le côté pour avoir une aire en $\\unit{cm^2}$ ?"
+		},
+		{
+			"statement": "$SABCD$ est une pyramide régulière à base carrée ; $O$ est le centre de la base et $I$ le milieu de $[AB]$.\n\n```solide\nforme: pyramide carree 4 4\nsommets: S A B C D\npoints: O centre ABCD, I milieu AB\nsegments: [SO], [SI]\n```\n\nDans la formule du volume, la hauteur est…\n\n```choix\n- $SO$\n- $SA$\n- $SI$\n- $OI$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur part du sommet $S$ et est perpendiculaire à la base : dans une pyramide régulière, elle arrive au centre $O$.",
+					"$[SA]$ est une arête latérale, et $[SI]$ la hauteur du **triangle** $SAB$ : ils sont penchés."
+				]
+			},
+			"hint": "Quel segment est perpendiculaire à la base ?"
+		},
+		{
+			"statement": "On connaît le volume $\\mathcal{V}$ d'une pyramide et l'aire $\\mathcal{B}$ de sa base. Sa hauteur se calcule par…\n\n```choix\n- $3 \\times \\mathcal{V} \\div \\mathcal{B}$\n- $\\mathcal{V} \\div \\mathcal{B}$\n- $\\mathcal{V} \\div 3 \\div \\mathcal{B}$\n- $\\mathcal{V} \\times \\mathcal{B} \\div 3$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathcal{V}$ est le tiers de $\\mathcal{B} \\times h$, donc $\\mathcal{B} \\times h = 3 \\times \\mathcal{V}$.",
+					"On divise par $\\mathcal{B}$ pour trouver $h$."
+				]
+			},
+			"hint": "$\\mathcal{V}$ est le tiers de $\\mathcal{B} \\times h$ : que vaut $\\mathcal{B} \\times h$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Hauteur de la pyramide",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : arête latérale",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : hauteur d'une face",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dans la base",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "3 × V ÷ B",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : tiers oublié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tiers pris deux fois",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

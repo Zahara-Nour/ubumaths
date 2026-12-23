@@ -1,0 +1,158 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Solides > perspective cavalière",
+		"point": "4-028"
+	},
+	"title": "Cours : vrai ou faux sur les dessins de pyramides et de cônes",
+	"description": "Vrai ou faux : base carrée en parallélogramme ; pentagone et 5 triangles ; un disque et un triangle pour le cône (faux) ; hauteur des triangles du patron (faux)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "En perspective cavalière, la base carrée d'une pyramide, posée à plat, est dessinée comme un parallélogramme.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Deux de ses côtés partent vers l'arrière : ils sont dessinés en biais et plus courts. Les côtés opposés restent parallèles."
+				]
+			},
+			"hint": "Quelle forme prend, sur un dessin de cube, la face du dessous ?"
+		},
+		{
+			"statement": "Le patron d'une pyramide dont la base est un pentagone est formé d'un pentagone et de $5$ triangles.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Il y a un triangle pour chaque côté de la base, et un pentagone a $5$ côtés."
+				]
+			},
+			"hint": "Combien de faces latérales touchent la base ?"
+		},
+		{
+			"statement": "Le patron d'un cône est formé d'un disque et d'un triangle.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La surface qui s'enroule autour du cône n'est pas un triangle : tous les points du cercle de base sont à la même distance du sommet.",
+					"Une fois dépliée, c'est une **portion de disque**, dont le bord est un arc."
+				]
+			},
+			"hint": "Tous les points du cercle de base sont-ils à la même distance du sommet ?"
+		},
+		{
+			"statement": "Sur le patron d'une pyramide régulière, la hauteur des triangles est égale à la hauteur de la pyramide.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Une fois le patron plié, les triangles sont **penchés** : leur hauteur est plus longue que celle de la pyramide.",
+					"La hauteur de la pyramide est à l'intérieur du solide : elle ne se voit pas sur le patron."
+				]
+			},
+			"hint": "Une fois le patron plié, les triangles sont-ils droits ou penchés ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

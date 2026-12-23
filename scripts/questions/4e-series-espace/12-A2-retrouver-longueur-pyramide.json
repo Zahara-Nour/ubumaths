@@ -1,0 +1,223 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > pyramide et cône",
+		"point": "4-029"
+	},
+	"title": "Retrouver une longueur d'une pyramide",
+	"description": "La formule à l'envers : la hauteur, connaissant le volume et l'aire de la base ; le côté de la base carrée, connaissant le volume et la hauteur",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une pyramide a un volume de ${{V}}~\\unit{cm^3}$ et une base d'aire ${{B}}~\\unit{cm^2}$.\n\nSa hauteur mesure $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "B",
+					"expression": "10..60"
+				},
+				{
+					"name": "m",
+					"expression": "1..5"
+				},
+				{
+					"name": "h",
+					"expression": "eval:3*m"
+				},
+				{
+					"name": "V",
+					"expression": "eval:B*m"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:V/B;d}}",
+							"message": "Tu as oublié la division par $3$ de la formule : multiplie d'abord le volume par $3$.",
+							"label": "Tiers oublié"
+						},
+						{
+							"answer": "{{eval:V/(3*B)}}",
+							"message": "Tu as divisé par $3$ : le volume est déjà un tiers, il faut le multiplier par $3$.",
+							"label": "Divisé par 3"
+						},
+						{
+							"answer": "{{eval:3*V;d}}",
+							"message": "C'est le produit aire de la base $\\times$ hauteur : divise-le par l'aire de la base.",
+							"label": "Triple du volume"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Volume d'une pyramide** : $\\dfrac{\\text{aire de la base} \\times \\text{hauteur}}{3}$. Donc aire de la base $\\times$ hauteur $= 3 \\times {{V}} = {{eval:3*V}}$.",
+					"Hauteur : ${{eval:3*V}} \\div {{B}} = \\textcolor{{{color:primary}}}{{{h}}}~\\unit{cm}$."
+				]
+			},
+			"hint": "Que vaut le produit aire de la base $\\times$ hauteur, sans la division par $3$ ?"
+		},
+		{
+			"statement": "Une pyramide à base carrée a un volume de ${{V}}~\\unit{cm^3}$ et une hauteur de ${{h}}~\\unit{cm}$.\n\nLe côté de sa base mesure $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3|5|6|7|8|9|10|11|12"
+				},
+				{
+					"name": "m",
+					"expression": "1..5"
+				},
+				{
+					"name": "h",
+					"expression": "eval:3*m"
+				},
+				{
+					"name": "V",
+					"expression": "eval:a*a*m"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*a;d}}",
+							"message": "C'est l'aire de la base : le côté du carré en est la racine carrée.",
+							"label": "Aire de la base"
+						},
+						{
+							"answer": "{{eval:a*a/2;d}}",
+							"message": "Tu as divisé l'aire du carré par $2$ : le côté en est la racine carrée, pas la moitié.",
+							"label": "Moitié de l’aire"
+						},
+						{
+							"answer": "{{eval:a*a/4;d}}",
+							"message": "Tu as divisé l'aire du carré par $4$, comme un périmètre : le côté en est la racine carrée.",
+							"label": "Quart de l’aire"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Volume d'une pyramide** : $\\dfrac{\\text{aire de la base} \\times \\text{hauteur}}{3}$. Donc aire de la base $\\times {{h}} = 3 \\times {{V}} = {{eval:3*V}}$.",
+					"Aire de la base : ${{eval:3*V}} \\div {{h}} = {{eval:a*a}}~\\unit{cm^2}$.",
+					"Côté du carré : $\\sqrt{{{eval:a*a}}} = \\textcolor{{{color:primary}}}{{{a}}}~\\unit{cm}$."
+				]
+			},
+			"hint": "Trouve d'abord l'aire de la base. Quel carré a cette aire ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste",
+			"variationIndex": 0,
+			"variables": {
+				"B": "35",
+				"m": "3"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Tiers oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"B": "35",
+				"m": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la division par $3$ de la formule : multiplie d'abord le volume par $3$."
+			}
+		},
+		{
+			"description": "Erreur : Divisé par 3 (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"B": "35",
+				"m": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $3$ : le volume est déjà un tiers, il faut le multiplier par $3$."
+			}
+		},
+		{
+			"description": "Erreur : Triple du volume (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"B": "35",
+				"m": "3"
+			},
+			"answers": ["315"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le produit aire de la base $\\times$ hauteur : divise-le par l'aire de la base."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"m": "3"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Aire de la base (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"m": "3"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire de la base : le côté du carré en est la racine carrée."
+			}
+		},
+		{
+			"description": "Erreur : Moitié de l’aire (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"m": "3"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'aire du carré par $2$ : le côté en est la racine carrée, pas la moitié."
+			}
+		},
+		{
+			"description": "Erreur : Quart de l’aire (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"m": "3"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'aire du carré par $4$, comme un périmètre : le côté en est la racine carrée."
+			}
+		}
+	]
+}

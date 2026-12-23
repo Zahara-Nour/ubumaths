@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > pyramide et cône",
+		"point": "4-029"
+	},
+	"title": "Cours : le volume d'une pyramide",
+	"description": "Carte de cours : aire de la base × hauteur ÷ 3 ; le tiers du prisme ; un exemple ; mêmes unités",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calculer le volume d'une **pyramide** ?\n\n```solide\nforme: pyramide carree 4 6\nsommets: S A B C D\npoints: O centre ABCD\nsegments: [SO]\nmarquer: face ABCD\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\mathcal{V} = \\dfrac{\\text{aire de la base} \\times \\text{hauteur}}{3}$",
+					"C'est le **tiers** du volume du prisme droit de même base et de même hauteur.",
+					"Exemple : base carrée de $4~\\unit{cm}$ de côté, hauteur $6~\\unit{cm}$. Aire de la base : $4 \\times 4 = 16$, en $\\unit{cm^2}$. Volume : $\\dfrac{16 \\times 6}{3} = 32$, en $\\unit{cm^3}$.",
+					"Toutes les longueurs doivent être dans la **même unité**."
+				]
+			},
+			"hint": "Compare avec le volume du pavé de même base et de même hauteur."
+		}
+	],
+	"testSpecs": []
+}

@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > pyramide et cône",
+		"point": "4-076"
+	},
+	"title": "Cours : le volume d'un cône",
+	"description": "Carte de cours : π × r² × h ÷ 3 ; le tiers du cylindre ; valeur exacte et valeur approchée ; hauteur, pas génératrice",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calculer le volume d'un **cône de révolution** de rayon $r$ et de hauteur $h$ ?\n\n```solide\nforme: cone 3 5\nsommets: S O\ncotes: cm\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\mathcal{V} = \\dfrac{\\pi \\times r^2 \\times h}{3}$ : l'aire du disque de base, multipliée par la hauteur, divisée par $3$.",
+					"C'est le **tiers** du volume du cylindre de même base et de même hauteur.",
+					"Exemple : rayon $3~\\unit{cm}$, hauteur $5~\\unit{cm}$. Valeur exacte : $\\dfrac{\\pi \\times 9 \\times 5}{3} = 15\\pi$, en $\\unit{cm^3}$. Valeur approchée : environ $47~\\unit{cm^3}$.",
+					"$h$ est la **hauteur**, de $S$ à $O$, pas la génératrice."
+				]
+			},
+			"hint": "Compare avec le volume du cylindre de même base et de même hauteur."
+		}
+	],
+	"testSpecs": []
+}
