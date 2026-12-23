@@ -164,7 +164,8 @@ aujourd'hui, puisque la détection est éteinte.
   « Attribuer un deck ».
 - **Deux boutons, « Pas réussi » / « Réussi »** (2026-11-11) : avant, quatre notes, de « Échec » à
   « Facile ». « Aller au plus simple pour les élèves. » Les mêmes boutons servent aux Flash-cards et
-  aux cartes de cours.
+  aux cartes de cours. Le serveur n'accepte que ces deux notes (1 et 3) et pose lui-même « Difficile »
+  après un coup de pouce ou un QCM.
 - **Chaque réponse compte, partout** (David, 2026-12-23, ADR 0060), même plusieurs fois le même
   jour, même quand l'élève se juge lui-même. Avant, les Flash-cards, les cartes de cours et la
   révision d'un chapitre ne gardaient que le meilleur résultat du jour : une question oubliée, refaite

@@ -364,7 +364,8 @@ Deux référentiels, deux usages (la famille A, ex-`skills`, n'existe plus :
   publiée par un programme), pas dans l'absolu.
 - **`skill_attempts` est la source unique des faits**, immuable (aucune policy UPDATE hors admin ;
   DELETE : l'admin, et le prof pour les seules observations `teacher` d'une tâche,
-  `skill_attempts_delete_teacher_task`, L39). Un CHECK impose le XOR entre les deux régimes. Le
+  `skill_attempts_delete_teacher_task`, L39). Sa date (`created_at`) est posée par la base pour toute
+  écriture faite avec le jeton d'un utilisateur (`trg_skill_attempts_set_date`). Un CHECK impose le XOR entre les deux régimes. Le
   trigger `trg_skill_attempts_after_insert` recalcule les caches (`update_student_point_state`,
   `update_student_observable_state` → `update_student_competence_level`) ;
   `trg_skill_attempts_after_delete` (par requête) recalcule ceux des observations effacées. Les
