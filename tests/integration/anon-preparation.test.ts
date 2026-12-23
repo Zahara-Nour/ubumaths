@@ -388,7 +388,7 @@ describe('policies classes / class_members ciblées sur authenticated', () => {
 		expect(data).toHaveLength(1);
 	});
 
-	it('le professeur modifie toujours un consentement parental (le serveur seul le crée, T53)', async () => {
+	it('le professeur ne crée ni ne modifie un consentement parental (serveur seul, T53, T54)', async () => {
 		const created = await enseignant
 			.from('parental_consents')
 			.insert({
@@ -404,8 +404,7 @@ describe('policies classes / class_members ciblées sur authenticated', () => {
 			.update({ parent_email: 'parent.modifie.zz@example.com' })
 			.eq('id', consentement)
 			.select('id');
-		expect(updated.error).toBeNull();
-		expect(updated.data).toHaveLength(1);
+		expect(updated.error?.code).toBe('42501');
 	});
 
 	// --------------------------------------------------------------------------
