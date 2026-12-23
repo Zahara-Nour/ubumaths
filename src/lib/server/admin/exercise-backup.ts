@@ -37,6 +37,9 @@ const logger = createServerLogger('server/admin/exercise-backup');
 /** Contenu d'un exercice sans version (incohérence de la base) */
 const NO_CONTENT = { variations: null, shared: null, generic_functions: null } as const;
 
+/** `.update()` refusé par la RLS : zéro ligne, sans erreur. À compter en échec. */
+const NOT_UPDATED = 'Ligne non modifiée par la base';
+
 /** Note de la version créée par la restauration d'une sauvegarde antérieure aux versions */
 const RESTORED_NOTE = 'Restaurée depuis une sauvegarde antérieure aux versions';
 
@@ -105,7 +108,7 @@ async function attachBackupTags(
 /**
  * Get backup statistics for all exercise tables
  *
- * @param supabase - Supabase client with admin privileges
+ * @param supabase - Client rendu par `requireBackupAdmin` (la RLS cacherait les lignes privées)
  * @returns Record counts for all tables
  */
 export async function getBackupStats(supabase: SupabaseClientType): Promise<BackupStats> {
@@ -162,7 +165,7 @@ export async function getBackupStats(supabase: SupabaseClientType): Promise<Back
 /**
  * Export all exercise data to JSON backup format
  *
- * @param supabase - Supabase client with admin privileges
+ * @param supabase - Client rendu par `requireBackupAdmin` (la RLS cacherait les lignes privées)
  * @param adminEmail - Email of admin performing the backup (for audit trail)
  * @returns Complete backup object
  */
@@ -170,80 +173,60 @@ export async function exportBackupJSON(
 	supabase: SupabaseClientType,
 	adminEmail: string
 ): Promise<ExerciseBackup> {
-	// Les tags viennent de `resource_tags`, lue en une requête groupée après
+	// Les tags viennent de `resource_tags`, lue en requêtes groupées après
 	// celle-ci. Le format de sauvegarde continue d'émettre `tags: string[]` pour
 	// rester portable ; seule la source a changé.
-	const { data: exercises, error: exercisesError } = await supabase
-		.from('exercises')
-		.select(
-			`
-			*,
-			profiles:created_by (email)
-		`
-		)
-		.order('created_at', { ascending: true });
-
-	if (exercisesError) {
-		throw new Error(`Impossible de charger les exercices : ${exercisesError.message}`);
-	}
+	const exercises = await fetchAllPages('Impossible de charger les exercices', (from, to) =>
+		supabase
+			.from('exercises')
+			.select('*, profiles:created_by (email)')
+			.order('created_at')
+			.order('id')
+			.range(from, to)
+	);
 
 	// Toutes les versions de tous les exercices (ADR 0044), par numéro croissant
 	const versionsByExercise = await fetchAllVersions(supabase);
 
-	// Tags depuis `resource_tags`, en une requête groupée pour tout l'export.
-	const tagsByExercise = await fetchTagNamesForResources(
+	// Tags depuis `resource_tags`, en requêtes groupées.
+	const tagsByExercise = await fetchAllTagNames(
 		supabase,
-		'exercise',
-		(exercises ?? []).map((ex) => (ex as { id: string }).id)
+		exercises.map((ex) => ex.id)
 	);
 
 	// Fetch all templates with creator emails
-	const { data: templates, error: templatesError } = await supabase
-		.from('exercise_templates')
-		.select(
-			`
-			*,
-			profiles:created_by (email)
-		`
-		)
-		.order('created_at', { ascending: true });
-
-	if (templatesError) {
-		throw new Error(`Impossible de charger les modèles : ${templatesError.message}`);
-	}
+	const templates = await fetchAllPages('Impossible de charger les modèles', (from, to) =>
+		supabase
+			.from('exercise_templates')
+			.select('*, profiles:created_by (email)')
+			.order('created_at')
+			.order('id')
+			.range(from, to)
+	);
 
 	// Fetch all favorites with user emails
-	const { data: favorites, error: favoritesError } = await supabase
-		.from('exercise_favorites')
-		.select(
-			`
-			*,
-			profiles:user_id (email)
-		`
-		)
-		.order('created_at', { ascending: true });
-
-	if (favoritesError) {
-		throw new Error(`Impossible de charger les favoris : ${favoritesError.message}`);
-	}
+	const favorites = await fetchAllPages('Impossible de charger les favoris', (from, to) =>
+		supabase
+			.from('exercise_favorites')
+			.select('*, profiles:user_id (email)')
+			.order('created_at')
+			.order('user_id')
+			.order('exercise_id')
+			.range(from, to)
+	);
 
 	// Fetch all share tokens with creator emails
-	const { data: tokens, error: tokensError } = await supabase
-		.from('exercise_share_tokens')
-		.select(
-			`
-			*,
-			profiles:created_by (email)
-		`
-		)
-		.order('created_at', { ascending: true });
-
-	if (tokensError) {
-		throw new Error(`Impossible de charger les liens de partage : ${tokensError.message}`);
-	}
+	const tokens = await fetchAllPages('Impossible de charger les liens de partage', (from, to) =>
+		supabase
+			.from('exercise_share_tokens')
+			.select('*, profiles:created_by (email)')
+			.order('created_at')
+			.order('id')
+			.range(from, to)
+	);
 
 	// Transform to backup format
-	const exerciseRecords: ExerciseBackupRecord[] = (exercises ?? []).map((ex) => {
+	const exerciseRecords: ExerciseBackupRecord[] = exercises.map((ex) => {
 		const profile = ex.profiles as { email: string } | null;
 		// Contenu de premier niveau = la DERNIÈRE version (lecteurs de l'ancien format) ; toutes
 		// les versions suivent dans `versions` (ADR 0044).
@@ -289,7 +272,7 @@ export async function exportBackupJSON(
 		};
 	});
 
-	const templateRecords: TemplateBackupRecord[] = (templates ?? []).map((t) => {
+	const templateRecords: TemplateBackupRecord[] = templates.map((t) => {
 		const profile = t.profiles as { email: string } | null;
 		return {
 			id: t.id,
@@ -304,7 +287,7 @@ export async function exportBackupJSON(
 		};
 	});
 
-	const favoriteRecords: FavoriteBackupRecord[] = (favorites ?? []).map((f) => {
+	const favoriteRecords: FavoriteBackupRecord[] = favorites.map((f) => {
 		const profile = f.profiles as { email: string } | null;
 		return {
 			user_id: f.user_id,
@@ -314,7 +297,7 @@ export async function exportBackupJSON(
 		};
 	});
 
-	const tokenRecords: TokenBackupRecord[] = (tokens ?? []).map((t) => {
+	const tokenRecords: TokenBackupRecord[] = tokens.map((t) => {
 		const profile = t.profiles as { email: string } | null;
 		return {
 			id: t.id,
@@ -363,7 +346,7 @@ export async function exportBackupJSON(
 /**
  * Export all exercise data to SQL dump format
  *
- * @param supabase - Supabase client with admin privileges
+ * @param supabase - Client rendu par `requireBackupAdmin` (la RLS cacherait les lignes privées)
  * @param adminEmail - Email of admin performing the backup (for audit trail)
  * @returns SQL dump string
  */
@@ -590,7 +573,7 @@ ON CONFLICT (user_id, exercise_id) DO NOTHING;`);
 /**
  * Restore exercise data from a backup
  *
- * @param supabase - Supabase client with admin privileges
+ * @param supabase - Client rendu par `requireBackupAdmin` (la RLS cacherait les lignes privées)
  * @param backupData - Backup data (will be validated)
  * @param options - Restore options
  * @returns Restore result with statistics
@@ -660,27 +643,19 @@ export async function restoreFromBackup(
 	// enregistrement restauré. Une panne les vidait : TOUS les enregistrements
 	// étaient alors jugés invalides, et la restauration s'annonçait réussie avec
 	// zéro ligne écrite.
-	const { data: existingUsers, error: existingUsersError } = await supabase
-		.from('profiles')
-		.select('id');
-	if (existingUsersError) {
-		logger.error('[restore] Comptes illisibles :', existingUsersError);
-		throw new Error(existingUsersError.message);
-	}
-	const validUserIds = new Set((existingUsers ?? []).map((u) => u.id));
+	const existingUsers = await fetchAllPages('Comptes illisibles', (from, to) =>
+		supabase.from('profiles').select('id').order('id').range(from, to)
+	);
+	const validUserIds = new Set(existingUsers.map((u) => u.id));
 
 	// 1. Restore exercises (no FK dependencies in backup scope)
 	await restoreExercises(supabase, backup.data.exercises, opts, validUserIds, result);
 
 	// Get existing exercise IDs after restore
-	const { data: existingExercises, error: existingExercisesError } = await supabase
-		.from('exercises')
-		.select('id');
-	if (existingExercisesError) {
-		logger.error('[restore] Exercices illisibles :', existingExercisesError);
-		throw new Error(existingExercisesError.message);
-	}
-	const validExerciseIds = new Set((existingExercises ?? []).map((e) => e.id));
+	const existingExercises = await fetchAllPages('Exercices illisibles', (from, to) =>
+		supabase.from('exercises').select('id').order('id').range(from, to)
+	);
+	const validExerciseIds = new Set(existingExercises.map((e) => e.id));
 
 	// 2. Restore templates
 	await restoreTemplates(supabase, backup.data.exercise_templates, opts, validUserIds, result);
@@ -711,34 +686,65 @@ export async function restoreFromBackup(
 	return result;
 }
 
-/**
- * Restore exercises table
- */
-/** Lecture page par page : PostgREST plafonne une lecture non bornée */
-const VERSIONS_PAGE_SIZE = 1000;
+/** Lignes par lecture : PostgREST plafonne une lecture non bornée, sans erreur */
+const PAGE_SIZE = 1000;
+
+/** Identifiants par lecture des étiquettes : ils partent dans l'adresse, dont la taille est bornée */
+const TAGS_BATCH_SIZE = 50;
+
+/** Toutes les lignes d'une requête, page par page (ordre total exigé dans `readPage`). */
+async function fetchAllPages<Row>(
+	failure: string,
+	readPage: (
+		from: number,
+		to: number
+	) => PromiseLike<{ data: Row[] | null; error: { message: string } | null }>
+): Promise<Row[]> {
+	const rows: Row[] = [];
+	for (let from = 0; ; from += PAGE_SIZE) {
+		const { data, error } = await readPage(from, from + PAGE_SIZE - 1);
+		if (error) throw new Error(`${failure} : ${error.message}`);
+		const page = data ?? [];
+		for (const row of page) rows.push(row);
+		if (page.length < PAGE_SIZE) return rows;
+	}
+}
+
+/** Les étiquettes de tous les exercices, par lots d'identifiants. */
+async function fetchAllTagNames(
+	supabase: SupabaseClientType,
+	exerciseIds: string[]
+): Promise<Map<string, string[]>> {
+	const byExercise = new Map<string, string[]>();
+	for (let start = 0; start < exerciseIds.length; start += TAGS_BATCH_SIZE) {
+		const batch = exerciseIds.slice(start, start + TAGS_BATCH_SIZE);
+		const names = await fetchTagNamesForResources(supabase, 'exercise', batch);
+		for (const [id, tags] of names) byExercise.set(id, tags);
+	}
+	return byExercise;
+}
 
 /** Toutes les versions de tous les exercices, rangées par exercice, numéro croissant. */
 async function fetchAllVersions(
 	supabase: SupabaseClientType
 ): Promise<Map<string, ExerciseVersionBackupRecord[]>> {
-	const byExercise = new Map<string, ExerciseVersionBackupRecord[]>();
-	for (let from = 0; ; from += VERSIONS_PAGE_SIZE) {
-		const { data, error } = await supabase
+	const rows = await fetchAllPages('Impossible de charger les versions', (from, to) =>
+		supabase
 			.from('exercise_versions')
 			.select(
 				'exercise_id, number, note, variations, shared, generic_functions, created_at, updated_at'
 			)
 			.order('exercise_id')
 			.order('number')
-			.range(from, from + VERSIONS_PAGE_SIZE - 1);
-		if (error) throw new Error(`Impossible de charger les versions : ${error.message}`);
-		for (const { exercise_id, ...version } of data ?? []) {
-			const list = byExercise.get(exercise_id) ?? [];
-			list.push(version);
-			byExercise.set(exercise_id, list);
-		}
-		if ((data ?? []).length < VERSIONS_PAGE_SIZE) return byExercise;
+			.range(from, to)
+	);
+	const byExercise = new Map<string, ExerciseVersionBackupRecord[]>();
+	for (const { exercise_id, ...version } of rows) {
+		const list = byExercise.get(exercise_id) ?? [];
+		list.push(version);
+		byExercise.set(exercise_id, list);
 	}
+	return byExercise;
 }
 
 /**
@@ -849,6 +855,9 @@ function stableJson(value: unknown): string {
 	);
 }
 
+/**
+ * Restore exercises table
+ */
 async function restoreExercises(
 	supabase: SupabaseClientType,
 	records: ExerciseBackupRecord[],
@@ -902,7 +911,7 @@ async function restoreExercises(
 
 				// Replace - Note: statement_md and solution_md are no longer in DB schema.
 				// Tags are NOT written here; they go through the junction below.
-				const { error } = await supabase
+				const { data: updated, error } = await supabase
 					.from('exercises')
 					.update({
 						slug: record.slug,
@@ -928,11 +937,16 @@ async function restoreExercises(
 						}),
 						updated_at: new Date().toISOString()
 					})
-					.eq('id', record.id);
+					.eq('id', record.id)
+					.select('id');
 
-				if (error) {
+				if (error || updated.length !== 1) {
 					result.stats.exercises.failed++;
-					result.errors.push({ table: 'exercises', record_id: record.id, error: error.message });
+					result.errors.push({
+						table: 'exercises',
+						record_id: record.id,
+						error: error?.message ?? NOT_UPDATED
+					});
 				} else {
 					await restoreVersions(supabase, record, createdBy, result);
 					await attachBackupTags(supabase, record.id, recordTags, result, record.id);
@@ -1030,7 +1044,7 @@ async function restoreTemplates(
 				}
 
 				// Replace
-				const { error } = await supabase
+				const { data: updated, error } = await supabase
 					.from('exercise_templates')
 					.update({
 						title: record.title,
@@ -1039,14 +1053,15 @@ async function restoreTemplates(
 						is_system: record.is_system,
 						updated_at: new Date().toISOString()
 					})
-					.eq('id', record.id);
+					.eq('id', record.id)
+					.select('id');
 
-				if (error) {
+				if (error || updated.length !== 1) {
 					result.stats.exercise_templates.failed++;
 					result.errors.push({
 						table: 'exercise_templates',
 						record_id: record.id,
-						error: error.message
+						error: error?.message ?? NOT_UPDATED
 					});
 				} else {
 					result.stats.exercise_templates.replaced++;
@@ -1226,7 +1241,7 @@ async function restoreTokens(
 				}
 
 				// Replace
-				const { error } = await supabase
+				const { data: updated, error } = await supabase
 					.from('exercise_share_tokens')
 					.update({
 						expires_at: record.expires_at,
@@ -1234,14 +1249,15 @@ async function restoreTokens(
 						access_count: record.access_count,
 						last_accessed_at: record.last_accessed_at
 					})
-					.eq('id', record.id);
+					.eq('id', record.id)
+					.select('id');
 
-				if (error) {
+				if (error || updated.length !== 1) {
 					result.stats.exercise_share_tokens.failed++;
 					result.errors.push({
 						table: 'exercise_share_tokens',
 						record_id: record.id,
-						error: error.message
+						error: error?.message ?? NOT_UPDATED
 					});
 				} else {
 					result.stats.exercise_share_tokens.replaced++;

@@ -184,8 +184,8 @@ ou sans solution.
 
 ![La page publique d'un exercice sur téléphone : curseur des niveaux de guidage, énoncé, « Afficher la solution »](images/exercice-public.webp)
 
-**L'admin** — page « Backup & Restauration des Corvées » : sauvegarder tous les exercices (avec
-toutes leurs versions) et les restaurer.
+**L'admin** — page « Backup & Restauration des Corvées » : sauvegarder tous les exercices, privés du
+prof compris (avec toutes leurs versions) et les restaurer.
 
 ### Les décisions et pourquoi
 
@@ -587,7 +587,8 @@ lit la dernière version ; un import crée la version 1 ; `replace` réécrit la
 place, avec la fiche d'identité dans la même écriture (tout ou rien).
 
 `/api/admin/exercises/backup` (admin) : sauvegarde JSON ou SQL des tables d'exercices, restauration
-avec mot de confirmation ; `backup-stats` compte les lignes. Chaque exercice sauvegardé emporte
+avec mot de confirmation ; `backup-stats` compte les lignes. Lecture et écriture par le client
+service, après la garde admin (`requireBackupAdmin`) : les exercices privés du prof y sont. Chaque exercice sauvegardé emporte
 **toutes** ses versions (`versions`) ; une sauvegarde antérieure devient la version 1, ou une
 nouvelle version d'un exercice qui en a déjà ; le format part avec l'exercice, et une sauvegarde
 antérieure à la colonne laisse le format en place (détail dans

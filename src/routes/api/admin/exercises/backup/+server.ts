@@ -12,7 +12,7 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { z } from 'zod';
-import { requireAdmin } from '#lib/server/middleware/auth.ts';
+import { requireBackupAdmin } from '#lib/server/admin/backup-access.ts';
 import { assertTypedConfirmation } from '#lib/server/confirmAction.ts';
 import {
 	exportBackupJSON,
@@ -66,8 +66,8 @@ const restoreBodySchema = z.object({
  */
 export const GET: RequestHandler = async ({ url, locals }) => {
 	// ✅ SECURITY: admin elevation OR real admin login. Privileged reads run via the
-	// returned admin-context client so RLS attributes them to the admin.
-	const { supabase } = await requireAdmin(locals);
+	// service client (RLS hides the teacher's private exercises from the admin).
+	const { supabase } = await requireBackupAdmin(locals);
 
 	// Parse query parameters
 	const params = {
@@ -136,8 +136,8 @@ export const GET: RequestHandler = async ({ url, locals }) => {
  */
 export const POST: RequestHandler = async ({ request, locals }) => {
 	// ✅ SECURITY: admin elevation OR real admin login. Privileged writes run via the
-	// returned admin-context client so RLS + ownership attribute them to the admin.
-	const { supabase, adminUserId } = await requireAdmin(locals);
+	// service client (RLS hides the teacher's private exercises from the admin).
+	const { supabase, adminUserId } = await requireBackupAdmin(locals);
 
 	// Check content length (size limit)
 	const contentLength = request.headers.get('content-length');

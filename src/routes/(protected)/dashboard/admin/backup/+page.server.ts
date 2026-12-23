@@ -7,14 +7,14 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { getBackupStats } from '#lib/server/admin/exercise-backup.ts';
-import { requireAdmin } from '#lib/server/middleware/auth.ts';
+import { requireBackupAdmin } from '#lib/server/admin/backup-access.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('(protected)/dashboard/admin/backup/+page.server');
 
 export const load: PageServerLoad = async ({ locals }) => {
 	// Authorization check (admin login OR step-up elevation)
-	const { supabase } = await requireAdmin(locals);
+	const { supabase } = await requireBackupAdmin(locals);
 
 	try {
 		const stats = await getBackupStats(supabase);
