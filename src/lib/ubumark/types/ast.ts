@@ -591,6 +591,7 @@ export type { FigureNode } from './figure';
 export type { StatChartNode } from './stat-chart';
 export type { QrNode } from './qr';
 export type { EngrenagesNode } from './engrenages';
+export type { TriNode } from './tri';
 export type { ScratchNode } from './scratch';
 export type { HorlogeNode } from './horloge';
 export type { TortueNode } from './tortue';
@@ -624,6 +625,7 @@ import type { FigureNode } from './figure';
 import type { StatChartNode } from './stat-chart';
 import type { QrNode } from './qr';
 import type { EngrenagesNode } from './engrenages';
+import type { TriNode } from './tri';
 import type { ScratchNode } from './scratch';
 import type { HorlogeNode } from './horloge';
 import type { TortueNode } from './tortue';
@@ -670,6 +672,7 @@ export type BlockNode =
 	| StatChartNode
 	| QrNode
 	| EngrenagesNode
+	| TriNode
 	| ScratchNode
 	| HorlogeNode
 	| TortueNode
