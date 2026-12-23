@@ -1033,6 +1033,18 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : la probabilité d'un évènement",
+					"templateId": "38f4e971-24fe-4255-a2b1-804e24c7dbfc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la probabilité de l'évènement contraire",
+					"templateId": "8e25b3bb-f8ff-4d74-8375-1b6166934e3c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Carte : réunion et intersection d'évènements",
 					"templateId": "72267870-9303-4a64-8368-f9f1582ad63d",
 					"quantity": 1,
