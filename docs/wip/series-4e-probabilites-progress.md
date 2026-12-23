@@ -2,16 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 : 26 brouillons en prod, migration de rangement écrite, PR du lot._
+_Mis à jour le 2026-12-23 : lot mergé (#4489) et rangé en prod, relecture par David._
 
-- **État** : 26 brouillons créés en prod (ids dans `scripts/questions/4e-series-probabilites/`) ; `4d716358` et
-  `abd1eeb7` complétés en prod (erreurs prévues) ; migration
-  `20261223102614_questions_4_series_probabilites_rangement_tags` écrite, audit sans point bloquant
-- **Prochaine action** : PR verte et mergée → `db:migrate` depuis `main` à jour (lister les migrations en attente avant),
-  recompter en prod 26 nœuds et 26 tags, puis relecture par David dans `/dev/modeles?noeud=4&statut=draft`
-- **En attente de David** : rien avant la relecture ; ensuite `publier-lot`, puis le fichier des séries (§ 5 de la skill)
-- **Pièges en cours** : un diagramme dans une option de choix est coupé (A2 v2 : diagrammes dans l'énoncé)
-- **Worktree / branche** : `../ubumaths-wt-series-4e-probabilites`, `feat/series-4e-probabilites` (retirés au merge)
+- **État** : 26 brouillons créés et rangés en prod (nœud et point), erreurs prévues de `4d716358` et `abd1eeb7` en
+  prod ; PR #4489 mergée, migration `20261223102614` appliquée
+- **Prochaine action** : après la relecture, corriger ce que David relève, lui donner `publier-lot.ts --dir
+scripts/questions/4e-series-probabilites --publier` (simuler d'abord), puis le fichier des séries (skill § 5, lire
+  § 8 et 6 des pièges) dans un worktree neuf
+- **En attente de David** : relire les 26 brouillons dans `/dev/modeles?noeud=4&statut=draft`
+- **Pièges en cours** : aucun
+- **Worktree / branche** : aucun (journal sur `main`)
 
 ---
 
@@ -179,3 +179,4 @@ dit « on s'attend à un compteur proche de ? » (la valeur donnée par la proba
   guillemets entiers), ALG2 v1 (« en écriture décimale », comme Scratch l'affiche).
 - 2026-12-23 : 26 brouillons créés et 2 publiés complétés en prod par David ; migration de rangement écrite (26 rangés,
   0 refus), `security-auditor` sans point bloquant.
+- 2026-12-23 : PR #4489 mergée ; `db:migrate` (seule migration en attente) ; rangement vérifié en prod.
