@@ -1,20 +1,16 @@
 ---
 title: Écarts — sauvegarde des exercices (L238)
 date: 2026-12-23
-status: corrigé, PR ouverte
+status: terminé (#4476), prod à vérifier après deploy:prod
 ---
 
 # Écarts : sauvegarde des exercices
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, à l'ouverture de la PR._
+_Clos le 2026-12-23, après #4476._
 
-- **État** : L238 corrigé (chemin A), restauration comprise. PR ouverte, deux revues faites.
-- **Prochaine action** : CI verte → `pnpm pr:merger`, puis clore le lot (registre, `ecarts-lots.md`, archivage).
-- **En attente de David** : rien avant le merge ; la correction arrive en prod au prochain `deploy:prod`.
-- **Pièges en cours** : `cleanupAllTestData` laisse les exercices du prof de test : le test retire les siens.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-sauvegarde-exercices`, `fix/ecarts-sauvegarde-exercices`.
+- **État** : L238 corrigé et mergé. Reste l'essai en prod après `deploy:prod` (`verifications-manuelles.md`). Ce que la sauvegarde n'emporte pas (classement, thèmes, points, sujet d'examen) : L244.
 
 ## Constats (rejoués le 2026-12-23, pile de test, compte admin)
 
@@ -46,4 +42,4 @@ Comportements :
 
 - **Taille** : 459 exercices = 6,6 Mo, au-dessus des 4,5 Mo que l'hébergeur accepte par requête, et par réponse si elle n'est pas envoyée en flux. Le fichier part en flux ; la page découpe la restauration en envois de 3 Mo (`backup-batches.ts`). Essayé en local dans la page : 3 envois, 459 exercices.
 - **`security-auditor`**, aucun bloquant. Corrigés : un lien de partage révoqué depuis la sauvegarde le reste ; l'auteur restauré est prof ou admin, jamais élève. Laissé : jeton de partage court dans un fichier forgé par l'admin lui-même.
-- **`code-reviewer`** (Sonnet), aucun bloquant. Hors lot, à inscrire au registre : le sujet d'examen et le type de source d'un exercice ne sont pas sauvegardés.
+- **`code-reviewer`** (Sonnet), aucun bloquant. Hors lot, inscrit au registre (L244) : le classement, les thèmes, le sujet d'examen et le type de source d'un exercice ne sont pas sauvegardés.
