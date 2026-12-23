@@ -22,11 +22,11 @@ import sys
 from fractions import Fraction as Fr
 
 VRAI_FAUX = '\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```'
-N_EV = 'événements'
-N_PS = 'probabilité simple'
-N_EA = 'Expériences aléatoires'
-N_FR = 'fréquences'
-N_VI = 'Variables et instructions'
+N_EV = 'Probabilités > Expériences aléatoires > événements'
+N_PS = 'Probabilités > Expériences aléatoires > probabilité simple'
+N_EA = 'Probabilités > Expériences aléatoires'
+N_FR = 'Probabilités > Expériences aléatoires > fréquences'
+N_VI = 'Algorithmique > Variables et instructions'
 COUL = r'\textcolor{{{color:primary}}}'
 
 

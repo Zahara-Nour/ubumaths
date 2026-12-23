@@ -2,17 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 : lot écrit et vu à l'écran, brouillons à créer en prod par David._
+_Mis à jour le 2026-12-23 : 26 brouillons en prod, migration de rangement écrite, PR du lot._
 
-- **État** : 26 modèles neufs et erreurs prévues des 2 publiés écrits, simulés (0 refus) et relus à l'écran en base
-  locale ; rien n'est encore en prod. Branche poussée, **pas de PR** : une seule PR pour le lot, les ids et le rangement
-- **Prochaine action** : après la commande de David, vérifier les 26 ids dans `scripts/questions/4e-series-probabilites/`,
-  puis `migration-rangement.ts --nom 4e_series_probabilites`, `migrations-rangement-tags`, PR, merge, `db:migrate`
-- **En attente de David** : créer les brouillons (tapés avec `!`) : `cd <worktree> && pnpm tsx scripts/create-questions.ts
---dir scripts/questions/4e-series-probabilites --publier` ; puis, même dossier, `pnpm tsx
-scripts/update-published-questions.ts --lot probabilites-erreurs-4 --publier`
+- **État** : 26 brouillons créés en prod (ids dans `scripts/questions/4e-series-probabilites/`) ; `4d716358` et
+  `abd1eeb7` complétés en prod (erreurs prévues) ; migration
+  `20261223102614_questions_4_series_probabilites_rangement_tags` écrite, audit sans point bloquant
+- **Prochaine action** : PR verte et mergée → `db:migrate` depuis `main` à jour (lister les migrations en attente avant),
+  recompter en prod 26 nœuds et 26 tags, puis relecture par David dans `/dev/modeles?noeud=4&statut=draft`
+- **En attente de David** : rien avant la relecture ; ensuite `publier-lot`, puis le fichier des séries (§ 5 de la skill)
 - **Pièges en cours** : un diagramme dans une option de choix est coupé (A2 v2 : diagrammes dans l'énoncé)
-- **Worktree / branche** : `../ubumaths-wt-series-4e-probabilites`, `feat/series-4e-probabilites`
+- **Worktree / branche** : `../ubumaths-wt-series-4e-probabilites`, `feat/series-4e-probabilites` (retirés au merge)
 
 ---
 
@@ -178,3 +177,5 @@ dit « on s'attend à un compteur proche de ? » (la valeur donnée par la proba
   tirages contrôlés, simulation verte, toutes les variations vues à l'écran (énoncés, versos, corrections ; A2 et ALG1
   sur téléphone). Repris après l'écran : A2 v2 (diagrammes A, B, C dans l'énoncé, place tirée), M3 v0 (options entre
   guillemets entiers), ALG2 v1 (« en écriture décimale », comme Scratch l'affiche).
+- 2026-12-23 : 26 brouillons créés et 2 publiés complétés en prod par David ; migration de rangement écrite (26 rangés,
+  0 refus), `security-auditor` sans point bloquant.
