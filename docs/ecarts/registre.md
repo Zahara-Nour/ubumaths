@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V357 · L240 · M81 · C71 · D62 · T57 · E123
+Derniers numéros : V357 · L241 · M81 · C71 · D62 · T57 · E123
 
 ## Écarts
 
@@ -798,3 +798,4 @@ Derniers numéros : V357 · L240 · M81 · C71 · D62 · T57 · E123
 - T56 · RGPD · conformite · accord des parents : le prof ou l'admin peut poser profiles.consent_granted_at sur un élève sans demande ni preuve (guard_profile_consent_fields les laisse passer, par PostgREST direct) ; limite déjà décrite dans consentement-parental.md, à trancher. Relevé par l'audit de la PR #4454, 2026-12-22 · preuve : à la main · à faire
 - T57 · RGPD · Atelier · Test de vitesse fragile sur un runner chargé : « ECARTYPE de 200 valeurs… (< 400 ms) » (`src/lib/atelier/__tests__/formules-tableur.test.ts:383`) mesuré à 446 ms en CI (PR #4455, sans rapport), 169 ms au plus d'après son commentaire ; compter les calculs de la moyenne plutôt que la durée · preuve : à la main · à faire
 - L240 · bug latent · outillage · pnpm ecarts lancer, pnpm outils lancer et le tri de nuit ouvrent leur session par « zsh -lc » (scripts/lots/effets.ts), qui ne lit pas ~/.zshrc : SUPABASE_ACCESS_TOKEN y est absent, le MCP Supabase répond « Unauthorized » et la session ne peut pas relire la prod. Vu sur la session ecarts-consentement-gardes, 2026-12-22 ; la même commande par « zsh -ilc » reçoit le jeton · preuve : à la main · à faire
+- L241 · bug latent · fiches · Distribuer une fiche : la case « Activer la consultation en ligne » (WorksheetAssignmentForm.svelte) écrit en fait show_corrections, l'interrupteur des corrections. Décochée (défaut), avec le mode « Programme » ou « Immediat » choisi ensuite (CorrectionManager.svelte, qui n'y touche pas), l'élève ne reçoit aucune correction alors que le prof lit « Visibles » (getCorrectionReleaseStatus ignore show_corrections). Lu dans le code le 2026-12-23, pas rejoué à l'écran · preuve : à la main · à faire
