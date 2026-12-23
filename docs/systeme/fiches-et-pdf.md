@@ -538,10 +538,11 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
   pour la liste ; lecture en panne : pas de badge). _Vérifié le 2026-12-23._
   Une correction cachée ne part jamais au navigateur : ni par la page de l'élève, ni par un lien sans
   compte. Un appel direct à la base ne la donne pas non plus (`20261222131834`) : `exercise_versions`
-  est fermée à l'élève qui n'a l'exercice que par une fiche, et les deux fonctions de lien retirent
-  la correction (`without_corrections`), sauf sujet d'évaluation passée par le lien du cahier.
-  Même règle pour les **formules des valeurs tirées** (« aire = L × l » donne la réponse) : la page
-  d'un lien reçoit l'énoncé rempli par le serveur, sans ses variables (L237).
+  est fermée à l'élève qui n'a l'exercice que par une fiche, et les deux fonctions de lien ne rendent
+  de chaque exercice que `id`, `title` et `generic_functions` (`without_exercise_content`,
+  `20261223083932`), sauf sujet d'évaluation passée par le lien du cahier. Donc pas non plus les
+  **formules des valeurs tirées** (« aire = L × l » donne la réponse) : le serveur lit le contenu
+  lui-même et la page d'un lien reçoit l'énoncé rempli, sans ses variables (L237).
 - **Fiche d'automatismes** : exercices ordinaires dont l'énoncé est une série figée (graine fixe,
   même copie pour la classe), créés par script (sur le modèle de `scripts/create-automatismes-droites-1spe.ts`) —
   [ADR 0011](../adr/0011-fiche-d-automatismes-figee-par-graine.md),

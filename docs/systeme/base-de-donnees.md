@@ -679,7 +679,8 @@ fonctions `SECURITY DEFINER` qui refont les gardes élève. Pour le cours :
 notion, nom de groupe et partie, fiches publiées
 **et** distribuées à la classe) et `get_course_worksheet_by_share_token` (avec, comme
 `get_worksheet_by_share_token`, le style de la fiche, la mise en page d'un style de son auteur et
-les lignes des cadres de réponse de chaque exercice) ;
+les lignes des cadres de réponse de chaque exercice, mais ni énoncé, ni formules, ni correction :
+`without_exercise_content`, `20261223083932`) ;
 `get_course_document_by_share_token`, qui rend le chemin du fichier, est réservée au `service_role`.
 
 **Carnet de liaison** ([ADR 0040](../adr/0040-carnet-de-liaison-lien-par-parent.md), migration
@@ -928,7 +929,8 @@ p_fields, p_notions)`, `security invoker` (droits et RLS de l'appelant, accès i
   archivée) par `PUT /api/worksheets/[id]/exercises/[exerciseId]/version` (id de la ligne) (`setLineVersion`) : aucune
   migration, la policy « Teachers can manage own worksheet exercises » le permettait déjà ; test
   `tests/integration/versions-exercices-fiche.test.ts`. Les liens de partage d'une fiche (`get_worksheet_by_share_token`,
-  `get_course_worksheet_by_share_token`) rendent le contenu de cette version ;
+  `get_course_worksheet_by_share_token`) suivent cette version, sans rendre son contenu (sauf sujet
+  d'évaluation passée, par le lien du cahier) ;
   `get_exercise_by_share_token` et `get_student_exercises` (hors fiche) celui de la dernière.
 - `worksheet_exercises.answer_frame_lines` (ADR 0030 lot 4, `20261016103900`) : nombre de lignes
   des cadres de réponse choisi par le prof pour cet exercice dans cette fiche,
