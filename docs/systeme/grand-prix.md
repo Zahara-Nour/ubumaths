@@ -336,6 +336,7 @@ canal : `src/lib/grand-prix/race-channel.ts`. Composants : `src/lib/components/g
   rang pendant la course. Course abandonnée : « Course annulée par ton prof ». « Signaler cette
   question » sous la question (signalée et sautée, question suivante aussitôt) et sous la
   correction d'un trébuchement (signalée, le bouton disparaît) ; toast « Question signalée, merci ».
+  « Un souci ? » joint le rang de la question (`reportSource`), jamais son modèle.
 - **Compteur du prof** : « N signalements de question » à côté du titre du tableau, dès le premier
   (annonce `flagged`, relu avec le tableau, `RaceBoard.flagCount`) ; le détail est dans la page des
   rapports de bug.

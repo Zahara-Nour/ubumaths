@@ -385,6 +385,9 @@ _Vérifié le 2026-12-08._
   position, jamais par `step.id`, que chaque producteur numérote à sa façon — E10), `CourseCardView.svelte`,
   `SelfAssessButtons.svelte` (« Pas réussi / Réussi », auto-évaluation commune aux cartes de cours,
   Flash-cards et révisions ; raccourcis 1 / 2 sur option), `TestSpecEditor.svelte`.
+  Les trois cartes disent à « Un souci ? » la question, la réponse et la correction affichées
+  ([surveillance-des-erreurs.md](surveillance-des-erreurs.md)) ; `CorrectionCard` ne joint la réponse
+  que si `own`, posé seulement quand elle est celle de l'utilisateur connecté.
 - Éditeur : `src/lib/components/QuestionTemplateForm.svelte`, `SharedFieldsEditor.svelte`,
   `exercises/VariationEditor.svelte`. Au-dessus de l'énoncé, un lien vers le catalogue des blocs
   (`/aide-ecriture/blocs`, nouvel onglet pour garder le modèle ouvert), affiché au prof seulement :

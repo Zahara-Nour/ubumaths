@@ -311,6 +311,7 @@ lien vers l'autre jeu ouvert) ; canal : `src/lib/czar/czar-channel.ts` (payloads
   correction (`FlashCard`) et 3 s, « Le Czar n'a rien regagné » ; « Signaler cette question » ;
   fin : issue de la classe et son bilan (coups, erreurs), visible de lui seul. Ni barre de vie ni
   rang. Relecture à `endsAt` + 2 s : la fin au sablier vide n'est annoncée que si quelqu'un relit.
+  « Un souci ? » joint le rang de la question (`reportSource`), jamais son modèle.
 
 ## Ambiance sonore et effets
 
