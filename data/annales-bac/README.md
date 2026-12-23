@@ -58,6 +58,9 @@ ou `<année>-<mois>-sujet-zero-ex<n>` :
 - Défaut du sujet lui-même : énoncé gardé, noté dans le `.json`, et signalé à l'élève par une `*Remarque :*` courte.
 - `cases` : deux lignes voisines en `\dfrac` se touchent, écrire `\tfrac`. Bloc de code dans un item : 35 caractères par ligne environ.
 - `figure` : vecteurs `texte(x, y, "i⃗")` (flèche combinante) ; couleurs entre guillemets.
+- Du gras dans de l'italique perd le gras : fermer l'italique avant. `\vec{n}\,\cdot`, jamais `\vec{n}\cdot` (point collé à la flèche).
+- « : » ou virgule après une formule en bout de ligne peut aussi passer seul à la ligne : tourner la phrase autrement.
+- Python : `ln` n'existe pas dans le module `math` (c'est `log`). Énoncé gardé, `*Remarque :*` dans la correction.
 
 ## Contrôles
 

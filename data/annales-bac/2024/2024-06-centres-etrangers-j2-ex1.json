@@ -1,0 +1,24 @@
+{
+	"title": "Trois jetons piochés avec remise pour gagner un lot",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"denombrement",
+		"variables-aleatoires"
+	],
+	"points": [
+		"TSPE-318",
+		"TSPE-319",
+		"TSPE-307",
+		"TSPE-309",
+		"1SPE-355",
+		"1SPE-356",
+		"TSPE-526",
+		"TSPE-507"
+	],
+	"tags": [],
+	"official": "24-MATJ2G11",
+	"notes": [
+		"PDF comparé : version en caractères agrandis."
+	]
+}
