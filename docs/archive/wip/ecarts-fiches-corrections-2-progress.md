@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, PR 2 en cours._
+_Mis à jour le 2026-12-23 : lot clos (#4509, #4510), journal archivé._
 
-- **État** : L241 mergé (#4509). L242 : B6 à B8 validés par David le 2026-12-23, migration `20261223213441` et tests
-  écrits, verts en local.
-- **Prochaine action** : revues, PR 2, merge, `db:migrate` (additive, question d'accès tranchée), puis clôture du lot.
-- **En attente de David** : rien.
-- **À la clôture** : L241 au registre et dans « Attend David » (`deploy:prod`), comme les autres correctifs mergés.
-- **Pièges** : MCP Supabase refusé (session sans jeton, L240) : comptes en prod non refaits.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-fiches-corrections-2`, `fix/ecarts-fiches-corrections-2-l242`.
+- **État** : L241 mergé, en ligne au prochain `deploy:prod`. L242 en prod (migration `20261223213441` jouée).
+- **Prochaine action** : aucune.
+- **En attente de David** : `deploy:prod` pour L241.
+- **Non vérifié** : le nombre d'anciens membres touchés en prod (MCP Supabase refusé, L240). Les réglages déjà déplacés
+  avant la migration ne sont pas reconstitués.
+- **Worktree** : aucun.
 
 ## Constat (2026-12-23)
 

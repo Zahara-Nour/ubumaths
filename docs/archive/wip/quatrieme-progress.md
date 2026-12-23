@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 : chapitre 14 (probabilités) fait._
+_Clos le 2026-12-23 : les 15 chapitres ont leurs séries, Préparations des niveaux suivants complétées._
 
-- **État** : 15 modèles `4` en prod (`draft`, aucune classe liée), 82 points reliés ; chapitres 1 (relatifs, 20
-  séries), 2 (fractions, 15 séries), 3 (translation, 13 séries), 4 (inverse, 14 séries) 5 (puissances, 12 séries), 6 (programmes de calcul, 16 séries) 7 (Pythagore, 16 séries) 8 (développer et factoriser, 16 séries) 9 (statistiques, 18 séries) 10 (équations, 19 séries), 11 (droite des milieux et cercle, 14 séries), 12 (ratios, 18 séries), 13 (pourcentages, 17 séries) et 14 (probabilités, 28 séries) faits · **Prochaine
-  action** : chapitre 15, pyramides et cônes, le dernier (`/series-chapitre 4`) · **En attente de David** : rien · **Pièges en cours** : modèles en `draft`, liés à aucune classe
-  (David les publiera et les liera en préparant ses classes) · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 15 modèles `4` en prod (`draft`, aucune classe liée), 82 points reliés ; 252 séries, fichiers
+  `scripts/series/chapitres/4-*.json`, journaux de chapitre archivés ; 15 Préparations de 3e, 2de, 1re et Terminale
+  complétées de cartes de Cours (#4512, #4514)
+- **Prochaine action** : aucune · **En attente de David** : rien
+- **À savoir** : modèles en `draft`, liés à aucune classe (David les publiera et les liera en préparant ses classes)
 
 ---
 
@@ -162,23 +163,23 @@ Contrôle : 7 + 6 + 4 + 5 + 4 + 7 + 6 + 5 + 9 + 4 + 4 + 5 + 4 + 8 + 4 = 82 point
 
 ## Chapitres de l'année
 
-| #   | Chapitre                      | Séries  | Chantier                    |
-| --- | ----------------------------- | ------- | --------------------------- |
-| 1   | Relatifs                      | ✅ 20   | `series-4e-relatifs`        |
-| 2   | Multiplier des fractions      | ✅ 15   | `series-4e-fractions`       |
-| 3   | Translation                   | ✅ 13   | `series-4e-translation`     |
-| 4   | Inverse et division           | ✅ 14   | `series-4e-inverse`         |
-| 5   | Puissances                    | ✅ 12   | `series-4e-puissances`      |
-| 6   | Programmes de calcul          | ✅ 16   | `series-4e-programmes`      |
-| 7   | Pythagore et racine carrée    | ✅ 16   | `series-4e-pythagore`       |
-| 8   | Développer et factoriser      | ✅ 16   | `series-4e-calcul-litteral` |
-| 9   | Statistiques                  | ✅ 18   | `series-4e-statistiques`    |
-| 10  | Équations                     | ✅ 19   | `series-4e-equations`       |
-| 11  | Droite des milieux et cercle  | ✅ 14   | `series-4e-milieux`         |
-| 12  | Ratios et grandeurs quotients | ✅ 18   | `series-4e-ratios`          |
-| 13  | Pourcentages                  | ✅ 17   | `series-4e-pourcentages`    |
-| 14  | Probabilités                  | ✅ 28   | `series-4e-probabilites`    |
-| 15  | Pyramides et cônes            | à faire | `series-4e-espace`          |
+| #   | Chapitre                      | Séries | Chantier                    |
+| --- | ----------------------------- | ------ | --------------------------- |
+| 1   | Relatifs                      | ✅ 20  | `series-4e-relatifs`        |
+| 2   | Multiplier des fractions      | ✅ 15  | `series-4e-fractions`       |
+| 3   | Translation                   | ✅ 13  | `series-4e-translation`     |
+| 4   | Inverse et division           | ✅ 14  | `series-4e-inverse`         |
+| 5   | Puissances                    | ✅ 12  | `series-4e-puissances`      |
+| 6   | Programmes de calcul          | ✅ 16  | `series-4e-programmes`      |
+| 7   | Pythagore et racine carrée    | ✅ 16  | `series-4e-pythagore`       |
+| 8   | Développer et factoriser      | ✅ 16  | `series-4e-calcul-litteral` |
+| 9   | Statistiques                  | ✅ 18  | `series-4e-statistiques`    |
+| 10  | Équations                     | ✅ 19  | `series-4e-equations`       |
+| 11  | Droite des milieux et cercle  | ✅ 14  | `series-4e-milieux`         |
+| 12  | Ratios et grandeurs quotients | ✅ 18  | `series-4e-ratios`          |
+| 13  | Pourcentages                  | ✅ 17  | `series-4e-pourcentages`    |
+| 14  | Probabilités                  | ✅ 28  | `series-4e-probabilites`    |
+| 15  | Pyramides et cônes            | ✅ 16  | `series-4e-espace`          |
 
 ## Préparations à revoir
 
@@ -198,6 +199,33 @@ Contrôle : 7 + 6 + 4 + 5 + 4 + 7 + 6 + 5 + 9 + 4 + 4 + 5 + 4 + 8 + 4 = 82 point
 | 12 · Ratios et grandeurs quotients (`4-ratios.json`)    | 6e et 5e : « Coefficient, quotients et « par » en 5e » (3 cartes de Cours de 6e et 5e en tête, 5 questions de 6e et 5e)                    | rien ne manque pour le chapitre                                                                                                                                       |
 | 13 · Pourcentages (`4-pourcentages.json`)               | 5e : « Appliquer un pourcentage en 5e » (2 cartes de Cours de 5e en tête, 5 questions de 5e)                                               | rien ne manque pour le chapitre                                                                                                                                       |
 | 14 · Probabilités (`4-probabilites.json`)               | 5e : « Le hasard en 5e » (3 cartes de Cours de 5e en tête, 5 questions de 5e)                                                              | rien ne manque pour le chapitre                                                                                                                                       |
+| 15 · Pyramides et cônes (`4-espace.json`)               | 5e : « Solides, aire du disque et volumes de 5e » (4 cartes de Cours de 5e en tête, 5 questions de 5e)                                     | rien ne manque pour le chapitre                                                                                                                                       |
+
+## Préparations des niveaux suivants (relues le 2026-12-23, 4e complète)
+
+Cartes de Cours publiées qui manquent en tête d'une Préparation déjà en prod ; ajout validé par David (« oui », 2026-12-23) :
+
+| Fichier                       | Préparation                                     | Cartes à ajouter                                                                        |
+| ----------------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `3-espace.json`               | Volumes du collège                              | `c1c8f6ee` (volume d'une pyramide), `659aa541` (volume d'un cône)                       |
+| `3-puissances.json`           | Puissances d'exposant positif                   | `7f0b4870` (définition), `383a034e` (multiplier), `26faa0a5` (puissances de 10)         |
+| `3-puissances.json`           | Inverse d'un nombre                             | `cc4196f2` (inverse d'un nombre)                                                        |
+| `3-calcul-litteral.json`      | Somme ou produit ?                              | `1155fc26` (somme ou produit, 5e)                                                       |
+| `3-calcul-litteral.json`      | Réduire une somme                               | `51323225` (réduire une expression, 5e)                                                 |
+| `2-nombres-reels.json`        | Racines carrées et rationnels                   | `62812376` (racine carrée)                                                              |
+| `2-notion-de-fonction.json`   | Formules et grandeurs                           | `b7d93332` (formule qui relie deux grandeurs), `2a739ed3` (formule, tableau, graphique) |
+| `2-probabilites.json`         | Évènements et probabilités                      | `38f4e971` (probabilité d'un évènement), `8e25b3bb` (évènement contraire)               |
+| `2-statistiques.json`         | Moyenne, médiane et quartiles                   | `9dc7c5b6` (moyenne pondérée), `81861649` (médiane)                                     |
+| `1_GEN-ajustement.json`       | Proportions et moyennes                         | `9dc7c5b6` (moyenne pondérée)                                                           |
+| `1_SPE-produit-scalaire.json` | Cosinus et Pythagore dans un triangle rectangle | `1044ba78` (cosinus, sinus, tangente, 3e), `df0ecc71` (théorème de Pythagore)           |
+
+Ces onze ajouts sont faits (2026-12-23, #4512). Relecture des journaux : quatre autres Préparations attendaient des cartes
+de **5e**, publiées depuis ; ajout validé par David (« oui »), fait le 2026-12-23 (#4514) :
+
+- `2-tableaux-croises.json`, « Fréquences et pourcentages » : `4a53c856` (effectif et fréquence)
+- `2-nombres-reels.json`, « Droite graduée et comparaison » : `cce7d1c9` (droite graduée et relatifs), `9fa2af06`
+  (comparer deux relatifs), `77a921eb` (comparer deux fractions)
+- `T_SPE-integrales.json` et `T_COMP-integration.json`, « Aires des figures usuelles » : `a7cd6a1a` (aire d'un triangle)
 
 ## Remarques pour les chapitres suivants
 

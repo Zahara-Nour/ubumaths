@@ -81,7 +81,7 @@ function generateChoiceInstance(
 	random: RandomSource
 ): GenerationResult {
 	const eligible = (template.variations ?? []).flatMap((variation, index) =>
-		mayBeChoice(variation) ? [index] : []
+		mayBeChoice(variation, template.shared?.statement) ? [index] : []
 	);
 	if (eligible.length === 0) return generateInstance(template, randomSeed(random));
 

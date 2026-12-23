@@ -591,7 +591,8 @@ avec mot de confirmation ; `backup-stats` compte les lignes. Lecture et écritur
 service, après la garde admin (`requireBackupAdmin`) : les exercices privés du prof y sont. Chaque exercice sauvegardé emporte
 **toutes** ses versions (`versions`) ; une sauvegarde antérieure devient la version 1, ou une
 nouvelle version d'un exercice qui en a déjà ; le format part avec l'exercice, et une sauvegarde
-antérieure à la colonne laisse le format en place (détail dans
+antérieure à la colonne laisse le format en place. Notions, thèmes, points du programme, sujet
+d'examen et type de source partent et reviennent aussi (détail dans
 [comptes-classes-ecoles.md](comptes-classes-ecoles.md)). Code : `src/lib/server/admin/exercise-backup.ts`.
 
 ## Maîtrise
