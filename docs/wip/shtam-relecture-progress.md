@@ -5,10 +5,10 @@ Branche `relecture/shtam` (worktree `ubumaths-wt-relecture`).
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, après l'article 44._
+_Mis à jour le 2026-12-23, après l'article 45._
 
-- **État** : articles 1 à 44 relus (43 validés, 1 abandonné), chacun commité et poussé sur `main`. Journal sorti des archives le 2026-12-20 (archivé par erreur le 2026-10-10).
-- **Prochaine action** : article 45, `yoyolande-derivee-nulle`, puis les 10 suivants dans l'ordre des dates. Afficher **le texte complet** de chaque article (David le demande), puis les remarques.
+- **État** : articles 1 à 45 relus (44 validés, 1 abandonné), chacun commité et poussé sur `main`. Journal sorti des archives le 2026-12-20 (archivé par erreur le 2026-10-10).
+- **Prochaine action** : article 46, `yoyolande-lapins-fibonacci`, puis les 9 suivants dans l'ordre des dates. Afficher **le texte complet** de chaque article (David le demande), puis les remarques.
 - **En attente de David** : rien. Tri à bulles animé (article 34) : barres validées, n° 127 de `outils-manquants.md`, chantier à lancer à part ; outil de pavages : ligne « 1re techno » gardée, pas de chantier.
 - **Titres** : David préfère les titres **courts** à double sens (« La Garde joue les dominos », « La tortue partait favorite », « Mère Ubu fait demi-tour ») aux titres en deux moitiés.
 - **Pièges** : la course au push (`main` avance pendant les vérifs) → un seul nouvel essai, rebase puis push ; prettier du hook n'abîme pas les articles (`.prettierignore`) ; une personne vivante peut être citée dans le vrai du faux, jamais parodiée (règle du 2026-12-20).
@@ -60,6 +60,7 @@ _Mis à jour le 2026-12-23, après l'article 44._
 | 42  | 2027-02-11 | La carte qui couvre le Royaume (`bedonstan-carte-echelle-un`)                                   | ✅ validé — « frontière russe » remplacée par « la mer jusqu'à la frontière de l'Empire du Czar » ; titre court à double sens (couvrir) ; chute « une carte du Royaume couvre largement un lit » ; vrai du faux : Borges (1946) ajouté après Carroll                                                                                                                                                                                                                                          |
 | 43  | 2027-02-15 | Le carreleur reste sur le carreau (`bedonstan-carreleur-pentagones`)                            | ✅ validé — Mère Ubu refuse de payer les trous (au lieu d'exiger qu'on les lui facture), renvoie le carreleur ; chute « trou dans le budget » ; titre « rester sur le carreau » ; vrai du faux corrigé (Hales 1999 : aucun découpage ne fait mieux, pas seulement parmi les trois formes), bords chiffrés, Pappus, Marjorie Rice ; 3 figures SVG générées par script (pavages réguliers, trou de 36°, pavage du Caire)                                                                        |
 | 44  | 2027-02-18 | Mère Ubu perd le sens de la mesure (`bedonstan-nombre-d-or`)                                    | ✅ validé — titre « sens de la mesure » (choisi par David) ; chapô raccourci ; exposition à Lobatchevsk ; chute : la gidouille de Père Ubu est déjà au nombre d'or, Mère Ubu fait brûler le livre ; vrai du faux : rectangle d'or chiffré (φ² = φ + 1 expliqué), Fibonacci chiffré, Euclide, Pacioli, carte bancaire, « Bonne leçon » supprimée ; 2 figures SVG par script (rectangle d'or, rectangles comparés)                                                                              |
+| 45  | 2027-02-22 | Mère Ubu atteint des sommets (`yoyolande-derivee-nulle`)                                        | ✅ validé — réécrit (dérivée personnifiée et situation abstraite) : péage du pont de Sinusborg augmenté d'une gidouille par semaine, gains +450 … +50, sommet à 15, recette revenue à 10 000 à 20 ; chute : doubler encore pour gagner autant sans passants ; vrai du faux : tableau des recettes, R′(p) = 1 500 − 100p, Kepler et les tonneaux (1613), Fermat, x³                                                                                                                            |
 
 ## Outillage ajouté pendant la relecture
 
