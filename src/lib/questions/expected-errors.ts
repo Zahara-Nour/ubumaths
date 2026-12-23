@@ -21,7 +21,9 @@
  *   l'élève a ÉCRITE telle quelle (même arbre : `7/5` et `\frac{7}{5}`, pas
  *   `14/10`) ; comparer la valeur la déclencherait sur toute mauvaise forme ;
  * - idée 4 : une case répondue en QCM (`choice-from-errors.ts`) porte ses
- *   erreurs prévues dans l'ordre de ses choix : le choix coché dit l'erreur.
+ *   erreurs prévues dans l'ordre de ses choix : le choix coché dit l'erreur ;
+ * - outil 124 : une case choix écrite par l'auteur porte un message par mauvaise
+ *   option, désignée par son indice (`choice-errors.ts`).
  *
  * Calculé à la lecture, jamais stocké ; la note ne change jamais.
  *
@@ -36,6 +38,7 @@ import { parseLatex } from '#lib/mathAST/parser/index.ts';
 import { nodesEqual } from '#lib/mathAST/normal/index.ts';
 import { bareDecimalCommaToPoint, expectsSeparatorComma } from '#lib/mathAST/decimal-comma.ts';
 import { expectedErrorOfChoice } from './choice-from-errors';
+import { expectedErrorsOfChecked } from './choice-errors';
 
 // Constantes
 
@@ -98,6 +101,32 @@ function sameWriting(answer: string, error: InstanceExpectedError, instance: Que
  * une case à forme exigée, l'erreur prévue écrite telle quelle (n° 75).
  */
 export function expectedErrorOf(
+	instance: QuestionInstance,
+	verdict: BlankVerdict
+): InstanceExpectedError | null {
+	return expectedErrorsOf(instance, verdict)[0] ?? null;
+}
+
+/**
+ * Toutes les erreurs prévues que fait la réponse d'une case : une au plus, sauf
+ * une case choix à plusieurs réponses écrite par l'auteur (outil 124), une par
+ * mauvaise option cochée.
+ */
+export function expectedErrorsOf(
+	instance: QuestionInstance,
+	verdict: BlankVerdict
+): InstanceExpectedError[] {
+	const blank = instance.blanks?.[verdict.index];
+	if (blank && isChoiceBlank(blank) && blank.fromExpectedErrors !== true) {
+		if (verdict.ungraded || verdict.status !== 'incorrect') return [];
+		return expectedErrorsOfChecked(blank, verdict.answer.trim());
+	}
+	const error = singleExpectedErrorOf(instance, verdict);
+	return error ? [error] : [];
+}
+
+/** Case répondue par une seule valeur : son erreur prévue */
+function singleExpectedErrorOf(
 	instance: QuestionInstance,
 	verdict: BlankVerdict
 ): InstanceExpectedError | null {

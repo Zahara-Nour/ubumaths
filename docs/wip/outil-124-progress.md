@@ -1,7 +1,7 @@
 ---
 title: Outil 124 — erreur prévue sur une case choix écrite par l'auteur
 date: 2026-12-23
-status: phase 0 proposée, en attente de David
+status: phase 0 validée, code écrit
 ---
 
 # Outil 124 : un message par mauvaise option d'une case choix
@@ -10,9 +10,9 @@ status: phase 0 proposée, en attente de David
 
 _Mis à jour le 2026-12-23, avant toute PR._
 
-- **État** : phase 0 écrite ci-dessous, rien de codé.
-- **Prochaine action** : après la réponse de David, tests rouges puis code (générateur, reconnaissance, éditeur).
-- **En attente de David** : validation de la phase 0, dont le cas « plusieurs réponses ».
+- **État** : phase 0 validée (« oui », 2026-12-23), code et tests écrits.
+- **Prochaine action** : rendu à l'écran, revue, PR, merge, puis clore le lot (une seule PR).
+- **En attente de David** : rien.
 - **Pièges en cours** : `expectedErrorOfChoice` lit `expectedErrors[k-1]` pour le QCM tiré des erreurs prévues
   (`fromExpectedErrors`) ; une case choix d'auteur doit lire l'indice écrit dans `answer`, sans changer ce QCM.
 - **Worktree / branche** : `../ubumaths-wt-outil-124`, `feat/outil-124`.
@@ -23,7 +23,7 @@ L'outil manque encore : `instance-generator.ts` refuse `expectedErrors` sur tout
 (`AnswerEditor.svelte`, `strayErrors`) propose seulement de les retirer. La correction (`blankRemarks`) sait déjà
 afficher le message d'un choix, et le panneau d'erreurs du prof (`error-kinds.ts`) passe par la même fonction.
 
-## Phase 0 (proposée le 2026-12-23, PAS validée)
+## Phase 0 (validée par David le 2026-12-23 : « oui »)
 
 Syntaxe d'auteur : `expectedErrors` de la case, `answer` = indice d'origine de l'option (0 = la première écrite),
 `message`, `label` facultatif. Rien dans le bloc ` ```choix ` : l'énoncé envoyé à l'élève ne contient pas les messages.

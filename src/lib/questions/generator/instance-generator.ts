@@ -22,6 +22,7 @@ import type {
 	SharedVariationDefaults,
 	ResolvedCorrection,
 	InstanceBlank,
+	InstanceExpectedError,
 	RequiredForm,
 	ResolvedVariable,
 	AnswerKind,
@@ -161,6 +162,7 @@ import {
 	type ChoiceBlockSpec
 } from '#lib/ubumark/parser/choix-parser.ts';
 import { formatChoiceAnswer, readExpectedChoices } from '../choice-case';
+import { resolveChoiceErrors } from '../choice-errors';
 import { toFrenchDecimal } from '#lib/utils/french-math.ts';
 import { normalizeExpression, detectExpressionType } from '#lib/ubumark/parameterization/index.ts';
 import {
@@ -1706,10 +1708,32 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 						: choiceSpec.choices.map((_, index) => index);
 					const choice = { choices: choiceSpec.choices, order, multiple: choiceSpec.multiple };
 					choiceOrders.set(i, choice);
+					// Un message par mauvaise option (outil 124), sur la source de hasard à part
+					let choiceErrors: InstanceExpectedError[];
+					try {
+						choiceErrors = resolveChoiceErrors({
+							errors: templateBlank.expectedErrors ?? [],
+							resolve: (answer) => {
+								const source = resolveVariableConditionals(answer, resolvedVariables, {
+									strict: true
+								});
+								return source.includes('{{')
+									? resolveExpression(source, resolvedVariables, errorRandom)
+									: source;
+							},
+							count: choiceSpec.choices.length,
+							correct: expected.indexes,
+							computedAnswer: (templateBlank.expectedAnswer ?? '').includes('{{')
+						});
+					} catch (cause) {
+						const reason = cause instanceof Error ? cause.message : String(cause);
+						throw new Error(`Case ${i + 1} (bloc choix), ${reason}`);
+					}
 					return {
 						expectedAnswer: formatChoiceAnswer(expected.indexes),
 						type: 'choice',
-						choice
+						choice,
+						...(choiceErrors.length > 0 && { expectedErrors: choiceErrors })
 					};
 				}
 				const construction = constructionCases.get(i);
@@ -2117,7 +2141,7 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 				}
 				return resolved;
 			});
-			// Erreur prévue sur une case sortie plus tôt (choix, figure, tableau de signes)
+			// Erreur prévue sur une case sortie plus tôt (figure, tableau de signes)
 			alignedBlanks.forEach((templateBlank, i) => {
 				if ((templateBlank.alsoAccepted?.length ?? 0) > 0 && !isTypedTextCase(blankResult, i)) {
 					throw new Error(
@@ -2127,11 +2151,13 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 				if (
 					(templateBlank.expectedErrors?.length ?? 0) > 0 &&
 					!resolvedBlanks?.[i]?.expectedErrors &&
+					// Case choix : messages tous retirés de ce tirage (bonne réponse calculée)
+					!choiceCases.has(i) &&
 					// Case texte : toutes ses erreurs prévues vides sur ce tirage, retirées
 					!isTypedTextCase(blankResult, i)
 				) {
 					throw new Error(
-						`Case ${i + 1} : une erreur prévue ne va que dans une case à écriture mathématique ordinaire ou une case texte tapée (ni choix, ni figure, ni case de tableau)`
+						`Case ${i + 1} : une erreur prévue ne va que dans une case à écriture mathématique ordinaire une case texte tapée ou une case choix (ni figure, ni case de tableau)`
 					);
 				}
 			});

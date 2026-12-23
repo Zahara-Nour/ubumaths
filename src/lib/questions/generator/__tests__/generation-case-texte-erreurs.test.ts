@@ -7,7 +7,8 @@
  *   (casse, accents, une faute de frappe dès 5 lettres) ;
  * - Q2 : une erreur prévue que la correction jugerait juste (l'attendu, une
  *   autre réponse juste, à une faute près) fait refuser le modèle, message pour le prof ;
- * - case texte TAPÉE seulement : choix, figure, tableau restent refusés.
+ * - case texte TAPÉE seulement : figure, tableau, bloc à ranger restent refusés
+ *   (case choix permise depuis l'outil 124 : `generation-case-choix-erreurs.test.ts`).
  */
 
 import { describe, it, expect } from 'vitest';
@@ -235,15 +236,6 @@ describe('Case texte : erreurs de l’auteur', () => {
 			}
 		]);
 		expect(failure(t)).toMatch(/« Pave » serait jugée juste/);
-	});
-
-	it('refusé sur une case choix', () => {
-		const blanks: TemplateBlank[] = [
-			{ expectedAnswer: '0', expectedErrors: [{ answer: '1', message: 'Non.' }] }
-		];
-		expect(failure(makeTemplate('```choix\n- Oui\n- Non\n```', blanks))).toMatch(
-			/ne va que dans une case/
-		);
 	});
 
 	it('refusé sur une case d’un bloc à ranger', () => {

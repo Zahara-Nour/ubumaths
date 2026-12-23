@@ -370,7 +370,7 @@ Dans un worktree (`git worktree add -b feat/questions-<lot> ../ubumaths-wt-quest
    **Erreurs prévues** (chantier `idees-format`, idée 3 ; décision de David du 2026-11-21) : le
    script **propose déjà** les erreurs typiques d'une case avec leur message à l'élève ; le prof
    les modifie ou les complète ensuite dans l'éditeur. Dans la case (écriture mathématique
-   ordinaire seulement : ni choix, ni geste, ni figure, ni primitive, ni solution d'équation
+   ordinaire, case texte tapée ou case choix : ni geste, ni figure, ni primitive, ni solution d'équation
    différentielle, ni `rulesSuffice`, ni `orderIndependent`) :
    `"expectedErrors": [{"answer": "{{eval:a-b}}", "message": "Tu as soustrait au lieu
 d'additionner.", "label": "Soustraction au lieu d'addition"}]`. `answer` s'écrit comme la
@@ -382,6 +382,9 @@ d'additionner.", "label": "Soustraction au lieu d'addition"}]`. `answer` s'écri
 "expectedErrorMessage": "Tu as soustrait au lieu d'additionner."}`, message tel que résolu
    pour les variables de la spec). Le rejeu de `checkTemplate` répond chaque erreur prévue sur
    ses tirages et refuse le modèle si elle ne déclenche pas son message.
+   **Case choix ou vrai/faux** (outil 124, 2026-12-23) : un message par mauvaise option, `answer` =
+   son indice dans l'ordre écrit : `{"answer": "1", "message": "…"}` ; sa spec répond `"1"`. Avec
+   `plusieurs: oui`, l'élève lit le message de chaque mauvaise option cochée.
    Viser **trois** erreurs prévues par case (jusqu'à cinq), de vraies erreurs d'élèves : une
    variation à une seule case qui en a trois peut se poser en QCM (le prof coche « en QCM »,
    idée 4) ; ne pas inventer une valeur au hasard pour atteindre trois. Le juge compare la

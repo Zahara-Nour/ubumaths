@@ -30,7 +30,7 @@
  */
 
 import { isBlankValueCorrect } from '#lib/utils/answer-validator.ts';
-import { serializeChoiceBlock } from '#lib/ubumark/parser/choix-parser.ts';
+import { findChoiceBlocks, serializeChoiceBlock } from '#lib/ubumark/parser/choix-parser.ts';
 import { withSingleCellShown } from '#lib/ubumark/parser/variation-table-parser.ts';
 import { createRandomSource, shuffled } from '#lib/utils/random.ts';
 import { resolvedMarkdown } from '#lib/ubumark/types/template.ts';
@@ -168,6 +168,8 @@ export function mayBeChoice(variation: QuestionVariation): boolean {
 	const blanks = variation.blanks ?? [];
 	if (blanks.length !== 1) return false;
 	const [blank] = blanks;
+	// Case choix écrite par l'auteur (outil 124) : ses erreurs prévues sont ses options
+	if (findChoiceBlocks(String(variation.statement ?? '').split('\n')).length > 0) return false;
 	return blank.neverChoice !== true && (blank.expectedErrors?.length ?? 0) > 0;
 }
 

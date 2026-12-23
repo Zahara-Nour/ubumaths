@@ -11,11 +11,17 @@
 	- Réponse calculée (`{{eval:…}}`) ou hors des choix : champ de texte,
 	  « Cocher à la main » revient aux ronds.
 
+	- Outil 124 : sous chaque mauvaise option, « Message si l'élève coche ce choix » et
+	  son nom court (`expectedErrors`, `answer` = indice du choix). Supprimer un choix
+	  renumérote les messages. Numéro calculé : montré, écrit hors de l'éditeur ;
+	  erreur prévue d'aucun choix (case devenue choix) : signalée, se retire.
+
 	PROPS:
 	- statement: énoncé où vit le bloc (bindable)
 	- ordinal: rang du bloc parmi les blocs choix de l'énoncé (0 = le premier)
 	- caseNumber: numéro de la case affiché (1 = la première)
 	- expectedAnswer: bonne réponse de la case (bindable)
+	- expectedErrors: un message par mauvaise option (bindable, `undefined` si aucun)
 	- editable: `false` quand l'énoncé est le partagé : le modifier d'ici décalerait
 	  les réponses des autres variations ; seule la bonne réponse se coche
 -->
@@ -30,6 +36,8 @@
 		type ChoiceCaseDraft
 	} from '#lib/questions/choice-case-editor.ts';
 	import { formatChoiceAnswer } from '#lib/questions/choice-case.ts';
+	import { choiceOfError, isComputedChoice } from '#lib/questions/choice-errors.ts';
+	import type { ExpectedError } from '#lib/questions/types.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import { Textarea } from '#lib/components/ui/textarea/index.ts';
@@ -42,17 +50,23 @@
 		ordinal: number;
 		caseNumber: number;
 		expectedAnswer: string;
+		expectedErrors?: ExpectedError[];
 		editable?: boolean;
 	}
 
 	// Constantes
 	const DYNAMIC_ANSWER_SEED = '{{eval:}}';
+	/** Plafonds du schéma (`EXPECTED_ERRORS_MAX`, `EXPECTED_ERROR_TEXT_MAX`, `EXPECTED_ERROR_LABEL_MAX`) */
+	const ERRORS_MAX = 10;
+	const TEXT_MAX = 500;
+	const LABEL_MAX = 80;
 
 	let {
 		statement = $bindable(),
 		ordinal,
 		caseNumber,
 		expectedAnswer = $bindable(),
+		expectedErrors = $bindable(),
 		editable = true
 	}: Props = $props();
 
@@ -78,6 +92,54 @@
 		}
 		return '';
 	});
+
+	// Bloc illisible : on ne sait pas à quel choix va un message, rien n'est dit orphelin
+	let choiceCount = $derived(block?.rewritable ? block.choices.length : null);
+	let computedErrors = $derived((expectedErrors ?? []).filter((e) => isComputedChoice(e.answer)));
+	let strayErrors = $derived(
+		choiceCount === null ? [] : (expectedErrors ?? []).filter((e) => isStray(e, choiceCount))
+	);
+
+	function isStray(error: ExpectedError, count: number): boolean {
+		return !isComputedChoice(error.answer) && choiceOfError(error.answer, count) === null;
+	}
+
+	function errorOf(index: number): ExpectedError | undefined {
+		return expectedErrors?.find((e) => e.answer.trim() === String(index));
+	}
+
+	function setErrors(next: ExpectedError[]) {
+		expectedErrors = next.length > 0 ? next : undefined;
+	}
+
+	// Message effacé : l'erreur prévue disparaît (Zod refuse un message vide)
+	function setMessage(index: number, message: string) {
+		const current = errorOf(index);
+		const all = expectedErrors ?? [];
+		if (message.trim() === '') setErrors(all.filter((e) => e !== current));
+		else if (current) setErrors(all.map((e) => (e === current ? { ...e, message } : e)));
+		else setErrors([...all, { answer: String(index), message }]);
+	}
+
+	function setLabel(index: number, label: string) {
+		const current = errorOf(index);
+		setErrors(
+			(expectedErrors ?? []).map((e) => {
+				if (e !== current) return e;
+				const { label: _label, ...rest } = e;
+				return label.trim() === '' ? rest : { ...rest, label };
+			})
+		);
+	}
+
+	/** Messages après la suppression du choix `removed` : le sien part, les suivants reculent */
+	function errorsAfterRemoval(removed: number, count: number): ExpectedError[] {
+		return (expectedErrors ?? []).flatMap((e) => {
+			const index = choiceOfError(e.answer, count);
+			if (index === null || index < removed) return [e];
+			return index === removed ? [] : [{ ...e, answer: String(index - 1) }];
+		});
+	}
 
 	function letter(index: number): string {
 		return String.fromCharCode(65 + index);
@@ -108,6 +170,7 @@
 	function removeChoice(index: number) {
 		if (!block || checked === null) return;
 		const draft = draftOf(block);
+		if (expectedErrors) setErrors(errorsAfterRemoval(index, draft.choices.length));
 		draft.choices.splice(index, 1);
 		expectedAnswer = formatChoiceAnswer(choiceIndexesAfterRemoval(checked, index));
 		write(draft);
@@ -138,6 +201,38 @@
 		write({ ...draftOf(block), shuffle: value });
 	}
 </script>
+
+<!-- Message d'une mauvaise option ; bonne option : seulement s'il lui en reste un, à effacer -->
+{#snippet choiceMessage(index: number)}
+	{@const error = errorOf(index)}
+	{@const isCorrect = !textMode && checked !== null && checked.includes(index)}
+	{#if error || !isCorrect}
+		<div class="space-y-1 pl-10">
+			<Input
+				value={error?.message ?? ''}
+				oninput={(event) => setMessage(index, event.currentTarget.value)}
+				maxlength={TEXT_MAX}
+				disabled={!error && (expectedErrors?.length ?? 0) >= ERRORS_MAX}
+				placeholder="Message si l'élève coche ce choix (facultatif)"
+				aria-label="Message si l'élève coche {letter(index)}"
+			/>
+			{#if error}
+				<Input
+					value={error.label ?? ''}
+					oninput={(event) => setLabel(index, event.currentTarget.value)}
+					maxlength={LABEL_MAX}
+					placeholder="Nom court (pour vous, facultatif)"
+					aria-label="Nom court pour {letter(index)} (facultatif)"
+				/>
+			{/if}
+			{#if error && isCorrect}
+				<p class="text-xs text-destructive">
+					Ce choix est une bonne réponse : efface son message, sinon le modèle ne se générera pas.
+				</p>
+			{/if}
+		</div>
+	{/if}
+{/snippet}
 
 <div class="space-y-3 rounded-md border p-3" data-testid="choice-case-{caseNumber}">
 	<p class="text-sm font-medium">Case {caseNumber} : choix</p>
@@ -246,8 +341,41 @@
 						</Button>
 					{/if}
 				</div>
+				{@render choiceMessage(index)}
 			{/each}
 		</div>
+
+		{#if computedErrors.length > 0}
+			<div class="text-xs text-muted-foreground" data-testid="messages-calcules">
+				<p>Messages dont le numéro de choix est calculé :</p>
+				<ul class="list-inside list-disc">
+					{#each computedErrors as error, i (i)}
+						<li>{error.answer} : {error.message}</li>
+					{/each}
+				</ul>
+			</div>
+		{/if}
+
+		{#if strayErrors.length > 0}
+			<div
+				class="flex items-center justify-between gap-2 rounded-md border border-destructive/40 p-2 text-xs text-destructive"
+				data-testid="erreurs-prevues-orphelines"
+			>
+				<p>
+					Erreur(s) prévue(s) qui ne vont avec aucun choix ({strayErrors
+						.map((e) => e.answer)
+						.join(' ; ')}) : le modèle ne se générera pas.
+				</p>
+				<Button
+					variant="outline"
+					size="sm"
+					type="button"
+					onclick={() => setErrors((expectedErrors ?? []).filter((e) => !strayErrors.includes(e)))}
+				>
+					Retirer
+				</Button>
+			</div>
+		{/if}
 
 		<div class="flex flex-wrap gap-2">
 			{#if editable}

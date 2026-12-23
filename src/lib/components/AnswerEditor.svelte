@@ -141,8 +141,9 @@
 	}
 </script>
 
-<!-- Erreurs prévues restées sur une case devenue choix ou figure : la génération
-	les refuse, le prof doit pouvoir les voir et les retirer -->
+<!-- Erreurs prévues restées sur une case devenue figure de travail : la génération
+	les refuse, le prof doit pouvoir les voir et les retirer (case choix : sa carte
+	le fait, `ChoiceCaseEditor`) -->
 {#snippet strayErrors(blank: TemplateBlank)}
 	{#if (blank.expectedErrors?.length ?? 0) > 0}
 		<div
@@ -150,8 +151,8 @@
 			data-testid="erreurs-prevues-orphelines"
 		>
 			<p>
-				Cette case garde {blank.expectedErrors?.length} erreur(s) prévue(s), qui ne vont que sur une case
-				à écriture mathématique ou une case texte : le modèle ne se générera pas.
+				Cette case garde {blank.expectedErrors?.length} erreur(s) prévue(s), qui ne vont pas sur une figure
+				de travail : le modèle ne se générera pas.
 			</p>
 			<Button
 				variant="outline"
@@ -230,9 +231,9 @@
 								ordinal={choiceOrdinal(index)}
 								caseNumber={index + 1}
 								bind:expectedAnswer={blank.expectedAnswer}
+								bind:expectedErrors={blank.expectedErrors}
 								editable={!statementShared}
 							/>
-							{@render strayErrors(blank)}
 							{@render strayAlsoAccepted(blank, index)}
 						{:else}
 							<div class="flex gap-3">
