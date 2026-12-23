@@ -1,7 +1,7 @@
 """Écrit les 18 modèles neufs du chantier series-4e-espace (4e, « Construire en pointe : pyramides et cônes ») dans le
 dossier donné (scripts/questions/4e-series-espace).
 
-Phase 0 validée par David le 2026-12-23 : docs/wip/series-4e-espace-progress.md, section « Lot des modèles : phase 0 ».
+Phase 0 validée par David le 2026-12-23 : docs/archive/wip/series-4e-espace-progress.md, section « Lot des modèles : phase 0 ».
 
 Formes (comme le lot series-5e-volumes) : Cours = cartes à retourner (`courseCard`) et vrai/faux (`melanger: non`,
 Vrai = 0, Faux = 1), intention `course` ; Méthodes = choix SIMPLE sans calcul (bonne proposition écrite en premier) ou

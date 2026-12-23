@@ -2,19 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 : brouillons créés, publiés complétés, migration de rangement écrite._
+_Clos le 2026-12-23 : 16 séries en prod, dernier chapitre de 4e._
 
-- **État** : 18 brouillons en prod et 4 publiés complétés (lancés par David) ; migration
-  `20261223170546_questions_4_series_espace_rangement_tags` écrite, rouge sans elle (5 échecs), verte avec (1 029)
-- **Prochaine action** : après `security-auditor` sans point bloquant, PR, merge, `db:migrate` (4 conditions, lister
-  avant), relecture par David dans `/dev/modeles?noeud=4&statut=draft`, puis fichier des séries
-- **En attente de David** : rien avant la relecture
-- **Pièges** : bloc `patron` sans cône (patron du cône à dessiner en `figure`) ; cône plat refusé (hauteur > 0,5 × rayon)
-- **Worktree** : `../ubumaths-wt-series-4e-espace`, branche `feat/series-4e-espace`
+- **État** : 18 modèles neufs publiés, 4 publiés complétés (erreurs prévues), 16 séries créées et rattachées au modèle
+  de chapitre (15 typées avec notion et partie, 1 en Préparation ; vérifié en prod)
+- **Suite** : Préparations des niveaux suivants, dans le journal de 4e (`docs/wip/quatrieme-progress.md`)
 
 ---
 
-Skill `series-chapitre`, niveau `4`, chapitre 15 (le dernier) du [journal d'année](quatrieme-progress.md).
+Skill `series-chapitre`, niveau `4`, chapitre 15 (le dernier) du [journal d'année](../../wip/quatrieme-progress.md).
 
 ## Chapitre (prod, lecture seule, 2026-12-23)
 
@@ -45,7 +41,7 @@ Skill `series-chapitre`, niveau `4`, chapitre 15 (le dernier) du [journal d'ann�
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-23)
 
-Données : [`questions/series-4e-espace-composition.py`](questions/series-4e-espace-composition.py) (`--total`).
+Données : [`questions/series-4e-espace-composition.py`](../../wip/questions/series-4e-espace-composition.py) (`--total`).
 Page unique : https://claude.ai/artifact/N8oHweF5WrUswHGFxdRSkK
 
 | Partie                     | Groupe                | Notion                | Types                                       |
@@ -167,3 +163,5 @@ coïncide (r = 2 : πr² = 2πr) par une autre vraie erreur.
   qui en vaudrait une autre reprend la première de la case.
 - 2026-12-23 : 18 brouillons créés et 4 publiés complétés en prod par David ; migration de rangement écrite (18 rangés,
   0 refus), prouvée rouge puis verte.
+- 2026-12-23 : `security-auditor` sans point bloquant ; PR #4500 mergée ; `db:migrate` (seule migration en attente) ;
+  rangement vérifié en prod (18 modèles, 18 points, tous en brouillon).
