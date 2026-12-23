@@ -145,7 +145,6 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 				instructions,
 				available_from,
 				closes_at,
-				show_corrections,
 				worksheets!inner (
 					id,
 					title,
@@ -418,7 +417,8 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 			instructions: assignment.instructions,
 			available_from: assignment.available_from,
 			closes_at: assignment.closes_at,
-			show_corrections: assignment.show_corrections ?? false,
+			// Ce que l'élève peut lire, pas l'interrupteur du prof (L239)
+			show_corrections: exercises.some((exercise) => exercise.correction_visible),
 			class_name: studentClass?.name || null,
 			read_only: readOnly,
 			...(shuffledRows ? { shuffled: true } : {}),
