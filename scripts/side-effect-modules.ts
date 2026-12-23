@@ -30,6 +30,7 @@
  */
 export const MODULES_WITH_SIDE_EFFECTS: ReadonlySet<string> = new Set([
 	'exercises/typst/exercise-typst-generator.ts',
+	'games/epures/epures.ts',
 	'geometry-core/dsl/builtins.ts',
 	'math-terminal/cli.ts',
 	'mathAST/cli/cli.ts',
