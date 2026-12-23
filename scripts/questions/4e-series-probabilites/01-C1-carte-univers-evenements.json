@@ -1,0 +1,33 @@
+{
+	"id": "bbd725c3-26c1-40d4-90b7-627c368d38f0",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "4-046"
+	},
+	"title": "Cours : l'univers et les évènements",
+	"description": "Carte de cours : issue, univers, évènement écrit entre accolades, évènement réalisé ; exemple du dé",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que l'**univers** d'une expérience aléatoire ? Qu'est-ce qu'un **évènement** ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **issue** est un résultat possible. L'**univers** est l'ensemble de toutes les issues, écrit entre accolades : pour un dé à six faces, $\\{1 ; 2 ; 3 ; 4 ; 5 ; 6\\}$.",
+					"Un **évènement** est un ensemble d'issues : « obtenir un nombre pair », c'est $\\{2 ; 4 ; 6\\}$.",
+					"Un évènement est **réalisé** quand l'issue obtenue est dedans : si on obtient $4$, $\\{2 ; 4 ; 6\\}$ est réalisé ; si on obtient $5$, il ne l'est pas."
+				]
+			},
+			"hint": "Pense aux résultats possibles d'un dé."
+		}
+	],
+	"testSpecs": []
+}

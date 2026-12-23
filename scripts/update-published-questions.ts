@@ -1492,6 +1492,13 @@ const POURCENTAGES_ERREURS_4: readonly string[] = [
 	'4f599434-9927-4420-bf62-f8047ca65bec' // 4 « Calculer avec des pourcentages »
 ];
 
+/** Chantier `series-4e-probabilites` : erreurs prévues ajoutées aux modèles publiés de 4e repris dans les séries du
+ *  chapitre « Calculer ses chances : les probabilités » ; rien d'autre ne change */
+const PROBABILITES_ERREURS_4: readonly string[] = [
+	'4d716358-ccc6-42c1-a862-f738aa134357', // 4 « Décrire une expérience aléatoire »
+	'abd1eeb7-24dd-4f51-bb29-0c85223cd553' // 4 « Contraire, réunion, intersection »
+];
+
 /** Chantier `series-1gen-independance` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
  *  du chapitre « Répéter une expérience : l'indépendance » (1re générale) ; rien d'autre ne change */
 const SERIES_1GEN_INDEPENDANCE: readonly string[] = [
@@ -1969,6 +1976,10 @@ const LOTS: Record<string, Lot> = {
 	'pourcentages-erreurs-4': {
 		dossier: 'scripts/questions/4e-series-pourcentages-erreurs',
 		cibles: POURCENTAGES_ERREURS_4
+	},
+	'probabilites-erreurs-4': {
+		dossier: 'scripts/questions/4e-series-probabilites-erreurs',
+		cibles: PROBABILITES_ERREURS_4
 	},
 	'equations-erreurs-5': {
 		dossier: 'scripts/questions/5e-series-equations-erreurs',

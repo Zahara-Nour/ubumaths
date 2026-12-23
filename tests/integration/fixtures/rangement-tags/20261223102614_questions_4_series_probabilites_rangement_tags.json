@@ -1,0 +1,241 @@
+{
+	"migration": "supabase/migrations/20261223102614_questions_4_series_probabilites_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "bbd725c3-26c1-40d4-90b7-627c368d38f0",
+			"title": "Cours : l'univers et les évènements",
+			"fichier": "01-C1-carte-univers-evenements.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["4-046"]
+		},
+		{
+			"id": "94752ff5-cf72-4c3d-b967-f4a7dea8747b",
+			"title": "Cours : vrai ou faux sur l'univers et les évènements",
+			"fichier": "02-C2-vrai-faux-univers-evenements.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["4-046"]
+		},
+		{
+			"id": "6a8f947a-8022-4050-b670-5140762dc3b4",
+			"title": "Choisir l'univers d'une expérience",
+			"fichier": "03-A1-choisir-l-univers.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["4-046"]
+		},
+		{
+			"id": "c59cfdf0-3b8b-4908-bedf-c4b2b604a632",
+			"title": "Cours : contraire, réunion, intersection",
+			"fichier": "04-C3-carte-contraire-reunion-intersection.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["4-047"]
+		},
+		{
+			"id": "c87743f4-9516-48c7-b4b8-f0972d8a6ed7",
+			"title": "Cours : vrai ou faux sur le contraire, « et », « ou »",
+			"fichier": "05-C4-vrai-faux-contraire-et-ou.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["4-047"]
+		},
+		{
+			"id": "d9dd3ea3-4bef-4ed9-a837-560ef156875e",
+			"title": "Méthode : traduire une phrase avec ∩, ∪ ou la barre",
+			"fichier": "06-M1-methode-traduire-une-phrase.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["4-047"]
+		},
+		{
+			"id": "51eae167-4577-4a69-a584-96802c56606f",
+			"title": "Problème : les dossards des joueurs",
+			"fichier": "07-P1-probleme-dossards.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["4-047"]
+		},
+		{
+			"id": "38f4e971-24fe-4255-a2b1-804e24c7dbfc",
+			"title": "Cours : la probabilité d'un évènement",
+			"fichier": "08-C5-carte-probabilite-d-un-evenement.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "probabilité simple",
+			"points": ["4-048"]
+		},
+		{
+			"id": "b458a0e6-e5bb-4981-8086-0e5d1ea3fb40",
+			"title": "Cours : vrai ou faux sur la probabilité d'un évènement",
+			"fichier": "09-C6-vrai-faux-probabilite-d-un-evenement.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "probabilité simple",
+			"points": ["4-048"]
+		},
+		{
+			"id": "7401f7f9-e50a-4391-a81b-7814868250a5",
+			"title": "Méthode : favorables ÷ total, quand et comment ?",
+			"fichier": "10-M2-methode-favorables-sur-total.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "probabilité simple",
+			"points": ["4-048"]
+		},
+		{
+			"id": "491512a0-5d19-4b3f-9aa0-6f1ed44f96b7",
+			"title": "Problème : retrouver le contenu d'une urne",
+			"fichier": "11-P2-probleme-contenu-d-une-urne.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "probabilité simple",
+			"points": ["4-048"]
+		},
+		{
+			"id": "8e25b3bb-f8ff-4d74-8375-1b6166934e3c",
+			"title": "Cours : la probabilité de l'évènement contraire",
+			"fichier": "12-C7-carte-evenement-contraire.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "probabilité simple",
+			"points": ["4-079"]
+		},
+		{
+			"id": "d6ae6f3c-13ad-46cb-800d-382d611ccc2e",
+			"title": "Cours : vrai ou faux sur l'évènement contraire",
+			"fichier": "13-C8-vrai-faux-evenement-contraire.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "probabilité simple",
+			"points": ["4-079"]
+		},
+		{
+			"id": "5827512a-dc43-48bf-9c30-c8323e77525c",
+			"title": "Méthode : dire le contraire et s'en servir",
+			"fichier": "14-M3-methode-dire-le-contraire.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "probabilité simple",
+			"points": ["4-079"]
+		},
+		{
+			"id": "0ce1912d-80fb-45a9-a65d-e2e7204f51e9",
+			"title": "Cours : une expérience à deux épreuves",
+			"fichier": "15-C9-carte-deux-epreuves.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": null,
+			"points": ["4-049"]
+		},
+		{
+			"id": "075517a9-d583-4538-907b-35f6bc8a057f",
+			"title": "Cours : vrai ou faux sur deux épreuves",
+			"fichier": "16-C10-vrai-faux-deux-epreuves.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": null,
+			"points": ["4-049"]
+		},
+		{
+			"id": "805fc434-f46c-4830-97c9-243d1de1daf5",
+			"title": "Méthode : organiser les issues de deux épreuves",
+			"fichier": "17-M4-methode-organiser-les-issues.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": null,
+			"points": ["4-049"]
+		},
+		{
+			"id": "a6bc7caf-1923-409f-86a1-6ca200f7c597",
+			"title": "Cours : distribution des fréquences et des probabilités",
+			"fichier": "18-C11-carte-deux-distributions.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "fréquences",
+			"points": ["4-050"]
+		},
+		{
+			"id": "c0090a3d-ead0-4c55-9fb1-a5a7a851f84d",
+			"title": "Cours : vrai ou faux sur les fréquences et les probabilités",
+			"fichier": "19-C12-vrai-faux-frequences-probabilites.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "fréquences",
+			"points": ["4-050"]
+		},
+		{
+			"id": "73a3f6d0-b3b3-486c-a82f-50e3c1e9bc48",
+			"title": "Méthode : comparer des fréquences à des probabilités",
+			"fichier": "20-M5-methode-comparer-frequences-probabilites.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "fréquences",
+			"points": ["4-050"]
+		},
+		{
+			"id": "3b5c3798-0859-47c1-be01-233afbe1ba78",
+			"title": "Comparer deux diagrammes : observé et calculé",
+			"fichier": "21-A2-comparer-deux-diagrammes.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "fréquences",
+			"points": ["4-050"]
+		},
+		{
+			"id": "27ff1c98-c970-413c-b899-a0785579063b",
+			"title": "Cours : la fluctuation des fréquences",
+			"fichier": "22-C13-carte-fluctuation.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "fréquences",
+			"points": ["4-051"]
+		},
+		{
+			"id": "e701e279-2bc3-412a-bcb8-dff53ed41e74",
+			"title": "Cours : vrai ou faux sur la fluctuation des fréquences",
+			"fichier": "23-C14-vrai-faux-fluctuation.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "fréquences",
+			"points": ["4-051"]
+		},
+		{
+			"id": "982e0271-f2b4-4f32-9803-02bb7dc0ed60",
+			"title": "Scratch : compléter une simulation",
+			"fichier": "24-ALG1-scratch-completer-une-simulation.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": null,
+			"points": ["4-068"]
+		},
+		{
+			"id": "f5fad2c2-d931-46f5-a8b4-535031a3b997",
+			"title": "Scratch : prévoir le résultat d'une simulation",
+			"fichier": "25-ALG2-scratch-prevoir-le-resultat.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": null,
+			"points": ["4-068"]
+		},
+		{
+			"id": "017bb29c-0163-459e-9c7b-12051aa9f11e",
+			"title": "Scratch : ranger les lignes d'une simulation",
+			"fichier": "26-ALG3-scratch-ranger-les-lignes.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": null,
+			"points": ["4-068"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
