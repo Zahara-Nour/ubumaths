@@ -391,7 +391,8 @@ _Vérifié le 2026-12-08._
   moteurs de Chrome et de Safari. Envoyée **après** le signalement (`/screenshot`), et seulement
   si elle a été montrée : ratée ou en retard, le signalement part sans elle. ⚠️ `PRIVATE_SEGMENTS` : pages sans image, à
   compléter pour toute nouvelle page de conversation ; un composant de conversation posé ailleurs
-  porte `data-capture="exclude"` (`TutorChat`, `ChatBot`). ⚠️ `maskSecrets` ne masque que
+  porte `data-capture="exclude"` (`TutorChat`, `ChatBot`, messages
+  d'une proposition d'échange, mot de passe provisoire d'un élève). ⚠️ `maskSecrets` ne masque que
   les mots de passe, affichés compris (`data-secret`, posé par `MyPasswordInput`) : tous les textes tapés
   masqués, on ne comprenait plus le problème (David, 2026-12-23).
 - **Travail en cours** (`work-in-progress.svelte.ts`, `session_context.work`) : `QuestionCard`,

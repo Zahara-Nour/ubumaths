@@ -2,9 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, après #4486._
+_Mis à jour le 2026-12-23, avec la PR des textes tapés visibles._
 
-- **État** : les 3 parties du découpage sont mergées (#4479, #4484, #4486), politique de
+- **État** : les 3 parties du découpage sont mergées (#4479, #4484, #4486), puis
+  textes tapés visibles sur l'image, mots de passe seuls masqués ; politique de
   confidentialité v1.8 comprise ; aucune migration en attente ; tout arrive chez les élèves au prochain
   `pnpm deploy:prod`
 - **Prochaine action** : au feu vert de David, clore : archiver ce journal (le durable est déjà dans
