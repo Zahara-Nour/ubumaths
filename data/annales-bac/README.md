@@ -44,6 +44,8 @@ Un exercice = trois fichiers dans `data/annales-bac/<année>/`, de même base `<
 - `courbe` : `nom=` = une lettre latine ou `\mathcal{C}`, avec indice ; `sur [a ; b]` dessine un rond aux bornes visibles : borne hors fenêtre.
 - Trop larges sur iPhone : `P(…)=P(…)×P_…(…)=…×…=…` sur une ligne ; une longue équation suivie de `&\iff&`.
 - `variation` : jamais `{,}` (la virgule coupe la colonne), écrire `6.5` ; case vide `+inf: \,, bottom`.
+- `courbe` : aire entre deux courbes `aire: f ; g ; 0 ; pi/2 hachures` (ou `aire: f ; 0 ; 2`) ; jamais de fausse fonction pour dessiner
+  des hachures ou placer un nom. 10 fonctions au plus ; pas d'indice dans un nom de point (`A0`).
 - `courbe` : fonctions de `x` seulement ; point décimal dans `points:`. `\vec{n}_1` et `\vec{n}\,'`, jamais `\vec{n_1}`.
 - Dans une sous-question a), une formule hors ligne n'a que 300 px environ.
 

@@ -41,15 +41,8 @@ $$J=\displaystyle\int_0^{\frac{\pi}{2}}\mathrm{e}^{x}\cos(x)\,\mathrm{d}x.$$
    x: 0 ; 4
    y: 0 ; 9
    grille: 1 ; 2
-   f(x) = exp(x)*sin(x)   bleu   nom=\mathcal{C}_f
-   g(x) = x+0*sqrt((x-0)*(3.1416-x)) sur [0 ; 3.29868]   noir
-   b(x) = 1.5708+1619.8*(x-1.5698)+0*sqrt((x-1.5698)*(1.5718-x)) sur [1.5697 ; 1.5719]   noir
-   p(x) = 785.4*(x-1.5698)+0*sqrt((x-1.5698)*(1.5718-x)) sur [1.5697 ; 1.5719]   noir pointillé
-   h2(x) = 2.2-2*x+0*sqrt((x-0.594)*(0.733-x)) sur [0.58705 ; 0.73995]   noir
-   h3(x) = 3.3-2*x+0*sqrt((x-0.82)*(1.1-x)) sur [0.806 ; 1.114]   noir
-   h4(x) = 4.4-2*x+0*sqrt((x-1.019)*(1.467-x)) sur [0.9966 ; 1.4894]   noir
-   h5(x) = 5.5-2*x+0*sqrt((x-1.201)*(1.5708-x)) sur [1.18251 ; 1.58929]   noir
-   h6(x) = 6.6-2*x+0*sqrt((x-1.371)*(1.5708-x)) sur [1.36101 ; 1.58079]   noir
-   c(x) = 0.5+0*sqrt((x-1.5695)*(1.572-x)) sur [1.569 ; 1.5725]   noir   nom=\mathcal{C}_g
+   f(x) = exp(x)*sin(x) sur [0 ; pi]   bleu   nom=\mathcal{C}_f
+   g(x) = x sur [0 ; pi]   noir   nom=\mathcal{C}_g
+   aire: f ; g ; 0 ; pi/2 hachures
    description: La courbe de f part de l'origine, monte jusqu'à environ 7,5 puis redescend à 0 pour x = π. La droite d'équation y = x la coupe à l'origine et un peu avant 3. Le domaine hachuré est entre la droite, en dessous, et la courbe de f, au-dessus, de x = 0 à x = π/2.
    ```

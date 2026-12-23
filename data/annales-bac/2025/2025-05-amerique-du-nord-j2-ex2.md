@@ -33,10 +33,8 @@ On désigne par $(v_n)$ la suite définie pour tout entier naturel $n$ par $v_n=
    x: -0.2 ; 2.2
    y: -0.2 ; 1.2
    grille: 1 ; 0.5
-   t(x) = 0.5766+0*sqrt((x-1.779)*(1.781-x)) sur [1.778 ; 1.782]   bleu   nom=T
-   c(x) = 0.5+0*sqrt((x-1.999)*(2.001-x)) sur [1.998 ; 2.002]   rouge   nom=\mathcal{C}
-   f(x) = ln(x)   rouge
-   g(x) = x-1   bleu
+   f(x) = ln(x)   rouge   nom=\mathcal{C}
+   g(x) = x-1   bleu   nom=T
    points: A0(2 ; 0), A1(1.414 ; 0), A2(1.189 ; 0)
    description: La courbe C de la fonction ln et sa tangente T au point d'abscisse 1. T est au-dessus de C, et les deux se confondent presque près de 1. Sur l'axe des abscisses, les points A0, A1 et A2, de plus en plus proches de 1.
    ```

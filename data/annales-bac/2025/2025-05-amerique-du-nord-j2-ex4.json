@@ -15,5 +15,8 @@
 	],
 	"tags": [],
 	"official": null,
-	"notes": []
+	"notes": [
+		"Figure : quadrillage léger ajouté ; le segment vertical sous le domaine hachuré n'est pas repris.",
+		"Les deux intégrales I et J, sur une ligne dans la source, sont sur deux lignes."
+	]
 }

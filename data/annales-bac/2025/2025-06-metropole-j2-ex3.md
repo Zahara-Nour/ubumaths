@@ -19,13 +19,13 @@
    x: -1 ; 13
    y: -1 ; 9
    grille: 1 ; 1
-   f(x) = 50*(x^0.0195-1)*ln(x)   bleu
+   f(x) = 50*(x^0.0195-1)*ln(x)   bleu   nom=\mathcal{C}_f
    t(x) = 0.5226*x+0.1218   rouge   nom=T
    points: A(8 ; f(8))
    description: Fig. 1. La courbe de f descend très vite près de l'axe des ordonnées, touche l'axe des abscisses au point d'abscisse 1, puis remonte. La droite T touche la courbe au point A d'abscisse 8. La courbe est au-dessus de T près de 0, puis en dessous de T de part et d'autre de A.
    ```
 
-   *Fig. 1 (en bleu, la courbe $\mathcal{C}_f$ ; en rouge, la tangente $T$)*
+   *Fig. 1*
 
    **Affirmation 3 :** D'après le graphique, la fonction $f$ est convexe sur son ensemble de définition.
 4. **Affirmation 4 :** Pour tout réel $x>0$, $\ln(x)-x+1\leqslant0$, où $\ln$ désigne la fonction logarithme népérien.

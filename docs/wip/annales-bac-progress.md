@@ -4,11 +4,11 @@
 
 _Mis à jour le 2026-12-23, PR 8 (import 2025) commencée._
 
-- **État** : 486 exercices classés, lot 7d en prod. **PR 8 ouverte sur sa branche** : les deux premières annales (Amérique
-  du Nord mai J1, ex. 1 et 2) sont rédigées, énoncé et correction, dans `data/annales-bac/2025/`. Rien en base.
-- **En attente de David** : rien. Les deux annales sont validées comme modèle (2026-12-23) : plus de relecture une par une.
-- **Prochaine action** : rédiger les 71 autres (73 à importer : Asie juin J1 ex. 3 et 4 et Métropole juin J1 ex. 2 sont
-  déjà en base), sujet par sujet, puis l'import. Fait = fichiers présents dans `data/annales-bac/2025/`. § « PR 8 ».
+- **État** : 486 exercices classés, lot 7d en prod. **PR 8 en cours sur sa branche** : rédaction des 73 annales de 2025
+  (énoncé, correction, classement `.json`), une base de fichiers par exercice dans `data/annales-bac/2025/`. Rien en base.
+- **En attente de David** : rien. Modèle validé le 2026-12-23 : plus de relecture une par une.
+- **Prochaine action** : finir les sujets sans fichier (guide : `data/annales-bac/README.md` ; un rédacteur par paire de sujets,
+  relu avant commit), puis l'import, les revues, la suppression de la page d'aperçu et la PR. § « PR 8 ».
 - **Avec correction** : l'ADR 0058 (point 10) amende la décision E. « Sans correction », écrit ici avant, était une erreur.
 - **Non bloquant** : hésitations de classement des lots 7c et 7d ; `deploy:prod`, à la demande de David.
 - **Pièges** : contenu dans `exercise_versions.variations`. `extern/` : `/Users/david/Coding/js/ubumaths/extern/banque-bac/`.
@@ -985,3 +985,17 @@ où elle reste cachée, par la page **et** par l'API (policies vérifiées en pr
 | AN mai J1 ex. 2 | Une suite et sa suite auxiliaire | Application | Suites, Récurrence, Limites de suites                                                | TSPE-386, 392, 577, 578, 1SPE-377           | `python` |
 
 Aucun point de Tle complémentaires : ni Bienaymé-Tchebychev ni la récurrence n'y sont au programme.
+
+**Relus et acceptés (2026-12-23)** : Amérique du Nord mai J1, J2 et J2 secours, Asie juin J1 et J2, Métropole juin J1 et J2,
+Centres étrangers juin J1 et J2.
+
+**Classement** : il vit désormais dans le `.json` de chaque annale (le tableau ci-dessus n'est plus tenu).
+
+**Sujets sans PDF officiel** (énoncé recoupé avec nos sources seulement, `"official": null`) : Amérique du Nord J2 et J2 secours,
+Asie J2 et septembre, Polynésie J1, J2 et septembre, Amérique du Sud J2. L'index d'Eduscol refuse les accès automatiques :
+David peut les y télécharger à la main ; non bloquant.
+
+**Outil complété au passage** : bloc `courbe`, aire entre deux courbes et hachures (`aire: f ; g ; a ; b hachures`), nom de
+courbe à l'écart des axes, des autres courbes et de son propre trait.
+
+**À inscrire au registre des écarts** : `\widehat{ABC}` au chapeau décalé (WebKit) ; `check:ubumark` muet sur un `probtree` invalide.
