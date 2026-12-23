@@ -12,9 +12,9 @@
  * // Load config on mount
  * onMount(() => bugReportsConfigStore.load());
  *
- * // Check if FAB should be shown (reactive)
+ * // « Un souci ? » affiché ? (réactif)
  * {#if bugReportsConfigStore.fabEnabled}
- *   <BugReportFAB />
+ *   <ReportProblemButton place="header" />
  * {/if}
  * </script>
  * ```

@@ -19,6 +19,7 @@
 	} from '@lucide/svelte';
 	import MarkdownRenderer from '#lib/components/markdown/MarkdownRenderer.svelte';
 	import { genericFunctionsConfig } from '#lib/components/markdown/utils/math-utils.ts';
+	import ReportProblemButton from '#lib/components/bug-reports/ReportProblemButton.svelte';
 	import ReportErrorButton from '#lib/components/worksheets/ReportErrorButton.svelte';
 	import TutorChat from '#lib/components/tutor/TutorChat.svelte';
 	import TutorFAB from './TutorFAB.svelte';
@@ -179,6 +180,7 @@
 								onReportCreated={(report) => onReportCreated(exercise.id, report)}
 							/>
 						{/if}
+						<ReportProblemButton place="page" />
 						<Button variant="ghost" size="icon" onclick={closeModal} aria-label="Fermer">
 							<X class="h-5 w-5" />
 						</Button>
@@ -367,6 +369,7 @@
 							onReportCreated={(report) => onReportCreated(exercise.id, report)}
 						/>
 					{/if}
+					<ReportProblemButton place="page" />
 					<Button variant="ghost" size="icon" onclick={closeModal} aria-label="Fermer">
 						<X class="h-5 w-5" />
 					</Button>

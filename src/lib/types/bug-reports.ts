@@ -36,6 +36,13 @@ export const BUG_REPORT_CATEGORY_LABELS: Record<BugReportCategory, string> = {
 	other: 'Autre'
 };
 
+/** Les choix du panneau « Un souci ? » : chacun envoie le signalement. */
+export const BUG_REPORT_CHOICES: readonly { category: BugReportCategory; label: string }[] = [
+	{ category: 'bug', label: 'Ça ne marche pas' },
+	{ category: 'content', label: 'Erreur dans l’exercice' },
+	{ category: 'other', label: 'Autre' }
+];
+
 export const BUG_REPORT_SEVERITY_LABELS: Record<BugReportSeverity, string> = {
 	low: 'Faible',
 	medium: 'Moyenne',
@@ -153,6 +160,12 @@ export interface BugReportSessionContext {
 	// Web Vitals (client-side)
 	webVitals?: WebVitalsMetrics;
 
+	/** Version du site ouverte dans le navigateur */
+	appVersion?: string;
+
+	/** Page d'erreur affichée : son code (404, 500…) */
+	pageStatus?: number;
+
 	// Additional context
 	exerciseId?: string;
 	exerciseType?: string;
@@ -167,9 +180,12 @@ export interface BugReportSessionContext {
 /** Create bug report request body */
 export interface CreateBugReportRequest {
 	category: BugReportCategory;
-	severity: BugReportSeverity;
-	title: string;
-	description: string;
+	severity?: BugReportSeverity;
+	/** Absent : composé par le serveur (le choix et le titre de la page) */
+	title?: string;
+	pageTitle?: string;
+	/** Phrase facultative */
+	description?: string;
 	pageUrl?: string;
 	userAgent?: string;
 	viewportSize?: string;
@@ -256,7 +272,7 @@ export const DEFAULT_BUG_REPORTS_CONFIG: BugReportsConfig = {
 /** Config feature flag labels (French UI) */
 export const BUG_REPORTS_CONFIG_LABELS: Record<keyof Omit<BugReportsConfig, 'updatedAt'>, string> =
 	{
-		fabEnabled: 'Bouton de signalement (FAB)',
+		fabEnabled: 'Bouton « Un souci ? »',
 		freezeDetectionEnabled: 'Détection des freezes',
 		freezePromptEnabled: 'Alerte freeze (15s)',
 		autoReportEnabled: 'Rapport automatique (30s)'
@@ -267,7 +283,7 @@ export const BUG_REPORTS_CONFIG_DESCRIPTIONS: Record<
 	keyof Omit<BugReportsConfig, 'updatedAt'>,
 	string
 > = {
-	fabEnabled: 'Affiche le bouton flottant pour signaler un bug',
+	fabEnabled: 'Affiche le bouton de signalement dans la barre du haut et les séances',
 	freezeDetectionEnabled: 'Active la détection automatique des ralentissements',
 	freezePromptEnabled: 'Affiche une alerte après 15 secondes de freeze',
 	autoReportEnabled: 'Envoie automatiquement un rapport après 30 secondes de freeze'

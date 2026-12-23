@@ -235,7 +235,7 @@ export function generateClaudeCodeExport(report: BugReportWithAuthor): ClaudeCod
 	// Description
 	sections.push('## Description du problème');
 	sections.push('');
-	sections.push(report.description);
+	sections.push(report.description || '_Aucune phrase écrite par l’auteur._');
 	sections.push('');
 
 	// Technical context
@@ -245,6 +245,8 @@ export function generateClaudeCodeExport(report: BugReportWithAuthor): ClaudeCod
 	// Page info
 	sections.push('### Page concernée');
 	sections.push(`- **URL**: ${report.page_url || 'Non capturée'}`);
+	if (context.pageStatus) sections.push(`- **Page d'erreur affichée**: ${context.pageStatus}`);
+	sections.push(`- **Version du site**: ${context.appVersion || 'Non capturée'}`);
 	sections.push(`- **Viewport**: ${report.viewport_size || 'Non capturé'}`);
 	sections.push(`- **Navigateur**: ${parseBrowserInfo(report.user_agent || '')}`);
 	sections.push(`- **OS**: ${parseOsInfo(report.user_agent || '')}`);
@@ -304,8 +306,10 @@ export function generateClaudeCodeExport(report: BugReportWithAuthor): ClaudeCod
 		sections.push('### Actions utilisateur récentes');
 		sections.push('');
 
-		for (let i = 0; i < Math.min(context.recentActions.length, 15); i++) {
-			const action = context.recentActions[i];
+		// Les 15 dernières : celles qui précèdent le problème
+		const lastActions = context.recentActions.slice(-15);
+		for (let i = 0; i < lastActions.length; i++) {
+			const action = lastActions[i];
 			const time = formatTime(action.timestamp);
 			sections.push(`${i + 1}. \`${time}\` - ${action.type} sur \`${action.target}\``);
 		}

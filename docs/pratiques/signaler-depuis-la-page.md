@@ -37,7 +37,7 @@ la même page, au même format et avec le même compte, par `pnpm voir` : le ret
 commande toute prête.
 
 Ce bouton n'existe **que sur les serveurs de travail**. Élèves et profs ne le voient jamais : il
-n'est même pas dans le site en prod. À ne pas confondre avec le bouton « Signaler un problème » des
+n'est même pas dans le site en prod. À ne pas confondre avec le bouton « Un souci ? » des
 tableaux de bord, qui existe en prod et envoie un signalement à l'admin
 ([surveillance-des-erreurs.md](../systeme/surveillance-des-erreurs.md)).
 

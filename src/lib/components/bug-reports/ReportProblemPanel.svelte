@@ -1,0 +1,145 @@
+<!--
+	ReportProblemPanel
+	==================
+	Signaler un problème en deux gestes (chantier `un-souci`, phase 0 validée par David le
+	2026-12-23) : une phrase facultative, trois choix, et chaque choix envoie aussitôt. Le
+	reste part tout seul : page, version du site, navigateur, écran, dernières actions ; les
+	erreurs sont jointes par le serveur, pour l'admin seul.
+
+	En haut de l'écran : en bas, le clavier du téléphone cacherait les choix. Un envoi raté
+	laisse le panneau ouvert et la phrase intacte.
+-->
+
+<script lang="ts">
+	import { refreshAll } from '$app/navigation';
+	import { page } from '$app/state';
+	import * as Dialog from '#lib/components/ui/dialog/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { Textarea } from '#lib/components/ui/textarea/index.ts';
+	import { toaster } from '#lib/stores/toaster.svelte.ts';
+	import {
+		BUG_REPORT_CHOICES,
+		type BugReportCategory,
+		type CreateBugReportRequest
+	} from '#lib/types/bug-reports.ts';
+	import { getFreezeDetectionContext } from '#lib/utils/freezeDetection.ts';
+	import { getRawVersion } from '#lib/utils/version.ts';
+	import { problemReport } from './problem-report.svelte.ts';
+
+	// Constantes
+	const MAX_NOTE = 5000;
+
+	// Variables
+	let note = $state('');
+	let sending = $state(false);
+	let failure = $state<string | null>(null);
+	let content = $state<HTMLElement | null>(null);
+
+	// Functions
+
+	/** Lu au moment de l'envoi, jamais avant : la page change sans que ce composant soit recréé. */
+	function buildReport(category: BugReportCategory): CreateBugReportRequest {
+		return {
+			category,
+			description: note.trim(),
+			pageTitle: document.title.replace(/\s*[|–-]\s*Chiphre$/, '').slice(0, 500),
+			pageUrl: location.href.slice(0, 20_000),
+			userAgent: navigator.userAgent.slice(0, 500),
+			viewportSize: `${Math.round(window.innerWidth)}x${Math.round(window.innerHeight)}`,
+			sessionContext: {
+				...getFreezeDetectionContext(),
+				capturedAt: new Date().toISOString(),
+				appVersion: getRawVersion(),
+				pageStatus: page.status >= 400 ? page.status : undefined
+			}
+		};
+	}
+
+	function failureMessage(status: number | null): string {
+		if (status === null)
+			return 'Pas de connexion. Ta phrase est gardée : réessaie dans un instant.';
+		if (status === 401) return 'Session expirée : reconnecte-toi, puis réessaie.';
+		if (status === 429) return 'Beaucoup de signalements déjà envoyés. Réessaie dans une heure.';
+		return 'L’envoi a échoué. Ta phrase est gardée : réessaie.';
+	}
+
+	async function send(category: BugReportCategory) {
+		if (sending) return;
+		sending = true;
+		failure = null;
+		try {
+			const response = await fetch('/api/bug-reports', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify(buildReport(category))
+			});
+			if (!response.ok) {
+				failure = failureMessage(response.status);
+				return;
+			}
+			note = '';
+			problemReport.open = false;
+			toaster.success('Merci, c’est envoyé !');
+			// « Mes signalements » : le nouveau apparaît dans la liste
+			if (page.url.pathname === '/dashboard/bug-reports') void refreshAll();
+		} catch {
+			failure = failureMessage(null);
+		} finally {
+			sending = false;
+		}
+	}
+</script>
+
+<Dialog.Root bind:open={problemReport.open}>
+	<Dialog.Content
+		bind:ref={content}
+		class="top-4 max-h-[calc(100dvh-2rem)] translate-y-0 overflow-y-auto"
+		onOpenAutoFocus={(event) => {
+			// Pas de focus dans la case : le clavier du téléphone s'ouvrirait tout seul
+			event.preventDefault();
+			content?.focus();
+		}}
+	>
+		<Dialog.Header>
+			<Dialog.Title>Un souci sur cette page ?</Dialog.Title>
+			<Dialog.Description>Choisis : c’est envoyé aussitôt.</Dialog.Description>
+		</Dialog.Header>
+
+		<div class="space-y-2">
+			<Label for="problem-note">Une précision (facultatif)</Label>
+			<Textarea
+				id="problem-note"
+				bind:value={note}
+				maxlength={MAX_NOTE}
+				rows={2}
+				disabled={sending}
+			/>
+		</div>
+
+		<div class="grid gap-2">
+			{#each BUG_REPORT_CHOICES as choice (choice.category)}
+				<Button
+					variant="outline"
+					class="h-12 text-base"
+					disabled={sending}
+					onclick={() => send(choice.category)}
+				>
+					{choice.label}
+				</Button>
+			{/each}
+		</div>
+
+		<p role="status" class="text-sm text-muted-foreground">
+			{#if sending}Envoi…{/if}
+		</p>
+		{#if failure}
+			<p role="alert" class="text-sm font-medium text-destructive">{failure}</p>
+		{/if}
+
+		<p class="text-xs text-muted-foreground">
+			Partent aussi : ton nom, la page, tes derniers clics, ton navigateur et la taille de ton
+			écran. Jamais ce que tu as tapé ailleurs.
+		</p>
+	</Dialog.Content>
+</Dialog.Root>

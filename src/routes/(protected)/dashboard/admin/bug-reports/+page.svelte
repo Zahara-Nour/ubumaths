@@ -24,7 +24,8 @@
 		BugReportWithAuthor,
 		BugReportStatus,
 		BugReportCategory,
-		BugReportSeverity
+		BugReportSeverity,
+		UserAction
 	} from '#lib/types/bug-reports.ts';
 	import {
 		BUG_REPORT_CATEGORY_LABELS,
@@ -447,7 +448,7 @@
 				<div class="space-y-2">
 					<h3 class="font-medium">Description</h3>
 					<p class="text-sm whitespace-pre-wrap text-muted-foreground">
-						{selectedReport.description}
+						{selectedReport.description || 'Sans précision'}
 					</p>
 				</div>
 
@@ -498,7 +499,18 @@
 								<p>❌ {ctx.recentErrors.length} erreur(s) récente(s)</p>
 							{/if}
 							{#if ctx.recentActions && Array.isArray(ctx.recentActions) && ctx.recentActions.length > 0}
-								<p>🖱️ {ctx.recentActions.length} action(s) enregistrée(s)</p>
+								<p>🖱️ {ctx.recentActions.length} action(s) enregistrée(s), les dernières :</p>
+								<ol class="ml-6 list-disc">
+									{#each (ctx.recentActions as UserAction[]).slice(-5) as action, i (i)}
+										<li>{action.type} : {action.target}</li>
+									{/each}
+								</ol>
+							{/if}
+							{#if ctx.appVersion}
+								<p>Version du site : {ctx.appVersion}</p>
+							{/if}
+							{#if ctx.pageStatus}
+								<p>Page d'erreur affichée : {ctx.pageStatus}</p>
 							{/if}
 							{#if ctx.webVitals}
 								<p>📊 Web Vitals capturés</p>

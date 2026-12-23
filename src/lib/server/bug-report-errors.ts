@@ -5,7 +5,9 @@
  * Les erreurs du journal (`error_logs`) ne sont lisibles que par l'admin
  * (décision du 2026-10-13). Elles ne sont donc pas copiées dans le signalement,
  * que son auteur peut relire : elles sont lues ici, avec le client de l'admin,
- * pour l'auteur du signalement et les 5 minutes qui précèdent sa création.
+ * pour l'auteur du signalement et les 5 minutes qui précèdent sa création, plus
+ * 15 secondes après : le navigateur garde une erreur jusqu'à 10 s avant de
+ * l'envoyer, et celle qui a poussé à signaler est souvent la dernière.
  *
  * Le journal est purgé après 30 jours : un signalement plus ancien n'a plus
  * d'erreurs à joindre.
@@ -22,6 +24,8 @@ const logger = createServerLogger('lib/server/bug-report-errors');
 
 /** Fenêtre lue avant la création du signalement. */
 export const REPORT_ERRORS_WINDOW_MS = 5 * 60 * 1000;
+/** Erreurs encore en file dans le navigateur au moment de l'envoi. */
+const LATE_ERRORS_MS = 15 * 1000;
 const MAX_ERRORS_PER_REPORT = 10;
 const MAX_SLOW_REQUESTS_PER_REPORT = 5;
 // Borne de la lecture groupée : une liste de signalements ne doit pas tirer
@@ -60,7 +64,7 @@ export async function attachReportErrors(
 
 	const times = reports.map((r) => new Date(r.created_at).getTime());
 	const from = new Date(Math.min(...times) - REPORT_ERRORS_WINDOW_MS).toISOString();
-	const to = new Date(Math.max(...times)).toISOString();
+	const to = new Date(Math.max(...times) + LATE_ERRORS_MS).toISOString();
 	const userIds = [...new Set(reports.map((r) => r.user_id))];
 
 	const { data: rows, error } = await supabase
@@ -85,8 +89,9 @@ export async function attachReportErrors(
 	}
 
 	for (const report of reports) {
-		const end = new Date(report.created_at).getTime();
-		const start = end - REPORT_ERRORS_WINDOW_MS;
+		const createdAt = new Date(report.created_at).getTime();
+		const start = createdAt - REPORT_ERRORS_WINDOW_MS;
+		const end = createdAt + LATE_ERRORS_MS;
 		const mine = (rows ?? []).filter((row) => {
 			const t = new Date(row.created_at).getTime();
 			return row.user_id === report.user_id && t >= start && t <= end;

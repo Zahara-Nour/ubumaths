@@ -23,6 +23,7 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import PiSpiral from '#lib/components/error-page/PiSpiral.svelte';
 	import avatarPereUbu from '#lib/assets/images/avatar-pereubu.png';
+	import ReportProblemButton from '#lib/components/bug-reports/ReportProblemButton.svelte';
 	import { describeError } from '#lib/error-page/error-copy.ts';
 	import { frenchOrdinal, piOccurrence } from '#lib/error-page/pi-status.ts';
 	import { suggestPages } from '#lib/error-page/suggestions.ts';
@@ -127,6 +128,8 @@
 					← Page précédente
 				</button>
 			{/if}
+			<!-- Compte connecté : sous /dashboard, la barre du haut n'est pas là -->
+			<ReportProblemButton place="page" />
 		</div>
 
 		{#if technicalDetail}

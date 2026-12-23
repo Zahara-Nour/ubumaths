@@ -37,6 +37,7 @@
 	import * as Sheet from '#lib/components/ui/sheet/index.ts';
 	import { theme } from '#lib/stores/theme.svelte.ts';
 	import { fontSize } from '#lib/stores/fontSize.svelte.ts';
+	import ReportProblemButton from '#lib/components/bug-reports/ReportProblemButton.svelte';
 	import EasyReadingToggle from '#lib/components/EasyReadingToggle.svelte';
 	import type { User } from '@supabase/supabase-js';
 	import type { Profile } from '#lib/types/database-helpers.ts';
@@ -161,6 +162,7 @@
 			<!-- Auth section: avatar links directly to /dashboard (Mon cabinet).
 				 Dropdown menu was removed in Phase 3 of the sidebar reorganization;
 				 logout + GDPR features moved to /dashboard/profile. -->
+			<ReportProblemButton place="header" />
 			{#if user}
 				<div class="border-l pl-2">
 					<a
