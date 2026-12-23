@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V362 · L248 · M81 · C71 · D62 · T60 · E124
+Derniers numéros : V363 · L248 · M81 · C71 · D62 · T60 · E124
 
 ## Écarts
 
@@ -815,3 +815,4 @@ Derniers numéros : V362 · L248 · M81 · C71 · D62 · T60 · E124
 - V361 · bug visible · descente · une réponse tapée en combat de la Descente ne laisse aucune trace : la contrainte chk_trace_answer_by_place refuse answer_parts au lieu descente (admis : typing, mock_test, number_race) alors que src/lib/server/descente/combat.ts les envoie ; la fiche de révision, écrite avant, bouge, mais ni le suivi des points ni le prof ne voient la réponse. Preuve : dans la pile de test, une trace place = descente avec answer_parts {4} et part_verdicts {t} est refusée (23514). Aucune trace descente en prod au 2026-12-23. Relevé par regles-reponses, PR 3 · preuve : à la main · à faire
 - V362 · bug visible · ubumark · `\widehat{ABC}` : à l'écran (WebKit), le chapeau est décalé vers la droite et ne couvre que « BC » ; à voir par `pnpm voir` sur un énoncé avec un angle `\widehat{BAC}` (vu sur les annales du bac 2025) · preuve : à la main · à faire
 - L248 · bug latent · ubumark · `pnpm check:ubumark` ne signale pas un bloc `probtree` invalide (`A:0,25`, avec une virgule) : 0 problème, alors que le bloc s'affiche en code brut · preuve : à la main · à faire
+- V363 · bug visible · ubumark · `\dots` dans une formule s'affiche en code brut sur fond rose (`\cdots` et `\ldots` vont bien), sans alerte de `pnpm check:ubumark` ; 4 exercices privés en prod en contiennent : `automatismes-6zgdcjw7`, `variables-aleatoires-85peyr4q`, `variables-aleatoires-wbxd6cp3`, `loi-geometrique-vj23a5cr` · preuve : à la main · à faire
