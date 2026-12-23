@@ -12,7 +12,8 @@ couvre:
   - 'src/lib/server/web-vitals/**'
   - src/lib/stores/bugReportsConfig.svelte.ts
   - src/lib/types/bug-reports.ts
-  - 'src/lib/server/{errorMonitoring,healthStats,bug-report-errors,bug-report-export,bug-report-screenshots,docs-scanner,doc-index,doc-search,markdown-parser,search}.ts'
+  - src/lib/utils/bug-report-work.ts
+  - 'src/lib/server/{errorMonitoring,healthStats,bug-report-errors,bug-report-export,bug-report-screenshots,bug-report-work,docs-scanner,doc-index,doc-search,markdown-parser,search}.ts'
   - 'scripts/docs-index/**'
   - src/virtual-docs-index.d.ts
   - 'src/lib/server/validation/{errors,bug-reports,health,search}.ts'
