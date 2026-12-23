@@ -2,20 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, après #4480 (dernière PR mergée)._
+_Mis à jour le 2026-12-23, après #4482 (dernière PR mergée)._
 
-- **État** : lot 7a **en prod** (#4473), trois annales corrigées **en prod** (#4480). Réponses de David aux hésitations du
-  lot 7a : migration `20261223083701_exercices_reponses_lot_7a.sql`, 8 tests verts ; PR ouverte. Détail :
-  § « Réponses de David sur le lot 7a ».
-- **Prochaine action** : (1) `pnpm pr:merger <n>`, puis `pnpm db:migrate`, puis relire en prod les niveaux des 18 exercices ;
-  (2) lot 7b, 2nde et 3e (93 exercices), worktree neuf : reprendre la migration
+- **État** : lot 7a **en prod** (#4473), trois annales corrigées **en prod** (#4480), réponses de David sur le lot 7a
+  **en prod** (#4482, § « Réponses de David sur le lot 7a »). Rien d'ouvert.
+- **Prochaine action** : lot 7b, 2nde et 3e (93 exercices), worktree neuf : reprendre la migration
   `20261223065731_exercices_classement_terminale.sql` et son test, autres valeurs ; puis 7c, 1re spé (295, deux fois).
 - **En attente de David** : `deploy:prod`, à sa demande explicite.
 - **Pièges** : le contenu d'un exercice vit dans `exercise_versions.variations` (`statement_md`, `solution_md`, et
   `translations.en`). `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la
   plateforme d'origine. Corps de commit : lignes ≤ 100 caractères. `db:migrate` refusé (« inserted before ») :
   `pnpm db:migrate --dry-run --include-all`, puis sans `--dry-run` si la liste ne contient que du mergé.
-- **Worktree** : `ubumaths-wt-annales-bac-reponses-7a`, branche `feat/annales-bac-reponses-7a`.
+- **Worktree** : aucun (7b : `ubumaths-wt-annales-bac-2de`, à créer).
 
 ## But
 
