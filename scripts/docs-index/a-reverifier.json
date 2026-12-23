@@ -2,14 +2,14 @@
 	"calculeLe": "2026-12-23",
 	"docs": [
 		{
-			"doc": "systeme/questions.md",
-			"verifie": "2026-12-13",
-			"count": 212
-		},
-		{
 			"doc": "systeme/base-de-donnees.md",
 			"verifie": "2026-12-10",
-			"count": 211
+			"count": 218
+		},
+		{
+			"doc": "systeme/questions.md",
+			"verifie": "2026-12-13",
+			"count": 214
 		},
 		{
 			"doc": "systeme/ubumark.md",
@@ -34,7 +34,12 @@
 		{
 			"doc": "systeme/jeux-et-economie.md",
 			"verifie": "2026-12-08",
-			"count": 97
+			"count": 101
+		},
+		{
+			"doc": "systeme/atelier.md",
+			"verifie": "2026-12-08",
+			"count": 89
 		},
 		{
 			"doc": "systeme/geometrie/README.md",
@@ -42,14 +47,14 @@
 			"count": 88
 		},
 		{
-			"doc": "systeme/atelier.md",
-			"verifie": "2026-12-08",
-			"count": 86
-		},
-		{
 			"doc": "systeme/surveillance-des-erreurs.md",
 			"verifie": "2026-12-08",
-			"count": 72
+			"count": 83
+		},
+		{
+			"doc": "systeme/srs.md",
+			"verifie": "2026-12-08",
+			"count": 58
 		},
 		{
 			"doc": "systeme/mathast/panel-simplifications.md",
@@ -60,11 +65,6 @@
 			"doc": "systeme/exercices.md",
 			"verifie": "2026-12-08",
 			"count": 53
-		},
-		{
-			"doc": "systeme/srs.md",
-			"verifie": "2026-12-08",
-			"count": 50
 		},
 		{
 			"doc": "systeme/utilitaires-et-demos.md",
@@ -82,14 +82,14 @@
 			"count": 38
 		},
 		{
+			"doc": "systeme/comptes-classes-ecoles.md",
+			"verifie": "2026-12-11",
+			"count": 34
+		},
+		{
 			"doc": "systeme/statistiques.md",
 			"verifie": "2026-12-08",
 			"count": 33
-		},
-		{
-			"doc": "systeme/comptes-classes-ecoles.md",
-			"verifie": "2026-12-11",
-			"count": 32
 		},
 		{
 			"doc": "systeme/outils-prof.md",
@@ -107,6 +107,11 @@
 			"count": 20
 		},
 		{
+			"doc": "systeme/univers-chiphre.md",
+			"verifie": "2026-12-08",
+			"count": 19
+		},
+		{
 			"doc": "pratiques/environnement-de-dev.md",
 			"verifie": "2026-12-08",
 			"count": 18
@@ -117,28 +122,23 @@
 			"count": 18
 		},
 		{
+			"doc": "systeme/evaluations.md",
+			"verifie": "2026-12-13",
+			"count": 18
+		},
+		{
 			"doc": "systeme/serveur.md",
 			"verifie": "2026-12-09",
 			"count": 17
 		},
 		{
-			"doc": "systeme/univers-chiphre.md",
+			"doc": "pratiques/tests.md",
 			"verifie": "2026-12-08",
 			"count": 16
 		},
 		{
-			"doc": "pratiques/tests.md",
-			"verifie": "2026-12-08",
-			"count": 14
-		},
-		{
 			"doc": "systeme/conformite/rgpd.md",
 			"verifie": "2026-12-08",
-			"count": 14
-		},
-		{
-			"doc": "systeme/evaluations.md",
-			"verifie": "2026-12-13",
 			"count": 14
 		},
 		{
@@ -177,6 +177,11 @@
 			"count": 10
 		},
 		{
+			"doc": "systeme/mathoux.md",
+			"verifie": "2026-12-08",
+			"count": 9
+		},
+		{
 			"doc": "systeme/python/components.md",
 			"verifie": "2026-12-08",
 			"count": 9
@@ -192,22 +197,17 @@
 			"count": 8
 		},
 		{
-			"doc": "systeme/mathoux.md",
-			"verifie": "2026-12-08",
-			"count": 8
-		},
-		{
 			"doc": "systeme/python/executor-pattern.md",
 			"verifie": "2026-12-08",
 			"count": 8
 		},
 		{
-			"doc": "pratiques/couvrir-un-niveau.md",
+			"doc": "systeme/coquille-et-caches.md",
 			"verifie": "2026-12-08",
-			"count": 6
+			"count": 7
 		},
 		{
-			"doc": "systeme/coquille-et-caches.md",
+			"doc": "pratiques/couvrir-un-niveau.md",
 			"verifie": "2026-12-08",
 			"count": 6
 		},
@@ -267,6 +267,11 @@
 			"count": 4
 		},
 		{
+			"doc": "systeme/tuteur-ia.md",
+			"verifie": "2026-12-08",
+			"count": 4
+		},
+		{
 			"doc": "pratiques/css-color-tokens.md",
 			"verifie": "2026-12-08",
 			"count": 3
@@ -279,6 +284,11 @@
 		{
 			"doc": "systeme/atelier-syntaxe.md",
 			"verifie": "2026-12-08",
+			"count": 3
+		},
+		{
+			"doc": "systeme/bataille-czar.md",
+			"verifie": "2026-12-19",
 			"count": 3
 		},
 		{
@@ -312,11 +322,6 @@
 			"count": 2
 		},
 		{
-			"doc": "systeme/bataille-czar.md",
-			"verifie": "2026-12-19",
-			"count": 2
-		},
-		{
 			"doc": "systeme/conformite/registre-sous-traitants.md",
 			"verifie": "2026-12-08",
 			"count": 2
@@ -333,11 +338,6 @@
 		},
 		{
 			"doc": "systeme/pnpm-math.md",
-			"verifie": "2026-12-08",
-			"count": 2
-		},
-		{
-			"doc": "systeme/tuteur-ia.md",
 			"verifie": "2026-12-08",
 			"count": 2
 		},
