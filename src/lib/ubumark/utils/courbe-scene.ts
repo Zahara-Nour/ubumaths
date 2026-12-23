@@ -501,7 +501,8 @@ const LABEL_CLEARANCE = 0.08;
 
 /**
  * Ancre du nom de courbe : vers la droite du plus long morceau visible, à
- * l'écart des points nommés (sinon « B » et « 𝒞f » se superposent).
+ * l'écart des points nommés (sinon « B » et « 𝒞f » se superposent) et, si une
+ * position le permet, des axes et de leurs nombres (courbe qui tend vers 0).
  */
 function labelAnchor(
 	polylines: ScenePoint[][],
@@ -520,7 +521,15 @@ function labelAnchor(
 				Math.abs(p.x - q.x) / (w.xMax - w.xMin) > LABEL_CLEARANCE ||
 				Math.abs(p.y - q.y) / (w.yMax - w.yMin) > LABEL_CLEARANCE
 		);
-	return LABEL_POSITIONS.map(at).find(clear) ?? at(LABEL_POSITIONS[0]);
+	const offAxes = (p: ScenePoint) =>
+		Math.abs(p.x) / (w.xMax - w.xMin) > LABEL_CLEARANCE &&
+		Math.abs(p.y) / (w.yMax - w.yMin) > LABEL_CLEARANCE;
+	const candidates = LABEL_POSITIONS.map(at);
+	return (
+		candidates.find((p) => clear(p) && offAxes(p)) ??
+		candidates.find(clear) ??
+		at(LABEL_POSITIONS[0])
+	);
 }
 
 // ============================================================================
