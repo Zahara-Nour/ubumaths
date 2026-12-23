@@ -2,20 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, après #4494 (dernière PR mergée)._
+_Mis à jour le 2026-12-23, après #4501 (dernière PR mergée)._
 
 - **État** : les 486 exercices existants sont classés, et **le lot 7d est en prod** (migration `20261223111003`, contenu
   comparé aux fichiers) : 41 corrections, 26 titres, 29 catégories, 10 tags `python`. Seul `maxh722u` (« debug ») reste
   sans correction.
 - **Prochaine action** : l'import des annales (PR 8), 2025 d'abord (76 exercices), sans correction, en brouillon : relire
   les décisions B, D, E, F ci-dessous et le découpage, puis ouvrir un worktree neuf.
-- **En attente de David** : son accord pour corriger **9 énoncés** et les envoyer en prod (§ « Réalisé : lot 7d », Écarts) ;
-  ensuite, non bloquant, les hésitations de classement des lots 7c et 7d ; `deploy:prod`, à sa demande explicite.
+- **Énoncés corrigés** : les 9 défauts relevés sont corrigés en prod (#4501, migration `20261223171824`).
+- **En attente de David**, non bloquant : les hésitations de classement des lots 7c et 7d ; `deploy:prod`, à sa demande.
 - **Pièges** : le contenu d'un exercice vit dans `exercise_versions.variations` (`statement_md`, `solution_md`, et
   `translations.en`). `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la
   plateforme d'origine. Corps de commit : lignes ≤ 100 caractères. `db:migrate` refusé (« inserted before ») :
   `pnpm db:migrate --dry-run --include-all`, puis sans `--dry-run` si la liste ne contient que du mergé.
-- **Worktree** : `ubumaths-wt-annales-bac-enonces`, branche `fix/annales-bac-enonces` (vide, pour les 9 énoncés).
+- **Worktree** : aucun (retiré après #4501).
 
 ## But
 
@@ -941,7 +941,7 @@ Après 7c, avant l'import des annales. Oubli du plan : seules les annales devaie
 libérée pour 11 (lue aussitôt) ; non libérée pour « Ensembles de nombres » (17) et « Automatismes : dérivation (2) » (4),
 où elle reste cachée, par la page **et** par l'API (policies vérifiées en prod). `security-auditor` : rien de bloquant.
 
-**Écarts à dire à David (énoncés non modifiés)**
+**Écarts dits à David, corrigés en prod le 2026-12-23** (#4501, `20261223171824_exercices_enonces_corriges.sql`)
 
 - `calcul-2hk6cbfu`, question 2 : somme à commencer à k = 1 ; la correction le dit.
 - `algebre-munwbz9t` : espace manquante après « presque isocèle » (français et anglais).
