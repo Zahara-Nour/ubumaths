@@ -5,10 +5,9 @@
 _Mis à jour le 2026-12-23, sur la branche du lot 7c, seconde moitié (après #4487, dernière PR mergée)._
 
 - **État** : 352 exercices classés en base de prod. Les 134 derniers sont prêts sur la branche `feat/annales-bac-1re-2`
-  (migration `20261223102229`, test 10/10, 8 rouges sans elle) : **ni poussés, ni en prod**, aucune PR ouverte.
-- **Prochaine action** : verdict du `security-auditor` sur cette migration (lancé le 2026-12-23, réponse non reçue ; le
-  relancer s'il manque). Rien de bloquant → push, PR, `pnpm pr:merger`, puis `db:migrate` (lister avant), compter 134
-  exercices avec points et thèmes, et dire à David les hésitations du lot (§ « seconde moitié »).
+  (migration `20261223102229`, test 10/10, 8 rouges sans elle) : **pas encore en prod**.
+- **Prochaine action** : `security-auditor` passé, rien de bloquant, `db:migrate` permis. PR de la branche à merger
+  (`pnpm pr:merger`), puis `db:migrate` (lister avant), compter 134 exercices avec points et thèmes.
   Ensuite **lot 7d** (titres, corrections, tags, tous les champs), puis l'import (PR 8).
 - **En attente de David** : `deploy:prod`, à sa demande explicite ; son avis, non bloquant, sur les hésitations du lot 7c.
 - **Pièges** : le contenu d'un exercice vit dans `exercise_versions.variations` (`statement_md`, `solution_md`, et
@@ -891,6 +890,7 @@ Tout est gardé, sauf :
 - Migration `20261223102229_exercices_classement_premiere_2.sql` (données seules), même méthode : points, thèmes, nœuds
   manquants, format « Vrai ou faux » d'un exercice, une annale reliée à son sujet. Test
   `exercices-classement-premiere-2.test.ts` (8 rouges sur 10 sans elle), rollback compris.
+  `security-auditor` : rien de bloquant, `db:migrate` permis.
 - Niveaux obtenus : **101 en 1re spé seule · 23 en 1re spé et 1re technologique · 5 dans les trois 1re · 5 en 2nde** ;
   aucun sans niveau. **Le classement des exercices existants est complet** (486), « debug » à part.
 
