@@ -1,14 +1,14 @@
 ---
 title: Écarts, lot atelier-test-vitesse (T57) — journal
 date: 2026-12-23
-status: en cours
+status: lot clos, mergé (#4505)
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23._
+_Mis à jour le 2026-12-23, après #4505._
 
-- **État** : T57 corrigé sur la branche · **Prochaine action** : merger la PR, clore le lot · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-ecarts-atelier-test-vitesse`, `fix/ecarts-atelier-test-vitesse`
+- **État** : T57 clos, mergé (#4505) · **Prochaine action** : aucune (lot fini) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : retirés
 
 ---
 
