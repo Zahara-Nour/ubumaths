@@ -657,7 +657,6 @@ export interface WorksheetAssignmentInsert {
 	closes_at?: string | null;
 	correction_release_mode?: CorrectionReleaseMode;
 	correction_release_at?: string | null;
-	show_corrections?: boolean;
 	status?: AssignmentStatus;
 	created_by: string;
 	/** Version distribuée (ADR 0050) : sans elle, la dernière prête */
@@ -737,7 +736,6 @@ export interface WorksheetAssignmentUpdate {
 	closes_at?: string | null;
 	correction_release_mode?: CorrectionReleaseMode;
 	correction_release_at?: string | null;
-	show_corrections?: boolean;
 	status?: AssignmentStatus;
 }
 

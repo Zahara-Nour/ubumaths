@@ -26,7 +26,10 @@ import type { RequestHandler } from './$types';
 import { requireAuth } from '#lib/server/middleware/auth.ts';
 import { z } from 'zod';
 import { CORRECTION_RELEASE_MODES, ASSIGNMENT_STATUSES } from '#lib/types/worksheets.ts';
-import { getCorrectionReleaseStatus } from '#lib/server/worksheets/correction-release.ts';
+import {
+	correctionSwitchFor,
+	getCorrectionReleaseStatus
+} from '#lib/server/worksheets/correction-release.ts';
 import { guidanceLevelSchema } from '#lib/server/validation/worksheets.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import { CLASS_OR_STUDENTS_MESSAGE } from '#lib/server/worksheets/assignment-target.ts';
@@ -92,7 +95,6 @@ const createAssignmentSchema = z
 		closes_at: z.string().datetime().nullable().optional(),
 		correction_release_mode: z.enum(CORRECTION_RELEASE_MODES).optional().default('manual'),
 		correction_release_at: z.string().datetime().nullable().optional(),
-		show_corrections: z.boolean().optional().default(false),
 		status: z.enum(ASSIGNMENT_STATUSES).optional().default('active'),
 		// La version distribuée (ADR 0050, A4) : sans elle, la dernière prête
 		worksheet_version_id: z.string().uuid().optional(),
@@ -484,7 +486,10 @@ export const POST: RequestHandler = async ({ params, locals, request }) => {
 					closes_at: data.closes_at,
 					correction_release_mode: data.correction_release_mode,
 					correction_release_at: data.correction_release_at,
-					show_corrections: data.show_corrections,
+					show_corrections: correctionSwitchFor(
+						data.correction_release_mode,
+						data.correction_release_at
+					),
 					status: 'draft',
 					created_by: user.id
 				})
