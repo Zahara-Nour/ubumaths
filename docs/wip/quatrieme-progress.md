@@ -6,11 +6,12 @@ _Mis à jour le 2026-12-23 : chapitre 15 (pyramides et cônes) fait, les 15 chap
 
 - **État** : 15 modèles `4` en prod (`draft`, aucune classe liée), 82 points reliés ; chapitres 1 à 15 faits (252
   séries, fichiers `scripts/series/chapitres/4-*.json`, journaux archivés)
-- **Prochaine action** : si David dit oui, ajouter les cartes de Cours de la section « Préparations des niveaux
-  suivants » (fichiers des chapitres, simulation, `--publier` par David, PR)
-- **En attente de David** : son accord sur cette liste
+- **Prochaine action** : après la commande de David, vérifier en prod les 11 Préparations complétées (17 ajouts),
+  PR et merge de `feat/preparations-cours-4e`, noter les ajouts dans les journaux de 3e, 2de et 1re, clore
+- **En attente de David** : `creer-series-chapitre.ts --publier` sur 9 fichiers (liste validée, simulation sans refus)
 - **Pièges en cours** : modèles en `draft`, liés à aucune classe (David les publiera et les liera en préparant ses
-  classes) · **Worktree / branche** : aucun (journal sur `main`)
+  classes)
+- **Worktree / branche** : `../ubumaths-wt-preparations-cours-4e`, `feat/preparations-cours-4e` (poussée, sans PR)
 
 ---
 
@@ -205,7 +206,7 @@ Contrôle : 7 + 6 + 4 + 5 + 4 + 7 + 6 + 5 + 9 + 4 + 4 + 5 + 4 + 8 + 4 = 82 point
 
 ## Préparations des niveaux suivants (relues le 2026-12-23, 4e complète)
 
-Cartes de Cours publiées qui manquent en tête d'une Préparation déjà en prod, à proposer à David :
+Cartes de Cours publiées qui manquent en tête d'une Préparation déjà en prod ; ajout validé par David (« oui », 2026-12-23) :
 
 | Fichier                       | Préparation                                     | Cartes à ajouter                                                                        |
 | ----------------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------- |
