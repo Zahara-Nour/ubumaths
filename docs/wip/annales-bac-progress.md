@@ -4,12 +4,12 @@
 
 _Mis à jour le 2026-12-23, après #4488 (dernière PR mergée)._
 
-- **État** : les 486 exercices existants sont classés **en base de prod**. **Lot 7d commencé** : deux corrections écrites
-  dans `data/annales-bac/corrections/` (`algebre-krppjatv`, `algebre-munwbz9t`), vues à l'écran, rien en prod.
-- **Prochaine action** : après l'avis de David sur ces deux corrections, écrire les 39 autres, les 26 titres et leurs
-  versions anglaises, puis revoir catégorie, format et tags de tous (§ « Lot 7d », et « Pour le lot 7d » du lot 7c).
-  Puis l'import (PR 8).
-- **En attente de David** : **son avis sur les deux corrections** ; `deploy:prod`, à sa demande explicite ; son avis, non bloquant, sur les hésitations du lot 7c.
+- **État** : les 486 exercices existants sont classés en prod. **Lot 7d écrit** (modèle validé par David) : 41 corrections,
+  26 titres, 29 catégories, tags ; migration `20261223111003` prête et testée, **pas encore en prod**.
+- **Prochaine action** : réponse de David à la question d'accès → merger la PR du lot 7d, `db:migrate`, compter 41
+  corrections ; puis l'import des annales (PR 8). **Ne pas merger avant** : une autre session pousserait la migration.
+- **En attente de David** : **question d'accès du lot 7d** (§ « Réalisé : lot 7d ») ; son avis, non bloquant, sur les écarts
+  du lot 7d et les hésitations du lot 7c ; `deploy:prod`, à sa demande explicite.
 - **Pièges** : le contenu d'un exercice vit dans `exercise_versions.variations` (`statement_md`, `solution_md`, et
   `translations.en`). `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la
   plateforme d'origine. Corps de commit : lignes ≤ 100 caractères. `db:migrate` refusé (« inserted before ») :
@@ -922,6 +922,36 @@ Après 7c, avant l'import des annales. Oubli du plan : seules les annales devaie
 - **À faire** : passer en revue **tous les champs des 487 exercices** (titre, correction, catégorie, format, tags), écrire
   les titres et corrections manquants, calculs vérifiés ; énoncés inchangés, écarts signalés à David en une liste.
 - David relit les deux premières corrections, puis Claude fait le reste.
+
+### Réalisé (2026-12-23) : lot 7d, champs des exercices
+
+- Migration `20261223111003_exercices_champs_lot_7d.sql` (données seules) ; test `exercices-champs-7d.test.ts` (8 rouges sur
+  10 sans elle), rollback compris. Textes sources : `data/annales-bac/corrections/`.
+- **41 corrections** (deux premières validées par David comme modèle), résultats recalculés par programme, rendu vu à la
+  largeur d'un iPhone ; **32 en anglais** : les 9 autres exercices n'ont pas d'énoncé anglais.
+- **26 titres** français et anglais ; quatre fautes corrigées dans des titres (« Arie », « composé », « Equations », « Evolution »).
+- **29 catégories** : 22 Application → Technique (séries de calculs ou de lectures graphiques, sans contexte), 2 Technique →
+  Application (cuve, chauffe-eau), 2 → Synthèse (volley-ball : probabilités et suites ; suite définie par une intégrale),
+  3 → Recherche (heure du décès, échiquier, cercle de périmètre rationnel).
+- **Format** : `calcul-usmurgdr` en QCM. **Tag `python`** sur les dix exercices relevés au lot 7c.
+- Revue faite sur l'énoncé condensé (début et fin) de chaque exercice, en entier pour les cas douteux.
+
+**Question d'accès posée à David (2026-12-23)** : 32 des 41 exercices sont dans des activités ouvertes. Correction déjà
+libérée pour 11 ; non libérée pour « Ensembles de nombres » (17) et « Automatismes : dérivation (2) » (4), où l'API la
+donnerait quand même (§ « Corrections des fiches »).
+
+**Écarts à dire à David (énoncés non modifiés)**
+
+- `calcul-2hk6cbfu`, question 2 : somme à commencer à k = 1 ; la correction le dit.
+- `algebre-munwbz9t` : espace manquante après « presque isocèle » (français et anglais).
+- `fonctions-5m4hvrqh`, `fonctions-aawtnexm` : « ## » affiché en fin d'énoncé. `fonctions-tfjsnp3d` : « une primitives ».
+- `geometrie-vfujj8dm` : ligne des coordonnées de A' trop large sur téléphone.
+- `fonctions-76b52cqf` : « les intégrale suivantes » ; `fonctions-98hrspae` : « orthonormée ».
+- Constats du lot 7c toujours vrais : numérotation de `kqzh9gve`, `optimisation-gj85n6au`, `-p8nygyvs` ; renvoi faux de
+  `variables-aleatoires-sqxjsphx`, 1c.
+- Neuf exercices s'appellent « Bilan technique », cinq « Vrai ou faux » : titres laissés, à préciser si David le veut.
+- Hésitations : les deux exercices « ville qui s'agrandit » (`suites-stjrxpea`, `-b7c3hfjz`) sont en Synthèse alors qu'ils ne
+  portent que sur les suites ; `fonctions-affines-n24f4vh3` et `-n7ra3c2f` laissés en Technique.
 
 ## Corrections des fiches (décision de David, 2026-12-22)
 
