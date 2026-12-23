@@ -470,7 +470,7 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   `exam_paper_id`, `exam_exercise_number`, `source_type_id`), en JSON comme en SQL. « Remplacer »
   remet le rangement exactement comme dans le fichier : ce qui a été ajouté depuis est retiré
   (David, 2026-12-23). Un fichier antérieur, sans ces clés, laisse le rangement en place. Un élément
-  qui ne peut pas revenir (disparu, thème archivé, point hors des notions de l'exercice, numéro de
+  qui ne peut pas revenir (disparu, notion ou thème archivés et pas déjà posés, point hors des notions de l'exercice, numéro de
   sujet pris par un autre exercice) est écarté et l'exercice revient sans lui : le compte rendu JSON
   le signale, le fichier SQL l'écarte sans rien dire. Les listes de référence elles-mêmes (arbre,
   thèmes, points, sujets) ne sont pas sauvegardées. Test :

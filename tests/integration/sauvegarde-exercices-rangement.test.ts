@@ -10,7 +10,7 @@
  *
  * @vitest-environment node
  */
-import { describe, it, expect, beforeAll, beforeEach, afterAll } from 'vitest';
+import { describe, it, expect, beforeAll, beforeEach, afterAll, afterEach } from 'vitest';
 
 import {
 	exportBackupJSON,
@@ -64,6 +64,8 @@ let archivedThemeId: string;
 let spots: { node: string; point: string }[];
 let themes: string[];
 let branchId: string;
+/** Notion du test, sans enfant ni point : la seule que l'on archive */
+let archivableNode: string;
 let backup: ExerciseBackup;
 
 // ============================================================================
@@ -210,6 +212,15 @@ beforeAll(async () => {
 		service.from('classification_nodes').select('id').eq('kind', 'branch').limit(1)
 	);
 	branchId = nodes[0].id;
+	archivableNode = (
+		await must(
+			service
+				.from('classification_nodes')
+				.insert({ kind: 'notion', parent_id: branchId, name: `Notion ${crypto.randomUUID()}` })
+				.select('id')
+				.single()
+		)
+	).id;
 	const activeThemes = await must(
 		service.from('exercise_themes').select('id, group_id').is('archived_at', null).limit(3)
 	);
@@ -255,6 +266,7 @@ beforeEach(resetPlacement);
 afterAll(async () => {
 	await must(service.from('exercises').delete().eq('created_by', teacherId));
 	await must(service.from('exam_papers').delete().eq('id', paperId));
+	await must(service.from('classification_nodes').delete().eq('id', archivableNode));
 	await must(service.from('exercise_themes').delete().eq('id', archivedThemeId));
 	await cleanupAllTestData();
 });
@@ -362,6 +374,47 @@ describe('élément qui ne peut pas revenir : signalé, le reste revient', () =>
 		});
 	});
 
+	describe('notion archivée depuis', () => {
+		const archive = (archived_at: string | null) =>
+			must(service.from('classification_nodes').update({ archived_at }).eq('id', archivableNode));
+		/** L'exercice, sauvegardé avec la notion du décor propre à ce cas, en principale */
+		const record = (): BackupRecord => ({
+			...recordOf(exerciseId),
+			classifications: [
+				{ node_id: spots[0].node, is_primary: false, position: 0 },
+				{ node_id: archivableNode, is_primary: true, position: 1 }
+			],
+			point_ids: [spots[0].point]
+		});
+		afterEach(() => archive(null));
+
+		it('exercice supprimé : elle est signalée, l’autre notion et son point reviennent', async () => {
+			await archive(new Date().toISOString());
+			await must(service.from('exercises').delete().eq('id', exerciseId));
+			const result = await restore(record(), 'skip');
+			expect(result.errors.map((e) => e.table)).toEqual(['exercise_classifications']);
+			expect(result.errors[0].error).toContain('archivée');
+			expect(await placementOf(exerciseId)).toMatchObject({
+				notions: [{ node_id: spots[0].node, is_primary: true, position: 0 }],
+				points: [spots[0].point]
+			});
+		});
+
+		it('« remplacer » : déjà posée, elle reste et reprend sa place', async () => {
+			expect((await restore(record(), 'replace')).errors).toEqual([]);
+			await must(
+				service
+					.from('exercise_classifications')
+					.update({ is_primary: false, position: 9 })
+					.eq('exercise_id', exerciseId)
+					.eq('node_id', archivableNode)
+			);
+			await archive(new Date().toISOString());
+			expect((await restore(record(), 'replace')).errors).toEqual([]);
+			expect(await placementOf(exerciseId)).toMatchObject({ notions: record().classifications });
+		});
+	});
+
 	it('numéro du sujet pris par un autre exercice', async () => {
 		await must(service.from('exercises').delete().eq('id', exerciseId));
 		await must(
@@ -429,6 +482,36 @@ describe('fichier SQL', () => {
 				`insert into public.exercise_theme_links (exercise_id, theme_id) values ('${exerciseId}', '${themes[2]}')`
 			])
 		).toEqual(initialPlacement());
+	});
+
+	it('notion archivée : écartée d’un exercice supprimé, gardée sur un exercice en place', async () => {
+		// Une notion sans enfant (une notion qui a un enfant actif ne s'archive pas), en principale
+		await must(
+			service
+				.from('exercise_classifications')
+				.update({ is_primary: false })
+				.eq('exercise_id', exerciseId)
+		);
+		await must(
+			service.from('exercise_classifications').insert({
+				exercise_id: exerciseId,
+				node_id: archivableNode,
+				is_primary: true,
+				position: 2
+			})
+		);
+		const saved = await placementOf(exerciseId);
+		const archiveIt = `update public.classification_nodes set archived_at = now() where id = '${archivableNode}'`;
+		expect(await replay([archiveIt])).toEqual(saved);
+		expect(
+			await replay([`delete from public.exercises where id = '${exerciseId}'`, archiveIt])
+		).toEqual({
+			...saved,
+			notions: [
+				{ node_id: spots[0].node, is_primary: true, position: 0 },
+				{ node_id: spots[1].node, is_primary: false, position: 1 }
+			]
+		});
 	});
 
 	it('thème archivé et sujet pris entre-temps : le reste revient, le fichier passe', async () => {

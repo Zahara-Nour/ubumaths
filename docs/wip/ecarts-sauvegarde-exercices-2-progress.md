@@ -9,7 +9,7 @@ status: codé, revues puis PR
 ## Reprendre ici
 
 - **État** : phase 0 validée (choix A) ; code, tests d'intégration et doc écrits.
-- **Prochaine action** : revues `code-reviewer` et `security-auditor`, PR, `pnpm pr:merger`, puis clore L244.
+- **Prochaine action** : PR, `pnpm pr:merger`, puis clore L244.
 - **En attente de David** : rien.
 - **Pièges** : les points du programme s'écrivent APRÈS les notions (trigger `exercise_curriculum_points_rules`) et se retirent AVANT elles (`exercise_classifications_guard_point_tags`) ; une seule notion principale par exercice (index unique) ; `source` est réécrit par la base quand il y a un sujet.
 - **Worktree** : `../ubumaths-wt-ecarts-sauvegarde-exercices-2`, branche `fix/ecarts-sauvegarde-exercices-2`.
@@ -32,3 +32,8 @@ Compté en prod (lecture seule) : 487 exercices, dont 486 avec notions, thèmes 
 - **Erreur** : une notion, un thème, un point ou un sujet disparu depuis, un thème archivé, ou un numéro de sujet pris par un autre exercice → l'exercice revient quand même, sans cet élément, et le compte rendu le signale (en JSON ; le fichier SQL l'écarte sans rien dire).
 - **« Ignorer »** : un exercice encore en base n'est pas touché, rangement compris (inchangé).
 - **« Remplacer »** (choix A) : le rangement redevient celui du fichier, ce qui a été ajouté depuis est retiré, comme les étiquettes (`syncResourceTags`).
+
+## Revues (2026-12-23)
+
+- **`security-auditor`** : aucun bloquant. Corrigé (trois tests, rouges avant) : une notion archivée depuis la sauvegarde annulait tout le fichier SQL et faisait tomber toutes les notions de l'exercice en JSON. Elle est maintenant écartée et signalée, ou gardée si l'exercice la porte encore.
+- **`code-reviewer`** : aucun bloquant. Laissés, rares et signalés dans le compte rendu JSON : deux exercices qui ont échangé leur numéro dans un même sujet (relancer la restauration suffit) ; « remplacer » avec un fichier dont toutes les notions ont disparu (l'exercice finit sans notion).

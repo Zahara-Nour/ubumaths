@@ -30,11 +30,17 @@ type Placement = Required<
 	Pick<ExerciseBackupRecord, 'classifications' | 'theme_ids' | 'point_ids'>
 >;
 
+/** Notion ou thème ; archivé, il ne se pose plus, mais reste où il est déjà posé */
+interface Named {
+	name: string;
+	archived: boolean;
+}
+
 /** Ce qui existe en base au moment de la restauration */
 interface References {
 	/** Notions et sous-notions : une branche ne se range pas */
-	nodes: Set<string>;
-	themes: Map<string, { name: string; archived: boolean }>;
+	nodes: Map<string, Named>;
+	themes: Map<string, Named>;
 	points: Set<string>;
 	papers: Set<string>;
 	sourceTypes: Set<string>;
@@ -238,7 +244,7 @@ async function fetchReferences(supabase: Client): Promise<References> {
 		fetchAllPages('Notions illisibles', (from, to) =>
 			supabase
 				.from('classification_nodes')
-				.select('id')
+				.select('id, name, archived_at')
 				.in('kind', ['notion', 'subnotion'])
 				.order('id')
 				.range(from, to)
@@ -257,9 +263,11 @@ async function fetchReferences(supabase: Client): Promise<References> {
 		)
 	]);
 	const ids = (rows: { id: string }[]) => new Set(rows.map((row) => row.id));
+	const named = (rows: { id: string; name: string; archived_at: string | null }[]) =>
+		new Map(rows.map((r) => [r.id, { name: r.name, archived: r.archived_at !== null }]));
 	return {
-		nodes: ids(nodes),
-		themes: new Map(themes.map((t) => [t.id, { name: t.name, archived: t.archived_at !== null }])),
+		nodes: named(nodes),
+		themes: named(themes),
 		points: ids(points),
 		papers: ids(papers),
 		sourceTypes: ids(sourceTypes)
@@ -342,22 +350,25 @@ async function replaceClassifications(
 	exerciseId: string,
 	saved: Classification[],
 	current: Classification[],
-	known: Set<string>,
+	known: References['nodes'],
 	fail: Fail
 ): Promise<void> {
-	for (const { node_id } of saved) {
-		if (!known.has(node_id)) {
-			fail(`La notion ${node_id} n’existe plus, ou ne peut pas ranger un exercice`);
-		}
-	}
+	const currentByNode = new Map(current.map((c) => [c.node_id, c]));
+	const possible = saved.filter(({ node_id }) => {
+		if (currentByNode.has(node_id)) return true;
+		const node = known.get(node_id);
+		if (!node) fail(`La notion ${node_id} n’existe plus, ou ne peut pas ranger un exercice`);
+		else if (node.archived) fail(`La notion « ${node.name} » est archivée : elle ne se pose plus`);
+		return node !== undefined && !node.archived;
+	});
 	const wanted = withPrimary(
-		saved.filter((c) => known.has(c.node_id)),
+		possible,
 		saved.some((c) => c.is_primary)
 	);
-	const currentByNode = new Map(current.map((c) => [c.node_id, c]));
-	const changed = wanted.filter((c) => {
+	const added = wanted.filter((c) => !currentByNode.has(c.node_id));
+	const moved = wanted.filter((c) => {
 		const now = currentByNode.get(c.node_id);
-		return !now || now.is_primary !== c.is_primary || now.position !== c.position;
+		return now && (now.is_primary !== c.is_primary || now.position !== c.position);
 	});
 	const removed = without(
 		current.map((c) => c.node_id),
@@ -378,20 +389,32 @@ async function replaceClassifications(
 		);
 	}
 	// Ajouts avant retraits : un point gardé peut passer d'une notion retirée à une notion ajoutée
-	if (changed.length > 0) {
+	if (added.length > 0) {
 		await mustWrite(
-			changed.length,
+			added.length,
 			supabase
 				.from('exercise_classifications')
-				.upsert(
-					changed.map(({ node_id, is_primary, position }) => ({
+				.insert(
+					added.map(({ node_id, is_primary, position }) => ({
 						exercise_id: exerciseId,
 						node_id,
 						is_primary,
 						position
-					})),
-					{ onConflict: 'exercise_id,node_id' }
+					}))
 				)
+				.select('node_id')
+		);
+	}
+	// Une notion déjà posée se MODIFIE : un upsert la reposerait, et la base le refuse si elle est
+	// archivée depuis
+	for (const { node_id, is_primary, position } of moved) {
+		await mustWrite(
+			1,
+			supabase
+				.from('exercise_classifications')
+				.update({ is_primary, position })
+				.eq('exercise_id', exerciseId)
+				.eq('node_id', node_id)
 				.select('node_id')
 		);
 	}
@@ -489,17 +512,24 @@ export function linksSQL(record: ExerciseBackupRecord, escapeSQL: EscapeSQL): st
 
 	const lines = [
 		`DELETE FROM exercise_curriculum_points WHERE exercise_id = ${id};`,
-		`DELETE FROM exercise_classifications WHERE exercise_id = ${id};`,
+		`DELETE FROM exercise_classifications WHERE exercise_id = ${id} AND node_id <> ALL (${uuidArray(classifications.map((c) => c.node_id))});`,
+		`UPDATE exercise_classifications SET is_primary = FALSE WHERE exercise_id = ${id} AND is_primary;`,
 		`DELETE FROM exercise_theme_links WHERE exercise_id = ${id} AND theme_id <> ALL (${uuidArray(themeIds)});`
 	];
 	if (classifications.length > 0) {
 		const rows = classifications.map(
 			(c) => `(${escapeSQL(c.node_id)}::uuid, ${escapeSQL(c.is_primary)}, ${escapeSQL(c.position)})`
 		);
+		const values = `(VALUES ${rows.join(', ')}) AS v (node_id, is_primary, position)`;
+		// Déjà posée : modifiée, même archivée depuis. Sinon posée, si elle n'est pas archivée.
+		lines.push(`UPDATE exercise_classifications c SET is_primary = v.is_primary, position = v.position
+FROM ${values}
+WHERE c.exercise_id = ${id} AND c.node_id = v.node_id;`);
 		lines.push(`INSERT INTO exercise_classifications (exercise_id, node_id, is_primary, position)
 SELECT ${id}, v.node_id, v.is_primary, v.position
-FROM (VALUES ${rows.join(', ')}) AS v (node_id, is_primary, position)
-JOIN classification_nodes n ON n.id = v.node_id AND n.kind IN ('notion', 'subnotion');`);
+FROM ${values}
+JOIN classification_nodes n ON n.id = v.node_id AND n.kind IN ('notion', 'subnotion') AND n.archived_at IS NULL
+WHERE NOT EXISTS (SELECT 1 FROM exercise_classifications c WHERE c.exercise_id = ${id} AND c.node_id = v.node_id);`);
 		if (classifications.some((c) => c.is_primary)) {
 			lines.push(`UPDATE exercise_classifications SET is_primary = TRUE
 WHERE exercise_id = ${id}
