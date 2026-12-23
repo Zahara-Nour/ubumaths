@@ -1056,8 +1056,9 @@ début d'ensemble, une comparaison) : la carte réaffiche `x\text{ pour }x>2`, c
 propriétés et la liste disent l'ensemble (« ]2 ; +∞[ »). Plusieurs formules font une fonction
 par morceaux (ci-dessous). Dans le champ « Écriture mathématique » de la console,
 « pour » devient un mot comme « sur » (le « Modèle : » sous le champ devient alors `x > 2, 2 < x < 4, x ≠ 0`, dans la lettre de la définition), et « ou », « et » seulement après lui (`f(t) = et` reste
-e·t). Dans ce champ, un exposant fait d'un nombre reste entier en haut et la suite redescend (`2^20+1` →
-2²⁰ + 1 ; V357, [calculatrice.md](calculatrice.md#le-clavier-k2)).
+e·t). Dans ce champ comme dans celui des cartes
+(`DefinitionField`, V359), un exposant fait d'un nombre reste entier en haut et la suite redescend (`2^20+1` →
+2²⁰ + 1 ; V357, `leave-exponent.ts`, [calculatrice.md](calculatrice.md#le-clavier-k2)).
 Dans la carte d'une fonction, l'espace tapée se voit comme dans la console
 (`mathModeSpace` = `\,`, comme la carte d'une valeur ; David, 2026-11-28) : `DefinitionField` la
 retire avant de ranger (`x\,+\,1` → `x + 1`), et au bout d'un dénominateur simple elle sort

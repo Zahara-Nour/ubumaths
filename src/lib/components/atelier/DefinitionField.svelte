@@ -24,6 +24,7 @@
 	} from '#lib/atelier/interval.ts';
 	import { parseDefinition } from '#lib/atelier/parse.ts';
 	import { cardWordAtCaret, denominatorOf } from '#lib/atelier/natural-input.ts';
+	import { leaveNumberExponent, typesCharacter } from '#lib/atelier/leave-exponent.ts';
 	import { withSinonWord } from '#lib/atelier/piecewise.ts';
 	import { displayName } from '#lib/atelier/names.ts';
 	import type { AtelierObject } from '#lib/atelier/types.ts';
@@ -243,6 +244,12 @@
 		timer = setTimeout(flush, TYPING_DELAY_MS);
 	}
 
+	/** `x^12+1` : un nombre reste en haut, la suite redescend (V359, comme la console) */
+	function leaveFinishedExponent(event: KeyboardEvent) {
+		if (!element || event.isComposing || !typesCharacter(event)) return;
+		leaveNumberExponent(element, event.key);
+	}
+
 	/**
 	 * L'espace après « pour », « sur » (et « ou », « et » après « pour ») fait du
 	 * mot un MOT (`\text{ pour }`), comme dans la console : MathLive ignore
@@ -389,6 +396,12 @@
 					on(element!, type, updateSmartFence, { capture: true })
 				)
 			: [];
+		if (element) {
+			// Il sort de l'exposant après UN chiffre (`x^12` → « x¹2 ») : `leaveFinishedExponent`,
+			// AVANT `finishWordOnSpace` (« sur », « pour » ne se lisent qu'au niveau 0)
+			element.smartSuperscript = false;
+			stops.push(on(element, 'keydown', leaveFinishedExponent, { capture: true }));
+		}
 		// Mode `validate` : Entrée et la sortie du champ rangent (lot 3). Lus sur
 		// la touche et sur `blur` plutôt que sur le `change` de MathLive, qui ne
 		// part pas toujours (champ vide au départ : mesuré)
