@@ -1,21 +1,21 @@
 ---
 title: Écarts, lot rangement-rollback (L245)
 date: 2026-12-23
-status: en cours
+status: terminé
 ---
 
 # Lot `rangement-rollback`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, avant la PR._
+_Mis à jour le 2026-12-23, après #4516 : lot fini, journal archivé._
 
-- **État** : L245 vérifié dans le code (vrai), test puis correctif sur la branche.
-- **Prochaine action** : PR, CI, merge ; puis clore L245 au registre et le lot dans `ecarts-lots.md`.
+- **État** : lot fini. L245 corrigé par #4516, barré au registre.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien (lot sans décision).
 - **Pièges** : le défaut ne se voit que si le tag reste permis sur le nouveau nœud (point posé sur la
   notion, modèle déplacé dans cette notion) ; sinon le trigger des tags refuse le déplacement.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-rangement-rollback`, `fix/ecarts-rangement-rollback`.
+- **Worktree / branche** : retirés.
 
 ## L245
 
