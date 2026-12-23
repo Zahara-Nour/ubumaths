@@ -1,23 +1,21 @@
 ---
 title: Lot d'écarts signalements-export
 date: 2026-12-23
-status: en cours
+status: terminé
 ---
 
 # ecarts-signalements-export — T58, T59, T60, E124
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, PR ouverte._
+_Mis à jour le 2026-12-23, après #4520 : lot fini, journal archivé._
 
-- **État** : T58, T59, T60 corrigés et relus (deux revues) ; E124 vu à l'écran et vert dans les deux
-  jeux. Types, tests unitaires et 9 tests à l'écran verts
-- **Prochaine action** : merger la PR du lot (`pnpm pr:merger`), puis clore : barrer les quatre écarts
-  au registre, `fait` dans `ecarts-lots.md`, archiver ce journal
-- **En attente de David** : rien
+- **État** : lot fini. T58, T59, T60, E124 clos par #4520, barrés au registre.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
 - **Pièges** : `session_context` d'un vieux signalement peut porter une copie des erreurs du journal,
-  réservées à l'admin (2026-10-13) : jamais dans l'export de l'élève
-- **Worktree / branche** : `../ubumaths-wt-ecarts-signalements-export`, `fix/ecarts-signalements-export`
+  réservées à l'admin (2026-10-13) : jamais dans l'export de l'élève.
+- **Worktree / branche** : retirés.
 
 ## Journal
 
