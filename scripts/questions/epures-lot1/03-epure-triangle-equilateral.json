@@ -1,0 +1,234 @@
+{
+	"title": "Triangle équilatéral, avec le moins de traits possible",
+	"description": "Épure : construire un triangle équilatéral dont un côté est tracé (horizontal, oblique, vertical), à la règle et au compas ; le nombre de traits est comparé à la construction la plus courte connue",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Le côté $[AB]$ est tracé. À la règle et au compas, construis un triangle équilatéral $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: triangle ABC : AC = AB ; BC = AB\ngestes: 4\ntracer: c1 = cercle(A, passant=B)\ntracer: c2 = cercle(B, passant=A)\ntracer: C = intersection(c1, c2, 1)\ntracer: a = segment(A, C)\ntracer: b = segment(B, C)\n---\nA = point({{p}}, 4)\nB = point({{eval:p+l;d}}, 4)\ns = segment(A, B)\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "l",
+					"expression": "3..4"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Le point $C$.** On veut $AC = AB$ : $C$ est sur le cercle de centre $A$ qui passe par $B$. On veut $BC = AB$ : $C$ est aussi sur le cercle de centre $B$ qui passe par $A$. Les deux cercles se coupent en deux points : on choisit l’un ou l’autre.",
+					"**Les côtés.** On trace $[AC]$ et $[BC]$ : les trois côtés ont la même longueur."
+				]
+			},
+			"hint": "Le point $C$ est à la distance $AB$ du point $A$, et aussi du point $B$."
+		},
+		{
+			"statement": "Le côté $[AB]$ est tracé. À la règle et au compas, construis un triangle équilatéral $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: triangle ABC : AC = AB ; BC = AB\ngestes: 4\ntracer: c1 = cercle(A, passant=B)\ntracer: c2 = cercle(B, passant=A)\ntracer: C = intersection(c1, c2, 1)\ntracer: a = segment(A, C)\ntracer: b = segment(B, C)\n---\nA = point({{p}}, {{eval:4-h/2;d}}, etiquette=\"gauche\")\nB = point({{eval:p+l;d}}, {{eval:4+h/2;d}}, etiquette=\"droite\")\ns = segment(A, B)\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "l",
+					"expression": "3..4"
+				},
+				{
+					"name": "h",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Le point $C$.** On veut $AC = AB$ : $C$ est sur le cercle de centre $A$ qui passe par $B$. On veut $BC = AB$ : $C$ est aussi sur le cercle de centre $B$ qui passe par $A$. Les deux cercles se coupent en deux points : on choisit l’un ou l’autre.",
+					"**Les côtés.** On trace $[AC]$ et $[BC]$ : les trois côtés ont la même longueur."
+				]
+			},
+			"hint": "Le point $C$ est à la distance $AB$ du point $A$, et aussi du point $B$."
+		},
+		{
+			"statement": "Le côté $[AB]$ est tracé. À la règle et au compas, construis un triangle équilatéral $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: triangle ABC : AC = AB ; BC = AB\ngestes: 4\ntracer: c1 = cercle(A, passant=B)\ntracer: c2 = cercle(B, passant=A)\ntracer: C = intersection(c1, c2, 1)\ntracer: a = segment(A, C)\ntracer: b = segment(B, C)\n---\nA = point({{p}}, 2, etiquette=\"bas\")\nB = point({{p}}, {{eval:2+l;d}}, etiquette=\"haut\")\ns = segment(A, B)\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "4..6"
+				},
+				{
+					"name": "l",
+					"expression": "3..4"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Le point $C$.** On veut $AC = AB$ : $C$ est sur le cercle de centre $A$ qui passe par $B$. On veut $BC = AB$ : $C$ est aussi sur le cercle de centre $B$ qui passe par $A$. Les deux cercles se coupent en deux points : on choisit l’un ou l’autre.",
+					"**Les côtés.** On trace $[AC]$ et $[BC]$ : les trois côtés ont la même longueur."
+				]
+			},
+			"hint": "Le point $C$ est à la distance $AB$ du point $A$, et aussi du point $B$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "[AB] horizontal : C d’un côté",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"l": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(3;4;7;4)|cercle(7;4;3;4)|segment(3;4;5;7.46410161513775)|segment(7;4;5;7.46410161513775)"
+			]
+		},
+		{
+			"description": "[AB] horizontal : C de l’autre côté",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"l": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(3;4;7;4)|cercle(7;4;3;4)|segment(3;4;5;0.53589838486225)|segment(7;4;5;0.53589838486225)"
+			]
+		},
+		{
+			"description": "[AB] horizontal : triangle bien placé, mais à l’œil",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"l": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["segment(3;4;5;7.46410161513775)|segment(7;4;5;7.46410161513775)"]
+		},
+		{
+			"description": "Un trait de trop (la médiatrice) : juste quand même",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"l": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(3;4;7;4)|cercle(7;4;3;4)|droite(5;7.46410161513775;5;0.53589838486225)|segment(3;4;5;7.46410161513775)|segment(7;4;5;7.46410161513775)"
+			]
+		},
+		{
+			"description": "Rien de tracé",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"l": "4"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "[AB] oblique : C d’un côté",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"l": "4",
+				"h": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(3;3.5;7;4.5)|cercle(7;4.5;3;3.5)|segment(3;3.5;4.13397459621556;7.46410161513776)|segment(7;4.5;4.13397459621556;7.46410161513776)"
+			]
+		},
+		{
+			"description": "[AB] oblique : C de l’autre côté",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"l": "4",
+				"h": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(3;3.5;7;4.5)|cercle(7;4.5;3;3.5)|segment(3;3.5;5.86602540378444;0.53589838486225)|segment(7;4.5;5.86602540378444;0.53589838486225)"
+			]
+		},
+		{
+			"description": "[AB] oblique : triangle bien placé, mais à l’œil",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"l": "4",
+				"h": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"segment(3;3.5;4.13397459621556;7.46410161513776)|segment(7;4.5;4.13397459621556;7.46410161513776)"
+			]
+		},
+		{
+			"description": "[AB] vertical : C d’un côté",
+			"variationIndex": 2,
+			"variables": {
+				"p": "5",
+				"l": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(5;2;5;6)|cercle(5;6;5;2)|segment(5;2;1.53589838486225;4)|segment(5;6;1.53589838486225;4)"
+			]
+		},
+		{
+			"description": "[AB] vertical : C de l’autre côté",
+			"variationIndex": 2,
+			"variables": {
+				"p": "5",
+				"l": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(5;2;5;6)|cercle(5;6;5;2)|segment(5;2;8.46410161513775;4)|segment(5;6;8.46410161513775;4)"
+			]
+		},
+		{
+			"description": "[AB] vertical : triangle bien placé, mais à l’œil",
+			"variationIndex": 2,
+			"variables": {
+				"p": "5",
+				"l": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["segment(5;2;1.53589838486225;4)|segment(5;6;1.53589838486225;4)"]
+		}
+	],
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "6-173"
+	}
+}

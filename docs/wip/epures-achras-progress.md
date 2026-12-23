@@ -2,19 +2,21 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22, PR #4459 (étape 1)._
+_Mis à jour le 2026-12-23, étape 2 (fichiers des 7 modèles)._
 
-- **État** : étape 1 (le bloc : `gestes:`, `tracer:`) livrée par la PR #4459, D1 à D4 tranchées.
-  L'étape 3 (épures hors des jeux de classe) est dans la même PR.
-- **Prochaine action** : étape 2, les modèles du lot 1 (médiatrice, milieu, bissectrice,
-  perpendiculaire, parallèle, triangle équilatéral) : proposer à David les niveaux et les variations.
-- **En attente de David** : mise en prod du bloc (`pnpm deploy:prod`) avant de publier un modèle.
-- **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; la clé `solution:` existe déjà (`solution: oui`, corrigé des automatismes) : autre
-  nom pour les gestes de l'auteur ; points cachés comptés comme points de départ par le juge ; instruction imbriquée
+- **État** : bloc mergé (PR #4459, étapes 1 et 3), **pas encore en prod** ; les 7 modèles du lot 1 sont
+  écrits (`scripts/questions/epures-lot1`, script `docs/wip/questions/lot-epures-1.py`), specs
+  vertes, vus à l'écran.
+- **Prochaine action** : après la mise en prod du bloc, ouvrir le worktree de la suite, puis donner à
+  David la commande de création des brouillons avec le `--dir` en chemin **absolu** de ce worktree ;
+  ensuite migration de rangement (`rangement` déjà dans les fichiers), relecture `/dev/modeles`.
+- **En attente de David** : `pnpm deploy:prod` (le bloc), puis la création des brouillons.
+- **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
+  (les messages du juge la citent) ; points cachés non comptés comme départ ; `hauteur(A, B, C)` refusée
+  sur papier uni (écrire `perpendiculaire(A, BC)`) ; instruction imbriquée
   (`perpendiculaire(A, droite(O, A))`) : la droite attendue lue est l'intérieure (§ Les deux
-  vérifications) — à corriger avant le lot 2 ; la case `figure` reste dans les jeux de classe
-  (seule l'épure en sort).
-- **Worktree** : retiré au merge de #4459 ; en ouvrir un neuf pour l'étape 2.
+  vérifications), à corriger avant le lot 2.
+- **Worktree** : retiré au merge ; en ouvrir un neuf pour la suite.
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 3 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
@@ -176,3 +178,28 @@ Syntaxe retenue : `gestes: 3` et une ligne `tracer: c = cercle(A, passant=B)` pa
 - Corrigés : deux triangles au corrigé (C de l'autre côté), tests du corrigé PDF, rapporteur forgé,
   20 gestes avec un point à placer (19 au plus), nom de `tracer:` déjà pris.
 - Pas fait : regarder un PDF compilé (seul le code Typst est testé).
+
+## Étape 2 : les modèles du lot 1 (2026-12-23)
+
+Validé par David le 2026-12-23 : 7 modèles, leurs niveaux et leurs variations.
+
+| Modèle                        | Niveau | Point | Gestes   | Variations                                       |
+| ----------------------------- | ------ | ----- | -------- | ------------------------------------------------ |
+| Médiatrice                    | 6e, 5  | 6-166 | 3        | horizontal, oblique, côté d'un triangle          |
+| Milieu                        | 6e, 4  | 6-167 | 3        | les mêmes                                        |
+| Triangle équilatéral          | 6e, 2  | 6-173 | 4        | horizontal, oblique, vertical                    |
+| Bissectrice                   | 6e, 3  | 6-172 | 4        | aigu, obtus, angle d'un triangle                 |
+| Perpendiculaire passant par A | 6e, 5  | 6-167 | 3 puis 4 | A hors de la droite, A sur la droite             |
+| Hauteur                       | 5e, 8  | 5-131 | 3        | angles aigus, [BC] oblique, angle obtus          |
+| Parallèle passant par A       | 5e, 8  | 5-133 | 3        | presque horizontale, oblique, côté d'un triangle |
+
+- **Énoncé** : « À la règle et au compas, construis …, avec le moins de traits possible. » Le nombre visé
+  n'y est pas (D1).
+- **Modèles publiés voisins** (relevé en prod le 2026-12-23) : `ed444b1d` (médiatrice) et `03bf0d26`
+  (bissectrice) se font déjà au compas en 6e, sans budget ; `9dc37ad2` (hauteur) à l'équerre sur
+  quadrillage. Les épures n'ajoutent que le budget, et sortent des jeux de classe.
+- **Choix de points à relire par David** : milieu et perpendiculaire sur 6-167 (problèmes sur la
+  propriété de la médiatrice), parallèle sur 5-133 (parallélogramme par ses côtés).
+- **Preuves** : 71 specs vertes, réponses calculées en Python sans le moteur ; 300 tirages par
+  variation, la solution de l'auteur jugée à chacun ; écran 390 px (énoncé et corrigé des 20 variations,
+  médiatrice juste, trop longue et fausse).
