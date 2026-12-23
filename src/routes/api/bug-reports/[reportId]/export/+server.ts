@@ -36,16 +36,13 @@ export const GET: RequestHandler = async ({ params, locals }) => {
 	}
 
 	try {
-		// Fetch the complete report with author info
+		// Rapport complet ; de l'auteur, le rôle seul (ni nom ni e-mail dans l'export)
 		const { data: report, error: fetchError } = await supabase
 			.from('bug_reports')
 			.select(
 				`
 				*,
 				author:profiles!bug_reports_user_id_fkey (
-					id,
-					full_name,
-					email,
 					role
 				)
 			`
