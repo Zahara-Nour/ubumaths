@@ -4,17 +4,17 @@
 
 _Mis à jour le 2026-12-23, après #4488 (dernière PR mergée)._
 
-- **État** : PR 7 finie côté classement : les 486 exercices existants sont classés **en base de prod** (seul « debug »
-  reste). Rien d'ouvert.
-- **Prochaine action** : **lot 7d** (§ « Lot 7d ») : titres, corrections, catégorie, format, tags de tous les exercices ;
-  écrire d'abord **deux corrections** et les faire relire à David avant le reste. Inclure les constats « Pour le lot 7d »
-  du lot 7c. Puis l'import (PR 8).
-- **En attente de David** : `deploy:prod`, à sa demande explicite ; son avis, non bloquant, sur les hésitations du lot 7c.
+- **État** : les 486 exercices existants sont classés **en base de prod**. **Lot 7d commencé** : deux corrections écrites
+  dans `data/annales-bac/corrections/` (`algebre-krppjatv`, `algebre-munwbz9t`), vues à l'écran, rien en prod.
+- **Prochaine action** : après l'avis de David sur ces deux corrections, écrire les 39 autres, les 26 titres et leurs
+  versions anglaises, puis revoir catégorie, format et tags de tous (§ « Lot 7d », et « Pour le lot 7d » du lot 7c).
+  Puis l'import (PR 8).
+- **En attente de David** : **son avis sur les deux corrections** ; `deploy:prod`, à sa demande explicite ; son avis, non bloquant, sur les hésitations du lot 7c.
 - **Pièges** : le contenu d'un exercice vit dans `exercise_versions.variations` (`statement_md`, `solution_md`, et
   `translations.en`). `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la
   plateforme d'origine. Corps de commit : lignes ≤ 100 caractères. `db:migrate` refusé (« inserted before ») :
   `pnpm db:migrate --dry-run --include-all`, puis sans `--dry-run` si la liste ne contient que du mergé.
-- **Worktree** : aucun (à créer : `ubumaths-wt-annales-bac-champs`).
+- **Worktree** : `ubumaths-wt-annales-bac-champs`, branche `feat/annales-bac-champs`, serveur 5178.
 
 ## But
 
