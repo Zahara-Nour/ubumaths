@@ -9,6 +9,10 @@
 	import ExerciseValidationResult from '#lib/components/python/exercises/ExerciseValidationResult.svelte';
 	import MarkdownRenderer from '#lib/components/markdown/MarkdownRenderer.svelte';
 	import AddPythonExerciseToJournalDialog from '#lib/components/journal/AddPythonExerciseToJournalDialog.svelte';
+	import {
+		boundedAnswer,
+		provideWorkInProgress
+	} from '#lib/components/bug-reports/work-in-progress.svelte.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import * as Tooltip from '#lib/components/ui/tooltip/index.ts';
@@ -93,6 +97,14 @@
 	// True when the visitor is authenticated but not a student (= a teacher).
 	// In that case we hide the Submit button entirely.
 	const isTeacher = $derived(isAuthenticated && !canSubmit);
+
+	// « Un souci ? » : l'exercice et le programme en cours, s'il a été modifié
+	provideWorkInProgress(() => ({
+		kind: 'python',
+		id: exercise.id,
+		title: exercise.title.slice(0, 200),
+		...(code.trim() !== '' && code !== exercise.starter_code && { answer: boundedAnswer([code]) })
+	}));
 
 	onMount(() => {
 		if (!browser) return;

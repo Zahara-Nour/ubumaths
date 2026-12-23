@@ -35,6 +35,7 @@ const startUrl = location.href;
 beforeEach(() => {
 	pageState.data.user = { id: 'u1' };
 	problemReport.open = false;
+	problemReport.work = [];
 	fetchMock.mockReset();
 	fetchMock.mockImplementation(async () => Response.json({ success: true }, { status: 201 }));
 	vi.stubGlobal('fetch', fetchMock);
@@ -111,6 +112,25 @@ describe('le panneau', () => {
 		const { sessionContext } = sentBody();
 		expect(sessionContext.recentActions.at(-1)).toMatchObject({ type: 'click', target: 'bouton' });
 		expect(createBugReportSchema.parse(sentBody()).sessionContext).toEqual(sessionContext);
+	});
+
+	it('la question et la réponse relevées partent, et le panneau l’annonce', async () => {
+		problemReport.work = [{ kind: 'question', id: 'q1', seed: 7, answer: ['14'] }];
+		await openPanel();
+		await expect.element(screen.getByText(/ta réponse en cours/)).toBeVisible();
+		await choice('Erreur dans l’exercice').click();
+		await vi.waitFor(() => expect(problemReport.open).toBe(false));
+		expect(createBugReportSchema.parse(sentBody()).sessionContext?.work).toEqual([
+			{ kind: 'question', id: 'q1', seed: 7, answer: ['14'] }
+		]);
+	});
+
+	it('hors d’un exercice : ni question envoyée, ni annonce', async () => {
+		await openPanel();
+		expect(screen.getByText(/ta réponse en cours/).elements()).toHaveLength(0);
+		await choice('Autre').click();
+		await vi.waitFor(() => expect(problemReport.open).toBe(false));
+		expect(sentBody().sessionContext.work).toBeUndefined();
 	});
 
 	it('fermé après un échec, rouvert : l’ancien message a disparu, pas la phrase', async () => {

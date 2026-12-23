@@ -5,6 +5,7 @@
  */
 
 import { z } from 'zod';
+import { MAX_WORK_ANSWER_CHARS, MAX_WORK_ITEMS } from '#lib/types/bug-reports.ts';
 import { redactSecretUrl } from '#lib/utils/analytics-redact.ts';
 
 // =============================================================================
@@ -62,6 +63,44 @@ const webVitalsSchema = z.object({
 	INP: z.number().optional()
 });
 
+/** Texte de l'élève, sans ce que `jsonb` refuse : caractère nul, moitié d'emoji coupée. */
+const storableText = (max: number) =>
+	z
+		.string()
+		.max(max)
+		.transform((s) => s.replaceAll('\0', '').replace(/\p{Surrogate}/gu, ''));
+
+/** Question ou exercice en cours : la réponse mal formée est écartée seule. */
+const workSchema = z.object({
+	kind: z.enum(['question', 'exercise', 'python']),
+	id: z
+		.string()
+		.regex(/^[\w-]{1,100}$/)
+		.optional(),
+	statement: storableText(500).optional().catch(undefined),
+	title: storableText(200).optional().catch(undefined),
+	seed: z.number().int().optional().catch(undefined),
+	variation: z.number().int().min(0).max(1000).optional().catch(undefined),
+	answer: z
+		.array(storableText(MAX_WORK_ANSWER_CHARS))
+		.max(50)
+		.refine((parts) => parts.join('').length <= MAX_WORK_ANSWER_CHARS)
+		.optional()
+		.catch(undefined)
+});
+
+/** Chaque entrée est jugée seule : une question illisible n'emporte pas les autres. */
+export const workListSchema = z
+	.array(z.unknown())
+	.max(MAX_WORK_ITEMS)
+	.transform((items) => {
+		const kept = items.flatMap((item) => {
+			const parsed = workSchema.safeParse(item);
+			return parsed.success && (parsed.data.id || parsed.data.statement) ? [parsed.data] : [];
+		});
+		return kept.length > 0 ? kept : undefined;
+	});
+
 const sessionContextSchema = z.object({
 	capturedAt: z.string().optional(),
 	// Pas de `recentErrors` ni de `slowRequests` : lus dans le journal par
@@ -72,9 +111,8 @@ const sessionContextSchema = z.object({
 	recentActions: z.array(userActionSchema).max(30).optional().catch(undefined),
 	webVitals: webVitalsSchema.optional().catch(undefined),
 	appVersion: z.string().max(40).optional().catch(undefined),
+	work: workListSchema.optional().catch(undefined),
 	pageStatus: z.number().int().min(400).max(599).optional().catch(undefined),
-	exerciseId: z.string().uuid().optional(),
-	exerciseType: z.string().max(100).optional(),
 	classId: z.string().uuid().optional(),
 	assignmentId: z.string().uuid().optional()
 });

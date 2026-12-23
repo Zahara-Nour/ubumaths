@@ -2,15 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, après #4479._
+_Mis à jour le 2026-12-23, après #4484._
 
-- **État** : partie 1 mergée (#4479), migration `20261223071735` **appliquée en prod** ; le bouton arrive
-  chez les élèves au prochain `pnpm deploy:prod`
-- **Prochaine action** : partie 2 (exercice ou question en cours, et réponse en cours) : nouveau
-  worktree, comportements déjà validés (phase 0, points 3 et 5), tests d'abord
+- **État** : parties 1 (#4479) et 2 (#4484, question et réponse en cours) mergées ; migration de la
+  partie 1 en prod ; tout arrive chez les élèves au prochain `pnpm deploy:prod`
+- **Prochaine action** : partie 3 (image de la page, retirable), nouveau worktree : commencer par
+  l'essai sur de vraies pages avec formules
+- **Page de confidentialité** (tranché par David, 2026-12-23) : une phrase sur le contenu des
+  signalements, dans la PR de la partie 3, image comprise. ⚠️ `deploy:prod` demandé avant la partie 3
+  → livrer d'abord la phrase seule (texte au journal, « Confidentialité »)
 - **En attente de David** : `pnpm deploy:prod`, quand il le décide
 - **Pièges** : rejouer aussi les tests des **pages** qui contiennent le bouton (`automaths/test`), leur
-  page simulée doit avoir `data` ; `page_url` = liste blanche de paramètres (`report-page-url.ts`)
+  page simulée doit avoir `data` ; `page_url` = liste blanche de paramètres (`report-page-url.ts`) ;
+  deux suites client et le typecheck ensemble = échecs au délai de 20 s, rejouer seul avant de conclure
 - **Worktree** : aucun (retiré par `pr:merger`)
 
 ## Pourquoi
@@ -69,3 +73,29 @@ arrivaient au journal après le signalement et n'y étaient pas jointes ; une ad
   de celui de « Quitter » (le serveur ne sait pas ce que la page contient) ; si le chargement du site
   lui-même échoue (compte inconnu), la page d'erreur n'a pas de bouton ; vues plein écran choisies
   (Python, tableau blanc, présentation d'un notebook) : en sortir pour signaler.
+
+### 2026-12-23 — partie 2
+
+- Branché dans les composants communs (`QuestionCard`, `FlashCard`, `ExerciseDisplay`, fenêtre d'un
+  exercice de fiche, page d'un exercice Python), pas page par page. Aucune migration : le contexte est
+  du JSON.
+- **Relevé à l'ouverture du panneau**, pas à l'envoi : en contrôle blanc le chrono continue, et le
+  signalement portait sinon la question suivante.
+- Plusieurs questions à l'écran : la dernière touchée, sinon toutes les visibles (4 au plus) plutôt
+  qu'un choix au hasard.
+- Pas déclarées : cartes de révision personnelles (contenu écrit par l'élève) et jeux ; la page suffit.
+- **Revues** : sans `checkVisibility` (iOS 16), le panneau ne s'ouvrait plus → repli, et un relevé en
+  panne n'empêche jamais de signaler. En contrôle, Grand Prix et Czar, le modèle est caché : tout était
+  jeté alors que le panneau l'annonçait → le début de l'énoncé part à la place. L'export relit `work`
+  par le schéma (un compte peut insérer un signalement sans la route) ; version du site et navigateur
+  neutralisés aussi.
+- Au registre : T58, T59, L246 (antérieurs). Filtre de `test:verifs` : `e2e/verifs/un-souci-`, car
+  `un-souci` seul correspond au nom du worktree et lance toute la suite.
+
+### Confidentialité — phrase à publier
+
+> Quand tu signales un problème avec « Un souci ? », nous recevons ton nom, la page, tes derniers
+> clics, ton navigateur, la taille de ton écran et, dans un exercice, la question affichée et ta
+> réponse en cours. Seul l'administrateur du site les lit.
+
+À compléter avec l'image de la page (partie 3) ; nouvelle version de la politique, et AIPD à accorder.

@@ -15,7 +15,7 @@
 	import { LifeBuoy } from '@lucide/svelte';
 	import { page } from '$app/state';
 	import { bugReportsConfigStore } from '#lib/stores/bugReportsConfig.svelte.ts';
-	import { problemReport } from './problem-report.svelte.ts';
+	import { openProblemReport, problemReport } from './problem-report.svelte.ts';
 
 	interface Props {
 		place: 'header' | 'page';
@@ -39,7 +39,7 @@
 {#if shown}
 	<button
 		type="button"
-		onclick={() => (problemReport.open = true)}
+		onclick={openProblemReport}
 		class="inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-md px-2 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none {place ===
 		'page'
 			? '-my-2'

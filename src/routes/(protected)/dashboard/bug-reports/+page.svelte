@@ -8,7 +8,7 @@
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BugReportList from '#lib/components/bug-reports/BugReportList.svelte';
-	import { problemReport } from '#lib/components/bug-reports/problem-report.svelte.ts';
+	import { openProblemReport } from '#lib/components/bug-reports/problem-report.svelte.ts';
 	import * as Dialog from '#lib/components/ui/dialog/index.ts';
 	import { formatDistanceToNow } from 'date-fns';
 	import { fr } from 'date-fns/locale';
@@ -59,7 +59,7 @@
 			<h1 class="text-3xl font-bold">Mes signalements</h1>
 			<p class="mt-1 text-muted-foreground">Suivez l'état de vos rapports de bugs</p>
 		</div>
-		<Button onclick={() => (problemReport.open = true)}>
+		<Button onclick={openProblemReport}>
 			<Plus class="mr-2 h-4 w-4" />
 			Nouveau rapport
 		</Button>
