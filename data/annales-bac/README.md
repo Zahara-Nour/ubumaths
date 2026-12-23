@@ -44,7 +44,7 @@ ou `<année>-<mois>-sujet-zero-ex<n>` :
   branche sans poids : `R:\;`.
 - `courbe` : `nom=` = une lettre latine ou `\mathcal{C}`, avec indice ; `sur [a ; b]` dessine un rond aux bornes visibles : borne hors fenêtre.
 - Trop larges sur iPhone : `P(…)=P(…)×P_…(…)=…×…=…` sur une ligne ; une longue équation suivie de `&\iff&`.
-- `variation` : jamais `{,}` (la virgule coupe la colonne), écrire `6.5` ; case vide `+inf: \,, bottom`.
+- `variation` : jamais `{,}` (la virgule coupe la colonne), écrire `6.5` ; case vide `+inf: \;, bottom` (`\,` est coupé par sa virgule, sans erreur).
 - `courbe` : aire entre deux courbes `aire: f ; g ; 0 ; pi/2 hachures` (ou `aire: f ; 0 ; 2`) ; jamais de fausse fonction pour dessiner
   des hachures ou placer un nom. 10 fonctions au plus ; pas d'indice dans un nom de point (`A0`).
 - `courbe` : fonctions de `x` seulement ; point décimal dans `points:`. `\vec{n}_1` et `\vec{n}\,'`, jamais `\vec{n_1}`.
@@ -61,6 +61,9 @@ ou `<année>-<mois>-sujet-zero-ex<n>` :
 - Du gras dans de l'italique perd le gras : fermer l'italique avant. `\vec{n}\,\cdot`, jamais `\vec{n}\cdot` (point collé à la flèche).
 - « : » ou virgule après une formule en bout de ligne peut aussi passer seul à la ligne : tourner la phrase autrement.
 - Python : `ln` n'existe pas dans le module `math` (c'est `log`). Énoncé gardé, `*Remarque :*` dans la correction.
+- `variation`, borne ouverte sans limite demandée : `0: ||, right, \;, top` (`0: ||` seul ne dessine pas la double barre).
+- Tableau sans en-tête (`| | |`) : une ligne grise vide s'affiche, mettre la première ligne en en-tête. `\mu` sort dans une autre police.
+- Espace insécable (U+00A0) devant `: ; ? »` et après `«` : permis, évite un signe seul à la ligne ; en tenir compte dans `?fin=`.
 
 ## Contrôles
 

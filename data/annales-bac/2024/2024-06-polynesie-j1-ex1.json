@@ -1,0 +1,10 @@
+{
+	"title": "Vrai ou faux : une droite, un plan et un plan médiateur",
+	"category": "application",
+	"format": "true_false",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees"],
+	"points": ["TSPE-336", "TSPE-551", "TSPE-352", "TSPE-358", "TSPE-366", "TSPE-367", "TSPE-565"],
+	"tags": [],
+	"official": "24-MATJ1PO1",
+	"notes": []
+}
