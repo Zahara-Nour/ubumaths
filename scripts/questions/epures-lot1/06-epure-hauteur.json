@@ -1,4 +1,5 @@
 {
+	"id": "705ac6e1-a617-40c0-ab4b-f2bb59c32c66",
 	"title": "Hauteur d’un triangle au compas, avec le moins de traits possible",
 	"description": "Épure : construire une hauteur d’un triangle (angles aigus, côté oblique, angle obtus) à la règle et au compas, sans équerre ; le nombre de traits est comparé à la construction la plus courte connue",
 	"grades": ["5"],

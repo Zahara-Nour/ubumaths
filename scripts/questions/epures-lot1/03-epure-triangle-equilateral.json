@@ -1,4 +1,5 @@
 {
+	"id": "e244ad54-d294-4676-8af6-63392fd7315e",
 	"title": "Triangle équilatéral, avec le moins de traits possible",
 	"description": "Épure : construire un triangle équilatéral dont un côté est tracé (horizontal, oblique, vertical), à la règle et au compas ; le nombre de traits est comparé à la construction la plus courte connue",
 	"grades": ["6"],
