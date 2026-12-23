@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 200" width="660" height="200" font-family="Helvetica, Arial, sans-serif">
+<title>Quatre rectangles, un seul au nombre d'or</title>
+<desc>Quatre rectangles de même hauteur : une feuille A4 (rapport 1,41), une carte bancaire (1,59), un rectangle d'or (1,618) et un écran 16/9 (1,78). À l'œil, la carte bancaire et le rectangle d'or se ressemblent beaucoup.</desc>
+<rect x="0" y="0" width="660" height="200" rx="18" fill="#ffffff"/>
+<rect x="28.2" y="30.0" width="120.2" height="85.0" fill="#e8f0fe" stroke="#3c4043" stroke-width="2"/>
+<text x="88.3" y="145.0" font-size="16" font-weight="bold" fill="#3c4043" text-anchor="middle">Feuille A4</text>
+<text x="88.3" y="167.0" font-size="16" font-weight="normal" fill="#3c4043" text-anchor="middle">1,41</text>
+<rect x="168.4" y="30.0" width="134.7" height="85.0" fill="#e8f0fe" stroke="#3c4043" stroke-width="2"/>
+<text x="235.8" y="145.0" font-size="16" font-weight="bold" fill="#3c4043" text-anchor="middle">Carte bancaire</text>
+<text x="235.8" y="167.0" font-size="16" font-weight="normal" fill="#3c4043" text-anchor="middle">1,59</text>
+<rect x="323.2" y="30.0" width="137.5" height="85.0" fill="#fde293" stroke="#3c4043" stroke-width="2"/>
+<text x="391.9" y="145.0" font-size="16" font-weight="bold" fill="#3c4043" text-anchor="middle">Nombre d'or</text>
+<text x="391.9" y="167.0" font-size="16" font-weight="normal" fill="#3c4043" text-anchor="middle">1,618</text>
+<rect x="480.7" y="30.0" width="151.1" height="85.0" fill="#e8f0fe" stroke="#3c4043" stroke-width="2"/>
+<text x="556.2" y="145.0" font-size="16" font-weight="bold" fill="#3c4043" text-anchor="middle">Écran 16/9</text>
+<text x="556.2" y="167.0" font-size="16" font-weight="normal" fill="#3c4043" text-anchor="middle">1,78</text>
+</svg>
