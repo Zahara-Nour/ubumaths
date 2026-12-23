@@ -221,7 +221,6 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 					id,
 					title,
 					translations,
-					variables,
 					resources,
 					topic
 				)

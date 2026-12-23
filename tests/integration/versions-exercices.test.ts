@@ -71,11 +71,6 @@ const V1: Contenu = {
 	shared: { statement_md: 'Commun v1' },
 	generic_functions: ['f']
 };
-/** Ce que rend un lien sans compte : la correction retirée en base (20261222131834) */
-const V1_SANS_CORRECTION = {
-	...V1,
-	variations: [{ label: 'guidé', statement_md: 'Énoncé v1' }]
-};
 const V2: Contenu = {
 	variations: [{ label: 'guidé', statement_md: 'Énoncé v2', solution_md: 'Corrigé v2' }],
 	shared: { statement_md: 'Commun v2' },
@@ -657,7 +652,7 @@ describe('fiche restée en v1, exercice passé en v2', () => {
 	it.each([
 		['get_worksheet_by_share_token', JOURNAL_TOKEN],
 		['get_course_worksheet_by_share_token', COURSE_TOKEN]
-	])('%s rend la v1 de la fiche, sans la correction', async (fonction, token) => {
+	])('%s rend la v1 de la fiche, sans son contenu', async (fonction, token) => {
 		const { data, error } = await visiteur.rpc(fonction, {
 			p_token: token,
 			p_worksheet_id: ficheId
@@ -665,7 +660,12 @@ describe('fiche restée en v1, exercice passé en v2', () => {
 		expect(error).toBeNull();
 		const lignes = (data as { exercises: LigneRendue[] }).exercises;
 		expect(lignes).toHaveLength(1);
-		expect(contenuDe(lignes[0].exercise)).toEqual(V1_SANS_CORRECTION);
+		// Le contenu est retiré en base (L237) : la version se reconnaît à ses fonctions déclarées
+		expect(lignes[0].exercise).toEqual({
+			id: exoPrive,
+			title: expect.any(String),
+			generic_functions: V1.generic_functions
+		});
 	});
 
 	it('get_exercise_by_share_token (hors fiche) rend la dernière version', async () => {
