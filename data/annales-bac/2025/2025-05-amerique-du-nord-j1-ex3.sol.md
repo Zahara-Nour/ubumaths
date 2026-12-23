@@ -44,6 +44,6 @@ Le point $H$ est l'intersection de cette droite et de $\mathcal{P}$ :
 $$\begin{array}{rcl}(5+k)+3(-1+3k)-7=0&\iff&10k-5=0\\
 &\iff&k=0{,}5\end{array}$$
 
-Donc $\overrightarrow{BH}=\dfrac{1}{2}\vec{n}$. Comme $\left\|\vec{n}\right\|=\sqrt{1^2+0^2+3^2}=\sqrt{10}$ :
+Donc $\overrightarrow{BH}=\dfrac{1}{2}\vec{n}$. Comme $\lVert\vec{n}\rVert=\sqrt{1^2+0^2+3^2}=\sqrt{10}$ :
 
-$$BH=\dfrac{1}{2}\left\|\vec{n}\right\|=\dfrac{\sqrt{10}}{2}.$$
+$$BH=\dfrac{1}{2}\lVert\vec{n}\rVert=\dfrac{\sqrt{10}}{2}.$$

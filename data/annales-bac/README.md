@@ -33,11 +33,23 @@ Un exercice = trois fichiers dans `data/annales-bac/<année>/`, de même base `<
 - **Largeur d'un iPhone (393 px)** : pas de formule hors ligne plus longue qu'environ 35 signes ; couper avec un `array`. Aucune chaîne de trois fractions.
 - Tableau de variations : valeurs longues nommées (`x_1`, `f(x_1)`) et données dans le texte.
 
+- Après une flèche, une barre ou un vecteur, MathLive mange l'espace : `\overline{F}\,\cap\,S`, `\overrightarrow{AB}\,=`, `\vec{j}\,\cdot`.
+- Nombre et unité ne doivent pas se couper en fin de ligne : `$94\,\%$`, `$40~\text{°C}$`, `$750\,000$`.
+- Après un système : `\end{cases},\ t\in\mathbb{R}` (un `\quad,` laisse un grand trou). Deux formules `$$` de suite : un mot entre les deux.
+- Dans un sous-item a), un paragraphe ou un tableau placé après une liste à puces est avalé par la dernière puce : des phrases
+  ou des paragraphes à titre gras à la place de la liste.
+- `\widehat{OAB}` : le chapeau est décalé à l'écran (défaut connu du rendu) ; l'écrire quand même.
+- Norme : `\lVert\vec{n}\rVert` (`\left\|` n'affiche qu'une barre). `\\[2ex]` n'espace pas les lignes d'un `array`.
+- `probtree` : aucune virgule dans une probabilité (`0.25`), sinon le bloc sort en code brut **sans que `check:ubumark` le dise** ;
+  branche sans poids : `R:\;`.
+- `courbe` : `nom=` = une lettre latine ou `\mathcal{C}`, avec indice ; `sur [a ; b]` dessine un rond aux bornes visibles : borne hors fenêtre.
+- Trop larges sur iPhone : `P(…)=P(…)×P_…(…)=…×…=…` sur une ligne ; une longue équation suivie de `&\iff&`.
+
 ## Contrôles
 
 1. `pnpm check:ubumark data/annales-bac/2025` : 0 problème.
 2. Aperçu : `pnpm voir "/apercu-annales/<base>"` (image iPhone ; lire les tranches). Les formules du bas d'une page longue ne sont pas
-   dessinées par la capture : `?fin=<texte de la correction>` (encodé, `*` permis) montre la suite à partir de ce texte.
+   dessinées par la capture : `?fin=<texte de la correction>` (encodé ; texte exact, sinon correction vide) montre la suite à partir de ce texte.
 3. Relire la correction en élève : chaque question a sa réponse, rien n'est utilisé avant d'être établi.
 
 ## Classement (`.json`)

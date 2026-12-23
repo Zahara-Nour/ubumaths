@@ -1,0 +1,22 @@
+{
+	"title": "Un virus et la vaccination d'une population",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-508",
+		"TSPE-618",
+		"TSPE-510",
+		"TCOMP-302",
+		"TCOMP-367",
+		"TCOMP-297"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Question 1 : d'après la source, le sujet écrit « et de la probabilité conditionnelle » ; « de » retiré (faute de français).",
+		"Question 6 : « la variable aléatoire qui à chaque tirage associe le nombre de personnes contaminées » est maladroit (X compte les personnes contaminées parmi les 20), laissé tel quel."
+	]
+}

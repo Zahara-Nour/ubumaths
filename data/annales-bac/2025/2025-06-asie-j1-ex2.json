@@ -1,0 +1,20 @@
+{
+	"title": "Contrôle de conformité des jouets",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale", "concentration"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-510",
+		"TSPE-619",
+		"TSPE-526",
+		"TSPE-527",
+		"TSPE-530",
+		"TSPE-533"
+	],
+	"tags": [],
+	"official": "25-MATJ1JA1",
+	"notes": ["« événement » écrit « évènement », comme dans les autres annales."]
+}

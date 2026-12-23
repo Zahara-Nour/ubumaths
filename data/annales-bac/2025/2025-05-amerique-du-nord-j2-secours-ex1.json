@@ -1,0 +1,27 @@
+{
+	"title": "Une courbe, une droite et l'aire entre les deux",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"limites-fonctions",
+		"derivation",
+		"convexite",
+		"continuite-tvi",
+		"calcul-integral"
+	],
+	"points": [
+		"TSPE-580",
+		"TSPE-581",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-420",
+		"TSPE-430",
+		"TSPE-431",
+		"1SPE-286",
+		"TSPE-488",
+		"TSPE-490"
+	],
+	"tags": [],
+	"official": null,
+	"notes": []
+}
