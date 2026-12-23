@@ -68,6 +68,14 @@ test('contrôle blanc : la question et la réponse tapée partent', async ({ bro
 	await page.getByRole('button', { name: 'Un souci ?' }).click();
 	const dialog = page.getByRole('dialog', { name: 'Un souci sur cette page ?' });
 	await expect(dialog.getByText(/ta réponse en cours/)).toBeVisible();
+	// Le clavier de maths se referme : il cacherait la ligne qui annonce ce qui part
+	await expect(page.locator('.math-keyboard-close')).toHaveCount(0);
+	await expect
+		.poll(() => page.evaluate(() => window.mathVirtualKeyboard?.visible ?? false), {
+			timeout: 3_000
+		})
+		.toBe(false);
+	await page.waitForTimeout(500);
 	await page.screenshot({ path: `${SHOTS}/panneau.png` });
 	await dialog.getByRole('textbox', { name: /précision/ }).fill(NOTE);
 	await dialog.getByRole('button', { name: 'Erreur dans l’exercice' }).click();

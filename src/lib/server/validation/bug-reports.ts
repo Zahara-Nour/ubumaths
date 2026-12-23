@@ -68,7 +68,7 @@ const storableText = (max: number) =>
 	z
 		.string()
 		.max(max)
-		.transform((s) => s.replace(/[\p{Surrogate}\u0000]/gu, ''));
+		.transform((s) => s.replaceAll('\0', '').replace(/\p{Surrogate}/gu, ''));
 
 /** Question ou exercice en cours : la réponse mal formée est écartée seule. */
 const workSchema = z.object({
