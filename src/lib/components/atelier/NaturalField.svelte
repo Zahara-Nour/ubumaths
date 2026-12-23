@@ -24,8 +24,10 @@
 	import {
 		cleanedShortcuts,
 		denominatorOf,
+		exponentOf,
 		fieldLatexFromText,
 		finishedWordLatex,
+		leavesExponent,
 		lineKindOf,
 		proposalsFor,
 		wordAtCaret,
@@ -112,6 +114,12 @@
 	/** La saisie rappelée telle que MathLive l'a rangée : la comparer, pas l'historique */
 	let recalledValue: string | null = null;
 	let draftBeforeRecall = '';
+	/**
+	 * La dernière frappe est un chiffre du clavier de l'ordinateur : la touche
+	 * dessinée qui suit sort alors de l'exposant. Un exposant rempli aux touches
+	 * (`▢^▢`) reste ouvert jusqu'à →.
+	 */
+	let digitTyped = false;
 
 	// Fonctions
 	/** Le LaTeX à gauche du curseur, ou `null` dans une fraction, un exposant… */
@@ -171,6 +179,20 @@
 		if (here?.depth !== 1 || next?.depth !== 0 || !/^\\d?frac/.test(next.latex ?? '')) return;
 		const denominator = denominatorOf(next.latex ?? '');
 		if (/^(?:\d+|[A-Za-z])$/.test(denominator ?? '')) field.position = field.position + 1;
+	}
+
+	/**
+	 * `2^20+1` tapé d'une traite (V357) : le curseur est au bout d'un exposant
+	 * fait d'un nombre, et `typed` ne le continue pas → on redescend. MathLive le
+	 * faisait dès le premier chiffre (`smartSuperscript`, coupé) : « 2²0 ».
+	 */
+	function leaveNumberExponent(typed: string) {
+		if (!field || !field.selectionIsCollapsed) return;
+		const here = field.getElementInfo(field.position);
+		const next = field.getElementInfo(field.position + 1);
+		if (!here?.depth || next?.depth !== here.depth - 1) return;
+		const exponent = exponentOf(next.latex ?? '');
+		if (exponent !== null && leavesExponent(exponent, typed)) field.position = field.position + 1;
 	}
 
 	/** « sur [0;+∞[ » : `smartFence` refermerait le crochet (mesuré, comme les cartes) */
@@ -239,6 +261,8 @@
 		}
 		if (action.kind !== 'insert') return;
 		updateSmartFence();
+		if (digitTyped) leaveNumberExponent(action.latex);
+		digitTyped = false;
 		const terminator = action.latex.length === 1 && '+-=<>'.includes(action.latex);
 		// × et ÷ sortent aussi d'un dénominateur simple (`1/4 × 3` = 3/4, pas 1/12)
 		if (terminator || action.latex === '\\times' || action.latex === '\\div') {
@@ -278,6 +302,7 @@
 	/** Valider la ligne : Entrée, le ⏎ du clavier virtuel, ou le bouton du parent. */
 	export function submit() {
 		if (!field) return;
+		leaveNumberExponent('Enter');
 		// Le dernier mot, fini par Entrée (`5 km + 300 m`)
 		finishWord('');
 		if (field.value.trim() === '') return;
@@ -334,6 +359,13 @@
 		if (!field || event.isComposing) return;
 		const take = () => event.preventDefault();
 		updateSmartFence();
+		// Un caractère, ou ↑ / ↓ (l'historique) : sortir d'un exposant fini, avant MathLive
+		const shortcut = event.ctrlKey || event.metaKey;
+		const character = event.key.length === 1 && !shortcut;
+		if (character || event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+			leaveNumberExponent(event.key);
+		}
+		if (character) digitTyped = /^\d$/.test(event.key);
 		if (['ArrowUp', 'ArrowDown', 'Enter', 'Tab'].includes(event.key)) updateProposals();
 		const count = proposals.length;
 		if (count > 0 && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
@@ -452,6 +484,8 @@
 		if (!field) return;
 		const element = field;
 		element.smartMode = false;
+		// Il sort de l'exposant après UN chiffre (`2^20` → « 2²0 ») : `leaveNumberExponent`
+		element.smartSuperscript = false;
 		// L'espace tapée reste `\,`, comme dans les cartes : elle fait l'unité (ADR 0026)
 		element.mathModeSpace = '\\,';
 		// « ~ » tapé : `\sim` de `X ~ B(10 ; 0,5)` (outil 117), pas l'accent `\~`
