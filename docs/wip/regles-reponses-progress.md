@@ -2,15 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, règle « à remédier » tranchée._
+_Mis à jour le 2026-12-23, PR 1 en prod (v0.173.0)._
 
-- **État** : phase 0 validée ; PR 1 codée, revues `code-reviewer` et `security-auditor` passées sans finding
-  bloquant, PR ouverte.
-- **Prochaine action** : au go de David, dans la foulée : merge, `db:migrate`, puis sa mise en prod. Ensuite PR 2.
-- **En attente de David** : le moment de la mise en prod de la PR 1 (migration et code ensemble).
-- **Pièges** : migration `20261223105745` à pousser **avec** la mise en prod du code (l'ancien code endormirait
-  des Mathoux : `isPointLost`) ; `student_point_state` se recalcule à chaque trace (trigger).
-- **Worktree** : `ubumaths-wt-regles-reponses`, branche `feat/regles-reponses`.
+- **État** : PR 1 (#4498) mergée, migration `20261223105745` jouée, code en prod. Contrôlé : 195 états,
+  2 acquis, 78 « à remédier », comme simulé.
+- **Prochaine action** : PR 2, « Revoir » enregistré (`FlashSeries.svelte`, `TypingSeries.svelte`, condition
+  `isFirstRound`) et réponses d'une Course envoyée hors délai (`evaluation-attempts.ts`, variable `late`) ;
+  phase 0 déjà validée (points 4 et 9). Puis PR 3, puis la récréation des Épures.
+- **En attente de David** : une petite PR de durcissement côté serveur (deux défauts relevés par l'audit,
+  détail dans la mémoire de session `durcissement-reponses-eleve`), avant ou après la PR 2 ?
+- **Pièges** : `student_point_state` se recalcule à chaque trace (trigger).
+- **Worktree** : aucun ; en ouvrir un pour la PR 2.
 
 Né du chantier [epures-achras](epures-achras-progress.md) (§ État des lieux des réponses), dont la
 récréation attend celui-ci.
