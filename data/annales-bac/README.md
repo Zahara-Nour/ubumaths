@@ -64,6 +64,9 @@ ou `<année>-<mois>-sujet-zero-ex<n>` :
 - `variation`, borne ouverte sans limite demandée : `0: ||, right, \;, top` (`0: ||` seul ne dessine pas la double barre).
 - Tableau sans en-tête (`| | |`) : une ligne grise vide s'affiche, mettre la première ligne en en-tête. `\mu` sort dans une autre police.
 - Espace insécable (U+00A0) devant `: ; ? »` et après `«` : permis, évite un signe seul à la ligne ; en tenir compte dans `?fin=`.
+- `courbe` : axes toujours gradués, et le nom peut tomber sur une tangente. Sinon, bloc `figure` avec `graduations: non`, la courbe en
+  petits segments (`pour k de …`) et des `texte(…)` ; `axes: oui` y écrit déjà le O. Modèle : `2024-05-amerique-du-nord-j1-ex3`.
+- `courbe` : `ln(x^2)` trace aussi la branche x < 0, écrire `2*ln(x)`. Intégrale : `=\,\Big[…\Big]_0^{\pi}\;-\;n\,J_n` (signes collés sinon).
 
 ## Contrôles
 
