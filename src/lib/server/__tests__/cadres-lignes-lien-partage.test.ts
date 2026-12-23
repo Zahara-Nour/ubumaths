@@ -113,7 +113,10 @@ function frames(typst: string): number[] {
 }
 
 /** Un client dont la RPC rend `payload` ; `content` : la version lue par le serveur */
-function client(payload: ReturnType<typeof rpcPayload>, content: object = CONTENT) {
+function client(
+	payload: ReturnType<typeof rpcPayload>,
+	content: Record<string, unknown> = CONTENT
+) {
 	// Le contenu que lit le serveur (client service)
 	tableMock({
 		worksheet_exercises: {
