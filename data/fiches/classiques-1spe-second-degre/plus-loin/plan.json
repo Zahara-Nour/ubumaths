@@ -1,0 +1,81 @@
+{
+  "fiche": "Second degré · Pour aller plus loin",
+  "fiche_en": "Quadratics: going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Vers la Terminale",
+      "position": 1,
+      "en": "Towards the final year"
+    },
+    {
+      "id": "S2",
+      "title": "Au-delà du programme",
+      "position": 2,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "Bombelli et le nombre i",
+      "en_title": "Bombelli and the number i",
+      "category": "recherche",
+      "noeuds": [
+        "complexesDegre2",
+        "complexesCalculs"
+      ],
+      "themes": [
+        "Complexes : équations polynomiales",
+        "Complexes : forme algébrique",
+        "Second degré"
+      ],
+      "points": [
+        "TEXP-202",
+        "TEXP-206",
+        "TEXP-243"
+      ],
+      "explique": "le nombre i, les calculs avec a + ib et les solutions complexes d'une équation du second degré de discriminant négatif"
+    },
+    {
+      "key": "P02",
+      "section": "S2",
+      "title": "La formule de Cardan",
+      "en_title": "Cardano's formula",
+      "category": "recherche",
+      "noeuds": [
+        "degre3"
+      ],
+      "themes": [
+        "Équations et inéquations",
+        "Second degré",
+        "Calcul littéral"
+      ],
+      "points": [
+        "TEXP-255"
+      ],
+      "explique": "la racine cubique et la résolution par radicaux d'une équation du troisième degré, menée pas à pas"
+    },
+    {
+      "key": "P03",
+      "section": "S2",
+      "title": "Coefficients et racines au degré 3",
+      "en_title": "Coefficients and roots of a cubic",
+      "category": "recherche",
+      "noeuds": [
+        "racinesPoly",
+        "degre3"
+      ],
+      "themes": [
+        "Équations et inéquations",
+        "Second degré",
+        "Calcul littéral"
+      ],
+      "points": [
+        "TEXP-254"
+      ],
+      "explique": "l'identification des coefficients et les relations entre coefficients et racines au degré 3"
+    }
+  ]
+}

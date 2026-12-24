@@ -1,0 +1,167 @@
+{
+  "fiche": "Second degré · Grands classiques",
+  "fiche_en": "Quadratics · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Des problèmes venus de loin",
+      "position": 1,
+      "en": "Problems from long ago"
+    },
+    {
+      "id": "S2",
+      "title": "Se ramener au second degré",
+      "position": 2,
+      "en": "Reducing to a quadratic"
+    },
+    {
+      "id": "S3",
+      "title": "Avec un paramètre",
+      "position": 3,
+      "en": "With a parameter"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C03",
+      "section": "S1",
+      "title": "Deux nombres de somme et de produit donnés",
+      "en_title": "Two numbers with a given sum and product",
+      "category": "application",
+      "noeuds": [
+        "sommeProduit",
+        "discriminant"
+      ],
+      "themes": [
+        "Second degré",
+        "Équations et inéquations"
+      ],
+      "points": [
+        "1SPE-258",
+        "1SPE-245",
+        "1SPE-383"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S1",
+      "title": "Al-Khwârizmî complète le carré",
+      "en_title": "Al-Khwarizmi completes the square",
+      "category": "application",
+      "noeuds": [
+        "formes",
+        "discriminant"
+      ],
+      "themes": [
+        "Second degré",
+        "Équations et inéquations",
+        "Géométrie plane"
+      ],
+      "points": [
+        "1SPE-246",
+        "1SPE-254",
+        "1SPE-255"
+      ]
+    },
+    {
+      "key": "C04",
+      "section": "S1",
+      "title": "L'essaim d'abeilles de Bhaskara",
+      "en_title": "Bhaskara's swarm of bees",
+      "category": "application",
+      "noeuds": [
+        "seRamener",
+        "discriminant"
+      ],
+      "themes": [
+        "Second degré",
+        "Équations et inéquations"
+      ],
+      "points": [
+        "1SPE-386"
+      ]
+    },
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "Le rectangle d'or",
+      "en_title": "The golden rectangle",
+      "category": "application",
+      "noeuds": [
+        "discriminant"
+      ],
+      "themes": [
+        "Second degré",
+        "Équations et inéquations",
+        "Géométrie plane"
+      ],
+      "points": [
+        "1SPE-386"
+      ]
+    },
+    {
+      "key": "C05",
+      "section": "S2",
+      "title": "Une équation bicarrée",
+      "en_title": "A biquadratic equation",
+      "category": "application",
+      "noeuds": [
+        "seRamener",
+        "inequations",
+        "signe"
+      ],
+      "themes": [
+        "Second degré",
+        "Équations et inéquations",
+        "Calcul littéral"
+      ],
+      "points": [
+        "1SPE-386",
+        "1SPE-253",
+        "1SPE-250"
+      ]
+    },
+    {
+      "key": "C06",
+      "section": "S2",
+      "title": "Une équation du troisième degré",
+      "en_title": "A cubic equation",
+      "category": "application",
+      "noeuds": [
+        "degre3",
+        "signe"
+      ],
+      "themes": [
+        "Second degré",
+        "Équations et inéquations",
+        "Calcul littéral"
+      ],
+      "points": [
+        "1SPE-256",
+        "1SPE-387",
+        "1SPE-249"
+      ]
+    },
+    {
+      "key": "C07",
+      "section": "S3",
+      "title": "Une famille de paraboles",
+      "en_title": "A family of parabolas",
+      "category": "application",
+      "noeuds": [
+        "discriminant",
+        "parabole",
+        "sommeProduit"
+      ],
+      "themes": [
+        "Second degré"
+      ],
+      "points": [
+        "1SPE-248",
+        "1SPE-247",
+        "1SPE-245",
+        "1SPE-383"
+      ]
+    }
+  ]
+}
