@@ -2,17 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, annales 2021 importées et vérifiées en prod ; reste 2026._
+_Mis à jour le 2026-12-24, année 2026 en cours : rédaction lancée (9 rédacteurs)._
 
-- **État** : en prod, 2025 (76), 2024 (80), 2023 (84), 2022 (76), 2021 (65, dont 63 privées importées ; 13 sujets de 5 exercices, tous classés,
-  relance = 0 à créer).
-- **Prochaine action** : année 2026, la dernière : 17 sujets, 68 exercices dans `extern/banque-bac/2026/tex/`, aucun en prod (les 2 « Antilles 2026 »
-  en base sont des épreuves anticipées). Centre `antilles` à ajouter à `CENTRES` (`scripts/annales/lecture.ts`). Même méthode, nouveau worktree.
-- **En attente de David** : rien pour 2026.
+- **État** : en prod, 2025 (76), 2024 (80), 2023 (84), 2022 (76), 2021 (65). 2026 : 17 sujets, 68 exercices, fichiers dans
+  `data/annales-bac/2026/` ; Métropole septembre J2 rédigé, le reste en cours.
+- **Prochaine action** : finir la rédaction, relire (relecteurs neufs), compiler les PDF, ouvrir la PR. Briefs, PDF officiels et référentiels :
+  `/private/tmp/claude-501/s/074492156738/scratchpad/` (`brief.md`, `relecture.md`, `pdf/`, `ref/`).
+- **En attente de David** : rien avant le merge ; ensuite `pnpm annales 2026 --publier`.
 - **Pièges** : contenu dans `exercise_versions.variations`. Ne jamais nommer la plateforme d'origine. `data/` est ignoré : `git add -f`.
   Sujet de commit sans majuscule au début. Serveur : `env -u PUBLIC_SUPABASE_URL pnpm dev`. Regarder aussi le PDF, pas que l'écran.
-- **Worktree** : `ubumaths-wt-annales-bac-2021` garde la seule copie de la page de relecture `/apercu-annales/` (non suivie, à copier dans le
-  worktree de 2026 ; ne jamais la commiter).
+- **Worktree** : `ubumaths-wt-annales-bac-2026`, branche `feat/annales-bac-2026`, port 5176. Page de relecture `/apercu-annales/` non suivie, à
+  ne jamais commiter.
 
 ## But
 
