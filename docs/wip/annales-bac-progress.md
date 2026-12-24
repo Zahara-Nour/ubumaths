@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, annales 2022 mergées (#4537), import à lancer par David._
+_Mis à jour le 2026-12-24, annales 2022 importées et vérifiées en prod ; année 2021 commencée._
 
-- **État** : en prod, 2025 (76), 2024 (80), 2023 (84). **2022 prête** : 19 sujets, 76 exercices, relus, PDF regardés, simulation d'import bonne.
-- **Prochaine action** : après l'import par David, vérifier en prod (76 privées, toutes classées, relance = 0 à créer). Ensuite année 2021,
-  même méthode (`data/annales-bac/README.md`, `brief-redacteurs.md`), puis 2026.
-- **En attente de David** : lancer l'import, `pnpm annales 2022 --publier`, depuis le dépôt principal à jour.
+- **État** : en prod, 2025 (76), 2024 (80), 2023 (84), 2022 (76 privées, 19 sujets, toutes classées, relance = 0 à créer).
+- **Prochaine action** : année 2021 dans `ubumaths-wt-annales-bac-2021` (branche `feat/annales-bac-2021`), même méthode
+  (`data/annales-bac/README.md`, `brief-redacteurs.md`), puis 2026.
+- **En attente de David** : rien.
 - **Pièges** : contenu dans `exercise_versions.variations`. Ne jamais nommer la plateforme d'origine. `data/` est ignoré : `git add -f`.
   Sujet de commit sans majuscule au début. Serveur : `env -u PUBLIC_SUPABASE_URL pnpm dev`. Regarder aussi le PDF, pas que l'écran.
 - **Worktree** : `ubumaths-wt-annales-bac-2022` garde la seule copie de la page de relecture `/apercu-annales/` (non suivie, à copier dans le
