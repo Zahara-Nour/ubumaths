@@ -823,6 +823,27 @@ describe('GET /api/account/export', () => {
 			expect(data.communications.notifications).toBeDefined();
 		});
 
+		// Écart T44 : la RLS cache les messages d'une conversation quittée ou supprimés
+		test('T44 — messages de chat lus au client service, filtrés sur la session, par pages', async () => {
+			const message = (n: number) => ({ id: `m${n}`, plain_text: 'zz', deleted_at: null });
+			const first = Array.from({ length: 1000 }, (_, n) => message(n));
+			pagesByTable.set('messages', [first, [message(1000)]]);
+
+			const response = await GET(createMockEvent() as never);
+			const data = await response.json();
+			expect(data.communications.messages_sent).toHaveLength(1001);
+
+			const service = serviceClient.current as typeof mockSupabase;
+			const index = service.from.mock.calls.findIndex((call) => call[0] === 'messages');
+			expect(index).toBeGreaterThanOrEqual(0);
+			const select = service.from.mock.results[index].value.select;
+			expect(select.mock.results[0].value.eq).toHaveBeenCalledWith('sender_id', TEST_USER.id);
+			expect(select.mock.calls[0][0]).toMatch(/\bdeleted_at\b/);
+			// Ce que la modération sait du message n'est pas exporté sans décision
+			expect(select.mock.calls[0][0]).not.toMatch(/flag|report/);
+			expect(mockSupabase.from.mock.calls.map((call) => call[0])).not.toContain('messages');
+		});
+
 		test('rewards section has correct structure', async () => {
 			const event = createMockEvent();
 
@@ -852,7 +873,8 @@ describe('GET /api/account/export', () => {
 			'student_combat_moves',
 			'student_buddies',
 			'bug_reports',
-			'student_last_visits'
+			'student_last_visits',
+			'messages'
 		])('%s illisible → 500', async (table) => {
 			failingTables.add(table);
 			await expect(GET(createMockEvent() as never)).rejects.toMatchObject({ status: 500 });
@@ -909,7 +931,6 @@ describe('GET /api/account/export', () => {
 			expect(fromCalls).toContain('exercise_completions');
 			expect(fromCalls).toContain('student_exercise_mastery');
 			expect(fromCalls).toContain('srs_decks');
-			expect(fromCalls).toContain('messages');
 			expect(fromCalls).toContain('friendships');
 			expect(fromCalls).toContain('notifications');
 		});
