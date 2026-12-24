@@ -2,16 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, lot 2 mergé (#4543), rangé en prod, encore en brouillon._
+_Mis à jour le 2026-12-24, lot 2 mergé (#4543), rangé et publié en prod._
 
 - **État** : étapes 1 à 4 finies, récréation mergée (#4519), le jeu `/games/epures` est en prod
   (0.174.0). Lot 2 : juge prêt (#4521, #4523), 3 modèles dans `scripts/questions/epures-lot2` (§ Les modèles du
-  lot 2), créés en prod en **brouillon** (2026-12-24), ajoutés à `MODELES_DU_JOUR`. Épure du jour et classement : en prod (0.175.0).
-- **Prochaine action** : lire en prod si les 3 modèles du lot 2 sont publiés ; puis phase 0 du lot 3 (carré, figures
-  longues).
-- **En attente de David** : relire les 3 brouillons dans `/dev/modeles`, les publier d'un coup
-  (`publier-lot.ts --dir scripts/questions/epures-lot2 --publier`, simulation verte), puis `deploy:prod` (liste du
-  jour à dix constructions). La seconde des deux étapes change l'épure du jour en cours : plutôt le soir.
+  lot 2), **publiés** en prod (2026-12-24), ajoutés à `MODELES_DU_JOUR`. Épure du jour et classement : en prod (0.175.0).
+- **Prochaine action** : phase 0 du lot 3 (carré, figures longues).
+- **En attente de David** : `deploy:prod`, plutôt le soir (liste du jour à dix constructions : il peut changer l'épure
+  du jour en cours). Ne bloque pas le lot 3.
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; tout point dont la solution se
   sert doit être dans la fenêtre ; centre d'un cercle : `c = cercle_circonscrit(A, B, D)`, jamais un centre
