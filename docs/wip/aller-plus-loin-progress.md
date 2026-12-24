@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, liste de Terminale spé proposée à David._
+_Mis à jour le 2026-12-24, liste de Terminale spé validée, ses 14 lots ouverts._
 
-- **État** : outillage (#4561) et règle de niveau (#4564) sur `main`. 1re spé : trois lots en cours, quatre libres
-  ([classiques-lots.md](classiques-lots.md)). [Liste de Terminale spé](classiques-liste-tspe.md) écrite.
-- **Prochaine action** : à la réponse de David, corriger la liste, la dire validée, retirer « attend la liste de Tle spé »
-  des 14 lignes ; `pnpm classiques lancer` quand une place se libère. Ensuite, la liste de 2de (même démarche).
-- **En attente de David** : relire la liste de Terminale spé (page à cocher « Grands classiques Tle spé », sa réponse se
-  colle dans la session). Chaque lot lui donnera sa commande `--publier`.
+- **État** : outillage (#4561) et règle de niveau (#4564) sur `main`. Listes de [1re spé](classiques-liste-1spe.md) et de
+  [Terminale spé](classiques-liste-tspe.md) validées, leurs lots ouverts dans [classiques-lots.md](classiques-lots.md).
+- **Prochaine action** : la liste de 2de, `classiques-liste-2de.md` et sa page à cocher, comme pour la Terminale spé ;
+  `pnpm classiques lancer` quand une place se libère (trois sessions à la fois, 1re spé d'abord).
+- **En attente de David** : rien ici ; chaque lot lui donnera sa commande `--publier`.
 - **Chercher un doublon** : dans `exercise_versions.variations` ; `exercises.search_text` ne contient que le titre et la source.
 - **Pièges** : la base refuse la case « Hors programme » et un point du programme ensemble : retirer les points d'abord.
   Défauts du PDF contournés dans les textes : V372 à V374 (`v_nu_n`, `\phantom`, `\varphi`). Un même titre de fiche

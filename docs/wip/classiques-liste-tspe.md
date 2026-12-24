@@ -1,7 +1,7 @@
 ---
 title: Grands classiques et « Pour aller plus loin » — liste de la Terminale spécialité
 date: 2026-12-24
-status: proposée à David le 2026-12-24, en attente de sa relecture
+status: validée par David le 2026-12-24, sans retrait
 ---
 
 # Liste de la Terminale spécialité
