@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, décision 2 adoptée, phase 0 de la PR 7 à valider._
+_Mis à jour le 2026-12-24, PR 7 codée (décision 2), à merger._
 
 - **État** : PR 1 (#4446), PR 2 (#4452), PR 3 (#4463), PR 4 (#4472), PR 5 (#4497, partage des tests ciblés entre les shards au-delà de 50) et PR 6 (#4499, calcul des tests liés en échec → job rouge au lieu de la suite entière) mergées.
-- **Prochaine action** : (1) PR 7, décision 2 adoptée par David le 2026-12-24 : phase 0 écrite en fin de journal, **à faire valider avant de coder** ; puis tests rouges, `scripts/deploy-prod.sh`, ADR 0021 amendé ; (2) à la mise en prod suivante, lire la ligne `ignoreCommand : … dernier déploiement …` du journal de construction de Vercel ; (3) décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards). Cron de la suite entière : David a dit non (2026-12-24), il reste à 2 heures.
-- **En attente de David** : validation de la phase 0 de la PR 7 (section « Décision 2 adoptée », 6 comportements ; point à regarder : la garde 2, qui lit Vercel avant d'avancer `production` tôt).
+- **Prochaine action** : (1) PR 7 (`ci/vercel-pendant-ci`) : la merger une fois la CI verte, puis retirer le worktree ; (2) à la mise en prod suivante, la première avec le script changé : la suivre de près, et lire la ligne `ignoreCommand : … dernier déploiement …` du journal de construction de Vercel ; (3) décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards).
+- **En attente de David** : rien.
 - **Pièges en cours** : un job de tests rouge « Calcul des tests liés en échec » se relance (si l'échec revient : étiquette `ci-complete` puis « Re-run all jobs », pas « Re-run failed jobs ») ; vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`) ; un rouge de `suite-entiere-main.yml` est rejoué au passage suivant, qui peut venir 2 à 7 heures plus tard (créneaux sautés par GitHub) ; un test qui lit les séries doit écrire `scripts/series/chapitres` en clair ; une autre session tient `ubumaths-wt-faille-parse5` : ne pas y toucher.
-- **Worktree / branche** : aucun.
+- **Worktree / branche** : `ubumaths-wt-runners-satures`, `ci/vercel-pendant-ci` (PR 7).
 
 ## La demande (David, 2026-12-22)
 
@@ -300,3 +300,13 @@ Limite connue, écrite dans la doc et non couverte par du code : relancer au ver
 Hors de cette PR : `vercel-ignore-build.sh` (point ouvert, lu à la prochaine mise en prod), décision 3.
 
 Tests d'abord (`scripts/__tests__/deploy-prod.test.ts`) : un cas rouge par comportement 1 à 6. Doc dans la même PR : ADR 0021 amendé, `docs/pratiques/git-workflow.md` et les docs que la garde `docs:check-a-jour` désigne. Revue : `code-reviewer` (script de mise en prod, sans donnée d'élève). Branche `ci/vercel-pendant-ci`, worktree `ubumaths-wt-runners-satures`.
+
+## PR 7 : `production` dès le tag, Vercel retient la version (2026-12-24)
+
+Phase 0 validée par David le 2026-12-24 (« oui, je valide, garde 2 comprise »).
+
+- `scripts/deploy-prod.sh` : étapes 3 et 4 inversées. Garde lue avant d'avancer (`$GARDE_VERCEL`) ; en échec, ordre d'avant. Arrêts sur la CI de la version : message « Vercel la retient » et les deux suites. `production` déjà sur une version à la CI pas verte : reprise de l'attente au lieu de « rien à livrer » (une CI tout juste relancée par le script compte comme pas verte). Statut « Vercel » rouge : trois lectures de suite avant de conclure, puis la CI est relue pour dire « Vercel retient » ou « construction ratée ». En reprise, pas de comparaison de construction : le statut vert n'est posé qu'à la bascule.
+- `scripts/vercel-controle-ci.py` (neuf) : lit le réglage du projet, `vercel api /v2/projects/<id>/checks`, plus sûr que la trace du déploiement précédent. Sortie 0 seulement sur un contrôle « CI Summary » de GitHub qui bloque `deployment-alias` pour `production`. Vérifié sur le vrai projet : oui ; depuis un worktree (pas de `.vercel/`) : non.
+- Tests : `deploy-prod.test.ts` (75, dont 10 neufs et 9 cas existants retournés : `production` pointe sur la version retenue), `vercel-controle-ci.test.ts` (13). 17 rouges avant le changement.
+- Doc : ADR 0021 amendé, `docs/pratiques/git-workflow.md` § 5, `docs/pratiques/environnement-de-dev.md`.
+- Non couvert par un test, à voir à la prochaine mise en prod : le vrai enchaînement (première mise en prod avec le script changé), et la ligne `ignoreCommand` du journal de construction.

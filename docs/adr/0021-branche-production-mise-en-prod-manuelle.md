@@ -45,6 +45,27 @@ l'inverse.
   Rien de nouveau : ni version, ni prod. CI de la version rouge : la version reste, la prod ne bouge
   pas, et une relance réutilise ce commit déjà tagué. `--essai` montre sans rien créer.
 
+  **Amendement du 2026-12-24 (David) : `production` avance dès le tag, Vercel retient la version.**
+  Les étapes 3 et 4 sont inversées : sitôt la version poussée, le script avance `production`, puis
+  attend la CI. Vercel construit pendant la CI (3 minutes gagnées par mise en prod) et son contrôle
+  de déploiement « CI Summary » bloque l'attribution du domaine tant que la CI n'est pas verte. Ce
+  qui tient la règle « rien en ligne sans la CI complète de la version », c'est donc ce réglage du
+  projet Vercel, et plus l'ordre du script. Deux conséquences :
+
+  - avant d'avancer `production`, le script relit ce réglage chez Vercel
+    (`scripts/vercel-controle-ci.py`, lecture seule). Contrôle absent ou illisible : il le dit et
+    garde l'ordre d'avant, CI verte d'abord ;
+  - CI de la version rouge : la version reste, `production` pointe dessus, Vercel la retient et
+    l'ancienne version reste en ligne. Relancer `deploy:prod` reprend l'attente (ou relance la CI
+    avec `--relancer-ci`), et Vercel bascule seul au vert. Vrai défaut : PR, merge, nouveau
+    `deploy:prod`, qui crée la version suivante.
+
+  Essai du 2026-12-24 sur la v0.175.0 : version construite et retenue pendant la CI, CI annulée
+  (contrôle en échec, ancien site en ligne), CI relancée, bascule seule 2 secondes après le vert.
+  Limite non essayée : relancer au vert la CI d'une vieille version retenue, alors qu'une plus
+  récente est en ligne, pourrait remettre la vieille en ligne. On ne relance donc jamais la CI
+  d'une version dépassée.
+
 - **Qui lance `deploy:prod`** : David, ou Claude à sa **demande explicite**. Jamais Claude de sa
   propre initiative, même CI verte.
 - **Migrations** :
@@ -60,7 +81,8 @@ l'inverse.
 - Un correctif urgent demande un geste de plus (`pnpm deploy:prod` juste après le merge).
 - « Fusionné » ne veut plus dire « en prod ». Pour savoir ce qui attend :
   `git log --first-parent origin/production..origin/main`.
-- Les Deployment Checks de Vercel (« CI Summary ») restent en place. Le commit livré a déjà sa CI,
-  la promotion est donc immédiate.
+- Les Deployment Checks de Vercel (« CI Summary ») restent en place. Jusqu'au 2026-12-24, le commit
+  livré avait déjà sa CI et la promotion était immédiate ; depuis, ce sont eux qui retiennent la
+  version pendant sa CI (amendement ci-dessus) : **ne jamais retirer ce contrôle du projet Vercel**.
 - Le script `vercel:deploy` (`vercel --prod` depuis l'arbre local) est retiré : il contournait
   `production` et la CI.
