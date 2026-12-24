@@ -291,8 +291,9 @@ function classifyAtFinitePoint(
 		if (direction === 'right' || direction === 'both') {
 			const result = evaluateNumeric(expr, varName, approachValue + eps);
 			if (result !== null) {
-				if (result === Infinity) return { type: 'pos-infinity' };
-				if (result === -Infinity) return { type: 'neg-infinity' };
+				if (Math.abs(result) === Infinity) {
+					return overflowOf(result, expr, varName, approachValue, direction);
+				}
 				if (Number.isFinite(result))
 					testResults.push({ value: result, epsilon: eps, side: 'right' });
 			}
@@ -300,8 +301,9 @@ function classifyAtFinitePoint(
 		if (direction === 'left' || direction === 'both') {
 			const result = evaluateNumeric(expr, varName, approachValue - eps);
 			if (result !== null) {
-				if (result === Infinity) return { type: 'pos-infinity' };
-				if (result === -Infinity) return { type: 'neg-infinity' };
+				if (Math.abs(result) === Infinity) {
+					return overflowOf(result, expr, varName, approachValue, direction);
+				}
 				if (Number.isFinite(result))
 					testResults.push({ value: result, epsilon: eps, side: 'left' });
 			}
@@ -387,8 +389,14 @@ function classifyAtFinitePoint(
  * ln x. sin(10¹⁵x), grand mais borné, décroît en s'approchant.
  */
 const UNBOUNDED_GROWTH = Math.PI;
-/** Échantillonnage dense, en progression géométrique, de 10⁻⁵ à 10⁻³ du point. */
+/** Échantillonnage dense, en progression géométrique, sur deux décades. */
 const DENSE_SIGN_POINTS = 400;
+/**
+ * Départs (puissances de 10) des échantillonnages : de 10⁻⁵ à 10⁻³ du point,
+ * puis de 10⁻³ à 10⁻¹ quand le premier sort des flottants — e^{−1/x} y vaut 0,
+ * et le signe de e^{−1/x} sin(1/x) ne s'y voyait pas (V274).
+ */
+const DENSE_SIGN_STARTS = [-5, -3];
 
 /**
  * f contient-elle sin u, cos u ou tan u avec |u| → +∞ au point (sin(1/x),
@@ -422,14 +430,33 @@ function oscillatesUnboundedNear(
 	);
 	if (!unboundedArgument) return false;
 	return sides.some((side) => {
-		const values: number[] = [];
-		for (let i = 0; i < DENSE_SIGN_POINTS; i++) {
-			const offset = 10 ** (-5 + (2 * i) / (DENSE_SIGN_POINTS - 1));
-			const value = evaluateNumeric(expr, varName, approachValue + side * offset);
-			if (value !== null && Number.isFinite(value)) values.push(value);
+		for (const start of DENSE_SIGN_STARTS) {
+			const values: number[] = [];
+			for (let i = 0; i < DENSE_SIGN_POINTS; i++) {
+				const offset = 10 ** (start + (2 * i) / (DENSE_SIGN_POINTS - 1));
+				const value = evaluateNumeric(expr, varName, approachValue + side * offset);
+				if (value !== null && Number.isFinite(value) && value !== 0) values.push(value);
+			}
+			if (values.some((v) => v > 0) && values.some((v) => v < 0)) return true;
+			if (values.length === DENSE_SIGN_POINTS) return false;
 		}
-		return values.some((v) => v > 0) && values.some((v) => v < 0);
+		return false;
 	});
+}
+
+/**
+ * Un débordement près du point : ±∞, sauf si f y change de signe sans fin —
+ * e^{1/x} sin(1/x) déborde en 0⁺ avec le signe, quelconque, de l'échantillon.
+ */
+function overflowOf(
+	value: number,
+	expr: MathNode,
+	varName: string,
+	approachValue: number,
+	direction: LimitDirection
+): SignedLimitValue {
+	if (oscillatesUnboundedNear(expr, varName, approachValue, direction)) return { type: 'unknown' };
+	return value > 0 ? { type: 'pos-infinity' } : { type: 'neg-infinity' };
 }
 
 /** Pas et nombre de points de la fenêtre : 16 × 0,5 = 8 > 2π. */
@@ -456,6 +483,31 @@ function oscillatesNear(expr: MathNode, varName: string, testValues: readonly nu
 		}
 	}
 	return false;
+}
+
+/**
+ * f contient-elle sin, cos ou tan de la variable, et change-t-elle de signe
+ * sans fin en ±∞ ? Deux jeux de fenêtres : les échantillons ordinaires, et des
+ * départs plus proches, là où e^{−x} sin x n'est pas encore nul en flottants
+ * (V274 : 1/(e^{−x} sin x) était rendu +∞). Sans fonction trigonométrique, un
+ * changement de signe n'est que du bruit d'arrondi.
+ */
+function trigonometricSignChanges(
+	expr: MathNode,
+	varName: string,
+	testValues: readonly number[]
+): boolean {
+	const hasTrigonometric =
+		findNodes(
+			expr,
+			(node) =>
+				isFunction(node) &&
+				(node.name === 'sin' || node.name === 'cos' || node.name === 'tan') &&
+				node.args.some((argument) => containsVariable(argument, varName))
+		).length > 0;
+	if (!hasTrigonometric) return false;
+	const nearStarts = OVERFLOW_DIP_STARTS.map((start) => Math.sign(testValues[0]) * start);
+	return oscillatesNear(expr, varName, testValues) || oscillatesNear(expr, varName, nearStarts);
 }
 
 /** Fenêtre fine pour les creux : 64 × 0,125 = 8 > 2π. */
@@ -610,6 +662,7 @@ function classifyAtInfinityWithEvidence(
 		const sign = Math.sign(overflows[0]);
 		if (samples.some((v) => Math.sign(v) !== sign)) return NO_LIMIT;
 		if (oscillatesNear(expr, varName, testValues)) return NO_LIMIT;
+		if (trigonometricSignChanges(expr, varName, testValues)) return NO_LIMIT;
 		const dipStarts = OVERFLOW_DIP_STARTS.map((start) => (positive ? start : -start));
 		if (dipsNear(expr, varName, dipStarts)) return NO_LIMIT;
 		return concluded(sign > 0 ? { type: 'pos-infinity' } : { type: 'neg-infinity' });
@@ -648,6 +701,8 @@ function classifyAtInfinityWithEvidence(
 
 	// Check if approaching zero
 	if (Math.abs(lastResult) < 1e-6) {
+		// Zéro sans signe : son inverse ne conclut pas
+		if (trigonometricSignChanges(expr, varName, testValues)) return concluded({ type: 'zero' });
 		return concluded(lastResult >= 0 ? { type: 'zero-plus' } : { type: 'zero-minus' });
 	}
 
