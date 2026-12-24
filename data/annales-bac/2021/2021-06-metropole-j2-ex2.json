@@ -1,0 +1,28 @@
+{
+	"title": "Leucose féline : un test de dépistage chez les chats",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-619",
+		"TSPE-526",
+		"TSPE-509",
+		"TCOMP-302",
+		"TCOMP-367",
+		"TCOMP-297",
+		"TCOMP-300",
+		"TCOMP-239"
+	],
+	"tags": ["python"],
+	"official": "21-MATJ2ME2",
+	"notes": [
+		"3.b : programme « ci-contre » devenu « ci-dessous ».",
+		"« Événement » écrit « évènement », comme dans les autres annales.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires couvre tout l'exercice."
+	]
+}

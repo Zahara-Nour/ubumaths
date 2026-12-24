@@ -1,0 +1,10 @@
+{
+	"title": "Deux courbes qui se coupent au point (α ; α)",
+	"category": "application",
+	"format": "classic",
+	"themes": ["logarithme", "derivation", "limites-fonctions", "continuite-tvi"],
+	"points": ["TSPE-581", "TSPE-580", "TSPE-413", "TSPE-416", "TSPE-430", "TSPE-431"],
+	"tags": [],
+	"official": "21-MATJ2ME2",
+	"notes": ["Exercice A au choix du candidat."]
+}

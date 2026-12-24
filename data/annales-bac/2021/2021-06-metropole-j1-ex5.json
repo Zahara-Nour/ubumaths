@@ -1,0 +1,14 @@
+{
+	"title": "L'équation y′ = y + 2x exp(x) et une de ses solutions",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["equations-differentielles", "derivation", "convexite", "exponentielle"],
+	"points": ["TSPE-413", "TSPE-464", "TSPE-470", "TSPE-416", "1SPE-251", "TSPE-420"],
+	"tags": [],
+	"official": "21-MATJ1ME2",
+	"notes": [
+		"Exercice B, au choix du candidat.",
+		"Équation (E) mise hors ligne ; mots inchangés.",
+		"Pas de points TCOMP : l'équation y' = y + f(x) à second membre variable n'y figure pas."
+	]
+}

@@ -1,0 +1,21 @@
+{
+	"title": "Les abonnés d'une influenceuse, année après année",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites"],
+	"points": [
+		"1SPE-375",
+		"1SPE-378",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-387",
+		"1SPE-225",
+		"TSPE-577",
+		"TSPE-392"
+	],
+	"tags": ["python"],
+	"official": "21-MATJ1JA1",
+	"notes": [
+		"Question 3 : programme mis en forme (espaces autour des signes)."
+	]
+}

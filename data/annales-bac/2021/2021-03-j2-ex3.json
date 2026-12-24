@@ -1,0 +1,12 @@
+{
+	"title": "L'aire d'un triangle tracé dans un pavé droit",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": ["TSPE-352", "TSPE-563", "TSPE-367", "TSPE-365", "TSPE-369", "TSPE-562", "TSPE-625"],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : texte recoupé entre les trois versions de la source (tex, typ, image)."
+	]
+}

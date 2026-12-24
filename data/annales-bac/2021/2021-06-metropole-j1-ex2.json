@@ -1,0 +1,24 @@
+{
+	"title": "Des pièces mécaniques testées : le test est-il efficace ?",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-522",
+		"TCOMP-302",
+		"TCOMP-367",
+		"TCOMP-297",
+		"TCOMP-300"
+	],
+	"tags": [],
+	"official": "21-MATJ1ME2",
+	"notes": [
+		"« sachant qu'elle défectueuse » (mot manquant dans le sujet officiel) corrigé en « sachant qu'elle est défectueuse ».",
+		"« Événement » écrit « évènement », comme dans les autres annales."
+	]
+}

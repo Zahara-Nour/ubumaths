@@ -1,0 +1,14 @@
+{
+	"title": "Deux coefficients lus sur une tangente, puis une équation",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["equations-differentielles", "derivation", "exponentielle"],
+	"points": ["1SPE-270", "TSPE-413", "TSPE-464", "TSPE-470", "TSPE-626", "TSPE-416"],
+	"tags": [],
+	"official": "21-MATJ2G11",
+	"notes": [
+		"Exercice B, au choix du candidat.",
+		"Noms de la courbe et de la tangente ajoutés sur le dessin (l'officiel ne les écrit pas) ; quadrillage de pas 1, sans les subdivisions de 0,2.",
+		"Pas de points TCOMP : l'équation y' + y = f(x) à second membre variable n'y figure pas."
+	]
+}

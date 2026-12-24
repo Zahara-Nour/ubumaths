@@ -1,0 +1,24 @@
+{
+	"title": "Le télétravail dans une entreprise, mois après mois",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites", "derivation"],
+	"points": [
+		"TSPE-387",
+		"TSPE-392",
+		"1SPE-377",
+		"1SPE-225",
+		"TSPE-596",
+		"TSPE-416",
+		"TSPE-386",
+		"TSPE-432",
+		"TSPE-385",
+		"TSPE-578"
+	],
+	"tags": [],
+	"official": "21-MATJ1G11",
+	"notes": [
+		"B.2.a : « pour tout entier naturel n », comme dans le PDF officiel (le n manque dans la source de travail).",
+		"Points TCOMP non ajoutés : la démonstration par récurrence n'est pas au programme de Terminale complémentaires."
+	]
+}

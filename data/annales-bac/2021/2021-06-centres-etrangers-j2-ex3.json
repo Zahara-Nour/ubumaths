@@ -1,0 +1,14 @@
+{
+	"title": "Parallélogramme, losange ou carré dans un cube ?",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-configurations"],
+	"points": ["TSPE-365", "TSPE-366", "TSPE-567", "TSPE-355", "TSPE-352"],
+	"tags": [],
+	"official": "21-MATJ2G11",
+	"notes": [
+		"Repère écrit « (A ; AB, AD, AE) » ; l'officiel met des points-virgules partout.",
+		"Le point P de la figure officielle, absent du texte, est gardé (il partage [CG] en trois avec J).",
+		"Figure : noms en noir et quadrilatère gris, au lieu du bleu et de l'orange."
+	]
+}

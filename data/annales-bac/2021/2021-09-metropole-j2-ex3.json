@@ -1,0 +1,16 @@
+{
+	"title": "Le point de la courbe de exp(−x) le plus proche de O",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["exponentielle", "derivation", "limites-fonctions", "continuite-tvi", "optimisation"],
+	"points": ["TSPE-581", "TSPE-413", "TSPE-416", "TSPE-430", "TSPE-431", "TSPE-447", "1SPE-284"],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : comparé à la version typ et à l'image.",
+		"« graphique donné en annexe qui est à compléter et à rendre avec la copie » écrit « graphique ci-dessous, qui est à compléter » : le graphique de l'annexe est placé dans l'énoncé.",
+		"Partie II, 1.a : le point placé après la formule, avant « où f désigne », est retiré.",
+		"La figure complétée de la correction est la nôtre.",
+		"Pas de point TCOMP : la dérivée de la racine carrée d'une fonction n'est pas au programme de Terminale complémentaires."
+	]
+}

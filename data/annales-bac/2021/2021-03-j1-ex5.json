@@ -1,0 +1,14 @@
+{
+	"title": "La fonction x + 4 − 4 ln(x) − 3/x et son point d'inflexion",
+	"category": "application",
+	"format": "classic",
+	"themes": ["logarithme", "derivation", "limites-fonctions", "convexite", "continuite-tvi"],
+	"points": ["TSPE-580", "TSPE-414", "TSPE-416", "TSPE-430", "TSPE-420"],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Exercice au choix du candidat : « Exercice B » du sujet.",
+		"Aucun PDF officiel : texte recoupé entre les trois versions de la source (tex, typ, image).",
+		"Points TCOMP non ajoutés : la limite en +∞ demande la croissance comparée de ln(x) et x, absente du programme de Terminale complémentaires."
+	]
+}

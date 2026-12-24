@@ -1,0 +1,20 @@
+{
+	"title": "Tirer une voyelle et une consonne dans un sac",
+	"category": "application",
+	"format": "classic",
+	"themes": ["denombrement", "variables-aleatoires", "loi-binomiale"],
+	"points": [
+		"TSPE-318",
+		"TSPE-319",
+		"1SPE-355",
+		"1SPE-356",
+		"1SPE-358",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-619",
+		"TSPE-511"
+	],
+	"tags": [],
+	"official": "21-MATJ1JA1",
+	"notes": []
+}

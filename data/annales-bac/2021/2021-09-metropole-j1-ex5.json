@@ -1,0 +1,16 @@
+{
+	"title": "Tangentes perpendiculaires pour x ln(x) − x et ln(x)",
+	"category": "application",
+	"format": "classic",
+	"themes": ["logarithme", "limites-fonctions", "derivation", "continuite-tvi"],
+	"points": ["TSPE-580", "TSPE-581", "TSPE-413", "TSPE-416", "TSPE-430", "TSPE-431"],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : comparé à la version typ et à l'image.",
+		"Exercice B du sujet, au choix du candidat.",
+		"Partie II : « Pout tout nombre réel » corrigé en « Pour tout nombre réel ».",
+		"Figure : la verticale d'abscisse a, en pointillés dans le sujet, est en tirets (pointillés peu visibles sur téléphone).",
+		"Pas de point TCOMP : la limite de h en +∞ demande les croissances comparées."
+	]
+}

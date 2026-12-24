@@ -1,0 +1,20 @@
+{
+	"title": "La fonction exp(x)/x et sa tangente parallèle à y = −x",
+	"category": "application",
+	"format": "classic",
+	"themes": ["exponentielle", "derivation", "limites-fonctions", "continuite-tvi"],
+	"points": [
+		"TSPE-580",
+		"TSPE-404",
+		"TSPE-581",
+		"TSPE-414",
+		"TSPE-416",
+		"TSPE-430",
+		"1SPE-269"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé entre la source tex, la version Typst et l'image."
+	]
+}

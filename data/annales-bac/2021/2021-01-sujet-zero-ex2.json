@@ -1,0 +1,12 @@
+{
+	"title": "Le symétrique de E et l'aire du triangle BGI dans un cube",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": ["TSPE-352", "TSPE-563", "TSPE-367", "TSPE-365", "TSPE-369", "TSPE-562", "TSPE-625"],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé entre la source tex, la version Typst et l'image."
+	]
+}

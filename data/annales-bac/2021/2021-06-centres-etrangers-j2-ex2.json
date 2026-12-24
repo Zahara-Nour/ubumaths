@@ -1,0 +1,24 @@
+{
+	"title": "Les panneaux d'une centrale solaire : suite puis fonction",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites", "exponentielle", "limites-fonctions"],
+	"points": [
+		"TSPE-387",
+		"TSPE-392",
+		"1SPE-378",
+		"TSPE-386",
+		"TSPE-385",
+		"1SPE-225",
+		"TSPE-577",
+		"TSPE-416",
+		"TSPE-581",
+		"TSPE-595"
+	],
+	"tags": ["python"],
+	"official": "21-MATJ2G11",
+	"notes": [
+		"Points TCOMP non ajoutés : la démonstration par récurrence n'est pas au programme de Terminale complémentaires.",
+		"B.3 : f(70) vaut exactement 12 000 ; la correction répond « dès que plus de 70 ans se sont écoulés »."
+	]
+}

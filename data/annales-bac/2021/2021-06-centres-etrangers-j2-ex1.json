@@ -1,0 +1,21 @@
+{
+	"title": "Cinq questions : tangente, limites, urne et code à casser",
+	"category": "application",
+	"format": "mcq",
+	"themes": [
+		"derivation",
+		"limites-suites",
+		"loi-binomiale",
+		"limites-fonctions",
+		"denombrement"
+	],
+	"points": ["1SPE-272", "TSPE-579", "TSPE-618", "TSPE-510", "TSPE-580", "TSPE-319", "TSPE-307"],
+	"tags": [],
+	"official": "21-MATJ2G11",
+	"notes": [
+		"Les titres « Question 1 » à « Question 5 » deviennent les numéros de la liste.",
+		"Phrase « Barème » de la consigne retirée.",
+		"Question 5 : « 0.3 seconde » de l'officiel écrit avec une virgule.",
+		"Points TCOMP non ajoutés : le dénombrement et les croissances comparées ne sont pas au programme de Terminale complémentaires."
+	]
+}

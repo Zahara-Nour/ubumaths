@@ -1,0 +1,27 @@
+{
+	"title": "L'écart maximal entre les courbes de x² exp(−x) et exp(−x)",
+	"category": "application",
+	"format": "classic",
+	"themes": ["exponentielle", "derivation", "optimisation", "continuite-tvi"],
+	"points": [
+		"1SPE-286",
+		"1SPE-284",
+		"TSPE-445",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TCOMP-229",
+		"TCOMP-231",
+		"TCOMP-233",
+		"TCOMP-237"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Exercice au choix du candidat : « Exercice A » du sujet.",
+		"Aucun PDF officiel : texte recoupé entre les trois versions de la source (tex, typ, image).",
+		"Question 2 : le texte place M sur la courbe de f et N sur celle de g, la figure fait l'inverse dans les trois versions de la source. Coquille corrigée : les deux noms sont échangés sur la figure, texte gardé.",
+		"« Ci-contre » remplacé par « ci-dessous » : le graphique est sous le texte.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires couvre tout l'exercice."
+	]
+}
