@@ -243,7 +243,7 @@
 					<tr>
 						<th scope="col">Résultat affiché</th>
 						{#if tableau.lignes[0]?.eleve !== null}
-							<th scope="col">Chances avec ton programme</th>
+							<th scope="col">Avec ton programme</th>
 						{/if}
 						{#if tableau.lignes[0]?.reference !== null}
 							<th scope="col">{answer !== null ? 'Il fallait' : 'Chances'}</th>
@@ -259,10 +259,12 @@
 						>
 							<th scope="row">{ligne.affichage}</th>
 							{#if ligne.eleve !== null}
-								<td class={ligne.juste ? '' : 'calcul-cellule-fausse'}>{ligne.eleve}</td>
+								<td class={['whitespace-nowrap', !ligne.juste && 'calcul-cellule-fausse']}>
+									{ligne.eleve}
+								</td>
 							{/if}
 							{#if ligne.reference !== null}
-								<td>{ligne.reference}</td>
+								<td class="whitespace-nowrap">{ligne.reference}</td>
 							{/if}
 						</tr>
 					{/each}

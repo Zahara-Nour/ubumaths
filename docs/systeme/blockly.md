@@ -86,12 +86,16 @@ lecture seule, et ce que Chiphre lui a répondu. Un exercice se cite aussi dans 
 - **tortue** : l'élève assemble son programme dans la carte. Il est jugé sur son **dessin** :
   au même endroit, ou à la même forme près (déplacée, tournée d'un quart de tour, retournée…),
   selon le modèle. Le modèle peut limiter le nombre de blocs (« Au plus 3 blocs ») ;
-- **programme de calcul** : jugé sur ce qu'il affiche pour plusieurs nombres de départ.
+- **programme de calcul** : jugé sur ce qu'il affiche pour plusieurs nombres de départ. En 3e, il
+  peut **tirer au hasard** (« nombre aléatoire entre 1 et 6 ») : il est alors jugé sur ce qu'il
+  _peut_ afficher, et avec quelles chances. Pour juger, rien n'est tiré : Chiphre donne au dé
+  chacune de ses valeurs et compte, comme dans un tableau à double entrée (deux dés : 36 cas).
 
 Après la validation, la tortue montre le dessin de l'élève en vert ou en rouge, avec le dessin
 attendu en pointillés (jamais dans une évaluation notée). Le programme de calcul passe dans un
 cadre vert ou rouge. Le corrigé montre « Ton programme » et « Un programme juste », plus, pour le
-calcul, un tableau de ce que chaque programme affiche. Sur une fiche PDF, la question devient un
+calcul, un tableau de ce que chaque programme affiche (ou, avec du hasard, des résultats possibles
+et de leurs chances : « 7 : 6 sur 36 »). Sur une fiche PDF, la question devient un
 cadre « À faire sur Chiphre » (sous la figure à reproduire, pour la tortue).
 
 ### Comment s'en servir
@@ -137,6 +141,12 @@ cadre « À faire sur Chiphre » (sous la figure à reproduire, pour la tortue).
 - **« renvoyer » plutôt que « retourner »** dans les blocs de fonction (David, 2026-12-10).
 - **Dans une question, la réponse est le programme écrit en texte** (« répéter 4 [ avancer 3 ;
   tourner à droite 90 ] ») : il tient dans la place d'une réponse, et se relit en blocs.
+- **Un programme qui tire au hasard est jugé sur tous ses cas** (David, 2026-12-24). Écartés :
+  donner les mêmes tirages aux deux programmes (« gagné si 1 » et « gagné si 2 » sur une pièce
+  s'opposeraient, alors que c'est la même expérience) ; comparer des centaines de lancements
+  (verdict approché) ; regarder quels blocs sont posés (refuse des écritures justes, en accepte de
+  fausses). Conséquence : « 100 lancers » ne s'impose pas (trop de cas) ; l'élève choisit le nombre
+  de lancers, et il est jugé sur 1 et 2 lancers.
 - **Aucune image ni aucun son venu d'un autre site** : les images de Blockly sont servies par
   Chiphre.
 
@@ -227,6 +237,7 @@ _Vérifié le 2026-12-08._
 | `src/lib/shared/blockly/calcul/interpreteur.ts`                | `executerCalcul(etat, nombre, niveau)` : interprète un programme de calcul (5e, 4e, 3e) pour un nombre de départ (ADR 0039), rend les nombres affichés ; `branchesNonParcourues` ; **moteur commun** `creerMoteur` / `preparerProgramme` (variables, calculs, conditions, « si », répétitions), partagé avec la tortue                                                                                                                        |
 | `src/lib/shared/blockly/calcul/notation.ts`                    | `etatVersTexteCalcul` / `texteVersEtatCalcul` : `mettre résultat à nombre + 2 ; afficher résultat × 4` ↔ état Blockly ; `messageNiveau`, `conditionsDuProgramme`                                                                                                                                                                                                                                                                              |
 | `src/lib/shared/blockly/calcul/jugement.ts`                    | `jugerProgrammeCalcul` (mêmes affichages sur chaque essai), `dependDuNombre`, `lireProgrammeCalcul`, `lireEssais` / `ecrireEssais`, `ESSAIS_PAR_DEFAUT`                                                                                                                                                                                                                                                                                       |
+| `src/lib/shared/blockly/calcul/bilan.ts`                       | Programmes qui tirent au hasard : `bilanDuTexte` (tous les cas, chances exactes en `bigint`), `comparerBilans`, `memesBilans`, `ecrireChances`, `tireAuHasard`, `utiliseNombreChoisi`                                                                                                                                                                                                                                                         |
 | `src/lib/shared/blockly/calcul/blocs.ts`                       | `definirBlocsCalcul` (blocs de calcul, « si », « répéter jusqu'à », sans générateur), `francaiserBlocsCalcul`, `surveillerNomsDeVariables` ; **seul fichier de `calcul/` qui importe Blockly**                                                                                                                                                                                                                                                |
 | `src/lib/shared/blockly/calcul/toolbox.ts`                     | `toolboxCalcul(niveau)` (5e = `CALCUL_TOOLBOX` : Calcul, Résultat, Afficher, Boucles avec `controls_repeat` seul ; 4e / 3e : cf. § Niveaux), `COULEURS_CALCUL`, `operation`, `CATEGORIE_DES_VARIABLES`, `categorieConditions` (repris par la tortue) ; sans import de Blockly                                                                                                                                                                 |
 | `src/lib/components/blockly/CalculEditeur.svelte`              | Éditeur d'une question de calcul (blocs du niveau, « Essayer avec », Lancer, affichages) ; rend le programme en texte à chaque modification ; chargé à la demande                                                                                                                                                                                                                                                                             |
@@ -732,7 +743,10 @@ interpréteur, même jugement ; la clé `niveau:` (5e par défaut) choisit les b
 - **3e** : `logic_operation` (`AND` / `OR`, évaluation courte), `logic_negate`,
   `calcul_repeter_jusqua` (« répéter jusqu'à », entrées `CONDITION`, `DO` ; condition déjà vraie →
   aucun tour ; sans fin → « trop long »). Pas de « tant que » (Python du lycée).
-- Une comparaison, un ET / OU / NON, un reste comptent un pas ; un tour de « jusqu'à » aussi.
+- **3e, hasard** : `calcul_nombre_aleatoire` (entrées `A`, `B`), un entier entre deux entiers, bornes
+  comprises, ordre indifférent ; borne non entière → `tirage-non-entier` ; voir « Nombre aléatoire ».
+  Pas pour la tortue.
+- Une comparaison, un ET / OU / NON, un reste, un tirage comptent un pas ; un tour de « jusqu'à » aussi.
 - **Notation** : `mettre x à …` (ou `x = …`), `ajouter … à x`, `si <condition> alors [ … ]
 sinon [ … ]`, `répéter <calcul> [ … ]` (un entier écrit reste le bloc de 5e), `répéter jusqu’à
 <condition> [ … ]`, `reste de a par b` (a, b : nombre, nom, ou calcul entre parenthèses).
@@ -773,6 +787,35 @@ sinon [ … ]`, `répéter <calcul> [ … ]` (un entier écrit reste le bloc de 
   gauche, sans marges).
 
 _Vérifié le 2026-12-08._
+
+### Nombre aléatoire
+
+Outil 125 (phase 0 validée le 2026-12-24, journal `docs/wip/outil-125-progress.md`).
+
+- **Notation** : `nombre aléatoire entre a et b` (a, b : nombre, nom, ou calcul entre parenthèses,
+  comme `reste de a par b`) ; le « et » des bornes est lu avec elles, jamais par les conditions.
+  `aléatoire` ne peut pas nommer une variable.
+- **Lancer** : `executerCalcul` tire vraiment ; son dernier argument `tirer(n)` décide des tirages
+  dans les tests.
+- **Tous les cas** (`parcourirCas`) : le programme est rejoué en donnant à chaque tirage chacune de
+  ses valeurs ; un cas a la probabilité 1 / produit des nombres de valeurs de ses tirages. Au plus
+  `CAS_MAX` = 5 000 cas par nombre choisi et `LIMITE_PAS_CAS` = 1 000 000 pas pour tous les essais ;
+  au-delà, ou pour « jusqu'à obtenir un 6 » : trop de cas.
+- **Jugement** (`jugerAvecHasard`, dès qu'un des deux programmes contient le bloc) : bilans égaux sur
+  chaque essai — mêmes affichages (à la marge `egauxCalcul`, dans l'ordre), mêmes chances exactes.
+  Messages : `MANQUE_LE_HASARD`, `HASARD_EN_TROP`, `TROP_DE_CAS`, une erreur dans un seul cas suffit
+  (division par zéro). Sans « nombre choisi » dans le programme, un seul bilan sert à tous les
+  essais. La règle « dépendre du nombre » compare les bilans des témoins. Un programme sans hasard
+  des deux côtés garde l'ancien jugement.
+- **Contrôle du modèle** : trop de cas → refus qui propose `répéter nombre [ … ]` avec
+  `essais: 1 ; 2` ; un « si » doit être vrai et faux dans au moins un cas ; un cas sans affichage est
+  admis si un autre affiche quelque chose.
+- **Écran** : sans « nombre choisi » dans le programme, « Essayer avec » disparaît et `Lancer` porte
+  `data-calcul-focus` (« Le programme affiche : 4 »). 1 000 lancers d'un ou deux dés tiennent dans
+  `LIMITE_PAS_CALCUL`. Corrigé : tableau « Résultat affiché → chances » (20 lignes au plus), un seul
+  sans nombre choisi, sinon un par essai (les faux d'abord, 3 au plus).
+
+_Vérifié le 2026-12-24._
 
 ## L'écran d'une question tortue
 

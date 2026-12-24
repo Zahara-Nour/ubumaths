@@ -1997,12 +1997,15 @@ rien avec le nombre −3 »). `essais:` : 1 à 20 nombres distincts (`;`, virgul
 à demander (« « mettre … à » est un bloc de 4e (ajouter niveau: 4e) ») ; chaque « si » de
 `attendu:` doit être vrai et faux au moins une fois sur les essais (« « si nombre > 100 » n'est
 jamais vrai sur les essais : ajouter à essais: … ») ; une variable lue jamais mise est refusée
-(« faute de frappe ? »). Réponse attendue : `4e | <essais> |
+(« faute de frappe ? »). `nombre aléatoire entre a et b` (`3e`, 2026-12-24, `calcul-hasard.test.ts`) :
+tous les cas sont examinés ; trop de cas (`répéter 100 [ … ]`) → refus qui propose `répéter nombre
+[ … ]` avec `essais: 1 ; 2` ; il suffit qu'un cas affiche quelque chose ([blockly](blockly.md)
+§ Nombre aléatoire). Réponse attendue : `4e | <essais> |
 <programme>` au-dessus de la 5e (`calcul-answer.ts`). Clés inconnues, en double,
 ligne hors `clé: valeur` : refus. Masqué : `attendu: ?` seul (essais et départ restent). Dans un
 item de liste ou un choix : nœud lu, sans case, signalé ; masqué quand même et vu par
 `findUnmaskedAnswers`. Éditeur riche : bloc de code `calcul`, texte gardé. Écran (carte, « Essayer
-avec », corrigé avec tableau nombre → résultat) : [blockly](blockly.md) § L'écran d'une question de
+avec », corrigé avec tableau nombre → résultat, ou résultat → chances avec du hasard) : [blockly](blockly.md) § L'écran d'une question de
 calcul. PDF (`calcul-typst.ts`, `calcul-typst.test.ts`, compilé pour de vrai) : le cadre « À faire
 sur Chiphre : assemble le programme de calcul avec les blocs, à l'écran. »
 (`CALCUL_A_FAIRE_SUR_CHIPHRE`), ni référence ni départ ; bloc en erreur : « Programme de calcul
