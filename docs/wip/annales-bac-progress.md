@@ -2,16 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, annales 2022 importées et vérifiées en prod ; année 2021 commencée._
+_Mis à jour le 2026-12-24, annales 2021 mergées (#4540), import à lancer par David._
 
-- **État** : en prod, 2025 (76), 2024 (80), 2023 (84), 2022 (76 privées, 19 sujets, toutes classées, relance = 0 à créer).
-- **Prochaine action** : année 2021 dans `ubumaths-wt-annales-bac-2021` (branche `feat/annales-bac-2021`), même méthode
-  (`data/annales-bac/README.md`, `brief-redacteurs.md`), puis 2026.
-- **En attente de David** : rien.
+- **État** : en prod, 2025 (76), 2024 (80), 2023 (84), 2022 (76). **2021 prête** : 63 exercices, relus, PDF regardés, simulation d'import bonne.
+- **Prochaine action** : après l'import par David, vérifier en prod (63 privées créées, 65 exercices 2021 en tout, 13 sujets, toutes classées,
+  relance = 0 à créer). Ensuite année 2026, même méthode (`data/annales-bac/README.md`, `brief-redacteurs.md`).
+- **En attente de David** : lancer l'import, `pnpm annales 2021 --publier`, depuis le dépôt principal à jour.
 - **Pièges** : contenu dans `exercise_versions.variations`. Ne jamais nommer la plateforme d'origine. `data/` est ignoré : `git add -f`.
   Sujet de commit sans majuscule au début. Serveur : `env -u PUBLIC_SUPABASE_URL pnpm dev`. Regarder aussi le PDF, pas que l'écran.
-- **Worktree** : `ubumaths-wt-annales-bac-2022` garde la seule copie de la page de relecture `/apercu-annales/` (non suivie, à copier dans le
-  worktree suivant avant de le retirer ; ne jamais la commiter). Celui de 2024 est retiré.
+- **Worktrees** : `ubumaths-wt-annales-bac-2021` et `-2022` gardent chacun la page de relecture `/apercu-annales/` (non suivie, à copier dans le
+  worktree suivant ; ne jamais la commiter). L'un des deux suffit : l'autre peut être retiré, avec l'accord de David.
 
 ## But
 
@@ -1059,3 +1059,17 @@ sans classement par une coupure est maintenant signalée à la relance.
 - **Écarts à connaître** : Polynésie mai J1 ex. 2, « On choisit 10 personnes » (la source oublie le nombre) ; Centres étrangers J2 ex. 1,
   question 3, « Si F est une primitive de f » ajouté (absent du PDF) ; Métropole mai J2 ex. 3, question 9, point P (le PDF agrandi dit L, déjà
   pris) ; Asie J2 ex. 4, « descendances » expliqué à l'élève. Le détail est dans les `notes` des `.json`.
+
+## PR 12 — annales 2021
+
+- **Périmètre** : 13 sujets, 65 exercices, dont 2 déjà en prod et publiés (mars J2 ex. 2, Amérique du Nord ex. 2), non repris : 63 écrits.
+- **Exercices au choix** : A = ex. 4, B = ex. 5 (la base n'accepte que des nombres).
+- **Noms de fichiers** : quatre sujets sans centre (mars J1, J2) ou sans jour (Amérique du Nord, Polynésie), liste fermée `SUJETS_2021` de
+  `scripts/annales/lecture.ts`. En 2026, les sujets « Antilles » déjà en base n'ont pas de jour : regarder avant d'écrire.
+- **PDF officiels trouvés** (Eduscol) : Amérique du Nord, et les deux jours de Métropole juin, Asie, Centres étrangers. Rien pour le sujet
+  zéro, mars, Polynésie, Métropole septembre (29 exercices comparés entre nos sources seulement).
+- **Rédaction** : 9 `pedagogy-expert`, 7 à 9 minutes chacun. **Relecture** : 5 relecteurs neufs, 63 exercices refaits, aucun résultat faux.
+  Repris : titres qui donnaient la réponse, justifications (uₙ ≠ 1, Métropole septembre J1 ex. 2), remarques à l'élève, figures.
+- **Écarts à connaître** : mars J2 ex. 4, points M et N échangés sur la figure de la source, remis d'accord avec le texte ; Asie J2 ex. 1,
+  question 5, boucle qui ne s'arrête jamais (défaut du sujet, remarque à l'élève) ; Centres étrangers J2 ex. 4, test supposé parfait sans que
+  le sujet le dise. Polynésie ex. 2 est presque le même que Polynésie mai 2022 J1 ex. 2.
