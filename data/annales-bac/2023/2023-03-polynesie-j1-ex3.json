@@ -1,0 +1,27 @@
+{
+	"title": "Vrai ou faux : exponentielle, primitive et programme",
+	"category": "application",
+	"format": "true_false",
+	"themes": [
+		"exponentielle",
+		"convexite",
+		"limites-fonctions",
+		"primitives"
+	],
+	"points": [
+		"TSPE-420",
+		"TSPE-445",
+		"TSPE-580",
+		"TSPE-583",
+		"TSPE-413",
+		"1SPE-209"
+	],
+	"tags": [
+		"python"
+	],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé à deux transcriptions et à leur image.",
+		"Question 3 : la limite demande une croissance comparée, absente du programme de Terminale complémentaires : pas de points TCOMP."
+	]
+}

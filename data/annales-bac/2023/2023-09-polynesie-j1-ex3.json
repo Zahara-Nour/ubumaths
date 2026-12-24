@@ -1,0 +1,29 @@
+{
+	"title": "La suite récurrente de la fonction 3x²/4 − 2x + 3",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"suites",
+		"recurrence",
+		"limites-suites",
+		"second-degre"
+	],
+	"points": [
+		"1SPE-283",
+		"1SPE-285",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432",
+		"TSPE-392",
+		"1SPE-237"
+	],
+	"tags": [
+		"python"
+	],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé à deux transcriptions et à leur image.",
+		"Question 2 : virgule retirée dans « En déduire, que ».",
+		"Question 5 : deux-points ajoutés après while, exigés par Python."
+	]
+}

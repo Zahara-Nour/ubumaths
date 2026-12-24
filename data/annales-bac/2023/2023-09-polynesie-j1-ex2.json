@@ -1,0 +1,29 @@
+{
+	"title": "Un point d'inflexion et une droite tangente en 0",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"limites-fonctions",
+		"derivation",
+		"convexite",
+		"continuite-tvi"
+	],
+	"points": [
+		"TSPE-580",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-587",
+		"TSPE-420",
+		"1SPE-434",
+		"1SPE-272"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé à deux transcriptions et à leur image.",
+		"Figure : fenêtre élargie en abscisses (de -7,2 à 7,2 au lieu de -5,9 à 5,9) pour garder un repère orthonormé ; la courbe et la droite vont jusqu'au bord au lieu de s'arrêter en x = 4.",
+		"Partie B, question 2 : point remplacé par une virgule après l'expression de h''(x), la phrase continue."
+	]
+}
