@@ -1,0 +1,31 @@
+{
+	"title": "Fête de village : buvette, jeu de l'anneau et quatre dés",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"denombrement",
+		"probabilites-conditionnelles",
+		"loi-binomiale",
+		"variables-aleatoires",
+		"concentration"
+	],
+	"points": [
+		"TSPE-319",
+		"TSPE-312",
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-526",
+		"TSPE-527",
+		"TSPE-530"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : énoncé recoupé entre les trois versions de la source (tex, typ, image).",
+		"Partie C : les deux petits dessins d'illustration (piquet et anneaux, quatre dés) sont refaits en blocs figure et placés sous le texte.",
+		"Question C.3 : l'indépendance des deux jeux n'est pas écrite dans le sujet ; la correction l'utilise en le disant."
+	]
+}

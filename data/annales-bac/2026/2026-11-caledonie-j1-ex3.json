@@ -1,0 +1,24 @@
+{
+	"title": "Vrai ou faux : y′ = y, puis trois suites dont une avec cos n",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": [
+		"equations-differentielles",
+		"suites",
+		"limites-suites",
+		"recurrence"
+	],
+	"points": [
+		"TSPE-470",
+		"1SPE-227",
+		"TSPE-385",
+		"TSPE-402",
+		"TSPE-578",
+		"TSPE-386"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : énoncé recoupé entre les trois versions de la source (tex, typ, image)."
+	]
+}

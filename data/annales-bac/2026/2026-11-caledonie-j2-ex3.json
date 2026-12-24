@@ -1,0 +1,29 @@
+{
+	"title": "Vrai ou faux : mots de six lettres et intégrale de −u à u",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": [
+		"denombrement",
+		"equations-differentielles",
+		"suites",
+		"recurrence",
+		"limites-suites",
+		"calcul-integral"
+	],
+	"points": [
+		"TSPE-319",
+		"TSPE-318",
+		"TSPE-607",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432",
+		"TSPE-488"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : énoncé recoupé entre les trois versions de la source (tex, typ, image).",
+		"Corrigé : « s i elle est vraie », et les deux-points manquants après « Affirmation 4 ».",
+		"Le sujet annonce quatre questions indépendantes, qui contiennent cinq affirmations."
+	]
+}

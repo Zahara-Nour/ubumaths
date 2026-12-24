@@ -1,0 +1,26 @@
+{
+	"title": "Le plan (ABD), deux droites, puis une sphère de centre Ω",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-avec-coordonnees"
+	],
+	"points": [
+		"TSPE-366",
+		"TSPE-551",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-368",
+		"TSPE-336",
+		"TSPE-377",
+		"TSPE-352"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : énoncé recoupé entre les trois versions de la source (tex, typ, image).",
+		"Point final ajouté après les coordonnées du vecteur u, et espace en trop retirée avant le point de la dernière question.",
+		"Points donnés dans le texte et non sur une ligne centrée (trop large sur iPhone)."
+	]
+}
