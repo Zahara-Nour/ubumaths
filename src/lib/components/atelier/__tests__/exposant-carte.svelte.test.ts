@@ -50,7 +50,7 @@ describe('un nombre reste en haut, la suite redescend (V359)', () => {
 		['x^12', 'x^{12}'],
 		['x^12+1', 'x^{12}+1'],
 		['x^-12+1', 'x^{-12}+1'],
-		['x^0,5+1', 'x^{0,5}+1'],
+		['x^0,5+1', 'x^{0{,}5}+1'],
 		['x^10/4', '\\frac{x^{10}}{4}'],
 		['(x^10+1)*3', '\\left(x^{10}+1\\right)\\cdot3']
 	])('%s', async (keys, latex) => {
