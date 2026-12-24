@@ -1,18 +1,19 @@
 ---
 title: Écarts, lot questions-4 — journal
 date: 2026-12-24
-status: en cours
+status: clos (#4566)
 ---
 
 ## Reprendre ici
 
 _Mis à jour le 2026-12-24._
 
-- **État** : L253 et L254 vérifiés vrais, correction en cours (une seule PR).
-- **Prochaine action** : PR ouverte, CI verte puis merge ; ensuite clore le lot au registre.
-- **En attente de David** : rien (lot sans décision, bugs latents).
-- **Pièges** : `RangeError` et `SyntaxError` portent aussi des raisons d'auteur ; ne pas les fermer.
-- **Worktree** : `../ubumaths-wt-ecarts-questions-4`, branche `fix/ecarts-questions-4`.
+- **État** : lot clos, L253 et L254 corrigés (#4566 mergée). Reste inscrit au registre : L257.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien (lot sans décision).
+- **Pièges** : `createLogger` est muet en production ; code partagé qui doit laisser une trace →
+  `createServerLogger`.
+- **Worktree** : retiré.
 
 ---
 
