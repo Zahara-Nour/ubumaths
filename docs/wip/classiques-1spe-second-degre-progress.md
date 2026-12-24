@@ -4,9 +4,12 @@
 
 _Mis à jour le 2026-12-24._
 
-- **État** : plan fixé et vérifié par le calcul (7 classiques, 3 « Pour aller plus loin ») ; rédaction en cours.
-- **Prochaine action** : relire les deux fiches rédigées (`pnpm fiche:verifier`), puis simulation `pnpm classiques:creer`.
-- **En attente de David** : rien.
+- **État** : les deux fiches sont écrites, relues page par page (FR, EN) et vérifiées ; simulation sur la prod et essai local
+  réussis (10 exercices).
+- **Prochaine action** : après l'écriture en prod, contrôler la base, refaire les PDF (`regen-depuis-base.ts`), passer le
+  lot à « fait » et archiver ce journal.
+- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-1spe-second-degre --publier`, depuis le dépôt
+  principal, après le merge et `git pull`.
 - **Pièges** : `\varphi` et `\phantom` cassent le PDF (V374, V373). Le venv de `scripts/fiches/` est propre au worktree.
 - **Worktree** : `../ubumaths-wt-classiques-1spe-second-degre`, branche `feat/classiques-1spe-second-degre`.
 

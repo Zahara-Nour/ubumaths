@@ -107,8 +107,9 @@
       "category": "application",
       "noeuds": [
         "seRamener",
+        "discriminant",
         "inequations",
-        "signe"
+        "formes"
       ],
       "themes": [
         "Second degré",
@@ -117,7 +118,7 @@
       ],
       "points": [
         "1SPE-386",
-        "1SPE-253",
+        "1SPE-385",
         "1SPE-250"
       ]
     },
