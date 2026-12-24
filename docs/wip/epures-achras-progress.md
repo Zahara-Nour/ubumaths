@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, lot 3 : outil et modèles en prod (0.176.0), modèles à créer._
+_Mis à jour le 2026-12-24, lot 3 : outil et modèles en prod (0.176.0), modèles créés en brouillon._
 
 - **État** : étapes 1 à 4 finies, récréation mergée (#4519), le jeu `/games/epures` est en prod
   (0.174.0). Lot 2 : juge prêt (#4521, #4523), 3 modèles dans `scripts/questions/epures-lot2` (§ Les modèles du
   lot 2), **publiés** en prod (2026-12-24), ajoutés à `MODELES_DU_JOUR`. Épure du jour et classement : en prod (0.175.0).
-- **Prochaine action** : lot 3, outil en prod (0.176.0). David crée les brouillons (commande ci-dessous) ; puis commiter les
-  `id`, migration de rangement, `MODELES_DU_JOUR` (figures longues espacées), tests et doc des jeux ; publication par David.
-- **En attente de David** : `cd /Users/david/Coding/js/ubumaths-wt-epures-achras-lot3-suite && pnpm tsx scripts/create-questions.ts --dir scripts/questions/epures-lot3 --publier`
+- **Prochaine action** : lot 3, brouillons créés en prod ; rangement (`20261224174305`) à jouer au merge ; puis David relit et
+  publie. Les figures n'entrent dans l'épure du jour qu'au `deploy:prod` suivant (liste `MODELES_DU_JOUR`).
+- **En attente de David** : relire les 4 brouillons dans `/dev/modeles`, puis
+  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/epures-lot3 --publier` ; ensuite un `deploy:prod`.
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; tout point dont la solution se
   sert doit être dans la fenêtre ; centre d'un cercle : `c = cercle_circonscrit(A, B, D)`, jamais un centre
@@ -509,3 +510,8 @@ côtés se tracent en segments entre deux sommets construits, et comptent comme 
 - **Revue Opus** : rien de bloquant. Corrigé : perpendiculaire « de l'école » au compas ouvert au hasard refusée à tort (D4
   étendue au polygone) ; centre caché devinable ; essai raté de l'autre côté de [AB] qui gâchait le bon carré ; figure dite
   « pas fermée » à cause d'un rayon. Gardé : le corrigé dessine le carré du côté de l'auteur, même si l'élève a pris l'autre.
+
+### Rangement et épure du jour (2026-12-24)
+
+- Brouillons créés par David : `3f736f73`, `847cadc6`, `d452031a`, `f656b992` ; migration `20261224174305` (tags 6-173, 5-060, 5-072).
+- `MODELES_DU_JOUR` : 14 constructions, les figures longues aux rangs 4, 8, 11 et 14, trois jours au moins entre deux (test).
