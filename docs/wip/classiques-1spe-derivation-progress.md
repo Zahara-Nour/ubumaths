@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-24, plan écrit._
 
 - **État** : conventions, plan et rangement écrits (`data/fiches/classiques-1spe-derivation/`), calculs contrôlés par sympy.
-- **Prochaine action** : rédaction par deux agents (une fiche chacun), puis relecture des pages PDF (skill
+- **Prochaine action** : « Grands classiques » en rédaction (agent) ; relire ses pages, puis simulation (skill
   `/classiques-chapitre`, § 3 et 4).
 - **En attente de David** : rien.
 - **Pièges** : ni composée, ni exponentielle dans « Grands classiques » (l'exponentielle vient après ce chapitre).
@@ -20,6 +20,6 @@ _Mis à jour le 2026-12-24, plan écrit._
 
 - [x] Conventions, plan, rangement
 - [ ] Rédaction « Grands classiques » (6 exercices, 6 variantes autonomes)
-- [ ] Rédaction « Pour aller plus loin » (4 exercices, 1 variante autonome)
+- [x] Rédaction « Pour aller plus loin », pages relues (4 exercices, 1 variante autonome)
 - [ ] Pages relues, simulation, essai local
 - [ ] PR, puis `--publier` par David, contrôle en base et PDF
