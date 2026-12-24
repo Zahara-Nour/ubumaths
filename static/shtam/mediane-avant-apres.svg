@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 430" width="660" height="430" font-family="Helvetica, Arial, sans-serif">
+<title>La médiane monte avec les notes</title>
+<desc>Les notes de sept Galopins avant le plan d'urgence (4, 6, 8, 9, 11, 13, 15) et après (7, 9, 11, 12, 14, 16, 18), chacun ayant gagné 3 points. La médiane passe de 9 à 12 : trois Galopins restent en dessous. Au-dessus du seuil fixe de 10, ils passent de trois à cinq.</desc>
+<rect x="0" y="0" width="660" height="430" rx="18" fill="#ffffff"/>
+<defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#bdbdbd"/></marker></defs>
+<line x1="370.0" y1="50.0" x2="370.0" y2="143.0" stroke="#188038" stroke-width="2.5" stroke-dasharray="7 5"/>
+<line x1="370.0" y1="167.0" x2="370.0" y2="363.0" stroke="#188038" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="378.0" y="63.0" font-size="14" fill="#188038" text-anchor="start" font-weight="bold">seuil fixe : 10</text>
+<line x1="110.0" y1="135.0" x2="630.0" y2="135.0" stroke="#3c4043" stroke-width="2"/>
+<line x1="110.0" y1="130.0" x2="110.0" y2="140.0" stroke="#3c4043" stroke-width="1.5"/>
+<text x="110.0" y="159.0" font-size="13" fill="#3c4043" text-anchor="middle" font-weight="normal">0</text>
+<line x1="162.0" y1="130.0" x2="162.0" y2="140.0" stroke="#3c4043" stroke-width="1.5"/>
+<text x="162.0" y="159.0" font-size="13" fill="#3c4043" text-anchor="middle" font-weight="normal">2</text>
+<line x1="214.0" y1="130.0" x2="214.0" y2="140.0" stroke="#3c4043" stroke-width="1.5"/>
+<text x="214.0" y="159.0" font-size="13" fill="#3c4043" text-anchor="middle" font-weight="normal">4</text>
+<line x1="266.0" y1="130.0" x2="266.0" y2="140.0" stroke="#3c4043" stroke-width="1.5"/>
+<text x="266.0" y="159.0" font-size="13" fill="#3c4043" text-anchor="middle" font-weight="normal">6</text>
+<line x1="318.0" y1="130.0" x2="318.0" y2="140.0" stroke="#3c4043" stroke-width="1.5"/>
+<text x="318.0" y="159.0" font-size="13" fill="#3c4043" text-anchor="middle" font-weight="normal">8</text>
+<line x1="370.0" y1="130.0" x2="370.0" y2="140.0" stroke="#3c4043" stroke-width="1.5"/>
+<text x="370.0" y="159.0" font-size="13" fill="#3c4043" text-anchor="middle" font-weight="normal">10</text>
+<line x1="422.0" y1="130.0" x2="422.0" y2="140.0" stroke="#3c4043" stroke-width="1.5"/>
+<text x="422.0" y="159.0" font-size="13" fill="#3c4043" text-anchor="middle" font-weight="normal">12</text>
+<line x1="474.0" y1="130.0" x2="474.0" y2="140.0" stroke="#3c4043" stroke-width="1.5"/>
+<text x="474.0" y="159.0" font-size="13" fill="#3c4043" text-anchor="middle" font-weight="normal">14</text>
+<line x1="526.0" y1="130.0" x2="526.0" y2="140.0" stroke="#3c4043" stroke-width="1.5"/>
+<text x="526.0" y="159.0" font-size="13" fill="#3c4043" text-anchor="middle" font-weight="normal">16</text>
+<line x1="578.0" y1="130.0" x2="578.0" y2="140.0" stroke="#3c4043" stroke-width="1.5"/>
+<text x="578.0" y="159.0" font-size="13" fill="#3c4043" text-anchor="middle" font-weight="normal">18</text>
+<line x1="630.0" y1="130.0" x2="630.0" y2="140.0" stroke="#3c4043" stroke-width="1.5"/>
+<text x="630.0" y="159.0" font-size="13" fill="#3c4043" text-anchor="middle" font-weight="normal">20</text>
+<text x="30.0" y="140.0" font-size="17" fill="#3c4043" text-anchor="start" font-weight="bold">Avant</text>
+<line x1="344.0" y1="95.0" x2="344.0" y2="143.0" stroke="#d93025" stroke-width="3"/>
+<text x="350.0" y="89.0" font-size="14" fill="#d93025" text-anchor="end" font-weight="bold">médiane : 9</text>
+<circle cx="214.0" cy="119.0" r="9" fill="#1a73e8" stroke="#1a73e8" stroke-width="2.5"/>
+<circle cx="266.0" cy="119.0" r="9" fill="#1a73e8" stroke="#1a73e8" stroke-width="2.5"/>
+<circle cx="318.0" cy="119.0" r="9" fill="#1a73e8" stroke="#1a73e8" stroke-width="2.5"/>
+<circle cx="344.0" cy="119.0" r="9" fill="#d93025" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="396.0" cy="119.0" r="9" fill="#ffffff" stroke="#1a73e8" stroke-width="2.5"/>
+<circle cx="448.0" cy="119.0" r="9" fill="#ffffff" stroke="#1a73e8" stroke-width="2.5"/>
+<circle cx="500.0" cy="119.0" r="9" fill="#ffffff" stroke="#1a73e8" stroke-width="2.5"/>
+<text x="630.0" y="185.0" font-size="14" fill="#3c4043" text-anchor="end" font-weight="normal">3 sous la médiane · 3 au-dessus de 10</text>
+<line x1="110.0" y1="355.0" x2="630.0" y2="355.0" stroke="#3c4043" stroke-width="2"/>
+<line x1="110.0" y1="350.0" x2="110.0" y2="360.0" stroke="#3c4043" stroke-width="1.5"/>
+<text x="110.0" y="379.0" font-size="13" fill="#3c4043" text-anchor="middle" font-weight="normal">0</text>
+<line x1="162.0" y1="350.0" x2="162.0" y2="360.0" stroke="#3c4043" stroke-width="1.5"/>
+<text x="162.0" y="379.0" font-size="13" fill="#3c4043" text-anchor="middle" font-weight="normal">2</text>
+<line x1="214.0" y1="350.0" x2="214.0" y2="360.0" stroke="#3c4043" stroke-width="1.5"/>
+<text x="214.0" y="379.0" font-size="13" fill="#3c4043" text-anchor="middle" font-weight="normal">4</text>
+<line x1="266.0" y1="350.0" x2="266.0" y2="360.0" stroke="#3c4043" stroke-width="1.5"/>
+<text x="266.0" y="379.0" font-size="13" fill="#3c4043" text-anchor="middle" font-weight="normal">6</text>
+<line x1="318.0" y1="350.0" x2="318.0" y2="360.0" stroke="#3c4043" stroke-width="1.5"/>
+<text x="318.0" y="379.0" font-size="13" fill="#3c4043" text-anchor="middle" font-weight="normal">8</text>
+<line x1="370.0" y1="350.0" x2="370.0" y2="360.0" stroke="#3c4043" stroke-width="1.5"/>
+<text x="370.0" y="379.0" font-size="13" fill="#3c4043" text-anchor="middle" font-weight="normal">10</text>
+<line x1="422.0" y1="350.0" x2="422.0" y2="360.0" stroke="#3c4043" stroke-width="1.5"/>
+<text x="422.0" y="379.0" font-size="13" fill="#3c4043" text-anchor="middle" font-weight="normal">12</text>
+<line x1="474.0" y1="350.0" x2="474.0" y2="360.0" stroke="#3c4043" stroke-width="1.5"/>
+<text x="474.0" y="379.0" font-size="13" fill="#3c4043" text-anchor="middle" font-weight="normal">14</text>
+<line x1="526.0" y1="350.0" x2="526.0" y2="360.0" stroke="#3c4043" stroke-width="1.5"/>
+<text x="526.0" y="379.0" font-size="13" fill="#3c4043" text-anchor="middle" font-weight="normal">16</text>
+<line x1="578.0" y1="350.0" x2="578.0" y2="360.0" stroke="#3c4043" stroke-width="1.5"/>
+<text x="578.0" y="379.0" font-size="13" fill="#3c4043" text-anchor="middle" font-weight="normal">18</text>
+<line x1="630.0" y1="350.0" x2="630.0" y2="360.0" stroke="#3c4043" stroke-width="1.5"/>
+<text x="630.0" y="379.0" font-size="13" fill="#3c4043" text-anchor="middle" font-weight="normal">20</text>
+<text x="30.0" y="360.0" font-size="17" fill="#3c4043" text-anchor="start" font-weight="bold">Après</text>
+<line x1="422.0" y1="315.0" x2="422.0" y2="363.0" stroke="#d93025" stroke-width="3"/>
+<text x="416.0" y="309.0" font-size="14" fill="#d93025" text-anchor="start" font-weight="bold">médiane : 12</text>
+<circle cx="292.0" cy="339.0" r="9" fill="#1a73e8" stroke="#1a73e8" stroke-width="2.5"/>
+<circle cx="344.0" cy="339.0" r="9" fill="#1a73e8" stroke="#1a73e8" stroke-width="2.5"/>
+<circle cx="396.0" cy="339.0" r="9" fill="#1a73e8" stroke="#1a73e8" stroke-width="2.5"/>
+<circle cx="422.0" cy="339.0" r="9" fill="#d93025" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="474.0" cy="339.0" r="9" fill="#ffffff" stroke="#1a73e8" stroke-width="2.5"/>
+<circle cx="526.0" cy="339.0" r="9" fill="#ffffff" stroke="#1a73e8" stroke-width="2.5"/>
+<circle cx="578.0" cy="339.0" r="9" fill="#ffffff" stroke="#1a73e8" stroke-width="2.5"/>
+<text x="630.0" y="405.0" font-size="14" fill="#3c4043" text-anchor="end" font-weight="normal">3 sous la médiane · 5 au-dessus de 10</text>
+<line x1="214.0" y1="199.0" x2="292.0" y2="291.0" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#f)"/>
+<line x1="266.0" y1="199.0" x2="344.0" y2="291.0" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#f)"/>
+<line x1="318.0" y1="199.0" x2="396.0" y2="291.0" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#f)"/>
+<line x1="344.0" y1="199.0" x2="422.0" y2="291.0" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#f)"/>
+<line x1="396.0" y1="199.0" x2="474.0" y2="291.0" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#f)"/>
+<line x1="448.0" y1="199.0" x2="526.0" y2="291.0" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#f)"/>
+<line x1="500.0" y1="199.0" x2="578.0" y2="291.0" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#f)"/>
+<text x="30.0" y="250.0" font-size="13" fill="#757575" text-anchor="start" font-weight="normal">chacun gagne</text>
+<text x="30.0" y="268.0" font-size="13" fill="#757575" text-anchor="start" font-weight="normal">3 points</text>
+</svg>

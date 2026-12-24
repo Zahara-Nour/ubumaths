@@ -401,6 +401,46 @@ describe('importExerciseFromJSON', () => {
 		expect(mockSupabase.__mockQuery.update).not.toHaveBeenCalled();
 	});
 
+	it('« remplacer » un exercice qui porte des points par un hors programme : refus en français', async () => {
+		const mockSupabase = createMockSupabase() as any;
+		const variations = [{ label: 'default', statement_md: 'Question', solution_md: 'Réponse' }];
+		mockSupabase.__mockQuery.range.mockResolvedValueOnce({
+			data: [{ id: 'existing-ex-id', title: 'Titre' }],
+			error: null
+		});
+		mockSupabase.__versions.latestSelect.mockResolvedValue({
+			data: [versionRow('existing-ex-id', variations)],
+			error: null
+		});
+		mockSupabase.__mockQuery.single.mockResolvedValueOnce({
+			data: { created_by: 'user-123' },
+			error: null
+		});
+		mockSupabase.__versions.saveSingle.mockResolvedValueOnce({
+			data: null,
+			error: {
+				code: '23514',
+				message: 'exercise has curriculum points: remove them before off programme'
+			}
+		});
+
+		const result = await importExerciseFromJSON(
+			mockSupabase,
+			{
+				version: '1.0',
+				category: 'technique',
+				tags: [],
+				statement_md: 'Question',
+				solution_md: 'Réponse',
+				title: 'Titre'
+			},
+			'user-123',
+			{ onDuplicate: 'replace' }
+		);
+		expect(result.success).toBe(false);
+		expect(result.error).toContain('porte des points du programme');
+	});
+
 	it('should reject replace when user does not own the exercise', async () => {
 		const mockSupabase = createMockSupabase() as any;
 		const jsonData = {

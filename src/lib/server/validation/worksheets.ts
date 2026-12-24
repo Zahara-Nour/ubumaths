@@ -836,6 +836,8 @@ export const worksheetExerciseWithDataResponseSchema = worksheetExerciseResponse
 			// Thème : décide du sens de `AB` dans le PDF (Q-J). Même piège que
 			// ci-dessus : sans la clé, le schéma la retire en silence.
 			topic: z.string().nullable().optional(),
+			// Hors programme (ADR 0058) : sans la clé, l'avertissement d'une évaluation se tait
+			off_programme: z.boolean().optional(),
 			// Titre traduit : sans la clé, le PDF anglais imprime le titre français
 			translations: storedTranslationsSchema
 		})
@@ -1162,6 +1164,8 @@ export const studentExerciseViewSchema = z.object({
 	resources: z.array(exerciseResourceSchema).optional(),
 	/** Exercise tags for categorization */
 	tags: z.array(z.string()).optional(),
+	/** Tag « grand classique » ; sans cette clé, le schéma la retire en silence */
+	great_classic: z.boolean().optional(),
 	/** Indicates if this exercise is essential/priority */
 	is_essential: z.boolean().optional(),
 	/**

@@ -1,0 +1,110 @@
+# Chantier aller-plus-loin — exercices hors programme et fiche « Pour aller plus loin »
+
+## Reprendre ici
+
+_Mis à jour le 2026-12-24, après #4539 (PR 2 mergée, migration en prod)._
+
+- **État** : PR 1 (#4532) et PR 2 (#4539) sur `main` ; migration `20261224070502` appliquée en prod. Code pas encore déployé.
+- **Prochaine action** : pilote « Suites » en 1re spé (comportement 10), dès que David a donné sa liste.
+- **En attente de David** : sa liste des grands classiques de « Suites » en 1re spé ; un `pnpm deploy:prod` quand il veut.
+- **Pièges** : la case « Hors programme » n'existe à l'écran en prod qu'après le déploiement.
+  La base refuse la case et un point du programme ensemble : retirer les points, puis cocher.
+  La note du prof reste dans sa table : la ligne `exercises` est lue par les élèves.
+  « Approfondissement » = points facultatifs du BO, « Classique » = format d'exercice.
+- **Worktree / branche** : aucun, à créer pour le pilote.
+
+## But
+
+Donner aux élèves demandeurs des exercices qui dépassent le programme de leur classe (préparer l'année
+suivante, savoir-faire d'anciens programmes, recherche), sans brouiller les fiches au programme.
+
+## Décisions (David, 2026-12-24)
+
+| Sujet                   | Décision                                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------------------------------- |
+| Où vont ces exercices   | Une **fiche séparée** « Pour aller plus loin », par chapitre qui s'y prête                              |
+| Qui la voit             | **Toute la classe**, en libre accès dans le chapitre, marquée facultative                               |
+| Rangement dans la fiche | **Par but** : « Vers la Terminale » (l'année suivante du niveau), « Au-delà du programme »              |
+| Grands classiques       | Critère : les outils du programme suffisent → fiche **Applications** ; sinon → « Pour aller plus loin » |
+
+Aller plus loin est un rapport entre l'exercice et la classe, pas une propriété de l'exercice : un
+exercice de Terminale donné en 1re reste un exercice de Terminale.
+
+## Phase 0 — comportements validés (David, 2026-12-24)
+
+**Exercice**
+
+1. Case **« Hors programme »**, avec une note facultative visible par le prof seul (« programme de 2012 »).
+2. Case cochée : niveau choisi à la main par « Possible aussi en… » ; l'avertissement « pas encore relié » disparaît.
+3. Case cochée sans niveau : enregistrement refusé, message clair.
+4. Un exercice hors programme ne porte aucun point du programme (il ne compte jamais dans le suivi) ; cocher
+   la case sur un exercice qui en a demande de les retirer d'abord.
+5. Un exercice de l'année suivante **n'est pas** hors programme : il garde son niveau calculé.
+6. Tag **« grand classique »**, indépendant de la case, avec une mention visible par l'élève sur l'exercice.
+
+**Fiche « Pour aller plus loin »**
+
+7. Nouvelle catégorie de fiche ; mention « Facultatif : pas exigible cette année » à l'écran et sur le PDF.
+8. Deux sections : « Vers la Terminale » (ou l'année suivante) et « Au-delà du programme ».
+9. Dans le chapitre : rangée après les autres fiches, ouverte à toute la classe ; dans « Mon travail »
+   seulement si elle est donnée à des élèves choisis.
+
+**Fiche Applications**
+
+10. Deux ou trois grands classiques par chapitre, faisables avec les outils du programme, d'après une liste
+    validée par David.
+
+**Évaluation écrite**
+
+11. Y ajouter un exercice hors programme affiche un avertissement, sans bloquer.
+
+## Question d'accès (PR 2, tranchée par David le 2026-12-24)
+
+Qui pourra lire quoi, qu'il ne pouvait pas lire avant ? La case « Hors programme » se lit avec l'exercice (élève
+compris) ; la **note**, par l'auteur de l'exercice et l'admin seulement, donc hors de la ligne `exercises`.
+
+## Plan de la PR 2 (relevé du code, 2026-12-24)
+
+- **Base** : `exercises.off_programme` (faux par défaut), refusé sans niveau dans `extra_grades` (comportement 3) ;
+  table de la note (une ligne par exercice, RLS auteur et admin) ; refus dans les deux sens entre la case et
+  `exercise_curriculum_points` (4), messages sans accent (PostgREST) ; vue `exercise_levels` : hors programme → aucun
+  niveau calculé ni nœud signalé, les niveaux viennent de `extra_grades` (2).
+- **À relire avant le SQL** : la recherche filtrée (`20261221221812`, `20261222150345`), qui lit le niveau.
+- **Code** : `src/lib/exercises/level.ts`, `src/lib/server/exercise-levels.ts`, `ExerciseForm`, `ExerciseLevelField`,
+  `ExerciseLevelWarning`, Zod (`validation/exercises.ts`, `validation/backup.ts`, `exercises/validation.ts`), sauvegarde
+  (`admin/exercise-backup.ts` et `-placement.ts`), `exercise-import-export.ts`, API `teacher/curriculum/exercise-tags`.
+- **Écran** : mention « Grand classique » pour l'élève d'après le tag (6) ; avertissement à l'ajout dans une évaluation (11).
+- **Revue** : `code-reviewer` + `security-auditor` (RLS). ADR 0058 à amender, `CONTEXT.md` à compléter.
+
+## Découpage
+
+- [x] **PR 1** — catégorie de fiche, mention à l'écran et au PDF, rangement dans le chapitre (7, 8, 9)
+- [x] **PR 2** (#4539) — case, note, niveau, points, tag « grand classique », avertissement en évaluation (1 à 6, 11)
+- [ ] **Pilote** — « Suites » en 1re spé : liste des grands classiques, fiche « Pour aller plus loin » (10) ; relecture de David
+- [ ] Autres chapitres, après la relecture du pilote ; sort des sections « Pour aller plus loin » existantes
+
+## Journal
+
+### PR 1 — catégorie de fiche (#4532, 2026-12-24)
+
+- `going_further` dans `worksheets.category`. Mention par `optionalNotice` : page de l'élève, fiche ouverte par un
+  lien (cours, cahier de texte), PDF (tous styles, copie du prof comprise). Rien sur Réponses et Corrigé.
+- Tests rouges avant le code et la migration (base : 23514), verts après.
+- **Rang dans le chapitre** (comportement 9) : aucun code. Une fiche ajoutée se met déjà en dernier, et l'ordre du plan
+  reste celui du prof ; une fiche ajoutée plus tard passe donc après, à déplacer à la main.
+- **Sections** (comportement 8) : posées à la rédaction de la fiche (pilote), pas créées d'office.
+- Revues : sécurité sans finding bloquant ; code, un oubli corrigé (les deux pages ouvertes par un lien).
+
+### PR 2 — hors programme et grand classique (2026-12-24)
+
+- Migration `20261224070502`. Preuve : 18 tests d'intégration rouges sans elle, verts avec elle et le code.
+- L'avertissement (11) est un bandeau permanent sur l'évaluation écrite, pas un message à l'ajout : il reste vrai
+  quand on coche la case plus tard. Il ne concerne ni l'examen blanc ni les autres types.
+- « Grand classique » : un visiteur sans compte ne lit pas les tags, donc ne voit pas la mention ; accès non élargi.
+- La note n'est pas dans l'export d'un exercice (fichier qui se partage), seulement dans la sauvegarde admin.
+- Écran vérifié : `e2e/verifs/exercices-hors-programme.spec.ts` (éditeur, évaluation, élève au téléphone).
+- Revue sécurité : aucun bloquant ; trois preuves d'accès ajoutées.
+- Revue de code : rien d'important. Corrigé : refus en français à l'import. Laissé : une sauvegarde antérieure à la case,
+  restaurée sur un exercice devenu hors programme, peut être refusée (signalé au compte rendu, rien n'est perdu).
+- CI, premier passage : deux rouges, corrigés. Le déclencheur des points passait avant la garde des règles (ordre
+  alphabétique des noms) : renommé. La table des notes n'était pas classée pour la base locale : jamais copiée.

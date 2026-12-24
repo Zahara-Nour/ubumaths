@@ -1,0 +1,23 @@
+{
+	"title": "Des gâteaux surgelés sur la terrasse : deux modèles",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites"],
+	"points": [
+		"TSPE-387",
+		"1SPE-377",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-384",
+		"1SPE-225",
+		"TSPE-577",
+		"TSPE-596",
+		"TSPE-392"
+	],
+	"tags": ["python"],
+	"official": "21-MATJ1ME2",
+	"notes": [
+		"Relation de récurrence mise hors ligne pour tenir sur un écran de téléphone ; mots inchangés.",
+		"Consigne « Recopier ce programme… » placée sous le programme (à côté dans l'officiel)."
+	]
+}

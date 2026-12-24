@@ -12,6 +12,9 @@ couvre:
   - src/lib/server/exercise-filter-options.ts
   - src/lib/exercises/filters.ts
   - src/lib/exercises/level.ts
+  - src/lib/exercises/off-programme.ts
+  - src/lib/exercises/great-classic.ts
+  - src/lib/server/exercise-off-programme.ts
   - 'src/routes/api/exam-papers/**'
   - 'src/lib/types/exercise-*.ts'
   - 'src/routes/api/exercises/**'
@@ -24,6 +27,7 @@ couvre:
   - 'src/lib/components/{TagBadgeSelector,GradeBadgeSelector}.svelte'
   - 'src/routes/(protected)/dashboard/student/exercises/**'
   - 'src/routes/(public)/exercice/**'
+  - 'scripts/annales/**'
 verifie: 2026-12-08
 ---
 
@@ -118,6 +122,11 @@ Les mêmes filtres servent dans une fiche, au bouton « Ajouter des Corvées » 
 
 **Le prof — la page d'un exercice** (icône « Modifier » de la liste) :
 
+- **« Hors programme »**, sous le niveau : à cocher pour un exercice qui n'est plus au programme
+  d'aucune classe. On choisit alors soi-même son niveau dans « Possible aussi en… » (un au moins),
+  et une « Note pour toi » facultative (« programme de 2012 »), que les élèves ne voient jamais.
+  L'avertissement « pas encore relié » disparaît. S'il porte des points du programme, les retirer
+  d'abord. Le tag « grand classique », lui, s'affiche à l'élève sur l'exercice.
 - **La barre des versions**, au-dessus du formulaire : quelle version on regarde, combien de fiches
   l'utilisent, et lesquelles (« Utilisée par : … »). « Mettre à jour » modifie la version affichée,
   sur place. Pour une vraie retouche sans toucher les fiches déjà données : « Nouvelle version »
@@ -184,8 +193,8 @@ ou sans solution.
 
 ![La page publique d'un exercice sur téléphone : curseur des niveaux de guidage, énoncé, « Afficher la solution »](images/exercice-public.webp)
 
-**L'admin** — page « Backup & Restauration des Corvées » : sauvegarder tous les exercices (avec
-toutes leurs versions) et les restaurer.
+**L'admin** — page « Backup & Restauration des Corvées » : sauvegarder tous les exercices, privés du
+prof compris (avec toutes leurs versions) et les restaurer.
 
 ### Les décisions et pourquoi
 
@@ -274,6 +283,15 @@ de guidage** (`guided`, `intermediate`, `autonomous`), pas des « variations » 
 | `exam_papers`                              | Sujets d'examen (ADR 0058, `20261221170522`) : examen (`source_type_id` → `source_types`), `year`, `month`, `centre`, `day`, `variant` (liste fermée), facultatifs sauf les trois premiers ; index unique sur les six (centre sans casse, absents égaux). Nom fabriqué par la base, champ calculé `exam_paper_label` (« Bac 2025 Amérique du Nord mai J2 (secours) »). `exercises.exam_paper_id` + `exam_exercise_number` (1 à 20, unique par sujet, ensemble ou absents) : le trigger `exercises_exam_source` écrit alors `exercises.source` (« … · exercice 2 »), et `exam_papers_rewrite_sources` (SECURITY DEFINER) le réécrit quand l'admin corrige le sujet. Toutes les lectures de `source` restent telles quelles. Lu par `src/lib/server/exam-papers.ts`, créé par `POST /api/exam-papers`.                                                    |
 | `exercise_favorites`, `exercise_templates` | Lues seulement par la sauvegarde admin (`src/lib/server/admin/exercise-backup.ts`) ; aucun écran.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 
+**Import des annales** (`scripts/annales/`, ADR 0058 point 10) — `pnpm annales <année>` lit
+`data/annales-bac/<année>/` (trois fichiers par exercice : énoncé `.md`, correction `.sol.md`, classement `.json` ;
+règle d'écriture dans `data/annales-bac/README.md`) et **n'écrit rien** : simulation sur la prod. `--publier` écrit
+(David seul), `--locale` vise la base locale. Chaque annale devient un exercice **privé** avec sa version 1, son sujet
+d'examen (créé s'il manque), ses tags, ses points, ses thèmes et les nœuds déduits des points (`noeudsDesPoints` : une
+notion dont une sous-notion est posée ne s'ajoute pas). Points et thèmes inconnus sont refusés avant la première
+écriture ; une annale déjà en base (même sujet, même numéro) est sautée, donc relancer reprend ; un échec retire
+l'exercice commencé et arrête. Preuves : `tests/integration/annales-import.test.ts`, `scripts/__tests__/annales-lecture.test.ts`.
+
 `src/lib/types/exercise-row.ts` (`toExercise`) convertit la ligne brute en type métier `Exercise` :
 une catégorie inconnue (et l'ancien `automatisme`) devient `technique`, un format inconnu `classic`,
 un mode de distribution inconnu `on_demand`. Les listes et libellés des catégories et des formats
@@ -302,6 +320,25 @@ dans l'ordre des niveaux) vivent dans `src/lib/exercises/level.ts`. `exercises.g
 repli, et n'est plus écrit par l'éditeur (plus de `.default([])` sous `.partial()` : une mise à
 jour qui ne l'envoie pas ne le vide plus ; défaut `[]` à la création seulement). Garde :
 `tests/integration/exercices-niveau-calcule.test.ts`. _Vérifié le 2026-12-21._
+
+**Hors programme** ([ADR 0058](../adr/0058-classement-des-exercices.md), migration `20261224070502`) :
+`exercises.off_programme`, pour un exercice qui n'est au programme d'aucune classe actuelle (un
+exercice de l'année suivante n'en est pas un : il garde son niveau calculé). Aucun niveau calculé
+(`basis` null, aucun nœud signalé) : ses niveaux sont ceux de « possible aussi en… », seuls, dans
+`displayedGrades` comme dans le filtre Niveau ; il en faut au moins un (Zod, puis contrainte
+`exercises_off_programme_requires_grade`). Il ne porte **aucun point du programme** : deux
+déclencheurs refusent la case sur un exercice qui en a, et un point sur un exercice coché ;
+`offProgrammeWriteRefusal` rend le message français (400). La **note du prof** (« programme de
+2012 ») vit dans `exercise_off_programme_notes`, lue et écrite par l'auteur et l'admin seulement :
+sur la ligne d'`exercises`, l'élève la lirait. Elle n'est ni dans l'API, ni dans l'export d'un
+exercice ; décocher la case la retire. Module : `src/lib/server/exercise-off-programme.ts`. Garde :
+`tests/integration/exercices-hors-programme.test.ts`. _Vérifié le 2026-12-24._
+
+**Grand classique** : un tag ordinaire (« grand classique »), indépendant du hors programme et du
+format « Classique ». `isGreatClassic` (`src/lib/exercises/great-classic.ts`) le reconnaît ;
+`GreatClassicBadge` le montre à l'élève sur une fiche, sur la page d'un exercice et sur la page
+publique. Un visiteur sans compte ne lit pas les tags : il ne voit pas la mention.
+_Vérifié le 2026-12-24._
 
 ## Accès (RLS et gardes)
 
@@ -573,7 +610,8 @@ Deux sélecteurs partagés vivent à la racine de `src/lib/components/` :
 
 `src/lib/server/exercise-import-export.ts` : export JSON **v2.0** (`exerciseToExportV2` : titre,
 source, catégorie, format, étiquettes, niveaux scolaires et « possible aussi en… » (`extra_grades`,
-relu à l'import et à la restauration d'une sauvegarde admin, gardé en place s'il manque), `topic`, `variations`, `shared`,
+relu à l'import et à la restauration d'une sauvegarde admin, gardé en place s'il manque), case hors
+programme (`off_programme`, sans la note du prof), `topic`, `variations`, `shared`,
 `generic_functions`, `resources`, `distribution_mode`, plus `statement_md` / `solution_md`
 recopiés du premier niveau de guidage ; **pas** le slug, qui doit rester unique) ou Markdown ;
 import JSON (v1.0 migré vers les variations, champs relus par Zod : noms de fonction, ressources
@@ -587,10 +625,12 @@ lit la dernière version ; un import crée la version 1 ; `replace` réécrit la
 place, avec la fiche d'identité dans la même écriture (tout ou rien).
 
 `/api/admin/exercises/backup` (admin) : sauvegarde JSON ou SQL des tables d'exercices, restauration
-avec mot de confirmation ; `backup-stats` compte les lignes. Chaque exercice sauvegardé emporte
+avec mot de confirmation ; `backup-stats` compte les lignes. Lecture et écriture par le client
+service, après la garde admin (`requireBackupAdmin`) : les exercices privés du prof y sont. Chaque exercice sauvegardé emporte
 **toutes** ses versions (`versions`) ; une sauvegarde antérieure devient la version 1, ou une
 nouvelle version d'un exercice qui en a déjà ; le format part avec l'exercice, et une sauvegarde
-antérieure à la colonne laisse le format en place (détail dans
+antérieure à la colonne laisse le format en place. Notions, thèmes, points du programme, sujet
+d'examen et type de source partent et reviennent aussi (détail dans
 [comptes-classes-ecoles.md](comptes-classes-ecoles.md)). Code : `src/lib/server/admin/exercise-backup.ts`.
 
 ## Maîtrise

@@ -80,7 +80,13 @@
 	import GeneratedStepsCorrection from './GeneratedStepsCorrection.svelte';
 	import { provideQuestionLexicon } from '#lib/components/markdown/lexicon-context.ts';
 	import LexiconToggle from './LexiconToggle.svelte';
+	import {
+		provideWorkInProgress,
+		questionWork
+	} from '#lib/components/bug-reports/work-in-progress.svelte.ts';
 	import LexiconOff from '#lib/components/markdown/LexiconOff.svelte';
+	import type { QuestionSource } from '#lib/types/bug-reports.ts';
+	import type { CorrectedDetail } from '#lib/types/evaluation-attempt.ts';
 
 	// Props
 	interface Props {
@@ -124,6 +130,13 @@
 		 * Ignorée si `interactive` (la réponse est alors celle tapée sur la carte)
 		 */
 		answer?: StudentAnswer;
+		/** « Un souci ? » : où le serveur garde cette question, s'il en cache la graine */
+		reportSource?: QuestionSource;
+		/**
+		 * « Un souci ? » : la réponse que l'utilisateur connecté vient de donner ailleurs que sur
+		 * cette carte, et son verdict (question ratée d'un jeu). Jamais affichée ici.
+		 */
+		ownAnswer?: { values?: string[]; detail: CorrectedDetail };
 	}
 
 	let {
@@ -146,11 +159,14 @@
 		compactFlip = false,
 		showCalculator = false,
 		centerBlanks = false,
-		answer = undefined
+		answer = undefined,
+		reportSource,
+		ownAnswer
 	}: Props = $props();
 
 	// Recto : la calculatrice y cherche le champ réponse (K3)
 	let frontCard = $state<HTMLElement>();
+	let cardElement = $state<HTMLElement>();
 
 	// Mots cliquables dans l'énoncé du recto ; le verso n'en a aucun (R2, `LexiconOff`)
 	// Question de cours : seuls les mots marqués `{.def}` (R4, chantier mots-cliquables)
@@ -442,6 +458,33 @@
 		}
 	}
 
+	/** Une case remplie par l'élève (un trou pré-rempli ne compte pas) */
+	function hasStartedAnswer(): boolean {
+		return fillBlankValues.some(
+			(value, index) => !instance.blanks?.[index]?.prefilled && value.trim() !== ''
+		);
+	}
+
+	// « Un souci ? » : cette question, la réponse commencée ou validée, et la correction si elle est
+	// montrée, lues à l'ouverture du panneau.
+	// Jamais une réponse enregistrée (`answer`) : ce peut être celle d'un autre.
+	function reportedWork() {
+		const source = reportSource;
+		if (ownAnswer) {
+			const { values, detail } = ownAnswer;
+			return questionWork(instance, values, { source, correction: { detail } });
+		}
+		if (submitted && submitted.instance === instance) {
+			const correction = { detail: detailedVerdict };
+			return questionWork(instance, submitted.answer.values, { source, correction });
+		}
+		return questionWork(instance, interactive && hasStartedAnswer() ? fillBlankValues : undefined, {
+			source,
+			...(isFlipped && { correction: {} })
+		});
+	}
+	provideWorkInProgress(reportedWork, () => cardElement);
+
 	function handleHintOpen() {
 		if (hintOpen) return;
 		hintOpenedFor = instance;
@@ -491,6 +534,7 @@
 		sizeClasses[size],
 		compactFlip && 'compact-flip'
 	)}
+	bind:this={cardElement}
 	data-keyboard-zone
 >
 	<FlipCard bind:flipped={isFlipped} {height}>

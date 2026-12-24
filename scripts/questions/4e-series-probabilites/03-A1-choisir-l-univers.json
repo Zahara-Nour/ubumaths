@@ -1,0 +1,199 @@
+{
+	"id": "6a8f947a-8022-4050-b670-5140762dc3b4",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "4-046"
+	},
+	"title": "Choisir l'univers d'une expérience",
+	"description": "Choisir l'univers selon ce qu'on note : une couleur, un nombre de Pile, la somme de deux dés",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une urne contient ${{a}}$ boules rouges et ${{b}}$ boules vertes. On tire une boule au hasard et on note sa **couleur**.\n\nL'univers de cette expérience est…\n\n```choix\n- $\\{\\text{rouge} ; \\text{verte}\\}$\n- $\\{ {{a}} ; {{b}} \\}$\n- $\\{\\text{rouge}\\}$\n- $\\{\\text{rouge et verte}\\}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["a!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note une couleur. Les issues sont « rouge » et « verte » : l'univers est $\\textcolor{{{color:primary}}}{\\{\\text{rouge} ; \\text{verte}\\}}$.",
+					"${{a}}$ et ${{b}}$ sont des nombres de boules, pas des issues. Une boule tirée n'est pas rouge et verte à la fois."
+				]
+			},
+			"hint": "Que peut-on écrire après avoir regardé la boule ?"
+		},
+		{
+			"statement": "On lance deux pièces et on note le **nombre de Pile** obtenus.\n\nL'univers de cette expérience est…\n\n```choix\n- $\\{0 ; 1 ; 2\\}$\n- $\\{1 ; 2\\}$\n- $\\{\\text{Pile} ; \\text{Face}\\}$\n- $\\{2\\}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On peut obtenir aucun Pile, un seul ou deux : l'univers est $\\textcolor{{{color:primary}}}{\\{0 ; 1 ; 2\\}}$.",
+					"$\\{1 ; 2\\}$ oublie le cas où les deux pièces donnent Face. On note un nombre, pas « Pile » ou « Face »."
+				]
+			},
+			"hint": "Imagine que les deux pièces tombent sur Face : que note-t-on ?"
+		},
+		{
+			"statement": "On lance deux dés à six faces et on note la **somme** des deux nombres.\n\nL'univers de cette expérience est l'ensemble des nombres entiers…\n\n```choix\n- de $2$ à $12$\n- de $1$ à $12$\n- de $1$ à $6$\n- de $0$ à $12$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La plus petite somme est $1 + 1 = 2$, la plus grande est $6 + 6 = 12$ : les issues sont les entiers de $\\textcolor{{{color:primary}}}{2}$ à $\\textcolor{{{color:primary}}}{12}$.",
+					"Une somme de deux dés ne vaut jamais $0$ ni $1$, et elle peut dépasser $6$."
+				]
+			},
+			"hint": "Quelle est la plus petite somme possible ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "{rouge ; verte}",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : les nombres de boules",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rouge seul",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rouge et verte à la fois",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "{0 ; 1 ; 2}",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : aucun Pile oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Pile ou Face",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux Pile seulement",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "de 2 à 12",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : de 1 à 12",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un seul dé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : de 0 à 12",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

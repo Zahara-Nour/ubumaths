@@ -170,7 +170,7 @@
 		<!-- Grid of correction cards -->
 		<div class="grid gap-6 lg:grid-cols-2">
 			{#each result.answers as answerResult, index (index)}
-				<CorrectionCard {answerResult} questionNumber={index + 1} size="md" />
+				<CorrectionCard {answerResult} questionNumber={index + 1} size="md" own />
 			{/each}
 		</div>
 	</div>

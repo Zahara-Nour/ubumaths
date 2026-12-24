@@ -1,0 +1,29 @@
+{
+	"title": "Arriver à l'heure à l'aéroport, puis le surbooking",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale", "variables-aleatoires"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-619",
+		"1SPE-355",
+		"TSPE-526",
+		"1SPE-358",
+		"TCOMP-302",
+		"TCOMP-367",
+		"TCOMP-297",
+		"TCOMP-300"
+	],
+	"tags": [],
+	"official": "22-MATJ2JA1",
+	"notes": [
+		"Partie 2, question 5 : « le chiffre d'affaire » corrigé en « le chiffre d'affaires ».",
+		"Partie 2, question 5 : tableau de la loi de Y mis en colonnes, pour la largeur d'un téléphone.",
+		"« Événement » écrit « évènement », comme dans les autres annales.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}

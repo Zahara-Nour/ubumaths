@@ -12,7 +12,7 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { z } from 'zod';
-import { requireAdmin } from '#lib/server/middleware/auth.ts';
+import { requireBackupAdmin } from '#lib/server/admin/backup-access.ts';
 import { assertTypedConfirmation } from '#lib/server/confirmAction.ts';
 import {
 	exportBackupJSON,
@@ -48,6 +48,19 @@ const restoreBodySchema = z.object({
 	})
 });
 
+/**
+ * Envoi en flux : l'hébergeur refuse une réponse d'un bloc de plus de 4,5 Mo, et la sauvegarde
+ * complète la dépasse.
+ */
+function fileResponse(text: string, contentType: string, filename: string): Response {
+	return new Response(new Blob([text]).stream(), {
+		headers: {
+			'Content-Type': `${contentType}; charset=utf-8`,
+			'Content-Disposition': `attachment; filename="${filename}"`
+		}
+	});
+}
+
 // ============================================================================
 // GET - Export Backup
 // ============================================================================
@@ -66,8 +79,8 @@ const restoreBodySchema = z.object({
  */
 export const GET: RequestHandler = async ({ url, locals }) => {
 	// ✅ SECURITY: admin elevation OR real admin login. Privileged reads run via the
-	// returned admin-context client so RLS attributes them to the admin.
-	const { supabase } = await requireAdmin(locals);
+	// service client (RLS hides the teacher's private exercises from the admin).
+	const { supabase } = await requireBackupAdmin(locals);
 
 	// Parse query parameters
 	const params = {
@@ -91,24 +104,18 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 			const sqlDump = await exportBackupSQL(supabase, adminEmail);
 			const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
 
-			return new Response(sqlDump, {
-				headers: {
-					'Content-Type': 'text/plain; charset=utf-8',
-					'Content-Disposition': `attachment; filename="chiphre-exercises-backup-${timestamp}.sql"`
-				}
-			});
+			return fileResponse(sqlDump, 'text/plain', `chiphre-exercises-backup-${timestamp}.sql`);
 		}
 
 		// JSON format (default)
 		const backup = await exportBackupJSON(supabase, adminEmail);
 		const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
 
-		return new Response(JSON.stringify(backup, null, 2), {
-			headers: {
-				'Content-Type': 'application/json; charset=utf-8',
-				'Content-Disposition': `attachment; filename="chiphre-exercises-backup-${timestamp}.json"`
-			}
-		});
+		return fileResponse(
+			JSON.stringify(backup, null, 2),
+			'application/json',
+			`chiphre-exercises-backup-${timestamp}.json`
+		);
 	} catch (err) {
 		logger.error('Error exporting backup:', err);
 		throw error(500, 'Impossible d’exporter la sauvegarde');
@@ -136,8 +143,8 @@ export const GET: RequestHandler = async ({ url, locals }) => {
  */
 export const POST: RequestHandler = async ({ request, locals }) => {
 	// ✅ SECURITY: admin elevation OR real admin login. Privileged writes run via the
-	// returned admin-context client so RLS + ownership attribute them to the admin.
-	const { supabase, adminUserId } = await requireAdmin(locals);
+	// service client (RLS hides the teacher's private exercises from the admin).
+	const { supabase, adminUserId } = await requireBackupAdmin(locals);
 
 	// Check content length (size limit)
 	const contentLength = request.headers.get('content-length');

@@ -24,7 +24,10 @@ const TEST_USER = { id: 'user-123', email: 'test@example.com' };
 // Mock Supabase client
 let mockSupabase: {
 	from: ReturnType<typeof vi.fn>;
+	storage: { from: ReturnType<typeof vi.fn> };
 };
+/** Signature du lien d'une capture (client de l'élève) */
+const createSignedUrl = vi.fn();
 
 // Mock rate limiter
 let mockRateLimitFn: ReturnType<typeof vi.fn>;
@@ -143,6 +146,9 @@ const mockAvatars = [
 // Les Comptes de Mère Ubu (2026-12-19) : Comptes du jour réussis
 const mockComptesDuJour = [{ played_on: '2026-12-19', created_at: '2026-12-19T10:00:00Z' }];
 
+// Épures d'Achras (phase 0 du 2026-12-24) : épures du jour gagnées
+const mockEpuresDuJour = [{ played_on: '2026-12-24', created_at: '2026-12-24T10:00:00Z' }];
+
 // La Descente de la Vistule (étape 2, 2026-11-18) : Bêtes et coups gagnés de l'élève
 const mockBeasts = [
 	{
@@ -167,6 +173,22 @@ const mockCombatMoves = [
 		announced_at: null
 	}
 ];
+
+// Signalements « Un souci ? » (écart T58)
+const mockBugReport = {
+	id: 'report-1',
+	category: 'content',
+	title: 'Erreur dans l’exercice : Doubles',
+	description: 'La réponse est bonne',
+	status: 'resolved',
+	resolution_notes: 'Corrigé, merci',
+	screenshot_path: 'user-123/report-1/image.webp',
+	session_context: {
+		capturedAt: '2026-12-23T08:00:00Z',
+		work: [{ kind: 'question', id: 'modele-1', answer: ['14'] }]
+	},
+	created_at: '2026-12-23T08:00:00Z'
+};
 
 // Palotin de l'élève (une ligne par élève)
 const mockBuddy = {
@@ -239,7 +261,13 @@ function setupMockSupabase() {
 		}
 	});
 
+	createSignedUrl.mockResolvedValue({
+		data: { signedUrl: 'https://exemple.test/signe' },
+		error: null
+	});
+
 	const build = () => ({
+		storage: { from: vi.fn(() => ({ createSignedUrl })) },
 		from: vi.fn((table: string) => {
 			// Determine the data for this table
 			const getData = () => {
@@ -260,10 +288,14 @@ function setupMockSupabase() {
 						return mockAvatars;
 					case 'comptes_daily_wins':
 						return mockComptesDuJour;
+					case 'epures_daily_wins':
+						return mockEpuresDuJour;
 					case 'student_beasts':
 						return mockBeasts;
 					case 'student_combat_moves':
 						return mockCombatMoves;
+					case 'bug_reports':
+						return [mockBugReport];
 					case 'student_buddies':
 						return mockBuddy;
 					case 'student_last_visits':
@@ -573,6 +605,7 @@ describe('GET /api/account/export', () => {
 			const data = await response.json();
 
 			expect(data.gaming.comptes_du_jour).toEqual(mockComptesDuJour);
+			expect(data.gaming.epures_du_jour).toEqual(mockEpuresDuJour);
 			const appel = mockSupabase.from.mock.calls.findIndex(
 				(c: unknown[]) => c[0] === 'comptes_daily_wins'
 			);
@@ -606,6 +639,62 @@ describe('GET /api/account/export', () => {
 			expect(data.profile.avatar_url).toBe('/avatars/bonnet_ubu.webp');
 			expect(data.profile.worn_avatar).toBe('bonnet_ubu');
 			expect(data.profile.google_avatar_url).toBe('https://lh3.googleusercontent.com/a/photo');
+		});
+
+		// Signalements « Un souci ? » (écart T58) : sa phrase, sa réponse en cours, son image
+		test('contient les signalements de l’appelant, réponse en cours et image comprises', async () => {
+			const response = await GET(createMockEvent() as never);
+			const data = await response.json();
+
+			expect(data._metadata.categories).toContain('signalements');
+			expect(data.signalements.envoyes).toEqual([
+				{ ...mockBugReport, screenshot_url: 'https://exemple.test/signe' }
+			]);
+			// Lien d'un jour : le temps d'ouvrir le fichier téléchargé
+			expect(createSignedUrl).toHaveBeenCalledWith(mockBugReport.screenshot_path, 24 * 60 * 60);
+			const appel = mockSupabase.from.mock.calls.findIndex(
+				(c: unknown[]) => c[0] === 'bug_reports'
+			);
+			expect(appel).toBeGreaterThanOrEqual(0);
+			const chaine = mockSupabase.from.mock.results[appel].value;
+			const eq = chaine.select.mock.results[0].value.eq;
+			expect(eq).toHaveBeenCalledWith('user_id', TEST_USER.id);
+			// L'identité de l'admin qui a traité le signalement n'est pas une donnée de l'élève
+			expect(chaine.select.mock.calls[0][0]).not.toMatch(/resolved_by|\*/);
+		});
+
+		// Vieux signalements : copie du journal d'erreurs, réservé à l'admin (2026-10-13)
+		test('signalement ancien : la copie du journal d’erreurs ne sort pas', async () => {
+			pagesByTable.set('bug_reports', [
+				[
+					{
+						...mockBugReport,
+						session_context: {
+							...mockBugReport.session_context,
+							recentErrors: [{ message: 'réservé' }],
+							slowRequests: [{ url: '/reserve' }]
+						}
+					}
+				]
+			]);
+			const response = await GET(createMockEvent() as never);
+			const data = await response.json();
+
+			expect(data.signalements.envoyes[0].session_context).toEqual(mockBugReport.session_context);
+		});
+
+		test('signalement sans contexte ni image, ou image illisible : exporté quand même', async () => {
+			createSignedUrl.mockResolvedValue({ data: null, error: { message: 'absent' } });
+			pagesByTable.set('bug_reports', [
+				[mockBugReport, { ...mockBugReport, screenshot_path: null, session_context: null }]
+			]);
+			const response = await GET(createMockEvent() as never);
+			const data = await response.json();
+
+			expect(data.signalements.envoyes).toEqual([
+				{ ...mockBugReport, screenshot_url: null },
+				{ ...mockBugReport, screenshot_path: null, session_context: null, screenshot_url: null }
+			]);
 		});
 
 		// Palotin de l'élève (décision de David, 2026-10-18)
@@ -758,9 +847,11 @@ describe('GET /api/account/export', () => {
 			'student_mathou_decorations',
 			'student_avatars',
 			'comptes_daily_wins',
+			'epures_daily_wins',
 			'student_beasts',
 			'student_combat_moves',
 			'student_buddies',
+			'bug_reports',
 			'student_last_visits'
 		])('%s illisible → 500', async (table) => {
 			failingTables.add(table);

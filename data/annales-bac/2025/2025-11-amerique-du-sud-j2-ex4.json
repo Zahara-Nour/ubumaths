@@ -1,0 +1,28 @@
+{
+	"title": "Compter des trinômes, puis étudier une fonction",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"denombrement",
+		"second-degre",
+		"equations-differentielles",
+		"derivation",
+		"limites-fonctions",
+		"continuite-tvi",
+		"calcul-integral"
+	],
+	"points": [
+		"TSPE-319",
+		"TSPE-303",
+		"TSPE-464",
+		"TSPE-470",
+		"TSPE-583",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-487"
+	],
+	"tags": [],
+	"official": null,
+	"notes": []
+}

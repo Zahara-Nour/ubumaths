@@ -308,7 +308,10 @@ export interface BlankDefaults extends CalculusBlankFields {
  * d'erreur deviné. La note ne change pas : faux reste faux.
  */
 export interface ExpectedError {
-	/** Réponse fausse, écrite comme une réponse attendue (variables permises : `{{eval:a-b}}`) */
+	/**
+	 * Réponse fausse, écrite comme une réponse attendue (variables permises :
+	 * `{{eval:a-b}}`) ; case choix : l'indice d'UNE mauvaise option (0 = la première)
+	 */
 	answer: string;
 	/** Message à l'élève (variables et `$…$` permis) */
 	message: string;
@@ -446,7 +449,8 @@ export interface TemplateBlank extends CalculusBlankFields {
 	/**
 	 * Erreurs prévues (chantier `idees-format`, idée 3) : « si l'élève répond
 	 * `{{eval:a-b}}`, lui écrire : “Tu as soustrait au lieu d'additionner.” ».
-	 * Case à écriture mathématique ordinaire seulement. Voir `ExpectedError`.
+	 * Case à écriture mathématique ordinaire, case texte tapée, ou case choix
+	 * (outil 124 : `answer` = indice d'origine d'une mauvaise option). Voir `ExpectedError`.
 	 */
 	expectedErrors?: ExpectedError[];
 	/**

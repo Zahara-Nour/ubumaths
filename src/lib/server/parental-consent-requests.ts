@@ -57,9 +57,9 @@ export function consentRequestPlan(
 }
 
 /**
- * Ferme une demande EN ATTENTE : statut `expired` ET échéance passée — `grant_parental_consent`
- * ne regarde que l'échéance, le statut seul laisserait le lien valable. Rend `false` si la
- * demande n'est pas (ou plus) en attente.
+ * Ferme une demande EN ATTENTE : statut `expired` ET échéance passée. `grant_parental_consent`
+ * refuse l'un ou l'autre depuis la migration 20261222151115 (avant : l'échéance seule). Rend
+ * `false` si la demande n'est pas (ou plus) en attente.
  *
  * Client SERVICE : l'appli ne modifie une demande que par le serveur, et la policy du prof ne
  * couvre pas un élève hors classe (T55). L'appelant a déjà vérifié l'accès à l'élève.

@@ -1,0 +1,19 @@
+{
+	"title": "Lire la courbe de f′, puis étudier (x + 2)exp(−x)",
+	"category": "application",
+	"format": "classic",
+	"themes": ["exponentielle", "derivation", "convexite", "limites-fonctions", "continuite-tvi"],
+	"points": [
+		"TSPE-588",
+		"TSPE-580",
+		"TSPE-404",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-420"
+	],
+	"tags": [],
+	"official": "21-MATJ2ME2",
+	"notes": ["Exercice B au choix du candidat."]
+}

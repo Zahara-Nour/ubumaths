@@ -3453,6 +3453,47 @@ export type Database = {
 					}
 				];
 			};
+			epures_daily_wins: {
+				Row: {
+					created_at: string;
+					played_on: string;
+					student_id: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					created_at?: string;
+					played_on: string;
+					student_id: string;
+				};
+				Update: {
+					created_at?: string;
+					played_on?: string;
+					student_id?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'epures_daily_wins_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'epures_daily_wins_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'epures_daily_wins_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					}
+				];
+			};
 			error_logs: {
 				Row: {
 					browser_name: string | null;
@@ -4361,6 +4402,40 @@ export type Database = {
 					}
 				];
 			};
+			exercise_off_programme_notes: {
+				Row: {
+					exercise_id: string;
+					note: string;
+					updated_at: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					exercise_id: string;
+					note: string;
+					updated_at?: string;
+				};
+				Update: {
+					exercise_id?: string;
+					note?: string;
+					updated_at?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'exercise_off_programme_notes_exercise_id_fkey';
+						columns: ['exercise_id'];
+						isOneToOne: true;
+						referencedRelation: 'exercise_levels';
+						referencedColumns: ['exercise_id'];
+					},
+					{
+						foreignKeyName: 'exercise_off_programme_notes_exercise_id_fkey';
+						columns: ['exercise_id'];
+						isOneToOne: true;
+						referencedRelation: 'exercises';
+						referencedColumns: ['id'];
+					}
+				];
+			};
 			exercise_share_tokens: {
 				Row: {
 					access_count: number;
@@ -4715,6 +4790,7 @@ export type Database = {
 					grades: string[] | null;
 					id: string;
 					is_public: boolean;
+					off_programme: boolean;
 					resources: Json | null;
 					search_indexed: boolean;
 					search_text: string | null;
@@ -4740,6 +4816,7 @@ export type Database = {
 					grades?: string[] | null;
 					id?: string;
 					is_public?: boolean;
+					off_programme?: boolean;
 					resources?: Json | null;
 					search_indexed?: boolean;
 					search_text?: never;
@@ -4764,6 +4841,7 @@ export type Database = {
 					grades?: string[] | null;
 					id?: string;
 					is_public?: boolean;
+					off_programme?: boolean;
 					resources?: Json | null;
 					search_indexed?: boolean;
 					search_text?: never;
@@ -13922,6 +14000,7 @@ export type Database = {
 					needs_remediation: boolean;
 					point_id: string;
 					student_id: string;
+					success_days: number;
 					total_successes: number;
 					updated_at: string;
 				};
@@ -13934,6 +14013,7 @@ export type Database = {
 					needs_remediation?: boolean;
 					point_id: string;
 					student_id: string;
+					success_days?: number;
 					total_successes?: number;
 					updated_at?: string;
 				};
@@ -13945,6 +14025,7 @@ export type Database = {
 					needs_remediation?: boolean;
 					point_id?: string;
 					student_id?: string;
+					success_days?: number;
 					total_successes?: number;
 					updated_at?: string;
 				};
@@ -16627,6 +16708,7 @@ export type Database = {
 					computed_grades: string[] | null;
 					exercise_id: string | null;
 					extra_grades: string[] | null;
+					off_programme: boolean | null;
 					unlinked_node_ids: string[] | null;
 				};
 				ComputedFields: never;
@@ -17737,6 +17819,15 @@ export type Database = {
 				Returns: Json;
 			};
 			ensure_player_stats_exist: { Args: { p_student_id: string }; Returns: undefined };
+			epures_school_leaderboard: {
+				Args: { p_limit?: number };
+				Returns: {
+					firstname: string;
+					is_me: boolean;
+					rank: number;
+					wins: number;
+				}[];
+			};
 			exam_paper_label: {
 				Args: {
 					paper: Omit<
@@ -19463,6 +19554,7 @@ export type Database = {
 				}[];
 			};
 			without_corrections: { Args: { p_value: Json }; Returns: Json };
+			without_exercise_content: { Args: { p_worksheet: Json }; Returns: Json };
 			worksheet_line_version_editable: { Args: { p_line_id: string }; Returns: boolean };
 			worksheet_reader_payload: { Args: { p_worksheet_id: string }; Returns: Json };
 			worksheet_track_line_labels: {

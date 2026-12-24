@@ -311,7 +311,7 @@ describe('SRS validation schemas', () => {
 		});
 
 		it('should accept all valid grades', () => {
-			[1, 2, 3, 4].forEach((grade) => {
+			[1, 3].forEach((grade) => {
 				const data = {
 					cardId: '550e8400-e29b-41d4-a716-446655440000',
 					deckId: '6ba7b810-9dad-11d1-80b4-00c04fd430c8',

@@ -108,7 +108,7 @@ lecture seule.
 - **Trois jours d'attente avant d'installer une nouvelle version d'une bibliothèque** (2026-10-11) :
   une version piégée est presque toujours retirée en quelques heures.
 - **CI allégée selon ce que change la PR** (novembre 2026) : une PR qui n'ajoute que des modèles de
-  questions ou de la doc saute la plupart des étapes (~6 min au lieu de ~30), et les tests de la
+  questions, des fichiers de séries de chapitre ou de la doc saute la plupart des étapes (~6 min au lieu de ~30), et les tests de la
   base ne rejouent que ce que la PR touche.
 - **Tests ciblés sur les PR de code** (2026-12-22) : une PR ne lance plus que les tests liés aux
   fichiers qu'elle change, au lieu des 3 800 fichiers de test. La suite entière tourne sur `main`
@@ -560,15 +560,17 @@ _Vérifié le 2026-12-08._
   migrations (aucun doublon ; `scripts/garde-migrations-horodatage.sh` contre `origin/main`). S'il
   échoue, tous les jobs lourds sont sautés et « CI Summary » rougit en ~20 s, au lieu de 15 jobs
   pour un rouge certain (main cassée par `20261101215000` en double avait saturé la file des runners).
-- **PR de contenu seul** : modèles de questions (`scripts/questions/**/*.json`), doc, `.md` hors
+- **PR de contenu seul** : modèles de questions (`scripts/questions/**/*.json`), fichiers de séries
+  de chapitre (`scripts/series/chapitres/*.json`, depuis le 2026-12-23), doc, `.md` hors
   `src/`, `static/`, `data/` (`scripts/ci-nature-changement.sh`) → typecheck, types des tests, build,
   audit, garde SECURITY DEFINER et tests client sautés (« skipped » compte comme réussi pour les
   checks exigés). Le Lint tourne sans ESLint. Les 4 jobs de tests serveur (checks exigés) restent,
-  mais le shard 1 ne lance que les tests qui lisent `scripts/questions` (liste calculée par
+  mais le shard 1 ne lance que les tests qui lisent `scripts/questions` ou
+  `scripts/series/chapitres` (liste calculée par
   `scripts/ci-tests-contenu.sh` d'après le chemin écrit dans leur source ; liste vide = échec), et
   les shards 2-4 s'arrêtent aussitôt. ~6 min de runner au lieu de ~30 par PR de contenu (2026-11-02).
-  Un test qui lirait les modèles sans écrire `scripts/questions` dans sa source échapperait au tri :
-  garder ce chemin en clair.
+  Un test qui lirait les modèles ou les séries sans écrire `scripts/questions` ou
+  `scripts/series/chapitres` dans sa source échapperait au tri : garder ce chemin en clair.
 - **PR de code : tests ciblés** (2026-12-22). Si chaque fichier de la PR est soit du code que les
   imports suivent (`.ts`, `.js`, `.mjs`, `.svelte` sous `src/` ou `scripts/`), soit de la doc, la
   porte de la CI dit `cible=true` (`scripts/ci-nature-changement.sh`). Chaque job de tests demande
@@ -583,9 +585,11 @@ _Vérifié le 2026-12-08._
   comme `src/lib/zod-locale.ts` ou `scripts/lib/shards-equilibres.ts`) n'est relié à aucun test par
   les imports : s'il change, suite entière (le « socle », calculé à chaque fois).
 
-  Puis `scripts/ci-lancer-tests-cibles.sh` : aucun test lié → job vert qui le dit ; 200 au plus → le
-  shard 1 les lance, les autres s'arrêtent (après l'installation, ~1 min 30) ; plus de 200 pour ce
-  projet, script en échec ou liste incomplète (pas de ligne `FIN`) → suite entière sur les shards. **Suite entière d'office** dès qu'un
+  Puis `scripts/ci-lancer-tests-cibles.sh` : aucun test lié → job vert qui le dit ; 50 au plus → le
+  shard 1 les lance, les autres s'arrêtent (après l'installation, ~1 min 30) ; de 51 à 200 → chaque
+  shard lance sa part de ces tests (`--shard` de vitest, sans doublon ni oubli ; avant le
+  2026-12-23, 197 tests client liés occupaient le shard 1 seul pendant 603 s) ; plus de 200 pour ce
+  projet → suite entière sur les shards ; script en échec ou liste incomplète (pas de ligne `FIN`) → le job finit en **rouge** sans rien lancer : le relancer, et si l'échec revient, étiquette `ci-complete` puis « Re-run all jobs » ou un push (un shard qui passerait seul en suite entière laisserait des tests liés sans runner). **Suite entière d'office** dès qu'un
   fichier de la PR n'est pas suivi par les imports : JSON (modèles compris), CSS, `.d.ts`, `data/`,
   `static/`, `tests/`, `package.json`, lockfile, `vite.config.ts`, `.github/`, `supabase/`, script
   shell. **Étiquette `ci-complete`** sur la PR : suite entière (lue par l'API : la poser puis
@@ -619,6 +623,16 @@ _Vérifié le 2026-12-08._
   `prettier-plugin-svelte` 4.1.1 **exactes** (#1179) : une montée reformate des centaines de
   fichiers, elle se fait dans sa propre PR. `typst` reste en 0.6.1-rc5 tant qu'aucune nouveauté
   n'est nécessaire. Une PR Dependabot qui touche l'une d'elles échoue en CI ou se ferme.
+- **Paquet corrigé chez nous : `mathlive` 0.111.4** (2026-12-24, écart V362, `pnpm patch`) :
+  `patches/mathlive-0.111.4.patch`, déclaré dans `patchedDependencies` (`pnpm-workspace.yaml`) et
+  réappliqué à chaque installation. Il corrige les trois fichiers que le site charge
+  (`mathlive.mjs`, `mathlive.min.mjs`, `mathlive-ssr.min.mjs`) ; 1,1 Mo parce que deux sont minifiés.
+  Le patch vaut pour cette version **exacte** : Dependabot ignore donc `mathlive`
+  (`.github/dependabot.yml`), sa montée se fait à la main. À une montée de MathLive : si la version contient
+  arnog/mathlive#3184, supprimer le fichier et la ligne `patchedDependencies` ; sinon, refaire le
+  patch (`pnpm patch mathlive@<version>`, même formule dans les trois fichiers, puis la commande qu'elle affiche).
+  Dans les deux cas, `src/lib/utils/__tests__/mathlive-chapeau.test.ts` : ses tests de rendu doivent
+  rester verts ; ceux qui lisent la formule dans les fichiers partent avec le patch.
 - **Paquets de la config ESLint** (`typescript-eslint`, `eslint-plugin-svelte`, `globals`) : leur
   montée invalide tout le cache ESLint, donc relecture de tout l'arbre à froid en CI (au-delà de 30 min sur #2537 et
   #2577) ; le job Lint a 60 min. `typescript-eslint` n'est plus épinglé depuis la 8.72.1 : le faux

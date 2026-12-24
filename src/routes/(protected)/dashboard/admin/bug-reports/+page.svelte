@@ -10,6 +10,7 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BugReportList from '#lib/components/bug-reports/BugReportList.svelte';
 	import BugReportStatusBadge from '#lib/components/bug-reports/BugReportStatusBadge.svelte';
+	import ReportedWork from '#lib/components/bug-reports/ReportedWork.svelte';
 	import ExportClaudeCodeButton from '#lib/components/bug-reports/ExportClaudeCodeButton.svelte';
 	import BugReportsConfigCard from '#lib/components/bug-reports/BugReportsConfigCard.svelte';
 	import MySelect from '#lib/components/MySelect.svelte';
@@ -24,7 +25,9 @@
 		BugReportWithAuthor,
 		BugReportStatus,
 		BugReportCategory,
-		BugReportSeverity
+		BugReportSeverity,
+		BugReportSessionContext,
+		UserAction
 	} from '#lib/types/bug-reports.ts';
 	import {
 		BUG_REPORT_CATEGORY_LABELS,
@@ -105,6 +108,10 @@
 		resolutionNotes = report.resolution_notes || '';
 		detailDialogOpen = true;
 	}
+
+	const reportedWork = $derived(
+		(selectedReport?.session_context as unknown as BugReportSessionContext | null | undefined)?.work
+	);
 
 	// Format date
 	function formatDate(dateString: string): string {
@@ -428,7 +435,8 @@
 				</Dialog.Description>
 			</Dialog.Header>
 
-			<div class="space-y-4 py-4">
+			<!-- `min-w-0` : sans lui, l'adresse et le navigateur, longs, élargissent la fenêtre -->
+			<div class="min-w-0 space-y-4 py-4">
 				<!-- Current status and severity -->
 				<div class="flex flex-wrap items-center gap-3">
 					<BugReportStatusBadge status={selectedReport.status as BugReportStatus} />
@@ -447,7 +455,7 @@
 				<div class="space-y-2">
 					<h3 class="font-medium">Description</h3>
 					<p class="text-sm whitespace-pre-wrap text-muted-foreground">
-						{selectedReport.description}
+						{selectedReport.description || 'Sans précision'}
 					</p>
 				</div>
 
@@ -471,7 +479,7 @@
 						<h3 class="font-medium">Informations techniques</h3>
 						<div class="space-y-1 rounded-lg bg-muted p-3 font-mono text-xs">
 							{#if selectedReport.page_url}
-								<p>Page : {selectedReport.page_url}</p>
+								<p class="break-all">Page : {selectedReport.page_url}</p>
 							{/if}
 							{#if selectedReport.viewport_size}
 								<p>Viewport : {selectedReport.viewport_size}</p>
@@ -483,6 +491,11 @@
 							{/if}
 						</div>
 					</div>
+				{/if}
+
+				<!-- Question ou exercice que l'auteur avait sous les yeux -->
+				{#if reportedWork}
+					<ReportedWork work={reportedWork} reportId={selectedReport.id} />
 				{/if}
 
 				<!-- Session context preview -->
@@ -498,7 +511,18 @@
 								<p>❌ {ctx.recentErrors.length} erreur(s) récente(s)</p>
 							{/if}
 							{#if ctx.recentActions && Array.isArray(ctx.recentActions) && ctx.recentActions.length > 0}
-								<p>🖱️ {ctx.recentActions.length} action(s) enregistrée(s)</p>
+								<p>🖱️ {ctx.recentActions.length} action(s) enregistrée(s), les dernières :</p>
+								<ol class="ml-6 list-disc">
+									{#each (ctx.recentActions as UserAction[]).slice(-5) as action, i (i)}
+										<li>{action.type} : {action.target}</li>
+									{/each}
+								</ol>
+							{/if}
+							{#if ctx.appVersion}
+								<p>Version du site : {ctx.appVersion}</p>
+							{/if}
+							{#if ctx.pageStatus}
+								<p>Page d'erreur affichée : {ctx.pageStatus}</p>
 							{/if}
 							{#if ctx.webVitals}
 								<p>📊 Web Vitals capturés</p>

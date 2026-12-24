@@ -363,23 +363,22 @@ describe('revue de la PR 1', () => {
 		expect(shown(withSeries('=SOMME(A0:A4)'), C, 1)).not.toBe('50');
 	});
 
-	it('ECARTYPE de 200 valeurs : la moyenne n’est calculée qu’une fois (< 400 ms)', () => {
+	it('ECARTYPE de 200 valeurs : les trois écritures de la plage', () => {
 		const a = new Atelier();
 		a.editCells(
 			Array.from({ length: 200 }, (_, i) => ({ column: A, row: i + 1, text: `${i + 1}/7` }))
 		);
-		const started = performance.now();
 		a.editCells([
 			{ column: C, row: 1, text: '=ECARTYPEP(A:A)' },
 			{ column: C, row: 2, text: '=ECARTYPE(A:A)' },
 			{ column: C, row: 3, text: '=ECARTYPE(A1:A200)' }
 		]);
-		const elapsed = performance.now() - started;
 
 		// σ de 1..200 divisé par 7 : √((200² − 1)/12) / 7 ≈ 8,2478
 		expect(shown(a, C, 1)).toBe('≈ 8,2478');
-		// Mesuré : ~50-100 ms en local, jusqu’à 169 ms sur un runner CI chargé ; recalculer la
-		// moyenne pour chaque valeur (la régression visée) coûte 800-1 350 ms en local.
-		expect(elapsed).toBeLessThan(400);
+		// σ × √(200/199)
+		expect(shown(a, C, 2)).toBe('≈ 8,2685');
+		expect(shown(a, C, 3)).toBe('≈ 8,2685');
+		// La moyenne calculée une seule fois : ecartype-moyenne-une-fois.test.ts
 	});
 });

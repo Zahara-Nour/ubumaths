@@ -1,0 +1,18 @@
+{
+	"title": "Une fonction Python mystère et une suite avec logarithme",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites", "logarithme"],
+	"points": [
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432",
+		"TSPE-416",
+		"TSPE-446",
+		"1SPE-377",
+		"1SPE-380"
+	],
+	"tags": ["python"],
+	"official": "24-MATJ2PO1",
+	"notes": []
+}

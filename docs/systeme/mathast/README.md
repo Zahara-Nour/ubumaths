@@ -757,6 +757,8 @@ avec le nombre tapé ; `UNEXPECTED_COMMA` pour toute autre virgule hors fonction
 l'atelier (`decimalCommaInput`, `cli/core/decimal-comma.ts` ; `readTyped` pour une ligne entière, `readTypedPart` pour un morceau que l'atelier a déjà substitué, `cli/core/door.ts`), la lecture LaTeX (MathLive écrit `{,}`), les bornes des domaines d'élève.
 À la sortie, `decimalCommaLatex` / `decimalCommaText` remettent la virgule ; `displayLatex` / `displayText` / `displayStep` groupent en plus les chiffres d'une réponse montrée (V341, règle de `digit-grouping.ts`, voir [ecriture-des-nombres.md](../ecriture-des-nombres.md#ce-que-répondent-les-outils)).
 `groupedLatex` ne fait que grouper, sur un LaTeX déjà à la virgule : c'est l'affichage de la calculatrice (V354).
+`commaRefusal` refuse une saisie ambiguë en texte (`max(1,2)`, `1,2,3`), `commaRefusalLatex` le même
+`max(1,2)` dans le LaTeX d'une carte de l'Atelier (V360).
 Pour relire à l'identique un texte écrit avant, `parser/custom/legacy-decimal-commas.ts`
 (`legacyDecimalCommas`) applique la règle de l'ancien tokenizer — virgule collée entre deux entiers
 décimale, sauf directement dans un appel de fonction connue ou une matrice : l'atelier pour ses
@@ -860,6 +862,15 @@ _Vérifié le 2026-12-08._
   expression bien lue que le moteur ne sait pas dériver, `\frac{1}{|x|-2}`) sont traduits
   (`cli/web/french-errors.ts`) ; la garde `ENGLISH` de `cli/web/__tests__/messages-francais.test.ts`
   couvre « Mismatched » et « got ».
+
+Écart D36 (tranché par David le 2026-11-24, corrigé le 2026-12-24) : **une inéquation rationnelle annonce la fraction écrite**, pas sa
+forme simplifiée (`shownFraction`, `pedagogical-solve/rational-inequality.ts`). `(x − 0,5)/(x + 1) > 0`
+donne P(x) = x − 0,5 (avant : 2x − 1), et `(x − 1)/(x² − 1) ⩾ 0` garde ses deux valeurs interdites
+dans l'ensemble et le tableau (avant : le 1 disparaissait). « Écrite » = tapée, ou obtenue en
+réduisant au même dénominateur. Au-delà du degré 2, ou avec une fraction imbriquée, la forme simplifiée sert si elle garde toutes
+les valeurs interdites (`1/x² + 1/x`), sinon pas d'étapes (`x²/(x³ + x)` annonçait « D = ℝ »). La
+division par −1 et « on multiplie par 1,5 » restent : David n'a voulu corriger que ce qui trouble
+l'élève. Tests : `pedagogical-solve/__tests__/fraction-tapee.test.ts`.
 
 Écart V43 (2026-10-13) : **une identité résolue « dans » un intervalle** rendait tout
 l'intervalle, valeurs interdites comprises (`.résoudre \frac{|x|-2}{|x|-2}=1 dans [-5;5]` →
@@ -2283,8 +2294,9 @@ l'a corrigé.
     l'Atelier (`runInput`, `math-terminal/session.ts`, [pnpm-math.md](../pnpm-math.md)) ;
   - **conventions d'échec des évaluateurs** (lot 6, § 100) : des évaluateurs laissent passer NaN,
     d'autres lèvent une exception qui remonte ; le lot « 6c » (une convention, un test rouge par
-    site) n'a pas été fait ; le signe d'un pôle (`1/(−x)` en 0 : signe du numérateur ou −0 de
-    `compile`) reste non tranché, ancienne règle par défaut (non vérifié le 2026-12-08) ;
+    site) n'a pas été fait ; le signe d'un pôle suit le dénominateur (D34, David, 2026-11-24) :
+    `evaluateNumeric` lit le signe du numérateur au point même, mais `classifyWithSign` relit les
+    deux côtés (`limits/__tests__/signe-du-denominateur.test.ts`, 2026-12-24) ;
   - **`tidy` dans `evaluate`** (§ 13, option B) : A choisie (une fonction « valeur exacte à
     afficher », `exactValueToShow`), « B reste possible plus tard » ; `eval/evaluate.ts`
     n'appelle toujours pas `tidy` ;
@@ -2350,11 +2362,11 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le bouton « Simplifie
     2026-12-08) ;
   - Q14 : entre constantes, le rationnel d'abord, donc `√2 − √3 − 1` s'écrit `√2 − 1 − √3`.
 - Laissés par le chantier valeurs-remarquables (2026-10-27) :
-  - **`.domaine 1/(x − cos(π/3))` → `ℝ \ {1/2}` voulu plus tard** (David, 2026-10-27) ;
-    aujourd'hui `ℝ \ {cos(π/3)}`, juste ;
-  - les corrections d'exercices de résolution (`correction-generator.ts`, `pedagogical-solve`)
-    n'ont pas l'étape de valeur : seul `.résoudre` de l'atelier la fait (les corrections de
-    développement l'ont, par `explainExpansion`) ;
+  - ~~`.domaine 1/(x − cos(π/3))` gardait `cos(π/3)`~~ : corrigé le 2026-12-24 (D31), `ℝ \ {1/2}`,
+    l'étape de valeur d'abord, dans l'Atelier (`domain-steps.ts`) et dans les corrections ;
+  - ~~les corrections de résolution n'avaient pas l'étape de valeur~~ : corrigé le 2026-12-24
+    (D32), les cinq résolutions et l'ensemble de définition passent par `withRemarkableValues`
+    (`correction-generator.ts`) ;
   - ~~`.simplifier cos(0.5π)x` → `0` sans étape~~ : corrigé, étapes « On écrit l'angle en
     fraction de π : 0,5π = π/2 » puis la valeur remarquable ; ~~`cos(\frac{-\pi}{3})` refusé
     comme écriture mélangée~~ : corrigé, → `1/2` (étapes : période, puis `cos(5π/3) = 1/2`) ;

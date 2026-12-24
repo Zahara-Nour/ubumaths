@@ -5,6 +5,7 @@
  * Cœur commun de `POST /api/skill-attempts` (séries libres) et des réponses en
  * combat de la Descente de la Vistule : une réponse en combat compte comme une
  * réponse faite ailleurs dans Chiphre (décision 5a, docs/wip/navadra-progress.md).
+ * De même pour une grille des Comptes de Mère Ubu (récréation, ADR 0060).
  *
  * Effets, dans l'ordre :
  *   1. modèle lu aux droits du SERVEUR (un modèle repassé en brouillon pendant la
@@ -16,7 +17,7 @@
  *
  * `insertClient` : le client qui écrit la trace. Par défaut celui de l'élève (la
  * policy élève admet les lieux des séries libres) ; le client SERVICE pour un
- * lieu que l'élève ne peut pas écrire (`descente`), après vérification par
+ * lieu que l'élève ne peut pas écrire (`descente`, `recreation`), après vérification par
  * l'appelant que `studentId` est l'élève de la session.
  */
 
@@ -38,7 +39,7 @@ type SB = SupabaseClient<Database>;
 
 /** Lieux d'une trace écrite par cette voie (ADR 0038). */
 export type RecordedAttemptPlace =
-	'flash_cards' | 'typing' | 'mock_test' | 'number_race' | 'descente';
+	'flash_cards' | 'typing' | 'mock_test' | 'number_race' | 'descente' | 'recreation';
 
 export interface AttemptInput {
 	studentId: string;
@@ -97,8 +98,7 @@ export async function recordStudentAttempt(
 	const pointIds = links.map((l) => l.point_id);
 
 	// 2. FSRS AVANT la trace (fail-loud) : sinon désynchro durable fiche ↔ suivi.
-	// Auto-évaluation (« déclaré ») : carte de cours (#617) ou Flash-cards (ADR 0038),
-	// fiche au MEILLEUR résultat du jour (décision de David, 2026-09-30).
+	// Auto-évaluation (« déclaré ») : carte de cours (#617) ou Flash-cards (ADR 0038).
 	const selfAssessed =
 		input.place === 'flash_cards' || attemptSourceForTemplate(templateRow) === 'student_self';
 	// Réussi → Good, raté → Again (spec §1.1) ; réussi en QCM (idée 4) ou après un
@@ -108,20 +108,17 @@ export async function recordStudentAttempt(
 	const answeredAsChoice = input.answeredAsChoice === true && !selfAssessed;
 	const grade: Grade = answerGrade(success, answeredAsChoice || input.withHelp);
 	try {
-		if (selfAssessed) {
-			await applyFsrsReview(
-				studentClient,
-				new FSRS(),
-				studentId,
-				'template',
-				templateId,
-				grade,
-				undefined,
-				{ bestOfDay: { now: new Date() }, verifyWrite: true }
-			);
-		} else {
-			await applyFsrsReview(studentClient, new FSRS(), studentId, 'template', templateId, grade);
-		}
+		// Chaque réponse replanifie la question, auto-évaluation comprise (ADR 0060)
+		await applyFsrsReview(
+			studentClient,
+			new FSRS(),
+			studentId,
+			'template',
+			templateId,
+			grade,
+			undefined,
+			{ verifyWrite: true }
+		);
 	} catch (fsrsErr) {
 		logger.error('[skill-attempts] FSRS update failed (fail-loud):', {
 			userId: studentId,

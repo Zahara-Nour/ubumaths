@@ -582,6 +582,12 @@
 					"delay": 0
 				},
 				{
+					"modele": "Cours : le coefficient multiplicateur",
+					"templateId": "dbfa7d50-c81c-489a-8803-95b4e4ef9432",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Calculer avec des pourcentages",
 					"templateId": "4f599434-9927-4420-bf62-f8047ca65bec",
 					"quantity": 1,

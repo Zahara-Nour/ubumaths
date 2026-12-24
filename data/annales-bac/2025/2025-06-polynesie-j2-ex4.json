@@ -1,0 +1,13 @@
+{
+	"title": "Vrai ou faux : ensembles, aire sous la parabole et suite",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": ["denombrement", "calcul-integral", "equations-differentielles", "limites-suites"],
+	"points": ["TSPE-318", "TSPE-319", "TSPE-487", "TSPE-488", "TSPE-413", "TSPE-578"],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Question 2 : « ci-contre » remplacé par « ci-dessous », la figure est sous le texte.",
+		"Figure : parabole tracée par petits segments, les courbes n'étant pas admises dans un bloc figure et le carré ne l'étant pas dans un bloc courbe."
+	]
+}

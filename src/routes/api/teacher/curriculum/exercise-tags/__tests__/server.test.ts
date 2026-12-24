@@ -80,6 +80,24 @@ describe('POST exercise-tags', () => {
 		expect(inserts(fake)).toHaveLength(1);
 	});
 
+	it('exercice hors programme : le refus de la base est dit en clair', async () => {
+		const fake = createFakeSupabase((table, calls) => {
+			const programme = answerProgramme(table, calls);
+			if (programme) return programme;
+			return {
+				data: null,
+				error: { code: '23514', message: 'off programme exercise takes no curriculum point' }
+			};
+		});
+		const request = new Request(URL_BASE, {
+			method: 'POST',
+			body: JSON.stringify({ exercise_id: OWNER_ID, point_id: P_FRACTION })
+		});
+		const response = await POST({ request, locals: { supabase: fake.client } } as never);
+		expect(response.status).toBe(400);
+		expect((await response.json()).error).toContain('hors programme');
+	});
+
 	it('point archivé : 400 « Point archivé », rien d’écrit', async () => {
 		const { response, fake } = await post(P_TRIANGLE_ARCHIVE);
 		expect(response.status).toBe(400);

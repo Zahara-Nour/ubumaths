@@ -29,6 +29,8 @@ export interface ExerciseLevel {
 	extra: GradeCode[];
 	/** Nœuds de l'exercice qu'aucun point ne pointe (« hors programme ou pas encore relié »). */
 	unlinkedNodeIds: string[];
+	/** Hors programme : aucun niveau calculé, seulement ceux de `extra`. */
+	offProgramme?: boolean;
 }
 
 /** Ce que la page d'édition signale quand il n'y a pas de niveau calculé. */
@@ -40,6 +42,7 @@ export interface ExerciseLevelRow {
 	computed_grades: string[] | null;
 	extra_grades: string[] | null;
 	unlinked_node_ids: string[] | null;
+	off_programme: boolean | null;
 }
 
 // ============================================================================
@@ -60,26 +63,29 @@ export function levelFromRow(row: ExerciseLevelRow): ExerciseLevel {
 		basis: row.basis === 'points' || row.basis === 'nodes' ? row.basis : null,
 		computed: knownGrades(row.computed_grades),
 		extra: knownGrades(row.extra_grades),
-		unlinkedNodeIds: row.unlinked_node_ids ?? []
+		unlinkedNodeIds: row.unlinked_node_ids ?? [],
+		offProgramme: row.off_programme === true
 	};
 }
 
 /**
  * Les niveaux à afficher sur un badge : le niveau calculé (à défaut, les niveaux
  * cochés à la main) et « possible aussi en… », dans l'ordre des niveaux, sans doublon.
- * L'exception s'AJOUTE au repli : elle ne cache jamais les niveaux cochés.
+ * L'exception s'AJOUTE au repli : elle ne cache jamais les niveaux cochés. Hors programme : les
+ * niveaux de « possible aussi en… », seuls (même règle que `search_exercise_bank`).
  */
 export function displayedGrades(
 	level: ExerciseLevel | null | undefined,
 	fallback: readonly string[] | null | undefined
 ): GradeCode[] {
+	if (level?.offProgramme) return inGradeOrder(level.extra);
 	const base = level && level.computed.length > 0 ? level.computed : knownGrades(fallback);
 	return inGradeOrder([...base, ...(level?.extra ?? [])]);
 }
 
-/** Pourquoi il n'y a pas de niveau calculé ; `null` s'il y en a un. */
+/** Pourquoi il n'y a pas de niveau calculé ; `null` s'il y en a un, ou hors programme. */
 export function levelProblem(level: ExerciseLevel): ExerciseLevelProblem | null {
-	if (level.computed.length > 0) return null;
+	if (level.offProgramme || level.computed.length > 0) return null;
 	if (level.unlinkedNodeIds.length > 0) return 'unlinked';
 	if (level.basis === null) return 'no_basis';
 	return 'no_common';

@@ -1,0 +1,20 @@
+{
+	"title": "Masse et conformité des cachets d'un médicament",
+	"category": "application",
+	"format": "classic",
+	"themes": ["loi-binomiale", "variables-aleatoires", "concentration"],
+	"points": [
+		"TSPE-618",
+		"TSPE-526",
+		"TSPE-510",
+		"TSPE-619",
+		"TSPE-509",
+		"TSPE-507",
+		"TSPE-527",
+		"TSPE-622",
+		"TSPE-530"
+	],
+	"tags": [],
+	"official": "24-MATJ1ME3",
+	"notes": ["A.4 : point parasite avant le guillemet fermant (« 0,5. ». ») retiré."]
+}

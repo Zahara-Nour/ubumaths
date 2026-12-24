@@ -159,13 +159,14 @@
 			</div>
 
 			{#if proposal.message}
-				<div class="rounded-lg bg-muted px-3 py-2 text-sm">
+				<!-- `data-capture` : les mots d'un camarade, jamais sur l'image d'un signalement -->
+				<div data-capture="exclude" class="rounded-lg bg-muted px-3 py-2 text-sm">
 					« {proposal.message} »
 				</div>
 			{/if}
 
 			<!-- Response message -->
-			<div class="space-y-1">
+			<div data-capture="exclude" class="space-y-1">
 				<Label for="response" class="text-xs">Message (optionnel)</Label>
 				<Textarea
 					id="response"

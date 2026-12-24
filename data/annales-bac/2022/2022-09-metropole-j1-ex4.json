@@ -1,0 +1,19 @@
+{
+	"title": "Distance d'un point à un plan et volume du tétraèdre ABCG",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-365",
+		"TSPE-366",
+		"TSPE-352",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-369",
+		"TSPE-562",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": "22-MATJ1ME3",
+	"notes": []
+}

@@ -102,6 +102,29 @@
 
 ## Modèles de questions et programmes
 
+- **Modèles qui peuvent se servir du bloc « nombre aléatoire entre a et b »** (David, 2026-12-24 ;
+  outil 125, #4522). L'élève peut maintenant **écrire** une simulation dans ` ```calcul ` (`niveau: 3e`) ;
+  aucun modèle ne le demande encore, on fait seulement choisir, lire ou compléter. Relevé vérifié
+  en prod le 2026-12-24 (tous publiés) ; les programmes ci-dessous passent le contrôle du bloc.
+  - **À compléter d'une variation « écris le programme »** :
+    - `c7928fc7` « Simuler deux épreuves indépendantes » (3-034) : somme de deux dés
+      (`afficher nombre aléatoire entre 1 et 6 + nombre aléatoire entre 1 et 6`) ; nombre de Pile sur deux pièces. La v0
+      fait déjà choisir entre ces tirages et « un nombre entre 2 et 12 », que le bloc compte faux.
+    - `6e99d291` « Écrire un programme pour résoudre un problème (3e) » (3-051) : compter les 6 sur
+      un nombre de lancers choisi (`répéter nombre [ … ]`, `essais: 1 ; 2`).
+  - **À doubler d'un modèle neuf « écrire »** (3-051, série « Simuler avec un programme · Algorithmes »
+    de 3e, faite en Scratch à lire faute de l'outil) :
+    - `9f4ddef8` « Scratch : que simule ce programme ? » → simuler un dé, une pièce, deux dés ;
+    - `2e131398` « Scratch : compléter une simulation de deux dés » → compter les sommes égales à 7,
+      les doubles ;
+    - `10e7dfde` « Scratch : la fréquence affichée par une simulation » → afficher `compteur ÷ nombre` ;
+    - `57d6c759` « Méthode : quel tirage au hasard pour simuler l'expérience ? » (3-034, à choix) →
+      écrire le tirage au lieu de le choisir.
+  - **Bloqués par le niveau** : `982e0271`, `f5fad2c2`, `017bb29c` (simulations Scratch de 4e, 4-068).
+    Le bloc est réservé à la 3e ; l'ouvrir en 4e est à décider par David.
+  - **Avant d'écrire** : l'outil doit être en production (`deploy:prod`) avant de publier ou de
+    retoucher un modèle ; jamais un grand nombre de lancers imposé (refusé : trop de cas). Règles :
+    [blockly.md](../systeme/blockly.md) § Nombre aléatoire.
 - **Préparations de 2de à compléter** (2026-12-17) : le chantier `seconde` est clos, mais son tableau
   « Préparations à revoir » attend des Cours du collège (règle des signes, moyenne pondérée, fréquence,
   multiples et critères, résolution d'équation). À relire à chaque chapitre de 4e ou

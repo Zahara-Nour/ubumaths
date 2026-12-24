@@ -1,0 +1,24 @@
+{
+	"title": "Le profil d'une piste de trottinette",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["derivation", "convexite", "exponentielle", "primitives", "calcul-integral"],
+	"points": [
+		"TSPE-587",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-420",
+		"TSPE-487",
+		"TSPE-492",
+		"TCOMP-353",
+		"TCOMP-231",
+		"TCOMP-265",
+		"TCOMP-278"
+	],
+	"tags": [],
+	"official": "24-MATJ1JA1",
+	"notes": [
+		"« ci-contre » (courbe C3) écrit « ci-dessous » : la figure est placée sous le texte.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}

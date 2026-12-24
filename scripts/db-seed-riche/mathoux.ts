@@ -29,6 +29,7 @@ export interface EtatPoint {
 	is_acquired: boolean;
 	total_successes: number;
 	distinct_template_successes: number;
+	success_days: number;
 	last_success_at: string | null;
 }
 
@@ -53,7 +54,8 @@ export function memoireMathoux(e: EntreeMathoux): Record<string, unknown>[] {
 			lost: isPointLost(regimes.get(s.point_id) ?? 'diversite', {
 				isAcquired: s.is_acquired,
 				totalSuccesses: s.total_successes,
-				distinctTemplateSuccesses: s.distinct_template_successes
+				distinctTemplateSuccesses: s.distinct_template_successes,
+				successDays: s.success_days
 			})
 		});
 	}

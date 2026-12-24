@@ -170,6 +170,7 @@ export const INVENTE: readonly string[] = [
 	'daily_game_rewards',
 	'weekly_best_rewards',
 	'comptes_daily_wins',
+	'epures_daily_wins',
 	'vip_cards_activity',
 	// Boutique, Mathoux, Palotins
 	'student_avatars',
@@ -259,6 +260,8 @@ export const INVENTE: readonly string[] = [
 
 /** Tables ni copiées ni inventées : elles restent vides en local. */
 export const JAMAIS: readonly string[] = [
+	// Texte libre du prof, pour lui seul : l'exercice se copie avec sa case, sans la note
+	'exercise_off_programme_notes',
 	// Traces et compteurs techniques
 	'audit_logs',
 	'error_logs',

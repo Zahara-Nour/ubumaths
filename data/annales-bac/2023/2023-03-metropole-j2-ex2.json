@@ -1,0 +1,22 @@
+{
+	"title": "Une population d'insectes en laboratoire puis au jardin",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites"],
+	"points": [
+		"1SPE-379",
+		"1SPE-225",
+		"TSPE-402",
+		"TSPE-596",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432",
+		"TSPE-387",
+		"TSPE-392"
+	],
+	"tags": ["python"],
+	"official": "23-MATJ2ME1",
+	"notes": [
+		"Partie B, question 4 : « ci-contre » écrit « ci-dessous », le programme est placé sous la question."
+	]
+}

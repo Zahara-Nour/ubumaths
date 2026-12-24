@@ -1,0 +1,10 @@
+{
+	"title": "Une suite et sa suite auxiliaire",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites"],
+	"points": ["TSPE-386", "TSPE-392", "TSPE-577", "TSPE-578", "1SPE-377"],
+	"tags": ["python"],
+	"official": "25-MATJ1AN1",
+	"notes": []
+}

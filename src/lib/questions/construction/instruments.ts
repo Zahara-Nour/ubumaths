@@ -424,7 +424,7 @@ export interface Construction {
 	readonly built: ReadonlySet<number>;
 	/** Traits de la figure et traits construits de l'élève */
 	readonly traits: readonly Trait[];
-	/** `p` est-il un point de départ ou l'intersection de deux traits construits ? */
+	/** `p` est-il un point de départ ou l'intersection de deux traits construits (ou un choix libre admis) ? */
 	isBuilt(p: Position): boolean;
 }
 
@@ -626,6 +626,39 @@ export interface ConstructionOptions {
 	 * ainsi (un pied posé à l'œil, pile à sa place, passerait pour construit)
 	 */
 	freeOpening?: { isTarget: (p: Position) => boolean };
+	/**
+	 * Épure (L1 de David, 2026-12-24) : un point pris au hasard SUR un cercle de la figure ou
+	 * un cercle construit est construit (trois points quelconques pour trouver le centre).
+	 * `isTarget` : la réponse cherchée, qu'un point à l'œil ne construit jamais ;
+	 * `targets` : les points à placer, qu'aucun trait à l'œil ne doit transmettre
+	 * (`carriesEyeballed`)
+	 */
+	freeOnCircles?: { isTarget: (p: Position) => boolean; targets?: readonly Position[] };
+}
+
+/**
+ * Épure : le point `p` d'un cercle vient-il d'un trait à l'œil (`object`, non construit) ? Son
+ * croisement avec le cercle est exact et transmettrait la position visée à l'œil : le diamètre
+ * tiré vers un centre deviné, refait sur ses deux bouts. Pas les propres appuis du trait (une
+ * corde par deux points quelconques), ni l'arc piqué en un point construit et ouvert au hasard,
+ * sauf ouvert sur la réponse.
+ */
+function carriesEyeballed(
+	object: DrawnObject,
+	p: Position,
+	isFixed: (p: Position) => boolean,
+	free: NonNullable<ConstructionOptions['freeOnCircles']>
+): boolean {
+	const trait = traitOf(object);
+	if (!trait || !isOnSomeTrait(p, [trait])) return false;
+	if (isStraight(trait)) return !samePosition(p, trait.a) && !samePosition(p, trait.b);
+	const through = object.kind === 'cercle' ? { x: object.x, y: object.y } : null;
+	if (through && samePosition(p, through)) return false;
+	if (!isFixed(trait.center)) return true;
+	return (
+		(through !== null && free.isTarget(through)) ||
+		(free.targets ?? []).some((t) => isOnSomeTrait(t, [trait]))
+	);
 }
 
 export function constructionOf(
@@ -639,10 +672,21 @@ export function constructionOf(
 	let crossings = intersectionsOf(traits);
 	/** Intersections des paires de cercles de même rayon (exception du § 15) */
 	const paired: Position[] = [];
-	const isBuilt = (p: Position) => {
+	/** Point de départ ou croisement construit, sans le choix libre sur un cercle */
+	const isFixed = (p: Position) => {
 		const eps = EPSILON * scaleOf(p);
 		const at = (q: Position) => Math.hypot(p.x - q.x, p.y - q.y) <= eps;
 		return base.some(at) || crossings.some(at) || paired.some(at);
+	};
+	const free = options.freeOnCircles;
+	const isBuilt = (p: Position) => {
+		if (isFixed(p)) return true;
+		return (
+			free !== undefined &&
+			!free.isTarget(p) &&
+			traits.some((t) => !isStraight(t) && isOnSomeTrait(p, [t])) &&
+			!objects.some((o, i) => !built.has(i) && carriesEyeballed(o, p, isFixed, free))
+		);
 	};
 	const marks = objects.filter((o): o is DrawnRepere => o.kind === 'repere');
 	/** Cercles à l'œil dont l'exception 4 a construit des points, et ces points */
@@ -660,8 +704,9 @@ export function constructionOf(
 			crossings = intersectionsOf(traits);
 			grew = true;
 		});
-		for (const p of sameRadiusCrossings(objects, built, isBuilt, !!options.freeOpening)) {
-			if (isBuilt(p)) continue;
+		for (const p of sameRadiusCrossings(objects, built, isBuilt, !!options.freeOpening || !!free)) {
+			// Deux cercles ouverts à l'œil jusqu'au point à placer ne le construisent pas
+			if (isFixed(p) || free?.targets?.some((t) => samePosition(p, t))) continue;
 			paired.push(p);
 			grew = true;
 		}
@@ -676,7 +721,7 @@ export function constructionOf(
 		for (const arc of arcsOnSides(objects, built, isBuilt, traits, options.freeOpening)) {
 			eyeballed.push(arc);
 			for (const p of arc.points) {
-				if (isBuilt(p)) continue;
+				if (isFixed(p)) continue;
 				paired.push(p);
 				grew = true;
 			}

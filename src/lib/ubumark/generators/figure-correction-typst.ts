@@ -216,7 +216,11 @@ export function figureCorrectionTypst(
 		if (solution.angle) angleArc(solution.angle, true);
 		const { from, foot } = solution;
 		if (from && foot) symmetryCodage({ ...solution, from, foot }, true);
-		circle(solution.at, px(PX.pointCircle), CODAGE);
+		if (solution.step) {
+			out.push(
+				`  circle(${p(solution.at)}, radius: ${num(px(PX.centerDot))}, fill: ${GREEN}, stroke: none)`
+			);
+		} else circle(solution.at, px(PX.pointCircle), CODAGE);
 		text(
 			{ x: solution.at.x + px(PX.pointName), y: solution.at.y + px(PX.pointName) },
 			solution.name.replaceAll("'", '’'),

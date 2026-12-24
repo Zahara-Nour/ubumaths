@@ -41,7 +41,7 @@ export const figureACompleterEntry: BlockCatalogEntry = {
 					values: 'un nombre entier de 1 à 20',
 					defaultValue: 'aucun budget',
 					description:
-						'Fait de la figure une épure : une construction à la règle et au compas seuls, sur papier uni, en un nombre de gestes visé. Un geste est un trait encore là à la fin (droite, segment, cercle, report) ; un trait effacé ou un point placé ne compte pas. Une construction juste mais plus longue reste juste, avec le message « Construite en 5 gestes, on peut en 4. » ; le nombre visé n’est pas montré avant de valider. Une seule vérification, parmi droite m = …, point M = …, cercle c = … et triangle ABC : … ; la perpendiculaire et la parallèle s’y construisent sans équerre. Les points cachés (visible=faux) ne servent pas de départ. Demande la solution (tracer:). Une épure n’est jamais tirée dans un jeu de classe.'
+						'Fait de la figure une épure : une construction à la règle et au compas seuls, sur papier uni, en un nombre de gestes visé. Un geste est un trait encore là à la fin (droite, segment, cercle, report) ; un trait effacé ou un point placé ne compte pas. Une construction juste mais plus longue reste juste, avec le message « Construite en 5 gestes, on peut en 4. » ; le nombre visé n’est pas montré avant de valider. Une seule vérification, parmi droite m = …, point M = …, cercle c = … et triangle ABC : … ; la perpendiculaire et la parallèle s’y construisent sans équerre. Une droite ou un point y admet toute expression, comme la tangente droite t = perpendiculaire(A, droite(O, A)). Pour une droite ou un point à construire, l’élève peut partir d’un point quelconque d’un cercle déjà tracé. Les points cachés (visible=faux) ne servent pas de départ. Demande la solution (tracer:). Une épure n’est jamais tirée dans un jeu de classe.'
 				},
 				{
 					key: 'tracer',
@@ -50,6 +50,13 @@ export const figureACompleterEntry: BlockCatalogEntry = {
 					defaultValue: null,
 					description:
 						'La solution de l’épure, une ligne par trait, dans l’ordre : autant de traits que gestes:. Une ligne P = intersection(…) nomme un croisement (1 ou 2 quand il y en a deux) et ne compte pas ; il doit être dans la fenêtre. La solution est jugée comme celle d’un élève à chaque tirage : une solution fausse ou infaisable refuse le modèle. Elle sert de corrigé.'
+				},
+				{
+					key: 'nommer',
+					values: 'des points séparés par des virgules, comme P, R',
+					defaultValue: 'aucun point nommé',
+					description:
+						'Les points que le texte de la correction cite : un croisement d’une ligne tracer:, ou un point caché de la figure (visible=faux). Ils sont marqués et nommés sur la figure du corrigé seulement, à l’écran et au PDF. Un point déjà visible, le point à construire, un point hors de la fenêtre ou un croisement qui tombe sur un point visible sont refusés (prendre alors l’autre croisement).'
 				},
 				{
 					key: 'fenetre, taille…',

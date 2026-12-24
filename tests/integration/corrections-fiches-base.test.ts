@@ -13,6 +13,7 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js';
 
+import { GET as listStudentWorksheets } from '../../src/routes/api/student/worksheets/+server';
 import { GET as getStudentWorksheet } from '../../src/routes/api/student/worksheets/[assignmentId]/+server';
 import { load as loadPublicExercise } from '../../src/routes/(public)/exercice/[slug]/+page.server';
 import {
@@ -56,13 +57,17 @@ const VARIATIONS = [
 		statement_md: 'ENONCE zzcorr',
 		solution_md: 'SECRET',
 		answers_md: 'SECRET',
-		translations: { en: { statement_md: 'STATEMENT', solution_md: 'SECRET', answers_md: 'SECRET' } }
+		translations: {
+			en: { statement_md: 'STATEMENT', solution_md: 'SECRET', answers_md: 'SECRET' }
+		},
+		variables: [{ name: 'aire', expression: 'FORMULE' }]
 	}
 ];
 const SHARED = {
 	statement_md: 'COMMUN',
 	solution_md: 'SECRET',
-	translations: { en: { statement_md: 'COMMON', solution_md: 'SECRET' } }
+	translations: { en: { statement_md: 'COMMON', solution_md: 'SECRET' } },
+	variables: [{ name: 'cote', expression: 'FORMULE' }]
 };
 
 const service = createServiceRoleClient();
@@ -113,6 +118,12 @@ async function exercise(): Promise<string> {
 		.update({ variations: VARIATIONS as never, shared: SHARED as never })
 		.eq('exercise_id', id);
 	if (error) throw new Error(`version : ${error.message}`);
+	// Ancien format, à la racine de l'exercice : l'API de création l'accepte encore
+	const root = await service
+		.from('exercises')
+		.update({ variables: [{ name: 'vieux', expression: 'FORMULE' }] as never })
+		.eq('id', id);
+	if (root.error) throw new Error(`exercice : ${root.error.message}`);
 	return id;
 }
 
@@ -139,6 +150,26 @@ async function studentPage(): Promise<string> {
 	} as never);
 	expect(response.status).toBe(200);
 	return JSON.stringify(await response.json());
+}
+
+/** Le badge « Corrections disponibles », sur la carte de la liste et sur la page de la fiche */
+async function badges(): Promise<{ card: boolean | undefined; page: boolean }> {
+	const response = await listStudentWorksheets({
+		locals: {
+			supabase: student,
+			safeGetSession: vi.fn().mockResolvedValue({ user: { id: studentId } as User }),
+			user: { id: studentId } as User,
+			requestId: crypto.randomUUID()
+		},
+		url: new URL('http://localhost/api/student/worksheets')
+	} as never);
+	const list = (await response.json()) as {
+		worksheets: { assignment_id: string; show_corrections: boolean }[];
+	};
+	return {
+		card: list.worksheets.find((w) => w.assignment_id === assignmentId)?.show_corrections,
+		page: (JSON.parse(await studentPage()) as { show_corrections: boolean }).show_corrections
+	};
 }
 
 async function setAssignment(
@@ -386,6 +417,73 @@ it('B5 : l’ancien membre relit sa fiche, aux mêmes règles', async () => {
 	}
 });
 
+describe('badge « Corrections disponibles » : la carte et la page disent la même chose (L239)', () => {
+	const day = 86_400_000;
+	const at = (offset: number) => new Date(Date.now() + offset * day).toISOString();
+	let lineIds: string[];
+
+	/** Masque ou montre la correction de ces lignes, pour cette distribution */
+	async function setLines(ids: string[], show: boolean): Promise<void> {
+		const { data, error } = await service
+			.from('worksheet_assignment_exercise_settings')
+			.upsert(
+				ids.map((id) => ({
+					assignment_id: assignmentId,
+					worksheet_exercise_id: id,
+					show_correction: show
+				})),
+				{ onConflict: 'assignment_id,worksheet_exercise_id' }
+			)
+			.select('id');
+		expect(error).toBeNull();
+		expect(data).toHaveLength(ids.length);
+	}
+
+	beforeAll(async () => {
+		const { data } = await service
+			.from('worksheet_exercises')
+			.select('id')
+			.eq('worksheet_id', worksheetId);
+		lineIds = (data ?? []).map((line) => line.id);
+		expect(lineIds).toHaveLength(3);
+	});
+
+	afterAll(async () => {
+		await service
+			.from('worksheet_assignment_exercise_settings')
+			.delete()
+			.eq('assignment_id', assignmentId);
+		await setAssignment({
+			show_corrections: false,
+			correction_release_mode: 'immediate',
+			correction_release_at: null
+		});
+	});
+
+	it.each([
+		['manuel, pas publiées', 'manual', null, false],
+		['manuel, publiées', 'manual', -1, true],
+		['programmées, avant la date', 'scheduled', 1, false],
+		['programmées, après la date', 'scheduled', -1, true],
+		['immédiat', 'immediate', null, true]
+	] as const)('%s', async (_name, mode, offset, expected) => {
+		await setAssignment({
+			show_corrections: true,
+			correction_release_mode: mode,
+			correction_release_at: offset === null ? null : at(offset)
+		});
+		expect(await badges()).toEqual({ card: expected, page: expected });
+	});
+
+	it('publiées, en partie masquées : badge ; toutes masquées : plus de badge', async () => {
+		await setAssignment({ show_corrections: true, correction_release_mode: 'immediate' });
+		await setLines(lineIds.slice(1), false);
+		expect(await badges()).toEqual({ card: true, page: true });
+		await setLines(lineIds, false);
+		expect(await badges()).toEqual({ card: false, page: false });
+	});
+});
+
 describe('B4 : public ou donné seul, même s’il est aussi dans une fiche', () => {
 	it('l’exercice public se lit, sans compte compris', async () => {
 		expect(await versionsRead(student, publicExercise)).toBe(1);
@@ -421,32 +519,49 @@ it('B6 : le prof lit le contenu de tous ses exercices', async () => {
 // ============================================================================
 
 describe('liens sans compte', () => {
-	async function byJournal(): Promise<string> {
+	async function byJournal(): Promise<unknown> {
 		const { data, error } = await visitor.rpc('get_worksheet_by_share_token', {
 			p_token: JOURNAL_TOKEN,
 			p_worksheet_id: worksheetId
 		});
 		expect(error).toBeNull();
-		return JSON.stringify(data);
+		return data;
 	}
 
-	function expectStatementsOnly(text: string): void {
-		for (const kept of ['ENONCE', 'STATEMENT', 'COMMUN', 'COMMON']) expect(text).toContain(kept);
-		expect(text).not.toContain('SECRET');
-	}
-
-	it('Q1 : le lien de cours donne l’énoncé, jamais la correction', async () => {
+	async function byCourse(): Promise<unknown> {
 		const { data, error } = await visitor.rpc('get_course_worksheet_by_share_token', {
 			p_token: COURSE_TOKEN,
 			p_worksheet_id: worksheetId
 		});
 		expect(error).toBeNull();
-		expectStatementsOnly(JSON.stringify(data));
-		expect((data as { exercises: unknown[] }).exercises).toHaveLength(3);
+		return data;
+	}
+
+	/** Trois exercices, dans l'ordre, réduits à leur identité (L237) */
+	function expectNoContent(data: unknown): void {
+		const { exercises } = data as {
+			exercises: { position: number; exercise_id: string; exercise: Record<string, unknown> }[];
+		};
+		expect(exercises).toHaveLength(3);
+		expect(exercises.map(({ position }) => position)).toEqual(
+			exercises.map(({ position }) => position).sort((a, b) => a - b)
+		);
+		for (const line of exercises) {
+			expect(Object.keys(line.exercise).sort()).toEqual(['generic_functions', 'id', 'title']);
+			expect(line.exercise.id).toBe(line.exercise_id);
+		}
+		const text = JSON.stringify(data);
+		for (const hidden of ['SECRET', 'FORMULE', 'ENONCE', 'STATEMENT', 'COMMUN', 'COMMON']) {
+			expect(text).not.toContain(hidden);
+		}
+	}
+
+	it('L237 : le lien de cours ne donne ni correction, ni formules, ni énoncé à trous', async () => {
+		expectNoContent(await byCourse());
 	});
 
-	it('Q1 : le lien de cahier aussi', async () => {
-		expectStatementsOnly(await byJournal());
+	it('L237 : le lien de cahier non plus', async () => {
+		expectNoContent(await byJournal());
 	});
 
 	it('B7 : sujet d’évaluation passée, la correction reste, par le lien et avec compte', async () => {
@@ -456,18 +571,15 @@ describe('liens sans compte', () => {
 			.eq('class_id', classId);
 		expect(error).toBeNull();
 
-		expect(await byJournal()).toContain('SECRET');
+		const subject = JSON.stringify(await byJournal());
+		for (const kept of ['ENONCE', 'COMMUN', 'SECRET', 'FORMULE']) expect(subject).toContain(kept);
 		const own = await student.rpc('get_assessment_worksheet_for_student', {
 			p_worksheet_id: worksheetId
 		});
 		expect(own.error).toBeNull();
 		expect(JSON.stringify(own.data)).toContain('SECRET');
-		// Le lien de COURS n'ouvre jamais la correction
-		const course = await visitor.rpc('get_course_worksheet_by_share_token', {
-			p_token: COURSE_TOKEN,
-			p_worksheet_id: worksheetId
-		});
-		expectStatementsOnly(JSON.stringify(course.data));
+		// Le lien de COURS n'ouvre jamais le contenu
+		expectNoContent(await byCourse());
 	});
 });
 

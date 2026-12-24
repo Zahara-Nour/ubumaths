@@ -1,0 +1,13 @@
+{
+	"title": "La fonction x² − 8 ln(x) et une constante à ajouter",
+	"category": "application",
+	"format": "classic",
+	"themes": ["logarithme", "limites-fonctions", "derivation", "continuite-tvi", "optimisation"],
+	"points": ["TSPE-581", "TSPE-580", "TSPE-414", "TSPE-416", "TSPE-430", "TSPE-447"],
+	"tags": [],
+	"official": "23-MATJ1ME1",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"Points TCOMP non ajoutés : la limite en +∞ demande une croissance comparée, absente du programme de Terminale complémentaires."
+	]
+}

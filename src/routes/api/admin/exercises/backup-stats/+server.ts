@@ -10,7 +10,7 @@
 
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { requireAdmin } from '#lib/server/middleware/auth.ts';
+import { requireBackupAdmin } from '#lib/server/admin/backup-access.ts';
 import { getBackupStats } from '#lib/server/admin/exercise-backup.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
@@ -31,8 +31,8 @@ const logger = createServerLogger('api/admin/exercises/backup-stats/+server');
  */
 export const GET: RequestHandler = async ({ locals }) => {
 	// ✅ SECURITY: admin elevation OR real admin login. Privileged reads run via the
-	// returned admin-context client so RLS attributes them to the admin.
-	const { supabase } = await requireAdmin(locals);
+	// service client (RLS hides the teacher's private exercises from the admin).
+	const { supabase } = await requireBackupAdmin(locals);
 
 	try {
 		const stats = await getBackupStats(supabase);

@@ -1,0 +1,13 @@
+{
+	"title": "Cinq questions : club de sport, bus ou train, pièce lancée",
+	"category": "application",
+	"format": "mcq",
+	"themes": ["probabilites-simples", "probabilites-conditionnelles", "loi-binomiale"],
+	"points": ["TSPE-616", "1SPE-341", "TSPE-507", "TSPE-505", "TCOMP-302", "TCOMP-303"],
+	"tags": [],
+	"official": "23-MATJ2NC1",
+	"notes": [
+		"Questions 1 à 4 : réunion et indépendance de deux évènements relèvent de Seconde et de Première.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}

@@ -1,0 +1,27 @@
+{
+	"title": "La fonction (2 − 1/x)(ln(x) − 1), puis une de ses primitives",
+	"category": "application",
+	"format": "classic",
+	"themes": ["logarithme", "derivation", "limites-fonctions", "continuite-tvi"],
+	"points": [
+		"TSPE-581",
+		"TSPE-414",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-446",
+		"1SPE-269",
+		"TCOMP-229",
+		"TCOMP-230",
+		"TCOMP-231",
+		"TCOMP-233",
+		"TCOMP-238"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Exercice au choix du candidat : « Exercice B » du sujet.",
+		"Aucun PDF officiel : texte recoupé entre les trois versions de la source (tex, typ, image).",
+		"Question I.3 : la solution α vaut 1, ce que la question I.4 fait découvrir ; la correction garde cet ordre.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires couvre tout l'exercice."
+	]
+}

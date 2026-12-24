@@ -116,7 +116,7 @@ Tous revérifiés contre le code le 2026-12-08 (`verifie:`).
 | Fichier                      | Contenu                                          | État                                    |
 | ---------------------------- | ------------------------------------------------ | --------------------------------------- |
 | `README.md` (ce fichier)     | Index + **rapport de confrontation** code actuel | **à jour** (source de vérité courante)  |
-| `registre-traitements.md`    | Registre des traitements (Art. 30)               | v1.4 (2026-12-19), en-tête à compléter  |
+| `registre-traitements.md`    | Registre des traitements (Art. 30)               | v1.7 (2026-12-23), en-tête à compléter  |
 | `aipd-dpia.md`               | Analyse d'impact (Art. 35)                       | brouillon v0.5 (2026-11-03)             |
 | `rgpd.md`                    | Audit RGPD maître (historique)                   | v1.12 (2026-01-16) — **historique**     |
 | `registre-sous-traitants.md` | Sous-traitants & DPA (Art. 28)                   | v1.6 (2026-12-19)                       |
@@ -239,6 +239,15 @@ l'export ne plante pas mais renvoie ces catégories **systématiquement vides**.
 > (`student_avatars` : clé, prix payé, date) ; le profil exporté dit l'avatar porté
 > (`worn_avatar`) et la photo Google gardée (`google_avatar_url`). Une lecture en échec rend 500.
 > `format_version` inchangé (`1.4`).
+>
+> ➕ **2026-12-23.** `signalements` exporte les signalements « Un souci ? » de l'élève
+> (`bug_reports` : phrase, page, réponse en cours, réponse de l'admin, lien d'un jour vers l'image ;
+> écart T58), sans l'identité de l'admin ni le journal d'erreurs. Une lecture en échec rend 500.
+> `format_version` inchangé (`1.4`).
+>
+> ➕ **2026-12-24.** `gaming.epures_du_jour` exporte les épures du jour gagnées des Épures d'Achras
+> (`epures_daily_wins` : date, moment). Une lecture en échec rend 500. `format_version` inchangé
+> (`1.4`).
 >
 > ➕ **2026-12-19.** `gaming.comptes_du_jour` exporte les Comptes du jour réussis des Comptes de
 > Mère Ubu (`comptes_daily_wins` : date, moment). Une lecture en échec rend 500.

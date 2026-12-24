@@ -9,6 +9,7 @@ import type { PageServerLoad } from './$types';
 import type { BugReportWithAuthor } from '#lib/types/bug-reports.ts';
 import { signBugReportScreenshots } from '#lib/server/bug-report-screenshots.ts';
 import { attachReportErrors } from '#lib/server/bug-report-errors.ts';
+import { attachReportWork } from '#lib/server/bug-report-work.ts';
 import { requireAdmin } from '#lib/server/middleware/auth.ts';
 import { error } from '@sveltejs/kit';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -79,6 +80,8 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 
 	// Erreurs de l'auteur avant le signalement : lues ici, réservées à l'admin.
 	await attachReportErrors(supabase, reports ?? []);
+	// Modèle d'une question de contrôle ou de jeu : retrouvé ici, jamais écrit dans le signalement.
+	await attachReportWork(reports ?? []);
 
 	const today = new Date();
 	today.setHours(0, 0, 0, 0);

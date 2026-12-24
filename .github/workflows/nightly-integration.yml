@@ -47,6 +47,7 @@ on:
       - 'src/env.ts'
       - '.github/workflows/nightly-integration.yml'
       - '.github/ci.env'
+      - 'scripts/annales/**'
       - 'scripts/with-db-lock.sh'
       - 'scripts/lib/lock.py'
       # portée d'une PR (suite complète ou tests d'une migration de données)
@@ -88,6 +89,7 @@ on:
       - 'src/lib/class-game/**'
       - 'src/lib/czar/**'
       - 'src/lib/games/comptes/**'
+      - 'src/lib/games/epures/**'
       - 'src/lib/games/polonais-masque/**'
       - 'src/lib/programmes/**'
       - 'src/lib/questions/**'
@@ -98,6 +100,8 @@ on:
       - 'src/lib/exercises/exam-papers.ts'
       - 'src/lib/exercises/categories.ts'
       - 'src/lib/exercises/level.ts'
+      - 'src/lib/exercises/great-classic.ts'
+      - 'src/lib/exercises/off-programme.ts'
       - 'src/lib/exercises/markdown-frontmatter.ts'
       - 'src/lib/exercises/slug-generator.ts'
       - 'src/lib/config/personalities.ts'
@@ -240,6 +244,8 @@ on:
       - 'src/routes/api/worksheets/assignments/*/preview/*server.ts'
       - 'src/routes/api/worksheets/assignments/*/groups/*server.ts'
       - 'src/routes/api/worksheets/assignments/*/correction/*server.ts'
+      # Sauvegarde des exercices par l'admin (sauvegarde-exercices-admin.test.ts)
+      - 'src/routes/api/admin/exercises/backup*/*server.ts'
       # Versions d'un exercice (versions-exercices-editeur.test.ts)
       - 'src/routes/api/exercises/*/*server.ts'
       - 'src/routes/api/exercises/*/versions/*server.ts'

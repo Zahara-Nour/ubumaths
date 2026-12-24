@@ -36,6 +36,7 @@ import { createExercise } from './exercises';
 import { syncResourceTags } from './resource-tags';
 import { createHash } from 'crypto';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { offProgrammeWriteRefusal } from '#lib/server/exercise-off-programme.ts';
 
 const logger = createServerLogger('server/exercise-import-export');
 
@@ -92,6 +93,7 @@ export function exerciseToExportV2(exercise: Exercise): ExerciseExportV2 {
 		solution_md: content.solution_md,
 		grades: exercise.grades,
 		extra_grades: exercise.extra_grades,
+		off_programme: exercise.off_programme,
 		topic: exercise.topic,
 		variations: variations,
 		shared: shared,
@@ -296,6 +298,12 @@ async function generateUniqueCopyTitle(
 	return candidateTitle;
 }
 
+/** Message d'une écriture refusée ; en français pour les refus liés au hors programme. */
+function writeErrorMessage(err: unknown): string {
+	const { code, message } = err as { code?: string; message?: string };
+	return offProgrammeWriteRefusal({ code, message }) ?? message ?? 'Failed to save exercise';
+}
+
 /**
  * Import a single exercise from JSON data
  *
@@ -383,10 +391,7 @@ export async function importExerciseFromJSON(
 				logger.error('Failed to replace the imported exercise:', e);
 				return {
 					success: false,
-					error:
-						e instanceof Error
-							? e.message
-							: String((e as { message?: unknown }).message ?? 'Failed to replace exercise')
+					error: writeErrorMessage(e)
 				};
 			}
 
@@ -425,7 +430,7 @@ export async function importExerciseFromJSON(
 			);
 
 			if (result.error) {
-				return { success: false, error: result.error.message };
+				return { success: false, error: writeErrorMessage(result.error) };
 			}
 
 			return { success: true, exerciseId: result.data!.id };
@@ -437,7 +442,7 @@ export async function importExerciseFromJSON(
 	const result = await createExercise(supabase, withoutLegacyStatement(cleanData), userId);
 
 	if (result.error) {
-		return { success: false, error: result.error.message };
+		return { success: false, error: writeErrorMessage(result.error) };
 	}
 
 	return { success: true, exerciseId: result.data!.id };

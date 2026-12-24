@@ -51,7 +51,9 @@ const NEUTRAL_RESPONSES: Record<string, TableResponse> = {
 	},
 	// Distribution sans groupe (ADR 0054) : toute la classe au réglage de la distribution
 	worksheet_assignment_groups: { data: [], error: null },
-	worksheet_assignment_group_members: { data: [], error: null }
+	worksheet_assignment_group_members: { data: [], error: null },
+	// Tags des exercices (mention « Grand classique ») : aucun
+	resource_tags: { data: [], error: null }
 };
 
 /** Fonctions appelées par toutes les routes de la copie : réponse neutre (ADR 0050, Q9) */
@@ -87,7 +89,7 @@ export function tableMock(
 			responses[table] ??
 			NEUTRAL_RESPONSES[table] ?? { data: null, error: { message: `table inattendue : ${table}` } };
 		const query: Record<string, unknown> = {};
-		for (const method of ['in', 'order', 'limit', 'neq', 'is', 'delete', 'range']) {
+		for (const method of ['in', 'or', 'order', 'limit', 'neq', 'is', 'delete', 'range']) {
 			query[method] = () => query;
 		}
 		query.eq = (column: string, value: unknown) => {

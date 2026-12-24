@@ -1,0 +1,31 @@
+{
+	"title": "La fonction x − ln(x − 1) et la suite qu'elle engendre",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"logarithme",
+		"derivation",
+		"limites-fonctions",
+		"suites",
+		"recurrence",
+		"limites-suites"
+	],
+	"points": [
+		"1SPE-231",
+		"TSPE-581",
+		"TSPE-413",
+		"TSPE-416",
+		"1SPE-285",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432",
+		"TSPE-446"
+	],
+	"tags": ["tableur"],
+	"official": "21-MATJ2JA1",
+	"notes": [
+		"Exercice B, au choix du candidat.",
+		"Partie II, question 1 : la limite en 1 se comprend à droite, f n'étant définie que sur ]1 ; +∞[ ; énoncé gardé.",
+		"Points TCOMP non ajoutés : la démonstration par récurrence n'est pas au programme de Terminale complémentaires."
+	]
+}

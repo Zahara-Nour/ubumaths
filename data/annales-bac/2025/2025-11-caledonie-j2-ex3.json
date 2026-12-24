@@ -1,0 +1,10 @@
+{
+	"title": "Une suite entre logarithme et exponentielle",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites", "logarithme"],
+	"points": ["TSPE-413", "TSPE-416", "TSPE-444", "TSPE-386", "TSPE-385", "TSPE-445", "TSPE-432"],
+	"tags": [],
+	"official": "25-MATJ2NC1",
+	"notes": []
+}

@@ -975,7 +975,7 @@ async function openTriage(
 		return error instanceof Error ? error.message : String(error);
 	}
 	const worktree = join(dirname(depot), `ubumaths-wt-${decision.subject}`);
-	// `.zshrc` n'est pas lu sous launchd : claude (~/.local/bin) et pnpm (PATH de la tâche)
+	// PATH minimal sous launchd : claude (~/.local/bin) et pnpm (PATH de la tâche)
 	const paths = [join(homedir(), '.local/bin'), ...(process.env.PATH ?? '').split(':')].filter(
 		(dir) => dir !== ''
 	);

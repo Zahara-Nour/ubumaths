@@ -165,6 +165,18 @@ describe('courbe — asymptotes et étiquettes', () => {
 		}
 	});
 
+	it('le nom d’une courbe qui tend vers 0 s’écarte de l’axe des abscisses', () => {
+		const s = scene('x: -3 ; 5\ny: -8 ; 7\nf(x) = (-x^2-x+2)*exp(-x)  nom=C_f');
+		const l = s.curveLabels[0];
+		expect(Math.abs(l.y) / 15).toBeGreaterThan(0.08);
+		expect(Math.abs(l.x) / 8).toBeGreaterThan(0.08);
+	});
+
+	it('le nom reste placé quand toute la courbe longe l’axe', () => {
+		const s = scene('x: -3 ; 5\ny: -8 ; 7\nf(x) = 0.1  nom=C_f');
+		expect(s.curveLabels).toHaveLength(1);
+	});
+
 	it('libellé accessible par défaut', () => {
 		const s = scene('x: -4 ; 6\ny: -8 ; 12\nf(x) = x\ng(x) = 2');
 		expect(s.ariaLabel).toBe('Courbes de f et g, x de −4 à 6');

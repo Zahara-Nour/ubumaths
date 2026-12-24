@@ -8,12 +8,12 @@
  *
  * Écrit dans `<fichier>` soit `TOUT` (suite entière sur les shards), soit un fichier de test par
  * ligne (aucune ligne : aucun test lié), puis toujours une dernière ligne `FIN` : sans elle,
- * scripts/ci-lancer-tests-cibles.sh tient la liste pour incomplète et lance la suite entière.
+ * scripts/ci-lancer-tests-cibles.sh tient la liste pour incomplète et finit en rouge.
  * La sortie passe par un fichier parce que vite et vitest écrivent leurs avertissements sur la
  * sortie standard.
  *
- * Tout échec (diff illisible, vitest qui ne démarre pas) : code de sortie 1, et quality.yml
- * lance la suite entière. Jamais « aucun test » par accident.
+ * Tout échec (diff illisible, vitest qui ne démarre pas) : code de sortie 1, et le job de tests
+ * finit en rouge sans rien lancer (à relancer). Jamais « aucun test » par accident.
  * Logique et raisons : scripts/lib/tests-cibles.ts.
  */
 

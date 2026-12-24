@@ -706,6 +706,7 @@ describe('loadMathouCollection', () => {
 							is_acquired: false,
 							total_successes: 0,
 							distinct_template_successes: 0,
+							success_days: 2,
 							last_success_at: '2026-10-01T00:00:00Z',
 							...state
 						}
@@ -730,6 +731,16 @@ describe('loadMathouCollection', () => {
 		});
 		const collection = await loadMathouCollection(supabase, STUDENT, '1_SPE');
 		expect(collection.races[0].mathoux[0]).toMatchObject({ growth: 'chaton', asleep: true });
+	});
+
+	it('réussi un seul jour, non acquis : pas de sieste (ADR 0060)', async () => {
+		const { supabase } = lostCase('diversite', {
+			distinct_template_successes: 2,
+			total_successes: 2,
+			success_days: 1
+		});
+		const collection = await loadMathouCollection(supabase, STUDENT, '1_SPE');
+		expect(collection.races[0].mathoux[0]).toMatchObject({ growth: 'chaton', asleep: false });
 	});
 
 	it('point perdu, régime répétition (5 réussites, non acquis) → sieste ; 4 → pas de sieste', async () => {

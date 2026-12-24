@@ -1,0 +1,21 @@
+{
+	"title": "Choisir entre deux mondes d'un jeu vidéo en ligne",
+	"category": "application",
+	"format": "mcq",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale"],
+	"points": [
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-619",
+		"TCOMP-302",
+		"TCOMP-367",
+		"TCOMP-297"
+	],
+	"tags": [],
+	"official": "23-MATJ2ME1",
+	"notes": [
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}

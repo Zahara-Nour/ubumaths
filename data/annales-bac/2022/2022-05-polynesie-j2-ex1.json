@@ -1,0 +1,10 @@
+{
+	"title": "Six questions : tangente à x exp(x), primitive de h(2x)",
+	"category": "synthese",
+	"format": "mcq",
+	"themes": ["derivation", "limites-fonctions", "primitives", "equations-inequations"],
+	"points": ["TSPE-414", "TSPE-580", "1SPE-253", "TSPE-468", "1SPE-272", "TSPE-596"],
+	"tags": [],
+	"official": null,
+	"notes": ["Aucun PDF officiel : comparé à la version typ et à l'image."]
+}

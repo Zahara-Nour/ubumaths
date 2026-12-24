@@ -1,0 +1,224 @@
+{
+	"id": "429e0dc2-c7e3-425a-9551-68ea30fdb2d3",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > pyramide et cône",
+		"point": "4-076"
+	},
+	"title": "Retrouver une longueur d'un cône",
+	"description": "La formule à l'envers : la hauteur, connaissant le volume exact et le rayon ; le rayon, connaissant le volume exact et la hauteur",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un cône de révolution a un volume de ${{k}}\\pi~\\unit{cm^3}$ ; le rayon de sa base est ${{r}}~\\unit{cm}$.\n\nSa hauteur mesure $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..5"
+				},
+				{
+					"name": "h",
+					"expression": "eval:3*m"
+				},
+				{
+					"name": "k",
+					"expression": "eval:r*r*m"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k/(r*r);d}}",
+							"message": "Tu as oublié la division par $3$ de la formule : multiplie d'abord le volume par $3$.",
+							"label": "Tiers oublié"
+						},
+						{
+							"answer": "{{eval:3*k/r;d}}",
+							"message": "Tu as divisé par le rayon : il faut diviser par son **carré**.",
+							"label": "Carré oublié"
+						},
+						{
+							"answer": "{{eval:3*k;d}}",
+							"message": "Il reste à diviser par le carré du rayon.",
+							"label": "Triple du volume"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Volume d'un cône** : $\\dfrac{\\pi \\times r^2 \\times h}{3}$, où $r$ est le rayon de la base et $h$ la hauteur. Donc $\\pi \\times {{r}}^2 \\times h = 3 \\times {{k}}\\pi = {{eval:3*k}}\\pi$.",
+					"On divise par $\\pi \\times {{r}}^2 = {{eval:r*r}}\\pi$ : $h = {{eval:3*k}} \\div {{eval:r*r}} = \\textcolor{{{color:primary}}}{{{h}}}~\\unit{cm}$."
+				]
+			},
+			"hint": "Écris la formule avec les nombres connus : que vaut $\\pi \\times r^2 \\times h$ ?"
+		},
+		{
+			"statement": "Un cône de révolution a un volume de ${{k}}\\pi~\\unit{cm^3}$ et une hauteur de ${{h}}~\\unit{cm}$.\n\nLe rayon de sa base mesure $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "4..10"
+				},
+				{
+					"name": "m",
+					"expression": "1..5"
+				},
+				{
+					"name": "h",
+					"expression": "eval:3*m"
+				},
+				{
+					"name": "k",
+					"expression": "eval:r*r*m"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r*r;d}}",
+							"message": "C'est le **carré** du rayon : il reste à prendre sa racine carrée.",
+							"label": "Racine oubliée"
+						},
+						{
+							"answer": "{{eval:r*r/2;d}}",
+							"message": "Tu as divisé le carré du rayon par $2$ : il faut prendre sa racine carrée.",
+							"label": "Moitié du carré"
+						},
+						{
+							"answer": "{{eval:k/h}}",
+							"message": "Tu as divisé le volume par la hauteur : multiplie d'abord le volume par $3$, puis prends la racine carrée à la fin.",
+							"label": "Tiers et racine oubliés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Volume d'un cône** : $\\dfrac{\\pi \\times r^2 \\times h}{3}$, où $r$ est le rayon de la base et $h$ la hauteur. Donc $\\pi \\times r^2 \\times {{h}} = 3 \\times {{k}}\\pi = {{eval:3*k}}\\pi$.",
+					"On divise par ${{h}}$ et par $\\pi$ : $r^2 = {{eval:3*k}} \\div {{h}} = {{eval:r*r}}$.",
+					"$r$ est positif : $r = \\sqrt{{{eval:r*r}}} = \\textcolor{{{color:primary}}}{{{r}}}~\\unit{cm}$."
+				]
+			},
+			"hint": "Trouve d'abord $r^2$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"m": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Tiers oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"m": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la division par $3$ de la formule : multiplie d'abord le volume par $3$."
+			}
+		},
+		{
+			"description": "Erreur : Carré oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"m": "1"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le rayon : il faut diviser par son **carré**."
+			}
+		},
+		{
+			"description": "Erreur : Triple du volume (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"m": "1"
+			},
+			"answers": ["108"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le carré du rayon."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "7",
+				"m": "3"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Racine oubliée (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"r": "7",
+				"m": "3"
+			},
+			"answers": ["49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le **carré** du rayon : il reste à prendre sa racine carrée."
+			}
+		},
+		{
+			"description": "Erreur : Moitié du carré (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"r": "7",
+				"m": "3"
+			},
+			"answers": ["24{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le carré du rayon par $2$ : il faut prendre sa racine carrée."
+			}
+		},
+		{
+			"description": "Erreur : Tiers et racine oubliés (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"r": "7",
+				"m": "3"
+			},
+			"answers": ["\\frac{49}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le volume par la hauteur : multiplie d'abord le volume par $3$, puis prends la racine carrée à la fin."
+			}
+		}
+	]
+}

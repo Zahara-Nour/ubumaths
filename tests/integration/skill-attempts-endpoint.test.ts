@@ -67,7 +67,9 @@ import {
 	cleanupCompetenceTestData,
 	tagTemplateWithSkill,
 	callSkillAttemptsEndpoint,
-	getTaggedKnowledgeTemplate
+	getTaggedKnowledgeTemplate,
+	insertKnowledgeAttempt,
+	daysAgo
 } from '../helpers/competence-referentiel.helpers';
 
 // ---------------------------------------------------------------------------
@@ -546,6 +548,15 @@ describe('End-to-end : answer → attempt → trigger → cache', () => {
 
 		const studentUser = { id: student.id } as User;
 
+		// Un acquis demande des réussites sur deux jours (ADR 0060) : la première date d'hier
+		await insertKnowledgeAttempt(service, {
+			studentId: student.id,
+			skillId: skill.id,
+			templateId: tpl1,
+			success: true,
+			createdAt: daysAgo(1)
+		});
+
 		// Act: call endpoint twice with different template_ids
 		const r1 = await POST({
 			request: buildRequest({ template_id: tpl1, success: true }),
@@ -575,6 +586,15 @@ describe('End-to-end : answer → attempt → trigger → cache', () => {
 
 		const studentUser = { id: student.id } as User;
 
+		// Un acquis demande des réussites sur deux jours (ADR 0060) : la première date d'hier
+		await insertKnowledgeAttempt(service, {
+			studentId: student.id,
+			skillId: skill.id,
+			templateId: tpl1,
+			success: true,
+			createdAt: daysAgo(1)
+		});
+
 		await POST({
 			request: buildRequest({ template_id: tpl1, success: true }),
 			locals: buildLocals(service, studentUser)
@@ -603,6 +623,8 @@ describe('End-to-end : answer → attempt → trigger → cache', () => {
 		const tpl2 = await createFakeTemplate(service, student.id);
 		await tagTemplateWithSkill(service, tpl1, skill.id);
 		await tagTemplateWithSkill(service, tpl2, skill.id);
+		const tpl3 = await createFakeTemplate(service, student.id);
+		await tagTemplateWithSkill(service, tpl3, skill.id);
 
 		const studentUser = { id: student.id } as User;
 
@@ -616,7 +638,7 @@ describe('End-to-end : answer → attempt → trigger → cache', () => {
 			locals: buildLocals(service, studentUser)
 		} as never);
 		await POST({
-			request: buildRequest({ template_id: tpl2, success: false }),
+			request: buildRequest({ template_id: tpl3, success: false }),
 			locals: buildLocals(service, studentUser)
 		} as never);
 

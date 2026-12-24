@@ -1,0 +1,23 @@
+{
+	"title": "La suite récurrente de la fonction (6x + 2)/(x + 5)",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites"],
+	"points": [
+		"1SPE-377",
+		"1SPE-283",
+		"1SPE-285",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-402",
+		"TSPE-577",
+		"TSPE-392"
+	],
+	"tags": ["python"],
+	"official": "23-MATJ2LR1",
+	"notes": [
+		"Comparé à la version officielle en caractères agrandis (la seule trouvée).",
+		"Question 4 : « pour tout entier naturel par » (sujet) complété en « pour tout entier naturel n par ».",
+		"Question 5 : « page suivante » (« ci-contre » dans la source) devient « ci-dessous »."
+	]
+}

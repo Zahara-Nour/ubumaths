@@ -9,6 +9,9 @@
 	- Avec la réponse de l'élève : son programme, un programme juste, puis le tableau (ce que
 	  son programme affiche, ce qu'il fallait afficher) ; les lignes fausses sont marquées.
 	- Sans réponse : le programme de référence et ce qu'il affiche.
+	- Programme qui tire au hasard (« nombre aléatoire ») : à la place, un tableau des résultats
+	  possibles et de leurs chances, tous les cas examinés (`bilan.ts`) ; un seul tableau si le
+	  nombre choisi ne sert pas, sinon un par nombre d'essai (les faux d'abord, 3 au plus).
 	- Référence inconnue (énoncé masqué d'une évaluation notée, `attendu: ?`) : jamais d'attendu
 	  inventé, la colonne de l'élève seule.
 
@@ -23,10 +26,21 @@
 	} from '#lib/shared/blockly/calcul/notation.ts';
 	import {
 		jugerProgrammeCalcul,
+		bilanMuet,
+		lireBilansCalcul,
 		lireProgrammeCalcul,
 		memesAffichages,
 		RIEN_AFFICHE
 	} from '#lib/shared/blockly/calcul/jugement.ts';
+	import {
+		comparerBilans,
+		ecrireChances,
+		memesChances,
+		tireAuHasard,
+		utiliseNombreChoisi,
+		type Bilan,
+		type Chances
+	} from '#lib/shared/blockly/calcul/bilan.ts';
 	import { readExpectedCalculAnswer } from '#lib/ubumark/utils/calcul-answer.ts';
 	import { CALCUL_UNAVAILABLE, type CalculNode } from '#lib/ubumark/types/calcul.ts';
 
@@ -54,6 +68,21 @@
 		juste: boolean;
 	}
 
+	/** Un tableau « résultat → chances », pour un nombre d'essai (null : il ne sert pas) */
+	interface TableauDeChances {
+		nombre: number | null;
+		lignes: { affichage: string; eleve: string | null; reference: string | null; juste: boolean }[];
+		/** Résultats non montrés */
+		enPlus: number;
+	}
+
+	// =============================================================================
+	// Constantes
+	// =============================================================================
+
+	const LIGNES_MAX = 20;
+	const TABLEAUX_MAX = 3;
+
 	// =============================================================================
 	// Props
 	// =============================================================================
@@ -71,6 +100,11 @@
 	/** Blocs admis : ceux du niveau de la question (5e sans `niveau:`) */
 	let niveau = $derived(lu?.niveau ?? spec?.niveau ?? '5e');
 
+	/** Un des deux programmes tire au hasard : on montre des chances, pas un affichage par nombre */
+	let hasard = $derived(
+		(answer !== null && tireAuHasard(answer)) || (reference !== null && tireAuHasard(reference))
+	);
+
 	/**
 	 * Pourquoi le programme de l'élève est faux sans que le tableau le montre : il s'arrête
 	 * (premier essai en erreur), n'affiche rien, ou affiche toujours la même chose (référence connue)
@@ -81,12 +115,36 @@
 			const message = jugerProgrammeCalcul(answer, reference, essais, niveau).message;
 			if (message !== undefined) return message;
 		}
+		if (hasard) {
+			const bilans = lireBilansCalcul(answer, essais, niveau);
+			if (!bilans.ok) return bilans.message;
+			return bilans.bilans.every(bilanMuet) ? RIEN_AFFICHE : null;
+		}
 		const sorties = lireProgrammeCalcul(answer, essais, niveau);
 		if (!sorties.ok) return sorties.message;
 		return sorties.sorties.every((s) => s.length === 0) ? RIEN_AFFICHE : null;
 	});
 
+	let tableaux = $derived.by((): TableauDeChances[] => {
+		if (!hasard) return [];
+		const eleve = answer === null ? null : bilans(answer);
+		const attendu = reference === null ? null : bilans(reference);
+		const programmes = [answer, reference].filter((p) => p !== null);
+		const choisi = programmes.some(utiliseNombreChoisi);
+		const tous = (choisi ? essais : essais.slice(0, 1)).flatMap((nombre, i) => {
+			const tableau = tableauDeChances(
+				choisi ? nombre : null,
+				eleve?.[i] ?? null,
+				attendu?.[i] ?? null
+			);
+			return tableau ? [tableau] : [];
+		});
+		const faux = tous.filter((t) => t.lignes.some((l) => !l.juste));
+		return (answer !== null && faux.length > 0 ? faux : tous).slice(0, TABLEAUX_MAX);
+	});
+
 	let lignes = $derived.by((): Ligne[] => {
+		if (hasard) return [];
 		const eleve = answer === null ? null : cellules(answer);
 		const attendu = reference === null ? null : cellules(reference);
 		return essais.map((nombre, i) => {
@@ -113,6 +171,39 @@
 			const resultat = executerCalcul(etat.etat, nombre, niveau);
 			return resultat.ok ? resultat.affichages : null;
 		});
+	}
+
+	/** Bilans du programme sur les essais ; null s'il s'arrête sur une erreur ou a trop de cas */
+	function bilans(texte: string): Bilan[] | null {
+		const lus = lireBilansCalcul(texte, essais, niveau);
+		return lus.ok ? lus.bilans : null;
+	}
+
+	function tableauDeChances(
+		nombre: number | null,
+		eleve: Bilan | null,
+		attendu: Bilan | null
+	): TableauDeChances | null {
+		const seul = eleve ?? attendu;
+		if (seul === null) return null;
+		const chances = (bilan: Bilan | null, c: Chances) =>
+			bilan ? ecrireChances(c, bilan.equiprobables ? bilan.cas : 1) : null;
+		const toutes = comparerBilans(eleve ?? seul, attendu ?? seul).map((ligne) => ({
+			affichage: ecrire(ligne.affichages),
+			eleve: chances(eleve, ligne.a),
+			reference: chances(attendu, ligne.b),
+			juste: memesChances(ligne.a, ligne.b)
+		}));
+		// Coupé : les lignes fausses d'abord comptent ; elles restent dans l'ordre des résultats
+		const montrees =
+			toutes.length > LIGNES_MAX && toutes.slice(0, LIGNES_MAX).every((l) => l.juste)
+				? [...toutes.filter((l) => !l.juste), ...toutes.filter((l) => l.juste)]
+				: toutes;
+		return {
+			nombre,
+			lignes: montrees.slice(0, LIGNES_MAX),
+			enPlus: Math.max(0, toutes.length - LIGNES_MAX)
+		};
 	}
 
 	function ecrire(cellule: Cellule): string {
@@ -142,7 +233,51 @@
 				<code class="calcul-code">{reecrireCalcul(reference)}</code>
 			</p>
 		{/if}
-		{#if essais.length > 0 && (answer !== null || reference !== null)}
+		{#each tableaux as tableau (tableau.nombre)}
+			{#if tableau.nombre !== null}
+				<p class="text-muted-foreground">Avec le nombre {ecrireNombreCalcul(tableau.nombre)} :</p>
+			{/if}
+			<table class="calcul-tableau w-auto border-collapse">
+				<caption class="sr-only">Ce que les programmes peuvent afficher, et leurs chances</caption>
+				<thead>
+					<tr>
+						<th scope="col">Résultat affiché</th>
+						{#if tableau.lignes[0]?.eleve !== null}
+							<th scope="col">Avec ton programme</th>
+						{/if}
+						{#if tableau.lignes[0]?.reference !== null}
+							<th scope="col">{answer !== null ? 'Il fallait' : 'Chances'}</th>
+						{/if}
+					</tr>
+				</thead>
+				<tbody>
+					{#each tableau.lignes as ligne, i (i)}
+						<tr
+							data-juste={ligne.eleve !== null && ligne.reference !== null
+								? ligne.juste
+								: undefined}
+						>
+							<th scope="row">{ligne.affichage}</th>
+							{#if ligne.eleve !== null}
+								<td class={['whitespace-nowrap', !ligne.juste && 'calcul-cellule-fausse']}>
+									{ligne.eleve}
+								</td>
+							{/if}
+							{#if ligne.reference !== null}
+								<td class="whitespace-nowrap">{ligne.reference}</td>
+							{/if}
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+			{#if tableau.enPlus > 0}
+				<p class="text-muted-foreground">
+					… et {tableau.enPlus}
+					{tableau.enPlus > 1 ? 'autres résultats' : 'autre résultat'}.
+				</p>
+			{/if}
+		{/each}
+		{#if !hasard && essais.length > 0 && (answer !== null || reference !== null)}
 			<table class="calcul-tableau w-auto border-collapse">
 				<caption class="sr-only">Ce que les programmes affichent pour chaque nombre</caption>
 				<thead>

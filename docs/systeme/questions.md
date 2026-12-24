@@ -205,9 +205,9 @@ se juge : « Pas réussi » ou « Réussi ». Le même jeu de boutons sert pour 
   trouver une expression, l'auteur assouplit, question par question.
 - **Carte de cours** (2026-09-28, ADR 0009) : reprise des questions « Flash » de l'ancienne
   application ; jamais notée, donc retirée du Contrôle blanc, de la Course et des contrôles.
-- **Auto-évaluation : le meilleur résultat du jour** (2026-09-30, ADR 0016) : l'élève peut
-  refaire une carte, mais un seul résultat par jour compte pour ses révisions, pour qu'il ne les
-  repousse pas en se déclarant juste en boucle, sans le pénaliser s'il réussit le soir.
+- **Auto-évaluation : chaque réponse compte** (2026-12-23, ADR 0060) : refaire une carte le même jour
+  ne la repousse pas plus loin, et une carte ratée puis réussie revient vite. Avant (ADR 0016), seul le
+  meilleur résultat du jour comptait.
 - **Correction courte, détail à la demande** (2026-10-02, ADR 0017) : demandé par David ; le
   détail est marqué dans le texte de la correction par l'auteur.
 - **Le QCM est une case** (2026-10-26, ADR 0033) : pour répondre oui ou non à côté d'une figure,
@@ -272,7 +272,7 @@ _Vérifié le 2026-12-08._
 - `src/lib/questions/types.ts` — **Le contrat** : `QuestionTemplate`, `QuestionVariation`, `SharedVariationDefaults`, `TemplateBlank`, `BlankDefaults`, `InstanceBlank`, `QuestionInstance`, `ValidationStatus`, `ConstraintId`, `RequiredForm`, `ValidationRule`, `GeneratedSteps`, `TestSpec`. Aussi `getQuestionType`, `isCourseCard`, `isCourseQuestion`, `mapDbTemplateToForm`.
 - `src/lib/questions/template-schema.ts` — Schéma Zod **strict** `questionTemplateSchema` (éditeur JSON, `checkTemplate`).
 - `src/lib/questions/index.ts` — API publique (`generateInstance`, `resolveVariables`, `shuffleChoices`, `validateTemplate`, ré-export de `#lib/math/index.ts`).
-- `generator/` — Génération : `instance-generator.ts` (`generateInstance`), `variable-resolver.ts`, `condition-evaluator.ts`, `variable-conditionals.ts`, `content-resolver.ts`, `assign-blank-indices.ts`, `choice-shuffler.ts`, `correction-resolver.ts`, `correction-generator.ts` (`generateCorrection`, mode B), `test-instance-builder.ts` (variables fixées, pour les specs).
+- `generator/` — Génération : `instance-generator.ts` (`generateInstance`), `variable-resolver.ts`, `condition-evaluator.ts`, `variable-conditionals.ts`, `content-resolver.ts`, `assign-blank-indices.ts`, `choice-shuffler.ts`, `correction-resolver.ts`, `correction-generator.ts` (`generateCorrection`, mode B ; au lycée, équations, inéquations et ensemble de définition calculent d'abord les valeurs remarquables, avec leur étape : `cos(π/3)x = 1` → `½x = 1`), `test-instance-builder.ts` (variables fixées, pour les specs).
 - `validators/` — Structure d'un modèle : `template-validator.ts` (`validateTemplate`), `choice-answer-count.ts` (`choiceAnswerCountErrors`), `negative-substitution.ts` (`findUnparenthesizedNegatives`, avertissement).
 - `intervals/`, `equations/`, `vectors/`, `matrices/`, `calculus/`, `resolution/`, `parametric/` — Une chaîne de jugement par **nature de case** (`AnswerKind`) : `interval-answer.ts`, `equation-answer.ts`, `vector-answer.ts`, `matrix-answer.ts`, `primitive-answer.ts` + `differential-equation-answer.ts`, `resolution-answer.ts` (équation résolue ligne par ligne ; `resolution-lines.ts` : lignes ↔ valeur de la case), `parametric/parametric-line-answer.ts` (droite paramétrique de l'espace ; `parametric-lines.ts` : lignes ↔ valeur de la case). Les `keyboard-*.ts` sont les claviers MathLive de ces cases.
 - `units/` — Correction des cases à unité : `parser.ts`, `validator.ts` (`validateQuantityAnswer`), `quantity-comparison.ts` (`compareQuantities`), messages (`feedback.ts`), `student-input.ts`, calcul écrit par l'élève (`student-calculation.ts`), durées composées (`composite-duration.ts`, h-min-s puis jours, semaines, mois, années le 2026-11-30, mots en majuscule et « et » entre deux termes (outil 109), raccourcis de MathLive pris dans un nom de durée coupés dans le champ d'une case à unité (`withoutDurationWordShortcuts`, posé par `FillBlanksInput.svelte`, 2026-12-01) ; attendu composé de `{{eval}}` lu en une durée : `singleExpectedDuration`, 2026-11-03), touches du clavier par grandeur (`keyboard-units.ts`, octets compris depuis le 2026-10-13) — contrat : [grandeurs.md](grandeurs.md).
@@ -385,6 +385,9 @@ _Vérifié le 2026-12-08._
   position, jamais par `step.id`, que chaque producteur numérote à sa façon — E10), `CourseCardView.svelte`,
   `SelfAssessButtons.svelte` (« Pas réussi / Réussi », auto-évaluation commune aux cartes de cours,
   Flash-cards et révisions ; raccourcis 1 / 2 sur option), `TestSpecEditor.svelte`.
+  Les trois cartes disent à « Un souci ? » la question, la réponse et la correction affichées
+  ([surveillance-des-erreurs.md](surveillance-des-erreurs.md)) ; `CorrectionCard` ne joint la réponse
+  que si `own`, posé seulement quand elle est celle de l'utilisateur connecté.
 - Éditeur : `src/lib/components/QuestionTemplateForm.svelte`, `SharedFieldsEditor.svelte`,
   `exercises/VariationEditor.svelte`. Au-dessus de l'énoncé, un lien vers le catalogue des blocs
   (`/aide-ecriture/blocs`, nouvel onglet pour garder le modèle ouvert), affiché au prof seulement :
@@ -1494,10 +1497,19 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    cachés ne sont pas un départ (`startingPoints`), une droite posée comme à l'équerre n'est pas
    construite (`noSquare`) ; pour une perpendiculaire ou une parallèle, un compas piqué en un point
    construit et ouvert au hasard construit ses croisements avec les traits droits construits
-   (`freeOpening`, David, 2026-12-22), sauf sur la droite cherchée. La solution de l'auteur (`tracer:`) est calculée par `resolveEpure`
+   (`freeOpening`, David, 2026-12-22), sauf sur la droite cherchée ; pour une droite ou un point à construire,
+   un point pris au hasard sur un cercle de la figure ou construit est un départ (`freeOnCircles`, David,
+   2026-12-24), sauf s'il est sur la réponse ou s'il vient du croisement d'un trait à l'œil (`carriesEyeballed`). La solution de l'auteur (`tracer:`) est calculée par `resolveEpure`
    (`positions-setup.ts`, `FigureShapes.epure`) ; `assertConstructionChecks` la fait juger à chaque
-   tirage, croisements dans la fenêtre compris (`assertEpure`), et la correction la dessine, écran et PDF
-   (`CorrectionStep.epure`). Écartée des jeux de classe (`construction.epure` de la case).
+   tirage, points et croisements dans la fenêtre compris (`assertEpure`), et la correction la dessine, écran et PDF
+   (`CorrectionStep.epure`). Les points que le texte de la correction cite (`nommer: P, R`, V366) sont marqués et
+   nommés au corrigé seulement (`correctionPoints`, `PointSolution.step`), le sommet d'un triangle du côté où l'élève
+   a tracé ; un nom qui tombe sur un point visible est refusé (`assertNamedPoints`). Cette solution prouve que la construction se fait : `droite` et `point` y
+   admettent toute expression, imbriquée comprise (`droite t = perpendiculaire(A, droite(O, A))`, `proven`
+   de `assertLines` et `assertPoints`) ; sans `gestes:`, la liste des constructions sur papier uni reste
+   fermée. L'objet attendu est celui que VAUT le nom interne (`expectedElement`, `FigureScene.elementIdOf`),
+   jamais le premier objet étiqueté : les appels intérieurs portent la même étiquette. Écartée des jeux
+   de classe (`construction.epure` de la case).
    Vérification `point A' = <expression>`
    (outil point, réponse `point(x;y)`, `construction/point.ts`, lot 2a du chantier) : l'élève place des
    points, non nommés, jugés comme un ensemble (chaque point attendu touché, aucun de trop ; traits de
@@ -2550,10 +2562,17 @@ tolérance de la bonne réponse (`isFuzzyTextMatch`, `text-answer.ts` : casse, a
 frappe dès 5 lettres : « sphre » déclenche « sphère », « cine » ne déclenche pas « cône ») ; une erreur
 prévue que la correction jugerait juste (l'attendu ou une autre réponse juste, à une faute près) fait
 échouer le tirage (« serait jugée juste »), une erreur prévue vide après tirage est retirée. Jamais posée en QCM. Autre case qu'une écriture
-mathématique ordinaire ou une case texte tapée (choix, geste, figure, case d'un bloc, case signe /
+mathématique ordinaire, une case texte tapée ou une case choix (geste, figure, case d'un bloc, case signe /
 marque / flèche d'un tableau, `rulesSuffice`, `orderIndependent`, réponse jugée sur autre chose que
 l'attendu : primitive, solution d'équation différentielle, résolution ligne par ligne, droite
-paramétrique) : génération refusée, message situé. Case `valeur`
+paramétrique) : génération refusée, message situé. **Case choix écrite par l'auteur** (outil 124,
+2026-12-23 ; `choice-errors.ts`) : un message par mauvaise option, `answer` = son indice d'origine
+(0 = la première écrite, calculable : `{{k}}`). L'élève lit le message de l'option cochée ; avec
+`plusieurs: oui`, celui de **chaque** mauvaise option cochée (`expectedErrorsOf`), jamais rien pour une
+bonne option oubliée. Bonne réponse ou numéro calculés qui tombent sur la même option : message retiré
+de ce tirage. Refusés : option inexistante, deux messages en dur pour une option, message sur une
+bonne réponse quand tout est écrit en dur. Une case choix sans message ne donne pas d'avertissement.
+Garde : `generation-case-choix-erreurs.test.ts`. Case `valeur`
 d'un tableau à compléter (valeur, limite ; chantier `variation-limite-infinie`) : erreurs prévues
 résolues comme pour une case de calcul, un infini écrit en LaTeX par `infinityToken`. Le rejeu de
 `checkTemplate` répond chaque erreur prévue de chaque tirage et refuse le modèle si elle n'est pas
@@ -2568,9 +2587,11 @@ ligne « Types d'erreur » des erreurs d'une question ([evaluations.md](evaluati
 (« Ajouter une erreur prévue ») ; trois champs : « Si l'élève répond » (`answer`), « Lui écrire »
 (`message`), « Nom court » facultatif (`label`, retiré quand il est vide : Zod refuse la chaîne
 vide) ; la dernière erreur retirée remet `expectedErrors` à `undefined`. Ligne sans réponse ou
-sans message : signalée sur la ligne (Zod refuse l'enregistrement). Pas sur une case choix ni une
-figure de travail : une telle case qui garde des erreurs prévues (case devenue choix) le dit et offre
-« Retirer » (sinon la génération échoue) ; sous une case texte tapée (outil 103), l'éditeur
+sans message : signalée sur la ligne (Zod refuse l'enregistrement). Case choix (`ChoiceCaseEditor`) :
+un champ « Message si l'élève coche ce choix » sous chaque mauvaise option, puis son nom court ;
+supprimer un choix renumérote les messages, une option devenue bonne garde le sien et demande de
+l'effacer, une erreur prévue d'aucun choix (case devenue choix) est signalée et se retire. Figure de
+travail qui garde des erreurs prévues : elle le dit et offre « Retirer » (sinon la génération échoue) ; sous une case texte tapée (outil 103), l'éditeur
 s'affiche sans « Jamais en QCM » (`textCase`), avec un mot pour exemple (« sphère »).
 Garde : `AnswerEditor-erreurs-prevues.svelte.test.ts`.
 
@@ -2602,7 +2623,7 @@ serveur le lit sur la copie figée. Réussite en QCM = demi-réussite pour la r�
 en QCM (`generateSRSInstance(template, { asChoice: true })`, variation où `mayBeChoice` tirée de
 préférence) ; le suivi des points du programme la compte comme une réussite (Q1, 2026-11-22).
 Réglage proposé au prof (panier, éditeur de série) seulement pour une variation qui peut se poser en
-QCM : `mayBeChoice(variation)` lit le modèle seul (une case, erreurs prévues, pas de veto), puis
+QCM : `mayBeChoice(variation)` lit le modèle seul (une case qui n'est pas déjà un choix, erreurs prévues, pas de veto), puis
 `canBeChoice(instance)` tranche sur l'exemple tiré de la variation (mêmes conditions que le tirage).
 Gardes : `choice-from-errors.test.ts`, `choice-eligibility.test.ts`, `AnswerEditor-jamais-en-qcm.svelte.test.ts`,
 `VariationPicker.svelte.test.ts`.

@@ -1,0 +1,14 @@
+{
+	"title": "Trois cœurs alignés sur une grille de neuf cases",
+	"category": "application",
+	"format": "classic",
+	"themes": ["denombrement", "variables-aleatoires", "loi-binomiale"],
+	"points": ["TSPE-318", "TSPE-319", "1SPE-356", "1SPE-358", "TSPE-508", "TSPE-618", "TSPE-510"],
+	"tags": [],
+	"official": "21-MATJ2JA1",
+	"notes": [
+		"« Tickets coeurs! » écrit « Tickets cœurs ! ».",
+		"Question 2 : « est égale 2/21 » corrigé en « est égale à 2/21 ».",
+		"Figure : cœurs dessinés en rouge (en noir dans le sujet)."
+	]
+}

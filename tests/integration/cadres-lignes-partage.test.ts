@@ -90,8 +90,8 @@ const EXERCISE_KEYS = [
 	'worksheet_id'
 ];
 
-/** Clés du contenu de l'exercice (énoncé ET corrigé) : inchangées */
-const CONTENT_KEYS = ['generic_functions', 'id', 'shared', 'title', 'variables', 'variations'];
+/** Clés de l'exercice : son identité seulement, le serveur remplit l'énoncé lui-même (L237) */
+const CONTENT_KEYS = ['generic_functions', 'id', 'title'];
 
 // ============================================================================
 // TYPES
@@ -326,23 +326,19 @@ describe.each(OPEN)('par le lien du %s', (_, open, worksheetKeys) => {
 		}
 	});
 
-	it('le contenu de l’exercice tel qu’en base, sans la correction', async () => {
+	it('l’identité de l’exercice telle qu’en base, sans son contenu', async () => {
 		const [stored] = await sql(
-			`select e.id, e.title, e.variables, v.shared, v.variations, v.generic_functions
+			`select e.id, e.title, v.generic_functions
 			 from public.exercises e
 			 join public.exercise_versions v on v.exercise_id = e.id
 			 where e.id = $1 and v.number = 1`,
 			[exerciseId]
 		);
-		// La correction est retirée en base (20261222131834), et rien d'autre
-		const variations = stored.variations as Record<string, unknown>[];
-		expect(variations[0]).toHaveProperty('solution_md');
-		const visible = variations.map(({ solution_md: _solution, ...rest }) => rest);
 		const fiche = await open();
 
 		expect(fiche?.exercises.length).toBeGreaterThan(0);
 		for (const exercise of fiche?.exercises ?? []) {
-			expect(exercise.exercise).toEqual({ ...stored, variations: visible });
+			expect(exercise.exercise).toEqual(stored);
 		}
 	});
 });

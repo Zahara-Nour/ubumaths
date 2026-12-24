@@ -24,6 +24,10 @@
  * - Access via class membership or individual assignment
  */
 
+import {
+	fetchAssignmentsWithCorrections,
+	type ListedLine
+} from '#lib/server/worksheets/correction-visibility.ts';
 import { fetchStudentAssignmentViews } from '#lib/server/worksheets/student-assignment-view.ts';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
@@ -66,7 +70,10 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 				worksheet_id,
 				available_from,
 				closes_at,
+				status,
 				show_corrections,
+				correction_release_mode,
+				correction_release_at,
 				worksheets!inner (
 					id,
 					title,
@@ -163,28 +170,35 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 		);
 		const versionIds = [...new Set([...views.values()].map((v) => v.worksheet_version_id))];
 
-		const exerciseCountMap = new Map<string, number>();
+		const linesByVersion = new Map<string, ListedLine[]>();
 
 		if (versionIds.length > 0) {
-			const { data: exerciseCounts, error: exerciseCountsError } = await locals.supabase
+			const { data: versionLines, error: versionLinesError } = await locals.supabase
 				.from('worksheet_exercises')
-				.select('worksheet_version_id')
+				.select('id, worksheet_version_id, correction_visible')
 				.in('worksheet_version_id', versionIds);
 
 			// Enrichissement d'affichage : son absence ne ferme pas l'écran, mais elle
 			// laisse une trace.
-			if (exerciseCountsError) {
-				logger.error('Enrichissement illisible :', exerciseCountsError);
+			if (versionLinesError) {
+				logger.error('Enrichissement illisible :', versionLinesError);
 			}
 
-			if (exerciseCounts) {
-				// Count exercises per worksheet
-				for (const ec of exerciseCounts) {
-					const current = exerciseCountMap.get(ec.worksheet_version_id) ?? 0;
-					exerciseCountMap.set(ec.worksheet_version_id, current + 1);
-				}
+			for (const line of versionLines ?? []) {
+				const lines = linesByVersion.get(line.worksheet_version_id) ?? [];
+				lines.push(line);
+				linesByVersion.set(line.worksheet_version_id, lines);
 			}
 		}
+
+		const linesOf = (assignmentId: string): ListedLine[] =>
+			linesByVersion.get(views.get(assignmentId)?.worksheet_version_id ?? '') ?? [];
+
+		const withCorrections = await fetchAssignmentsWithCorrections(
+			locals.supabase,
+			assignments ?? [],
+			linesOf
+		);
 
 		// Transform to response format
 		const worksheets: StudentWorksheetListItem[] = (assignments ?? []).map((assignment) => {
@@ -202,9 +216,8 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 				class_name: studentClass?.name || null,
 				available_from: assignment.available_from,
 				closes_at: assignment.closes_at,
-				show_corrections: assignment.show_corrections ?? false,
-				exercise_count:
-					exerciseCountMap.get(views.get(assignment.id)?.worksheet_version_id ?? '') ?? 0
+				show_corrections: withCorrections.has(assignment.id),
+				exercise_count: linesOf(assignment.id).length
 			};
 		});
 

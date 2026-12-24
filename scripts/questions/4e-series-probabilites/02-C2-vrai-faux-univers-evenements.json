@@ -1,0 +1,177 @@
+{
+	"id": "94752ff5-cf72-4c3d-b967-f4a7dea8747b",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "4-046"
+	},
+	"title": "Cours : vrai ou faux sur l'univers et les évènements",
+	"description": "Vrai ou faux : un évènement est un ensemble d'issues, univers d'un dé, évènement réalisé, évènement à une seule issue",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un évènement est un ensemble d'issues.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Par exemple, avec un dé, « obtenir un nombre pair » est l'ensemble $\\{2 ; 4 ; 6\\}$."
+				]
+			},
+			"hint": "Comment écrit-on « obtenir un nombre pair » avec un dé ?"
+		},
+		{
+			"statement": "On lance un dé à six faces et on note le nombre obtenu.\n\nL'univers de cette expérience est $\\{6\\}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. L'univers contient **toutes** les issues : $\\{1 ; 2 ; 3 ; 4 ; 5 ; 6\\}$.",
+					"$\\{6\\}$ est seulement l'évènement « obtenir $6$ »."
+				]
+			},
+			"hint": "L'univers contient tous les résultats possibles."
+		},
+		{
+			"statement": "On lance un dé à six faces et on obtient ${{r}}$.\n\nL'évènement $\\{4 ; 5 ; 6\\}$ est réalisé.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "4..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. ${{r}}$ est dans l'ensemble $\\{4 ; 5 ; 6\\}$ : l'évènement est réalisé.",
+					"Il suffit que l'issue obtenue soit dedans : on n'obtient jamais les trois nombres à la fois."
+				]
+			},
+			"hint": "Quand dit-on qu'un évènement est réalisé ?"
+		},
+		{
+			"statement": "On lance un dé à six faces. $\\{ {{r}} \\}$ n'est pas un évènement, car il n'a qu'une issue.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $\\{ {{r}} \\}$ est l'évènement « obtenir ${{r}}$ ». Un évènement peut n'avoir qu'une seule issue."
+				]
+			},
+			"hint": "Combien d'issues un évènement doit-il avoir ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

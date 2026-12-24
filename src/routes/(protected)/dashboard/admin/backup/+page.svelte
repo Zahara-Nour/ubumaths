@@ -21,6 +21,7 @@
 		CheckCircle2,
 		RefreshCw
 	} from '@lucide/svelte';
+	import { mergeRestoreResults, splitBackup } from '#lib/utils/backup-batches.ts';
 	import type { BackupStats, RestoreResult } from '#lib/server/validation/backup.ts';
 
 	let { data } = $props();
@@ -174,30 +175,36 @@
 		try {
 			// Read file content
 			const content = await importFile.text();
-			const backup = JSON.parse(content);
+			const backup: unknown = JSON.parse(content);
 
-			// Call restore API
-			const response = await fetch('/api/admin/exercises/backup', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({
-					confirm: RESTORE_CONFIRM_KEYWORD,
-					backup,
-					options: {
-						conflict_strategy: conflictStrategy,
-						reassign_orphans_to_admin: reassignOrphans
-					}
-				})
-			});
+			// Un envoi après l'autre : les liens de partage suivent leurs exercices
+			const results: RestoreResult[] = [];
+			for (const batch of splitBackup(backup)) {
+				const response = await fetch('/api/admin/exercises/backup', {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({
+						confirm: RESTORE_CONFIRM_KEYWORD,
+						backup: batch,
+						options: {
+							conflict_strategy: conflictStrategy,
+							reassign_orphans_to_admin: reassignOrphans
+						}
+					})
+				});
 
-			// Hard failure (e.g. 400 missing/invalid confirm, 413 too large, 500).
-			if (!response.ok && response.status !== 207) {
-				const errBody = await response.json().catch(() => ({}));
-				throw new Error(errBody.message || 'Erreur lors de la restauration');
+				// Hard failure (e.g. 400 missing/invalid confirm, 413 too large, 500).
+				if (!response.ok && response.status !== 207) {
+					const errBody = await response.json().catch(() => ({}));
+					throw new Error(errBody.message || 'Erreur lors de la restauration');
+				}
+
+				results.push(await response.json());
+				// Affiché au fur et à mesure : une panne au milieu laisse voir ce qui est déjà revenu
+				restoreResult = mergeRestoreResults(results);
 			}
 
-			const result: RestoreResult = await response.json();
-			restoreResult = result;
+			const result = mergeRestoreResults(results);
 
 			if (result.success) {
 				await refreshStats();

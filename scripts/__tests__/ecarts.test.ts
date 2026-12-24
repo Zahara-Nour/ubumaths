@@ -11,6 +11,8 @@
  *   ligne « Derniers numéros » (les écarts fermés avant le registre n'y sont pas) ;
  * - preuve verte = au moins un test joué et tous verts ; aucun test trouvé, fichier
  *   absent, fichier qui ne se charge pas = preuve cassée, jamais verte ;
+ * - une preuve arrêtée au délai est cassée, et le dit ; elle est jouée seule, sans les
+ *   tests des autres écarts (`V3` ne joue pas `V35`) ;
  * - une commande introuvable (126, 127) ou tuée est une preuve cassée, pas un rouge ;
  * - seules les lignes à preuve verte sont barrées ; une ligne déjà close, cassée ou
  *   « à la main » ne bouge pas ;
@@ -33,6 +35,8 @@ import {
 	parseRegistry,
 	resultsToJson,
 	strikeEntries,
+	testNamePattern,
+	testResult,
 	vitestOutcome,
 	type VitestReport
 } from '../ecarts/logique.ts';
@@ -286,6 +290,55 @@ describe('vitestOutcome', () => {
 		]
 	])('cassée : %s', (_cas, r) => {
 		expect(vitestOutcome(r, proof, ROOT)).toBe('broken');
+	});
+});
+
+describe('testNamePattern', () => {
+	const matches = (name: string, title: string) => new RegExp(testNamePattern(name)).test(title);
+
+	it('joue les tests du nom, pas ceux d’un autre écart', () => {
+		expect(matches('V3', 'mathAST V3 — forme a')).toBe(true);
+		expect(matches('V3', 'V3')).toBe(true);
+		expect(matches('V3', 'mathAST V35 forme a')).toBe(false);
+		expect(matches('V3', 'éV3')).toBe(false);
+	});
+
+	it('« V35 » joue aussi « V35 bis », comme le verdict', () => {
+		expect(matches('V35', 'V35 bis — forme b')).toBe(true);
+	});
+
+	it('un nom à caractères spéciaux est cherché tel quel', () => {
+		expect(matches('f(x) + 1', 'L4 — f(x) + 1 est lu')).toBe(true);
+		expect(matches('a.b', 'axb')).toBe(false);
+	});
+});
+
+describe('testResult', () => {
+	const [entry] = parseRegistry(REGISTRY).entries;
+	const proof = { kind: 'test', file: 'tests/ecarts/mathast.test.ts', name: 'V35' } as const;
+	const passed = report([{ file: proof.file, name: 'V35', status: 'passed' }]);
+
+	it('verdict lu dans le compte rendu', () => {
+		const run = { timedOut: false, report: passed };
+		expect(testResult(entry, proof, run, ROOT, 120_000)).toEqual({ entry, outcome: 'green' });
+	});
+
+	it('délai dépassé : cassée, jamais verte, même avec un compte rendu', () => {
+		const run = { timedOut: true, report: passed };
+		expect(testResult(entry, proof, run, ROOT, 120_000)).toEqual({
+			entry,
+			outcome: 'broken',
+			detail: "arrêtée au délai de 2 min : la preuve n'a pas fini"
+		});
+	});
+
+	it('sans compte rendu, ou aucun test joué : cassée, avec la cause', () => {
+		const none = testResult(entry, proof, { timedOut: false, report: null }, ROOT, 120_000);
+		expect(none.outcome).toBe('broken');
+		expect(none.detail).toBe("vitest n'a pas rendu de compte rendu");
+		const empty = testResult(entry, proof, { timedOut: false, report: report([]) }, ROOT, 120_000);
+		expect(empty.outcome).toBe('broken');
+		expect(empty.detail).toBe('aucun test joué pour tests/ecarts/mathast.test.ts › V35');
 	});
 });
 

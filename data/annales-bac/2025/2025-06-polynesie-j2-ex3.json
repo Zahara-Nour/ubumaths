@@ -1,0 +1,23 @@
+{
+	"title": "Projeté orthogonal et volume d'un tétraèdre",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-339",
+		"TSPE-352",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-365",
+		"TSPE-369",
+		"TSPE-562",
+		"TSPE-625",
+		"TSPE-551"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Question 4 : point-virgule manquant ajouté dans les coordonnées de H.",
+		"Les quatre points, sur une ligne dans la source, sont mis en liste."
+	]
+}

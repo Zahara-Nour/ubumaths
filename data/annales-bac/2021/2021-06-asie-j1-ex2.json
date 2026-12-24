@@ -1,0 +1,21 @@
+{
+	"title": "Du centre d'un cube au plan (PQR)",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-352",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-365",
+		"TSPE-369",
+		"TSPE-562",
+		"TSPE-355"
+	],
+	"tags": [],
+	"official": "21-MATJ1JA1",
+	"notes": [
+		"Repère écrit (A ; i, j, k) avec un point-virgule (une virgule dans l'officiel).",
+		"Figure : perspective parallèle, comme la source de travail (légère fuite des arêtes dans l'officiel)."
+	]
+}

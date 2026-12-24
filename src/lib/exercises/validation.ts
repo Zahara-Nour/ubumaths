@@ -192,6 +192,8 @@ const exerciseExportSchemaV2 = z.object({
 	grades: gradesSchema,
 	// « Possible aussi en… » (ADR 0058) : absent des exports antérieurs
 	extra_grades: z.array(gradeCodeSchema).max(18).optional(),
+	// Hors programme : absent des exports antérieurs ; la base exige alors un niveau ci-dessus
+	off_programme: z.boolean().optional(),
 	topic: z.string().trim().optional(),
 
 	// Variations system

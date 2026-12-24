@@ -1,0 +1,29 @@
+{
+	"title": "Lire la courbe d'une dérivée, puis étudier ln(x² + x + 5/2)",
+	"category": "application",
+	"format": "classic",
+	"themes": ["logarithme", "convexite", "derivation", "limites-fonctions", "continuite-tvi"],
+	"points": [
+		"TSPE-588",
+		"TSPE-583",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-420",
+		"TCOMP-230",
+		"TCOMP-229",
+		"TCOMP-231",
+		"TCOMP-233",
+		"TCOMP-235",
+		"TCOMP-265"
+	],
+	"tags": [],
+	"official": "21-MATJ1JA1",
+	"notes": [
+		"Exercice A du sujet, au choix du candidat.",
+		"Graphique : même fenêtre et même quadrillage que l'officiel, mais un nombre sur deux seulement est écrit sur l'axe des abscisses.",
+		"Partie I : le titre « Courbe de la fonction dérivée f ′ » écrit sur le graphique officiel n'est pas repris dans la figure (la phrase qui la précède le dit déjà).",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires couvre tout l'exercice."
+	]
+}

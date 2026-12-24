@@ -88,6 +88,8 @@ import {
 	toAnswerFrameLines
 } from '#lib/worksheets/document/answer-frame-lines.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { fetchTagNamesForResources } from '#lib/server/resource-tags.ts';
+import { isGreatClassic } from '#lib/exercises/great-classic.ts';
 
 const logger = createServerLogger('api/student/worksheets/[assignmentId]/+server');
 
@@ -145,7 +147,6 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 				instructions,
 				available_from,
 				closes_at,
-				show_corrections,
 				worksheets!inner (
 					id,
 					title,
@@ -222,7 +223,6 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 					id,
 					title,
 					translations,
-					variables,
 					resources,
 					topic
 				)
@@ -268,6 +268,15 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 			assignmentId,
 			exerciseIds
 		);
+
+		// Mention « Grand classique », d'après le tag ; illisible : la fiche s'ouvre sans elle
+		const tagsByExercise = await fetchTagNamesForResources(
+			locals.supabase,
+			'exercise',
+			worksheetExercises.flatMap(
+				(we) => getFirstOrSelf(we.exercise as unknown as ExerciseData | null)?.id ?? []
+			)
+		).catch((): Map<string, string[]> => new Map());
 
 		// Language of the whole sheet: exercise content and PDF chrome alike.
 		const locale = worksheetLocale(asWorksheetConfig(worksheet.config));
@@ -371,6 +380,8 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 			// la vue reçoit le sens, pas le thème.
 			exerciseView.capital_pairs = exerciseCapitalPairs(exerciseData.topic);
 
+			if (isGreatClassic(tagsByExercise.get(exerciseData.id))) exerciseView.great_classic = true;
+
 			// Add hints if present (from the version given)
 			if (hints && hints.length > 0) {
 				exerciseView.hints = hints;
@@ -418,7 +429,8 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 			instructions: assignment.instructions,
 			available_from: assignment.available_from,
 			closes_at: assignment.closes_at,
-			show_corrections: assignment.show_corrections ?? false,
+			// Ce que l'élève peut lire, pas l'interrupteur du prof (L239)
+			show_corrections: exercises.some((exercise) => exercise.correction_visible),
 			class_name: studentClass?.name || null,
 			read_only: readOnly,
 			...(shuffledRows ? { shuffled: true } : {}),

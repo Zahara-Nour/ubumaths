@@ -1,0 +1,23 @@
+{
+	"title": "Une donnée binaire transmise de machine en machine",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "suites", "recurrence", "limites-suites"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-387",
+		"TSPE-386",
+		"TSPE-577",
+		"TSPE-507",
+		"1SPE-362"
+	],
+	"tags": ["python"],
+	"official": null,
+	"notes": [
+		"« 0 et devient 1 » corrigé en « 0 devient 1 ».",
+		"Le sujet parle d'un « script incomplet » alors que la fonction est complète : conservé.",
+		"B.2 : la seconde probabilité vaut 0,000 081 ; la consigne d'arrondi à 10^-3 donnerait 0, la correction garde la valeur exacte et le dit."
+	]
+}

@@ -109,12 +109,14 @@
 	>
 		<div
 			class="flip-inner"
+			data-capture-flip
 			class:flipped={isFlipped}
 			style="height: {currentHeight > 0 ? currentHeight + 'px' : 'auto'};"
 		>
 			<!-- FRONT FACE -->
 			<div
 				class={cn('flip-face flip-front', isScrollable && 'scrollable')}
+				data-capture-face={isFlipped ? 'hidden' : 'shown'}
 				style="height: {currentHeight > 0 ? currentHeight + 'px' : 'auto'};"
 			>
 				<Card.Root bind:ref={frontElement} class="min-h-full shrink-0">
@@ -143,6 +145,7 @@
 			<!-- BACK FACE -->
 			<div
 				class={cn('flip-face flip-back', isScrollable && 'scrollable')}
+				data-capture-face={isFlipped ? 'shown' : 'hidden'}
 				style="height: {currentHeight > 0 ? currentHeight + 'px' : 'auto'};"
 			>
 				<Card.Root bind:ref={backElement} class="min-h-full shrink-0">

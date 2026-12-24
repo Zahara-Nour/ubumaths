@@ -11,7 +11,7 @@
  */
 
 import * as Blockly from 'blockly';
-import { refusDeNouveauNom } from './interpreteur';
+import { BLOC_ALEATOIRE, refusDeNouveauNom } from './interpreteur';
 import { COULEURS_CALCUL } from './toolbox';
 
 // =============================================================================
@@ -72,6 +72,18 @@ export function definirBlocsCalcul(): void {
 			inputsInline: true,
 			output: 'Number',
 			colour: COULEURS_CALCUL.calcul
+		},
+		{
+			type: BLOC_ALEATOIRE,
+			message0: 'nombre aléatoire entre %1 et %2',
+			args0: [
+				{ type: 'input_value', name: 'A', check: 'Number' },
+				{ type: 'input_value', name: 'B', check: 'Number' }
+			],
+			inputsInline: true,
+			output: 'Number',
+			colour: COULEURS_CALCUL.calcul,
+			tooltip: 'Un nombre entier tiré au hasard entre ces deux nombres, eux compris.'
 		},
 		{
 			type: 'calcul_resultat',

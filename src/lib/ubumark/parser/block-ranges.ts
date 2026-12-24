@@ -28,6 +28,7 @@ import { findTableurBlocks } from './tableur-parser';
 import { findEchiquierBlocks } from './echiquier-parser';
 import { findMotifBlocks } from './motif-parser';
 import { findEngrenagesBlocks } from './engrenages-parser';
+import { findTriBlocks } from './tri-parser';
 import { findPartageBlocks } from './partage-parser';
 import { findEspaceBlocks } from './espace-parser';
 import { findOperationBlocks } from './operation-parser';
@@ -74,6 +75,7 @@ export function blockLineRanges(lines: string[]): [number, number][] {
 		...findMotifBlocks(lines),
 		...findPythonAEcrireBlocks(lines),
 		...findEngrenagesBlocks(lines),
+		...findTriBlocks(lines),
 		...findPartageBlocks(lines),
 		...findEspaceBlocks(lines),
 		...findOperationBlocks(lines),

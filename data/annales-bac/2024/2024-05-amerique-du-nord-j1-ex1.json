@@ -1,0 +1,26 @@
+{
+	"title": "Objets rares et ticket d'or dans un jeu vidéo",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-619",
+		"TSPE-511",
+		"TSPE-509",
+		"TCOMP-302",
+		"TCOMP-367",
+		"TCOMP-297",
+		"TCOMP-300",
+		"TCOMP-239"
+	],
+	"tags": [],
+	"official": "24-MATJ1AN1",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}

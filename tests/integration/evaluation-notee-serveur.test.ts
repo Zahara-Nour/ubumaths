@@ -754,6 +754,69 @@ describe('évaluation notée, corrigée par le serveur (chantier 5)', () => {
 			expect(Number(session.grade)).toBe(0);
 		});
 
+		it('ADR 0060 : envoi hors délai → note 0, réponses données enregistrées pour les révisions', async () => {
+			// Élève neuf : ses traces ne viennent que de cette copie
+			const latecomer = await person('student');
+			const { error: memberError } = await service
+				.from('class_members')
+				.insert({ class_id: classId, student_id: latecomer.id, status: 'active' });
+			expect(memberError, 'décor : inscription').toBeNull();
+
+			const attempt = await start(latecomer, assignmentId);
+			const instances = await oracle(attempt.attemptId);
+			const send = () =>
+				submitEvaluationAttempt(
+					actors(latecomer, { now: () => new Date(Date.now() + 95_000) }),
+					attempt.attemptId,
+					{
+						answers: [
+							{ position: 0, ...rightAnswer(instances[0]), timeSpent: 12, endReason: 'validated' },
+							// Rien de tapé : pas une réponse, aucune trace
+							{ position: 1, timeSpent: 60, endReason: 'timeout' },
+							{ position: 2, ...wrongAnswer(instances[2]), timeSpent: 30, endReason: 'validated' }
+						]
+					}
+				);
+			// Deux envois en même temps : un seul clôt la copie, un seul laisse des traces
+			const settled = await Promise.allSettled([send(), send()]);
+			const won = settled.filter((s) => s.status === 'fulfilled');
+			expect(won).toHaveLength(1);
+			const result = won[0].value;
+			expect(result).toMatchObject({ late: true, grade: 0, pointsEarned: 0, correctCount: 0 });
+			// La copie rendue reste vide : aucun verdict montré, rien dans `test_answers`
+			expect(result.questions.map((q) => [q.status, q.answer])).toEqual([
+				['empty', null],
+				['empty', null],
+				['empty', null]
+			]);
+			expect(await answersOf(attempt.attemptId)).toHaveLength(0);
+			expect(Number((await sessionRow(attempt.attemptId)).grade)).toBe(0);
+
+			const traces = async () => {
+				const { data, error } = await service
+					.from('skill_attempts')
+					.select('template_id, success, source, place, response_ms, allotted_ms, end_reason')
+					.eq('student_id', latecomer.id);
+				expect(error).toBeNull();
+				return (data ?? []).sort((a, b) => Number(b.success) - Number(a.success));
+			};
+			const base = {
+				source: 'auto',
+				place: 'evaluation',
+				allotted_ms: 60_000,
+				end_reason: 'validated'
+			};
+			const expected = [
+				{ ...base, template_id: FILL_ID, success: true, response_ms: 12_000 },
+				{ ...base, template_id: QCM_ID, success: false, response_ms: 30_000 }
+			];
+			expect(await traces()).toEqual(expected);
+
+			// Renvoyée : 409, aucune trace de plus
+			expect(await statusOf(send())).toBe(409);
+			expect(await traces()).toEqual(expected);
+		});
+
 		it('C12 : dans les 30 s de grâce → accepté et noté', async () => {
 			const attempt = await start(classmate, assignmentId);
 			const instances = await oracle(attempt.attemptId);

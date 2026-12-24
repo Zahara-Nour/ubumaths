@@ -1,0 +1,24 @@
+{
+	"title": "Une famille de fonctions et ses intégrales",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["calcul-integral", "derivation", "limites-fonctions", "suites", "limites-suites"],
+	"points": [
+		"TSPE-416",
+		"TSPE-580",
+		"TSPE-485",
+		"TSPE-487",
+		"TSPE-489",
+		"TSPE-491",
+		"TSPE-488",
+		"TSPE-385",
+		"TSPE-577",
+		"1SPE-378"
+	],
+	"tags": ["python"],
+	"official": null,
+	"notes": [
+		"Partie B : le script Python, placé dans la source à la fin de la question 6.b, est mis en tête de la question 7 qui l'utilise.",
+		"Définition de f_n coupée en deux formules pour tenir sur un téléphone."
+	]
+}

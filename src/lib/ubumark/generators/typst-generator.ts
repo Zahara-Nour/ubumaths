@@ -71,6 +71,7 @@ import type { TrousNode } from '../types/trous';
 import { displayedTrousLabels, TROUS_RESERVE_COLUMNS } from '../utils/trous';
 import { generateQrTypst } from './qr-typst';
 import { generateEngrenagesTypst } from './engrenages-typst';
+import { generateTriTypst } from './tri-typst';
 import { generateScratchTypst } from './scratch-typst';
 import { generateHorlogeTypst } from './horloge-typst';
 import { generateTortueTypst } from './tortue-typst';
@@ -547,6 +548,9 @@ function generateBlock(node: BlockNode, options: ResolvedTypstTranspilerOptions)
 		case 'engrenages':
 			// Engrenages : la figure à l'arrêt (l'animation est réservée au corrigé à l'écran)
 			return generateEngrenagesTypst(node);
+		case 'tri':
+			// Tri animé : les barres dans l'ordre de départ
+			return generateTriTypst(node);
 		case 'scratch':
 			return generateScratchTypst(node);
 		case 'horloge':
@@ -3050,7 +3054,9 @@ export function convertLatexToTypstMath(latex: string): string {
 			);
 		const idx = matPrefixes.length;
 		matPrefixes.push(`mat(delim: ${delim}, `);
-		const mat = `<<<mat${idx}>>>${rows.join('; ')})`;
+		// Fin de ligne par un marqueur, rendu `;` à la fin : entre deux lignes à crochets
+		// (`[a] ; [b]`), la règle des intervalles y lisait le `;` de `[a ; b]` (V365)
+		const mat = `<<<mat${idx}>>>${rows.join('<<<MATROW>>> ')})`;
 		return display ? `display(${mat})` : mat;
 	};
 	for (const [env, delim] of Object.entries(matrixDelimiters)) {
@@ -3220,9 +3226,10 @@ export function convertLatexToTypstMath(latex: string): string {
 	}
 
 	// Ellipsis (dots) - MUST be before \cdot conversion
-	result = result.replace(/\\cdots/g, 'dots.c');
-	result = result.replace(/\\vdots/g, 'dots.v');
-	result = result.replace(/\\ddots/g, 'dots.down');
+	// Collés à une commande (`\times\cdots`), ils formaient `\timesdots.c` (V364)
+	result = replaceLatexCmd(result, 'cdots', 'dots.c');
+	result = replaceLatexCmd(result, 'vdots', 'dots.v');
+	result = replaceLatexCmd(result, 'ddots', 'dots.down');
 	result = result.replace(/\\ldots/g, '...');
 	// \dots (et \dotsc, \dotsb, \dotsm d'amsmath) : sortait en texte « dots »
 	result = result.replace(/\\dots[cbmio]?(?![a-zA-Z])/g, '...');
@@ -3657,12 +3664,10 @@ export function convertLatexToTypstMath(latex: string): string {
 	// Fix: replace brackets with Typst symbol names (bracket.l / bracket.r)
 	// which render identically but are NOT parsed as delimiters.
 	// Detect interval patterns by the semicolon separator (French notation).
+	// Les lignes d'une matrice sont encore séparées par <<<MATROW>>>, pas par `;`.
 	result = result.replace(
 		/([[\]])\s*([^[\]]*?)\s*;\s*([^[\]]*?)\s*([[\]])/g,
-		(match: string, open: string, left: string, right: string, close: string) => {
-			// Une matrice entre `]` et `[` (ses lignes sont séparées par `;`) n'est pas un
-			// intervalle : ses crochets sont convertis plus bas, un par un
-			if (match.includes('<<<mat')) return match;
+		(_match: string, open: string, left: string, right: string, close: string) => {
 			const openSym = open === '[' ? 'bracket.l' : 'bracket.r';
 			const closeSym = close === '[' ? 'bracket.l' : 'bracket.r';
 			// Leading/trailing spaces prevent variable fusion (e.g., "xbracket.l")
@@ -3733,6 +3738,7 @@ export function convertLatexToTypstMath(latex: string): string {
 	// MATRIX PLACEHOLDER RESTORATION
 	// ========================================================================
 	result = result.replace(/<<<mat(\d+)>>>/g, (_, idx) => matPrefixes[parseInt(idx)]);
+	result = result.replace(/<<<MATROW>>>/g, ';');
 
 	// DIÈSE (Étape 2 sur 2). Un `\` juste devant est le saut de ligne d'un `\\` (règle 10) :
 	// collé, il échapperait l'antislash du dièse (`\\#`) et `#` ouvrirait du code
@@ -3860,12 +3866,44 @@ function customInlineMathToTypst(
  * est lu d'abord, de gauche à droite : le `~` d'espace insécable à l'intérieur
  * d'un `$…$` (`1~\unit{h}`) n'ouvre pas de formule. `\~` reste du texte.
  *
+ * Code `` `…` `` (V367, V368) : mis de côté avant tout le reste, donc jamais lu comme
+ * une formule, un gras ou un marquage, puis reposé en texte brut Typst.
+ *
  * @param language - Langue du document (`en` : point décimal ; sinon virgule)
  * @param genericFunctions - Fonctions déclarées de l'exercice (formules `~…~`)
  * @param capitalPairs - Sens de `AB` de l'exercice (formules `~…~`) ; absent : produit
  * @returns Processed content safe for Typst tables
  */
 export function processTableCellContent(
+	content: string,
+	language?: string,
+	genericFunctions?: ResolvedTypstTranspilerOptions['genericFunctions'],
+	capitalPairs?: ResolvedTypstTranspilerOptions['capitalPairs']
+): string {
+	const codes: string[] = [];
+	const withoutCode = content.replace(CELL_CODE_OR_MATH, (span: string, code?: string) => {
+		if (code === undefined || codes.length >= CELL_CODE_MARKS) return span;
+		// `\~` : tilde littéral, ré-échappé par `restoreCellContent` du parseur
+		codes.push(`\`${unescapeMarkdown(code.replace(/\\~/g, '~'))}\``);
+		return String.fromCodePoint(CELL_CODE_BASE + codes.length - 1);
+	});
+	const typst = cellContentWithoutCode(withoutCode, language, genericFunctions, capitalPairs);
+	if (codes.length === 0) return typst;
+	return typst.replace(
+		/[\u{f0000}-\u{f0fff}]/gu,
+		(mark) => codes[(mark.codePointAt(0) ?? 0) - CELL_CODE_BASE] ?? mark
+	);
+}
+
+/** Une formule (laissée en place) ou un code (capturé), le premier ouvert l'emporte */
+const CELL_CODE_OR_MATH = /\$[^$\n]+\$|(?<![\\~])~(?!~)[^~\n]+~(?!~)|`([^`\n]+)`/g;
+
+/** Repères des codes mis de côté : un caractère à usage privé par code (4096 au plus) */
+const CELL_CODE_BASE = 0xf0000;
+const CELL_CODE_MARKS = 0x1000;
+
+/** Contenu d'une cellule dont les codes sont remplacés par leurs repères. */
+function cellContentWithoutCode(
 	content: string,
 	language?: string,
 	genericFunctions?: ResolvedTypstTranspilerOptions['genericFunctions'],
@@ -3887,7 +3925,7 @@ export function processTableCellContent(
 		);
 		const inner = content.slice(open + 2, close);
 		parts.push(
-			`#strong[${processTableCellContent(inner, language, genericFunctions, capitalPairs)}]`
+			`#strong[${cellContentWithoutCode(inner, language, genericFunctions, capitalPairs)}]`
 		);
 		lastIndex = close + 2;
 	}
@@ -3937,7 +3975,7 @@ function cellMarkedContent(
 		parts.push(
 			cellPlainContent(content.slice(lastIndex, start), language, genericFunctions, capitalPairs)
 		);
-		const rendered = processTableCellContent(inner, language, genericFunctions, capitalPairs);
+		const rendered = cellContentWithoutCode(inner, language, genericFunctions, capitalPairs);
 		// Classe inconnue : texte normal (le message au prof n'est qu'à l'écran)
 		parts.push(wrapInlineDetail(wrapInlineColor(rendered, classes.color), classes.detail));
 		lastIndex = start + match[0].length;

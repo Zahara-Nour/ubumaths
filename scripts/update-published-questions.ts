@@ -56,7 +56,8 @@
  *          pythagore-erreurs-4, calcul-litteral-erreurs-4, puissances-erreurs-5,
  *          calcul-litteral-erreurs-5, statistiques-erreurs-4, statistiques-erreurs-5,
  *          equations-erreurs-4, milieux-erreurs-4, equations-erreurs-5, ratios-erreurs-4,
- *          fonctions-erreurs-5, pourcentages-erreurs-4, volumes-erreurs-5
+ *          fonctions-erreurs-5, pourcentages-erreurs-4, volumes-erreurs-5,
+ *          espace-erreurs-4
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1492,6 +1493,22 @@ const POURCENTAGES_ERREURS_4: readonly string[] = [
 	'4f599434-9927-4420-bf62-f8047ca65bec' // 4 « Calculer avec des pourcentages »
 ];
 
+/** Chantier `series-4e-probabilites` : erreurs prévues ajoutées aux modèles publiés de 4e repris dans les séries du
+ *  chapitre « Calculer ses chances : les probabilités » ; rien d'autre ne change */
+const PROBABILITES_ERREURS_4: readonly string[] = [
+	'4d716358-ccc6-42c1-a862-f738aa134357', // 4 « Décrire une expérience aléatoire »
+	'abd1eeb7-24dd-4f51-bb29-0c85223cd553' // 4 « Contraire, réunion, intersection »
+];
+
+/** Chantier `series-4e-espace` : erreurs prévues ajoutées aux modèles publiés de 4e repris dans les séries du
+ *  chapitre « Construire en pointe : pyramides et cônes » ; rien d'autre ne change */
+const ESPACE_ERREURS_4: readonly string[] = [
+	'0ea43bcd-661b-41f9-a034-81a5f3ebe90d', // 4 « Reconnaître une pyramide, un cône »
+	'235df57a-25f4-4701-b787-8ced5e050d81', // 4 « Passer d'une représentation à l'autre »
+	'6a770d04-b763-4887-95a9-336709a92fba', // 4 « Volume d'une pyramide »
+	'35002b15-46dc-4813-aa6e-d241762d1b69' // 4 « Volume d'un cône »
+];
+
 /** Chantier `series-1gen-independance` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
  *  du chapitre « Répéter une expérience : l'indépendance » (1re générale) ; rien d'autre ne change */
 const SERIES_1GEN_INDEPENDANCE: readonly string[] = [
@@ -1969,6 +1986,14 @@ const LOTS: Record<string, Lot> = {
 	'pourcentages-erreurs-4': {
 		dossier: 'scripts/questions/4e-series-pourcentages-erreurs',
 		cibles: POURCENTAGES_ERREURS_4
+	},
+	'probabilites-erreurs-4': {
+		dossier: 'scripts/questions/4e-series-probabilites-erreurs',
+		cibles: PROBABILITES_ERREURS_4
+	},
+	'espace-erreurs-4': {
+		dossier: 'scripts/questions/4e-series-espace-erreurs',
+		cibles: ESPACE_ERREURS_4
 	},
 	'equations-erreurs-5': {
 		dossier: 'scripts/questions/5e-series-equations-erreurs',

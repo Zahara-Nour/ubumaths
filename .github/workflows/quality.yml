@@ -58,7 +58,8 @@ jobs:
   # Il dit aussi si la PR n'est que du contenu (scripts/ci-nature-changement.sh) :
   # typecheck, types des tests, build, audit, garde SECURITY DEFINER et tests client
   # sont alors sautés ; le Lint tourne sans ESLint ; les tests serveur se réduisent à
-  # ceux qui lisent scripts/questions (scripts/ci-tests-contenu.sh, shard 1 seul).
+  # ceux qui lisent scripts/questions ou scripts/series/chapitres
+  # (scripts/ci-tests-contenu.sh, shard 1 seul).
   # Le 2026-11-02 : 69 PR de contenu sur 179 depuis la veille, ~30 min de runner
   # chacune, dont 24 pour des tests qui ne pouvaient pas changer de verdict.
   # Il dit enfin si les tests d'une PR de code peuvent se réduire à ceux liés aux
@@ -449,11 +450,14 @@ jobs:
   # Server tests (node env): the real regression gate — fast, deterministic,
   # no browser. Sharded for parallelism.
   # PR de contenu : les 4 jobs restent (checks exigés par la protection de main),
-  # mais le shard 1 ne lance que les tests qui lisent scripts/questions
+  # mais le shard 1 ne lance que les tests qui lisent scripts/questions ou
+  # scripts/series/chapitres
   # (scripts/ci-tests-contenu.sh) et les shards 2-4 s'arrêtent tout de suite.
   # PR de code ciblée (`cible`, scripts/ci-nature-changement.sh) : chaque shard demande à
-  # scripts/ci-tests-lies.ts les tests liés aux fichiers changés. 200 au plus : le shard 1
-  # les lance, les autres s'arrêtent ; au-delà, ou si le script échoue : suite entière.
+  # scripts/ci-tests-lies.ts les tests liés aux fichiers changés. 50 au plus : le shard 1
+  # les lance, les autres s'arrêtent ; de 51 à 200 : chaque shard en lance sa part ;
+  # au-delà : suite entière. Script en échec : job rouge, à relancer (un shard seul en
+  # suite entière laisserait des tests liés sans runner).
   test-server:
     name: Server Tests (shard ${{ matrix.shard }}/4)
     needs: version
@@ -508,7 +512,7 @@ jobs:
         if: env.PORTEE == 'cible'
         run: bash scripts/ci-lancer-tests-cibles.sh server ${{ matrix.shard }} 4
 
-      - name: Run server tests (PR de contenu, tests qui lisent scripts/questions)
+      - name: Run server tests (PR de contenu, tests qui lisent les modèles ou les séries)
         if: env.PORTEE == 'contenu'
         run: |
           fichiers="$(bash scripts/ci-tests-contenu.sh)"
@@ -524,7 +528,7 @@ jobs:
   # les checks exigés par la protection de main (vérifié le 2026-11-02) : CI Summary
   # les porte.
   # PR de contenu : sautés. Le projet `client` ne prend que src/**/*.svelte.test.*,
-  # et aucun ne lit scripts/questions ni docs/ : rien ne peut changer leur verdict.
+  # et aucun ne lit scripts/questions, scripts/series/chapitres ni docs/ : rien ne peut changer leur verdict.
   # PR de code ciblée : comme les tests serveur (scripts/ci-lancer-tests-cibles.sh).
   test-client:
     name: Client Tests (browser, shard ${{ matrix.shard }}/2)

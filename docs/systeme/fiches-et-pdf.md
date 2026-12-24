@@ -1,6 +1,7 @@
 ---
 rubrique: contenus
 couvre:
+  - 'src/lib/utils/datetime-local.ts'
   - 'src/lib/worksheets/**'
   - 'src/lib/typst/**'
   - 'scripts/typst-assets/**'
@@ -48,9 +49,13 @@ sous quatre types, qui décident de ce que porte l'en-tête de la feuille :
 | **Examen blanc**      | Nom, classe, date, la durée, les points et le total ; au choix la calculatrice et la place pour répondre.      |
 
 Une fiche d'exercices a en plus une **catégorie** (Entraînement technique, Applications,
-Automatismes, Révisions) et des **notions** du programme (« Suites », « Dérivation »…). Sans titre
+Automatismes, Révisions, Pour aller plus loin) et des **notions** du programme (« Suites », « Dérivation »…). Sans titre
 écrit à la main, c'est elles qui font le titre imprimé : « Suites · Dérivation » en grand, la
 catégorie en petit dessous, le badge du niveau (« 1ère Spé ») à gauche.
+
+Une fiche **Pour aller plus loin** dépasse le programme de la classe (préparer l'année suivante, aller
+au-delà du programme). Elle porte la mention « Facultatif : pas exigible cette année », sur la page de
+l'élève et en tête des énoncés du PDF : on peut donc l'ouvrir à toute la classe.
 
 **Le PDF** est fabriqué dans le navigateur, sans serveur d'impression. Une même fiche donne quatre
 documents :
@@ -226,7 +231,8 @@ cahier ; un sujet d'évaluation n'y apparaît qu'une fois l'évaluation passée,
 Le professeur compose une **fiche** (`worksheets`) à partir d'**exercices** rédigés en ubumark
 (`exercises`), rangés en **sections** ; il la **distribue** à des classes ou à des élèves
 (**affectation**, `worksheet_assignments`) et règle quand la **correction** leur devient visible.
-L'élève la lit à l'écran, la télécharge en PDF et peut **signaler une erreur**. Le professeur
+L'élève la lit à l'écran, la télécharge en PDF et peut **signaler une erreur** au professeur
+(« Un souci ? », dans la fenêtre de l'exercice, signale un problème du site à l'admin). Le professeur
 imprime la fiche, son corrigé, ou un lot de PDF par élève (ZIP). Tout PDF est compilé **dans le
 navigateur** par Typst (WASM).
 
@@ -295,7 +301,7 @@ Le Markdown → Typst lui-même vit dans ubumark : `src/lib/ubumark/generators/t
 - `src/lib/server/worksheets/correction-release.ts` — Libération de la correction : `canAccessCorrections`, `releaseCorrections` (relit la ligne écrite : zéro ligne = refus de la RLS → échec), `revokeCorrections`, `updateCorrectionSettings`, `getCorrectionReleaseStatus`.
 - `src/lib/server/worksheets/correction-visibility.ts` — `isCorrectionVisible`, `getCorrectionVisibilityMap`, `getCorrectionContext` (cascade, voir plus bas). Ne vérifie **pas** l'autorisation : à l'appelant.
 - `src/lib/server/worksheets/line-contents.ts` — `fetchLineContents`, `withLineContents` : le contenu (énoncé **et** correction) des lignes d'une fiche, lu avec le client service pour un élève ou un visiteur. À n'appeler qu'avec des lignes déjà obtenues sous les droits de la personne ; contenu manquant = erreur, jamais une fiche vide. L'appelant n'envoie la correction que si `correction-visibility.ts` l'autorise.
-- `src/lib/server/worksheets/shared-worksheet.ts` — `forVisitor` : la fiche d'un lien sans compte (cahier, cours) sans `solution_md` ni `answers_md`, traductions comprises, sauf sujet d'évaluation passée (`correction_visible`). Les cadres de réponse, mesurés sur la correction, sont résolus ici et partent dans `answer_frame_lines`.
+- `src/lib/server/worksheets/shared-worksheet.ts` — `forVisitor` : la fiche d'un lien sans compte (cahier, cours) réduite à l'énoncé **rempli** : ni correction, ni formules des valeurs tirées (L237), ni indices, ni autres versions, sauf sujet d'évaluation passée (`correction_visible`), transmis entier. Le serveur calcule la copie du visiteur (niveau guidé, langue de la fiche) ; elle est la même que celle du prof hors affectation. Les cadres de réponse, mesurés sur la correction, sont résolus ici et partent dans `answer_frame_lines`.
 - `src/lib/server/worksheets/display-number.ts` — `fetchCopyNumbering` : le numéro d'un exercice dans la copie de chaque élève (ordre mélangé compris, `copyDisplayNumbers`), pour les signalements ; `resolveExercisesAtDisplayNumbers` (`[[worksheet:…#3]]`).
 - `src/lib/server/worksheets/assignment-target.ts` — **Ce que vise une distribution** (ADR 0054, points 4-5) : une classe **ou** des élèves choisis. `targetError` (validation précoce du PATCH), `isClassOrStudentsViolation` / `isOneClassViolation` (codes de la base `DG001` et index unique `worksheet_assignment_classes_une_classe`) et leurs messages. Lus par le POST et le PATCH des affectations et les deux routes d'ajout d'élèves (`…/students`, 400 sur une distribution à une classe).
 - `src/lib/server/worksheets/assignment-recipients.ts` — `isStudentOfAssignment` : l'élève est-il destinataire (nommé ou membre actif d'une classe visée) ? Aperçu « vue élève » et corrigé d'après la copie d'un élève.
@@ -342,7 +348,7 @@ Le Markdown → Typst lui-même vit dans ubumark : `src/lib/ubumark/generators/t
 `WorksheetTracksCard.svelte` (la carte « Déclinaisons » sous la barre des versions, voir ci-dessous),
 `LineTracksControl.svelte` (la pastille d'un exercice et ses cases),
 `WorksheetTypeOptions.svelte` (options du type choisi, à la création et sur la fiche, ADR 0030),
-`WorksheetAssignmentForm.svelte`, `UntranslatedExercisesNotice.svelte`, `StyleSelector.svelte` (style à la création),
+`WorksheetAssignmentForm.svelte`, `UntranslatedExercisesNotice.svelte`, `OffProgrammeNotice.svelte` (évaluation écrite seulement : nomme ses exercices hors programme, sans bloquer), `StyleSelector.svelte` (style à la création),
 `WorksheetNotionsEditor.svelte` (notions de la fiche : la liste, une notion choisie au sélecteur en cascade puis « Ajouter la notion », un bouton pour retirer chacune) ; sous les notions d'une fiche anglaise au titre composé, `MetadataCards` signale les noms sans anglais (« Sans nom anglais : Loi géométrique — la version anglaise n'imprimera pas les notions »), `TypstEditor.svelte` ; côté élève `src/lib/components/student/worksheets/WorksheetHeader.svelte`
 (bouton PDF ; en tête, « Quitter » vers la liste des fiches, ou « Retour aux fiches » quand la fiche
 est en consultation seule, `read_only` — [composants-ui.md § BackLink](../pratiques/composants-ui.md#backlink--bouton-retour-obligatoire)).
@@ -392,7 +398,7 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
   `src/lib/utils/__tests__/type-de-fiche-controle.test.ts`).
 - **Catégorie, notions, titre** ([ADR 0041](../adr/0041-categorie-et-notions-d-une-fiche.md)) :
   `category` (fiche d'exercices seulement : Entraînement technique, Applications, Automatismes,
-  Révisions), notions de l'arbre (`worksheet_classifications`, notion ou sous-notion, autant qu'on
+  Révisions, Pour aller plus loin), notions de l'arbre (`worksheet_classifications`, notion ou sous-notion, autant qu'on
   veut pour toute fiche depuis le 2026-11-19), `custom_title`. L'éditeur
   (`MetadataCards`) les règle et envoie `category`, `custom_title`, `notions` (identifiants, dans
   l'ordre) à `PUT /api/worksheets/[id]`, qui passe par `worksheet-classification.ts` : sans titre
@@ -529,12 +535,24 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
   déprécié et se comporte comme `manual` ; une affectation en brouillon ou annulée ne montre rien),
   puis la surcharge par exercice (`worksheet_assignment_exercise_settings`), à défaut le défaut de la
   fiche (`worksheet_exercises.correction_visible`). Une lecture en panne cache la correction, jamais
-  ne l'ouvre. Le décompte des élèves touchés par une libération échoue (exception) plutôt que de
+  ne l'ouvre. L'interrupteur n'a pas de case à lui (L241) : il suit le mode enregistré dans
+  `CorrectionManager` (« Immédiat » et « Programmé » l'allument, « Manuel » l'éteint jusqu'à
+  « Publier », `correctionSwitchFor`) ; le formulaire de distribution n'y touche pas. « Visibles »
+  chez le prof (`getCorrectionReleaseStatus`) tient compte des deux. Les dates de ces écrans s'affichent
+  à l'heure du lieu (`toDatetimeLocal`, `src/lib/utils/datetime-local.ts`), jamais en UTC. Le décompte des élèves touchés par une libération échoue (exception) plutôt que de
   compter un sous-ensemble silencieux d'élèves.
+  Le badge « Corrections disponibles » de l'élève (carte et page) et les choix « Avec réponses » /
+  « Avec corrigé » de son PDF suivent cette règle : ils apparaissent si au moins un exercice de SA
+  copie a sa correction visible, pas sur l'interrupteur seul (`fetchAssignmentsWithCorrections`
+  pour la liste ; lecture en panne : pas de badge). _Vérifié le 2026-12-23._
   Une correction cachée ne part jamais au navigateur : ni par la page de l'élève, ni par un lien sans
   compte. Un appel direct à la base ne la donne pas non plus (`20261222131834`) : `exercise_versions`
-  est fermée à l'élève qui n'a l'exercice que par une fiche, et les deux fonctions de lien retirent
-  la correction (`without_corrections`), sauf sujet d'évaluation passée par le lien du cahier.
+  est fermée à l'élève qui n'a l'exercice que par une fiche, et les deux fonctions de lien ne rendent
+  de chaque exercice que `id`, `title` et `generic_functions` (`without_exercise_content`,
+  `20261223083932`), sauf sujet d'évaluation passée par le lien du cahier. Donc pas non plus les
+  **formules des valeurs tirées** (« aire = L × l » donne la réponse) : le serveur lit le contenu
+  lui-même et la page d'un lien reçoit l'énoncé rempli, sans ses variables (L237). Un exercice
+  **public** reste lisible par tous, correction comprise, même placé dans une fiche.
 - **Fiche d'automatismes** : exercices ordinaires dont l'énoncé est une série figée (graine fixe,
   même copie pour la classe), créés par script (sur le modèle de `scripts/create-automatismes-droites-1spe.ts`) —
   [ADR 0011](../adr/0011-fiche-d-automatismes-figee-par-graine.md),
@@ -819,7 +837,7 @@ par `loadBranches` / `withBranches` de `worksheet-classification.ts`, liens de p
 page et titre en base « Suites · Entraînement technique » (amendement du 2026-11-20) ; sans
 notion → la catégorie seule ; ni l'une ni l'autre → `title`. Titre libre, ou
 autres types → le titre seul, ni notions ni catégorie dessous. Chaque notion commence
-par une majuscule (`notionLabel`). En anglais : catégorie traduite (Technical practice, Applications, Fluency, Review ; « Fluency » pour Automatismes, David, 2026-11-19), notions et branche sous leur
+par une majuscule (`notionLabel`). En anglais : catégorie traduite (Technical practice, Applications, Fluency, Review, Going further ; « Fluency » pour Automatismes, David, 2026-11-19), notions et branche sous leur
 nom anglais (`translations.en.name` du nœud, ADR 0043 ; `englishName`, lu par `loadBranches`,
 `loadWorksheetClassifications` et `withBranches` dans `name_en` / `branch_en`) : « Sequences » en
 grand, « Arithmetic sequences · Geometric sequences » dessous. Il suffit qu'**un** nom à imprimer
@@ -834,7 +852,11 @@ français du niveau (David, 2026-11-25) ; aucun niveau →
 rien (`{{level_badges}}`, `levels()` du générateur ; `{{level}}` / `{{level_short}}` restent
 remplis pour les gabarits des profs ; un gabarit sans `{{title_sub}}`, style d'un prof écrit avant, reçoit dans `{{title}}` le titre complet « notions · catégorie » ; un gabarit avec
 `{{title_sub}}` mais sans `{{title_notions}}`, écrit avant le 2026-11-20, garde les notions en
-grand au lieu de la branche, `PrintedTitle.flat` et `notions`). Ces données arrivent au PDF par chaque chemin : éditeur du
+grand au lieu de la branche, `PrintedTitle.flat` et `notions`). **Mention « Facultatif »** d'une fiche
+`going_further` (`optionalNotice`, ADR 0041 amendé le 2026-12-24) : à l'écran, dans `WorksheetHeader` et
+sur la fiche ouverte par un lien (`cours/[token]/fiche`, `cahier/[token]/fiche`) ; au PDF, posée par le générateur devant les
+énoncés, hors du gabarit, donc dans tous les styles et sous un titre libre, copie du prof comprise ;
+rien sur les Réponses ni le Corrigé (`aller-plus-loin.test.ts`). Ces données arrivent au PDF par chaque chemin : éditeur du
 prof (`GET /api/worksheets/[id]`, `classifications`), vue de l'élève et aperçu d'affectation
 (`grades`, `category`, `custom_title`, `classifications` de `StudentWorksheetView`), corrigé de
 classe, liens de partage (fonctions SQL). Les onze autres styles de Chiphre n'ont que leur fiche et prennent les autres formes du
@@ -991,7 +1013,7 @@ _Vérifié le 2026-12-08._
 (`heading` : `{{exercises}}` ; `badge` : `{{exercises_badge}}`) ne changent que la présentation. L'aperçu markdown à l'écran de `PdfPreview` passe par le
 même document (`renderMarkdownPreview`) : mêmes ordre, numéros, sections et « correction non
 écrite » que le PDF. Communs aux deux
-PDF : titre d'exercice avec ses formules (`processTableCellContent`), ordre et numérotation
+PDF : titre d'exercice avec ses formules et son code en ligne (`processTableCellContent`), ordre et numérotation
 (chiffres arabes, ADR 0030 ; `exercise_order` côté prof), points en « pt » / « pts » de
 `documentLabels` (aussi en anglais) quand le type les imprime (`display.showPoints`), cadres de
 réponse (ci-dessous), exercice hors section après des sections sous
@@ -1217,7 +1239,7 @@ d'automatismes (`labyrinthesAFiger`), l'énoncé garde le bloc sans `case:`, le 
 gras (`generateRayerTypst`), l'élève barre au crayon ; `solution: oui` : les cases à rayer grisées et
 barrées en diagonale (jamais un trait horizontal, confondu avec le signe moins). Série d'automatismes
 (`grillesARayerAFiger`) : l'énoncé garde le bloc sans `case:`, le corrigé le même bloc (même graine) avec
-`solution: oui` à la place de `rayer:` ; une case par grille ; mêmes refus. Des **engrenages** (` ```engrenages `, chantier `outil-engrenages`) comptent une figure ; le PDF les dessine à l'arrêt (`generateEngrenagesTypst`), sans animation ; le bloc n'a pas de case. Une **grille yohaku** (` ```yohaku `, chantier `outil-yohaku`) compte une figure ; le PDF dessine la grille et ses totaux, cases à remplir vides (`generateYohakuTypst`). Dans une série d'automatismes (`yohakusARemplir`), l'énoncé garde le bloc sans `case:`, le corrigé le même bloc avec `solution: oui` (la solution de l'auteur ; d'autres remplissages sont justes) ; une case par grille ; mêmes refus que le robot. Une **formule de tableur** (` ```tableur `, chantier `outil-formule-tableur`) compte une figure ; le PDF dessine la feuille en `#table`, cellules `?` vides au trait épais (`generateTableurTypst`). Dans une série d'automatismes (`tableursARemplir`), l'énoncé garde le bloc sans `case:` (l'élève écrit la formule au crayon), le corrigé le même bloc avec `solution: oui` (les formules de l'auteur ; d'autres formules sont justes) ; une case par cellule `?` ; mêmes refus que le robot. Un **échiquier** (` ```echiquier `, chantier `outil-echiquier`) compte une figure ; le PDF dessine le tableau de l'auteur, ou, à construire, un tableau vide d'une ligne et d'une colonne de plus et les listes dessous (`generateEchiquierTypst`) ; avec `griser:`, la consigne « Puis hachure les lignes et les colonnes qui ne servent pas. » sous les listes, et le tableau de l'auteur hachuré sur les lignes et colonnes à griser. Dans une série d'automatismes (`echiquiersAConstruire`), l'énoncé garde le bloc sans `case:`, le corrigé le même bloc avec `solution: oui` (le tableau de l'auteur) ; une case par échiquier ; mêmes refus que le robot. Un **schéma en barres à compléter** (` ```schema-barres ` à nombres cachés `?12`, outil n° 32) : le PDF dessine un cadre vide à la place de chaque nombre caché, et les nombres avec `solution: oui` (`generateSchemaBarresTypst`) ; dans une série d'automatismes (`schemasACompleter`), l'énoncé garde le bloc sans `case:`, le corrigé le même bloc avec `solution: oui` ; une case par nombre caché ; mêmes refus que le robot. Un **motif à continuer** (` ```motif `, chantier `outil-motif-suivant`) compte une figure ; le PDF dessine les étapes données puis la grille vide de la dernière (quadrillage pour les jetons, grille de points pour les allumettes, `generateMotifTypst`). Dans une série d'automatismes (`motifsAConstruire`), l'énoncé garde le bloc sans `case:`, le corrigé le même bloc avec `solution: oui` (l'étape attendue dessinée dans la grille) ; une case par motif ; mêmes refus que le robot. Un **programme Python à écrire** (` ```python-a-ecrire `, outil 49) compte une figure ; le PDF imprime le départ en bloc de code, jamais la solution (`generatePythonAEcrireTypst`) ; une série d'automatismes le refuse comme les autres questions à programme (« question à programme (tortue, calcul, Python) »). Une
+`solution: oui` à la place de `rayer:` ; une case par grille ; mêmes refus. Des **engrenages** (` ```engrenages `, chantier `outil-engrenages`) comptent une figure ; le PDF les dessine à l'arrêt (`generateEngrenagesTypst`), sans animation ; le bloc n'a pas de case. Un **tri animé** (` ```tri `, outil n° 127) compte une figure ; le PDF dessine les barres dans l'ordre de départ (`generateTriTypst`), sans bouton ni compteur ; le bloc n'a pas de case. Une **grille yohaku** (` ```yohaku `, chantier `outil-yohaku`) compte une figure ; le PDF dessine la grille et ses totaux, cases à remplir vides (`generateYohakuTypst`). Dans une série d'automatismes (`yohakusARemplir`), l'énoncé garde le bloc sans `case:`, le corrigé le même bloc avec `solution: oui` (la solution de l'auteur ; d'autres remplissages sont justes) ; une case par grille ; mêmes refus que le robot. Une **formule de tableur** (` ```tableur `, chantier `outil-formule-tableur`) compte une figure ; le PDF dessine la feuille en `#table`, cellules `?` vides au trait épais (`generateTableurTypst`). Dans une série d'automatismes (`tableursARemplir`), l'énoncé garde le bloc sans `case:` (l'élève écrit la formule au crayon), le corrigé le même bloc avec `solution: oui` (les formules de l'auteur ; d'autres formules sont justes) ; une case par cellule `?` ; mêmes refus que le robot. Un **échiquier** (` ```echiquier `, chantier `outil-echiquier`) compte une figure ; le PDF dessine le tableau de l'auteur, ou, à construire, un tableau vide d'une ligne et d'une colonne de plus et les listes dessous (`generateEchiquierTypst`) ; avec `griser:`, la consigne « Puis hachure les lignes et les colonnes qui ne servent pas. » sous les listes, et le tableau de l'auteur hachuré sur les lignes et colonnes à griser. Dans une série d'automatismes (`echiquiersAConstruire`), l'énoncé garde le bloc sans `case:`, le corrigé le même bloc avec `solution: oui` (le tableau de l'auteur) ; une case par échiquier ; mêmes refus que le robot. Un **schéma en barres à compléter** (` ```schema-barres ` à nombres cachés `?12`, outil n° 32) : le PDF dessine un cadre vide à la place de chaque nombre caché, et les nombres avec `solution: oui` (`generateSchemaBarresTypst`) ; dans une série d'automatismes (`schemasACompleter`), l'énoncé garde le bloc sans `case:`, le corrigé le même bloc avec `solution: oui` ; une case par nombre caché ; mêmes refus que le robot. Un **motif à continuer** (` ```motif `, chantier `outil-motif-suivant`) compte une figure ; le PDF dessine les étapes données puis la grille vide de la dernière (quadrillage pour les jetons, grille de points pour les allumettes, `generateMotifTypst`). Dans une série d'automatismes (`motifsAConstruire`), l'énoncé garde le bloc sans `case:`, le corrigé le même bloc avec `solution: oui` (l'étape attendue dessinée dans la grille) ; une case par motif ; mêmes refus que le robot. Un **programme Python à écrire** (` ```python-a-ecrire `, outil 49) compte une figure ; le PDF imprime le départ en bloc de code, jamais la solution (`generatePythonAEcrireTypst`) ; une série d'automatismes le refuse comme les autres questions à programme (« question à programme (tortue, calcul, Python) »). Une
 série d'automatismes refuse toute question à programme (tortue, calcul, Python), elle se fait à l'écran
 (David, 2026-11-14) : « <id> : une question à programme (tortue, calcul, Python) ne peut pas entrer
 dans une série d'automatismes » (`figer`, avant le compte des cases).

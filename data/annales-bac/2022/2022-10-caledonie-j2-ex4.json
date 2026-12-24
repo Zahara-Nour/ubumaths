@@ -1,0 +1,13 @@
+{
+	"title": "Sept questions : cinq sur les suites, asymptotes, primitive",
+	"category": "synthese",
+	"format": "mcq",
+	"themes": ["suites", "limites-suites", "limites-fonctions", "primitives"],
+	"points": ["TSPE-578", "TSPE-447", "TSPE-580", "TSPE-404", "TSPE-468", "1SPE-377"],
+	"tags": [],
+	"official": "22-MATJ2NC1",
+	"notes": [
+		"Question 2 : « On peut affirmer que : » manque dans la source, repris de l'officiel.",
+		"Question 7 : une primitive n'est déterminée qu'à une constante près ; énoncé gardé, remarque dans la correction."
+	]
+}

@@ -7,6 +7,7 @@
 
 	Props:
 	- level: niveau calculé lu par la page
+	- offProgramme: case « Hors programme » cochée à l'écran (rien à signaler, même avant d'enregistrer)
 	- notionLabel: nom d'une notion de l'exercice, d'après son identifiant
 -->
 
@@ -19,14 +20,15 @@
 
 	interface Props {
 		level?: ExerciseLevel | null;
+		offProgramme?: boolean;
 		notionLabel?: (nodeId: string) => string | undefined;
 	}
 
 	// Variables
 
-	let { level = null, notionLabel = () => undefined }: Props = $props();
+	let { level = null, offProgramme = false, notionLabel = () => undefined }: Props = $props();
 
-	let problem = $derived(level ? levelProblem(level) : null);
+	let problem = $derived(level && !offProgramme ? levelProblem(level) : null);
 	let unlinkedNames = $derived(
 		(level?.unlinkedNodeIds ?? []).map((id) => notionLabel(id) ?? 'une notion')
 	);

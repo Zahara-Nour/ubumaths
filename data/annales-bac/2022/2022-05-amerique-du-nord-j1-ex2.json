@@ -1,0 +1,21 @@
+{
+	"title": "Un gâteau qui refroidit à la sortie du four",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites"],
+	"points": [
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-384",
+		"TSPE-387",
+		"TSPE-577",
+		"TSPE-596",
+		"TSPE-392",
+		"1SPE-225"
+	],
+	"tags": ["python"],
+	"official": "22-MATJ1AN1",
+	"notes": [
+		"Définition de la suite coupée en deux (texte puis formule hors ligne) pour tenir sur un écran de téléphone ; mots inchangés."
+	]
+}

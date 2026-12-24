@@ -1,0 +1,16 @@
+{
+	"title": "Vrai ou faux : intégrale, combinaisons, plan médiateur",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": [
+		"calcul-integral",
+		"logarithme",
+		"denombrement",
+		"geometrie-espace",
+		"geometrie-avec-coordonnees"
+	],
+	"points": ["TSPE-488", "TSPE-313", "TSPE-366", "TSPE-336", "TSPE-565", "TSPE-358"],
+	"tags": [],
+	"official": null,
+	"notes": []
+}

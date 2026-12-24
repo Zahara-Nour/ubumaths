@@ -1056,7 +1056,10 @@ début d'ensemble, une comparaison) : la carte réaffiche `x\text{ pour }x>2`, c
 propriétés et la liste disent l'ensemble (« ]2 ; +∞[ »). Plusieurs formules font une fonction
 par morceaux (ci-dessous). Dans le champ « Écriture mathématique » de la console,
 « pour » devient un mot comme « sur » (le « Modèle : » sous le champ devient alors `x > 2, 2 < x < 4, x ≠ 0`, dans la lettre de la définition), et « ou », « et » seulement après lui (`f(t) = et` reste
-e·t). Dans la carte d'une fonction, l'espace tapée se voit comme dans la console
+e·t). Dans ce champ comme dans celui des cartes
+(`DefinitionField`, V359), un exposant fait d'un nombre reste entier en haut et la suite redescend (`2^20+1` →
+2²⁰ + 1 ; V357, `leave-exponent.ts`, [calculatrice.md](calculatrice.md#le-clavier-k2)).
+Dans la carte d'une fonction, l'espace tapée se voit comme dans la console
 (`mathModeSpace` = `\,`, comme la carte d'une valeur ; David, 2026-11-28) : `DefinitionField` la
 retire avant de ranger (`x\,+\,1` → `x + 1`), et au bout d'un dénominateur simple elle sort
 d'abord de la fraction (`1/x pour …`). Sans espace, MathLive colle les lettres (`xpour`) :
@@ -2428,11 +2431,15 @@ valeurs, suites et listes ont la leur depuis le lot 4a, points et courbes depuis
   l'erreur est sur le champ (`aria-invalid`, message relié par `aria-describedby`) ; **Échap**
   rétablit l'ancienne valeur (et ne ferme alors pas la console). La lettre (`f(t)`) et
   l'intervalle (`sur [0 ; 1]`) se règlent toujours dans le champ.
-- **Virgule décimale dans la carte d'une fonction ou d'une suite** : le champ rend une virgule NUE
-  (`3,5`), que la lecture LaTeX prenait pour un séparateur (« « 3,5 » n'est pas une expression
-  valide », signalé par David le 2026-11-29). `withDecimalCommas` (`mathfield.ts`) en fait `3{,}5`
-  entre deux chiffres, avant le découpage de « pour » / « sur » — la règle de la console, où
-  `max(1,2)` est refusé (« ; » sépare les valeurs).
+- **Virgule décimale dans toutes les cartes** (valeur, fonction, suite, courbe, point ; V360) : le
+  champ rend une virgule NUE (`3,5`), que la lecture LaTeX prenait pour un séparateur (« « 3,5 »
+  n'est pas une expression valide », signalé par David le 2026-11-29). `withDecimalCommas`
+  (`mathfield.ts`) en fait `3{,}5` entre deux chiffres, avant le découpage de « pour » / « sur »,
+  sans regarder le type de l'objet ; `tidyDecimalCommas` (`tidy-decimal.ts`, commun avec
+  `NaturalField`) le fait déjà pendant la frappe, sinon `1,5/2` devenait 1,(5/2). Règle de la
+  console (ADR 0046) : `max(1,2)` est refusé, « Sépare les valeurs avec « ; » : max(1 ; 2) »
+  (`commaRefusalLatex`, `decimal-comma.ts`), et rien n'est rangé. Le refus d'une carte s'écrit sous le
+  champ, sur toute la largeur (style de `DefinitionField`) : à côté, il débordait et se coupait.
 - **Fonction par morceaux au repos** (chantier `carte-morceaux-lignes`, phase 0 validée par David
   le 2026-11-29) : un morceau par ligne derrière l'accolade (`\begin{cases}`, « pour » devant
   chaque condition, « sinon » en dernier) — sur une ligne, `… pour x ≠ 0, 1 pour x = 0` se lisait
@@ -3402,7 +3409,7 @@ Doc du moteur : [mathast/README.md](mathast/README.md).
 - `.réciproque`, « Réciproque », `f⁻¹` — `computeReciprocal` (`src/lib/mathAST/reciprocal/`, [mathast/reciproque.md](mathast/reciproque.md)) ; lettres des paramètres : `solve` puis `textbookWriting`
 - `.résoudre`, « Résoudre » — `src/lib/mathAST/pedagogical-solve/`, vérifié par `solve-steps-check.ts` ; les valeurs remarquables d'abord, avec leur étape (`cos(π/3)x = 1` → `½x = 1`, puis « On multiplie par 2 »)
 - `.intégrer` — réponse : `integration` (`integrate.command.ts`) ; « Comment ? » : `src/lib/mathAST/pedagogical-integration/` niveau lycée, vérifié par `integrate-steps-check.ts`
-- `.domaine` — réponse : `computeDomain` (`domain.command.ts` refuse ce qu'il ne résout pas), écrite par `domainToLatex` ; « Comment ? » : `src/lib/mathAST/pedagogical-domain/` niveau lycée, vérifié par `domain-steps-check.ts`
+- `.domaine` — réponse : `computeDomain` (`domain.command.ts` refuse ce qu'il ne résout pas), écrite par `domainToLatex` ; « Comment ? » : `src/lib/mathAST/pedagogical-domain/` niveau lycée, vérifié par `domain-steps-check.ts` ; les valeurs remarquables d'abord, avec leur étape (`1/(x − cos(π/3))` → `ℝ \ {1/2}`, D31, 2026-12-24)
 - `.évaluer` — réponse : `eval.command.ts` — `substitute`, refus d'une valeur interdite (`forbiddenValue`, `mathAST/eval/forbidden-value.ts`, exact), puis `evaluate` ; la ligne est une formule (`evaluatedLine`, voir ci-dessous) ; « Comment ? » : `src/lib/mathAST/pedagogical-arithmetic/` niveau collège, vérifié par `evaluate-steps-check.ts`
 - `.limite` — réponse : `evaluateLimit` (`mathAST/limits`) ; « Comment ? » : `generatePedagogicalLimitSteps` (`src/lib/mathAST/pedagogical-limits/`) niveau lycée, vérifié par `limit-steps-check.ts`
 - `.asymptotes` — réponse du registre (`asymptotes.command.ts`, `mathAST/analysis/asymptotes.ts`, PR C10b-4, 2026-12-04) : une phrase par asymptote, montrée en LaTeX dans la carte comme `.tangente` (`conduite/line.ts`), approchées dites comme telles (« Asymptote horizontale (approchée) : y ≈ 1,5708 en +∞ ») ; pas de « Comment ? ». La vue Graphe pose la même ligne

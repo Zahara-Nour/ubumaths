@@ -1,0 +1,22 @@
+{
+	"title": "De la courbe de la dérivée à l'étude de la fonction",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["derivation", "convexite", "limites-fonctions", "exponentielle"],
+	"points": [
+		"TSPE-588",
+		"TSPE-580",
+		"TSPE-581",
+		"TSPE-413",
+		"TSPE-416",
+		"1SPE-272",
+		"TSPE-420",
+		"TSPE-417"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : comparé à la version typ et à l'image.",
+		"Points TCOMP non ajoutés : la limite en −∞ demande une croissance comparée, absente du programme de Terminale complémentaires."
+	]
+}

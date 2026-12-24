@@ -1,0 +1,15 @@
+{
+	"title": "La suite récurrente de la fonction 4x/(1 + 3x) et un seuil",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites"],
+	"points": ["1SPE-377", "TSPE-386", "TSPE-385", "TSPE-432", "TSPE-392", "1SPE-225", "TSPE-577"],
+	"tags": ["python"],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : comparé à la version typ et à l'image.",
+		"3.a : « la plus petite valeur P tel que » corrigé en « telle que » (la version typ dit « le plus petit entier naturel P tel que ») ; « 0,5 » écrit « 0.5 » dans le programme, comme l'exige Python.",
+		"3.a : le sujet dit « pour tout réel positif E » ; pour E = 0 la boucle ne s'arrêterait pas ; signalé à l'élève par une remarque.",
+		"Question 4 : le sujet suppose uₙ ≠ 1 sans le dire ; la correction le justifie en 4.a."
+	]
+}

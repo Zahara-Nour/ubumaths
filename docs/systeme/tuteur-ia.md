@@ -317,6 +317,9 @@ sous-traitants (§ 3.6 bis, « non activé ») : DPA à conclure **avant** de d�
   Expiration 1 h, 24 h ou 7 jours ; purge quotidienne `cleanup-all` à 02:00 UTC.
 - `/tuteur` et `/exercice/[slug]` : rien d'autre que les compteurs.
 
+**Jamais photographié** : `ChatBot` et `TutorChat` portent `data-capture="exclude"`. L'image jointe à un
+signalement (« Un souci ? », [surveillance-des-erreurs.md](surveillance-des-erreurs.md)) laisse leur place vide.
+
 **Stocké dans le navigateur** : `ChatBot` garde tout l'historique, images en base64 comprises, dans
 `localStorage['chatHistory:<id du compte>']` (`src/lib/utils/chat-history.ts`). Sur un appareil
 partagé (constat T17, 2026-10-13) : à l'ouverture du chat, les conversations des autres comptes et

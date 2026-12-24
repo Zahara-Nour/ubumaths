@@ -387,6 +387,12 @@ _Vérifié le 2026-12-08._
   non plus (MathLive écoute un élément `inputmode="none"`). Les touches passent par
   `NaturalField.press(action)`, qui insère comme une frappe (un opérateur finit le mot et sort d'un
   dénominateur simple). Les touches ne prennent pas le focus (`pointerdown` empêché).
+- **Exposant au clavier de l'ordinateur** (V357, `leaveNumberExponent`,
+  `src/lib/atelier/leave-exponent.ts`) : un nombre
+  reste en haut en entier, signe et virgule compris (`2^20`, `2^-3`, `2^0,5`) ; ce qui suit redescend
+  seul (`2^20+1` → 2²⁰ + 1, `x^2+1` → x² + 1). Un exposant avec une lettre (`x^n+1`) ou rempli aux
+  touches dessinées (▢^▢) se quitte par →. `smartSuperscript` de MathLive est coupé : il sortait
+  après un seul chiffre (« 2²0 »).
 - **Contenu** (`keyboard.ts`) : pavé fixe 4 × 6 (`fixedPad` : 7 8 9 ( ) ⌫ · 4 5 6 × ÷ ▢/▢ · 1 2 3
   - − x · 0 , ×10ⁿ Ans ↵), la touche de l'application en accent (`x` au lycée ; « ÷ reste » au
     collège, qui apporte le modèle `diviser ▢ par ▢`, x restant dans « Outils › Lettres » ; ⇥ dans Statistiques, `n` dans Suites) ; bloc de 12 touches par préréglage en Calculs, propre à l'application en Statistiques (3 touches de grille), Résoudre et Suites (`appBlock`) ; « Outils » par familles (liste à hauteur fixe sur téléphone, au plus `min(21rem, 40dvh)` sur ordinateur, qui défile dedans sans recouvrir la saisie, V229)
@@ -459,7 +465,7 @@ _Vérifié le 2026-12-08._
   champ réponse (carte de cours), pas de copie. Une réponse en texte, un refus, l'aide : rien.
 - **Ctrl + K** : la dernière calculatrice montée dont le bouton se voit (l'aperçu garde ses
   onglets cachés montés).
-- **Boutons flottants** marqués `data-sous-calculatrice` (signaler un bug, compagnon) : masqués
+- **Boutons flottants** marqués `data-sous-calculatrice` (compagnon) : masqués
   tant qu'elle est ouverte (`body.calculatrice-ouverte`) ; « Signaler » du serveur de dev
   (`data-au-dessus-de-la-barre`) remonte au-dessus de la barre.
 

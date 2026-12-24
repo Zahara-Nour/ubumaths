@@ -10,6 +10,7 @@
 	import * as Dialog from '#lib/components/ui/dialog/index.ts';
 	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import MySelect from '#lib/components/MySelect.svelte';
+	import { toDatetimeLocal } from '#lib/utils/datetime-local.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import {
 		compileTypstDocument,
@@ -86,7 +87,7 @@
 	let releaseMode = $state<CorrectionReleaseMode>(initialAssignment.correction_release_mode);
 	let scheduledDate = $state<string>(
 		initialAssignment.correction_release_at
-			? new Date(initialAssignment.correction_release_at).toISOString().slice(0, 16)
+			? toDatetimeLocal(initialAssignment.correction_release_at)
 			: ''
 	);
 
@@ -119,10 +120,13 @@
 	let isCorrectionsReleased = $derived(correctionStatus?.isReleased ?? false);
 	let hasChanges = $derived(
 		releaseMode !== assignment.correction_release_mode ||
+			// Distribution d'avant L241 : le mode est choisi, les corrections restées coupées
+			(!assignment.show_corrections &&
+				(releaseMode === 'immediate' || releaseMode === 'scheduled')) ||
 			(releaseMode === 'scheduled' &&
 				scheduledDate !==
 					(assignment.correction_release_at
-						? new Date(assignment.correction_release_at).toISOString().slice(0, 16)
+						? toDatetimeLocal(assignment.correction_release_at)
 						: ''))
 	);
 

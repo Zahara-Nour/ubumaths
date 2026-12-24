@@ -57,6 +57,7 @@
 	import { fetchBatchStudents } from '#lib/worksheets/batch-students.ts';
 	import type { CopyRecipient } from '#lib/worksheets/student-copies.ts';
 	import UntranslatedExercisesNotice from '#lib/components/worksheets/UntranslatedExercisesNotice.svelte';
+	import OffProgrammeNotice from '#lib/components/worksheets/OffProgrammeNotice.svelte';
 	import WorksheetCitationsNotice from '#lib/components/worksheets/WorksheetCitationsNotice.svelte';
 	import WorksheetVersionsBar from '#lib/components/worksheets/WorksheetVersionsBar.svelte';
 	import WorksheetTracksCard from '#lib/components/worksheets/WorksheetTracksCard.svelte';
@@ -350,6 +351,11 @@
 			const data = await response.json();
 			if (response.ok) {
 				assignments = data.assignments || [];
+				// L'affectation ouverte suit : son état de correction vient d'être relu (L241)
+				if (selectedAssignment) {
+					const openId = selectedAssignment.id;
+					selectedAssignment = assignments.find((a) => a.id === openId) ?? null;
+				}
 				return true;
 			}
 		} catch (err) {
@@ -691,6 +697,12 @@
 					<UntranslatedExercisesNotice
 						exercises={worksheet.exercises ?? []}
 						config={worksheet.config}
+						class="mb-4"
+					/>
+
+					<OffProgrammeNotice
+						exercises={worksheet.exercises ?? []}
+						type={worksheet.type}
 						class="mb-4"
 					/>
 

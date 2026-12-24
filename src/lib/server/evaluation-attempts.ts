@@ -13,7 +13,8 @@
  * - ENVOYER (Q35-Q37, Q39) : le serveur régénère, corrige (`validateAnswer`),
  *   applique le barème, écrit réponses et note, puis alimente le SRS avec SON
  *   verdict. Tout verdict venu du navigateur est ignoré. Course : envoi reçu
- *   après temps limite + 30 s → note 0, aucune réponse comptée. Q59 : la
+ *   après temps limite + 30 s → note 0, réponses données gardées
+ *   pour les révisions seulement (ADR 0060, `lateReviewsOf`). Q59 : la
  *   correction a un budget de temps total (`grading-budget.ts`) ; au-delà, les
  *   questions restantes valent 0 et la copie est quand même close et notée.
  *
@@ -52,7 +53,11 @@ import {
 	type QuestionVerdict,
 	type SubmittedAnswer
 } from '#lib/questions/grading.ts';
-import { gradeWithinBudget, type GradingBudget } from '#lib/server/grading-budget.ts';
+import {
+	GRADING_BUDGET_EXCEEDED_FEEDBACK,
+	gradeWithinBudget,
+	type GradingBudget
+} from '#lib/server/grading-budget.ts';
 import { toOriginalChoiceValues } from '#lib/questions/choice-case.ts';
 import { detailsWithinBudget, submittedCopyDetails } from '#lib/server/corrected-detail.ts';
 import type { ValidationStatus } from '#lib/questions/types.ts';
@@ -176,6 +181,50 @@ export function srsReviewsOf(
 		// Idée 4 : lu sur la copie figée par le serveur (demi-réussite, trace « en QCM »)
 		...(isAnsweredAsChoice(question.instance) && { answeredAsChoice: true })
 	}));
+}
+
+/**
+ * Course envoyée hors délai (ADR 0060) : la note reste 0, mais les réponses
+ * données comptent pour les révisions et les acquis. Une révision par réponse
+ * réellement donnée et corrigée ; une question vide, une case choix illisible ou
+ * une réponse laissée faute de budget (Q59) n'en laisse aucune.
+ */
+export function lateReviewsOf(
+	questions: ReadonlyArray<{
+		stored: { position: number; template_id: string; delay_seconds: number | null };
+		instance: QuestionInstance;
+	}>,
+	answers: SubmitInput['answers'],
+	timeLimitSeconds: number | null,
+	budget?: GradingBudget
+): SeriesReview[] {
+	const byPosition = new Map(answers.map((answer) => [answer.position, answer]));
+	const given = questions.flatMap(({ stored, instance }) => {
+		const sent = byPosition.get(stored.position);
+		if (!sent?.values) return [];
+		const converted = toOriginalChoiceValues(instance, sent.values);
+		if ('error' in converted) return [];
+		return [{ stored, instance, sent, answer: { ...sent, values: converted.values } }];
+	});
+	const { verdicts } = gradeWithinBudget(given, budget);
+	const graded = given
+		.map((item, index) => ({ ...item, verdict: verdicts[index] }))
+		.filter(
+			({ verdict }) =>
+				verdict.status !== 'empty' && verdict.feedback !== GRADING_BUDGET_EXCEEDED_FEEDBACK
+		);
+	return srsReviewsOf(
+		graded.map(({ instance, verdict }) => ({ ...verdict, instance })),
+		graded.map(({ stored }) => stored.template_id),
+		graded.map(({ stored, sent }) =>
+			evaluationTraceOf({
+				form: 'course',
+				delaySeconds: stored.delay_seconds,
+				timeLimitSeconds,
+				sent
+			})
+		)
+	);
 }
 
 /** Supprime des lignes en service_role, avec contrôle : la RLS n'y est pour rien, une panne si */
@@ -810,7 +859,8 @@ export async function submitEvaluationAttempt(
 	const questions = await regenerateAttempt(service, attemptId);
 	const totalQuestions = questions.length;
 
-	// Q37 : Course reçue trop tard → close à 0, aucune réponse comptée
+	// Q37 : Course reçue trop tard → close à 0, aucune réponse comptée dans la note
+	// (elles partent aux révisions une fois la séance close, `lateReviewsOf`)
 	const deadlineMs =
 		session.mode === 'course' && session.time_limit && session.created_at
 			? new Date(session.created_at).getTime() + (session.time_limit + COURSE_GRACE_SECONDS) * 1000
@@ -922,8 +972,8 @@ export async function submitEvaluationAttempt(
 	}
 
 	if (!late) {
-		// Q39 : le verdict du SERVEUR alimente le SRS (révision corrigée par
-		// l'application : ni meilleur-du-jour ni auto-évaluation, ADR 0016).
+		// Q39 : le verdict du SERVEUR alimente le SRS (corrigé par
+		// l'application, jamais une auto-évaluation).
 		// PR 4 bis : traces au lieu `evaluation`, écrites au client service (la
 		// policy élève refuse ce lieu) ; FSRS et paquet au client de l'élève.
 		const form = session.mode === 'course' ? 'course' : 'interactive';
@@ -952,6 +1002,19 @@ export async function submitEvaluationAttempt(
 			);
 		} catch (xpError) {
 			logger.error('[evaluation-attempts] XP non attribuée :', xpError);
+		}
+	} else {
+		// ADR 0060 : hors délai, ni note ni XP, mais les réponses données comptent pour
+		// les révisions. La copie est déjà close : une panne ici se journalise.
+		try {
+			await recordSeriesReviews(
+				userClient,
+				userId,
+				lateReviewsOf(questions, input.answers, session.time_limit, actors.gradingBudget),
+				{ logLabel: '[evaluation-attempts]', attemptsClient: service }
+			);
+		} catch (lateError) {
+			logger.error('[evaluation-attempts] Réponses hors délai non enregistrées :', lateError);
 		}
 	}
 

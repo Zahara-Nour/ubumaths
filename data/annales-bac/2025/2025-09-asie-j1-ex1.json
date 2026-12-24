@@ -1,0 +1,26 @@
+{
+	"title": "Cinq affirmations sur une fonction avec exponentielle",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": [
+		"derivation",
+		"equations-differentielles",
+		"convexite",
+		"continuite-tvi",
+		"calcul-integral"
+	],
+	"points": [
+		"TSPE-413",
+		"TSPE-473",
+		"TSPE-420",
+		"TSPE-416",
+		"TSPE-581",
+		"TSPE-430",
+		"TSPE-488"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Affirmation 2 : aucun point TSPE ne dit « vérifier qu'une fonction est solution d'une équation différentielle » ; TSPE-473 est le plus proche."
+	]
+}

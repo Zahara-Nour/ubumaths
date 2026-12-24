@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-22, après #4463._
+_Mis à jour le 2026-12-24, décision 2 adoptée, phase 0 de la PR 7 à valider._
 
-- **État** : PR 1 (#4446), PR 2 (#4452) et PR 3 (#4463) mergées : CodeQL une fois par nuit, shards équilibrés, corpus découpé, **tests ciblés sur les PR de code** et suite entière sur `main` toutes les 2 heures (`suite-entiere-main.yml`). Premier passage lancé à la main après le merge (run 51128165364) : **vert**, 7 jobs, le plus long 544 s (tests client 2/2) ; il sert de référence aux passages planifiés.
-- **Prochaine action** : (1) regarder la CI de la première PR de code ouverte après #4463 : jobs de tests en portée « cible », durée, nombre de tests lancés ; (2) le 2026-12-23, vérifier le CodeQL de 03:47 UTC (`gh run list --workflow codeql.yml`) et les passages planifiés de la nuit (`gh run list --workflow suite-entiere-main.yml`) ; (3) ensuite, décision 2 de David : essai de « Vercel pendant la CI de la version » (CI rouge puis relancée, `vercel-ignore-build.sh`), qui amende l'ADR 0021 ; puis décision 3 (Type Check sauté sur le commit de version, avec les tests client en 4 shards).
-- **En attente de David** : rien.
-- **Pièges en cours** : le chemin ciblé n'a pas encore été vu en CI (#4463 touchait `.github/`, donc suite entière) ; vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`) ; un rouge de `suite-entiere-main.yml` est rejoué toutes les 2 heures jusqu'au vert.
+- **État** : PR 1 (#4446), PR 2 (#4452), PR 3 (#4463), PR 4 (#4472), PR 5 (#4497, partage des tests ciblés entre les shards au-delà de 50) et PR 6 (#4499, calcul des tests liés en échec → job rouge au lieu de la suite entière) mergées.
+- **Prochaine action** : (1) PR 7, décision 2 adoptée par David le 2026-12-24 : phase 0 écrite en fin de journal, **à faire valider avant de coder** ; puis tests rouges, `scripts/deploy-prod.sh`, ADR 0021 amendé ; (2) à la mise en prod suivante, lire la ligne `ignoreCommand : … dernier déploiement …` du journal de construction de Vercel ; (3) décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards). Cron de la suite entière : David a dit non (2026-12-24), il reste à 2 heures.
+- **En attente de David** : validation de la phase 0 de la PR 7 (section « Décision 2 adoptée », 6 comportements ; point à regarder : la garde 2, qui lit Vercel avant d'avancer `production` tôt).
+- **Pièges en cours** : un job de tests rouge « Calcul des tests liés en échec » se relance (si l'échec revient : étiquette `ci-complete` puis « Re-run all jobs », pas « Re-run failed jobs ») ; vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`) ; un rouge de `suite-entiere-main.yml` est rejoué au passage suivant, qui peut venir 2 à 7 heures plus tard (créneaux sautés par GitHub) ; un test qui lit les séries doit écrire `scripts/series/chapitres` en clair ; une autre session tient `ubumaths-wt-faille-parse5` : ne pas y toucher.
 - **Worktree / branche** : aucun.
 
 ## La demande (David, 2026-12-22)
@@ -161,3 +161,142 @@ Par l'API de vitest (`createVitest` avec `related`, puis `getRelevantTestSpecifi
 5. Liste vide indistinguable d'un script coupé : ligne `FIN` obligatoire, sinon suite entière.
 
 Piège trouvé en corrigeant : en mode navigateur, vitest nomme le projet `client (chromium)`, pas `client`.
+
+## Relevé du 2026-12-23 (lendemain de la PR 3)
+
+- **Tests ciblés** : aucune PR en portée « cible » depuis #4463. #4464 et #4465 ne touchaient que `scripts/series/chapitres/*.json` (et de la doc) : la porte dit « pas suivi par les imports », suite entière (13 jobs, le plus long 614 s et 621 s). Or aucun test ne lit ces fichiers (`scripts/__tests__/series-chapitre.test.ts` écrit les siens dans un dossier temporaire) et aucun code ne les importe. Les branches `feat/series-*` font environ 150 des merges depuis le 2026-12-15 ; les 12 PR de séries regardées ne touchent que ce dossier et `docs/`. Question posée à David (bloc « Reprendre ici »).
+- **Suite entière sur `main`** (cron `23 */2 * * *`) : 2 passages planifiés sur 6 créneaux entre 19:23 et 05:23 UTC. 23:20 UTC : vert, 7 jobs, le plus long 663 s (tests client 2/2). 06:17 UTC : tests sautés, aucun code changé depuis le dernier vert. Les autres créneaux n'ont laissé aucun run.
+- **CodeQL** (cron `47 3 * * *`) : aucun run planifié à 07:00 UTC le 2026-12-23. Les anciens passages hebdomadaires partaient déjà avec des heures de retard (11:33, 20:28, 14:45 UTC). À revérifier.
+- **Security Audit** : rouge sur #4466 et #4467 dans la nuit, avis critique GHSA-jg5c-8mvg-5wph sur pnpm 12.0 à 12.9 (publié le 2026-12-22). Trié « pas exploitable », corrigé par #4468 (pnpm 12.6.0 → 12.10.1), ligne ajoutée à l'historique de `docs/pratiques/failles-de-dependances.md`. Les PR ouvertes avant doivent fusionner `origin/main` pour repasser au vert.
+
+## PR 4 (#4472) : fichiers de séries en CI allégée (2026-12-23)
+
+Décision de David (2026-12-23) : oui, ranger `scripts/series/chapitres/*.json` dans la CI allégée des PR de contenu, avec le test de format.
+
+- `scripts/ci-nature-changement.sh` : le motif des séries rejoint celui des modèles (contenu ; mêlé à du code : suite entière).
+- `scripts/ci-tests-contenu.sh` : la liste prend aussi les tests qui écrivent `scripts/series/chapitres` (29 fichiers de tests en tout).
+- `scripts/__tests__/series-chapitre.test.ts` : bloc « fichiers de séries du dépôt », chaque fichier (sous-dossiers compris) relu par `lireChapitre`, sans base. Vérifié : un `series_type` inconnu dans `5-volumes.json` le fait rougir. C'est la première vérification de ces fichiers en CI.
+- Revue (`code-reviewer`) : ni bloquant ni défaut à corriger ; 4 détails, tous corrigés (lecture récursive, forme découpée du chemin `'series', 'chapitres'`, deux phrases de doc).
+- Doc : `docs/pratiques/environnement-de-dev.md`, `docs/pratiques/git-workflow.md`.
+- Cette PR touche `.github/` : elle-même passe par la suite entière.
+
+## Relevé du 2026-12-23, fin de matinée (après la PR 4)
+
+- **PR de séries en CI allégée** : vu sur #4492 (`scripts/series/chapitres/4-probabilites.json` et de la doc). La porte dit « contenu seul », 6 jobs sautés (Type Check, Build, Security Audit, garde SECURITY DEFINER, cliquet, tests client), shards serveur 2 à 4 en 3 à 6 s, shard 1 en 283 s (dont 250 s de tests qui lisent les modèles et les séries). Run vert en moins de 6 minutes, environ 400 s de runner, contre 13 jobs et plus de 10 minutes avant. #4474 (modèles seuls) est aussi classée « contenu seul ». #4489 (`feat/series-4e-probabilites`) est restée en suite entière, à raison : elle touchait `scripts/update-published-questions.ts`.
+- **Portée « cible » vue en CI**, sur 3 PR de code de la matinée : `fix/ecarts-calculatrice-exposant` (31 tests serveur liés sur 3 120, 197 tests client sur 690), `fix/un-souci-textes-visibles`, `fix/ecarts-cartes-exposant`. Les autres PR de code regardées (une vingtaine) sont en « complet » pour une bonne raison (migration, `e2e/`, `package.json`, workflow, `database.ts`).
+  - Tests serveur : 104 à 197 s par shard, contre 351 à 510 s en suite entière.
+  - Minutes de runner du run : 2 037 s et 2 445 s, contre 4 206 s pour une PR voisine en suite entière (`feat/un-souci-image`), soit 40 à 50 % de moins.
+  - **Attente de la PR : presque pas de gain.** Le job le plus long reste Type Check (525 à 672 s). Et sur 2 des 3 PR, le shard client 1 dure autant qu'en suite entière (674 s et 655 s) : c'est voulu par `ci-lancer-tests-cibles.sh` (« 200 au plus : le shard 1 les lance tous »), donc 197 fichiers client tournent sur un seul runner pendant que le shard 2 s'arrête au bout de 120 s. Piste à soumettre à David : au-delà d'un certain nombre de tests liés, les partager entre les shards.
+- **Suite entière sur `main`** : toujours 2 passages planifiés seulement (23:20 et 06:17 UTC) à 11:06 UTC ; les créneaux de 06:23, 08:23 et 10:23 n'ont laissé aucun run, alors qu'une vingtaine de PR ont été mergées depuis 06:17. La deuxième nuit reste à compter.
+- **CodeQL planifié** : le passage de 03:47 UTC est parti à 10:55 UTC, soit 7 heures de retard (run 51314655363). Vert en 1 618 s (27 min) : l'ancien délai de 20 min l'aurait coupé, celui de 60 min suffit.
+
+## PR 5 : tests ciblés partagés entre les shards (2026-12-23)
+
+Décision de David (2026-12-23, « je te suis » sur la recommandation) : en portée « cible », partager les tests liés entre les shards au-delà de 50.
+
+- `scripts/ci-lancer-tests-cibles.sh` : `SEUIL_PARTAGE=50`. 50 au plus : inchangé (shard 1 seul). De 51 à 200 : chaque shard lance `vitest run --project <projet> --shard=k/n <fichiers liés>`. Plus de 200 : suite entière, inchangé.
+- Vérifié avec le vrai vitest (6 fichiers nommés, `--shard=1/2` puis `2/2`, rapport JSON) : 3 fichiers chacun, sans doublon ni oubli. `vitest list --shard` ne dit rien d'utile : il affiche tous les fichiers sur chaque shard.
+- Tests : 3 cas ajoutés à `scripts/__tests__/ci-lancer-tests-cibles.test.ts` (50 → shard 1 seul, 51 → partage, code de sortie), rouges avant le changement.
+- La PR touche `quality.yml` (commentaire) : elle passe elle-même en suite entière ; le partage ne se verra que sur une PR suivante.
+
+### Revue de la PR 5 (`code-reviewer`, 2026-12-23) : rien de bloquant
+
+- Corrigé : les tests comparent la ligne de commande entière (avant, seuls le premier et le dernier fichier) ; le commentaire dit que 50 est un choix, pas une mesure.
+- **Limite connue, non corrigée** (établie par lecture, pas reproduite) : chaque shard calcule sa propre liste. Si `ci-tests-lies.ts` échoue sur un seul shard, celui-ci lance sa part de la suite entière pendant que les autres lancent leur part des tests liés : des tests liés peuvent n'être lancés nulle part, jobs verts. Le même trou existe depuis la PR 3 à 50 tests au plus (shard 1 en échec → sa part de la suite entière, les autres ne font rien). Correction possible : calculer la liste une seule fois dans la porte de la CI et la passer aux shards. Filet actuel : la suite entière sur `main`. À soumettre à David.
+- Vérifié par l'agent : le séquenceur maison répartit une liste filtrée de façon déterministe ; un shard vide sort en code 1 (rouge, pas vert) ; au-delà de 50 fichiers aucun shard ne peut être vide.
+- Non vérifié : le projet `client (chromium)` avec `--shard` et des fichiers nommés (même code de vitest) : à voir sur la première PR concernée.
+
+## PR 6 : calcul des tests liés en échec → job rouge (2026-12-23)
+
+Limite relevée par la revue de la PR 5, soumise à David le 2026-12-23. Deux corrections proposées :
+
+- A, calculer la liste une seule fois avant les shards. Mesuré : le calcul prend environ 70 s après 1 min d'installation (shard client 1 de `fix/ecarts-calculatrice-exposant`), et la porte de la CI n'installe rien : il faudrait un ou deux jobs de plus dans la file des runners, des tests qui démarrent 2 min plus tard, environ 80 lignes de workflow.
+- B, finir en rouge quand le calcul échoue : quelques lignes, aucun job en plus.
+
+**Décision de David (2026-12-23) : B** (« je suis tes recos »). Elle revient sur un point de la phase 0 de la PR 3 (« script en échec → suite entière »).
+
+- `scripts/ci-lancer-tests-cibles.sh` : script en échec ou liste sans `FIN` → `::error`, code 1, rien de lancé ; le message dit de relancer le job, puis de poser `ci-complete` si l'échec revient. `TOUT` (plus de 200, socle touché) reste la suite entière : tous les shards le lisent de la même façon.
+- Tests : les deux cas « échec » et « sans FIN » réécrits (rouges avant le changement), 10/10 verts.
+- Supposé, non vérifié : le calcul donne la même liste sur tous les runners (même commit, même code).
+
+### Revue de la PR 6 (`code-reviewer`, 2026-12-23) : rien de bloquant, 3 points corrigés
+
+1. Le message d'erreur et la doc disaient seulement « étiquette `ci-complete` » : or « Re-run failed jobs » réutilise la sortie `cible=true` de la porte déjà verte. Ils disent maintenant « Re-run all jobs » ou un push.
+2. Chemin vert divergent restant (antérieur à la PR) : second `mktemp` en échec, ou `grep` qui ne peut pas écrire, lus comme « aucun test lié ». Les deux finissent maintenant en rouge (`sed` au lieu de `grep … || true`).
+3. Test ajouté : liste complète avec `FIN` mais script sorti en 1 → rouge.
+
+## Relevé du 2026-12-23 au soir
+
+- **Portée « cible » au-delà de 50 tests** : aucune PR concernée depuis la PR 5 (mergée à 16 h 51 UTC). Seule PR ouverte depuis : #4500, des modèles de questions (contenu).
+- **`suite-entiere-main.yml`** : 3 passages programmés en 15 heures (22/12 23 h 20, 23/12 6 h 17 et 14 h 04 UTC), tous verts, pour un cron toutes les 2 heures. La deuxième nuit reste à compter le 24/12.
+
+## Relevé du 2026-12-24 au matin (07:30 UTC)
+
+- **Partage des tests ciblés (PR 5) vu en CI** : une seule PR en portée « cible » au-delà de 50 tests liés sur les 42 runs de PR depuis le merge de #4497, branche `fix/ecarts-fiches-corrections-2` (run 51409906714, vert). Les 42 runs : 16 en « plus de 200 tests liés », 4 avec 50 tests liés au plus ou aucun, 1 partagé, les autres hors portée « cible » (contenu, complet).
+  - `--shard` avec des fichiers nommés marche sur le projet navigateur : 98 fichiers client liés, 49 lancés par shard (317 et 418 tests), sans doublon ni oubli. Côté serveur : 161 fichiers liés, 40 + 40 + 40 + 41.
+  - Shards client : 229 s et 275 s, contre 655 à 674 s pour le shard 1 avant le partage (197 fichiers sur un seul runner). Shards serveur : 132 à 176 s.
+  - Le job le plus long du run est Type Check (498 s) : l'attente de la PR ne tient plus qu'à lui (décision 3).
+- **Suite entière sur `main`, deuxième nuit** (cron `23 */2 * * *`) : 3 passages sur les 10 créneaux de 12:23 UTC le 23 à 06:23 UTC le 24 (14:04, 20:00, 00:31 UTC, tous verts, 9 à 12 min). Écarts entre deux passages : 7 h 47, 5 h 56, 4 h 31 ; rien depuis 00:31 à 07:21 UTC, alors que `main` a reçu 102 commits. Les créneaux sautent toujours : cron horaire proposé à David.
+
+## Essai de la décision 2 : ce que la doc de Vercel dit, et ne dit pas (2026-12-23)
+
+Pages lues : `vercel.com/docs/deployment-checks`, `…/system-environment-variables`, `…/promoting-a-deployment`.
+
+- **Écrit** : un déploiement de production est construit tout de suite, et seule l'attribution du domaine attend les contrôles ; contrôles verts → domaine attribué sans geste ; « Force Promote » passe outre.
+- **Pas écrit** : ce qui arrive quand le contrôle GitHub est rouge puis relancé et vert sur le même commit ; un délai maximal d'attente ; le statut « Vercel » posé sur le commit pendant l'attente (`deploy-prod.sh` le lit) ; si `VERCEL_GIT_PREVIOUS_SHA` (« last successful deployment ») compte un déploiement construit mais jamais mis en ligne (`vercel-ignore-build.sh` en dépend : règles 1, 3 et 4).
+
+Ces points ne se tranchent que par un essai sur le vrai projet, donc pendant une mise en prod demandée par David. Protocole proposé, à la main, sans changer `deploy-prod.sh` :
+
+1. `deploy:prod` crée la version comme d'habitude ; dès le tag poussé, avancer `production` à la main sans attendre la CI.
+2. Relever : heure de fin de construction, statut « Vercel » du commit, site encore sur l'ancienne version tant que la CI tourne.
+3. Annuler un job de la CI de la version (« CI Summary » rouge), relever ce que fait Vercel, puis « Re-run failed jobs » : la bascule se fait-elle seule ?
+4. À la mise en prod suivante, lire dans le journal de construction la ligne `ignoreCommand : … dernier déploiement …`.
+
+Risque : si Vercel ne bascule pas seul après la relance, un « Promote » dans le tableau de bord (geste de David) ; l'ancienne version reste en ligne entre-temps. Coût : une mise en prod plus longue d'environ 10 minutes (la CI relancée).
+
+**Décision de David (2026-12-23) : oui**, l'essai se fait pendant sa prochaine mise en prod, selon ce protocole.
+
+## Essai de la décision 2 : fait pendant la mise en prod de la v0.175.0 (2026-12-24)
+
+Demandé par David (« fais la mise en prod pour la décision 2 »). Avant : contrôle « CI Summary » lu chez Vercel sur le déploiement précédent (`vercel api /v2/deployments/<id>/check-runs`, lecture seule) : source GitHub, `blocks: deployment-alias`, cible `production`. Cron de la suite entière : David dit non, il reste à 2 heures.
+
+Déroulé (heures UTC), `pnpm deploy:prod` en fond, `production` avancée à la main :
+
+| Heure    | Fait                                       | Vercel                                                                                                                  | Site             |
+| -------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| 07:30:34 | tag v0.175.0 poussé                        |                                                                                                                         | ancienne version |
+| 07:31:13 | `production` avancée, CI en file d'attente | construction lancée, statut `pending` « Vercel is deploying your app »                                                  | ancienne         |
+| 07:34    | CI en cours (3 min de file)                | construit, `READY` / `STAGED`, statut `pending` « Waiting for checks to complete »                                      | ancienne         |
+| 07:35:41 | CI annulée (`gh run cancel`)               | moins d'une minute après : contrôle `failed`, statut `failure` « Checks for Deployment have failed », toujours `STAGED` | ancienne         |
+| 07:38:33 | `gh run rerun --failed`                    | rien ne change tant que la CI tourne (statut `failure`, contrôle `failed`)                                              | ancienne         |
+| 07:47:50 | CI verte (9 min 17 s)                      | 07:47:52 : contrôle `succeeded`, domaine attribué, `PROMOTED`, statut `success`                                         | v0.175.0         |
+
+`pnpm deploy:prod --verifier` ensuite : 63 chemins, tout répond.
+
+Réponses aux points que la doc de Vercel n'écrivait pas :
+
+- **Rouge puis relancé vert sur le même commit : Vercel bascule seul**, 2 secondes après le vert, sans « Promote ».
+- **Statut « Vercel » du commit** : `pending` pendant la construction et pendant l'attente, `failure` dès que le contrôle est rouge, `success` à la bascule. `deploy-prod.sh` lit `failure` comme « la construction a échoué » : à changer si la décision 2 est adoptée.
+- **Jamais en ligne avant ses tests** : le site a servi l'ancienne version pendant les 16 minutes.
+- **Restent ouverts** : le délai maximal d'attente (le contrôle porte un champ `timeout: 5000`, unité non écrite ; 16 minutes d'attente n'ont rien coupé) ; `VERCEL_GIT_PREVIOUS_SHA` (à lire dans le journal de construction de la mise en prod suivante, ligne `ignoreCommand`).
+
+Gain mesuré : la construction de Vercel (3 min) se fait pendant la CI au lieu d'après. Sans l'annulation, la version aurait été en ligne à la fin de la CI, soit environ 3 minutes plus tôt qu'une mise en prod ordinaire. Le `deploy:prod` lancé en fond s'est arrêté sur le rouge de l'annulation (« Rien n'est mis en prod », faux ce jour-là puisque `production` était déjà avancée).
+
+## Décision 2 adoptée (David, 2026-12-24) : phase 0 de la PR 7, à valider
+
+David : « oui, adopte la décision 2 ». `deploy:prod` avance `production` dès le tag poussé ; c'est Vercel (contrôle « CI Summary », qui retient le domaine) qui empêche la version d'être en ligne avant ses tests. Rien n'est codé avant la validation de cette phase 0.
+
+Comportements de `pnpm deploy:prod` :
+
+1. **Nominal.** Contrôles d'avant inchangés (migrations, « prod = dépôt », `--essai`). Version créée et tag poussé, puis `production` avancée aussitôt. Le script attend ensuite la CI de la version comme aujourd'hui (jobs lents signalés, plantage connu relancé, verrou tenu), puis que le site serve la nouvelle construction, puis vérifie les pages. La construction en ligne « d'avant » est lue juste avant d'avancer `production`.
+2. **Garde avant d'avancer tôt.** Le script lit chez Vercel (lecture seule) que le dernier déploiement de production porte un contrôle « CI Summary » qui retient le domaine. Contrôle absent ou illisible (réglage retiré, CLI déconnectée) : il le dit et revient à l'ordre d'avant, CI verte d'abord, `production` ensuite. Jamais de version en ligne sans ses tests parce qu'un réglage du tableau de bord a changé.
+3. **CI de la version rouge, hors plantage connu.** Arrêt, avec un message vrai : « `production` pointe sur la version, Vercel la retient, l'ancienne version reste en ligne ». Deux suites possibles, écrites dans le message : échec sans lien avec le code → `pnpm deploy:prod --relancer-ci` (Vercel bascule seul au vert) ; vrai défaut → PR, merge, nouveau `deploy:prod` (nouvelle version, l'ancienne retenue ne sert jamais).
+4. **Relance d'un `deploy:prod` dont `production` est déjà sur la version.** Aujourd'hui : « rien à livrer », sortie. Demain : si la CI de cette version n'est pas verte, le script la relance ou l'attend (mêmes règles), puis vérifie le site ; verte et site à jour : « rien à livrer » comme avant.
+5. **Statut « Vercel » du commit.** Tant que la CI n'est pas verte, `failure` n'est plus lu comme une construction ratée. Après le vert, `failure` relu trois fois de suite (90 s) : construction ratée, arrêt comme aujourd'hui.
+6. **CI trop longue** (45 min) : arrêt, même message vrai qu'en 3 ; relancer `deploy:prod` plus tard reprend en 4.
+
+Limite connue, écrite dans la doc et non couverte par du code : relancer au vert la CI d'une vieille version retenue, après qu'une plus récente est en ligne, pourrait remettre la vieille en ligne (non essayé). Le message de 3 dit de ne pas le faire.
+
+Hors de cette PR : `vercel-ignore-build.sh` (point ouvert, lu à la prochaine mise en prod), décision 3.
+
+Tests d'abord (`scripts/__tests__/deploy-prod.test.ts`) : un cas rouge par comportement 1 à 6. Doc dans la même PR : ADR 0021 amendé, `docs/pratiques/git-workflow.md` et les docs que la garde `docs:check-a-jour` désigne. Revue : `code-reviewer` (script de mise en prod, sans donnée d'élève). Branche `ci/vercel-pendant-ci`, worktree `ubumaths-wt-runners-satures`.

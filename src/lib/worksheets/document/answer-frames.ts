@@ -139,6 +139,7 @@ function nodeLines(node: ASTNode): number {
 		case 'stat-chart':
 		case 'qr':
 		case 'engrenages':
+		case 'tri':
 		case 'horloge':
 		case 'tortue':
 		case 'calcul':

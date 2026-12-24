@@ -356,7 +356,7 @@ async function loadProgress(
 			supabase
 				.from('student_point_state')
 				.select(
-					'point_id, is_acquired, total_successes, distinct_template_successes, last_success_at'
+					'point_id, is_acquired, total_successes, distinct_template_successes, success_days, last_success_at'
 				)
 				.eq('student_id', studentId)
 				.in('point_id', batch)
@@ -378,7 +378,8 @@ async function loadProgress(
 			lost: isPointLost(regimeByPoint.get(row.point_id) ?? 'diversite', {
 				isAcquired: row.is_acquired,
 				totalSuccesses: row.total_successes,
-				distinctTemplateSuccesses: row.distinct_template_successes
+				distinctTemplateSuccesses: row.distinct_template_successes,
+				successDays: row.success_days
 			})
 		});
 	}

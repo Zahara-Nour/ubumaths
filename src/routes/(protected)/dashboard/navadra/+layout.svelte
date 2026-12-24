@@ -3,6 +3,7 @@
 	import { goto } from '$app/navigation';
 	import { playerStore } from '#lib/stores/game/player.svelte.ts';
 	import { spellsStore } from '#lib/stores/game/spells.svelte.ts';
+	import ReportProblemButton from '#lib/components/bug-reports/ReportProblemButton.svelte';
 	import type { LayoutData } from './$types';
 	import type { Snippet } from 'svelte';
 
@@ -82,6 +83,7 @@
 		</div>
 
 		<!-- Right: Exit Button -->
+		<ReportProblemButton place="page" />
 		<button
 			onclick={handleExitGame}
 			class="rounded-md bg-destructive px-3 py-1 text-sm font-medium text-destructive-foreground hover:bg-destructive/90"

@@ -12,6 +12,10 @@ import { SEARCH_INDEXED_REQUIRES_PUBLIC_MESSAGE } from '#lib/server/exercise-sea
 import { EXERCISE_CATEGORY_VALUES, EXERCISE_FORMAT_VALUES } from '#lib/exercises/categories.ts';
 import { EXAM_EXERCISE_NUMBER_MAX } from '#lib/exercises/exam-papers.ts';
 import { asExerciseCategory, asExerciseFormat } from '#lib/types/exercise-row.ts';
+import {
+	OFF_PROGRAMME_NOTE_MAX,
+	OFF_PROGRAMME_REQUIRES_GRADE_MESSAGE
+} from '#lib/exercises/off-programme.ts';
 
 // ============================================================================
 // RE-EXPORT EXISTING VALIDATION
@@ -274,6 +278,15 @@ const exerciseBaseSchema = z.object({
 		.max(18, '18 niveaux au maximum')
 		.refine((list) => new Set(list).size === list.length, 'Niveau en double')
 		.optional(),
+	// Hors programme (ADR 0058) : exige un niveau ci-dessus (refine plus bas, CHECK en base)
+	off_programme: z.boolean().optional(),
+	// Note du prof, écrite hors de la ligne `exercises` ; null la retire
+	off_programme_note: z
+		.string()
+		.trim()
+		.max(OFF_PROGRAMME_NOTE_MAX, 'Note trop longue')
+		.optional()
+		.nullable(),
 	topic: z.string().trim().max(100, 'Notion trop longue').optional().nullable(),
 	source: z.string().trim().max(200, 'Source trop longue').optional().nullable(),
 	// Sujet d'examen (ADR 0058) : avec lui, la base écrit `source` ; les deux vont ensemble
@@ -351,6 +364,13 @@ const searchIndexedRequiresPublic = {
 	params: { message: SEARCH_INDEXED_REQUIRES_PUBLIC_MESSAGE, path: ['search_indexed'] }
 };
 
+/** Hors programme : aucun niveau calculé, un niveau se choisit à la main dans la même écriture. */
+const offProgrammeRequiresGrade = {
+	check: (data: { off_programme?: boolean; extra_grades?: unknown[] }) =>
+		data.off_programme !== true || (data.extra_grades?.length ?? 0) > 0,
+	params: { message: OFF_PROGRAMME_REQUIRES_GRADE_MESSAGE, path: ['extra_grades'] }
+};
+
 export const createExerciseSchema = exerciseBaseSchema
 	.refine(
 		(data) => {
@@ -364,6 +384,7 @@ export const createExerciseSchema = exerciseBaseSchema
 	)
 	.refine(searchIndexedRequiresPublic.check, searchIndexedRequiresPublic.params)
 	.refine(examPaperWithNumber.check, examPaperWithNumber.params)
+	.refine(offProgrammeRequiresGrade.check, offProgrammeRequiresGrade.params)
 	// Non coché à la création tant que le professeur ne le demande pas.
 	.transform((data) => ({
 		...data,
@@ -380,7 +401,8 @@ export const createExerciseSchema = exerciseBaseSchema
 export const updateExerciseSchema = exerciseBaseSchema
 	.partial()
 	.refine(searchIndexedRequiresPublic.check, searchIndexedRequiresPublic.params)
-	.refine(examPaperWithNumber.check, examPaperWithNumber.params);
+	.refine(examPaperWithNumber.check, examPaperWithNumber.params)
+	.refine(offProgrammeRequiresGrade.check, offProgrammeRequiresGrade.params);
 
 /**
  * Pagination de GET /api/exercises. Les filtres sont lus à part par `parseExerciseFilters`
@@ -616,7 +638,8 @@ const exerciseLevelResponseSchema = z.object({
 	basis: z.enum(['points', 'nodes']).nullable(),
 	computed: z.array(gradeCodeSchema),
 	extra: z.array(gradeCodeSchema),
-	unlinkedNodeIds: z.array(z.string().uuid())
+	unlinkedNodeIds: z.array(z.string().uuid()),
+	offProgramme: z.boolean().optional()
 });
 
 /**
@@ -632,6 +655,7 @@ export const exerciseResponseSchema = z.object({
 	tags: z.array(z.string()).optional(),
 	grades: z.array(gradeCodeSchema).optional(),
 	extra_grades: z.array(gradeCodeSchema).optional(),
+	off_programme: z.boolean().optional(),
 	// Niveau calculé (ADR 0058) : sans la clé, le schéma le retire et le badge retombe sur `grades`
 	level: exerciseLevelResponseSchema.nullable().optional(),
 	topic: z.string().nullable().optional(),

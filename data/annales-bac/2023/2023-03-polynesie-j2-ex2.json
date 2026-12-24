@@ -1,0 +1,24 @@
+{
+	"title": "Le point d'une droite le plus proche du point A",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-avec-coordonnees",
+		"geometrie-mesures"
+	],
+	"points": [
+		"TSPE-552",
+		"TSPE-565",
+		"TSPE-374",
+		"TSPE-368",
+		"TSPE-356",
+		"TSPE-352",
+		"1SPE-402"
+	],
+	"tags": [],
+	"official": "23-MATJ2PO1",
+	"notes": [
+		"Repère écrit (O ; i, j, k) avec des virgules, comme dans les autres annales."
+	]
+}

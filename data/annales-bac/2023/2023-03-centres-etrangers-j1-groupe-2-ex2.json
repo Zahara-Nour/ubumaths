@@ -1,0 +1,27 @@
+{
+	"title": "Au travail à vélo ou en transports en commun",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"probabilites-conditionnelles",
+		"suites",
+		"recurrence",
+		"limites-suites"
+	],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-386",
+		"TSPE-387",
+		"TSPE-577"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : comparé à la version typ et à l'image.",
+		"Liste des notations : « On note » répété devant p_n supprimé, ponctuation des lignes harmonisée.",
+		"Question 1 : virgule finale remplacée par un point ; question 2 : point final ajouté.",
+		"Pas de point TCOMP : la récurrence (question 6) n'est pas au programme de Tle complémentaires."
+	]
+}

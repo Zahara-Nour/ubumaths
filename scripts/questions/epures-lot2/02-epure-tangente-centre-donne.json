@@ -1,0 +1,208 @@
+{
+	"title": "Tangente à un cercle de centre donné, avec le moins de traits possible",
+	"description": "Épure : construire la perpendiculaire au rayon [OA] en A (la tangente), le centre O étant marqué, à la règle et au compas, par un triangle rectangle inscrit dans un cercle ; le nombre de traits est comparé à celui de cette construction",
+	"grades": ["4"],
+	"level": 8,
+	"delay": 300,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Le cercle a pour centre $O$. À la règle et au compas, construis la droite qui passe par $A$ et qui est perpendiculaire au rayon $[OA]$, avec le moins de traits possible. Cette droite s’appelle la tangente au cercle en $A$.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite t = perpendiculaire(A, droite(O, A))\ngestes: 4\nnommer: P, M, N\ntracer: c1 = cercle(P, passant=A)\ntracer: r = droite(O, A)\ntracer: M = intersection(r, c1, 1)\ntracer: k = droite(M, P)\ntracer: N = intersection(k, c1, 2)\ntracer: t = droite(A, N)\n---\nO = point({{o}}, 4, etiquette=\"gauche\")\nH = point({{eval:o+2.4;d}}, 4, visible=faux)\nA = rotation(H, angle={{f}}, centre=O, etiquette=\"droite\")\nP = rotation(H, angle={{eval:f+-40}}, centre=O, visible=faux)\nc = cercle(O, passant=A)\n```",
+			"variables": [
+				{
+					"name": "o",
+					"expression": "3..4"
+				},
+				{
+					"name": "f",
+					"expression": "5..25"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Un cercle qui passe par $A$.** On choisit un point $P$ sur le cercle, et on trace le cercle de centre $P$ qui passe par $A$. La droite $(OA)$ le recoupe en un point $M$.",
+					"**Un diamètre.** La droite $(MP)$ passe par le centre $P$ : elle recoupe ce cercle en un point $N$, et $[MN]$ est un diamètre.",
+					"**L’angle droit.** $A$ est sur le cercle de diamètre $[MN]$ : le triangle $MAN$ est rectangle en $A$. La droite $(AN)$ est donc perpendiculaire à $(OA)$."
+				]
+			},
+			"hint": "Un triangle inscrit dans un cercle, dont un côté est un diamètre, est rectangle. Trace un cercle qui passe par $A$."
+		},
+		{
+			"statement": "Le cercle a pour centre $O$. À la règle et au compas, construis la droite qui passe par $A$ et qui est perpendiculaire au rayon $[OA]$, avec le moins de traits possible. Cette droite s’appelle la tangente au cercle en $A$.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite t = perpendiculaire(A, droite(O, A))\ngestes: 4\nnommer: P, M, N\ntracer: c1 = cercle(P, passant=A)\ntracer: r = droite(O, A)\ntracer: M = intersection(r, c1, 1)\ntracer: k = droite(M, P)\ntracer: N = intersection(k, c1, 2)\ntracer: t = droite(A, N)\n---\nO = point({{o}}, 5, etiquette=\"haut\")\nH = point({{eval:o+2.4;d}}, 5, visible=faux)\nA = rotation(H, angle={{f}}, centre=O, etiquette=\"bas\")\nP = rotation(H, angle={{eval:f+40}}, centre=O, visible=faux)\nc = cercle(O, passant=A)\n```",
+			"variables": [
+				{
+					"name": "o",
+					"expression": "4..6"
+				},
+				{
+					"name": "f",
+					"expression": "250..285"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Un cercle qui passe par $A$.** On choisit un point $P$ sur le cercle, et on trace le cercle de centre $P$ qui passe par $A$. La droite $(OA)$ le recoupe en un point $M$.",
+					"**Un diamètre.** La droite $(MP)$ passe par le centre $P$ : elle recoupe ce cercle en un point $N$, et $[MN]$ est un diamètre.",
+					"**L’angle droit.** $A$ est sur le cercle de diamètre $[MN]$ : le triangle $MAN$ est rectangle en $A$. La droite $(AN)$ est donc perpendiculaire à $(OA)$."
+				]
+			},
+			"hint": "Un triangle inscrit dans un cercle, dont un côté est un diamètre, est rectangle. Trace un cercle qui passe par $A$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "A à droite : le cercle, deux droites, la tangente",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "15"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(6.17513868888796;2.98571617182232;6.31822198309376;4.62116570824605)|droite(4;4;6.31822198309376;4.62116570824605)|droite(5.23350015303671;4.33051536986985;6.17513868888796;2.98571617182232)|droite(6.31822198309376;4.62116570824605;7.11677722473921;1.64091697377479)"
+			]
+		},
+		{
+			"description": "A à droite : médiatrice, un trait de trop, juste quand même",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "15"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"droite(4;4;6.31822198309376;4.62116570824605)|cercle(6.31822198309376;4.62116570824605;4;4)|cercle(4;4;8.63644396618753;5.2423314164921)|cercle(8.63644396618753;5.2423314164921;4;4)|droite(5.2423314164921;8.63644396618753;7.39411254969543;0.60588745030457)"
+			]
+		},
+		{
+			"description": "A à droite : deux cercles et la droite, sans le centre",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "15"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(5.01428382817768;6.17513868888796;6.31822198309376;4.62116570824605)|cercle(6.31822198309376;4.62116570824605;2.98571617182232;6.17513868888796)|droite(6.31822198309376;4.62116570824605;5.36654090497786;8.17288784437652)"
+			]
+		},
+		{
+			"description": "A à droite : droite bien placée, mais à l’œil",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "15"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(6.31822198309376;4.62116570824605;5.80058389288872;6.55301736082419)"]
+		},
+		{
+			"description": "A à droite : une corde à la place",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "15"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"cercle(5.01428382817768;6.17513868888796;6.31822198309376;4.62116570824605)|cercle(6.31822198309376;4.62116570824605;2.98571617182232;6.17513868888796)|droite(6.31822198309376;4.62116570824605;2.98571617182232;6.17513868888796)"
+			]
+		},
+		{
+			"description": "Rien de tracé",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "15"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "A en bas : le cercle, deux droites, la tangente",
+			"variationIndex": 1,
+			"variables": {
+				"o": "5",
+				"f": "262"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(6.27180623415969;2.96468456922458;4.66598455769584;2.62335663502023)|droite(5;5;4.66598455769584;2.62335663502023)|droite(4.8222740953181;3.73541447894309;6.27180623415969;2.96468456922458)|droite(4.66598455769584;2.62335663502023;7.72133837300128;2.19395465950607)"
+			]
+		},
+		{
+			"description": "A en bas : médiatrice, un trait de trop, juste quand même",
+			"variationIndex": 1,
+			"variables": {
+				"o": "5",
+				"f": "262"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"droite(5;5;4.66598455769584;2.62335663502023)|cercle(4.66598455769584;2.62335663502023;5;5)|cercle(5;5;4.33196911539168;0.24671327004046)|cercle(4.33196911539168;0.24671327004046;5;5)|droite(8.78245161731227;2.04482491843684;0.54951749807942;3.20188835160362)"
+			]
+		},
+		{
+			"description": "A en bas : deux cercles et la droite, sans le centre",
+			"variationIndex": 1,
+			"variables": {
+				"o": "5",
+				"f": "262"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(6.60591345526126;3.21645241885425;4.66598455769584;2.62335663502023)|cercle(4.66598455769584;2.62335663502023;7.39853798484583;5.083758792086)|droite(4.66598455769584;2.62335663502023;8.30721344373253;2.11161528803418)"
+			]
+		},
+		{
+			"description": "A en bas : droite bien placée, mais à l’œil",
+			"variationIndex": 1,
+			"variables": {
+				"o": "5",
+				"f": "262"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(4.66598455769584;2.62335663502023;6.64652069517898;2.3450104331001)"]
+		},
+		{
+			"description": "A en bas : une corde à la place",
+			"variationIndex": 1,
+			"variables": {
+				"o": "5",
+				"f": "262"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"cercle(6.60591345526126;3.21645241885425;4.66598455769584;2.62335663502023)|cercle(4.66598455769584;2.62335663502023;7.39853798484583;5.083758792086)|droite(4.66598455769584;2.62335663502023;7.39853798484583;5.083758792086)"
+			]
+		}
+	],
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "4-036"
+	}
+}

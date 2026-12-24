@@ -97,6 +97,7 @@ import {
 	parseEngrenagesContent,
 	isEngrenagesBlockStart
 } from './engrenages-parser';
+import { findTriBlocks, parseTri, parseTriContent, isTriBlockStart } from './tri-parser';
 import {
 	findScratchBlocks,
 	parseScratch,
@@ -628,6 +629,7 @@ function parseBlocks(
 	const motifBlocks = findMotifBlocks(lines);
 	const pythonAEcrireBlocks = findPythonAEcrireBlocks(lines);
 	const engrenagesBlocks = findEngrenagesBlocks(lines);
+	const triBlocks = findTriBlocks(lines);
 	const partageBlocks = findPartageBlocks(lines);
 	const espaceBlocks = findEspaceBlocks(lines);
 	const operationBlocks = findOperationBlocks(lines);
@@ -650,7 +652,8 @@ function parseBlocks(
 	const SPECIALS: {
 		ranges: { startIndex: number; endIndex: number }[];
 		parse: SpecialParse;
-		language: string;
+		// Un langage absent de `SPECIAL_BLOCK_LANGUAGES` ne compile pas
+		language: SpecialBlockLanguage;
 	}[] = [
 		{ ranges: variationBlocks, parse: parseVariationTable, language: 'variation' },
 		{ ranges: probTreeBlocks, parse: parseProbabilityTree, language: 'probtree' },
@@ -674,6 +677,7 @@ function parseBlocks(
 			language: 'python-a-ecrire'
 		},
 		{ ranges: engrenagesBlocks, parse: parseEngrenages, language: 'engrenages' },
+		{ ranges: triBlocks, parse: parseTri, language: 'tri' },
 		{ ranges: partageBlocks, parse: parsePartage, language: 'partage' },
 		{ ranges: espaceBlocks, parse: parseEspace, language: 'cubes' },
 		{ ranges: operationBlocks, parse: parseOperation, language: 'operation' },
@@ -759,6 +763,7 @@ function parseBlocks(
 			...motifBlocks,
 			...pythonAEcrireBlocks,
 			...engrenagesBlocks,
+			...triBlocks,
 			...partageBlocks,
 			...espaceBlocks,
 			...operationBlocks,
@@ -794,6 +799,7 @@ function parseBlocks(
 			...findMotifBlocks(originalLines),
 			...findPythonAEcrireBlocks(originalLines),
 			...findEngrenagesBlocks(originalLines),
+			...findTriBlocks(originalLines),
 			...findPartageBlocks(originalLines),
 			...findEspaceBlocks(originalLines),
 			...findOperationBlocks(originalLines),
@@ -1617,8 +1623,11 @@ function parseTextFormattingSegment(text: string): InlineNode[] {
 	// Combined regex to find all formatting markers
 	// Matches: `code`, -/-strikethrough-/-, ==highlight==, ***bold+italic***, ___bold+italic___, **bold**, __bold__, *italic*, _italic_
 	// Order matters: ***bold+italic*** and ___bold+italic___ must come before **bold**, __bold__, *italic*, _italic_
+	// Gras et italique passent par-dessus un code entier : le `_` de `**voir `nb_termes`**` ne les
+	// arrête pas (V368). Les trois branches s'excluent (un accent grave seul n'est lu que par la
+	// dernière) : pas de retour en arrière exponentiel.
 	const formatRegex =
-		/(`[^`]+`)|(-\/-)(.+?)-\/-|(==)(.+?)==|(\*\*\*)(.+?)\*\*\*|(___)(.+?)___|(\*\*|__)([^*_]+)\10|(\*|_)([^*_]+)\12/g;
+		/(`[^`]+`)|(-\/-)(.+?)-\/-|(==)(.+?)==|(\*\*\*)(.+?)\*\*\*|(___)(.+?)___|(\*\*|__)((?:`[^`]+`|[^*_`]|`(?![^`]+`))+)\10|(\*|_)((?:`[^`]+`|[^*_`]|`(?![^`]+`))+)\12/g;
 	let match: RegExpExecArray | null;
 
 	/**
@@ -1976,6 +1985,12 @@ const SPECIAL_BLOCK_KINDS = [
 		language: 'engrenages'
 	},
 	{
+		is: isTriBlockStart,
+		find: findTriBlocks,
+		parse: parseTri,
+		language: 'tri'
+	},
+	{
 		is: isScratchBlockStart,
 		find: findScratchBlocks,
 		parse: parseScratch,
@@ -2091,6 +2106,21 @@ const SPECIAL_BLOCK_KINDS = [
 		language: 'ranger'
 	}
 ] as const;
+
+/** Blocs lus hors des listes seulement (`SPECIALS`) */
+const HORS_LISTE_LANGUAGES = ['choix', 'associer', 'trous'] as const;
+
+type SpecialBlockLanguage =
+	(typeof SPECIAL_BLOCK_KINDS)[number]['language'] | (typeof HORS_LISTE_LANGUAGES)[number];
+
+/**
+ * Langages des blocs dont la source INVALIDE devient un bloc de code (Q64). Un
+ * `code-block` de l'un d'eux est donc un bloc refusé : lu par `pnpm check:ubumark`.
+ */
+export const SPECIAL_BLOCK_LANGUAGES: readonly string[] = [
+	...SPECIAL_BLOCK_KINDS.map((kind) => kind.language),
+	...HORS_LISTE_LANGUAGES
+];
 
 /**
  * Les blocs ```variation / ```probtree / ```trig / ```line ouverts en tête de
@@ -2316,6 +2346,9 @@ function parseContentWithCodeBlocks(
 		} else if (language === 'engrenages') {
 			// Engrenages dans un item de liste : toujours un nœud, même en erreur (Q48)
 			blocks.push(parseEngrenagesContent(restoreMathPlaceholders(code, placeholders)));
+		} else if (language === 'tri') {
+			// Tri animé dans un item de liste : toujours un nœud, même en erreur (Q48)
+			blocks.push(parseTriContent(restoreMathPlaceholders(code, placeholders)));
 		} else if (language === 'horloge') {
 			// Horloge dans un item de liste : toujours un nœud, même en erreur (Q48)
 			blocks.push(parseHorlogeContent(restoreMathPlaceholders(code, placeholders)));

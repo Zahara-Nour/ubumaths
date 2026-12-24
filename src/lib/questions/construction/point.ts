@@ -158,6 +158,8 @@ export class PointAuthorError extends Error {}
 export interface PointSolution {
 	name: string;
 	at: Position;
+	/** Point d'une étape (`nommer:` d'une épure), pas la réponse : un point plein et son nom */
+	step?: true;
 	from?: Position;
 	foot?: Position;
 	/** Symétrie axiale (codage de l'angle droit), sinon centrale */
@@ -230,7 +232,7 @@ function assertPlainPaper(
 	check: PointCheck,
 	points: ReadonlyMap<string, Position>,
 	shapes: FigureShapes,
-	stepLines = false
+	{ stepLines, proven }: { stepLines: boolean; proven: boolean }
 ): void {
 	const label = `verifier: point ${check.name}`;
 	// Lot 3 (§ 9) : le milieu se construit par la médiatrice (compas, règle)
@@ -302,6 +304,8 @@ function assertPlainPaper(
 	}
 	const symmetry = symmetryOf(check.expression);
 	if (!symmetry || !symmetry.target) {
+		// Épure : la solution de l'auteur prouve que le point se construit
+		if (proven) return;
 		throw new PointAuthorError(
 			`${label} : sans quadrillage, seulement un symétrique (symetrie(A, axe=d) ou symetrie(A, centre=O)), l’image par une rotation (rotation(A, centre=O, angle=50)) ou par une homothétie (homothetie(A, centre=O, rapport=1.5)) ou par une translation (translation(M, vecteur=(A, B))), un milieu (milieu(A, B)), le centre d’un cercle circonscrit (centre(cercle_circonscrit(A, B, C))), le 4e sommet d’un parallélogramme (sommet(parallelogramme(A, B, C), 4)) ou un croisement (intersection(segment(A, C), segment(B, D))) ; sinon ajouter « grille: 1 »`
 		);
@@ -506,7 +510,7 @@ export function assertPoints(
 	expected: ExpectedPoints | undefined,
 	points: ReadonlyMap<string, Position>,
 	shapes: FigureShapes | undefined,
-	{ stepLines = false }: { stepLines?: boolean } = {}
+	{ stepLines = false, proven = false }: { stepLines?: boolean; proven?: boolean } = {}
 ): void {
 	const placed: { name: string; at: Position }[] = [];
 	for (const check of checks) {
@@ -525,7 +529,7 @@ export function assertPoints(
 		if (window && !isInFrame(at, window)) {
 			throw new PointAuthorError(`${label} : le point attendu est hors de la fenêtre`);
 		}
-		if (!grid) assertPlainPaper(check, points, shapes, stepLines);
+		if (!grid) assertPlainPaper(check, points, shapes, { stepLines, proven });
 		else if (!isLatticeNode(at, grid, paper ?? 'quadrille', eps)) {
 			// Outil 111 : sur papier triangulaire ou hexagonal, les nœuds du réseau
 			const node = isTriangularPaper(paper)
@@ -689,6 +693,12 @@ export function judgePoints(
 			usesRulerMidpoint(shapes) && checks.some((c) => homothetyOf(c.expression) !== null);
 		const { isBuilt } = constructionOf(objects, base, shapes.traits, {
 			noSquare: shapes.epure !== undefined,
+			...(shapes.epure && {
+				freeOnCircles: {
+					isTarget: (p: Position) => targets.some((t) => near(p, t.at, tolerance(p, t.at))),
+					targets: targets.map((t) => t.at)
+				}
+			}),
 			...((ruled || homothety) && { rulerLength: rulerLengthOf(shapes.window) })
 		});
 		const eyeballed = unused.find((p) => !isBuilt(p));

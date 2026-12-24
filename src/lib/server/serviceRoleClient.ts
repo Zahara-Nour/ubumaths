@@ -114,6 +114,9 @@ const ALLOWED_SERVICE_ROLE_PATHS = [
 	// Bataille contre le Czar (ADR 0056) : même règle que le Grand Prix, fonctions `czar_*`
 	'lib/server/czar/',
 	'evaluation-attempts.ts',
+	// « Un souci ? » : modèle d'une question de contrôle, de Grand Prix ou de Czar, retrouvé quand
+	// l'admin lit un signalement ; lecture seule, APRÈS `requireAdmin`, si l'auteur y était
+	'lib/server/bug-report-work.ts',
 	// Marché : auto-acceptation vérifiée en base (serveur seul) et resoumission d'une
 	// proposition, que la RLS ne permet plus au proposant que de retirer (Q147)
 	'lib/server/marketplace/auto-accept.ts',
@@ -124,6 +127,9 @@ const ALLOWED_SERVICE_ROLE_PATHS = [
 	// Invitations de cours particulier : la table n'est écrite que par le serveur, APRÈS
 	// la garde `requireAdmin` de la page (aucune écriture ouverte aux comptes connectés)
 	'/dashboard/admin/cours-particuliers/+page.server',
+	// Sauvegarde des exercices : privés du prof compris, que la RLS cache à l'admin ; APRÈS
+	// la garde `requireAdmin` (L238)
+	'lib/server/admin/backup-access.ts',
 	// Élévation admin : e-mail du compte admin, invisible au prof par la RLS (B5)
 	'/api/admin/elevate/+server',
 	// Énigmes : la justesse d'une tentative est calculée par le serveur, jamais par l'élève
@@ -144,6 +150,8 @@ const ALLOWED_SERVICE_ROLE_PATHS = [
 	'/api/games/mathemo/scores',
 	// Comptes de Mère Ubu : Comptes du jour et récompense, après rejugement de la grille
 	'/api/games/comptes',
+	// Épures d'Achras : trace en récréation et récompense, après rejugement de la construction
+	'/api/games/epures',
 	// Cartes VIP (Q131-Q137) : attribution, défausse, restitution, verrous et
 	// traduction d'instances réservés au serveur, appelés APRÈS les contrôles
 	// des routes (exchange, choose, marché)

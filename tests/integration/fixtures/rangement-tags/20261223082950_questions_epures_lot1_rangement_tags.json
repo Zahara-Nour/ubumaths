@@ -1,0 +1,70 @@
+{
+	"migration": "supabase/migrations/20261223082950_questions_epures_lot1_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "815ffa21-d6e3-4d67-a0b7-40f9a9fc8812",
+			"title": "Médiatrice au compas, avec le moins de traits possible",
+			"fichier": "01-epure-mediatrice.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "médiatrice et bissectrice",
+			"points": ["6-166"]
+		},
+		{
+			"id": "4ad75841-9ebc-49fd-923c-a7715c738c8c",
+			"title": "Milieu au compas, avec le moins de traits possible",
+			"fichier": "02-epure-milieu.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "médiatrice et bissectrice",
+			"points": ["6-167"]
+		},
+		{
+			"id": "e244ad54-d294-4676-8af6-63392fd7315e",
+			"title": "Triangle équilatéral, avec le moins de traits possible",
+			"fichier": "03-epure-triangle-equilateral.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-173"]
+		},
+		{
+			"id": "227cdcce-8eb3-459d-85ee-4820eae97cb5",
+			"title": "Bissectrice au compas, avec le moins de traits possible",
+			"fichier": "04-epure-bissectrice.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "médiatrice et bissectrice",
+			"points": ["6-172"]
+		},
+		{
+			"id": "08c43f21-1cf8-4007-a6db-34cd017c0730",
+			"title": "Perpendiculaire au compas, avec le moins de traits possible",
+			"fichier": "05-epure-perpendiculaire.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "médiatrice et bissectrice",
+			"points": ["6-167"]
+		},
+		{
+			"id": "705ac6e1-a617-40c0-ab4b-f2bb59c32c66",
+			"title": "Hauteur d’un triangle au compas, avec le moins de traits possible",
+			"fichier": "06-epure-hauteur.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["5-131"]
+		},
+		{
+			"id": "2575b031-1c02-41a3-8698-e10cb7df902c",
+			"title": "Parallèle au compas, avec le moins de traits possible",
+			"fichier": "07-epure-parallele.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "parallélogrammes",
+			"points": ["5-133"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

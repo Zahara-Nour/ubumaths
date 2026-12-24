@@ -223,10 +223,10 @@ describe('figure à compléter (```figure-a-completer)', () => {
 
 	it('épure : ni le budget, ni la solution de l’auteur', () => {
 		const { full, statement } = sent(
-			`Trace la médiatrice.\n\n${block('figure-a-completer', 'fenetre: 0 ; 10 ; 0 ; 8', 'verifier: droite m = mediatrice(A, B)', 'gestes: 3', 'tracer: c1 = cercle(A, passant=B)', 'tracer: c2 = cercle(B, passant=A)', 'tracer: P = intersection(c1, c2, 1)', 'tracer: Q = intersection(c1, c2, 2)', 'tracer: m = droite(P, Q)', '---', 'A = point(3, 3)', 'B = point(7, 4)')}`
+			`Trace la médiatrice.\n\n${block('figure-a-completer', 'fenetre: 0 ; 10 ; 0 ; 8', 'verifier: droite m = mediatrice(A, B)', 'gestes: 3', 'nommer: P', 'tracer: c1 = cercle(A, passant=B)', 'tracer: c2 = cercle(B, passant=A)', 'tracer: P = intersection(c1, c2, 1)', 'tracer: Q = intersection(c1, c2, 2)', 'tracer: m = droite(P, Q)', '---', 'A = point(3, 3)', 'B = point(7, 4)')}`
 		);
 		const masked = body(statement, 'figure-a-completer');
-		expect(masked).not.toMatch(/gestes|tracer|mediatrice|cercle|intersection/);
+		expect(masked).not.toMatch(/gestes|tracer|nommer|mediatrice|cercle|intersection/);
 		const header = readConstructionHeader(masked);
 		expect(header.errors).toEqual([]);
 		expect(header.spec.tools).toEqual(['droite', 'compas', 'report']);

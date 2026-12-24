@@ -1,0 +1,24 @@
+{
+	"title": "Verres de lunettes : deux traitements, deux défauts",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-simples", "probabilites-conditionnelles", "loi-binomiale"],
+	"points": [
+		"TSPE-616",
+		"1SPE-424",
+		"TSPE-508",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-526",
+		"TCOMP-302",
+		"TCOMP-367",
+		"TCOMP-297",
+		"TCOMP-300"
+	],
+	"tags": [],
+	"official": "22-MATJ1G11",
+	"notes": [
+		"Points de fin d'item remplacés par des points-virgules dans la liste des données.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires couvre tout l'exercice."
+	]
+}

@@ -1,0 +1,26 @@
+{
+	"title": "La suite récurrente de la fonction ln(2x + 3) − 1",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"limites-fonctions",
+		"derivation",
+		"logarithme",
+		"continuite-tvi",
+		"recurrence",
+		"limites-suites"
+	],
+	"points": [
+		"TSPE-581",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432"
+	],
+	"tags": [],
+	"official": "23-MATJ2G11",
+	"notes": ["PDF comparé : version en caractères agrandis."]
+}

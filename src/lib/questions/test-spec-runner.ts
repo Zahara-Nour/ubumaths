@@ -18,7 +18,7 @@ import type {
 import type { ValidationResult } from '#lib/types/question-display.ts';
 import { generateInstanceWithFixedVariables } from './generator/test-instance-builder';
 import { validateAnswer, validateAnswerDetailed } from '#lib/utils/answer-validator.ts';
-import { expectedErrorOf } from './expected-errors';
+import { expectedErrorsOf } from './expected-errors';
 // Case « figure » : positions des points (registre, cf. construction/positions) — éditeur,
 // relecture de migration et publication côté serveur
 import './construction/positions-setup';
@@ -173,7 +173,7 @@ export function runTestSpec(template: QuestionTemplate, spec: TestSpec): TestSpe
 	const expectedErrorMessages = validateAnswerDetailed(instance, {
 		values: answers,
 		latex: answers
-	}).blanks.flatMap((verdict) => expectedErrorOf(instance, verdict)?.message ?? []);
+	}).blanks.flatMap((verdict) => expectedErrorsOf(instance, verdict).map((error) => error.message));
 
 	// 4. Compare with expected
 	const statusMatch = actualStatus === spec.expected.status;

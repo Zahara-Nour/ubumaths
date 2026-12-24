@@ -1,0 +1,19 @@
+{
+	"title": "Deux façons de calculer le volume d'un tétraèdre",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-339",
+		"TSPE-567",
+		"TSPE-372",
+		"TSPE-352",
+		"TSPE-563",
+		"TSPE-355",
+		"TSPE-562",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": "22-MATJ2G11",
+	"notes": []
+}

@@ -1,0 +1,24 @@
+{
+	"title": "Nombre de solutions de l'équation ln(x) = kx",
+	"category": "application",
+	"format": "classic",
+	"themes": ["logarithme", "derivation", "continuite-tvi", "equations-inequations"],
+	"points": [
+		"TSPE-414",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-447",
+		"TSPE-596",
+		"TCOMP-229",
+		"TCOMP-231",
+		"TCOMP-233",
+		"TCOMP-345"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"3.a : virgule ajoutée après « en fonction du signe de g(1/k) ».",
+		"Tableau de g : pas de double barre en 0, comme dans la source.",
+		"Points TCOMP ajoutés : le tableau de variations et le logarithme de Tle complémentaires couvrent tout l'exercice."
+	]
+}

@@ -1,0 +1,31 @@
+{
+	"title": "Les services d'un volleyeur, réussis ou ratés à la suite",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"probabilites-conditionnelles",
+		"variables-aleatoires",
+		"suites",
+		"limites-suites"
+	],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"1SPE-355",
+		"1SPE-356",
+		"TSPE-387",
+		"TSPE-577",
+		"1SPE-225",
+		"TCOMP-302",
+		"TCOMP-209",
+		"TCOMP-214"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé aux deux versions de travail (LaTeX et Typst) et à l'image.",
+		"Version originale de l'exercice ; une version modifiée, « Services au volley-ball », existe déjà sur le site.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}

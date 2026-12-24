@@ -1,0 +1,158 @@
+{
+	"id": "e701e279-2bc3-412a-bcb8-dff53ed41e74",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > fréquences",
+		"point": "4-051"
+	},
+	"title": "Cours : vrai ou faux sur la fluctuation des fréquences",
+	"description": "Vrai ou faux : deux séries, écart et truquage, deux groupes, le hasard n'a pas de mémoire",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On lance $50$ fois une pièce, puis encore $50$ fois.\n\nLes deux séries donnent toujours la même fréquence de Pile.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. D'une série à l'autre, les résultats changent, donc la fréquence aussi : c'est la **fluctuation**.",
+					"Les deux fréquences peuvent être égales par hasard, mais pas toujours."
+				]
+			},
+			"hint": "Le nombre de Pile est-il le même à chaque série ?"
+		},
+		{
+			"statement": "Sur $50$ lancers d'une pièce, la fréquence de Pile est $0{,}46$.\n\nCela prouve que la pièce est truquée.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $0{,}46$ correspond à $23$ Pile au lieu de $25$ : avec une pièce équilibrée, un tel écart est courant."
+				]
+			},
+			"hint": "Combien de Pile cela fait-il ? Combien en attendait-on ?"
+		},
+		{
+			"statement": "Deux groupes lancent chacun $50$ fois le même dé et trouvent des fréquences différentes pour le $6$.\n\nIls peuvent avoir raison tous les deux.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Chaque groupe a sa propre série de lancers : les fréquences **fluctuent**, sans que personne se soit trompé."
+				]
+			},
+			"hint": "Les deux groupes ont-ils obtenu les mêmes lancers ?"
+		},
+		{
+			"statement": "Une pièce équilibrée vient de donner cinq fois Face de suite.\n\nAu lancer suivant, Pile a plus de chances que Face.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La pièce n'a pas de mémoire : à chaque lancer, la probabilité de Pile reste $\\dfrac{1}{2}$."
+				]
+			},
+			"hint": "La pièce se souvient-elle des lancers précédents ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

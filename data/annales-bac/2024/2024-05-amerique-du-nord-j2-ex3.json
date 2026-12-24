@@ -1,0 +1,20 @@
+{
+	"title": "La suite récurrente de la fonction 2x − x²",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites", "logarithme"],
+	"points": [
+		"1SPE-287",
+		"1SPE-377",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432",
+		"1SPE-225",
+		"TSPE-444",
+		"TSPE-577",
+		"TSPE-392"
+	],
+	"tags": ["python"],
+	"official": "24-MATJ2AN1",
+	"notes": []
+}

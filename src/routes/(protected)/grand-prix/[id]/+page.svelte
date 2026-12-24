@@ -340,6 +340,8 @@
 			<h2 class="text-xl font-black text-red-700 dark:text-red-400">Ton cheval a trébuché !</h2>
 			<FlashCard
 				instance={missed.instance}
+				reportSource={{ kind: 'grand-prix', id: rider.raceId, position: missed.position }}
+				ownAnswer={{ values: missed.answer?.values, detail: missed.detail }}
 				interactive={false}
 				flippable={false}
 				startFlipped
@@ -390,6 +392,11 @@
 					{/if}
 					<QuestionCard
 						instance={displayed}
+						reportSource={{
+							kind: 'grand-prix',
+							id: rider.raceId,
+							position: rider.question.position
+						}}
 						interactive
 						collectOnly
 						centerBlanks

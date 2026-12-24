@@ -1,0 +1,25 @@
+{
+	"title": "Une fonction avec x ln(x²) et son point d'inflexion",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["logarithme", "derivation", "convexite", "limites-fonctions", "continuite-tvi"],
+	"points": [
+		"1SPE-270",
+		"TSPE-419",
+		"TSPE-587",
+		"TSPE-580",
+		"TSPE-581",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-420",
+		"TSPE-430",
+		"TSPE-446"
+	],
+	"tags": [],
+	"official": "24-MATJ1AN1",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"Figure : bloc figure à la place du bloc courbe, où le nom de la courbe tombait sur la tangente ; l'axe des ordonnées est comprimé (1 unité = 0,3) et ses graduations sont écrites à la main.",
+		"Points TCOMP non ajoutés : la limite en 0 demande une croissance comparée, absente du programme de Terminale complémentaires."
+	]
+}

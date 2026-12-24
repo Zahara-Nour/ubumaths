@@ -240,7 +240,8 @@ Accès :
   (`20260913140000`) ; seul l'admin écrit les vacances. Le visiteur anonyme n'a aucun droit sur
   `school_holidays` (`20261219060937`). _Vérifié le 2026-12-19._
 - **Professeur / admin** : lit et gère classes et adhésions, lit tous les profils d'élèves, les
-  amitiés (et peut les supprimer), les consentements parentaux.
+  amitiés (et peut les supprimer), les consentements parentaux (que seul le serveur crée,
+  modifie et supprime, `20261222151115`).
 - **Création de profil** : par le serveur seulement (policy passée `TO service_role`, `20261001200000`).
 
 **Avatar** (migration `20261106164739`, boutique d'avatars) : `profiles.avatar_url` est l'image
@@ -352,13 +353,19 @@ Deux référentiels, deux usages (la famille A, ex-`skills`, n'existe plus :
   nœuds archivés n'en ont pas. Un nœud créé ensuite naît sans nom anglais (`{}`), sauf si sa
   migration le donne (ainsi `20261127110709`).
 - **Régime d'acquisition** (`regime_acquisition`) : `fluence` = ≥ 5 réussites et ≥ 3 sur les 5
-  dernières ; `diversite` = ≥ 2 modèles distincts réussis et aucun échec sur les 3 dernières. Les cartes
-  de cours ne comptent pas (`20260928160000`).
+  derniers résultats ; `diversite` = ≥ 2 modèles distincts réussis et aucun échec sur les 3 derniers.
+  Un **résultat** = la dernière réponse du jour (Paris) à un modèle, et il faut dans les deux cas des
+  réussites sur **deux jours** (`success_days`, migration `20261223105745`,
+  [ADR 0060](../adr/0060-reponses-comptees-partout-acquis-sur-deux-jours.md)) : un modèle refait dix fois le même soir compte une fois.
+  **À remédier** (`needs_remediation`) se lit autrement : point non acquis et au moins 2 échecs parmi les 3
+  ou 5 dernières **réponses**, chacune comptée, sauf un échec rattrapé le même jour (dernière réponse du jour
+  juste, même modèle). Les cartes de cours ne comptent pas.
 - **`curriculum_point_automatismes`** : un point « automatisme » l'est **pour un niveau** (liste
   publiée par un programme), pas dans l'absolu.
 - **`skill_attempts` est la source unique des faits**, immuable (aucune policy UPDATE hors admin ;
   DELETE : l'admin, et le prof pour les seules observations `teacher` d'une tâche,
-  `skill_attempts_delete_teacher_task`, L39). Un CHECK impose le XOR entre les deux régimes. Le
+  `skill_attempts_delete_teacher_task`, L39). Sa date (`created_at`) est posée par la base pour toute
+  écriture faite avec le jeton d'un utilisateur (`trg_skill_attempts_set_date`). Un CHECK impose le XOR entre les deux régimes. Le
   trigger `trg_skill_attempts_after_insert` recalcule les caches (`update_student_point_state`,
   `update_student_observable_state` → `update_student_competence_level`) ;
   `trg_skill_attempts_after_delete` (par requête) recalcule ceux des observations effacées. Les
@@ -371,18 +378,18 @@ Deux référentiels, deux usages (la famille A, ex-`skills`, n'existe plus :
   pas le cache d'un élève supprimé (cascade d'un compte : ses caches partent avec lui).
 - **Contenu d'une trace** ([ADR 0038](../adr/0038-contenu-d-une-trace.md), `20261111092522`) :
   colonnes facultatives `place` (lieu : `flash_cards`, `typing`, `mock_test`, `number_race`, `review`,
-  `evaluation`, `descente`, `grand_prix`), `response_ms`, `allotted_ms`, `end_reason` (`validated` / `timeout`), `seed`,
+  `evaluation`, `descente`, `grand_prix`, `czar`, `recreation`), `response_ms`, `allotted_ms`, `end_reason` (`validated` / `timeout`), `seed`,
   `answer_parts` (une chaîne par case) et `part_verdicts` (juste / faux par case). Bornes **et**
   cohérence par lieu en CHECK, parce que l'élève insère ses traces directement par PostgREST :
   50 cases, 2 000 caractères par case et 10 000 en tout (`trace_answer_parts_valid`), durées 0-24 h ; durées et fin
   seulement en `mock_test` / `number_race` / `evaluation` ; réponse seulement en `typing` /
-  `mock_test` / `number_race`, avec autant de verdicts que de cases ; sans lieu, aucune de ces
+  `mock_test` / `number_race` / `descente` (`20261224004420`), avec autant de verdicts que de cases ; sans lieu, aucune de ces
   colonnes (anciennes traces). Mêmes lecteurs que le reste de la ligne : l'élève, le professeur.
   Une trace `evaluation` (contrôle), `descente` (combat de la Descente de la Vistule),
-  `grand_prix` (Grand Prix de Phynances, ni durée ni réponse) ou `czar` (Bataille contre le Czar,
-  idem) est **écrite par le serveur seulement** : la policy `skill_attempts_insert_own_student` la
-  refuse à l'élève (`place not in ('evaluation', 'descente', 'grand_prix', 'czar')`,
-  `20261111111212`, `20261118060323`, `20261210055258` puis `20261213113628`) ; ses traces sans
+  `grand_prix` (Grand Prix de Phynances, ni durée ni réponse), `czar` (Bataille contre le Czar,
+  idem) ou `recreation` (Comptes de Mère Ubu, Épures d'Achras, idem) est **écrite par le serveur seulement** : la policy `skill_attempts_insert_own_student` la
+  refuse à l'élève (`place not in ('evaluation', 'descente', 'grand_prix', 'czar', 'recreation')`,
+  `20261111111212`, `20261118060323`, `20261210055258`, `20261213113628` puis `20261223182011`) ; ses traces sans
   lieu restent acceptées.
   **Répondu en QCM** (`20261121234509`, idée 4 du chantier `idees-format`) : `answered_as_choice`,
   faux par défaut, vrai quand l'élève a répondu en QCM à une case que le prof a mise « en QCM » ;
@@ -509,8 +516,17 @@ _Vérifié le 2026-12-08._
     les rangements ; écriture inchangée, prof et admin). Mesure locale : 0,4 ms pour un exercice,
     36 ms pour 459. Détail : [exercices.md](exercices.md). Test :
     `tests/integration/exercices-niveau-calcule.test.ts`. _Vérifié le 2026-12-21._
+  - Hors programme ([ADR 0058](../adr/0058-classement-des-exercices.md), `20261224070502`) :
+    `exercises.off_programme` (suit les droits de la ligne ; CHECK
+    `exercises_off_programme_requires_grade` : un niveau dans `extra_grades`) ;
+    `exercise_off_programme_notes`, la note du prof, une policy unique : l'auteur de l'exercice et
+    l'admin, rien pour `anon`. Déclencheurs `SECURITY DEFINER` gardés prof ou admin :
+    `exercises_off_programme_guard` (case refusée s'il reste des points) et
+    `exercise_curriculum_points_refuse_off_programme` (point refusé si la case est cochée), sous le
+    même verrou consultatif. `exercise_levels` rend `off_programme`, sans niveau calculé. Test :
+    `tests/integration/exercices-hors-programme.test.ts`. _Vérifié le 2026-12-24._
   - Recherche filtrée ([ADR 0058](../adr/0058-classement-des-exercices.md) point 9,
-    `20261221221812`, `20261222150345`) : fonction `search_exercise_bank(...)` (SECURITY INVOKER, `search_path` vide,
+    `20261221221812`, `20261222150345`, `20261224070502`) : fonction `search_exercise_bank(...)` (SECURITY INVOKER, `search_path` vide,
     `authenticated` et `service_role` seulement) qui reçoit tous les filtres de la banque (notion avec
     descendance, thèmes OU par groupe et ET entre groupes, niveau affiché lu dans `exercise_levels`,
     catégorie, format, tags, source, année et centre du sujet, correction, classe à qui l'exercice n'est pas encore donné, mots du titre, de la source
@@ -678,7 +694,8 @@ fonctions `SECURITY DEFINER` qui refont les gardes élève. Pour le cours :
 notion, nom de groupe et partie, fiches publiées
 **et** distribuées à la classe) et `get_course_worksheet_by_share_token` (avec, comme
 `get_worksheet_by_share_token`, le style de la fiche, la mise en page d'un style de son auteur et
-les lignes des cadres de réponse de chaque exercice) ;
+les lignes des cadres de réponse de chaque exercice, mais ni énoncé, ni formules, ni correction :
+`without_exercise_content`, `20261223083932`) ;
 `get_course_document_by_share_token`, qui rend le chemin du fichier, est réservée au `service_role`.
 
 **Carnet de liaison** ([ADR 0040](../adr/0040-carnet-de-liaison-lien-par-parent.md), migration
@@ -761,8 +778,10 @@ _Vérifié le 2026-12-13._
   (`reorder_worksheet_exercises` / `_sections`) : brouillon, ou lignes d'une version en préparation.
   **Affectations** (PR 1c, `20261204055137`, déclencheurs invoker) : une affectation ne désigne
   qu'une version **prête** de sa fiche, à la création comme au changement (`VF006`) ; au changement
-  de version, les réglages « correction visible » (`worksheet_assignment_exercise_settings`) passent
-  sur la ligne de même `line_id`, celui d'un exercice absent de la nouvelle version est effacé
+  de version, les réglages « correction visible » (`worksheet_assignment_exercise_settings`) sont
+  recopiés sur la ligne de même `line_id` (`20261223213441`) : la version quittée garde les siens,
+  qu'un ancien membre lit encore (une correction masquée le reste pour lui, L242) ; un exercice
+  absent de la nouvelle version n'y a pas de réglage et reprend le défaut s'il revient ensuite
   (Q14) ; les signalements restent sur la ligne de l'ancienne version. `line_id` et
   `worksheet_version_id` d'une ligne ou d'une section ne changent plus après création (`VF007`).
   Une version prête d'une fiche publiée garde sa **composition** (`20261204133101`) : ni ajout, ni
@@ -860,8 +879,8 @@ _Vérifié le 2026-12-13._
   supprimée emporte ses lignes d'historique (l'ancien membre parti avec elle ne lit plus rien par l'affectation : jamais une version d'après son départ).
   Test : `tests/integration/versions-fiche-ancien-membre.test.ts`.
 - **Catégorie et notions d'une fiche** ([ADR 0041](../adr/0041-categorie-et-notions-d-une-fiche.md),
-  `20261119173341`) : `worksheets.category` (`technical_practice`, `applications`, `automatisms`,
-  `review` ; NULL hors `type = 'worksheet'`, CHECK 23514) et `worksheet_classifications` (fiche →
+  `20261119173341`, `20261224013847`) : `worksheets.category` (`technical_practice`, `applications`, `automatisms`,
+  `review`, `going_further` ; NULL hors `type = 'worksheet'`, CHECK 23514) et `worksheet_classifications` (fiche →
   notion ou sous-notion, `position` = ordre d'impression ; FK RESTRICT : un nœud cité ne se supprime
   pas). Lecture quand on lit la fiche (RLS de `worksheets`), écriture par l'auteur ou l'admin, anon
   rien. Autant de notions qu'on veut, pour toute fiche : la garde « au plus une notion
@@ -927,7 +946,8 @@ p_fields, p_notions)`, `security invoker` (droits et RLS de l'appelant, accès i
   archivée) par `PUT /api/worksheets/[id]/exercises/[exerciseId]/version` (id de la ligne) (`setLineVersion`) : aucune
   migration, la policy « Teachers can manage own worksheet exercises » le permettait déjà ; test
   `tests/integration/versions-exercices-fiche.test.ts`. Les liens de partage d'une fiche (`get_worksheet_by_share_token`,
-  `get_course_worksheet_by_share_token`) rendent le contenu de cette version ;
+  `get_course_worksheet_by_share_token`) suivent cette version, sans rendre son contenu (sauf sujet
+  d'évaluation passée, par le lien du cahier) ;
   `get_exercise_by_share_token` et `get_student_exercises` (hors fiche) celui de la dernière.
 - `worksheet_exercises.answer_frame_lines` (ADR 0030 lot 4, `20261016103900`) : nombre de lignes
   des cadres de réponse choisi par le prof pour cet exercice dans cette fiche,
@@ -1216,7 +1236,7 @@ _Vérifié le 2026-12-08._
 
 ### Jeux, défis et récompenses
 
-Jeux (démineur, 2048, Mathémo, Comptes de Mère Ubu, combats), énigmes, succès, compagnons et économie (gidouilles, cartes
+Jeux (démineur, 2048, Mathémo, Comptes de Mère Ubu, Épures d'Achras, combats), énigmes, succès, compagnons et économie (gidouilles, cartes
 VIP, récompenses hebdomadaires). Détail : [jeux-et-economie.md](jeux-et-economie.md),
 [buddy-palotins.md](buddy-palotins.md). Pivots : `minesweeper_games`, `riddles` → `riddle_attempts`,
 `achievements` → `student_achievements`, `student_buddies`, `reward_events`, `gidouilles_activity`.
@@ -1300,6 +1320,12 @@ sur 24 heures glissantes**, coupé au plafond, libellé « Descente : victoire c
 en combat sont des traces au lieu `descente`, que la policy d'insertion de l'élève refuse ; le
 prof (source `teacher`) et l'admin peuvent en écrire, comme pour `evaluation` (leurs policies ne
 filtrent pas le lieu). Les deux tables figurent dans l'export RGPD (`src/routes/api/account/export/+server.ts`). Test : `tests/integration/descente-fondations.test.ts`.
+Les Épures d'Achras (migration `20261223215719`, chantier `epures-achras`) : le type de jeu `epures` seul, mêmes liste
+blanche, contraintes et libellés. Épure du jour (migration `20261224015157`) : `epures_daily_wins` garde les épures du
+jour gagnées (élève, `played_on` = date de Paris, une ligne par jour), avec les mêmes accès que `comptes_daily_wins`
+(élève seul en lecture, serveur seul en écriture, `anon` sans droit, export RGPD) ; `epures_school_leaderboard` rend
+le classement de l'école, comme `comptes_school_leaderboard`. Test : `tests/integration/epures-achras.test.ts`.
+
 Les Comptes de Mère Ubu, jeu de récréation (migration `20261219210445`, chantier `comptes-mere-ubu`) :
 type de jeu `comptes` de `record_game_reward` (liste blanche de `credit_daily_game_reward`,
 contraintes de `daily_game_rewards` et `weekly_best_rewards`, libellés « Comptes de Mère Ubu : … »
@@ -1337,7 +1363,7 @@ celles de tous les élèves ; les classements passent par `game_leaderboard`, bo
 seuls élèves de l'école qui ont tenté une énigme, migration `20261015090800` ; Comptes du jour :
 `comptes_school_leaderboard` : rang, prénom, nombre de Comptes du jour réussis dans le mois de
 Paris et `is_me`, sans identifiant, des élèves de l'école hors comptes de test, migration
-`20261219210445`).
+`20261219210445` ; épures du jour : `epures_school_leaderboard`, même forme, migration `20261224015157`).
 Une tentative d'énigme ne se crée que par le serveur (`submit_riddle_attempt` via le client
 service ; plus de policy d'insertion pour l'élève ; le prof la valide, l'admin garde tous les droits) et `riddle_progress` est fermée à anon et
 `authenticated` (migration `20261016090200`). Réponse attendue et correction d'une énigme :
@@ -1547,7 +1573,9 @@ garde tous ses droits de traitement ; le serveur (`service_role`) garde la main.
 stockage des captures (bucket `bug-report-screenshots`, `20261126060050`) sont celles de la prod :
 l'auteur lit, dépose, remplace et efface dans son dossier `<son id>/…`, l'admin gère tout,
 personne d'autre n'y accède ; le bucket lui-même est créé par `supabase/seed.sql`.
-Preuve : `tests/integration/rapports-de-bug-non-reecrits.test.ts`.
+Preuve : `tests/integration/rapports-de-bug-non-reecrits.test.ts`. La description est facultative,
+vide si l'auteur n'a rien écrit (`20261223071735`, 5 000 caractères au plus ; preuve :
+`tests/integration/signalement-phrase-facultative.test.ts`).
 Conservation (`20261218235423`, écart D48) : `list_expired_bug_reports(p_limit)` (serveur seul,
 `SECURITY INVOKER`, 1000 lignes au plus) rend les rapports traités depuis plus de 90 jours
 (`resolved_at`) ou créés il y a plus d'un an, avec **tous les fichiers de leur dossier**

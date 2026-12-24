@@ -1,0 +1,24 @@
+{
+	"title": "Vrai ou faux : suites bornées, convexité et liste",
+	"category": "application",
+	"format": "true_false",
+	"themes": [
+		"suites",
+		"limites-suites",
+		"convexite"
+	],
+	"points": [
+		"TSPE-385",
+		"TSPE-578",
+		"TSPE-413",
+		"TSPE-420",
+		"1SPE-209"
+	],
+	"tags": [
+		"python"
+	],
+	"official": "23-MATJ2PO1",
+	"notes": [
+		"Question 5 : commentaire du programme coupé sur deux lignes, trop long pour un téléphone."
+	]
+}

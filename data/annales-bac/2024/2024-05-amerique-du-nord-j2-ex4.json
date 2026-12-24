@@ -1,0 +1,22 @@
+{
+	"title": "Aire et tangente pour la fonction a ln(x)",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["logarithme", "primitives", "calcul-integral", "derivation"],
+	"points": [
+		"TSPE-446",
+		"TSPE-413",
+		"TSPE-487",
+		"1SPE-272",
+		"TSPE-447",
+		"TCOMP-238",
+		"TCOMP-229",
+		"TCOMP-278"
+	],
+	"tags": [],
+	"official": "24-MATJ2AN1",
+	"notes": [
+		"Figures : tracées avec a = 1 et x0 = 1,9, valeurs mesurées sur le PDF officiel. Le bloc courbe gradue toujours les axes, alors que l'original n'indique que 1 et x0 : la courbe est donc tracée par petits segments dans un bloc figure.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}

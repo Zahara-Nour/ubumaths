@@ -1,0 +1,227 @@
+{
+	"id": "815ffa21-d6e3-4d67-a0b7-40f9a9fc8812",
+	"title": "Médiatrice au compas, avec le moins de traits possible",
+	"description": "Épure : construire la médiatrice d’un segment (horizontal, oblique, côté d’un triangle) à la règle et au compas ; le nombre de traits est comparé à la construction la plus courte connue",
+	"grades": ["6"],
+	"level": 5,
+	"delay": 180,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "À la règle et au compas, construis la médiatrice du segment $[AB]$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite m = mediatrice(A, B)\ngestes: 3\ntracer: c1 = cercle(A, passant=B)\ntracer: c2 = cercle(B, passant=A)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: m = droite(P, Q)\n---\nA = point({{p}}, 4)\nB = point({{eval:p+l;d}}, 4)\ns = segment(A, B)\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "l",
+					"expression": "3..4"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Deux cercles de même rayon.** On trace le cercle de centre $A$ qui passe par $B$, et le cercle de centre $B$ qui passe par $A$. Leur rayon est le même : $AB$.",
+					"**La droite.** Les deux points où ces cercles se coupent sont chacun à égale distance de $A$ et de $B$ : ils sont sur la médiatrice. On trace la droite qui les joint."
+				]
+			},
+			"hint": "Cherche deux points qui sont chacun à égale distance de $A$ et de $B$."
+		},
+		{
+			"statement": "À la règle et au compas, construis la médiatrice du segment $[AB]$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite m = mediatrice(A, B)\ngestes: 3\ntracer: c1 = cercle(A, passant=B)\ntracer: c2 = cercle(B, passant=A)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: m = droite(P, Q)\n---\nA = point({{p}}, {{eval:4-h/2;d}}, etiquette=\"gauche\")\nB = point({{eval:p+l;d}}, {{eval:4+h/2;d}}, etiquette=\"droite\")\ns = segment(A, B)\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "l",
+					"expression": "3..4"
+				},
+				{
+					"name": "h",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Deux cercles de même rayon.** On trace le cercle de centre $A$ qui passe par $B$, et le cercle de centre $B$ qui passe par $A$. Leur rayon est le même : $AB$.",
+					"**La droite.** Les deux points où ces cercles se coupent sont chacun à égale distance de $A$ et de $B$ : ils sont sur la médiatrice. On trace la droite qui les joint."
+				]
+			},
+			"hint": "Cherche deux points qui sont chacun à égale distance de $A$ et de $B$."
+		},
+		{
+			"statement": "À la règle et au compas, construis la médiatrice du côté $[AB]$ du triangle $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite m = mediatrice(A, B)\ngestes: 3\ntracer: c1 = cercle(A, passant=B)\ntracer: c2 = cercle(B, passant=A)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: m = droite(P, Q)\n---\nA = point({{p}}, {{eval:4+h/2;d}}, etiquette=\"haut\")\nB = point({{eval:p+4;d}}, {{eval:4-h/2;d}}, etiquette=\"droite\")\nC = point({{eval:p-1;d}}, 1.5, etiquette=\"bas\")\ns = segment(A, B)\nsegment(B, C)\nsegment(C, A)\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "h",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Deux cercles de même rayon.** On trace le cercle de centre $A$ qui passe par $B$, et le cercle de centre $B$ qui passe par $A$. Leur rayon est le même : $AB$.",
+					"**La droite.** Les deux points où ces cercles se coupent sont chacun à égale distance de $A$ et de $B$ : ils sont sur la médiatrice. On trace la droite qui les joint."
+				]
+			},
+			"hint": "Cherche deux points qui sont chacun à égale distance de $A$ et de $B$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Segment horizontal : deux cercles et la droite",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"l": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["cercle(3;4;7;4)|cercle(7;4;3;4)|droite(5;7.46410161513775;5;0.53589838486225)"]
+		},
+		{
+			"description": "Un trait de trop : juste quand même",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"l": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(3;4;7;4)|cercle(7;4;3;4)|droite(5;7.46410161513775;5;0.53589838486225)|droite(3;4;5;7.46410161513775)"
+			]
+		},
+		{
+			"description": "Rien de tracé",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"l": "4"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Segment horizontal : droite bien placée, mais à l’œil",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"l": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(5;4;5;6)"]
+		},
+		{
+			"description": "Segment horizontal : droite par A et un croisement",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"l": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["cercle(3;4;7;4)|cercle(7;4;3;4)|droite(3;4;5;7.46410161513775)"]
+		},
+		{
+			"description": "Segment oblique : deux cercles et la droite",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"l": "4",
+				"h": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(3;3.5;7;4.5)|cercle(7;4.5;3;3.5)|droite(4.13397459621556;7.46410161513776;5.86602540378444;0.53589838486225)"
+			]
+		},
+		{
+			"description": "Segment oblique : droite bien placée, mais à l’œil",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"l": "4",
+				"h": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(5;4;4.5;6)"]
+		},
+		{
+			"description": "Segment oblique : droite par A et un croisement",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"l": "4",
+				"h": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"cercle(3;3.5;7;4.5)|cercle(7;4.5;3;3.5)|droite(3;3.5;4.13397459621556;7.46410161513776)"
+			]
+		},
+		{
+			"description": "Segment côté d’un triangle : deux cercles et la droite",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"h": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(3;5;7;3)|cercle(7;3;3;5)|droite(6.73205080756888;7.46410161513776;3.26794919243112;0.53589838486225)"
+			]
+		},
+		{
+			"description": "Segment côté d’un triangle : droite bien placée, mais à l’œil",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"h": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(5;4;6;6)"]
+		},
+		{
+			"description": "Segment côté d’un triangle : droite par A et un croisement",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"h": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["cercle(3;5;7;3)|cercle(7;3;3;5)|droite(3;5;6.73205080756888;7.46410161513776)"]
+		}
+	],
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > médiatrice et bissectrice",
+		"point": "6-166"
+	}
+}

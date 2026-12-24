@@ -907,6 +907,11 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 		justification:
 			'auth.uid() requis, borné à my_school() ; rang, prénom, nombre du mois et is_me, sans identifiant'
 	},
+	'epures_school_leaderboard(p_limit integer)': {
+		categorie: 'classement',
+		justification:
+			'auth.uid() requis, borné à my_school() ; rang, prénom, nombre du mois et is_me, sans identifiant'
+	},
 	'riddle_school_leaderboard(p_limit integer)': {
 		categorie: 'classement',
 		justification: 'auth.uid() requis, borné à my_school() ; prénom et score seulement'
@@ -991,6 +996,14 @@ export const DECLENCHEURS_DEFINER_VERIFIES: Record<string, DeclencheurDefinerVer
 	'classification_nodes_guard_point_tags()': { justification: REGLES_DE_TAG },
 	'exercise_curriculum_points_check_rules()': { justification: REGLES_DE_TAG },
 	'exercise_classifications_guard_point_tags()': { justification: REGLES_DE_TAG },
+	'exercise_curriculum_points_refuse_off_programme()': {
+		justification:
+			'déclencheur : refuse un point du programme sur un exercice hors programme (ADR 0058) ; DEFINER car le prof ne lit pas forcément l’exercice qu’il tague ; garde d’appelant prof ou admin avant toute lecture ; n’écrit rien, ne rend rien'
+	},
+	'exercises_off_programme_guard()': {
+		justification:
+			'déclencheur : refuse de passer hors programme un exercice qui porte des points du programme (ADR 0058) ; DEFINER pour voir tous ses points quelle que soit la RLS ; garde d’appelant prof ou admin ; n’écrit rien, ne rend rien'
+	},
 	'geometry_figures_drop_tags()': {
 		justification:
 			'efface les liens de tag de la figure supprimée, seulement eux ; DEFINER car la suppression d’un compte arrive en cascade sous supabase_auth_admin (ADR 0027) ; garde d’appelant prof ou admin'

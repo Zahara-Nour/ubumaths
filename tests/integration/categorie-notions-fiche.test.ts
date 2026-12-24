@@ -295,7 +295,7 @@ afterAll(async () => {
 });
 
 describe('catégorie de la fiche', () => {
-	it.each(['technical_practice', 'applications', 'automatisms', 'review'])(
+	it.each(['technical_practice', 'applications', 'automatisms', 'review', 'going_further'])(
 		'le prof pose la catégorie %s sur sa fiche d’exercices',
 		async (category) => {
 			const id = await worksheet('worksheet');

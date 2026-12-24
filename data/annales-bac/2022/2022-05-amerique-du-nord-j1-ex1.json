@@ -1,0 +1,25 @@
+{
+	"title": "Aller à la gare à vélo ou en voiture",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale", "variables-aleatoires"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-620",
+		"TSPE-522",
+		"1SPE-356",
+		"TCOMP-302",
+		"TCOMP-367",
+		"TCOMP-297",
+		"TCOMP-300"
+	],
+	"tags": [],
+	"official": "22-MATJ1AN1",
+	"notes": [
+		"Question 3 : tableau de la loi de T mis en colonnes (une ligne par valeur), pour la largeur d'un téléphone et de la fiche imprimée."
+	]
+}

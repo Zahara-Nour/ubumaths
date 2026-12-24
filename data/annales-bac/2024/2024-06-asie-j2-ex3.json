@@ -1,0 +1,13 @@
+{
+	"title": "Vrai ou faux : encadrement, courbe de h′ et code d'immeuble",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": ["limites-suites", "convexite", "denombrement", "equations-differentielles"],
+	"points": ["TSPE-578", "TSPE-579", "TSPE-588", "TSPE-319", "TSPE-413"],
+	"tags": [],
+	"official": "24-MATJ2JA1",
+	"notes": [
+		"Courbe de h' : fonction ajustée sur le graphique du PDF officiel (la formule de la source de travail s'en écarte, notamment près de -3 et en 4) ; écart d'environ 0,1 au plus aux points relevés.",
+		"Affirmation 4 : on vérifie seulement qu'une fonction est solution ; aucun point TSPE ne dit ce geste. Thème « équations différentielles » gardé car la question entière porte dessus."
+	]
+}

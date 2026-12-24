@@ -1,0 +1,19 @@
+{
+	"title": "Une pyramide dont la base est un triangle isocèle",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-365",
+		"TSPE-567",
+		"TSPE-339",
+		"TSPE-352",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-355",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": "23-MATJ2LR1",
+	"notes": ["Comparé à la version officielle en caractères agrandis (la seule trouvée)."]
+}

@@ -33,6 +33,7 @@ import {
 	getObservableSkill,
 	getMathCompetenceId,
 	insertKnowledgeAttempt,
+	daysAgo,
 	insertCompetenceAttempt,
 	createFakeTemplate,
 	createEvaluationTask,
@@ -149,12 +150,13 @@ describe('Trigger famille knowledge', () => {
 		const tpl1 = await createFakeTemplate(service, student.id);
 		const tpl2 = await createFakeTemplate(service, student.id);
 
-		// Act: 2 successes on 2 distinct templates, no failure
+		// Act: 2 successes on 2 distinct templates, no failure, on 2 days
 		await insertKnowledgeAttempt(service, {
 			studentId: student.id,
 			skillId: skill.id,
 			templateId: tpl1,
-			success: true
+			success: true,
+			createdAt: daysAgo(1)
 		});
 		await insertKnowledgeAttempt(service, {
 			studentId: student.id,
@@ -181,13 +183,14 @@ describe('Trigger famille knowledge', () => {
 
 		const tpl = await createFakeTemplate(service, student.id);
 
-		// Act: 5 successes on the same template (distinct_tpl=1 but automatisme only cares about total+recent)
+		// Act: 5 successes on the same template, one per day (distinct_tpl=1 but automatisme only cares about total+recent)
 		for (let i = 0; i < 5; i++) {
 			await insertKnowledgeAttempt(service, {
 				studentId: student.id,
 				skillId: skill.id,
 				templateId: tpl,
-				success: true
+				success: true,
+				createdAt: daysAgo(4 - i)
 			});
 		}
 
@@ -205,6 +208,7 @@ describe('Trigger famille knowledge', () => {
 
 		const tpl1 = await createFakeTemplate(service, student.id);
 		const tpl2 = await createFakeTemplate(service, student.id);
+		const tpl3 = await createFakeTemplate(service, student.id);
 
 		// Act: 1 success, then 2 failures  (decision 64: >=2 failures in recent window)
 		await insertKnowledgeAttempt(service, {
@@ -222,7 +226,7 @@ describe('Trigger famille knowledge', () => {
 		await insertKnowledgeAttempt(service, {
 			studentId: student.id,
 			skillId: skill.id,
-			templateId: tpl2,
+			templateId: tpl3,
 			success: false
 		});
 
@@ -430,7 +434,8 @@ describe('VIEW student_point_state_v to_review', () => {
 			studentId: student.id,
 			skillId: skill.id,
 			templateId: tpl1,
-			success: true
+			success: true,
+			createdAt: daysAgo(1)
 		});
 		await insertKnowledgeAttempt(service, {
 			studentId: student.id,

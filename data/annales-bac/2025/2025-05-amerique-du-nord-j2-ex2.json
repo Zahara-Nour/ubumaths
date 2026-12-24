@@ -1,0 +1,15 @@
+{
+	"title": "Approcher ln(2) par la méthode de Briggs",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites", "logarithme"],
+	"points": ["TSPE-386", "TSPE-385", "TSPE-432", "TSPE-444", "TSPE-450", "1SPE-225", "1SPE-231"],
+	"tags": ["python"],
+	"official": null,
+	"notes": [
+		"Figure : les points s'affichent A0, A1, A2, sans indice ; quadrillage léger ajouté.",
+		"B.3 : dans la source, « return L » est aligné sur « def » ; remis dans la fonction.",
+		"B.2 : les renvois « 1. c. » et « 2. b. » sont écrits « 1. c) » et « 2. b) », comme les numéros affichés.",
+		"La définition de la suite, sur une ligne dans la source, est coupée en deux pour tenir sur un téléphone."
+	]
+}

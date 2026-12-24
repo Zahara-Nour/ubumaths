@@ -123,7 +123,7 @@ export interface CourbeScene {
 	/** Vecteurs donnés (`vecteurs:`) : flèches entre points de la fenêtre, nom '' sans nom */
 	vectors: { name: string; from: ScenePoint; to: ScenePoint }[];
 	asymptotes: { from: ScenePoint; to: ScenePoint }[];
-	areas: { color: CourbeColor; polygon: ScenePoint[] }[];
+	areas: { color: CourbeColor; polygon: ScenePoint[]; hatched?: boolean }[];
 	tangents: SceneTangent[];
 	/** Courbe de données (`données:`) : ligne brisée découpée à la fenêtre, repères des points visibles */
 	data: { polylines: ScenePoint[][]; marks: ScenePoint[] };
@@ -139,7 +139,8 @@ export interface CourbeScene {
 		polylines: ScenePoint[][];
 		marks: ScenePoint[];
 	} | null;
-	curveLabels: { label: CourbeLabel; x: number; y: number; color: CourbeColor }[];
+	/** `below` : courbe montante, le nom s'écrit sous l'ancre (au-dessus, il serait sur la courbe) */
+	curveLabels: { label: CourbeLabel; x: number; y: number; color: CourbeColor; below?: boolean }[];
 	ariaLabel: string;
 	warnings: CourbeIssue[];
 }
@@ -499,28 +500,66 @@ const LABEL_POSITIONS = [0.8, 0.9, 0.65, 0.2, 0.35, 0.5] as const;
 /** Écart minimal à un point nommé, en fraction de la fenêtre sur chaque axe */
 const LABEL_CLEARANCE = 0.08;
 
+/** Pente (fenêtre ramenée à un carré) à partir de laquelle le nom passe sous la courbe */
+const LABEL_BELOW_SLOPE = 0.15;
+
+/** Centre du nom par rapport à l'ancre, et demi-largeur / demi-hauteur à garder libres */
+const LABEL_BOX = { dx: 0.04, dy: 0.04, halfWidth: 0.04, halfHeight: 0.035 };
+
 /**
  * Ancre du nom de courbe : vers la droite du plus long morceau visible, à
- * l'écart des points nommés (sinon « B » et « 𝒞f » se superposent).
+ * l'écart des points nommés (sinon « B » et « 𝒞f » se superposent) et, si une
+ * position le permet, des axes (courbe qui tend vers 0) et des autres courbes.
+ * Courbe montante : le nom passe dessous (`below`), sinon elle le traverserait.
  */
 function labelAnchor(
 	polylines: ScenePoint[][],
 	avoid: { x: number; y: number }[],
-	w: CourbeWindow
-): ScenePoint | null {
+	w: CourbeWindow,
+	others: ScenePoint[][] = []
+): (ScenePoint & { below: boolean }) | null {
 	let longest: ScenePoint[] | null = null;
 	for (const poly of polylines)
 		if (longest === null || poly.length > longest.length) longest = poly;
 	if (longest === null) return null;
 	const line = longest;
-	const at = (t: number) => line[Math.floor((line.length - 1) * t)];
-	const clear = (p: ScenePoint) =>
+	const width = w.xMax - w.xMin;
+	const height = w.yMax - w.yMin;
+	const at = (t: number) => {
+		const i = Math.floor((line.length - 1) * t);
+		const before = line[Math.max(0, i - 1)];
+		const after = line[Math.min(line.length - 1, i + 1)];
+		const run = (after.x - before.x) / width;
+		const slope = run > 0 ? (after.y - before.y) / height / run : 0;
+		return { x: line[i].x, y: line[i].y, below: slope > LABEL_BELOW_SLOPE };
+	};
+	type Candidate = ReturnType<typeof at>;
+	const clear = (p: Candidate) =>
 		avoid.every(
 			(q) =>
-				Math.abs(p.x - q.x) / (w.xMax - w.xMin) > LABEL_CLEARANCE ||
-				Math.abs(p.y - q.y) / (w.yMax - w.yMin) > LABEL_CLEARANCE
+				Math.abs(p.x - q.x) / width > LABEL_CLEARANCE ||
+				Math.abs(p.y - q.y) / height > LABEL_CLEARANCE
 		);
-	return LABEL_POSITIONS.map(at).find(clear) ?? at(LABEL_POSITIONS[0]);
+	const offAxes = (p: Candidate) =>
+		Math.abs(p.x) / width > LABEL_CLEARANCE && Math.abs(p.y) / height > LABEL_CLEARANCE;
+	const offCurves = (p: Candidate) => {
+		const cx = p.x + LABEL_BOX.dx * width;
+		const cy = p.y + (p.below ? -1 : 1) * LABEL_BOX.dy * height;
+		return others.every((poly) =>
+			poly.every(
+				(q) =>
+					Math.abs(q.x - cx) / width > LABEL_BOX.halfWidth ||
+					Math.abs(q.y - cy) / height > LABEL_BOX.halfHeight
+			)
+		);
+	};
+	const candidates = LABEL_POSITIONS.map(at);
+	return (
+		candidates.find((p) => clear(p) && offAxes(p) && offCurves(p)) ??
+		candidates.find((p) => clear(p) && offAxes(p)) ??
+		candidates.find(clear) ??
+		candidates[0]
+	);
 }
 
 // ============================================================================
@@ -594,19 +633,33 @@ function staircaseOf(
 // AIRES
 // ============================================================================
 
-function areaPolygon(fn: CourbeFunction, a: number, b: number, w: CourbeWindow): ScenePoint[] {
-	const evaluate = evaluatorOf(fn);
+/** Aire entre `fn` et l'axe des abscisses, ou entre `fn` et `second`, coupée aux bords de la fenêtre */
+function areaPolygon(
+	fn: CourbeFunction,
+	second: CourbeFunction | undefined,
+	a: number,
+	b: number,
+	w: CourbeWindow
+): ScenePoint[] {
 	if (!(a < b)) return [];
 	const base = Math.min(Math.max(0, w.yMin), w.yMax);
 	const clampY = (y: number) => Math.min(w.yMax, Math.max(w.yMin, y));
-	const top: ScenePoint[] = [];
-	for (let i = 0; i <= AREA_SAMPLES; i++) {
-		const x = a + ((b - a) * i) / AREA_SAMPLES;
-		const y = evaluate(x);
-		if (y === null) continue;
-		top.push({ x, y: clampY(y) });
-	}
+	const sample = (f: CourbeFunction): ScenePoint[] => {
+		const evaluate = evaluatorOf(f);
+		const line: ScenePoint[] = [];
+		for (let i = 0; i <= AREA_SAMPLES; i++) {
+			const x = a + ((b - a) * i) / AREA_SAMPLES;
+			const y = evaluate(x);
+			if (y !== null) line.push({ x, y: clampY(y) });
+		}
+		return line;
+	};
+	const top = sample(fn);
 	if (top.length < 2) return [];
+	if (second) {
+		const bottom = sample(second);
+		return bottom.length < 2 ? [] : [...top, ...bottom.reverse()];
+	}
 	return [{ x: a, y: base }, ...top, { x: b, y: base }];
 }
 
@@ -794,8 +847,9 @@ export function buildCourbeScene(input: CourbeSpec, options: CourbeSceneOptions 
 	const placed = () => [...points, ...curveLabels.map((l) => ({ x: l.x, y: l.y }))];
 	spec.functions.forEach((fn, index) => {
 		if (!fn.label) return;
-		const anchor = labelAnchor(curves[index].polylines, placed(), w);
-		if (anchor) curveLabels.push({ label: fn.label, x: anchor.x, y: anchor.y, color: fn.color });
+		const others = curves.filter((_, i) => i !== index).flatMap((c) => c.polylines);
+		const anchor = labelAnchor(curves[index].polylines, placed(), w, others);
+		if (anchor) curveLabels.push({ label: fn.label, ...anchor, color: fn.color });
 	});
 
 	// Suites : termes tronqués aux plafonds (spécification forgée), puis à la fenêtre.
@@ -838,8 +892,7 @@ export function buildCourbeScene(input: CourbeSpec, options: CourbeSceneOptions 
 			if (seq.label && anchor)
 				curveLabels.push({
 					label: seq.label,
-					x: anchor.x,
-					y: anchor.y,
+					...anchor,
 					color: staircase.relationColor
 				});
 			continue;
@@ -891,23 +944,25 @@ export function buildCourbeScene(input: CourbeSpec, options: CourbeSceneOptions 
 	for (const area of spec.areas) {
 		const fn = spec.functions.find((f) => f.name === area.functionName);
 		if (!fn) continue;
-		// Aire restreinte à [a ; b] ∩ domaine de f ∩ fenêtre
-		const from = Math.max(area.from, fn.domain?.min ?? -Infinity);
-		const to = Math.min(area.to, fn.domain?.max ?? Infinity);
+		const second = spec.functions.find((f) => f.name === area.secondName);
+		// Aire restreinte à [a ; b] ∩ domaine de f (et de g) ∩ fenêtre
+		const from = Math.max(area.from, fn.domain?.min ?? -Infinity, second?.domain?.min ?? -Infinity);
+		const to = Math.min(area.to, fn.domain?.max ?? Infinity, second?.domain?.max ?? Infinity);
+		const names = second ? `${fn.name} et ${second.name}` : fn.name;
 		if (!(from < to)) {
 			warnings.push({
-				message: `Ligne ${area.line} : l'aire est hors du domaine de ${fn.name}, elle n'est pas dessinée`,
+				message: `Ligne ${area.line} : l'aire est hors du domaine de ${names}, elle n'est pas dessinée`,
 				line: area.line
 			});
 			continue;
 		}
 		if (from > area.from || to < area.to) {
 			warnings.push({
-				message: `Ligne ${area.line} : aire restreinte au domaine de ${fn.name}, de ${formatTick(from, locale)} à ${formatTick(to, locale)}`,
+				message: `Ligne ${area.line} : aire restreinte au domaine de ${names}, de ${formatTick(from, locale)} à ${formatTick(to, locale)}`,
 				line: area.line
 			});
 		}
-		const polygon = areaPolygon(fn, Math.max(from, w.xMin), Math.min(to, w.xMax), w);
+		const polygon = areaPolygon(fn, second, Math.max(from, w.xMin), Math.min(to, w.xMax), w);
 		if (polygon.length === 0) {
 			warnings.push({
 				message: `Ligne ${area.line} : aire invisible dans la fenêtre`,
@@ -915,7 +970,7 @@ export function buildCourbeScene(input: CourbeSpec, options: CourbeSceneOptions 
 			});
 			continue;
 		}
-		areas.push({ color: fn.color, polygon });
+		areas.push({ color: fn.color, polygon, ...(area.hatched ? { hatched: true } : {}) });
 	}
 
 	// Tangentes : point de contact dans la fenêtre, droite découpée aux bords

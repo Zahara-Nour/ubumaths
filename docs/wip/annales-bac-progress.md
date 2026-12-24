@@ -2,14 +2,17 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 de la PR 7 close (Q1 à Q5 tranchées) ; calcul du niveau mergé le 2026-12-22 (#4460), migration
-  `20261222171436` **pas encore en prod** (part avec le prochain `db:migrate`, lancé par David).
-- **Prochaine action** : lot 7a, les 98 exercices de Terminale (Bac et Concours général compris), § « PR 7 »,
-  réponses de David. Commun à spé et complémentaires : `docs/systeme/programmes/correspondance-tspe-tcomp.md`.
-- **En attente de David** : `! pnpm db:migrate` (vue `exercise_levels`), **avant** la migration du lot 7a ; `deploy:prod`,
-  à sa demande explicite (filtre « Pas encore donné », bilan de séance par niveau).
-- **Pièges** : `categories.ts` et `themes.ts` sans import. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Zod de réponse : déclarer toute clé neuve. Corps de commit : lignes ≤ 100 caractères.
-- **Worktree** : aucun (celui de #4460 retiré au merge).
+_Mis à jour le 2026-12-24, annales 2021 importées et vérifiées en prod ; reste 2026._
+
+- **État** : en prod, 2025 (76), 2024 (80), 2023 (84), 2022 (76), 2021 (65, dont 63 privées importées ; 13 sujets de 5 exercices, tous classés,
+  relance = 0 à créer).
+- **Prochaine action** : année 2026, la dernière : 17 sujets, 68 exercices dans `extern/banque-bac/2026/tex/`, aucun en prod (les 2 « Antilles 2026 »
+  en base sont des épreuves anticipées). Centre `antilles` à ajouter à `CENTRES` (`scripts/annales/lecture.ts`). Même méthode, nouveau worktree.
+- **En attente de David** : rien pour 2026.
+- **Pièges** : contenu dans `exercise_versions.variations`. Ne jamais nommer la plateforme d'origine. `data/` est ignoré : `git add -f`.
+  Sujet de commit sans majuscule au début. Serveur : `env -u PUBLIC_SUPABASE_URL pnpm dev`. Regarder aussi le PDF, pas que l'écran.
+- **Worktrees** : `ubumaths-wt-annales-bac-2021` et `-2022` gardent chacun la page de relecture `/apercu-annales/` (non suivie, à copier dans le
+  worktree suivant ; ne jamais la commiter). L'un des deux suffit : l'autre peut être retiré, avec l'accord de David.
 
 ## But
 
@@ -783,7 +786,176 @@ Comportements déjà validés : § « Comportements attendus ». Points restés 
 - Revues : `code-reviewer`, rien de bloquant (commentaire de `level.ts` corrigé). `security-auditor`, rien de bloquant,
   aucun accès de plus, `db:migrate` permis ; ancienne et nouvelle règles comparées en prod : 0 écart sur 487 exercices.
 
+### Réalisé (2026-12-23) : lot 7a, les 98 exercices de Terminale
+
+- Migration `20261223065731_exercices_classement_terminale.sql` (données seules) : points, thèmes, nœuds manquants
+  (déduits des points), format « Vrai ou faux » de deux exercices, titres et sujets des annales. Test
+  `exercices-classement-terminale.test.ts` : rejeu sur des copies portant les vrais `slug` et nœuds, rollback compris.
+- Niveaux obtenus : **66 Tle spé et Tle complémentaires · 30 Tle spé seule · 2 en 1re spé** ; aucun sans niveau.
+- Pour 7b et 7c : reprendre cette migration, changer les valeurs. Le nœud d'un point s'ajoute tout seul.
+
+**Hésitations (dites à David le 2026-12-23, tranchées : § « Réponses de David sur le lot 7a »)**
+
+- Deux exercices descendent en **1re spé** : `geometrie-vfujj8dm` (Viviani : produit scalaire, projeté) et
+  `convexite-kfbwyxdb` (Quatre fonctions, quatre dérivées : le signe de f′ suffit).
+- `concours-general-accqmnrt` passe d'expertes à **Tle spé** : tout son contenu y est vu.
+- Loi géométrique (16) : aussi en Tle spé, où elle n'est qu'un **approfondissement** (`TSPE-516`).
+- Diagramme en barres d'une loi (`loi-binomiale-4s79bc83`, `loi-geometrique-vj23a5cr`) : gardés en Tle spé, bien que
+  ce diagramme ne soit au programme que des complémentaires.
+- `loi-binomiale-2gbw7s2y` et `-tq2vwx8r` (trois épreuves) : faisables en 1re spé, laissés en Terminale (« schéma de Bernoulli »).
+- Esquisser une courbe (`convexite-ebepph54`, `-hmt34es9`) et continuité par les limites : Tle spé seule, sauf
+  `continuite-deedz3qt` et `-ykfbuh8p` (lecture, hypothèse du TVI), donnés aussi aux complémentaires.
+- `continuite-fghns62g` contient du Python sans le tag `python` (tags hors de Q1) : non touché.
+
+**Écarts des annales (Q3 : signalés ; David valide les correctifs des trois premières le 2026-12-23 : faits par
+`20261223070807_annales_corrections_contenu.sql`)**. Énoncés comparés à la transcription de `extern/banque-bac/`,
+pas au PDF officiel ; nombres recalculés.
+
+- `bac-4brapqpg` (Asie 2025 ex. 3) : **programme faux dans l'énoncé**, `(40*0.8**n)` au lieu de `(40*0.8**n)/n` :
+  `mystere(9)` renvoie 2, pas 40. Correction : hérédité, dernière ligne `10 − 8 × 0,8 × 0,8ⁿ` au lieu de `10 − 8 × 0,8ⁿ` ;
+  S₂ = 2,8 et non 1,8 ; S₃₉ ≈ 8,97 et non 9,97.
+- `bac-kjd4ypz6` (Amérique du Nord 2021) : « Une biologiste » puis « Le biologiste » (sujet : « Un »). Correction :
+  c'est u₁₁ ≈ 0,019 et non u₁₀ ; le tableau de variations demandé manque.
+- `bac-bqsrzwav` (Métropole 2025) : correction de la partie B, question 3, décousue (numéros 3, 4, 5 au lieu de a, b, c,
+  calculs déplacés) ; la conclusion de 3c (courbe au-dessus de la tangente) manque.
+- `fonctions-bepaa898` (Asie 2025 ex. 4) : « Dresser le tableau de variations » est après 3c, le sujet le met en 3b.
+- `bac-2vufdae2` : dans la correction, l'équation de T (question 4b) est donnée en 4c.
+- `bac-ry32qua5` : aucun écart.
+- `bac-sgwsgy5r` (Suède, modifié) : question A.4.c ajoutée (loi binomiale ?) ; « Bernouilli », numéros de la partie B décalés.
+
+### Réponses de David sur le lot 7a (2026-12-23)
+
+Tout est gardé, sauf :
+
+- **Loi géométrique : réservée aux complémentaires.** Les 16 exercices perdent leurs points de Tle spé et les nœuds qui ne
+  venaient que d'eux. À suivre pour l'import : `TSPE-516` (approfondissement) ne suffit pas à classer en Tle spé.
+- **Deux exercices à trois épreuves** (`loi-binomiale-2gbw7s2y`, `-tq2vwx8r`) : **1re spé**. Le programme y demande la
+  répétition de n épreuves de Bernoulli pour n ⩽ 4 (`1SPE-339`, `-343`, `-426`). « Épreuve de Bernoulli » est un terme de
+  1re ; « schéma de Bernoulli » est de Terminale : retiré du titre et des textes, français et anglais. À suivre pour 7c.
+- **Tag `python`** ajouté à `continuite-fghns62g`.
+
+### Réalisé (2026-12-23) : lot 7b, les 93 exercices de 2nde et de 3e
+
+- Migration `20261223091032_exercices_classement_seconde.sql` (données seules), même méthode que 7a : points, thèmes,
+  nœuds manquants, format « Vrai ou faux » de quatre exercices. Test `exercices-classement-seconde.test.ts` (8 rouges
+  sur 9 sans elle), rollback compris. `security-auditor` : rien de bloquant, `db:migrate` permis ; garde ajoutée sur `format`. Aucune annale dans ce lot, aucun titre changé.
+- Niveaux obtenus : **86 en 2nde · 7 en 3e** ; aucun sans niveau.
+- Aucun « possible aussi en… » : le filtre Niveau montre déjà un niveau **et ceux d'avant** (le niveau exact en tête, sauf
+  case « Seulement ce qui est nouveau à ce niveau »). Les 8 séries d'automatismes de 2nde se voient donc en 1re spé.
+
+**À noter**
+
+- **Six exercices cochés 2nde descendent en 3e**, tout leur contenu y étant au programme : `algebre-k6vxn2sn` (développer),
+  `algebre-mp6edf35` (factoriser avec a² − b²), `fonctions-8dwf3bfr` (Images par trois fonctions),
+  `fonctions-affines-fsmprk4p` (Affine après calcul), `-j6ytq77h` (Images par une fonction affine), `-jcsjzyrb` (Lire m
+  et p sur un graphique).
+  Le filtre « 2nde » les montre toujours, après ceux de 2nde. Le septième, `calcul-mdrban9w`, était coché 3e.
+- `fonctions-but4b3h2` (Lire le signe d'une fonction) reste en 2nde ; le point qui le dit mot pour mot est un automatisme
+  de 1re spé (`1SPE-432`), non posé.
+- `algebre-dd9rkjap` : énoncé tout en image (tableau d'intervalles), donc illisible pour un lecteur d'écran.
+- 24 exercices d’algèbre n’ont **pas de titre** ; 31 (algèbre, calcul) ont pour **correction un seul caractère** (« * ») : lot 7d.
+
+### Réalisé (2026-12-23) : lot 7c, première moitié (161 exercices de 1re spé)
+
+- Migration `20261223095425_exercices_classement_premiere_1.sql` (données seules), même méthode : points, thèmes, nœuds
+  manquants, format « Vrai ou faux » de cinq exercices et « QCM » de quatre, deux annales reliées à leur sujet. Test
+  `exercices-classement-premiere-1.test.ts` (8 rouges sur 10 sans elle), rollback compris.
+  `security-auditor` : rien de bloquant, `db:migrate` permis.
+- Niveaux obtenus : **120 en 1re spé seule · 22 en 1re spé et 1re technologique · 10 dans les trois 1re · 9 en 2nde** ;
+  aucun sans niveau.
+
+**À dire à David (hésitations et constats)**
+
+- **Neuf exercices cochés 1re descendent en 2nde**, rien n'y étant nouveau en 1re : `calcul-9kjdde53` (Développements),
+  `calcul-sd8mcbdc` (Factorisations), `calcul-f4hwecak` (Equations x² = a), `calcul-bft274su` (Simplification de
+  puissances) et cinq séries d'automatismes : Évolutions 1 et 2, Probabilités 1, Statistiques 1 et 2. Le filtre « 1re spé »
+  les montre toujours, après ceux de 1re.
+- `derivation-w83qfyya` (dériver g(ax + b)) : ce n'est plus un point de 1re spé, mais de Terminale (`TCOMP-341`,
+  `TSPE-408`). Gardé en 1re, l'énoncé rappelant la formule.
+- Équations et inéquations avec exponentielle (4 exercices) : aucun point ne les nomme en 1re ; classées par le sens de
+  variation et les propriétés algébriques.
+- Suites arithmético-géométriques avec suite auxiliaire donnée (5 exercices, dont le sujet zéro) : 1re spé.
+- **Sujet zéro de l'épreuve anticipée** : le mois est obligatoire et la source ne le dit pas ; **juin 2025** est supposé.
+- `suites-b7c3hfjz` est le **même exercice** que le sujet zéro `suites-stjrxpea` : non relié (numéro unique par sujet).
+  `fonctions-s3xf9u6c` est le début de `mqn7cs87` (fonctions hyperboliques).
+- `calcul-2hk6cbfu`, question 2 : **énoncé faux**, la somme commence à k = 0 alors qu'on divise par k (il faut k = 1).
+  Non corrigé.
+- Import à venir : un même centre et un même mois ont trois sujets d'épreuve anticipée (spécialité, hors spécialité,
+  technologique) que `exam_papers` ne distingue pas.
+
+### Réalisé (2026-12-23) : lot 7c, seconde moitié (134 exercices de 1re spé)
+
+- Migration `20261223102229_exercices_classement_premiere_2.sql` (données seules), même méthode : points, thèmes, nœuds
+  manquants, format « Vrai ou faux » d'un exercice, une annale reliée à son sujet. Test
+  `exercices-classement-premiere-2.test.ts` (8 rouges sur 10 sans elle), rollback compris.
+  `security-auditor` : rien de bloquant, `db:migrate` permis.
+- Niveaux obtenus : **101 en 1re spé seule · 23 en 1re spé et 1re technologique · 5 dans les trois 1re · 5 en 2nde** ;
+  aucun sans niveau. **Le classement des exercices existants est complet** (486), « debug » à part.
+
+**À dire à David (hésitations et constats)**
+
+- **Cinq exercices cochés 1re descendent en 2nde**, rien n'y étant nouveau en 1re : `probabilites-edrfxvby` (Lire un
+  tableau croisé), `probabilites-n97v4zqg` (Compléter un arbre pondéré), `variables-aleatoires-6zstmr2c` (Calculer avec les
+  formules), `-rupju366` (Vocabulaire des probabilités), `-v3hvmb7t` (Équiprobabilité).
+- **Équations, inéquations et périodicité en trigonométrie** : seule la Terminale a ces points (`TSPE-457`, `-458`, `-598`).
+  Gardés en 1re spé, où le cercle trigonométrique suffit : `fonctions-trigonometriques-hgunefud`, `-jqu7j7jn`, `-pek9n8md`,
+  `-v9xec3hm`, `-2vcdsmqk`, `-g3ages6n`, `-qgt8n4ua`, `-u6dzgmde`.
+- Deux problèmes donnés aux trois 1re, la forme factorisée et la symétrie de la parabole y suffisant :
+  `optimisation-zt9q7f2y` (L'atelier de bougies) et `optimisation-82cmvnsg` (Construction d'une arche).
+- Variables aléatoires : 1re technologique quand il n'y a ni linéarité de l'espérance, ni variance, ni simulation.
+- `probabilites-trnxbxuz` (Monte-Carlo) garde un nœud de Terminale, « aire algébrique » : aucun nœud n'est retiré.
+- Thème Optimisation non posé sur `optimisation-gah5skzn`, `-rgv6dpsp`, `-82cmvnsg` : rien à y rendre maximal ou minimal.
+- **Pour le lot 7d** : dix exercices contiennent du Python sans le tag `python` (`fonction-exponentielle-93x65ada`,
+  `fonctions-trigonometriques-mnnd57gm`, `nombres-jnedqj4z`, `probabilites-trnxbxuz`, `suites-d7gcpbqh`, `suites-hjhk692s`,
+  `variables-aleatoires-ahtn9c2s`, `-b8ykh8r4`, `-qjwvsfvs`, `-spt436dt`) ; `geometrie-e58m48sh` et `-zh5qgpeh` sans titre ;
+  numérotation de `kqzh9gve`, `optimisation-gj85n6au` et `-p8nygyvs` (**faux constat**, voir lot 7d) ;
+  `variables-aleatoires-sqxjsphx`, question 1c : « le résultat de la question 2) » est celui de la 1b.
+
+### Lot 7d : compléter les champs des exercices existants (décidé par David, 2026-12-23)
+
+Après 7c, avant l'import des annales. Oubli du plan : seules les annales devaient recevoir titre et correction.
+
+- **Mesure en prod (2026-12-23)** : 26 sans titre (24 en 2nde, 2 en 1re spé) ; 42 sans vraie correction, un caractère au
+  plus (31 en 2nde et 3e, 2 en 1re spé, 8 en Terminale, 1 sans niveau coché, sans doute « debug », à écarter).
+- **À faire** : passer en revue **tous les champs des 487 exercices** (titre, correction, catégorie, format, tags), écrire
+  les titres et corrections manquants, calculs vérifiés ; énoncés inchangés, écarts signalés à David en une liste.
+- David relit les deux premières corrections, puis Claude fait le reste.
+
+### Réalisé (2026-12-23) : lot 7d, champs des exercices
+
+- Migration `20261223111003_exercices_champs_lot_7d.sql` (données seules) ; test `exercices-champs-7d.test.ts` (8 rouges sur
+  10 sans elle), rollback compris. Textes sources : `data/annales-bac/corrections/`.
+- **41 corrections** (deux premières validées par David comme modèle), résultats recalculés par programme, rendu vu à la
+  largeur d'un iPhone ; **32 en anglais** : les 9 autres exercices n'ont pas d'énoncé anglais.
+- **26 titres** français et anglais ; quatre fautes corrigées dans des titres (« Arie », « composé », « Equations », « Evolution »).
+- **29 catégories** : 22 Application → Technique (séries de calculs ou de lectures graphiques, sans contexte), 2 Technique →
+  Application (cuve, chauffe-eau), 2 → Synthèse (volley-ball : probabilités et suites ; suite définie par une intégrale),
+  3 → Recherche (heure du décès, échiquier, cercle de périmètre rationnel).
+- **Format** : `calcul-usmurgdr` en QCM. **Tag `python`** sur les dix exercices relevés au lot 7c.
+- Revue faite sur l'énoncé condensé (début et fin) de chaque exercice, en entier pour les cas douteux.
+
+**Question d'accès posée à David (2026-12-23)** : 32 des 41 exercices sont dans des activités ouvertes. Correction déjà
+libérée pour 11 (lue aussitôt) ; non libérée pour « Ensembles de nombres » (17) et « Automatismes : dérivation (2) » (4),
+où elle reste cachée, par la page **et** par l'API (policies vérifiées en prod). `security-auditor` : rien de bloquant.
+
+**Écarts dits à David, corrigés en prod le 2026-12-23** (#4501, `20261223171824_exercices_enonces_corriges.sql`)
+
+- `calcul-2hk6cbfu`, question 2 : somme à commencer à k = 1 ; la correction le dit.
+- `algebre-munwbz9t` : espace manquante après « presque isocèle » (français et anglais).
+- `fonctions-5m4hvrqh`, `fonctions-aawtnexm` : « ## » affiché en fin d'énoncé. `fonctions-tfjsnp3d` : « une primitives ».
+- `geometrie-vfujj8dm` : ligne des coordonnées de A' trop large sur téléphone.
+- `fonctions-76b52cqf` : « les intégrale suivantes » ; `fonctions-98hrspae` : « orthonormée ».
+- Constat du lot 7c toujours vrai : renvoi faux de `variables-aleatoires-sqxjsphx`, 1) c) : « question 2) » → « 1) b) ».
+- **Faux constat, retiré (2026-12-23)** : numérotation de `kqzh9gve`, `optimisation-gj85n6au`, `-p8nygyvs`. Le « 1. » repris
+  dans le texte source prolonge la liste, l'élève voit une numérotation continue. Rien à corriger.
+- Les 9 autres défauts sont revus à l'écran (format iPhone, 2026-12-23) : tous réels.
+- Neuf exercices s'appellent « Bilan technique », cinq « Vrai ou faux » : titres laissés, à préciser si David le veut.
+- Hésitations : les deux exercices « ville qui s'agrandit » (`suites-stjrxpea`, `-b7c3hfjz`) sont en Synthèse alors qu'ils ne
+  portent que sur les suites ; `fonctions-affines-n24f4vh3` et `-n7ra3c2f` laissés en Technique.
+
 ## Corrections des fiches (décision de David, 2026-12-22)
+
+**Fait** (`20261222131834_corrections_fiches_base.sql`, en prod ; chantier `corrections-fiches` archivé). Constat ci-dessous : l'état d'avant.
 
 À faire **avant l'import des annales**, dans un chantier à part (droits d'accès : phase 0, `security-auditor`).
 
@@ -793,3 +965,112 @@ Comportements déjà validés : § « Comportements attendus ». Points restés 
 - **Décidé** : cacher la correction aux élèves pour les exercices donnés **par une fiche** ; la base ne la donne plus, le
   serveur l'envoie une fois libérée. Exercice public ou donné seul : inchangé (sa page montre déjà la solution).
 - **Exception connue** : 11 exercices publics sont aussi dans des fiches, leur correction reste lisible par tous.
+
+## PR 8 — import des annales 2025
+
+- **Sources** : `data/annales-bac/2025/<année>-<mois>-<centre>-j<jour>-ex<n>.md` (énoncé) et `.sol.md` (correction).
+- **Énoncé vérifié contre le sujet officiel** : Eduscol publie les PDF, à chercher par leur code (`25-MATJ1AN1` = Amérique du
+  Nord J1 ; `G11` = Centres étrangers, `JA1` = Asie, `NC1` = Calédonie, `AS1` = Amérique du Sud, `ME1` = Métropole juin,
+  `ME3` = septembre). Les PDF des sites de révision sont la transcription APMEP : ils ne prouvent rien.
+- **Aperçu** : page temporaire `/apercu-annales/<fichier>` (non commitée, à supprimer avant la PR ; `?fin=<texte>` montre la
+  correction à partir de ce texte, car `pnpm voir` ne dessine pas les formules du bas d'une page longue).
+- **Largeur iPhone** : couper une chaîne de trois fractions ; dans un `array`, deux lignes de fractions se touchent (`\\[8pt]`
+  sans effet), préférer deux formules séparées.
+- **Écart voulu au texte officiel** : ex. 1, B.2, « égale aux nombres de connexions » → « égale au nombre ».
+
+| Annale          | Titre                            | Catégorie   | Thèmes                                                                               | Points                                      | Tag      |
+| --------------- | -------------------------------- | ----------- | ------------------------------------------------------------------------------------ | ------------------------------------------- | -------- |
+| AN mai J1 ex. 1 | Connexions stables à un réseau   | Application | Probabilités conditionnelles, Loi binomiale, Concentration et loi des grands nombres | TSPE-506, 616, 617, 618, 619, 509, 526, 530 |          |
+| AN mai J1 ex. 2 | Une suite et sa suite auxiliaire | Application | Suites, Récurrence, Limites de suites                                                | TSPE-386, 392, 577, 578, 1SPE-377           | `python` |
+
+Aucun point de Tle complémentaires : ni Bienaymé-Tchebychev ni la récurrence n'y sont au programme.
+
+**Relus et acceptés (2026-12-23)** : les 19 sujets, 73 annales.
+
+**Classement** : il vit désormais dans le `.json` de chaque annale (le tableau ci-dessus n'est plus tenu).
+
+**Sujets sans PDF officiel** (énoncé recoupé avec nos sources seulement, `"official": null`) : Amérique du Nord J2 et J2 secours,
+Asie J2 et septembre, Polynésie J1, J2 et septembre, Amérique du Sud J2. L'index d'Eduscol refuse les accès automatiques :
+David peut les y télécharger à la main ; non bloquant.
+
+**Outil complété au passage** : bloc `courbe`, aire entre deux courbes et hachures (`aire: f ; g ; a ; b hachures`), nom de
+courbe à l'écart des axes, des autres courbes et de son propre trait.
+
+**Inscrits au registre** : V362 (`\widehat{ABC}` au chapeau décalé), L248 (`check:ubumark` muet sur un `probtree` invalide).
+
+**Écarts à connaître** : Centres étrangers J2 ex. 2 suit notre source (le seul PDF trouvé est la version adaptée en gros
+caractères) ; Amérique du Nord J2 secours ex. 2, « orthonormé » ajouté ; Métropole septembre J2 ex. 2, affirmation 5 : hypothèse
+impossible du sujet, signalée à l'élève ; Amérique du Sud J2 ex. 1, « Décrire l'évènement S » gardé tel quel. Le détail est dans
+les `notes` des `.json`.
+
+**Import** (`scripts/annales/`) : essayé sur la base locale (73 créées, relance = 0), simulé sur la prod (73 à créer). PDF :
+19 fiches et 19 corrigés compilés par le compilateur de la prod. Revue `code-reviewer` : aucun bloquant ; une annale laissée
+sans classement par une coupure est maintenant signalée à la relance.
+
+## PR 9 — annales 2024
+
+- **Périmètre** : 18 sujets, 76 exercices, moins Centres étrangers J2 ex. 2 (déjà en prod). Suède J1 ex. 2 : l'original est importé à
+  côté de la version modifiée (décision de la PR 7, Q3).
+- **PDF officiels trouvés** (11 sujets, codes `24-MATJ…`) : Amérique du Nord J1 `1AN1` et J2 `2AN1` ; Asie `1JA1`, `2JA1` ; Centres
+  étrangers `1G11`, `2G11` (versions agrandies) ; Métropole juin `1ME1`, `2ME2` ; Polynésie `1PO1`, `2PO1` ; Métropole septembre `1ME3`.
+- **Sans PDF officiel** : sujet zéro, Suède, Métropole dévoilés J1 et J2, Polynésie septembre, Amérique du Sud J1 et J2.
+- **Ajouté par David (2026-12-24)** : Métropole septembre J2 (`24-MATJ2ME3`), absent de nos sources, 4 exercices transcrits du PDF
+  officiel. Total : 79 exercices.
+- **Sujet zéro** : `2024-01-sujet-zero-ex1` à `ex8`, un seul sujet sans centre ni jour.
+- **Relecture de chaque lot** : `\dots` (code brut) et `0: ||, right, \,, top` (double barre perdue) à greper, le contrôle ne les voit pas.
+  Écart V363 inscrit (`\dots`, 4 exercices en prod).
+- **Relecture des 16 derniers (2026-12-24)** : calculs refaits, énoncés comparés aux sources, rendu iPhone regardé. Corrigé : diagramme
+  des groupes sanguins en `figure` (8e barre invisible). « 42 » du sujet zéro ex. 8 : dans la source, gardé.
+- **PDF** : 19 fiches et 19 corrigés compilés par le compilateur de la prod ; deux défauts du générateur contournés dans le contenu
+  (`\times\cdots` collé ; crochets dans un `array`), inscrits au registre des écarts.
+- **Revue** `code-reviewer` sur `scripts/annales/` : aucun bloquant ; clé de sujet partagée entre fichiers et base.
+- **Outils de la session** : PDF officiels et référentiels de classement dans `/private/tmp/claude-501/s/442968264775/scratchpad/` (`pdf/`,
+  `ref/`, `brief.md` = brief des rédacteurs, à reprendre pour 2023) ; ce dossier peut disparaître au redémarrage.
+- **Rédacteurs** : `pedagogy-expert`, un par paire de sujets, environ 10 minutes chacun.
+
+## PR 10 — annales 2023
+
+- **Périmètre** : 21 sujets, 84 exercices, aucun en prod avant l'import. Pas d'autre sujet connu dans nos sources.
+- **PDF officiels trouvés** (11 sujets, sur Eduscol, codes `23-MATJ…`) : Amérique du Nord J1 `1AN1` ; Asie J2 `2JA1` ; Centres étrangers
+  groupe 1 `1G11`, `2G11` (versions agrandies) ; Métropole mars `1ME1` (agrandie), `2ME1` ; Polynésie mars J2 `2PO1` ; La Réunion `1LR1`,
+  `2LR1` (agrandies) ; Nouvelle-Calédonie `1NC1`, `2NC1`.
+- **Sans PDF officiel** : Amérique du Nord J2, Asie J1, Centres étrangers groupe 2 (J1, J2), Polynésie mars J1, Métropole septembre (J1, J2),
+  Polynésie septembre J1, Amérique du Sud (J1, J2). Le site education.gouv.fr refuse les téléchargements automatiques. Une seule passe.
+- **Import** : centre « La Réunion » et précisions « groupe 1 », « groupe 2 » lus dans le nom de fichier (`…-j1-groupe-2-ex1`).
+- **Rédaction** : 9 `pedagogy-expert`, un par paire de sujets, environ 15 minutes chacun. **Relecture** : 4 relecteurs qui n'avaient rien
+  écrit ont refait les 84 exercices : aucune erreur mathématique ; trois défauts de mise en forme, des classements et deux titres repris.
+- **Apport des PDF officiels** : une réponse de QCM fausse dans la source (groupe 1 J2 ex. 1), un titre « Partie A » en trop (Asie J2 ex. 1),
+  un segment en trop et une droite mal placée sur deux figures (groupe 1 J1 ex. 3, Métropole J2 ex. 3).
+- **Écarts à connaître** : groupe 1 J1 ex. 1, question 3 : l'officiel agrandi a les réponses b et c dans l'autre ordre, source gardée ; Asie J2
+  ex. 1 : la lettre L désigne deux points, remarque à l'élève ; Amérique du Sud J1 ex. 4 : b strictement positif puis nul, remarque aussi.
+- **PDF** : 21 fiches et 21 corrigés compilés par le compilateur de la prod et regardés en image ; un défaut contourné (code dans un tableau),
+  inscrit au registre. Étape à refaire : `scripts/fiches/rendu-fiche.ts` puis `scripts/fiches/compile-prod.mjs` (`--polices-corrige`).
+
+## PR 11 — annales 2022
+
+- **Périmètre** : 19 sujets, 76 exercices, aucun en prod avant l'import. Les sujets « madagascar » de nos sources sont ceux de La Réunion (`LR1`).
+- **PDF officiels trouvés** (17 sujets, sur Eduscol) : tous sauf Polynésie mai J1 et J2, qui ne sont que sur education.gouv.fr (téléchargement
+  automatique refusé). Versions agrandies : La Réunion J1 et J2, Métropole mai J1 et J2.
+- **Rédaction** : 9 `pedagogy-expert`, environ 15 minutes chacun. **Relecture** : 5 relecteurs neufs ont refait les 76 exercices : aucun résultat
+  faux. Repris : une justification fausse (continuité, Asie J1 ex. 4), un programme sans `import` (La Réunion J2 ex. 4), un titre qui donnait
+  la réponse, deux codes de classement, des figures et des tableaux.
+- **PDF** : 19 fiches et 19 corrigés compilés par le compilateur de la prod, regardés en image, 0 débord. Trois défauts invisibles à l'écran,
+  corrigés dans le contenu : deux tableaux trop larges, des astérisques dans une cellule. Apostrophe d'un vecteur (`\vec{u}\,'`) imprimée sur
+  la ligne : défaut du générateur, V370 au registre des écarts.
+- **Écarts à connaître** : Polynésie mai J1 ex. 2, « On choisit 10 personnes » (la source oublie le nombre) ; Centres étrangers J2 ex. 1,
+  question 3, « Si F est une primitive de f » ajouté (absent du PDF) ; Métropole mai J2 ex. 3, question 9, point P (le PDF agrandi dit L, déjà
+  pris) ; Asie J2 ex. 4, « descendances » expliqué à l'élève. Le détail est dans les `notes` des `.json`.
+
+## PR 12 — annales 2021
+
+- **Périmètre** : 13 sujets, 65 exercices, dont 2 déjà en prod et publiés (mars J2 ex. 2, Amérique du Nord ex. 2), non repris : 63 écrits.
+- **Exercices au choix** : A = ex. 4, B = ex. 5 (la base n'accepte que des nombres).
+- **Noms de fichiers** : quatre sujets sans centre (mars J1, J2) ou sans jour (Amérique du Nord, Polynésie), liste fermée `SUJETS_2021` de
+  `scripts/annales/lecture.ts`.
+- **PDF officiels trouvés** (Eduscol) : Amérique du Nord, et les deux jours de Métropole juin, Asie, Centres étrangers. Rien pour le sujet
+  zéro, mars, Polynésie, Métropole septembre (29 exercices comparés entre nos sources seulement).
+- **Rédaction** : 9 `pedagogy-expert`, 7 à 9 minutes chacun. **Relecture** : 5 relecteurs neufs, 63 exercices refaits, aucun résultat faux.
+  Repris : titres qui donnaient la réponse, justifications (uₙ ≠ 1, Métropole septembre J1 ex. 2), remarques à l'élève, figures.
+- **Écarts à connaître** : mars J2 ex. 4, points M et N échangés sur la figure de la source, remis d'accord avec le texte ; Asie J2 ex. 1,
+  question 5, boucle qui ne s'arrête jamais (défaut du sujet, remarque à l'élève) ; Centres étrangers J2 ex. 4, test supposé parfait sans que
+  le sujet le dise. Polynésie ex. 2 est presque le même que Polynésie mai 2022 J1 ex. 2.

@@ -368,9 +368,13 @@ n'y entre pas tout seul ; sur iPhone (pas d'API pour une page), le calque seul. 
 sont centrées dans Contrôle blanc, Course aux nombres et Saisie (`centerBlanks`,
 [questions.md](questions.md)). L'en-tête étant couvert, chaque forme offre son propre bouton
 « Lecture facilitée » (`EasyReadingToggle`) à côté de « Quitter », écran de lancement compris
-(écart E103). Au téléphone, l'écusson du Palotin suit dans la même ligne (écart E122, voir
+(écart E103), puis « Un souci ? » (`ReportProblemButton`, signaler un problème). Au téléphone, l'écusson du Palotin suit dans la même ligne (écart E122, voir
 [buddy-palotins.md § Maison et passages](buddy-palotins.md#maison-et-passages-2026-11-11)). Clavier de maths ouvert : le calque réserve sa hauteur en bas et fait remonter la
 carte de la case (voir [questions.md](questions.md), clavier de MathLive ; écart E102).
+Sous chaque correction de fin de série ou de contrôle, « Un souci avec cette correction ? » signale
+celle-là, réponse et verdict compris ; en contrôle, `reportSource` dit au serveur quelle question
+c'était, sans donner le modèle au navigateur
+([surveillance-des-erreurs.md](surveillance-des-erreurs.md)).
 _Vérifié le 2026-12-09 ; bouton et clavier vérifiés au format iPhone 15 le 2026-12-13._
 
 **Coup de pouce** (chantier `idees-format`, idée 5) : Flash-cards et Saisie montrent le bouton
@@ -417,10 +421,12 @@ comprises, quittent vers `/dashboard/teacher/series` et le bouton de fin dit « 
 **Traces d'une série libre** (ADR 0038, chantier `formes-de-serie`, PR 4) : chaque question laisse
 sa trace **dès la réponse**, avec le **verdict du navigateur** : `buildSeriesTrace` et
 `createTraceRecorder` (`src/lib/questions/series-trace.ts`) postent à `api/skill-attempts`
-(voir [srs.md](srs.md#note--réussite)). Flash-cards : au clic « Réussi / Pas réussi » du premier tour
-(lieu `flash_cards`, « Revoir » n'écrit rien). Saisie (PR 5) : à « Valider » du premier tour (lieu
+(voir [srs.md](srs.md#note--réussite)). Flash-cards : au clic « Réussi / Pas réussi »
+(lieu `flash_cards`). Saisie (PR 5) : à « Valider » (lieu
 `typing`, réponse et verdict par case, **aucune durée** : N11) ; carte de cours au clic « Réussi / Pas
-réussi » (trace `student_self`, la route lit la nature « carte » en base) ; « Revoir » n'écrit rien.
+réussi » (trace `student_self`, la route lit la nature « carte » en base). « Revoir » laisse ses traces comme le
+premier tour ([ADR 0060](../adr/0060-reponses-comptees-partout-acquis-sur-deux-jours.md)), sans nouveau
+gain du Palotin ; `onReviewed` laisse la page dire, en fin de tour, qu'une trace s'est perdue.
 Visiteur non connecté (rien n'est enregistré) : la carte de cours retournée n'offre qu'un bouton
 « Suivante », et elle ne revient pas dans « Revoir » (décision de David du 2026-12-15). La
 carte ne se retourne qu'après « Valider » (`FlashCard` `flipOnSubmit`, `flippable` faux avant) : valider
@@ -556,8 +562,10 @@ d'attente).
    notée** (`readSubmittedCopy`), pour l'élève dont la réponse s'est perdue. Statut du contrôle relu
    sous RLS (`assertStillPublished`) : archivé depuis l'ouverture de la copie → 403 « Ce contrôle est
    archivé », rien d'écrit, la copie reste ouverte (elle s'envoie de nouveau si le prof désarchive).
-2. Course reçue après temps limite + 30 s (`COURSE_GRACE_SECONDS`) → `late` : note 0, aucune réponse
-   enregistrée.
+2. Course reçue après temps limite + 30 s (`COURSE_GRACE_SECONDS`) → `late` : note 0, rien dans
+   `test_answers`, aucun verdict montré. Une fois la séance close, les réponses **réellement données**
+   partent aux révisions et aux acquis (`lateReviewsOf`, ADR 0060, lieu `evaluation`) ; question vide,
+   case choix illisible ou budget épuisé → aucune trace. Pas d'XP.
 3. Case « choix » : les positions AFFICHÉES reçues sont ramenées aux indices d'origine
    (`toOriginalChoiceValues`) avant la correction et l'enregistrement (`test_answers.user_answer`
    en indices d'origine, « 0;2 ») ; une valeur illisible, hors bornes ou répétée → **400**, rien
@@ -716,7 +724,8 @@ répondu ainsi, sans les nommer.
   erreur, à la place du type deviné et même quand la case a une remarque : son nom court (`label`),
   sinon le message de l'élève (« Types d'erreur : Soustraction au lieu d'addition : 3 · Erreur de
   signe : 2 »). Les comptes se font par nom (`ErrorKindCount.label`) : deux tirages de la même erreur
-  prévue nommée comptent ensemble ; sans nom court, un message qui dit les nombres du tirage fait un
+  prévue nommée comptent ensemble ; une case choix à plusieurs réponses compte chaque mauvaise option
+  cochée qui a un message, un même nom une seule fois par case ; sans nom court, un message qui dit les nombres du tirage fait un
   compte par tirage ; une erreur prévue nommée comme un type deviné partage son compte. À égalité,
   les erreurs prévues d'abord, puis les types devinés dans leur ordre. Formules `$…$` du nom rendues
   comme dans la remarque de l'élève (`remarkSegments`).
@@ -836,7 +845,7 @@ assignés (`src/lib/server/students.ts` et les pages et routes prof qui appellen
 [0009](../adr/0009-carte-de-cours-type-explicite.md) carte de cours ·
 [0011](../adr/0011-fiche-d-automatismes-figee-par-graine.md) série figée par graine (fiches) ·
 [0015](../adr/0015-evaluation-notee-correction-serveur.md) contrôle (évaluation notée) corrigé par le serveur ·
-[0016](../adr/0016-auto-evaluation-meilleur-resultat-du-jour.md) auto-évaluation, meilleur du jour.
+[0060](../adr/0060-reponses-comptees-partout-acquis-sur-deux-jours.md) chaque réponse compte, un acquis se prouve sur deux jours.
 
 ## Écarts connus
 
