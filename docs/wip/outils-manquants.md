@@ -25,9 +25,8 @@ _2026-12-11 : n° 120 passé au § 4._
 
 _2026-12-02 : n° 80 passé au § 4 ; les outils notés 81 à 84 le 2026-12-01 deviennent 113 à 116 (81 à 84 désignaient déjà des outils livrés, cités dans `outils-lots.md` et `docs/systeme/`)._
 
-| #   | Outil / geste                                                                                                                                                                                                              | Points                                          | Où c'est écrit                                                          | État                         |
-| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------- | ---------------------------- |
-| 125 | Bloc **« nombre aléatoire entre a et b »** dans le bloc de programme à écrire (`calcul`, Scratch en blocs) : sans lui, l'élève ne peut pas écrire une simulation, seulement lire ou compléter un programme Scratch affiché | 3-051 (simuler une expérience aléatoire), 3-034 | `docs/wip/series-3e-probabilites-progress.md` (composition, 2026-12-15) | À faire, à soumettre à David |
+| #   | Outil / geste | Points | Où c'est écrit | État |
+| --- | ------------- | ------ | -------------- | ---- |
 
 ## 2. Transformations géométriques
 
@@ -77,6 +76,8 @@ Tranchés hors appli : 5-011, 040, 130, 065, 042, 043, 059, 075, 084 (David, `qu
 2-452, 454, 351 (Q6, `questions-2de` l. 222) ; CP-053, 063-066, 074 ; 6e (« non évaluable », `questions-6` l. 173).
 
 ## 4. Livré (pour mémoire)
+
+Bloc **« nombre aléatoire entre a et b »** du programme de calcul à écrire (ancien n° 125 : ` ```calcul `, `niveau: 3e`, `afficher nombre aléatoire entre 1 et 6` ; jugé sur tous les cas, mêmes résultats avec les mêmes chances ; beaucoup de lancers : `répéter nombre [ … ]` avec `essais: 1 ; 2` ; corrigé en tableau de chances ; aucun modèle ne s'en sert encore : 3-034, 3-051 ; journal [archivé](../archive/wip/outil-125-progress.md)) — #4522, 2026-12-24.
 
 Bloc **tri animé** (ancien n° 127 : ` ```tri `, `valeurs:` de 2 à 12 nombres, `méthode: bulles`, `légende:` ; barres, paire comparée en couleur, échanges qui glissent, Lecture / Pause / Pas suivant / Recommencer, compteurs ; animé partout, énoncé compris ; posé dans l'article 34 du Shtam ; autres tris à ajouter sous `méthode:`, journal [archivé](../archive/wip/outil-127-progress.md)) — #4517, 2026-12-23.
 

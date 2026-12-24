@@ -790,7 +790,7 @@ _Vérifié le 2026-12-08._
 
 ### Nombre aléatoire
 
-Outil 125 (phase 0 validée le 2026-12-24, journal `docs/wip/outil-125-progress.md`).
+Outil 125 (phase 0 validée le 2026-12-24, journal `docs/archive/wip/outil-125-progress.md`).
 
 - **Notation** : `nombre aléatoire entre a et b` (a, b : nombre, nom, ou calcul entre parenthèses,
   comme `reste de a par b`) ; le « et » des bornes est lu avec elles, jamais par les conditions.

@@ -1,16 +1,15 @@
 ---
 title: Outil 125 — nombre aléatoire dans le programme de calcul à écrire
 date: 2026-12-23
-status: code et revue faits, PR ouverte le 2026-12-24
+status: clos, #4522 mergée le 2026-12-24
 ---
 
 # Outil 125 : « nombre aléatoire entre a et b » dans le bloc `calcul`
 
 ## Reprendre ici
 
-- **État** : codé, revu, vérifié à l'écran ; PR ouverte le 2026-12-24 depuis `feat/outil-125`.
-- **Prochaine action** : après le merge, clore le lot : n° 125 au § 4 « Livré »
-  d'`outils-manquants.md`, « Pris par » d'`outils-lots.md`, archiver ce journal.
+- **État** : chantier clos, #4522 mergée le 2026-12-24 ; durable dans `docs/systeme/blockly.md` § Nombre aléatoire.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
 - **Pièges** : la tortue de 3e partage le moteur et la notation du calcul (ne pas lui donner le bloc
   sans le dire) ; `nombre` et `et` sont déjà des mots de la notation ; `CalculCorrige` rejoue les
