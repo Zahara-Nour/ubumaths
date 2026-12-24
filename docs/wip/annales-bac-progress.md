@@ -2,15 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, annales 2026 mergées (#4545) ; import en prod à lancer par David._
+_Mis à jour le 2026-12-24, annales 2026 importées et vérifiées en prod ; reste la PR destructive finale._
 
-- **État** : en prod, 2025 (76), 2024 (80), 2023 (84), 2022 (76), 2021 (65). 2026 : 17 sujets, 68 exercices écrits, relus, mergés, pas importés.
-- **Prochaine action** : après l'import, vérifier en prod (68 exercices privés, 17 sujets, tous classés, relance = 0 à créer), puis recompter
-  le découpage validé contre les PR mergées et proposer à David de clore (2026 était la dernière année).
-- **En attente de David** : lancer l'import, depuis le dépôt principal : `pnpm annales 2026 --publier` (simulation : 68 à créer, 17 sujets).
-- **Pièges** : contenu dans `exercise_versions.variations`. Ne jamais nommer la plateforme d'origine. `data/` est ignoré : `git add -f`.
-  Sujet de commit sans majuscule au début. Serveur : `env -u PUBLIC_SUPABASE_URL pnpm dev`. Regarder aussi le PDF, pas que l'écran.
-- **Worktree** : aucun pour 2026 (retiré). `ubumaths-wt-annales-bac-2021` ne garde que la page de relecture `/apercu-annales/` (non suivie) :
+- **État** : les annales 2021 à 2026 sont en prod (449 exercices). 2026 vérifié : 68 exercices privés, 17 sujets, tous classés, relance = 0 à créer.
+- **Prochaine action** : le chantier n'est pas clos, il manque la **PR 9** du découpage validé (retrait de `topic`, `grades`, `is_primary` et
+  `search_exercises`, ADR 0058). Le code lit encore `topic` et `grades` : d'abord une PR de code qui ne les lit plus (9a, relever tous
+  les usages), puis `deploy:prod` par David, puis la migration destructive (9b : s'arrêter, expliquer, coller le grep).
+- **En attente de David** : rien pour 9a ; son accord avant 9b.
+- **Pièges** : `scripts/annales/import.ts` et `exerciseCapitalPairs(topic)` dépendent aussi de ces champs. Contenu dans
+  `exercise_versions.variations`. Ne jamais nommer la plateforme d'origine. `data/` est ignoré : `git add -f`. Sujet de commit sans
+  majuscule au début. Serveur : `env -u PUBLIC_SUPABASE_URL pnpm dev`.
+- **Worktree** : aucun pour la suite. `ubumaths-wt-annales-bac-2021` ne garde que la page de relecture `/apercu-annales/` (non suivie) :
   à retirer à la clôture, avec l'accord de David.
 
 ## But
