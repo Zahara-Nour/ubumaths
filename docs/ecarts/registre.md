@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V374 · L251 · M82 · C71 · D62 · T60 · E124
+Derniers numéros : V374 · L252 · M82 · C71 · D62 · T60 · E124
 
 ## Écarts
 
@@ -831,3 +831,4 @@ Derniers numéros : V374 · L251 · M82 · C71 · D62 · T60 · E124
 - L250 · bug latent · tests · Test instable en CI : ExerciseSelector-filtres.svelte.test.ts, « fermer juste après avoir tapé : ni requête ni adresse après coup », rouge une fois sur la PR #4547 (sans lien avec elle), vert en local. Cause probable : la recherche part 400 ms après la frappe, et sur une machine chargée le clic « Annuler » arrive après ; le test dépend du temps réel au lieu d'une horloge simulée · preuve : à la main · à faire
 - L251 · bug latent · tags · syncResourceTags (src/lib/server/resource-tags.ts) efface tous les tags d'une ressource quand resolve_tag_ids échoue : resolveUnifiedTagIds journalise l'erreur et rend une liste vide, les liens sont supprimés, rien n'est réécrit et l'appelant croit avoir réussi (lu dans le code, non rejoué) · preuve : à la main · à faire
 - M82 · code mort · fiches (PDF par lien) · le PDF d'une fiche ouverte depuis le cahier de textes ou un lien public lit toujours AB comme une longueur, même pour un exercice de matrices ou de graphes : worksheet_reader_payload ne transmet pas les thèmes, worksheet-copy.ts retombe sur « longueur » · preuve : à la main · à faire
+- L252 · bug latent · tags · créer une fiche, copier une fiche, créer une construction ou déposer une presque-évaluation quand l'enregistrement des tags échoue : la ligne est déjà créée, l'appel à syncResourceTags n'est pas protégé, la réponse est une erreur 500, et un nouvel essai crée un doublon (api/worksheets/+server.ts, api/worksheets/[id]/duplicate/+server.ts, api/constructions/+server.ts, presques-evaluations/+page.server.ts ; lu dans le code à la revue de L251, non rejoué) · preuve : à la main · à faire
