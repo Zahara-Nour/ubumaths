@@ -597,7 +597,8 @@ La page publique résout le jeton par la RPC ; une adresse à jeton n'est jamais
 `src/lib/server/resource-tags.ts` est la **seule** source des étiquettes de toutes les ressources
 étiquetables (`TAGGABLE_KINDS` : exercice, question, chapitre, fiche, exercice Python, figure
 géométrique stockée `geometry_figure`…).
-`syncResourceTags` remplace l'ensemble (suppression puis upsert) et **lève** en cas d'échec : à la
+`syncResourceTags` remplace l'ensemble (résolution des noms, suppression, puis upsert) et **lève** en
+cas d'échec ; si la résolution des noms échoue, les étiquettes en place ne sont pas touchées. À la
 création, un échec d'étiquetage **supprime** l'exercice qui vient d'être créé ; à la mise à jour,
 la ligne reste modifiée et l'erreur remonte. `getExercise` / `getExerciseBySlug` rajoutent
 `tags: string[]` à la ligne lue. `GET /api/tags` (lisible sans compte, `?kind=` place en tête les
