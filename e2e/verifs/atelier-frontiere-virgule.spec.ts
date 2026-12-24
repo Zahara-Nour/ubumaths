@@ -62,3 +62,39 @@ test('#3360 — une virgule ambiguë est refusée, avec la forme à écrire', as
 	}
 	await page.screenshot({ path: test.info().outputPath('refus.png'), fullPage: false });
 });
+
+/** Dans une carte (V360) : le nom, ce qu'on y tape, ce que le champ montre ou dit */
+const CARDS: readonly (readonly [create: string, name: string, keys: string, shown: string])[] = [
+	['a = 1', 'a', '0,5+1', '0{,}5+1'],
+	['b = 1', 'b', '1,5/2', '\\frac{1{,}5}{2}'],
+	['c : y = x', 'c', 'y=0,5x+1', 'y=0{,}5x+1']
+];
+
+test('V360 — un décimal se tape dans la carte d’une valeur et d’une courbe', async ({ page }) => {
+	for (const [create, name, keys, shown] of CARDS) {
+		await calc(page, create);
+		const card = page.locator('article.objet').filter({
+			has: page.locator(`math-field[aria-label="Définition de ${name}"]`)
+		});
+		const field = card.locator('math-field');
+		await field.click();
+		await page.keyboard.press('ControlOrMeta+a');
+		await page.keyboard.type(keys, { delay: 30 });
+		await page.keyboard.press('Enter');
+		await expect(card).toHaveAttribute('data-status', 'ok');
+		await expect(card.locator('.refus')).toHaveCount(0);
+		expect(await field.evaluate((el) => (el as unknown as { value: string }).value), keys).toBe(
+			shown
+		);
+	}
+
+	const card = page.locator('article.objet').filter({
+		has: page.locator('math-field[aria-label="Définition de a"]')
+	});
+	await card.locator('math-field').click();
+	await page.keyboard.press('ControlOrMeta+a');
+	await page.keyboard.type('max(1,2)', { delay: 30 });
+	await page.keyboard.press('Enter');
+	await expect(card.locator('.refus')).toHaveText('Sépare les valeurs avec « ; » : max(1 ; 2)');
+	await page.screenshot({ path: test.info().outputPath('cartes.png'), fullPage: false });
+});
