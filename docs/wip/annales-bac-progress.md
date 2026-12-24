@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-24, annales 2024 en rédaction (PR 9)._
 
 - **État** : les 76 annales de 2025 sont en prod. **2024 en cours** : 79 exercices (19 sujets). Relus et commités : Centres étrangers (7),
-  Polynésie juin (8), Amérique du Nord (8), Asie (8), Métropole juin (8), soit 39. En rédaction : Métropole septembre J1 J2, Métropole
-  dévoilés J1 J2, Amérique du Sud J1 J2, Polynésie septembre + Suède, sujet zéro (40).
+  Polynésie juin (8), Amérique du Nord (8), Asie (8), Métropole juin (8), dévoilés (8) et septembre (8), soit 55. En
+  rédaction : Amérique du Sud J1 J2, Polynésie septembre + Suède, sujet zéro (24).
 - **Prochaine action** : relire les lots rendus (un sujet sans ses fichiers commités = à relancer, § « PR 9 »), puis test de lecture,
   PDF, revue `code-reviewer` de l'outil, PR ; David importe (`pnpm annales 2024 --publier`). Ensuite 2023, 2022, 2021 et 2026.
 - **En attente de David** : rien.

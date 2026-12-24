@@ -1,0 +1,19 @@
+{
+	"title": "Tétraèdre et pyramide de même volume dans un cube",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-368",
+		"TSPE-565",
+		"TSPE-365",
+		"TSPE-567",
+		"TSPE-563",
+		"TSPE-369",
+		"TSPE-562",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": "24-MATJ1ME3",
+	"notes": []
+}
