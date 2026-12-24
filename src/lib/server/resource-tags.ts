@@ -68,6 +68,8 @@ export function isTaggableKind(value: unknown): value is TaggableKind {
  * in the database. Matching names client-side loses tags silently: a name whose
  * slug already exists under another spelling fails to insert, and a re-read by
  * `name` cannot find it — the row is stored under the other spelling.
+ *
+ * @throws when the resolution fails
  */
 async function resolveUnifiedTagIds(supabase: SB, names: string[]): Promise<string[]> {
 	const wanted = [...new Set(names.map((n) => n.trim()).filter(Boolean))];
@@ -77,7 +79,8 @@ async function resolveUnifiedTagIds(supabase: SB, names: string[]): Promise<stri
 
 	if (error) {
 		logger.error('[resource-tags] resolve_tag_ids failed', { message: error.message });
-		return [];
+		// Une liste vide se lirait « aucun tag voulu » et ferait tout effacer (L251)
+		throw error;
 	}
 
 	return (data ?? []).map((row) => row.id);
@@ -90,7 +93,11 @@ async function resolveUnifiedTagIds(supabase: SB, names: string[]): Promise<stri
  * new is added. Names are resolved (and created if needed) against the shared
  * catalogue, on their canonical slug.
  *
- * @throws when the write fails — the caller must know, this is the only copy
+ * Names are resolved BEFORE anything is removed: if that fails, the existing tags
+ * are left untouched.
+ *
+ * @throws when the resolution or the write fails — the caller must know, this is
+ * the only copy
  */
 export async function syncResourceTags(
 	supabase: SB,
