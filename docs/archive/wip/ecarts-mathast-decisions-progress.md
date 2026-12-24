@@ -1,19 +1,14 @@
 ---
 title: Chantier ecarts-mathast-decisions — journal
 date: 2026-12-24
-status: en cours
+status: clos (#4527, 2026-12-24)
 ---
 
 # Chantier `ecarts-mathast-decisions`
 
 ## Reprendre ici
 
-- **État** : code, tests, doc et revue Opus faits ; PR ouverte (une seule pour le lot)
-- **Prochaine action** : merge par `pnpm pr:merger`, puis clore le lot (barrer D31, D32, D34, D36
-  au registre, `ecarts-lots.md`, archiver ce journal)
-- **En attente de David** : rien (tout est tranché depuis le 2026-11-24)
-- **Pièges** : D36 est plus étroit que sa ligne du registre (voir plus bas)
-- **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-decisions`, `fix/ecarts-mathast-decisions`
+- **État** : lot clos (#4527), les quatre écarts barrés au registre · **Prochaine action** : aucune · **En attente de David** : rien · **Worktree / branche** : retirés
 
 ## Vérification (2026-12-24, sondes par `runInput`)
 
