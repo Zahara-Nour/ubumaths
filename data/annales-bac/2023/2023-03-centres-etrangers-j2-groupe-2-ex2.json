@@ -1,0 +1,28 @@
+{
+	"title": "La fonction x − ln(1 + x) et la suite qu'elle engendre",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"logarithme",
+		"derivation",
+		"limites-fonctions",
+		"suites",
+		"recurrence",
+		"limites-suites"
+	],
+	"points": [
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-444",
+		"TSPE-580",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : comparé à la version typ et à l'image.",
+		"Partie B, question 2 : le renvoi « 3. a. » est écrit « 3. a) », comme les sous-questions affichées."
+	]
+}

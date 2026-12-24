@@ -1,0 +1,21 @@
+{
+	"title": "La fonction 5x² + 2x − 2x² ln(x) et son maximum",
+	"category": "application",
+	"format": "classic",
+	"themes": ["logarithme", "limites-fonctions", "derivation", "convexite", "continuite-tvi"],
+	"points": [
+		"TSPE-580",
+		"TSPE-583",
+		"TSPE-413",
+		"TSPE-420",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431"
+	],
+	"tags": [],
+	"official": "23-MATJ1NC1",
+	"notes": [
+		"Question 5 b) : l'encadrement de α d'amplitude 0,01 demandé en 4 a) ne suffit pas pour encadrer f(α) à 0,1 près ; la correction l'affine.",
+		"Points TCOMP non ajoutés : la limite en 0 demande une croissance comparée, absente du programme de Terminale complémentaires."
+	]
+}

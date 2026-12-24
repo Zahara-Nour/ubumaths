@@ -1,0 +1,27 @@
+{
+	"title": "Le volume d'un cône de sommet S posé sur un plan",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-avec-coordonnees",
+		"geometrie-mesures"
+	],
+	"points": [
+		"TSPE-339",
+		"TSPE-352",
+		"TSPE-368",
+		"TSPE-565",
+		"TSPE-365",
+		"TSPE-369",
+		"TSPE-355",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : comparé à la version typ et à l'image.",
+		"Les points A, B et C sont donnés dans la phrase, au lieu d'une ligne centrée.",
+		"Question 4 : « la représentation paramétrique » gardé (il y en a une infinité) ; la correction dit « une »."
+	]
+}

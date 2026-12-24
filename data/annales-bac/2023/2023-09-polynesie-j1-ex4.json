@@ -1,0 +1,22 @@
+{
+	"title": "Cinq questions sur deux droites et un plan de l'espace",
+	"category": "application",
+	"format": "mcq",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-avec-coordonnees"
+	],
+	"points": [
+		"TSPE-375",
+		"TSPE-365",
+		"TSPE-366",
+		"TSPE-565"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé à deux transcriptions et à leur image.",
+		"« Question 1 » à « Question 5 » : numérotation par une liste, réponses a) à d).",
+		"Coordonnées des vecteurs écrites en ligne et non en colonne."
+	]
+}

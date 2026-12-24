@@ -1,0 +1,23 @@
+{
+	"title": "Un point projeté sur deux plans perpendiculaires",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-565",
+		"TSPE-353",
+		"TSPE-367",
+		"TSPE-374",
+		"TSPE-356",
+		"TSPE-365",
+		"TSPE-369",
+		"TSPE-352",
+		"TSPE-567"
+	],
+	"tags": [],
+	"official": "23-MATJ2ME1",
+	"notes": [
+		"Question 5 : « ci-contre » écrit « ci-dessous », le schéma est placé sous le texte.",
+		"Schéma : les plans y sont nommés P₁ et P₂ (lettres ordinaires)."
+	]
+}

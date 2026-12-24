@@ -1,0 +1,14 @@
+{
+	"title": "Machines sous garantie, machines défectueuses",
+	"category": "application",
+	"format": "mcq",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale"],
+	"points": ["TSPE-616", "TSPE-617", "TSPE-619", "TSPE-509", "TCOMP-302", "TCOMP-297", "TCOMP-239"],
+	"tags": [],
+	"official": "23-MATJ1ME1",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"Arbre vierge : bloc figure à la place du bloc probtree, car trois branches n'y portent ni nom ni probabilité.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}

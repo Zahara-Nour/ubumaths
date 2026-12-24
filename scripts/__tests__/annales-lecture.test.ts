@@ -35,6 +35,19 @@ describe('nom de fichier', () => {
 		expect(lireBase('2024-06-suede-j1-ex2').sujet.centre).toBe('Suède');
 	});
 
+	it('lit les groupes des centres étrangers comme une précision du sujet', () => {
+		expect(lireBase('2023-03-centres-etrangers-j2-groupe-1-ex3')).toEqual({
+			sujet: { year: 2023, month: 3, centre: 'Centres étrangers', day: 2, variant: 'groupe-1' },
+			numero: 3
+		});
+		expect(lireBase('2023-03-centres-etrangers-j1-groupe-2-ex1').sujet.variant).toBe('groupe-2');
+		expect(() => lireBase('2023-03-centres-etrangers-j1-groupe-3-ex1')).toThrow();
+	});
+
+	it('connaît La Réunion', () => {
+		expect(lireBase('2023-03-reunion-j1-ex1').sujet.centre).toBe('La Réunion');
+	});
+
 	it('distingue un sujet dévoilé du sujet du même jour', () => {
 		const cle = (base: string) => cleSujet(lireBase(base).sujet);
 		expect(cle('2024-06-metropole-j1-devoile-ex1')).not.toBe(cle('2024-06-metropole-j1-ex1'));

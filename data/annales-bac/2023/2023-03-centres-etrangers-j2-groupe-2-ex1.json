@@ -1,0 +1,33 @@
+{
+	"title": "Une courbe en S, sa tangente et son point d'inflexion",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"derivation",
+		"convexite",
+		"limites-fonctions",
+		"exponentielle"
+	],
+	"points": [
+		"TSPE-419",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-581",
+		"TSPE-446",
+		"TSPE-420",
+		"1SPE-272",
+		"TCOMP-229",
+		"TCOMP-230",
+		"TCOMP-238",
+		"TCOMP-264",
+		"TCOMP-265"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : comparé à la version typ et à l'image.",
+		"Figure refaite avec le bloc figure : ordonnées doublées comme dans la source (repère orthogonal), seul le 1 écrit sur les axes.",
+		"Titre de la partie C : minuscule à « tangente », comme les titres des parties A et B.",
+		"Points TCOMP ajoutés : le programme de Tle complémentaires couvre tout l'exercice."
+	]
+}

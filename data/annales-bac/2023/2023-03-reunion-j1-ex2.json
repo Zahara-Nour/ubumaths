@@ -1,0 +1,26 @@
+{
+	"title": "La fonction 3x + 1 − 2x ln(x) : variations et tangentes",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"logarithme",
+		"limites-fonctions",
+		"derivation",
+		"continuite-tvi",
+		"convexite"
+	],
+	"points": [
+		"TSPE-580",
+		"TSPE-581",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-462",
+		"TSPE-420",
+		"TSPE-417",
+		"1SPE-272"
+	],
+	"tags": [],
+	"official": "23-MATJ1LR1",
+	"notes": ["Comparé à la version officielle en caractères agrandis (la seule trouvée)."]
+}

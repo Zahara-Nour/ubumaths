@@ -1,0 +1,18 @@
+{
+	"title": "Un verger où la place pourrait manquer",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites"],
+	"points": [
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-577",
+		"TSPE-392",
+		"TSPE-387",
+		"1SPE-377",
+		"1SPE-378"
+	],
+	"tags": ["python"],
+	"official": null,
+	"notes": []
+}

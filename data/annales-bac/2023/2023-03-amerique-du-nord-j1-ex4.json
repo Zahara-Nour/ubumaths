@@ -1,0 +1,20 @@
+{
+	"title": "Des rectangles d'aire 11 et la méthode de Héron",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites", "derivation"],
+	"points": [
+		"1SPE-377",
+		"1SPE-283",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432",
+		"TSPE-571",
+		"1SPE-378"
+	],
+	"tags": ["python"],
+	"official": "23-MATJ1AN1",
+	"notes": [
+		"Partie B : « dont la largeur est notée ℓn et longueur Ln », sans point final, corrigé en « et la longueur Ln. »."
+	]
+}

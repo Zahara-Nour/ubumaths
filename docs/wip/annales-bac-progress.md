@@ -2,17 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, annales 2024 importées et vérifiées en prod._
+_Mis à jour le 2026-12-24, annales 2023 rédigées et relues, PR 10._
 
-- **État** : en prod, 2025 (76) et **2024 (80 : 79 importées, plus Centres étrangers J2 ex. 2, déjà là)**, 19 sujets de 2024 à 4 exercices
-  (8 pour le sujet zéro). Vérifié : les 79 sont privées, toutes classées, relance = 0 à créer.
-- **Prochaine action** : année 2023, même méthode : nouveau worktree, `data/annales-bac/README.md` (règle du jeu) et
-  `data/annales-bac/brief-redacteurs.md` ; chercher d'abord les PDF officiels. Puis 2022, 2021 et 2026.
-- **En attente de David** : rien.
+- **État** : en prod, 2025 (76) et 2024 (80). **2023 : 84 exercices, 21 sujets, relus**, simulation d'import = 84 à créer, pas encore importés.
+- **Prochaine action** : après l'import de David, vérifier en prod (84 privées, toutes classées, relance = 0 à créer). Puis 2022, même
+  méthode : nouveau worktree, `data/annales-bac/README.md` et `brief-redacteurs.md`, une seule passe de recherche des PDF officiels. Puis 2021, 2026.
+- **En attente de David** : lancer l'import depuis le dépôt principal à jour, `pnpm annales 2023 --publier`.
 - **Pièges** : contenu dans `exercise_versions.variations`. Ne jamais nommer la plateforme d'origine. `data/` est ignoré : `git add -f`.
   Sujet de commit sans majuscule au début. Serveur : `env -u PUBLIC_SUPABASE_URL pnpm dev`. Regarder aussi le PDF, pas que l'écran.
-- **Worktree** : `ubumaths-wt-annales-bac-2024` gardé exprès, il porte la page de relecture `/apercu-annales/` (non suivie, à copier
-  dans le worktree de 2023 ; ne jamais la commiter).
+- **Worktree** : `ubumaths-wt-annales-bac-2024` garde la page de relecture `/apercu-annales/` (non suivie, à copier dans le worktree suivant ;
+  ne jamais la commiter).
 
 ## But
 
@@ -1027,3 +1026,21 @@ sans classement par une coupure est maintenant signalée à la relance.
 - **Outils de la session** : PDF officiels et référentiels de classement dans `/private/tmp/claude-501/s/442968264775/scratchpad/` (`pdf/`,
   `ref/`, `brief.md` = brief des rédacteurs, à reprendre pour 2023) ; ce dossier peut disparaître au redémarrage.
 - **Rédacteurs** : `pedagogy-expert`, un par paire de sujets, environ 10 minutes chacun.
+
+## PR 10 — annales 2023
+
+- **Périmètre** : 21 sujets, 84 exercices, aucun en prod avant l'import. Pas d'autre sujet connu dans nos sources.
+- **PDF officiels trouvés** (11 sujets, sur Eduscol, codes `23-MATJ…`) : Amérique du Nord J1 `1AN1` ; Asie J2 `2JA1` ; Centres étrangers
+  groupe 1 `1G11`, `2G11` (versions agrandies) ; Métropole mars `1ME1` (agrandie), `2ME1` ; Polynésie mars J2 `2PO1` ; La Réunion `1LR1`,
+  `2LR1` (agrandies) ; Nouvelle-Calédonie `1NC1`, `2NC1`.
+- **Sans PDF officiel** : Amérique du Nord J2, Asie J1, Centres étrangers groupe 2 (J1, J2), Polynésie mars J1, Métropole septembre (J1, J2),
+  Polynésie septembre J1, Amérique du Sud (J1, J2). Le site education.gouv.fr refuse les téléchargements automatiques. Une seule passe.
+- **Import** : centre « La Réunion » et précisions « groupe 1 », « groupe 2 » lus dans le nom de fichier (`…-j1-groupe-2-ex1`).
+- **Rédaction** : 9 `pedagogy-expert`, un par paire de sujets, environ 15 minutes chacun. **Relecture** : 4 relecteurs qui n'avaient rien
+  écrit ont refait les 84 exercices : aucune erreur mathématique ; trois défauts de mise en forme, des classements et deux titres repris.
+- **Apport des PDF officiels** : une réponse de QCM fausse dans la source (groupe 1 J2 ex. 1), un titre « Partie A » en trop (Asie J2 ex. 1),
+  un segment en trop et une droite mal placée sur deux figures (groupe 1 J1 ex. 3, Métropole J2 ex. 3).
+- **Écarts à connaître** : groupe 1 J1 ex. 1, question 3 : l'officiel agrandi a les réponses b et c dans l'autre ordre, source gardée ; Asie J2
+  ex. 1 : la lettre L désigne deux points, remarque à l'élève ; Amérique du Sud J1 ex. 4 : b strictement positif puis nul, remarque aussi.
+- **PDF** : 21 fiches et 21 corrigés compilés par le compilateur de la prod et regardés en image ; un défaut contourné (code dans un tableau),
+  inscrit au registre. Étape à refaire : `scripts/fiches/rendu-fiche.ts` puis `scripts/fiches/compile-prod.mjs` (`--polices-corrige`).

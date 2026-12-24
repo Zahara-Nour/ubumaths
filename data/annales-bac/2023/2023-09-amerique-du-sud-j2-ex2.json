@@ -1,0 +1,23 @@
+{
+	"title": "Deux plans tangents à une même sphère",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-567",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-368",
+		"TSPE-369",
+		"TSPE-360",
+		"TSPE-564",
+		"TSPE-565",
+		"TSPE-374"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : comparé à la version typ et à l'image.",
+		"Le plan (ABC) est lui aussi tangent à la sphère, en H (questions 3 et 4) : d'où le titre."
+	]
+}

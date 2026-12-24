@@ -1,0 +1,33 @@
+{
+	"title": "La fonction exp(x) × ln(x) et son point d'inflexion",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"logarithme",
+		"exponentielle",
+		"derivation",
+		"continuite-tvi",
+		"convexite",
+		"limites-fonctions"
+	],
+	"points": [
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-420",
+		"TSPE-581",
+		"1SPE-285",
+		"TCOMP-229",
+		"TCOMP-230",
+		"TCOMP-231",
+		"TCOMP-233",
+		"TCOMP-265"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé à deux transcriptions et à leur image.",
+		"Partie B, question 2 : le sujet ne pose pas de question, c'est une remarque ; numérotation gardée.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice (limites par opérations)."
+	]
+}

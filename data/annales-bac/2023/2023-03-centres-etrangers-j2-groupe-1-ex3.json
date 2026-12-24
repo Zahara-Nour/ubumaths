@@ -1,0 +1,13 @@
+{
+	"title": "Une maison cubique et le toit de son garage",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": ["TSPE-365", "TSPE-567", "TSPE-355", "TSPE-354", "TSPE-336"],
+	"tags": [],
+	"official": "23-MATJ2G11",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"Figure : les lettres x, y, z au bout des axes ne sont pas reprises ; le fond gris des faces non plus, seul le toit est coloré."
+	]
+}

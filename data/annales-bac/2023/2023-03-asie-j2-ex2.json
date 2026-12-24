@@ -1,0 +1,20 @@
+{
+	"title": "Valider ou rejeter trois conjectures lues sur une courbe",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["logarithme", "exponentielle", "derivation", "limites-fonctions", "continuite-tvi"],
+	"points": [
+		"TSPE-581",
+		"TSPE-583",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-447",
+		"TSPE-595",
+		"1SPE-272"
+	],
+	"tags": [],
+	"official": "23-MATJ2JA1",
+	"notes": []
+}

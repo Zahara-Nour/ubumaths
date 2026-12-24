@@ -1,6 +1,6 @@
 # Rédiger une annale du bac
 
-Un exercice = trois fichiers dans `data/annales-bac/<année>/`, de même base `<année>-<mois>-<centre>-j<jour>[-secours|-devoile]-ex<n>`,
+Un exercice = trois fichiers dans `data/annales-bac/<année>/`, de même base `<année>-<mois>-<centre>-j<jour>[-secours|-devoile|-groupe-1|-groupe-2]-ex<n>`,
 ou `<année>-<mois>-sujet-zero-ex<n>` :
 `.md` (énoncé), `.sol.md` (correction), `.json` (classement). Modèles validés par David : `2025-05-amerique-du-nord-j1-ex1` à `ex4`.
 `/data/` est ignoré par git : `git add -f`.
@@ -85,12 +85,28 @@ ou `<année>-<mois>-sujet-zero-ex<n>` :
 - `barres` avec `valeurs: oui` : 8 barres dépassent l'écran d'un iPhone → les dessiner en `figure`
   (modèle `2024-11-amerique-du-sud-j2-ex1`). Tableau à compléter : « … » dans les cases (colonnes invisibles sinon).
 - `$A{+}$` (blanc avant le signe sinon).
+- `probtree` à trois niveaux : plus large que l'écran d'un iPhone, il défile (accepté).
+- `variation` à quatre bornes : dépasse souvent dans une question ; tableau de signes de ce genre → une phrase. Point de passage au
+  milieu d'une montée : `1: 0, center`. `\sqrt{\mathrm{e}}` passe dans `domain:` et en clé.
+- `array` à trois colonnes avec un produit scalaire ou un long membre de gauche (`&\iff&`) : déborde dans une sous-question ; une colonne
+  `{l}`, ou réduire d'abord et conclure en phrase.
+- `\times\;\text{aire}` (collé sinon) ; `V\,\cap\,\overline{L}`, `\overrightarrow{AB}\,=\,\overrightarrow{CD}`, `\cdot\,\vec{u}` : l'espace des deux côtés.
+- Espace insécable juste après une formule : n'empêche pas « : » de passer seul à la ligne (elle marche entre deux mots). Énumération : la virgule
+  dans la formule (`$A,$ $B,$`). `$n\text{-ième}$` pour ne pas couper.
+- Deux `\dfrac` dans le texte sur deux lignes voisines se touchent : `\tfrac`, ou une des deux hors ligne. `\bigl(…\bigr)+1` colle le signe.
+- Code en ligne : pas dans du gras (les astérisques sortent), ni dans un tableau (les accents graves s'impriment dans le PDF).
+- `figure` : `texte(k, …, "{k:.0f}")` en boucle sort en code brut, un `texte` par graduation ; `graduations: oui` saute des nombres dans une
+  grande fenêtre ; le fond d'un `texte` efface la courbe dessous ; le « O » de `axes: oui` chevauche une graduation trop proche.
+  Flèche courbe : modèle `2023-08-caledonie-j2-ex4`.
+- Lignes de programme citées par leur numéro : un commentaire `# ligne 5` (ou `# L1`), le bloc ne les numérote pas.
+- PDF officiel « agrandi » : texte et ordre des réponses parfois adaptés ; garder la source et noter l'écart.
 
 ## Contrôles
 
 1. `pnpm check:ubumark data/annales-bac/<année>` : 0 problème.
 2. Aperçu : `pnpm voir "/apercu-annales/<base>"` (image iPhone ; lire les tranches). Les formules du bas d'une page longue ne sont pas
    dessinées par la capture : `?fin=<texte de la correction>` (encodé ; texte exact, sinon correction vide) montre la suite à partir de ce texte.
+   LaTeX brut ou blancs partout = machine chargée : relancer la capture. `?fin=` : un début de phrase, pas un numéro seul.
 3. Relire la correction en élève : chaque question a sa réponse, rien n'est utilisé avant d'être établi.
 
 ## Classement (`.json`)
