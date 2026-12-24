@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V375 · L257 · M82 · C71 · D62 · T61 · E124
+Derniers numéros : V375 · L258 · M82 · C71 · D62 · T61 · E124
 
 ## Écarts
 
@@ -839,3 +839,4 @@ Derniers numéros : V375 · L257 · M82 · C71 · D62 · T61 · E124
 - T61 · RGPD · comptes · Export RGPD (src/routes/api/account/export/+server.ts) : les messages privés (private_messages) s'arrêtent aux 500 derniers sans le dire, et une panne de lecture donne une liste vide au lieu d'un échec. Même défaut que T44, relevé par security-auditor, PR #4558, 2026-12-24 · preuve : à la main · à faire
 - L256 · bug latent · comptes · Export RGPD (src/routes/api/account/export/+server.ts) : le quota d'un export par heure est consommé avant la lecture ; après un export en échec (500), la personne attend une heure avant de réessayer. Relevé par security-auditor, PR #4558, 2026-12-24 · preuve : à la main · à faire
 - L257 · bug latent · questions · src/lib/questions/generator/instance-generator.ts : les catch internes de generateInstance (tirage des variables, bloc choix, erreurs prévues) réemballent une TypeError en raison d'auteur (« Case 1, erreur prévue 2 : … »), en 400 et sans journal ; seul le catch global les distingue (L254). Garder la case citée. Relevé par les revues du lot questions-4, 2026-12-24 · preuve : à la main · à faire
+- L258 · bug latent · chat · en prod, la règle de stockage « Teachers can delete attachments in their conversations » (bucket chat-attachments) lit le dossier dans c.name (le nom de la conversation) au lieu du chemin du fichier (objects.name) : le prof ne peut pas retirer par elle une pièce jointe déposée par un autre compte, et un nom qui n'est pas un UUID peut faire échouer la requête ; aucun écran ne s'en sert aujourd'hui ; règle absente des migrations actives (supabase/migrations_archive/043_create_storage_bucket_for_chat.sql) (security-auditor du lot presques-stockage, 2026-12-24) · preuve : à la main · à faire
