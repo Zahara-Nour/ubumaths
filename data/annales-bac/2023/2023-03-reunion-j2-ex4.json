@@ -17,14 +17,12 @@
 		"TSPE-413",
 		"TSPE-420",
 		"TSPE-446",
-		"1SPE-272",
-		"TCOMP-229",
-		"TCOMP-230",
-		"TCOMP-233",
-		"TCOMP-238",
-		"TCOMP-265"
+		"1SPE-272"
 	],
 	"tags": [],
 	"official": "23-MATJ2LR1",
-	"notes": ["Comparé à la version officielle en caractères agrandis (la seule trouvée)."]
+	"notes": [
+		"Comparé à la version officielle en caractères agrandis (la seule trouvée).",
+		"Pas de points TCOMP : la correction de la question 1 utilise une croissance comparée, absente de ce programme."
+	]
 }

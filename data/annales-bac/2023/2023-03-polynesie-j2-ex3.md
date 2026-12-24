@@ -100,7 +100,7 @@ $$g(x)=\dfrac{4}{1+\mathrm{e}^{-kx}}.$$
 
    | Calcul formel |
    | :--- |
-   | `1 : g(x)=4/(1+e^(-k x))` |
+   | 1 : g(x)=4/(1+e^(-k x)) |
    | $\to\ g(x)=\dfrac{4}{\mathrm{e}^{-kx}+1}$ |
-   | `2 : Simplifier(g''(x))` |
+   | 2 : Simplifier(g″(x)) |
    | $\to\ g''(x)=-4\,\mathrm{e}^{kx}\left(\mathrm{e}^{kx}-1\right)\dfrac{k^2}{\left(\mathrm{e}^{kx}+1\right)^3}$ |
