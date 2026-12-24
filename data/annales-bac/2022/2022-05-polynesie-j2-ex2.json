@@ -1,0 +1,25 @@
+{
+	"title": "Des casques audio contrefaits",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-619",
+		"TSPE-509",
+		"TCOMP-302",
+		"TCOMP-367",
+		"TCOMP-297",
+		"TCOMP-239"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : comparé à la version typ et à l'image.",
+		"Partie 2, Q2 : « soit supérieur » accordé en « supérieure »."
+	]
+}

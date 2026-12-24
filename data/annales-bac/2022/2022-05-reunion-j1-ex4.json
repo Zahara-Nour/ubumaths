@@ -1,0 +1,10 @@
+{
+	"title": "Trois plans médiateurs et le centre d'une sphère",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees"],
+	"points": ["TSPE-367", "TSPE-355", "TSPE-552", "TSPE-374", "TSPE-551", "TSPE-358", "TSPE-361"],
+	"tags": [],
+	"official": "22-MATJ1LR1",
+	"notes": ["PDF comparé : version en caractères agrandis."]
+}

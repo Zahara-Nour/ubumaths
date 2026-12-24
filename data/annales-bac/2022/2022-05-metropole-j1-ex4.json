@@ -1,0 +1,19 @@
+{
+	"title": "Six questions : asymptote, primitives, convexité, équation",
+	"category": "synthese",
+	"format": "mcq",
+	"themes": [
+		"limites-fonctions",
+		"primitives",
+		"convexite",
+		"exponentielle",
+		"equations-inequations"
+	],
+	"points": ["TSPE-404", "TSPE-583", "TSPE-468", "TSPE-588", "TSPE-416", "TSPE-580", "TSPE-447"],
+	"tags": [],
+	"official": "22-MATJ1ME1",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"Question 3 : représentation « ci-dessous » comme dans le PDF agrandi (« ci-contre » dans la source) ; axes gradués de 1 en 1 (l'officiel n'écrit que 0, 1 et 2)."
+	]
+}

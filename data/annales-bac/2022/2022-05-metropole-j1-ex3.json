@@ -1,0 +1,25 @@
+{
+	"title": "Un stage de formation suivi par un quart des salariés",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-619",
+		"TCOMP-302",
+		"TCOMP-367",
+		"TCOMP-297"
+	],
+	"tags": ["python"],
+	"official": "22-MATJ1ME1",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"Arbre « ci-dessous » (PDF agrandi) et non « ci-contre » (source).",
+		"Question 3 : l'énoncé ne dit pas que les salaires moyens des deux groupes sont égaux ; signalé par une remarque dans la correction.",
+		"Points TCOMP : probabilités conditionnelles et loi binomiale sont au programme de Terminale complémentaires ; la question 3 est une moyenne pondérée, déjà connue."
+	]
+}

@@ -1,0 +1,19 @@
+{
+	"title": "Un triangle isocèle, son angle et le projeté de l'origine",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-339",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-365",
+		"TSPE-355",
+		"TSPE-354",
+		"TSPE-562",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": "22-MATJ2AS1",
+	"notes": []
+}

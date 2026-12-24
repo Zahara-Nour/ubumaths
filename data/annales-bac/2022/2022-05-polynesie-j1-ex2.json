@@ -1,0 +1,25 @@
+{
+	"title": "Dépister une maladie qui touche 7 % des habitants",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-509",
+		"TCOMP-302",
+		"TCOMP-367",
+		"TCOMP-297",
+		"TCOMP-239"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : comparé à la version typ et à l'image.",
+		"Q5 : la source dit « On choisit des personnes au hasard », puis « parmi les 10 personnes » ; écrit « On choisit 10 personnes ».",
+		"Q6 : « l'une d'entre elle » et « supérieur » accordés ; virgules avant un verbe retirées aux Q2 et Q6."
+	]
+}

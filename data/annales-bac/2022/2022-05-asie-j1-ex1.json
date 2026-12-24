@@ -1,0 +1,26 @@
+{
+	"title": "Une roue puis des jetons impairs à la kermesse",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"1SPE-424",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-619",
+		"TSPE-509",
+		"TCOMP-302",
+		"TCOMP-367",
+		"TCOMP-297",
+		"TCOMP-239"
+	],
+	"tags": [],
+	"official": "22-MATJ1JA1",
+	"notes": [
+		"« Événement » écrit « évènement », comme dans les autres annales.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}

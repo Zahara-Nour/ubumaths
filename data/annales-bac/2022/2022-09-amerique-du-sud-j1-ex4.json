@@ -1,0 +1,10 @@
+{
+	"title": "Un point mobile sur l'arête [GH] d'un pavé droit",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": ["TSPE-365", "TSPE-352", "TSPE-367", "TSPE-563", "TSPE-562", "TSPE-355", "TSPE-625"],
+	"tags": [],
+	"official": "22-MATJ1AS1",
+	"notes": []
+}

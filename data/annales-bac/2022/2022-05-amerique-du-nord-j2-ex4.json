@@ -1,0 +1,27 @@
+{
+	"title": "Six questions : logarithme et tirages de jetons",
+	"category": "application",
+	"format": "mcq",
+	"themes": ["logarithme", "derivation", "loi-binomiale"],
+	"points": [
+		"TSPE-444",
+		"TSPE-446",
+		"TSPE-414",
+		"1SPE-272",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-620",
+		"TSPE-522",
+		"TCOMP-236",
+		"TCOMP-238",
+		"TCOMP-229",
+		"TCOMP-367",
+		"TCOMP-297",
+		"TCOMP-300"
+	],
+	"tags": [],
+	"official": "22-MATJ2AN1",
+	"notes": [
+		"Consigne : « le numéro de la question suivie de la lettre » corrigé en « suivi ». Les titres « Question 1 » à « Question 6 » deviennent les numéros de la liste."
+	]
+}

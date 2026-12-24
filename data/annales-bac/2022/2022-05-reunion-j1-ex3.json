@@ -1,0 +1,31 @@
+{
+	"title": "La suite récurrente de la fonction 1 + x − exp(0,5x − 2)",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"limites-fonctions",
+		"derivation",
+		"exponentielle",
+		"continuite-tvi",
+		"recurrence",
+		"limites-suites"
+	],
+	"points": [
+		"TSPE-580",
+		"TSPE-581",
+		"TSPE-413",
+		"TSPE-595",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432",
+		"TSPE-392"
+	],
+	"tags": ["python"],
+	"official": "22-MATJ1LR1",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"B.2.a : « ℓ vérifie la relation » (texte du PDF) et non « f vérifie la relation » (source)."
+	]
+}

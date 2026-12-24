@@ -1,0 +1,25 @@
+{
+	"title": "Sept questions : bits et octets transmis avec des erreurs",
+	"category": "application",
+	"format": "mcq",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale"],
+	"points": [
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-507",
+		"TSPE-509",
+		"TCOMP-302",
+		"TCOMP-303",
+		"TCOMP-367",
+		"TCOMP-297",
+		"TCOMP-239"
+	],
+	"tags": [],
+	"official": "22-MATJ1NC1",
+	"notes": [
+		"Arbre placé après la liste des évènements (à côté dans l'officiel), au-dessus de la phrase « arbre ci-dessus ».",
+		"Points TCOMP ajoutés : le programme de Tle complémentaires couvre tout l'exercice."
+	]
+}
