@@ -2,16 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, 2de validée, dernières listes (Terminale comp., 1re générale) proposées à David._
+_Mis à jour le 2026-12-24, les cinq listes du lycée validées, tous les lots ouverts._
 
-- **État** : outillage (#4561) et règle de niveau (#4564) sur `main`. Listes de [1re spé](classiques-liste-1spe.md),
-  [Terminale spé](classiques-liste-tspe.md) et [2de](classiques-liste-2de.md) validées, leurs lots ouverts dans
-  [classiques-lots.md](classiques-lots.md). [Terminale comp.](classiques-liste-tcomp.md) et
-  [1re générale](classiques-liste-1gen.md) écrites.
-- **Prochaine action** : à la réponse de David, corriger ces deux listes, les dire validées, retirer « attend la liste de… »
-  de leurs 16 lignes. Ensuite, suivre les lots : `pnpm classiques lancer` quand une place se libère (trois à la fois).
-- **En attente de David** : relire les deux listes (pages à cocher « Grands classiques Tle complémentaires » et « Grands
-  classiques 1re générale », réponses à coller dans la session). Chaque lot lui donnera sa commande `--publier`.
+- **État** : outillage (#4561) et règle de niveau (#4564) sur `main`. Les cinq listes sont validées sans retrait
+  ([2de](classiques-liste-2de.md), [1re générale](classiques-liste-1gen.md), [1re spé](classiques-liste-1spe.md),
+  [Terminale spé](classiques-liste-tspe.md), [Terminale comp.](classiques-liste-tcomp.md)) ; plus aucun lot n'attend dans
+  [classiques-lots.md](classiques-lots.md).
+- **Prochaine action** : suivre les lots (`pnpm classiques`) et relancer `pnpm classiques lancer` quand une place se libère
+  (trois sessions à la fois, 1re spé d'abord). Terminale expertes et techno : pas de modèle de chapitre, donc pas de lot.
+- **En attente de David** : rien ici ; chaque lot lui donnera sa commande `--publier`.
 - **Chercher un doublon** : dans `exercise_versions.variations` ; `exercises.search_text` ne contient que le titre et la source.
 - **Pièges** : la base refuse la case « Hors programme » et un point du programme ensemble : retirer les points d'abord.
   Défauts du PDF contournés dans les textes : V372 à V374 (`v_nu_n`, `\phantom`, `\varphi`). Un même titre de fiche
