@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24 : PR 1 codée et relue._
+_Mis à jour le 2026-12-24 : PR 1 mergée (#4569)._
 
-- **État** : David a validé B1 à B4 et le retrait de la colonne (« je te suis », 2026-12-24). PR 1 prête : plus aucune
-  lecture ni écriture des deux champs.
-- **Prochaine action** : après le `deploy:prod` de la PR 1, écrire la PR 2 (migration).
-- **En attente de David** : un `deploy:prod` qui contient la PR 1.
-- **Pièges** : la PR #4563 (`annales-bac` 9b) retire d'autres colonnes d'`exercises` et supprime
-  `get_exercise_by_share_token` : écrire la migration de la PR 2 après son merge et sa migration.
-- **Worktree** : `ubumaths-wt-ecarts-fiches-variables-2` (branche `fix/ecarts-fiches-variables-2`).
+- **État** : le code ne lit plus et n'écrit plus les deux champs. Reste la PR 2 : retirer la colonne
+  `exercises.variables`, accord de David donné (« je te suis », 2026-12-24).
+- **Prochaine action** : #4569 dans `origin/production` ? Sinon, ne rien faire. Si oui : recompter en prod, puis
+  écrire la migration (§ « À couvrir par la PR 2 »).
+- **En attente de David** : un `deploy:prod` qui contient #4569.
+- **Pièges** : partir des définitions de fonctions **de la prod du jour** : #4563 en a changé et supprimé.
+- **Worktree** : aucun (retiré au merge) ; en recréer un pour la PR 2.
 
 ## Mesures (prod, lecture seule, 2026-12-24)
 
