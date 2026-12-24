@@ -10,7 +10,7 @@ _Mis à jour le 2026-12-24, phase 0 de l'épure du jour écrite, à valider par 
 - **Prochaine action** : après le `deploy:prod`, créer les brouillons (`create-questions.ts --publier`), puis la
   migration de rangement ; en attendant, l'épure du jour et le classement de l'école, dès la phase 0 validée ; puis
   lot 3 (carré, figures longues).
-- **En attente de David** : questions J1 à J3 de la phase 0 (§ Épure du jour), une par une ; le `deploy:prod`,
+- **En attente de David** : questions J2 et J3 de la phase 0 (§ Épure du jour), une par une ; le `deploy:prod`,
   quand il veut, avant la création des modèles du lot 2.
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; tout point dont la solution se
@@ -390,7 +390,7 @@ Même mécanique que le Compte du jour (`comptes_daily_wins`, `comptes_school_le
 
 **Questions à David**
 
-- **J1** : quelles constructions tombent en épure du jour ? Proposé : toutes, tangentes de 4e comprises. → sans réponse
+- **J1** : quelles constructions tombent en épure du jour ? → **Toutes, tangentes de 4e comprises (David, 2026-12-24)**
 - **J2** : juste mais trop longue, compte-t-elle au classement ? Proposé : non, il faut tenir le budget ; l'élève peut
   recommencer toute la journée. → sans réponse
 - **J3** (accès) : un élève lit le prénom et le nombre d'épures du jour gagnées ce mois-ci des élèves de **son école**,
