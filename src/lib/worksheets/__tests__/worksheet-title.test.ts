@@ -69,6 +69,10 @@ describe('composedTitle (le titre écrit en base)', () => {
 		);
 	});
 
+	it('fiche « Pour aller plus loin » (David, 2026-12-24)', () => {
+		expect(composedTitle('going_further', notions('Suites'))).toBe('Suites · Pour aller plus loin');
+	});
+
 	it('plusieurs notions, dans l’ordre', () => {
 		expect(composedTitle('review', notions('Suites', 'Dérivation'))).toBe(
 			'Suites · Dérivation · Révisions'

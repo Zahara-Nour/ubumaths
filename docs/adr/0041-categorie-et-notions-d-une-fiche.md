@@ -14,6 +14,12 @@
   branches différentes restent comme avant. Écarté : classer directement sous une branche
   (« une branche seule, ou des notions ») — migration, et une fiche qui ne dit plus quelles
   notions elle traite.
+- **Amendée** le 2026-12-24 (David, chantier `aller-plus-loin`) : **cinquième catégorie, « Pour aller
+  plus loin »** (`going_further`, en anglais « Going further »), pour les exercices qui dépassent le
+  programme de la classe. Une fiche à part, ouverte à toute la classe, avec la mention « Facultatif :
+  pas exigible cette année » à l'écran et au PDF. Écarté : une section en fin de fiche au programme
+  (toute la classe la reçoit, la fiche n'est plus strictement au programme) ; une déclinaison (jamais
+  visible par l'élève) ; le nom « Approfondissement » (déjà les points facultatifs du BO).
 
 ## Contexte
 
@@ -28,7 +34,7 @@ Un champ par question posée, comme pour les exercices ([ADR 0019](0019-classeme
 
 | Sujet                 | Décision                                                                                                                                                                                                                                                                                                               |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Quel genre de fiche   | **Catégorie de fiche**, liste fermée, **fiche d'exercices seulement** : Entraînement technique · Applications · Automatismes · Révisions                                                                                                                                                                               |
+| Quel genre de fiche   | **Catégorie de fiche**, liste fermée, **fiche d'exercices seulement** : Entraînement technique · Applications · Automatismes · Révisions · Pour aller plus loin (2026-12-24)                                                                                                                                           |
 | De quoi elle parle    | **Notions** de l'arbre (notion ou sous-notion, jamais une branche), dans un ordre d'impression                                                                                                                                                                                                                         |
 | Combien de notions    | **Autant qu'on veut**, pour tout type de fiche (amendement du 2026-11-19 ; avant : une au plus en fiche d'exercices, sauf Révisions et Automatismes)                                                                                                                                                                   |
 | Titre imprimé         | Sans titre libre : les notions (« Suites · Dérivation »), la catégorie en petit gris dessous ; notions d'une même branche (deux ou plus) : la branche en grand, les notions dessous, la catégorie en petit (amendement du 2026-11-20). Titre libre : **lui seul**, ni notions ni catégorie dessous (David, 2026-11-20) |

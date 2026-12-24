@@ -24,12 +24,13 @@ import type { WorksheetType } from '#lib/types/worksheets.ts';
 // Types
 // ============================================================================
 
-/** Les quatre catégories de fiche d'exercices (contrainte `worksheets_category_check`) */
+/** Les cinq catégories de fiche d'exercices (contrainte `worksheets_category_check`) */
 export const WORKSHEET_CATEGORIES = [
 	'technical_practice',
 	'applications',
 	'automatisms',
-	'review'
+	'review',
+	'going_further'
 ] as const;
 export type WorksheetCategory = (typeof WORKSHEET_CATEGORIES)[number];
 
@@ -95,14 +96,26 @@ export const CATEGORY_LABELS: Record<ContentLocale, Record<WorksheetCategory, st
 		technical_practice: 'Entraînement technique',
 		applications: 'Applications',
 		automatisms: 'Automatismes',
-		review: 'Révisions'
+		review: 'Révisions',
+		going_further: 'Pour aller plus loin'
 	},
 	en: {
 		technical_practice: 'Technical practice',
 		applications: 'Applications',
 		automatisms: 'Fluency',
-		review: 'Review'
+		review: 'Review',
+		going_further: 'Going further'
 	}
+};
+
+/**
+ * Mention d'une fiche « Pour aller plus loin », à l'écran et sur le PDF : elle
+ * est ouverte à toute la classe, l'élève doit lire qu'elle n'est pas exigible
+ * (David, 2026-12-24)
+ */
+const OPTIONAL_NOTICE: Record<ContentLocale, string> = {
+	fr: 'Facultatif : pas exigible cette année',
+	en: 'Optional: not required this year'
 };
 
 /**
@@ -124,6 +137,11 @@ const MAX_DEPTH = 5;
 
 export function isWorksheetCategory(value: unknown): value is WorksheetCategory {
 	return WORKSHEET_CATEGORIES.some((category) => category === value);
+}
+
+/** La mention « Facultatif » d'une fiche, selon sa catégorie ; `null` : aucune */
+export function optionalNotice(category: unknown, locale: ContentLocale): string | null {
+	return category === 'going_further' ? OPTIONAL_NOTICE[locale] : null;
 }
 
 /**
