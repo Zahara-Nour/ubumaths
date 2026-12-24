@@ -314,34 +314,51 @@ const MULTI_ARGUMENT_CALL_LATEX = new RegExp(
 );
 
 /**
+ * Le premier niveau des arguments d'un appel LaTeX, `start` juste après sa
+ * parenthèse : les indices des caractères hors de tout groupe (l'accolade ou la
+ * parenthèse qui OUVRE un groupe comprise), et celui où l'appel se ferme.
+ *
+ * Une commande (`\,`, `\left`) n'y est jamais : ce n'est pas un séparateur.
+ */
+function latexFirstLevel(latex: string, start: number): { indices: number[]; end: number } {
+	// Indices de `latex` (UTF-16), comme ceux de `matchAll`
+	const indices: number[] = [];
+	let depth = 0;
+	let i = start;
+	while (i < latex.length) {
+		const char = latex[i];
+		if (char === '\\') {
+			const command = /^\\([A-Za-z]+|.)/.exec(latex.slice(i))?.[1] ?? '';
+			if (command === 'right' && depth === 0) break;
+			if (command === 'left') depth++;
+			if (command === 'right') depth--;
+			// `\left(` : sa parenthèse est comptée avec la commande
+			i += 1 + command.length + (command === 'left' || command === 'right' ? 1 : 0);
+			continue;
+		}
+		if (char === ')' && depth === 0) break;
+		if (char === ')' || char === '}' || char === ']') depth--;
+		else {
+			if (depth === 0) indices.push(i);
+			if (char === '(' || char === '{' || char === '[') depth++;
+		}
+		i++;
+	}
+	return { indices, end: i };
+}
+
+/**
  * Les séparateurs d'arguments d'un appel LaTeX, `from` remplacé par `to` au
  * premier niveau : `\max\left(2{,}5;x\right)` ↔ `\max\left(2{,}5,x\right)`.
  *
  * La virgule décimale de MathLive (`{,}`) est dans un groupe, jamais au premier
- * niveau ; une commande (`\,`, `\left`) n'est jamais un séparateur.
+ * niveau.
  */
 function swapLatexSeparators(latex: string, from: ',' | ';', to: ',' | ';'): string {
-	// Indices de `latex` (UTF-16), comme ceux de `matchAll`
 	const chars = latex.split('');
 	for (const match of latex.matchAll(MULTI_ARGUMENT_CALL_LATEX)) {
-		let depth = 0;
-		let i = match.index + match[0].length;
-		while (i < chars.length) {
-			const char = chars[i];
-			if (char === '\\') {
-				const command = /^\\([A-Za-z]+|.)/.exec(latex.slice(i))?.[1] ?? '';
-				if (command === 'right' && depth === 0) break;
-				if (command === 'left') depth++;
-				if (command === 'right') depth--;
-				// `\left(` : sa parenthèse est comptée avec la commande
-				i += 1 + command.length + (command === 'left' || command === 'right' ? 1 : 0);
-				continue;
-			}
-			if (char === '(' || char === '{' || char === '[') depth++;
-			else if (char === ')' && depth === 0) break;
-			else if (char === ')' || char === '}' || char === ']') depth--;
-			else if (char === from && depth === 0) chars[i] = to;
-			i++;
+		for (const i of latexFirstLevel(latex, match.index + match[0].length).indices) {
+			if (latex[i] === from) chars[i] = to;
 		}
 	}
 	return chars.join('');
@@ -406,6 +423,28 @@ export function commaRefusal(
 		}
 	}
 	return options?.couples === true ? coupleOrSetRefusal(text) : null;
+}
+
+/**
+ * `\max\left(1{,}2\right)` : le refus de `max(1,2)` (`commaRefusal`) pour le LaTeX
+ * d'un champ, virgules décimales déjà lues (`{,}`). Un appel dont la seule
+ * virgule est décimale n'a qu'un argument : lu tel quel, il vaudrait 1,2.
+ *
+ * Le message redit l'appel corrigé s'il s'écrit au clavier sans LaTeX.
+ */
+export function commaRefusalLatex(latex: string): string | null {
+	for (const match of latex.matchAll(MULTI_ARGUMENT_CALL_LATEX)) {
+		const start = match.index + match[0].length;
+		const { indices, end } = latexFirstLevel(latex, start);
+		if (indices.some((i) => latex[i] === ',' || latex[i] === ';')) continue;
+		if (!indices.some((i) => latex.startsWith('{,}', i))) continue;
+		const name = /[a-z]+(?=\}?\s*(?:\\left\s*)?\($)/.exec(match[0])?.[0] ?? '';
+		const content = latex.slice(start, end).replaceAll('{,}', ' ; ');
+		return /[\\{}]/.test(content)
+			? `Sépare les valeurs de ${name} avec « ; ».`
+			: `Sépare les valeurs avec « ; » : ${name}(${content})`;
+	}
+	return null;
 }
 
 /**

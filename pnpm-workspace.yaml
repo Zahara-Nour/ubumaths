@@ -43,3 +43,6 @@ allowBuilds:
   esbuild: true
   # arrive par jspdf ; son script n'affiche qu'un appel au financement
   core-js: false
+
+patchedDependencies:
+  mathlive@0.111.4: patches/mathlive-0.111.4.patch

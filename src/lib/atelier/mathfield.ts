@@ -283,7 +283,7 @@ function naturalQuantityLatex(latex: string): string | null {
 }
 
 /**
- * `3,5` tapé dans la carte d'une fonction ou d'une suite : le champ rend une
+ * `3,5` tapé dans une carte, quel que soit son type (V360) : le champ rend une
  * virgule NUE, que la lecture LaTeX prend pour un séparateur (« « 3,5 » n'est
  * pas une expression valide », signalé par David le 2026-11-29). Entre deux
  * chiffres, elle devient la virgule décimale de MathLive (`{,}`), comme dans la

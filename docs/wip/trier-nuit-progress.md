@@ -10,7 +10,7 @@ _Mis à jour le 2026-12-24, tri de la nuit du 2026-12-24 (doc seulement, pas de 
 
 - **État** : nuit du 2026-12-24 triée : dix preuves « cassées » par une seule cause, un vrai défaut en prod (V369, l'Atelier figé par `exp(10000000 ln 2)`). Vérifications à l'écran pas jouées, ni le 23 ni le 24.
 - **Prochaine action** : corriger V369 ; tant qu'il est là, chaque nuit perd les preuves des tests vitest et laisse un vitest orphelin (L249). À la prochaine nuit complète : les huit tests recalés le 22 verts sur les cinq navigateurs, #2550 sur iPhone surtout (corrigé sans WebKit, prouvé sous Chrome à la même taille).
-- **En attente de David** : arrêter le vitest orphelin de la nuit du 24 s'il tourne encore (`ps -p 675,97584`, puis `kill -9 675 97584`). E122 est pris par le lot `palotins-3` (journal `ecarts-palotins-3`).
+- **En attente de David** : rien (vitest orphelin de la nuit du 24 arrêté avec son accord). E122 est pris par le lot `palotins-3` (journal `ecarts-palotins-3`).
 - **Rouges à ne pas retrier** : #1748 (E113), E107, E120, #2720 sur iPhone (E122), `chapitres` #1394 sur iPhone.
 - **Pièges en cours** : une nuit arrêtée (« délai dépassé ») saute les `afterAll` : la base locale garde le décor du test interrompu ; regarder les dates en base (`purchased_at`, `age_declared_at`) avant de classer ; un test écrit entre-temps peut dépendre de ce décor sali (#1747). Le décor bouge aussi par les captures de la doc : compter en base, jamais en dur. WebKit interdit de jour : rejouer un rouge iPhone sous Chrome avec `test.use({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true })`.
 - **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-24` (`test/verifs-nuit-2026-12-24`), sans commit, à retirer.
