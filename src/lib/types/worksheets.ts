@@ -782,8 +782,8 @@ export interface WorksheetExerciseWithExercise extends WorksheetExerciseRow {
 		variations?: ExerciseVariation[] | null;
 		/** Lettres déclarées comme fonctions (`C'(x)`, `u(x)`…) ; absent = défauts du parseur */
 		generic_functions?: string[] | null;
-		/** Thème de l'exercice : décide du sens de `AB` (longueur ou produit, Q-J) */
-		topic?: string | null;
+		/** Sens de `AB` (longueur ou produit), d'après les thèmes de l'exercice (Q-J) */
+		capital_pairs?: CapitalPairs;
 		/** Hors programme (ADR 0058) : signalé dans une évaluation écrite */
 		off_programme?: boolean;
 	};

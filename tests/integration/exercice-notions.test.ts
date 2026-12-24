@@ -16,8 +16,7 @@ import type { Database } from '#lib/types/database.ts';
 import {
 	addExerciseNotion,
 	listExerciseNotions,
-	removeExerciseNotion,
-	setPrimaryExerciseNotion
+	removeExerciseNotion
 } from '#lib/server/exercise-notions.ts';
 import { getTeacherExercises } from '#lib/server/exercises.ts';
 import { cleanupAllTestData } from '../helpers/database/trigger-test-helpers';
@@ -84,24 +83,19 @@ async function seedExercise(createdBy: string): Promise<string> {
 }
 
 /** Rangement écrit en base sans passer par le module (état de départ d'un test). */
-async function placeDirectly(
-	exerciseId: string,
-	nodeId: string,
-	isPrimary: boolean,
-	position: number
-): Promise<void> {
+async function placeDirectly(exerciseId: string, nodeId: string, position: number): Promise<void> {
 	const pg = await getPostgresClient();
 	await pg.query(
-		`insert into public.exercise_classifications (exercise_id, node_id, is_primary, position)
-		 values ($1, $2, $3, $4)`,
-		[exerciseId, nodeId, isPrimary, position]
+		`insert into public.exercise_classifications (exercise_id, node_id, position)
+		 values ($1, $2, $3)`,
+		[exerciseId, nodeId, position]
 	);
 }
 
 async function rowsOf(exerciseId: string) {
 	const pg = await getPostgresClient();
-	const r = await pg.query<{ node_id: string; is_primary: boolean }>(
-		`select node_id, is_primary from public.exercise_classifications
+	const r = await pg.query<{ node_id: string }>(
+		`select node_id from public.exercise_classifications
 		  where exercise_id = $1 order by position`,
 		[exerciseId]
 	);
@@ -155,7 +149,7 @@ describe('Rangement d’un exercice sur ses notions (D41)', () => {
 		await cleanupAllTestData();
 	});
 
-	it('première notion principale, deuxième secondaire ; ajout répété sans effet', async () => {
+	it('notions dans l’ordre d’ajout ; ajout répété sans effet', async () => {
 		const exercise = await seedExercise(teacherId);
 
 		const first = await addExerciseNotion(teacherClient, exercise, notionA);
@@ -165,10 +159,7 @@ describe('Rangement d’un exercice sur ses notions (D41)', () => {
 		const again = await addExerciseNotion(teacherClient, exercise, subnotionB);
 		expect(again).toMatchObject({ ok: true });
 
-		expect(await rowsOf(exercise)).toEqual([
-			{ node_id: notionA, is_primary: true },
-			{ node_id: subnotionB, is_primary: false }
-		]);
+		expect(await rowsOf(exercise)).toEqual([{ node_id: notionA }, { node_id: subnotionB }]);
 	});
 
 	it('une branche ne se range pas : refus en français, rien d’écrit', async () => {
@@ -182,27 +173,14 @@ describe('Rangement d’un exercice sur ses notions (D41)', () => {
 		expect(await rowsOf(exercise)).toEqual([]);
 	});
 
-	it('changer de principale', async () => {
-		const exercise = await seedExercise(teacherId);
-		await addExerciseNotion(teacherClient, exercise, notionA);
-		await addExerciseNotion(teacherClient, exercise, notionB);
-
-		const result = await setPrimaryExerciseNotion(teacherClient, exercise, notionB);
-		expect(result).toMatchObject({ ok: true });
-		expect(await rowsOf(exercise)).toEqual([
-			{ node_id: notionA, is_primary: false },
-			{ node_id: notionB, is_primary: true }
-		]);
-	});
-
-	it('retirer la principale : la suivante le devient ; retirer la dernière : hors programme', async () => {
+	it('retirer une notion garde les autres ; retirer la dernière : hors programme', async () => {
 		const exercise = await seedExercise(teacherId);
 		await addExerciseNotion(teacherClient, exercise, notionA);
 		await addExerciseNotion(teacherClient, exercise, notionB);
 
 		const removed = await removeExerciseNotion(teacherClient, exercise, notionA);
 		expect(removed).toMatchObject({ ok: true });
-		expect(await rowsOf(exercise)).toEqual([{ node_id: notionB, is_primary: true }]);
+		expect(await rowsOf(exercise)).toEqual([{ node_id: notionB }]);
 
 		const last = await removeExerciseNotion(teacherClient, exercise, notionB);
 		expect(last).toEqual({ ok: true, notions: [] });
@@ -224,7 +202,7 @@ describe('Rangement d’un exercice sur ses notions (D41)', () => {
 			status: 409,
 			message: `Le point ${TAG}-PA est coché sur cette notion : décochez-le d’abord.`
 		});
-		expect(await rowsOf(exercise)).toEqual([{ node_id: notionA, is_primary: true }]);
+		expect(await rowsOf(exercise)).toEqual([{ node_id: notionA }]);
 	});
 
 	it('l’exercice d’un autre auteur : refus, rien d’écrit', async () => {
@@ -240,37 +218,11 @@ describe('Rangement d’un exercice sur ses notions (D41)', () => {
 		const exercise = await seedExercise(adminId);
 		const pg = await getPostgresClient();
 		await pg.query('update public.exercises set is_public = true where id = $1', [exercise]);
-		await placeDirectly(exercise, notionA, true, 0);
+		await placeDirectly(exercise, notionA, 0);
 
 		const result = await removeExerciseNotion(teacherClient, exercise, notionA);
 		expect(result).toMatchObject({ ok: false, status: 403 });
-		expect(await rowsOf(exercise)).toEqual([{ node_id: notionA, is_primary: true }]);
-	});
-
-	it('rangé sans principale (bascule interrompue) : la relecture répare, la première le devient', async () => {
-		const exercise = await seedExercise(teacherId);
-		await placeDirectly(exercise, notionA, false, 0);
-		await placeDirectly(exercise, notionB, false, 1);
-
-		// Retrait d'une notion absente : rien à retirer, mais la relecture finale répare.
-		const result = await removeExerciseNotion(teacherClient, exercise, subnotionB);
-		expect(result).toMatchObject({ ok: true });
-		expect(await rowsOf(exercise)).toEqual([
-			{ node_id: notionA, is_primary: true },
-			{ node_id: notionB, is_primary: false }
-		]);
-	});
-
-	it('ajout sur un exercice rangé sans principale : la notion ajoutée le devient', async () => {
-		const exercise = await seedExercise(teacherId);
-		await placeDirectly(exercise, notionA, false, 0);
-
-		const result = await addExerciseNotion(teacherClient, exercise, notionB);
-		expect(result).toMatchObject({ ok: true });
-		expect(await rowsOf(exercise)).toEqual([
-			{ node_id: notionA, is_primary: false },
-			{ node_id: notionB, is_primary: true }
-		]);
+		expect(await rowsOf(exercise)).toEqual([{ node_id: notionA }]);
 	});
 
 	it('liste du prof : `ranked` sur chaque ligne, filtre « non rangées »', async () => {

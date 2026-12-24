@@ -129,9 +129,7 @@ describe('Static Exercises', () => {
 			title: 'Addition Practice',
 			category: 'technique',
 			tags: ['addition', 'arithmetic'],
-			source: 'Test Book',
-			grades: ['6', '5'],
-			topic: 'Algèbre'
+			source: 'Test Book'
 		});
 
 		const result = generateExerciseInstance(exercise);
@@ -142,8 +140,6 @@ describe('Static Exercises', () => {
 			expect(result.instance.category).toBe('technique');
 			expect(result.instance.tags).toEqual(['addition', 'arithmetic']);
 			expect(result.instance.source).toBe('Test Book');
-			expect(result.instance.grades).toEqual(['6', '5']);
-			expect(result.instance.topic).toBe('Algèbre');
 			expect(result.instance.exerciseId).toBe(exercise.id);
 			expect(result.instance.distributionMode).toBe('on_demand');
 		}

@@ -191,8 +191,8 @@
 	 */
 	function sortByGradeLevels(exerciseList: typeof exercises): typeof exercises {
 		return [...exerciseList].sort((a, b) => {
-			const orderA = getMinGradeOrder(displayedGrades(a.level, a.grades));
-			const orderB = getMinGradeOrder(displayedGrades(b.level, b.grades));
+			const orderA = getMinGradeOrder(displayedGrades(a.level));
+			const orderB = getMinGradeOrder(displayedGrades(b.level));
 			return sortOrder === 'asc' ? orderA - orderB : orderB - orderA;
 		});
 	}
@@ -425,7 +425,7 @@
 						</Table.Row>
 					{:else}
 						{#each exercises as exercise (exercise.id)}
-							{@const shownGrades = displayedGrades(exercise.level, exercise.grades)}
+							{@const shownGrades = displayedGrades(exercise.level)}
 							<Table.Row>
 								<Table.Cell>
 									<MyCheckbox

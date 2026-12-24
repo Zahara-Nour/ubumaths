@@ -40,9 +40,11 @@
 		savedIds: string[];
 		/** Thèmes proposés par ses notions, le plus fréquent d'abord */
 		proposals: ThemeProposal[];
+		/** Thèmes cochés, à chaque geste (avant enregistrement) */
+		onselectionchange?: (ids: string[]) => void;
 	}
 
-	let { exerciseId, groups, themes, savedIds, proposals }: Props = $props();
+	let { exerciseId, groups, themes, savedIds, proposals, onselectionchange }: Props = $props();
 
 	// ============================================================================
 	// État
@@ -82,6 +84,7 @@
 				? selected
 				: [...selected, id]
 			: selected.filter((s) => s !== id);
+		onselectionchange?.($state.snapshot(selected));
 	}
 
 	function nodesLabel(count: number): string {

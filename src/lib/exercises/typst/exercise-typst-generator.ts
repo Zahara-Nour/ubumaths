@@ -133,7 +133,7 @@ export async function generateExerciseTypst(
 	// Fonctions déclarées par l'exercice (`C'(x)`), lues comme à l'écran
 	const genericFunctions = genericFunctionsConfig(exercise.generic_functions);
 	// Sens de `AB` (longueur ou produit) : le thème de l'exercice décide (Q-J), comme à l'écran
-	const capitalPairs = exerciseCapitalPairs(exercise.topic);
+	const capitalPairs = exerciseCapitalPairs(exercise.themes);
 
 	logger.info('generateExerciseTypst started', {
 		exerciseId: exercise.id,
@@ -283,8 +283,8 @@ function generateHeader(
 			meta.push(`Catégorie : ${exerciseCategoryLabel(exercise.category)}`);
 		}
 
-		// Niveau calculé et « possible aussi en… », à défaut les niveaux cochés (ADR 0058)
-		const grades = displayedGrades(exercise.level, exercise.grades);
+		// Niveau calculé et « possible aussi en… » (ADR 0058)
+		const grades = displayedGrades(exercise.level);
 		if (grades.length > 0) {
 			meta.push(`Niveaux : ${grades.map(formatGradeShort).join(', ')}`);
 		}
@@ -318,9 +318,11 @@ function generateHeader(
 			header += `]\n\n`;
 		}
 
-		// Topic
-		if (exercise.topic) {
-			header += `#text(size: 0.9em, fill: gray)[Thème : ${escapeTypst(exercise.topic)}]\n\n`;
+		// Thèmes choisis (ADR 0058)
+		if (exercise.themes?.length) {
+			const label = exercise.themes.length > 1 ? 'Thèmes' : 'Thème';
+			const names = exercise.themes.map((t) => escapeTypst(t.name)).join(', ');
+			header += `#text(size: 0.9em, fill: gray)[${label} : ${names}]\n\n`;
 		}
 	}
 

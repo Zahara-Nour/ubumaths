@@ -255,8 +255,6 @@ describe('Backup Validation', () => {
 							tags: ['algebra', 'equations'],
 							statement_md: '# Problem\n\nSolve $x + 5 = 10$',
 							solution_md: '# Solution\n\n$x = 5$',
-							grades: ['3eme', '2nde'],
-							topic: 'Algebra',
 							is_public: true,
 							distribution_mode: 'on_demand',
 							variables: [],

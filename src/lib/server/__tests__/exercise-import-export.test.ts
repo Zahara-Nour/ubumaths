@@ -36,8 +36,6 @@ const sampleExercise: Exercise = {
 	source: 'Test Book',
 	category: 'technique',
 	tags: ['algèbre', 'équations'],
-	grades: ['3', '2'],
-	topic: 'Algèbre',
 	created_at: '2024-01-01T00:00:00Z',
 	updated_at: '2024-01-01T00:00:00Z',
 	created_by: 'user-123',
@@ -143,8 +141,8 @@ describe('exportExerciseToJSON', () => {
 		expect(parsed.solution_md).toBe('$x = \\pm 2$');
 		expect(parsed.title).toBe('Test Exercise');
 		expect(parsed.source).toBe('Test Book');
-		expect(parsed.grades).toEqual(['3', '2']);
-		expect(parsed.topic).toBe('Algèbre');
+		expect(parsed).not.toHaveProperty('grades');
+		expect(parsed).not.toHaveProperty('topic');
 		// v2.0 includes variations
 		expect(parsed.variations).toEqual([
 			{ label: 'default', statement_md: 'Résoudre $x^2 = 4$', solution_md: '$x = \\pm 2$' }

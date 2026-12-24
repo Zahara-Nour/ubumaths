@@ -2,17 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, annales 2026 importées et vérifiées en prod ; reste la PR destructive finale._
+_Mis à jour le 2026-12-24, PR 9a mergée (#4549), migration en prod ; reste `deploy:prod`, puis la 9b._
 
-- **État** : les annales 2021 à 2026 sont en prod (449 exercices). 2026 vérifié : 68 exercices privés, 17 sujets, tous classés, relance = 0 à créer.
-- **Prochaine action** : le chantier n'est pas clos, il manque la **PR 9** du découpage validé (retrait de `topic`, `grades`, `is_primary` et
-  `search_exercises`, ADR 0058). Le code lit encore `topic` et `grades` : d'abord une PR de code qui ne les lit plus (9a, relever tous
-  les usages), puis `deploy:prod` par David, puis la migration destructive (9b : s'arrêter, expliquer, coller le grep).
-- **En attente de David** : rien pour 9a ; son accord avant 9b.
-- **Pièges** : `scripts/annales/import.ts` et `exerciseCapitalPairs(topic)` dépendent aussi de ces champs. Contenu dans
+- **État** : annales 2021 à 2026 en prod (449 exercices). **PR 9a** mergée : code et fonctions SQL ne lisent plus `topic`, `grades`,
+  `is_primary` ; `20261224121005` appliquée en prod. Le code en prod est encore l'ancien.
+- **Prochaine action** : après le `deploy:prod` de David, **PR 9b**, destructive (liste en fin de journal, « À retirer en 9b ») :
+  s'arrêter, expliquer ce qui sera perdu, coller le grep, attendre son accord. Puis clôture : versement, archivage.
+- **En attente de David** : `pnpm deploy:prod` (rien ne le bloque plus) ; puis son accord pour la 9b.
+- **Pièges** : contenu dans
   `exercise_versions.variations`. Ne jamais nommer la plateforme d'origine. `data/` est ignoré : `git add -f`. Sujet de commit sans
   majuscule au début. Serveur : `env -u PUBLIC_SUPABASE_URL pnpm dev`.
-- **Worktree** : aucun pour la suite. `ubumaths-wt-annales-bac-2021` ne garde que la page de relecture `/apercu-annales/` (non suivie) :
+- **Worktree** : aucun pour la 9b. `ubumaths-wt-annales-bac-2021` ne garde que la page de relecture `/apercu-annales/` (non suivie) :
   à retirer à la clôture, avec l'accord de David.
 
 ## But
@@ -1091,3 +1091,57 @@ sans classement par une coupure est maintenant signalée à la relance.
 - **PDF** : 17 fiches et 17 corrigés compilés par le compilateur de la prod, toutes les pages regardées, 0 débord. `4!=24` s'imprime « 4 ≠ 24 » :
   contourné ici, V371 au registre (deux corrections de 2025 en prod sont touchées).
 - **Pas de `code-reviewer`** : le seul code est une ligne dans la table des centres, avec son test.
+
+## PR 9a — ne plus lire `topic`, `grades`, `is_primary`
+
+### Décision de David (2026-12-24)
+
+Sens de `AB` dans un exercice rédigé (Q-J) : **les nouveaux thèmes prennent le relais** de `topic`.
+
+### Phase 0 (2026-12-24) : mesures en prod (lecture seule)
+
+- 930 exercices ; un seul sans niveau calculé et sans thème (sans doute « debug »). Aucun exercice à `grades` rempli ne perd son badge.
+- 235 exercices ont un niveau calculé différent des niveaux cochés : seule la recherche globale (`resources`) lit encore les cochés.
+- Notion principale : toujours en première position (0 exception), l'ordre affiché ne change donc pas.
+- Aucun `topic` « Matrices », « Graphes » ou physique : aucun sens de `AB` ne change aujourd'hui.
+- **Accès** : inchangé. `exercise_theme_links` et `exercise_classifications` se lisent déjà par qui lit l'exercice.
+
+### Usages relevés
+
+- **Code** : `level.ts` (repli), `exercise-row.ts`, éditeur, `generate-slug`, `slug-generator`, import et export (JSON, Markdown), sauvegarde
+  admin (`exercise-backup*.ts`, `backup.ts`), PDF d'un exercice, page publique, fiches (`preview`, `correction`, `reports`, élève, copie),
+  affectations, `exercise-notions.ts`, `ExerciseNotionsEditor`, `scripts/annales/import.ts`.
+- **SQL** : vue `resources` (sous-titre et niveaux), `search_exercise_bank`, `get_student_exercises`, `get_exercise_by_share_token` ;
+  `search_exercises` n'est plus appelée (à retirer en 9b). `worksheet_reader_payload` lit `worksheets.grades`, pas celui des exercices.
+
+### Comportements proposés (à valider)
+
+1. **`AB`** — produit si l'exercice a un thème du groupe Matrices ou Graphes, sinon longueur. Dans l'éditeur, l'aperçu suit les thèmes cochés.
+   La règle « physique » disparaît pour les exercices (aucun thème de physique). Limite : sans thème → longueur.
+2. **Éditeur** — le champ libre « Thème » disparaît (le bloc Thèmes reste) ; l'étoile « notion principale » aussi : notions dans l'ordre d'ajout.
+3. **Adresse d'un exercice neuf** — préfixe tiré du titre (`connexions-stables-…-k8m2n4p7`) au lieu du thème ; sans titre, le code seul.
+   Les adresses existantes ne changent pas.
+4. **PDF d'un exercice** — « Thèmes : Suites, Récurrence » (thèmes choisis) à la place de « Thème : BAC » ; rien sans thème.
+5. **Recherche globale** — sous-titre = thèmes choisis ; filtre de niveau d'après le niveau calculé et « possible aussi en… ».
+6. **Badges de niveau** — niveau calculé seul, sans repli sur les niveaux cochés.
+7. **Import, sauvegarde** — un ancien fichier avec ces champs est accepté, les champs sont ignorés ; ils ne sont plus écrits.
+
+Validés par David le 2026-12-24 : « oui, code la 9a avec ces sept comportements ».
+
+### Fait (2026-12-24)
+
+- Migration `20261224121005` : `resources`, `search_exercise_bank`, `get_student_exercises` redéfinies, `get_shared_exercise` créée.
+  Rouge sans elle (6 tests d'intégration), verte avec. `security-auditor` : rien de bloquant.
+- `code-reviewer` : la page élève d'un exercice donné seul ne recevait pas les thèmes (corrigé, testé) ; `pnpm evaluation:creer`
+  lisait encore `topic` (corrigé, `topic` retiré des `plan.json`).
+- Mesure prod : 0,2 à 0,5 s pour le niveau des 947 exercices à la fois ; une recherche ne le calcule que pour ceux qu'elle trouve.
+- 17 exercices privés récents (ancien thème « Suites », chantier `aller-plus-loin`) n'ont aucun thème : sous-titre vide dans la recherche.
+- À l'écran : `e2e/verifs/exercices-sans-anciens-champs.spec.ts` (éditeur, PDF, recherche, lien de partage).
+
+### À retirer en 9b
+
+Colonnes `exercises.topic`, `exercises.grades`, `exercise_classifications.is_primary` ; index `exercise_classifications_one_primary`,
+`idx_exercises_grades`, `idx_exercises_topic`, `idx_exercises_topic_fulltext` ; fonctions `search_exercises` et
+`get_exercise_by_share_token`. Tests qui écrivent encore ces colonnes : `arbre-des-notions`, `exercices-classement-*`, `exercices-reponses-7a`,
+`exercices-sans-anciens-champs`, `e2e/verifs/programme.spec.ts`. Scripts ponctuels déjà joués : `create-*`, `ajout-*`,
+`refonte-variables-aleatoires-1spe`, `reponses-variables-aleatoires-1spe`, `add-crepes-loi-binomiale-tcomp`, `fix-titre-forme-canonique`.

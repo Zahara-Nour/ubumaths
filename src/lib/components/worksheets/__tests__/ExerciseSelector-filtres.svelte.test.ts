@@ -67,6 +67,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+	vi.useRealTimers();
 	vi.restoreAllMocks();
 	window.history.replaceState(window.history.state, '', initialHref);
 });
@@ -141,9 +142,11 @@ describe('ExerciseSelector — filtres dans l’adresse de la fiche', () => {
 	it('fermer juste après avoir tapé : ni requête ni adresse après coup', async () => {
 		await openSelector();
 		const before = requests.length;
+		// Horloge simulée : sur une machine lente, le clic arrivait après les 400 ms réelles
+		vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
 		await screen.getByRole('searchbox').fill('suite');
 		await screen.getByRole('button', { name: lore.actions.cancel }).click();
-		await new Promise((done) => setTimeout(done, 600));
+		await vi.advanceTimersByTimeAsync(600);
 		expect(requests.length).toBe(before);
 		expect(address().has('search')).toBe(false);
 	});

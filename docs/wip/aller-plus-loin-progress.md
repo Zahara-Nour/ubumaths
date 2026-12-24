@@ -2,19 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, pilote « Suites » publié en brouillon._
+_Mis à jour le 2026-12-24, fiche « Grands classiques » à part._
 
-- **État** : PR 1 (#4532) et PR 2 (#4539) sur `main`, migration en prod, code pas encore déployé. PR 3 (#4548), mergée : les
-  17 grands classiques de « Suites » (1re spé) et `scripts/create-suites-classiques-1spe.ts`. Essai en base
-  locale et simulation sur la prod réussis, rendu vu en PDF et à largeur de téléphone. **Publié en prod par David le
-  2026-12-24**, en brouillon : fiche Applications `2d043bf5` complétée, « Pour aller plus loin » `11ba7893`.
+- **État** : pilote « Suites » publié en brouillon (#4548) : Applications `2d043bf5`, « Pour aller plus loin »
+  `11ba7893`. Mention « Facultatif » retirée (#4550). PR « Grands classiques » (#4553) mergée,
+  migration appliquée en prod : catégorie `classics`
+  (migration `20261224122645`) et `scripts/deplacer-classiques-suites-1spe.ts`, essayé en local, simulé en prod.
 - **Prochaine action** : corriger d'après la relecture de David, puis thème suivant.
-- **En attente de David** : relire les deux fiches. Un `pnpm deploy:prod` quand il veut.
+- **En attente de David**, dans l'ordre : (1) un `deploy:prod` (retire la mention, montre la case « Hors
+  programme », apprend la catégorie au site) ; (2) `pnpm tsx scripts/deplacer-classiques-suites-1spe.ts --publier` ;
+  (3) relire les trois fiches.
 - **Tranché (David, 2026-12-24)** : pas de tag « grand classique » sur « Balle qui rebondit » ni sur
   « Pyramide de gobelets ».
-- **Pièges** : la case « Hors programme » n'existe à l'écran en prod qu'après le déploiement.
-  La base refuse la case et un point du programme ensemble : retirer les points, puis cocher.
-  La note du prof reste dans sa table : la ligne `exercises` est lue par les élèves.
+- **Pièges** : ne pas déplacer avant le déploiement, le site en prod ignore une catégorie inconnue.
+  La base refuse la case « Hors programme » et un point du programme ensemble : retirer les points d'abord.
   Défauts du PDF contournés dans les textes : V372 à V374 (`v_nu_n`, `\phantom`, `\varphi`).
 - **Worktree / branche** : aucun (retirés au merge) ; en ouvrir un neuf pour la suite.
 
@@ -25,12 +26,12 @@ suivante, savoir-faire d'anciens programmes, recherche), sans brouiller les fich
 
 ## Décisions (David, 2026-12-24)
 
-| Sujet                   | Décision                                                                                                |
-| ----------------------- | ------------------------------------------------------------------------------------------------------- |
-| Où vont ces exercices   | Une **fiche séparée** « Pour aller plus loin », par chapitre qui s'y prête                              |
-| Qui la voit             | **Toute la classe**, en libre accès dans le chapitre, marquée facultative                               |
-| Rangement dans la fiche | **Par but** : « Vers la Terminale » (l'année suivante du niveau), « Au-delà du programme »              |
-| Grands classiques       | Critère : les outils du programme suffisent → fiche **Applications** ; sinon → « Pour aller plus loin » |
+| Sujet                   | Décision                                                                                                                                     |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Où vont ces exercices   | Une **fiche séparée** « Pour aller plus loin », par chapitre qui s'y prête                                                                   |
+| Qui la voit             | **Toute la classe**, en libre accès dans le chapitre                                                                                         |
+| Rangement dans la fiche | **Par but** : « Vers la Terminale » (l'année suivante du niveau), « Au-delà du programme »                                                   |
+| Grands classiques       | Les outils du programme suffisent → fiche **« Grands classiques »** (à part, trop long pour Applications) ; sinon → « Pour aller plus loin » |
 
 Aller plus loin est un rapport entre l'exercice et la classe, pas une propriété de l'exercice : un
 exercice de Terminale donné en 1re reste un exercice de Terminale.
@@ -49,15 +50,15 @@ exercice de Terminale donné en 1re reste un exercice de Terminale.
 
 **Fiche « Pour aller plus loin »**
 
-7. Nouvelle catégorie de fiche ; mention « Facultatif : pas exigible cette année » à l'écran et sur le PDF.
+7. Nouvelle catégorie de fiche ; mention « Facultatif » ajoutée, puis retirée à la demande de David (2026-12-24).
 8. Deux sections : « Vers la Terminale » (ou l'année suivante) et « Au-delà du programme ».
 9. Dans le chapitre : rangée après les autres fiches, ouverte à toute la classe ; dans « Mon travail »
    seulement si elle est donnée à des élèves choisis.
 
-**Fiche Applications**
+**Fiche « Grands classiques »**
 
-10. Deux ou trois grands classiques par chapitre, faisables avec les outils du programme, d'après une liste
-    validée par David.
+10. Les grands classiques faisables avec les outils du programme, d'après une liste validée par David ; fiche à
+    part depuis le 2026-12-24 (ils étaient d'abord prévus dans la fiche Applications).
 
 **Évaluation écrite**
 

@@ -195,8 +195,8 @@
 	// `variables` (ancien format). Décide de l'affichage des boutons de tirage.
 	let hasVariables = $derived(isParameterized(exercise));
 
-	// Sens de `AB` (longueur ou produit) : le thème de l'exercice décide (Q-J)
-	provideCapitalPairs(() => exerciseCapitalPairs(exercise.topic));
+	// Sens de `AB` (longueur ou produit) : les thèmes de l'exercice décident (Q-J)
+	provideCapitalPairs(() => exerciseCapitalPairs(exercise.themes));
 	// Curseur des lois coupé : il écrirait P(X ⩽ x), la réponse d'un exercice (Q-F-1, L1f-b)
 	provideLawCursorOff();
 

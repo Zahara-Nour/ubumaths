@@ -501,7 +501,7 @@ _Vérifié le 2026-12-08._
     `format` : `classic` (défaut), `mcq`, `true_false`, CHECK `exercises_format_check` (23514), posé
     exprès, jamais déduit d'un bloc `choix`. Suit les droits de la ligne (aucune policy neuve) ;
     `save_exercise_with_version` l'écrit comme toute colonne d'identité.
-    `get_exercise_by_share_token` ne rend pas `format` : un exercice ouvert par jeton se lit
+    La lecture par jeton de partage ne rend pas `format` : un exercice ouvert par jeton se lit
     `classic` (sans effet tant que la page publique n'affiche pas le format).
     Test : `tests/integration/exercices-categorie-format.test.ts`. _Vérifié le 2026-12-21._
   - Niveau calculé ([ADR 0058](../adr/0058-classement-des-exercices.md), `20261221210556`,
@@ -548,8 +548,9 @@ _Vérifié le 2026-12-08._
   existant est devenu sa v1. Les anciennes colonnes de contenu d'`exercises` sont supprimées
   (`20261126221127`, PR 4, destructive : réconciliées avant, 428 exercices sur 428 identiques à
   leur v1), avec cinq fonctions mortes qui les lisaient (`get_my|teacher|all_exercise_assignments`,
-  `exercise_has_multiple_variations`, `exercise_variation_count`). `get_exercise_by_share_token`
-  rend une table explicite : la fiche d'identité et le contenu de la dernière version.
+  `exercise_has_multiple_variations`, `exercise_variation_count`). `get_shared_exercise`
+  rend un objet explicite : la fiche d'identité, le niveau calculé, les thèmes et le contenu de la
+  dernière version.
   Accès (`20261222131834`) : une version porte la correction, elle se lit donc **moins** que son
   exercice : par tous si l'exercice est public, par son auteur, et par l'élève à qui il est donné
   **seul** (`student_has_direct_exercise_access`). ⚠️ L'élève qui n'a l'exercice que par une fiche lit
@@ -577,7 +578,7 @@ actif ; détail dans [exercices.md](exercices.md#accès-rls-et-gardes)) ou par t
 complétions (écriture gardée par `student_has_exercise_access(id, élève)`, même règle d'affectation
 depuis `20261213092758`) et sa maîtrise ; depuis `20261012120000`, le professeur lit la maîtrise des élèves inscrits
 dans une de ses classes, adhésion archivée comprise (`is_teacher_of_student`). Un exercice privé partagé par lien se lit par la RPC
-`SECURITY DEFINER` `get_exercise_by_share_token` (jeton exact, actif, non expiré), qui met à jour
+`SECURITY DEFINER` `get_shared_exercise` (`20261224121005` ; jeton exact, actif, non expiré), qui met à jour
 `last_accessed_at` et incrémente `exercise_share_tokens.access_count` (depuis `20261016100900`). Les séries : auteur, admin, et élève à qui elle est
 affectée par une évaluation qu'il peut lire ou par un `chapter_series` publié d'un chapitre visible
 de sa classe active (`student_can_read_series`).
@@ -879,7 +880,7 @@ _Vérifié le 2026-12-13._
   supprimée emporte ses lignes d'historique (l'ancien membre parti avec elle ne lit plus rien par l'affectation : jamais une version d'après son départ).
   Test : `tests/integration/versions-fiche-ancien-membre.test.ts`.
 - **Catégorie et notions d'une fiche** ([ADR 0041](../adr/0041-categorie-et-notions-d-une-fiche.md),
-  `20261119173341`, `20261224013847`) : `worksheets.category` (`technical_practice`, `applications`, `automatisms`,
+  `20261119173341`, `20261224013847`, `20261224122645`) : `worksheets.category` (`technical_practice`, `applications`, `classics`, `automatisms`,
   `review`, `going_further` ; NULL hors `type = 'worksheet'`, CHECK 23514) et `worksheet_classifications` (fiche →
   notion ou sous-notion, `position` = ordre d'impression ; FK RESTRICT : un nœud cité ne se supprime
   pas). Lecture quand on lit la fiche (RLS de `worksheets`), écriture par l'auteur ou l'admin, anon
@@ -948,7 +949,7 @@ p_fields, p_notions)`, `security invoker` (droits et RLS de l'appelant, accès i
   `tests/integration/versions-exercices-fiche.test.ts`. Les liens de partage d'une fiche (`get_worksheet_by_share_token`,
   `get_course_worksheet_by_share_token`) suivent cette version, sans rendre son contenu (sauf sujet
   d'évaluation passée, par le lien du cahier) ;
-  `get_exercise_by_share_token` et `get_student_exercises` (hors fiche) celui de la dernière.
+  `get_shared_exercise` et `get_student_exercises` (hors fiche) celui de la dernière.
 - `worksheet_exercises.answer_frame_lines` (ADR 0030 lot 4, `20261016103900`) : nombre de lignes
   des cadres de réponse choisi par le prof pour cet exercice dans cette fiche,
   `{ "questions": [int|null, …], "exercise": int|null }` ; `null` (colonne ou case) = estimation
@@ -1016,7 +1017,8 @@ _Vérifié le 2026-12-08._
 - `question_templates` n'a plus de thème / domaine / sous-domaine (`20261104224856`) : un modèle est
   rangé par `classification_node_id` dans l'arbre des notions ; dans la vue `resources`, son
   sous-titre est son chemin dans l'arbre (« branche · notion · sous-notion »).
-- Vue `resources` (catalogue du sélecteur `[[`, `security_invoker`) : depuis
+- Vue `resources` (catalogue du sélecteur `[[`, `security_invoker`) : un exercice y a pour sous-titre
+  ses thèmes et pour niveaux son niveau calculé plus « possible aussi en… » (`20261224121005`) ; depuis
   `20261208180909_resources_series`, une branche `kind = 'series'` lit `series` (titre,
   description, `ARRAY[grade]`, auteur) — aucun accès nouveau, la RLS de `series` s'applique à
   l'appelant. Une série utilisée par un contrôle y figure deux fois (`series` et `assessment`).

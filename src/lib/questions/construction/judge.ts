@@ -69,6 +69,7 @@ import {
 	judgeDiagonalRectangle
 } from './diagonal-rectangle';
 import { LosangeAuthorError, assertLosange, judgeLosange } from './losange';
+import { RegularAuthorError, assertRegular, judgeRegular } from './regular';
 import { SymmetryAuthorError, assertSymmetry, judgeSymmetry, type FigureShapes } from './symmetry';
 import {
 	TriangleAuthorError,
@@ -228,6 +229,7 @@ export function asAuthorError(error: unknown): unknown {
 		error instanceof RuledPolygonAuthorError ||
 		error instanceof DiagonalRectangleAuthorError ||
 		error instanceof LosangeAuthorError ||
+		error instanceof RegularAuthorError ||
 		error instanceof SymmetryAuthorError ||
 		error instanceof PointAuthorError ||
 		error instanceof LineAuthorError ||
@@ -479,6 +481,14 @@ export function assertConstructionChecks(
 			}
 			continue;
 		}
+		if (check.kind === 'regulier') {
+			try {
+				assertRegular(check, points, shapes);
+			} catch (error) {
+				throw asAuthorError(error);
+			}
+			continue;
+		}
 		if (isDiagonalRectangleCheck(check)) {
 			try {
 				assertDiagonalRectangle(check, points, shapes);
@@ -655,6 +665,15 @@ function judgeFigure(
 	if (losange) {
 		try {
 			return judgeLosange(losange, points, shapes, objects);
+		} catch (error) {
+			throw asAuthorError(error);
+		}
+	}
+	// Polygone régulier (épures, lot 3) : seul dans la figure (garanti par le parseur)
+	const regular = allChecks.find((c) => c.kind === 'regulier');
+	if (regular) {
+		try {
+			return judgeRegular(regular, points, shapes, objects);
 		} catch (error) {
 			throw asAuthorError(error);
 		}

@@ -100,9 +100,7 @@ export function parseMarkdownWithFrontmatter(content: string): {
 			category: metadata.category,
 			tags: metadata.tags,
 			statement_md: statement!,
-			solution_md: solution!,
-			grades: metadata.grades,
-			topic: metadata.topic
+			solution_md: solution!
 		};
 		// Le format n'existe qu'en 2.0 (ADR 0058)
 		const exerciseData: ExerciseExport =
@@ -178,9 +176,7 @@ export function serializeToMarkdown(exercise: ExerciseExport): string {
 		source: exercise.source,
 		category: exercise.category,
 		...(exercise.version === '2.0' ? { format: exercise.format } : {}),
-		tags: exercise.tags,
-		grades: exercise.grades,
-		topic: exercise.topic
+		tags: exercise.tags
 	};
 
 	// Remove undefined and null fields

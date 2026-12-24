@@ -47,14 +47,6 @@ export interface PlanImport {
 }
 
 // ============================================================================
-// Constantes
-// ============================================================================
-
-/** Champs hérités, encore obligatoires ou lus en prod (retirés par la PR destructive de l'ADR 0058) */
-const TOPIC = 'BAC';
-const GRADES = ['T_SPE'];
-
-// ============================================================================
 // Règles pures
 // ============================================================================
 
@@ -63,7 +55,7 @@ export const cleSujet = (s: Omit<Sujet, 'variant'> & { variant: string | null })
 	[s.year, s.month, (s.centre ?? '').toLowerCase(), s.day ?? '', s.variant ?? ''].join('|');
 
 /**
- * Nœuds de l'exercice, déduits de ses points dans l'ordre écrit (le premier est le principal).
+ * Nœuds de l'exercice, déduits de ses points dans l'ordre écrit.
  * Une notion dont une sous-notion est posée ne s'ajoute pas : la sous-notion la couvre déjà.
  */
 export function noeudsDesPoints(points: readonly PointDuProgramme[]): string[] {
@@ -182,8 +174,6 @@ export async function preparerImport(supabase: Client, annales: Annale[]): Promi
 		if (!sujetId) nouveaux.add(cle);
 		const donnees = {
 			title: annale.title,
-			topic: TOPIC,
-			grades: GRADES,
 			category: annale.category,
 			format: annale.format,
 			is_public: false,
@@ -268,7 +258,6 @@ async function creerAnnale(supabase: Client, typeBac: string, prete: AnnalePrete
 					prete.noeuds.map((node_id, i) => ({
 						exercise_id,
 						node_id,
-						is_primary: i === 0,
 						position: i
 					}))
 				)
