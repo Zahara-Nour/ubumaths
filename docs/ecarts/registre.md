@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V374 · L250 · M81 · C71 · D62 · T60 · E124
+Derniers numéros : V374 · L251 · M81 · C71 · D62 · T60 · E124
 
 ## Écarts
 
@@ -829,3 +829,4 @@ Derniers numéros : V374 · L250 · M81 · C71 · D62 · T60 · E124
 - V373 · bug visible · typst · Fiches PDF : \phantom{=} s'imprime « phantom = » au lieu de laisser un blanc (commande inconnue recopiée en texte). · preuve : à la main · à faire
 - V374 · bug visible · typst · Fiches PDF : une seule formule avec \varphi fait échouer le PDF entier (« unknown variable: varphi ») : le générateur recopie le mot tel quel, alors que Typst dit phi pour φ (et phi.alt pour ϕ) ; à l'écran la formule est juste et pnpm check:ubumark n'alerte pas ; le test typst-authoring-defects.test.ts ligne 92 attend la sortie fautive. Contourné par \phi dans la fiche « Pour aller plus loin » des suites. · preuve : à la main · à faire
 - L250 · bug latent · tests · Test instable en CI : ExerciseSelector-filtres.svelte.test.ts, « fermer juste après avoir tapé : ni requête ni adresse après coup », rouge une fois sur la PR #4547 (sans lien avec elle), vert en local. Cause probable : la recherche part 400 ms après la frappe, et sur une machine chargée le clic « Annuler » arrive après ; le test dépend du temps réel au lieu d'une horloge simulée · preuve : à la main · à faire
+- L251 · bug latent · tags · syncResourceTags (src/lib/server/resource-tags.ts) efface tous les tags d'une ressource quand resolve_tag_ids échoue : resolveUnifiedTagIds journalise l'erreur et rend une liste vide, les liens sont supprimés, rien n'est réécrit et l'appelant croit avoir réussi (lu dans le code, non rejoué) · preuve : à la main · à faire
