@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24 au matin, après le relevé de la deuxième nuit._
+_Mis à jour le 2026-12-24, après l'essai de la décision 2 (v0.175.0 en ligne)._
 
 - **État** : PR 1 (#4446), PR 2 (#4452), PR 3 (#4463), PR 4 (#4472), PR 5 (#4497, partage des tests ciblés entre les shards au-delà de 50) et PR 6 (#4499, calcul des tests liés en échec → job rouge au lieu de la suite entière) mergées.
-- **Prochaine action** : (1) cron horaire de `suite-entiere-main.yml` si David dit oui (question posée le 2026-12-24 : 3 passages sur 10 créneaux la deuxième nuit) : petite PR, `23 * * * *` ; (2) décision 2 de David (essai de « Vercel pendant la CI de la version », amende l'ADR 0021) ; puis décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards). Le partage des tests ciblés (PR 5) est vérifié en CI : relevé du 2026-12-24.
-- **En attente de David** : (a) oui ou non au cron horaire de la suite entière sur `main` ; (b) qu'il demande une mise en prod. Il a dit oui (2026-12-23) à l'essai de la décision 2 pendant sa prochaine mise en prod : dès qu'il la demande, suivre le protocole « Essai de la décision 2 » (fin de journal) au lieu d'un `deploy:prod` ordinaire, et le lui rappeler avant de commencer. **Reporté le 2026-12-24 par David** : la mise en prod de ce jour a été ordinaire ; l'essai se fait à la suivante, après avoir vérifié chez Vercel que les Deployment Checks (« CI Summary ») retiennent bien la mise en ligne (sinon la version serait en ligne avant ses tests).
+- **Prochaine action** : (1) si David adopte la décision 2 : phase 0 puis PR sur `scripts/deploy-prod.sh` (avancer `production` dès le tag, ne plus lire le statut `failure` de Vercel comme une construction ratée, relance de la CI inchangée) et amendement de l'ADR 0021 ; (2) à la mise en prod suivante, lire la ligne `ignoreCommand : … dernier déploiement …` du journal de construction de Vercel ; (3) décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards). Essai de la décision 2 fait le 2026-12-24 : section en fin de journal. Cron de la suite entière : David a dit non (2026-12-24), il reste à 2 heures.
+- **En attente de David** : adopter ou non la décision 2 après l'essai (question posée le 2026-12-24 : Vercel bascule seul après un rouge relancé, gain d'environ 3 minutes par mise en prod).
 - **Pièges en cours** : un job de tests rouge « Calcul des tests liés en échec » se relance (si l'échec revient : étiquette `ci-complete` puis « Re-run all jobs », pas « Re-run failed jobs ») ; vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`) ; un rouge de `suite-entiere-main.yml` est rejoué au passage suivant, qui peut venir 2 à 7 heures plus tard (créneaux sautés par GitHub) ; un test qui lit les séries doit écrire `scripts/series/chapitres` en clair ; une autre session tient `ubumaths-wt-faille-parse5` : ne pas y toucher.
 - **Worktree / branche** : aucun.
 
@@ -255,3 +255,29 @@ Ces points ne se tranchent que par un essai sur le vrai projet, donc pendant une
 Risque : si Vercel ne bascule pas seul après la relance, un « Promote » dans le tableau de bord (geste de David) ; l'ancienne version reste en ligne entre-temps. Coût : une mise en prod plus longue d'environ 10 minutes (la CI relancée).
 
 **Décision de David (2026-12-23) : oui**, l'essai se fait pendant sa prochaine mise en prod, selon ce protocole.
+
+## Essai de la décision 2 : fait pendant la mise en prod de la v0.175.0 (2026-12-24)
+
+Demandé par David (« fais la mise en prod pour la décision 2 »). Avant : contrôle « CI Summary » lu chez Vercel sur le déploiement précédent (`vercel api /v2/deployments/<id>/check-runs`, lecture seule) : source GitHub, `blocks: deployment-alias`, cible `production`. Cron de la suite entière : David dit non, il reste à 2 heures.
+
+Déroulé (heures UTC), `pnpm deploy:prod` en fond, `production` avancée à la main :
+
+| Heure    | Fait                                       | Vercel                                                                                                                  | Site             |
+| -------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| 07:30:34 | tag v0.175.0 poussé                        |                                                                                                                         | ancienne version |
+| 07:31:13 | `production` avancée, CI en file d'attente | construction lancée, statut `pending` « Vercel is deploying your app »                                                  | ancienne         |
+| 07:34    | CI en cours (3 min de file)                | construit, `READY` / `STAGED`, statut `pending` « Waiting for checks to complete »                                      | ancienne         |
+| 07:35:41 | CI annulée (`gh run cancel`)               | moins d'une minute après : contrôle `failed`, statut `failure` « Checks for Deployment have failed », toujours `STAGED` | ancienne         |
+| 07:38:33 | `gh run rerun --failed`                    | rien ne change tant que la CI tourne (statut `failure`, contrôle `failed`)                                              | ancienne         |
+| 07:47:50 | CI verte (9 min 17 s)                      | 07:47:52 : contrôle `succeeded`, domaine attribué, `PROMOTED`, statut `success`                                         | v0.175.0         |
+
+`pnpm deploy:prod --verifier` ensuite : 63 chemins, tout répond.
+
+Réponses aux points que la doc de Vercel n'écrivait pas :
+
+- **Rouge puis relancé vert sur le même commit : Vercel bascule seul**, 2 secondes après le vert, sans « Promote ».
+- **Statut « Vercel » du commit** : `pending` pendant la construction et pendant l'attente, `failure` dès que le contrôle est rouge, `success` à la bascule. `deploy-prod.sh` lit `failure` comme « la construction a échoué » : à changer si la décision 2 est adoptée.
+- **Jamais en ligne avant ses tests** : le site a servi l'ancienne version pendant les 16 minutes.
+- **Restent ouverts** : le délai maximal d'attente (le contrôle porte un champ `timeout: 5000`, unité non écrite ; 16 minutes d'attente n'ont rien coupé) ; `VERCEL_GIT_PREVIOUS_SHA` (à lire dans le journal de construction de la mise en prod suivante, ligne `ignoreCommand`).
+
+Gain mesuré : la construction de Vercel (3 min) se fait pendant la CI au lieu d'après. Sans l'annulation, la version aurait été en ligne à la fin de la CI, soit environ 3 minutes plus tôt qu'une mise en prod ordinaire. Le `deploy:prod` lancé en fond s'est arrêté sur le rouge de l'annulation (« Rien n'est mis en prod », faux ce jour-là puisque `production` était déjà avancée).
