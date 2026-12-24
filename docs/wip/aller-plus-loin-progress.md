@@ -2,16 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, après #4532 (PR 1 mergée)._
+_Mis à jour le 2026-12-24, PR 2 prête à partir._
 
-- **État** : catégorie de fiche « Pour aller plus loin » livrée sur `main`, pas encore déployée. PR 2 pas commencée.
-- **Prochaine action** : PR 2, tests d'abord, selon § Plan de la PR 2.
-- **En attente de David** : rien (accès de la PR 2 tranchés). Au pilote : sa liste des grands classiques de « Suites ».
-- **Pièges** : la ligne `exercises` est lue par les élèves, la note du prof va dans une table à part.
-  `create or replace view exercise_levels` : garder `with (security_invoker = true)`, sinon la vue contourne la RLS.
+- **État** : PR 1 (#4532) sur `main`. PR 2 (hors programme, grand classique) codée, testée, relue. Rien n'est déployé.
+- **Prochaine action** : PR 2 ouverte et mergée ? Puis `db:migrate` (migration `20261224070502`, additive). Ensuite le pilote.
+- **En attente de David** : sa liste des grands classiques de « Suites » en 1re spé, pour le pilote.
+- **Pièges** : la ligne `exercises` est lue par les élèves, la note du prof reste dans sa table.
+  La base refuse la case et un point du programme ensemble : décocher avant de poser les points, recocher après.
   « Approfondissement » = points facultatifs du BO, « Classique » = format d'exercice.
-  `vitest-browser-svelte` : `await render(…)`, sinon le pre-push refuse.
-- **Worktree / branche** : à créer pour la PR 2 (celui de la PR 1 est retiré).
+- **Worktree / branche** : `ubumaths-wt-aller-plus-loin`, `feat/aller-plus-loin-pr2`.
 
 ## But
 
@@ -79,7 +78,7 @@ compris) ; la **note**, par l'auteur de l'exercice et l'admin seulement, donc ho
 ## Découpage
 
 - [x] **PR 1** — catégorie de fiche, mention à l'écran et au PDF, rangement dans le chapitre (7, 8, 9)
-- [ ] **PR 2** — case, note, niveau, points, tag « grand classique », avertissement en évaluation (1 à 6, 11)
+- [x] **PR 2** — case, note, niveau, points, tag « grand classique », avertissement en évaluation (1 à 6, 11)
 - [ ] **Pilote** — « Suites » en 1re spé : liste des grands classiques, fiche « Pour aller plus loin » (10) ; relecture de David
 - [ ] Autres chapitres, après la relecture du pilote ; sort des sections « Pour aller plus loin » existantes
 
@@ -94,3 +93,13 @@ compris) ; la **note**, par l'auteur de l'exercice et l'admin seulement, donc ho
   reste celui du prof ; une fiche ajoutée plus tard passe donc après, à déplacer à la main.
 - **Sections** (comportement 8) : posées à la rédaction de la fiche (pilote), pas créées d'office.
 - Revues : sécurité sans finding bloquant ; code, un oubli corrigé (les deux pages ouvertes par un lien).
+
+### PR 2 — hors programme et grand classique (2026-12-24)
+
+- Migration `20261224070502`. Preuve : 18 tests d'intégration rouges sans elle, verts avec elle et le code.
+- L'avertissement (11) est un bandeau permanent sur l'évaluation écrite, pas un message à l'ajout : il reste vrai
+  quand on coche la case plus tard. Il ne concerne ni l'examen blanc ni les autres types.
+- « Grand classique » : un visiteur sans compte ne lit pas les tags, donc ne voit pas la mention ; accès non élargi.
+- La note n'est pas dans l'export d'un exercice (fichier qui se partage), seulement dans la sauvegarde admin.
+- Écran vérifié : `e2e/verifs/exercices-hors-programme.spec.ts` (éditeur, évaluation, élève au téléphone).
+- Revue sécurité : aucun bloquant ; trois preuves d'accès ajoutées.

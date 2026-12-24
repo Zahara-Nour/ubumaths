@@ -516,8 +516,17 @@ _Vérifié le 2026-12-08._
     les rangements ; écriture inchangée, prof et admin). Mesure locale : 0,4 ms pour un exercice,
     36 ms pour 459. Détail : [exercices.md](exercices.md). Test :
     `tests/integration/exercices-niveau-calcule.test.ts`. _Vérifié le 2026-12-21._
+  - Hors programme ([ADR 0058](../adr/0058-classement-des-exercices.md), `20261224070502`) :
+    `exercises.off_programme` (suit les droits de la ligne ; CHECK
+    `exercises_off_programme_requires_grade` : un niveau dans `extra_grades`) ;
+    `exercise_off_programme_notes`, la note du prof, une policy unique : l'auteur de l'exercice et
+    l'admin, rien pour `anon`. Déclencheurs `SECURITY DEFINER` gardés prof ou admin :
+    `exercises_off_programme_guard` (case refusée s'il reste des points) et
+    `exercise_curriculum_points_refuse_off_programme` (point refusé si la case est cochée), sous le
+    même verrou consultatif. `exercise_levels` rend `off_programme`, sans niveau calculé. Test :
+    `tests/integration/exercices-hors-programme.test.ts`. _Vérifié le 2026-12-24._
   - Recherche filtrée ([ADR 0058](../adr/0058-classement-des-exercices.md) point 9,
-    `20261221221812`, `20261222150345`) : fonction `search_exercise_bank(...)` (SECURITY INVOKER, `search_path` vide,
+    `20261221221812`, `20261222150345`, `20261224070502`) : fonction `search_exercise_bank(...)` (SECURITY INVOKER, `search_path` vide,
     `authenticated` et `service_role` seulement) qui reçoit tous les filtres de la banque (notion avec
     descendance, thèmes OU par groupe et ET entre groupes, niveau affiché lu dans `exercise_levels`,
     catégorie, format, tags, source, année et centre du sujet, correction, classe à qui l'exercice n'est pas encore donné, mots du titre, de la source

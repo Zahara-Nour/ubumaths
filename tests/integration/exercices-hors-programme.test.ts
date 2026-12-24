@@ -342,6 +342,39 @@ describe('exercices hors programme', () => {
 			expect((await remove(student, mine)).data).toEqual([]);
 			expect((await remove(teacher, mine)).data).toEqual([{ note: NOTE }]);
 		});
+
+		it('note existante d’un autre auteur : ni modifiée ni prise ; l’admin, lui, peut l’écrire', async () => {
+			const mine = await exercise({ off_programme: true, extra_grades: ['1_SPE'] });
+			const other = await exercise({
+				off_programme: true,
+				extra_grades: ['1_SPE'],
+				created_by: adminId,
+				is_public: true
+			});
+			await must(
+				service
+					.from('exercise_off_programme_notes')
+					.upsert([mine, other].map((exercise_id) => ({ exercise_id, note: NOTE })))
+					.select('note')
+			);
+			const table = () => teacher.from('exercise_off_programme_notes');
+			// Refus RLS : zéro ligne, sans erreur
+			expect(
+				await table().update({ note: 'Prise' }).eq('exercise_id', other).select('note')
+			).toMatchObject({ data: [], error: null });
+			await must(
+				service.from('exercise_off_programme_notes').delete().eq('exercise_id', other).select()
+			);
+			const moved = await table().update({ exercise_id: other }).eq('exercise_id', mine).select();
+			expect(moved.error?.code).toBe('42501');
+
+			const byAdmin = await admin
+				.from('exercise_off_programme_notes')
+				.update({ note: 'Par l’admin' })
+				.eq('exercise_id', mine)
+				.select('note');
+			expect(byAdmin.data).toEqual([{ note: 'Par l’admin' }]);
+		});
 	});
 
 	describe('sauvegarde', () => {

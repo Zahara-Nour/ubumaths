@@ -348,7 +348,7 @@ Le Markdown → Typst lui-même vit dans ubumark : `src/lib/ubumark/generators/t
 `WorksheetTracksCard.svelte` (la carte « Déclinaisons » sous la barre des versions, voir ci-dessous),
 `LineTracksControl.svelte` (la pastille d'un exercice et ses cases),
 `WorksheetTypeOptions.svelte` (options du type choisi, à la création et sur la fiche, ADR 0030),
-`WorksheetAssignmentForm.svelte`, `UntranslatedExercisesNotice.svelte`, `StyleSelector.svelte` (style à la création),
+`WorksheetAssignmentForm.svelte`, `UntranslatedExercisesNotice.svelte`, `OffProgrammeNotice.svelte` (évaluation écrite seulement : nomme ses exercices hors programme, sans bloquer), `StyleSelector.svelte` (style à la création),
 `WorksheetNotionsEditor.svelte` (notions de la fiche : la liste, une notion choisie au sélecteur en cascade puis « Ajouter la notion », un bouton pour retirer chacune) ; sous les notions d'une fiche anglaise au titre composé, `MetadataCards` signale les noms sans anglais (« Sans nom anglais : Loi géométrique — la version anglaise n'imprimera pas les notions »), `TypstEditor.svelte` ; côté élève `src/lib/components/student/worksheets/WorksheetHeader.svelte`
 (bouton PDF ; en tête, « Quitter » vers la liste des fiches, ou « Retour aux fiches » quand la fiche
 est en consultation seule, `read_only` — [composants-ui.md § BackLink](../pratiques/composants-ui.md#backlink--bouton-retour-obligatoire)).

@@ -12,6 +12,9 @@ couvre:
   - src/lib/server/exercise-filter-options.ts
   - src/lib/exercises/filters.ts
   - src/lib/exercises/level.ts
+  - src/lib/exercises/off-programme.ts
+  - src/lib/exercises/great-classic.ts
+  - src/lib/server/exercise-off-programme.ts
   - 'src/routes/api/exam-papers/**'
   - 'src/lib/types/exercise-*.ts'
   - 'src/routes/api/exercises/**'
@@ -119,6 +122,11 @@ Les mêmes filtres servent dans une fiche, au bouton « Ajouter des Corvées » 
 
 **Le prof — la page d'un exercice** (icône « Modifier » de la liste) :
 
+- **« Hors programme »**, sous le niveau : à cocher pour un exercice qui n'est plus au programme
+  d'aucune classe. On choisit alors soi-même son niveau dans « Possible aussi en… » (un au moins),
+  et une « Note pour toi » facultative (« programme de 2012 »), que les élèves ne voient jamais.
+  L'avertissement « pas encore relié » disparaît. S'il porte des points du programme, les retirer
+  d'abord. Le tag « grand classique », lui, s'affiche à l'élève sur l'exercice.
 - **La barre des versions**, au-dessus du formulaire : quelle version on regarde, combien de fiches
   l'utilisent, et lesquelles (« Utilisée par : … »). « Mettre à jour » modifie la version affichée,
   sur place. Pour une vraie retouche sans toucher les fiches déjà données : « Nouvelle version »
@@ -312,6 +320,25 @@ dans l'ordre des niveaux) vivent dans `src/lib/exercises/level.ts`. `exercises.g
 repli, et n'est plus écrit par l'éditeur (plus de `.default([])` sous `.partial()` : une mise à
 jour qui ne l'envoie pas ne le vide plus ; défaut `[]` à la création seulement). Garde :
 `tests/integration/exercices-niveau-calcule.test.ts`. _Vérifié le 2026-12-21._
+
+**Hors programme** ([ADR 0058](../adr/0058-classement-des-exercices.md), migration `20261224070502`) :
+`exercises.off_programme`, pour un exercice qui n'est au programme d'aucune classe actuelle (un
+exercice de l'année suivante n'en est pas un : il garde son niveau calculé). Aucun niveau calculé
+(`basis` null, aucun nœud signalé) : ses niveaux sont ceux de « possible aussi en… », seuls, dans
+`displayedGrades` comme dans le filtre Niveau ; il en faut au moins un (Zod, puis contrainte
+`exercises_off_programme_requires_grade`). Il ne porte **aucun point du programme** : deux
+déclencheurs refusent la case sur un exercice qui en a, et un point sur un exercice coché ;
+`offProgrammeWriteRefusal` rend le message français (400). La **note du prof** (« programme de
+2012 ») vit dans `exercise_off_programme_notes`, lue et écrite par l'auteur et l'admin seulement :
+sur la ligne d'`exercises`, l'élève la lirait. Elle n'est ni dans l'API, ni dans l'export d'un
+exercice ; décocher la case la retire. Module : `src/lib/server/exercise-off-programme.ts`. Garde :
+`tests/integration/exercices-hors-programme.test.ts`. _Vérifié le 2026-12-24._
+
+**Grand classique** : un tag ordinaire (« grand classique »), indépendant du hors programme et du
+format « Classique ». `isGreatClassic` (`src/lib/exercises/great-classic.ts`) le reconnaît ;
+`GreatClassicBadge` le montre à l'élève sur une fiche, sur la page d'un exercice et sur la page
+publique. Un visiteur sans compte ne lit pas les tags : il ne voit pas la mention.
+_Vérifié le 2026-12-24._
 
 ## Accès (RLS et gardes)
 
@@ -583,7 +610,8 @@ Deux sélecteurs partagés vivent à la racine de `src/lib/components/` :
 
 `src/lib/server/exercise-import-export.ts` : export JSON **v2.0** (`exerciseToExportV2` : titre,
 source, catégorie, format, étiquettes, niveaux scolaires et « possible aussi en… » (`extra_grades`,
-relu à l'import et à la restauration d'une sauvegarde admin, gardé en place s'il manque), `topic`, `variations`, `shared`,
+relu à l'import et à la restauration d'une sauvegarde admin, gardé en place s'il manque), case hors
+programme (`off_programme`, sans la note du prof), `topic`, `variations`, `shared`,
 `generic_functions`, `resources`, `distribution_mode`, plus `statement_md` / `solution_md`
 recopiés du premier niveau de guidage ; **pas** le slug, qui doit rester unique) ou Markdown ;
 import JSON (v1.0 migré vers les variations, champs relus par Zod : noms de fonction, ressources

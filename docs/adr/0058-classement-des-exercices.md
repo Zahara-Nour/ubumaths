@@ -192,3 +192,17 @@ disparaissent pour tous, après remplacement.
 - Tous les exercices doivent avoir leurs points du programme (ou leurs nœuds) avant le retrait de
   `grades`, sinon ils n'ont plus de niveau.
 - `CONTEXT.md` : Thème (d'exercice), Format, Catégorie, Sujet d'examen.
+
+## Amendement du 2026-12-24 : hors programme et grand classique
+
+Décidé avec David (chantier `aller-plus-loin`) :
+
+- **« Hors programme »** est une case (`exercises.off_programme`), pas un niveau ni un tag : le niveau
+  se choisit alors à la main par « possible aussi en… », un au moins. L'exercice ne porte aucun point
+  du programme, la base le refuse dans les deux sens. Un exercice de l'année suivante n'est pas hors
+  programme : il garde son niveau calculé.
+- La **note du prof** a sa propre table, lue par l'auteur et l'admin seulement : l'élève lit toute la
+  ligne d'`exercises`.
+- **« Grand classique »** est un tag, montré à l'élève, indépendant de la case et du format
+  « Classique ».
+- Dans une évaluation écrite, un exercice hors programme est signalé au prof, jamais bloqué.
