@@ -2,16 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, ouverture du lot._
+_Mis à jour le 2026-12-24, PR #4536 mergée._
 
-- **État** : `nommer: P, R` codé (écran, PDF, gardes, masquage), lots 1 et 2 régénérés ; PR à ouvrir.
-- **Prochaine action** : merger la PR ; puis, quand elle est dans `origin/production`, migration de contenu des
-  5 modèles publiés du lot 1 (`migration-contenu.ts --dir scripts/questions/epures-lot1`), PR, `db:migrate` ;
-  barrer V366 seulement après.
-- **En attente de David** : un `deploy:prod` avant la migration (en prod, l'ancien code refuserait la clé `nommer:`).
-- **Pièges** : le nom donné par l'auteur tombe parfois sur un point de départ (§ Relevé) ; `epures-achras`
-  travaille en parallèle sur l'épure du jour : ne pas toucher à ses fichiers de jeu.
-- **Worktree** : `ubumaths-wt-ecarts-epures-corrige`, branche `fix/ecarts-epures-corrige`.
+- **État** : PR #4536 mergée (`c41c5a8eed`) : `nommer: P, R` (écran, PDF, gardes, masquage), JSON des lots 1 et 2
+  régénérés. Pas encore en production ; les 5 modèles publiés du lot 1 ont toujours l'ancien contenu en base.
+- **Prochaine action** : vérifier `git merge-base --is-ancestor c41c5a8eed origin/production`. Si oui, worktree neuf,
+  migration de contenu du lot 1 (`pnpm tsx scripts/questions/migration-contenu.ts --dir scripts/questions/epures-lot1`),
+  `security-auditor`, PR, `check:migrations`, merge, `migration list --linked`, `db:migrate`, vérification en prod.
+  Puis barrer V366, clore le lot dans `ecarts-lots.md`, archiver ce journal.
+- **En attente de David** : un `pnpm deploy:prod` (en prod, l'ancien code refuserait la clé `nommer:`).
+- **Pièges** : ne pas migrer avant ce déploiement ; les 3 modèles du lot 2 ne sont pas en base, ils relèvent du
+  chantier `epures-achras` (leurs JSON portent déjà `nommer:`).
+- **Worktree** : aucun (retiré au merge).
 
 ## Relevé (2026-12-24)
 
