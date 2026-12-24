@@ -1,0 +1,14 @@
+{
+	"title": "Quatre questions : courbe de f′, rugby, seuil et équation",
+	"category": "synthese",
+	"format": "mcq",
+	"themes": ["convexite", "denombrement", "suites", "equations-differentielles"],
+	"points": ["TSPE-588", "TSPE-589", "TSPE-318", "TSPE-312", "TSPE-392", "TSPE-607"],
+	"tags": ["python"],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : énoncé comparé aux versions tex, typ et à l'image.",
+		"Q1 : courbe refaite avec les six morceaux (courbes de Bézier) de la source, en petits segments ; même fenêtre et même quadrillage. Quelques nombres des axes sont décalés pour ne pas être barrés par la courbe.",
+		"Q3 : un commentaire « # ligne 4 » repère la ligne, que le bloc python ne numérote pas."
+	]
+}

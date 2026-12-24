@@ -1,0 +1,23 @@
+{
+	"title": "Les infections contractées dans un centre hospitalier",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale", "concentration"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-509",
+		"TSPE-526",
+		"TSPE-530"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : énoncé comparé aux versions tex, typ et à l'image.",
+		"B.1 : virgule en trop après « la variable aléatoire X_n » retirée.",
+		"B.2.b : « la probabilité P_n » corrigé en « p_n », la notation de la question.",
+		"B.3.c : parenthèse en trop dans « P(|R_n − 0,078|) ⩾ 0,1) » retirée (déjà corrigée dans la version typ)."
+	]
+}
