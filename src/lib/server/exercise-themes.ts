@@ -19,7 +19,7 @@
  */
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
-import type { ThemeCatalog, ThemeNodeLink } from '#lib/exercises/themes.ts';
+import type { ExerciseThemeRef, ThemeCatalog, ThemeNodeLink } from '#lib/exercises/themes.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 // ============================================================================
@@ -91,6 +91,51 @@ export async function loadThemeCatalog(supabase: SupabaseClient<Database>): Prom
 		})),
 		links
 	};
+}
+
+/**
+ * Jointure PostgREST d'un exercice vers ses thèmes choisis, à placer dans un
+ * `exercise:exercises(…)`. Une chaîne, invisible au typecheck : prouvée par
+ * `tests/integration/exercices-sans-anciens-champs.test.ts`.
+ */
+export const EXERCISE_THEME_LINKS =
+	'theme_links:exercise_theme_links(theme:exercise_themes(name, position, group:exercise_theme_groups(key, position)))';
+
+/** Ligne rendue par `EXERCISE_THEME_LINKS`. */
+export interface ExerciseThemeLinkRow {
+	theme: {
+		name: string;
+		position: number;
+		group: { key: string; position: number } | null;
+	} | null;
+}
+
+/** Thèmes d'un exercice dans l'ordre de la liste (groupe, puis position). */
+export function toThemeRefs(rows: readonly ExerciseThemeLinkRow[] | null): ExerciseThemeRef[] {
+	return (rows ?? [])
+		.flatMap(({ theme }) => (theme?.group ? [{ ...theme, group: theme.group }] : []))
+		.sort((a, b) => a.group.position - b.group.position || a.position - b.position)
+		.map((t) => ({ name: t.name, group_key: t.group.key }));
+}
+
+/**
+ * Thèmes de chaque exercice, en une requête. Illisibles → carte vide et erreur
+ * journalisée : la page reste utilisable (comme `fetchExerciseLevels`).
+ */
+export async function fetchExerciseThemeRefs(
+	supabase: SupabaseClient<Database>,
+	exerciseIds: readonly string[]
+): Promise<Map<string, ExerciseThemeRef[]>> {
+	if (exerciseIds.length === 0) return new Map();
+	const { data, error } = await supabase
+		.from('exercises')
+		.select(`id, ${EXERCISE_THEME_LINKS}`)
+		.in('id', [...exerciseIds]);
+	if (error) {
+		logger.error('[exercise-themes] lecture impossible', { message: error.message });
+		return new Map();
+	}
+	return new Map((data ?? []).map((row) => [row.id, toThemeRefs(row.theme_links)]));
 }
 
 /** Thèmes choisis de l'exercice (identifiants). */

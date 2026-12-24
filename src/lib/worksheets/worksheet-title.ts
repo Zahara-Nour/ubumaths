@@ -109,16 +109,6 @@ export const CATEGORY_LABELS: Record<ContentLocale, Record<WorksheetCategory, st
 };
 
 /**
- * Mention d'une fiche « Pour aller plus loin », à l'écran et sur le PDF : elle
- * est ouverte à toute la classe, l'élève doit lire qu'elle n'est pas exigible
- * (David, 2026-12-24)
- */
-const OPTIONAL_NOTICE: Record<ContentLocale, string> = {
-	fr: 'Facultatif : pas exigible cette année',
-	en: 'Optional: not required this year'
-};
-
-/**
  * Titre d'une fiche anglaise sans catégorie dont une notion n'a pas de nom
  * anglais, et dont la branche n'en a pas non plus : jamais le titre français
  * (V111, David le 2026-11-28)
@@ -137,11 +127,6 @@ const MAX_DEPTH = 5;
 
 export function isWorksheetCategory(value: unknown): value is WorksheetCategory {
 	return WORKSHEET_CATEGORIES.some((category) => category === value);
-}
-
-/** La mention « Facultatif » d'une fiche, selon sa catégorie ; `null` : aucune */
-export function optionalNotice(category: unknown, locale: ContentLocale): string | null {
-	return category === 'going_further' ? OPTIONAL_NOTICE[locale] : null;
 }
 
 /**

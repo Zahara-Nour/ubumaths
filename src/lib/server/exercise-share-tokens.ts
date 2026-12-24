@@ -6,7 +6,15 @@
  */
 
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { levelFromRow } from '#lib/exercises/level.ts';
 import type { ExerciseShareToken, Exercise } from '#lib/exercises/types.ts';
+
+/** Ligne de `get_shared_exercise` : le niveau en colonnes, les thèmes déjà en `themes`. */
+type SharedExerciseRow = Omit<Exercise, 'level' | 'extra_grades' | 'off_programme'> & {
+	computed_grades: string[] | null;
+	extra_grades: string[] | null;
+	off_programme: boolean | null;
+};
 
 // ============================================================================
 // TOKEN GENERATION UTILITY
@@ -118,8 +126,8 @@ export async function getExerciseByShareToken(
 	// A single generic error is returned (never leak whether a token is revoked vs
 	// expired vs unknown).
 	const { data, error: rpcError } = await supabase
-		.rpc('get_exercise_by_share_token', { p_token: token })
-		.maybeSingle();
+		.rpc('get_shared_exercise', { p_token: token })
+		.maybeSingle<SharedExerciseRow>();
 
 	if (rpcError) {
 		return { data: null, error: rpcError.message };
@@ -127,7 +135,15 @@ export async function getExerciseByShareToken(
 	if (!data) {
 		return { data: null, error: 'Token invalide' };
 	}
-	return { data: data as Exercise, error: null };
+	const { computed_grades, extra_grades, off_programme, ...exercise } = data;
+	const level = levelFromRow({
+		basis: null,
+		unlinked_node_ids: null,
+		computed_grades,
+		extra_grades,
+		off_programme
+	});
+	return { data: { ...exercise, level }, error: null };
 }
 
 /** Erreur de `revokeShareToken` quand aucun jeton de cet exercice ne porte cet identifiant. */

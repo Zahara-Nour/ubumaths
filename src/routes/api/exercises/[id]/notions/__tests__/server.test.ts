@@ -11,7 +11,7 @@ const TEACHER_ID = '11111111-1111-4111-8111-111111111111';
 const auth = vi.hoisted(() => ({ requireRole: vi.fn() }));
 vi.mock('#lib/server/middleware/auth.ts', () => auth);
 
-import { DELETE, PATCH, POST } from '../+server';
+import { DELETE, POST } from '../+server';
 
 // ============================================================================
 // Constantes
@@ -29,7 +29,7 @@ function fakeWith(author: string | null, notions: unknown[] = []) {
 		if (table === 'exercises') return { data: author ? { created_by: author } : null };
 		const methods = calls.map((c) => c.method);
 		if (methods.includes('insert') || methods.includes('delete') || methods.includes('update')) {
-			return { data: [{ node_id: NODE_ID, is_primary: true, position: 0 }] };
+			return { data: [{ node_id: NODE_ID, position: 0 }] };
 		}
 		return { data: notions };
 	});
@@ -75,7 +75,6 @@ describe('POST /api/exercises/[id]/notions', () => {
 		expect(inserted?.args[0]).toEqual({
 			exercise_id: EXERCISE_ID,
 			node_id: NODE_ID,
-			is_primary: true,
 			position: 0
 		});
 	});
@@ -84,7 +83,7 @@ describe('POST /api/exercises/[id]/notions', () => {
 		['corps illisible', 'pas du json'],
 		['node_id absent', {}],
 		['node_id qui n’est pas un UUID', { node_id: 'x' }],
-		['champ en trop', { node_id: NODE_ID, is_primary: true }]
+		['champ en trop', { node_id: NODE_ID, position: 3 }]
 	])('%s : 400, rien d’écrit', async (_label, body) => {
 		const fake = fakeWith(TEACHER_ID);
 		const response = await post(fake, body);
@@ -110,21 +109,7 @@ describe('POST /api/exercises/[id]/notions', () => {
 	});
 });
 
-describe('PATCH et DELETE /api/exercises/[id]/notions', () => {
-	it('PATCH sur une notion absente de l’exercice : 404', async () => {
-		const fake = fakeWith(TEACHER_ID, []);
-		const request = new Request('http://localhost', {
-			method: 'PATCH',
-			body: JSON.stringify({ node_id: NODE_ID })
-		});
-		const response = await PATCH({
-			params: { id: EXERCISE_ID },
-			request,
-			locals: { supabase: fake.client }
-		} as never);
-		expect(response.status).toBe(404);
-	});
-
+describe('DELETE /api/exercises/[id]/notions', () => {
 	it('DELETE sans node_id valide : 400', async () => {
 		const fake = fakeWith(TEACHER_ID);
 		const response = await DELETE({

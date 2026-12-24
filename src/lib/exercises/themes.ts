@@ -30,6 +30,13 @@ export interface ExerciseTheme {
 	archived: boolean;
 }
 
+/** Un thème choisi, tel que le lisent l'affichage et le PDF d'un exercice. */
+export interface ExerciseThemeRef {
+	name: string;
+	/** Clé du groupe (`matrices`, `graphes`…) : décide du sens de `AB` (Q-J) */
+	group_key: string;
+}
+
 /** Une ligne de la correspondance thème ↔ nœud. */
 export interface ThemeNodeLink {
 	theme_id: string;
@@ -171,4 +178,16 @@ export function initialThemeSelection(
 	if (saved.length > 0) return { selected: [...saved], fromProposals: false };
 	if (proposals.length === 0) return { selected: [], fromProposals: false };
 	return { selected: proposals.map((p) => p.theme_id), fromProposals: true };
+}
+
+/** Les thèmes d'identifiants donnés, tels que les lisent `exerciseCapitalPairs` et le PDF. */
+export function themeRefsOf(
+	ids: readonly string[],
+	themes: readonly ExerciseTheme[],
+	groups: readonly ExerciseThemeGroup[]
+): ExerciseThemeRef[] {
+	const groupKeys = new Map(groups.map((g) => [g.id, g.key]));
+	return themes
+		.filter((t) => ids.includes(t.id))
+		.map((t) => ({ name: t.name, group_key: groupKeys.get(t.group_id) ?? '' }));
 }

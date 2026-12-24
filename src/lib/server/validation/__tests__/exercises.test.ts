@@ -179,12 +179,16 @@ describe('exercise validation schemas', () => {
 			expect(result.success && 'grades' in result.data).toBe(false);
 		});
 
-		it('une création sans niveaux les écrit vides (le défaut vit dans la création)', () => {
+		it('anciens champs (niveaux cochés, thème libre) : acceptés, ignorés (ADR 0058)', () => {
 			const result = createExerciseSchema.safeParse({
 				category: 'application',
+				grades: ['2'],
+				topic: 'Algèbre',
 				variations: [{ label: 'guided', statement_md: 'É', solution_md: 'S' }]
 			});
-			expect(result.success && result.data.grades).toEqual([]);
+			expect(result.success).toBe(true);
+			expect(result.data).not.toHaveProperty('grades');
+			expect(result.data).not.toHaveProperty('topic');
 		});
 
 		it('la réponse garde le niveau calculé et « possible aussi en… »', () => {

@@ -833,9 +833,9 @@ export const worksheetExerciseWithDataResponseSchema = worksheetExerciseResponse
 			// Lettres déclarées comme fonctions : sans cette clé, le schéma la
 			// retire en silence et le PDF imprime `C'(x)` en erreur.
 			generic_functions: z.array(z.string()).nullable().optional(),
-			// Thème : décide du sens de `AB` dans le PDF (Q-J). Même piège que
+			// Sens de `AB` dans le PDF, d'après les thèmes (Q-J). Même piège que
 			// ci-dessus : sans la clé, le schéma la retire en silence.
-			topic: z.string().nullable().optional(),
+			capital_pairs: capitalPairsSchema.optional(),
 			// Hors programme (ADR 0058) : sans la clé, l'avertissement d'une évaluation se tait
 			off_programme: z.boolean().optional(),
 			// Titre traduit : sans la clé, le PDF anglais imprime le titre français
@@ -1593,8 +1593,8 @@ export const getErrorReportDetailResponseSchema = z.object({
 		variations: z.array(exerciseVariationSchema),
 		shared: z.unknown().nullable(),
 		generic_functions: z.array(z.string()).nullable(),
-		// Thème : décide du sens de `AB` (Q-J) ; sans la clé, le schéma la retire en silence
-		topic: z.string().nullable().optional()
+		// Sens de `AB`, d'après les thèmes (Q-J) ; sans la clé, le schéma la retire en silence
+		capital_pairs: capitalPairsSchema.optional()
 	}),
 	context: z.object({
 		worksheet_title: z.string(),

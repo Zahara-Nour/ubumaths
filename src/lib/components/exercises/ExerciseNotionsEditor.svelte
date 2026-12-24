@@ -3,13 +3,12 @@
 	 * Notions d'un exercice (écart D41)
 	 * =================================
 	 *
-	 * Le prof range son exercice sur une ou plusieurs notions de l'arbre, dont
-	 * une principale (la première ajoutée, puis celle qu'il choisit). Chaque geste
+	 * Le prof range son exercice sur une ou plusieurs notions de l'arbre. Chaque geste
 	 * est enregistré aussitôt par `/api/exercises/[id]/notions`, puis la page est
 	 * relue : les points du programme cochables suivent les notions. Sans notion,
 	 * l'exercice reste hors programme.
 	 */
-	import { Star, X } from '@lucide/svelte';
+	import { X } from '@lucide/svelte';
 	import { refreshAll } from '$app/navigation';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import ClassificationNodePicker from '#lib/components/questions/ClassificationNodePicker.svelte';
@@ -26,7 +25,7 @@
 		exerciseId: string;
 		/** Nœuds non archivés de l'arbre */
 		nodes: TreeNode[];
-		/** Notions de l'exercice, la principale d'abord */
+		/** Notions de l'exercice, dans l'ordre d'ajout */
 		notions: ExerciseNotionView[];
 	}
 
@@ -52,7 +51,7 @@
 		return typeof body.error === 'string' ? body.error : null;
 	}
 
-	async function send(method: 'POST' | 'PATCH' | 'DELETE', nodeId: string): Promise<boolean> {
+	async function send(method: 'POST' | 'DELETE', nodeId: string): Promise<boolean> {
 		const base = `/api/exercises/${exerciseId}/notions`;
 		const url = method === 'DELETE' ? `${base}?node_id=${nodeId}` : base;
 		busy = true;
@@ -88,27 +87,9 @@
 		<ul class="flex flex-wrap gap-1.5">
 			{#each notions as notion (notion.node_id)}
 				<li
-					class="flex items-center gap-1 rounded-full border py-0.5 pr-1 pl-2.5 text-sm {notion.is_primary
-						? 'border-primary/50 bg-primary/10'
-						: 'bg-muted/40'}"
+					class="flex items-center gap-1 rounded-full border bg-muted/40 py-0.5 pr-1 pl-2.5 text-sm"
 				>
-					{#if notion.is_primary}
-						<Star class="h-3.5 w-3.5 fill-current text-primary" aria-hidden="true" />
-						<span class="sr-only">Notion principale :</span>
-					{/if}
 					<span>{notion.label}</span>
-					{#if !notion.is_primary}
-						<button
-							type="button"
-							class="rounded-full p-0.5 text-muted-foreground hover:bg-muted hover:text-foreground"
-							aria-label="Rendre principale : {notion.label}"
-							title="Rendre principale"
-							onclick={() => send('PATCH', notion.node_id)}
-							disabled={busy}
-						>
-							<Star class="h-3.5 w-3.5" />
-						</button>
-					{/if}
 					<button
 						type="button"
 						class="rounded-full p-0.5 text-muted-foreground hover:bg-muted hover:text-foreground"

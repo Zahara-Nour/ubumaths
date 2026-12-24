@@ -20,9 +20,7 @@ export function variationExercice(e: EvaluationExercise) {
 export function donneesExercice(plan: EvaluationPlan, e: EvaluationExercise) {
 	return {
 		title: e.title,
-		topic: plan.topic,
 		category: e.category,
-		grades: plan.grades,
 		is_public: false,
 		translations: { en: { title: e.title_en } },
 		variations: [variationExercice(e)],

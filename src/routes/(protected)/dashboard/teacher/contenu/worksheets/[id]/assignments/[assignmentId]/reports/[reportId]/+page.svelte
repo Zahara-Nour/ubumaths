@@ -37,7 +37,7 @@
 	import { assignmentPreviewHref } from '#lib/navigation/return-links.ts';
 	import type { ExerciseVariation } from '#lib/exercises/types.ts';
 	import { provideCapitalPairs } from '#lib/components/markdown/content-capital-pairs.ts';
-	import { exerciseCapitalPairs } from '#lib/questions/capital-pairs.ts';
+	import type { CapitalPairs } from '#lib/mathAST/parser/types.ts';
 
 	// Types
 	interface ReportData {
@@ -63,7 +63,7 @@
 		variations: ExerciseVariation[];
 		shared: unknown;
 		generic_functions: string[] | null;
-		topic?: string | null;
+		capital_pairs?: CapitalPairs;
 	}
 
 	interface ContextData {
@@ -84,8 +84,8 @@
 	// Cast for type safety
 	const report = initialData.report as ReportData;
 	const exercise = initialData.exercise as ExerciseData;
-	// Sens de `AB` (longueur ou produit) : le thème de l'exercice décide (Q-J)
-	provideCapitalPairs(() => exerciseCapitalPairs(exercise.topic));
+	// Sens de `AB` (longueur ou produit) : les thèmes de l'exercice décident (Q-J)
+	provideCapitalPairs(() => exercise.capital_pairs ?? 'length');
 	const context = initialData.context as ContextData;
 	const nextPendingReportId = initialData.nextPendingReportId as string | null;
 

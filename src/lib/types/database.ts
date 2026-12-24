@@ -18300,6 +18300,33 @@ export type Database = {
 			};
 			get_riddle_of_the_day: { Args: { p_date?: string }; Returns: string };
 			get_series_items_for_launch: { Args: { p_series_id: string }; Returns: Json };
+			get_shared_exercise: {
+				Args: { p_token: string };
+				Returns: {
+					category: string;
+					computed_grades: string[];
+					created_at: string;
+					created_by: string;
+					distribution_mode: string;
+					extra_grades: string[];
+					generic_functions: string[];
+					id: string;
+					is_public: boolean;
+					off_programme: boolean;
+					resources: Json;
+					search_indexed: boolean;
+					shared: Json;
+					slug: string;
+					source: string;
+					source_type_id: string;
+					themes: Json;
+					title: string;
+					translations: Json;
+					updated_at: string;
+					variables: Json;
+					variations: Json;
+				}[];
+			};
 			get_shop_item_detail: {
 				Args: { p_student_id: string; p_template_id: string };
 				Returns: Json;

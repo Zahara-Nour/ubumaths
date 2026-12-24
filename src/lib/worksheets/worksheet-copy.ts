@@ -14,7 +14,7 @@
 
 import type { ContentLocale } from '#lib/types/locale.ts';
 import type { Exercise, ExerciseVariation, SharedExerciseDefaults } from '#lib/exercises/types.ts';
-import { exerciseCapitalPairs } from '#lib/questions/capital-pairs.ts';
+import type { CapitalPairs } from '#lib/mathAST/parser/types.ts';
 import { createRandomSource, shuffled } from '#lib/utils/random.ts';
 import {
 	asRowTranslations,
@@ -72,8 +72,8 @@ export interface ExerciseContentRow {
 	title?: string | null;
 	shared?: SharedExerciseDefaults | null;
 	variations?: ExerciseVariation[] | null;
-	/** Thème : décide du sens de `AB` (longueur ou produit, Q-J) */
-	topic?: string | null;
+	/** Sens de `AB`, résolu par le serveur d’après les thèmes (Q-J) ; absent : longueur */
+	capital_pairs?: CapitalPairs;
 	/** Titre traduit (`exercises.translations`, `{"en": {"title": …}}`), brut de la base */
 	translations?: unknown;
 }
@@ -356,8 +356,8 @@ export function buildWorksheetCopy(worksheet: WorksheetForCopy, scope: CopyScope
 			selectedVariationIndex: copy.variationIndex,
 			// Fonctions déclarées : sans elles, `C'(x)` s'imprime en erreur dans le PDF.
 			generic_functions: we.exercise?.generic_functions,
-			// Sens de `AB` (longueur ou produit) : le thème de l'exercice décide (Q-J)
-			capital_pairs: exerciseCapitalPairs(we.exercise?.topic),
+			// Sens de `AB` (longueur ou produit) : les thèmes de l'exercice décident (Q-J)
+			capital_pairs: we.exercise?.capital_pairs ?? 'length',
 			// Lignes des cadres réglées par le prof (ADR 0030, lot 4)
 			answer_frame_lines: toAnswerFrameLines(we.answer_frame_lines)
 		};

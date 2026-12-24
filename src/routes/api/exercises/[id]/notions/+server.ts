@@ -1,8 +1,7 @@
 /**
  * /api/exercises/[id]/notions — ranger un exercice sur ses notions (écart D41)
  *
- * POST   { node_id }        — ajoute une notion (la première devient principale)
- * PATCH  { node_id }        — fait de cette notion la principale
+ * POST   { node_id }        — ajoute une notion
  * DELETE ?node_id=<uuid>    — retire une notion (refusé si un point coché en dépend)
  *
  * Chaque réponse rend `{ notions }`, la liste à jour. Prof auteur de l'exercice
@@ -14,7 +13,6 @@ import { requireRole } from '#lib/server/middleware/auth.ts';
 import {
 	addExerciseNotion,
 	removeExerciseNotion,
-	setPrimaryExerciseNotion,
 	type NotionChange
 } from '#lib/server/exercise-notions.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -99,14 +97,6 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
 	const nodeId = await nodeIdOfBody(request);
 	if (!nodeId) return BAD_NODE();
 	return respond(await addExerciseNotion(locals.supabase, checked.exerciseId, nodeId));
-};
-
-export const PATCH: RequestHandler = async ({ params, request, locals }) => {
-	const checked = await guard(locals, params.id);
-	if (!checked.ok) return checked.response;
-	const nodeId = await nodeIdOfBody(request);
-	if (!nodeId) return BAD_NODE();
-	return respond(await setPrimaryExerciseNotion(locals.supabase, checked.exerciseId, nodeId));
 };
 
 export const DELETE: RequestHandler = async ({ params, url, locals }) => {

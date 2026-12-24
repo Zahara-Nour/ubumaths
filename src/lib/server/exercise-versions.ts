@@ -19,6 +19,9 @@
  */
 
 import type { SupabaseClient } from '@supabase/supabase-js';
+import type { CapitalPairs } from '#lib/mathAST/parser/types.ts';
+import { exerciseCapitalPairs } from '#lib/questions/capital-pairs.ts';
+import { toThemeRefs, type ExerciseThemeLinkRow } from '#lib/server/exercise-themes.ts';
 import { editedWorksheetVersionId } from './worksheets/worksheet-version.ts';
 import type { Database, Json } from '#lib/types/database.ts';
 import type {
@@ -110,20 +113,27 @@ export function withVersionContent<T extends object>(
  * Une ligne de fiche lue avec `exercise:exercises(…)` ET `WORKSHEET_LINE_VERSION` : l'exercice
  * reçoit le contenu de la version de la ligne, la clé `version` disparaît. Un exercice lisible
  * dont la version ne l'est pas est une incohérence (même RLS) : erreur, pas un exercice vide.
+ * Avec `EXERCISE_THEME_LINKS`, l'exercice reçoit aussi le sens de `AB` (`capital_pairs`, Q-J).
  */
 export function withLineVersion<
 	L extends { exercise: object | null; version: ExerciseVersionContent | null }
 >(
 	line: L
 ): Omit<L, 'version' | 'exercise'> & {
-	exercise: (NonNullable<L['exercise']> & ExerciseVersionContent) | null;
+	exercise:
+		(NonNullable<L['exercise']> & ExerciseVersionContent & { capital_pairs: CapitalPairs }) | null;
 } {
 	const { version, exercise, ...rest } = line;
 	if (!exercise) return { ...rest, exercise: null };
 	if (!version) throw new Error('Ligne de fiche : exercice lisible, version illisible');
 	return {
 		...rest,
-		exercise: withVersionContent(exercise as NonNullable<L['exercise']>, version)
+		exercise: {
+			...withVersionContent(exercise as NonNullable<L['exercise']>, version),
+			capital_pairs: exerciseCapitalPairs(
+				toThemeRefs((exercise as { theme_links?: ExerciseThemeLinkRow[] }).theme_links ?? null)
+			)
+		}
 	};
 }
 
