@@ -51,7 +51,7 @@
 
    $$\lim\limits_{n\to+\infty}a_n=0{,}6.$$
 
-   **Interprétation :** au bout d'un grand nombre de jours, la probabilité que le vélo se trouve le matin au point A est proche de $0{,}6$. À long terme, environ 60 % des vélos de la société se trouvent donc chaque matin au point A.
+   **Interprétation :** au bout d'un grand nombre de jours, la probabilité que le vélo se trouve le matin au point A est proche de $0{,}6$. À long terme, environ $60\,\%$ des vélos de la société se trouvent donc chaque matin au point A.
 6. On résout l'inéquation, en utilisant la croissance de la fonction $\ln$ :
 
    $$\begin{array}{rcl}a_n\geqslant0{,}599&\iff&0{,}1\times0{,}6^{n-1}\leqslant0{,}001\\

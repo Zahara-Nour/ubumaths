@@ -15,5 +15,8 @@
 	],
 	"tags": [],
 	"official": "22-MATJ1ME3",
-	"notes": ["1.b : l'arbre est sous la question (« ci-contre » devient « ci-dessous »)."]
+	"notes": [
+		"1.b : l'arbre est sous la question (« ci-contre » devient « ci-dessous »).",
+		"Question 3 : les puces des tarifs sont devenues des tirets, pour la mise en page."
+	]
 }

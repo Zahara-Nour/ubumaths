@@ -1,0 +1,30 @@
+{
+	"title": "Un médicament en comprimé ou en piqûres répétées",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"derivation",
+		"exponentielle",
+		"continuite-tvi",
+		"suites",
+		"recurrence",
+		"limites-suites"
+	],
+	"points": [
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-386",
+		"TSPE-387",
+		"TSPE-385",
+		"TSPE-596",
+		"1SPE-225"
+	],
+	"tags": [],
+	"official": "22-MATJ1ME1",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"B.4.c : 7 injections. Le protocole est défini comme une injection initiale (n = 0) suivie d'une injection par heure : l'initiale est comptée, les réinjections sont au nombre de 6."
+	]
+}

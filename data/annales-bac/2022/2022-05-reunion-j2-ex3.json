@@ -1,0 +1,14 @@
+{
+	"title": "Six questions : convexité, suites et division cellulaire",
+	"category": "synthese",
+	"format": "mcq",
+	"themes": ["convexite", "derivation", "suites"],
+	"points": ["TSPE-420", "1SPE-269", "1SPE-377", "1SPE-379"],
+	"tags": [],
+	"official": "22-MATJ2LR1",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"Une question de la source sur une suite (a_n) avec exponentielle est absente du PDF : retirée.",
+		"Question 2 : le sujet ne donne pas l'expression de f' ; la courbe est refaite avec (x + 1)exp(−x), qui passe par les mêmes points."
+	]
+}

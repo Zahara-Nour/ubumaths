@@ -1,0 +1,25 @@
+{
+	"title": "Jetons blancs et noirs : rendre un jeu favorable au joueur",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["variables-aleatoires", "loi-binomiale", "second-degre", "optimisation"],
+	"points": [
+		"TSPE-506",
+		"TSPE-507",
+		"1SPE-355",
+		"1SPE-358",
+		"1SPE-253",
+		"1SPE-284",
+		"TSPE-618",
+		"TSPE-510",
+		"TCOMP-367",
+		"TCOMP-297"
+	],
+	"tags": [],
+	"official": "22-MATJ2G11",
+	"notes": [
+		"« au moins » souligné dans le sujet, mis en gras.",
+		"Q3 : aucun arrondi n'est demandé ; résultat donné au millième.",
+		"Points TCOMP ajoutés : le reste de l'exercice relève de la 1re spécialité."
+	]
+}

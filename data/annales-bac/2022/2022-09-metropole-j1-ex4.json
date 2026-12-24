@@ -1,5 +1,5 @@
 {
-	"title": "Distance d'un point à un plan et tétraèdre de volume 15",
+	"title": "Distance d'un point à un plan et volume du tétraèdre ABCG",
 	"category": "application",
 	"format": "classic",
 	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],

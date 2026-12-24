@@ -22,8 +22,16 @@ Chaque jour où il travaille, Paul doit se rendre à la gare pour rejoindre son 
    4. En moyenne, combien de jours sur une période choisie au hasard de 20 jours pour se rendre à la gare, Paul prend-il son vélo ? On arrondira la réponse à l'entier.
 3. Dans le cas où Paul se rend à la gare en voiture, on note $T$ la variable aléatoire donnant le temps de trajet nécessaire pour se rendre à la gare. La durée du trajet est donnée en minutes, arrondie à la minute. La loi de probabilité de $T$ est donnée par le tableau ci-dessous :
 
-   | $k$ (en minutes) | $10$ | $11$ | $12$ | $13$ | $14$ | $15$ | $16$ | $17$ | $18$ |
-   | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-   | $P(T=k)$ | $0{,}14$ | $0{,}13$ | $0{,}13$ | $0{,}12$ | $0{,}12$ | $0{,}11$ | $0{,}10$ | $0{,}08$ | $0{,}07$ |
+   | $k$ (en minutes) | $P(T=k)$ |
+   | :---: | :---: |
+   | $10$ | $0{,}14$ |
+   | $11$ | $0{,}13$ |
+   | $12$ | $0{,}13$ |
+   | $13$ | $0{,}12$ |
+   | $14$ | $0{,}12$ |
+   | $15$ | $0{,}11$ |
+   | $16$ | $0{,}10$ |
+   | $17$ | $0{,}08$ |
+   | $18$ | $0{,}07$ |
 
    Déterminer l'espérance de la variable aléatoire $T$ et interpréter cette valeur dans le contexte de l'exercice.

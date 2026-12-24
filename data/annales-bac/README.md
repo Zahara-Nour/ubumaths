@@ -107,6 +107,13 @@ ou `<année>-<mois>-sujet-zero-ex<n>` :
 - Après un vecteur seul, la virgule ou le point reste hors de la formule (il passe sous la flèche sinon).
 - `\mathcal{A}` s'affiche comme un A droit : nommer une aire `S`. Produit scalaire de trois termes dans une sous-question : le couper en `array`.
 - Étude de signe cas par cas dans une sous-question : pas de liste à puces suivie d'un paragraphe (avalé par la dernière puce).
+- **Tableaux dans le PDF** (colonne de 9 cm) : au-delà de 7 ou 8 colonnes, ou avec des titres longs, les cases se chevauchent sans que rien
+  ne le signale. Une ligne par valeur, ou deux tableaux l'un sous l'autre. Pas d'italique dans une cellule (les astérisques s'impriment).
+- `courbe` : pas de `nom=\Gamma` (bloc `figure` et `texte(…, "Γ")`) ; le pas de `grille:` commande les graduations écrites (0,5 et non 0,25).
+- `figure` : le bord d'un triangle grisé recouvre des tirets tracés avant lui ; une étiquette posée où la courbe coupe l'axe est barrée.
+- `\;\text{aire}`, `\times\;\text{hauteur}` : l'espace fine ne suffit pas. Fraction dans une fraction hors ligne : `\tfrac` à l'intérieur.
+- Programme écrit par nous : l'exécuter tel quel (`from math import exp` compris).
+- Loi binomiale en Terminale complémentaires : `TCOMP-297` (`TCOMP-298` est la loi géométrique). Croissances comparées : pas de point `TCOMP`.
 
 ## Contrôles
 

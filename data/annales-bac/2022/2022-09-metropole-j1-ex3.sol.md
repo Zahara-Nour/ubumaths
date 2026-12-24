@@ -51,7 +51,7 @@
 
      $$g(u_n)\leqslant g(u_{n+1})\leqslant g(\mathrm{e})$$
 
-     Or $g(u_n)=u_{n+1},$ $g(u_{n+1})=u_{n+2}$ et $g(\mathrm{e})=\mathrm{e}^{\mathrm{e}/4}.$ Comme $\mathrm{e}\leqslant4,$ on a $\tfrac{\mathrm{e}}{4}\leqslant1,$ donc $\mathrm{e}^{\mathrm{e}/4}\leqslant\mathrm{e}.$ On obtient $u_{n+1}\leqslant u_{n+2}\leqslant\mathrm{e}$ : $\mathcal{P}(n+1)$ est vraie.
+     Or $g(u_n)=u_{n+1},$ $g(u_{n+1})=u_{n+2}$ et $g(\mathrm{e})=\mathrm{e}^{\mathrm{e}/4}.$ Comme $\mathrm{e}\leqslant4,$ on a $\tfrac{\mathrm{e}}{4}\leqslant1,$ donc $\mathrm{e}^{\mathrm{e}/4}\leqslant\mathrm{e}.$ On obtient $u_{n+1}\leqslant u_{n+2}\leqslant\mathrm{e}.$ Donc $\mathcal{P}(n+1)$ est vraie.
    - **Conclusion.** Pour tout entier naturel $n,$ $u_n\leqslant u_{n+1}\leqslant\mathrm{e}.$
 3. D'après la question précédente, la suite $(u_n)$ est croissante et majorée par $\mathrm{e}.$ Or toute suite croissante majorée converge : la suite $(u_n)$ est convergente.
 4. Par hypothèse, $\mathrm{e}^{\ell/4}=\ell.$ La suite $(u_n)$ est croissante et majorée par $\mathrm{e},$ avec $u_0=1.$ Tous ses termes sont donc compris entre $1$ et $\mathrm{e},$ et sa limite aussi : $1\leqslant\ell\leqslant\mathrm{e}.$

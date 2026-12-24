@@ -10,7 +10,7 @@ On admet que la fonction $f$ est dérivable sur $\mathbb{R}$ et on note $f'$ sa 
 
    1. Calculer $u_1$ puis $u_2$.
 
-      On donnera les valeurs exactes, puis les valeurs approchées à $10^{-3}$.
+      On donnera les valeurs exactes puis les valeurs approchées à $10^{-3}$.
    2. On considère la fonction `fonc`, écrite en langage Python ci-dessous.
 
       *On rappelle qu'en langage Python, «* `i in range(n)` *» signifie que* `i` *varie de* $0$ *à* `n-1`.

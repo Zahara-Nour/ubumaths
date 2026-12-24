@@ -1,0 +1,14 @@
+{
+	"title": "Six questions : logarithme, dérivée lue et prix d'une action",
+	"category": "synthese",
+	"format": "mcq",
+	"themes": ["derivation", "primitives", "limites-suites", "convexite"],
+	"points": ["TSPE-413", "TSPE-462", "TSPE-579", "TSPE-585", "1SPE-283", "TSPE-392"],
+	"tags": ["python"],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : comparé à la version typ et à l'image.",
+		"Q4 : « sur l'intervalle [2 ; 2] » corrigé en « [−2 ; 2] ».",
+		"Q5 : « ci-dessus » corrigé en « ci-dessous », comme la place de la courbe."
+	]
+}

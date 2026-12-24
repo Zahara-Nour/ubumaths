@@ -24,6 +24,6 @@
 	"official": "22-MATJ2JA1",
 	"notes": [
 		"Courbes : fenêtre un peu plus haute que l'officielle, pour garder le repère orthonormé dans notre format.",
-		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice (dérivée de ln u, limites, convexité)."
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires couvre tout l'exercice (dérivée de ln u, valeurs intermédiaires, convexité ; composition des limites « en contexte »)."
 	]
 }

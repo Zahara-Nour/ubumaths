@@ -1,0 +1,18 @@
+{
+	"title": "Un projeté orthogonal trouvé par deux méthodes",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-366",
+		"TSPE-367",
+		"TSPE-370",
+		"TSPE-356",
+		"TSPE-355",
+		"TSPE-352",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": "22-MATJ1ME1",
+	"notes": ["PDF comparé : version en caractères agrandis."]
+}

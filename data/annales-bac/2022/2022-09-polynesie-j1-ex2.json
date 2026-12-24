@@ -1,0 +1,13 @@
+{
+	"title": "La suite k u(1 − u) pour deux valeurs de k",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites"],
+	"points": ["1SPE-287", "1SPE-231", "TSPE-386", "TSPE-385", "TSPE-432", "TSPE-578", "TSPE-392"],
+	"tags": ["python"],
+	"official": "22-MATJ1PO3",
+	"notes": [
+		"Partie 1, Q1.b : le PDF officiel dit [0 ; 1/2] ; la source tex disait [0 ; 1].",
+		"Figure : courbe et droite en couleur, en noir et gris dans le PDF ; graduations écrites de 0,2 en 0,2 (de 0,1 en 0,1 dans le PDF), pour rester lisibles sur un téléphone."
+	]
+}

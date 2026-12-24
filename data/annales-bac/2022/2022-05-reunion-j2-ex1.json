@@ -1,0 +1,27 @@
+{
+	"title": "Femmes et hommes cadres dans une entreprise",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"1SPE-424",
+		"TSPE-618",
+		"TSPE-619",
+		"TSPE-526",
+		"TSPE-509",
+		"TCOMP-302",
+		"TCOMP-367",
+		"TCOMP-297",
+		"TCOMP-300",
+		"TCOMP-239"
+	],
+	"tags": [],
+	"official": "22-MATJ2LR1",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"Points TCOMP : probabilités conditionnelles, loi binomiale et seuil avec ln sont au programme de Terminale complémentaires ; l'indépendance de deux évènements est un acquis de première."
+	]
+}

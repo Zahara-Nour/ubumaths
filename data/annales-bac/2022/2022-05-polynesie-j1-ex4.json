@@ -1,0 +1,23 @@
+{
+	"title": "Un triangle rectangle et le volume de la pyramide ABCE",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-352",
+		"TSPE-354",
+		"TSPE-552",
+		"TSPE-565",
+		"TSPE-367",
+		"TSPE-365",
+		"TSPE-369",
+		"TSPE-562",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : comparé à la version typ et à l'image.",
+		"« rapporté un repère » corrigé en « rapporté à un repère »."
+	]
+}

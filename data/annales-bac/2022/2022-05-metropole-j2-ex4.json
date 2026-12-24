@@ -1,0 +1,32 @@
+{
+	"title": "Deux modèles pour la trajectoire d'une balle de golf",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"derivation",
+		"exponentielle",
+		"limites-fonctions",
+		"continuite-tvi",
+		"second-degre"
+	],
+	"points": [
+		"TSPE-581",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"1SPE-287",
+		"1SPE-269"
+	],
+	"tags": ["tableur"],
+	"official": "22-MATJ2ME1",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"Partie B : « 0 ≤ x ≤ 13,7 » comme dans le PDF agrandi (« 0 < x < 13,7 » dans la source).",
+		"Les deux schémas des angles sont l'un sous l'autre, comme dans le PDF agrandi.",
+		"Le tableau des tangentes est placé après la question 2 de la partie B, comme dans les deux versions ; « tableau ci-dessous » comme dans la source (« page agrandie 17 » dans le PDF agrandi).",
+		"Cellule H5 : 16,23 dans le tableau officiel, gardé ; le calcul donne arctan(0,291) ≈ 16,22° (16,22499…). Sans effet : la question utilise la colonne G (0,29).",
+		"Feuille de calcul coupée en deux tableaux (colonnes A à G, puis A et H à M), « θ en degrés » abrégé en « θ (°) » : trop large pour la fiche imprimée. Valeurs inchangées.",
+		"Partie C : tableau des observations mis en deux colonnes (une grandeur par ligne), pour la même raison."
+	]
+}

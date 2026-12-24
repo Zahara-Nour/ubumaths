@@ -15,7 +15,8 @@
 	"tags": ["python", "tableur"],
 	"official": "22-MATJ2JA1",
 	"notes": [
-		"Question 1 : les cellules B3 et B4, grisées dans le sujet, portent le mot « masqué » ; la feuille de calcul est placée avant les sous-questions.",
+		"Le sujet emploie « descendances » (définition de p_n) et « générations » (question 1.b) pour la même chose, ce que confirme la relation de récurrence ; remarque ajoutée à la correction de 1.a.",
+		"Question 1 : les cellules B3 et B4, grisées dans le sujet, portent le mot « masqué » (sans italique : les astérisques s'imprimaient dans la fiche) ; la feuille de calcul est placée avant les sous-questions.",
 		"Question 4 : numéros de ligne du programme mis en commentaires.",
 		"Points TCOMP non ajoutés : la démonstration par récurrence n'est pas au programme de Terminale complémentaires."
 	]

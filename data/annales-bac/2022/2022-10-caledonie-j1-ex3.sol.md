@@ -13,7 +13,7 @@
    $$2x-3z+3=0.$$
 3. On cherche les trois coordonnées de $I$ l'une après l'autre.
 
-   **Ordonnée.** La base $EIF$ du prisme est dans le plan de la façade $(ABF)$. Ce plan passe par $A$ et il est dirigé par $\vec{i}$ et $\vec{k}$ : tous ses points ont une ordonnée nulle. Donc $y_I=0$.
+   **Ordonnée.** Sur la figure, le triangle $EIF$ prolonge la façade $ABFE$ vers le haut : il est dans le plan $(ABF)$. Ce plan passe par $A$ et il est dirigé par $\vec{i}$ et $\vec{k}$ : tous ses points ont une ordonnée nulle. Donc $y_I=0$.
 
    **Abscisse.** On a $E(0\,;\,0\,;\,1)$ et $F(3\,;\,0\,;\,1)$. Le triangle $EIF$ est isocèle en $I$, donc $IE^2=IF^2$ :
 

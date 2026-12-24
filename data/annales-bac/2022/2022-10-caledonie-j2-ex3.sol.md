@@ -56,4 +56,4 @@
 
    Le point de coordonnées $(2\,;\,3\,;\,6)$ est donc sur $\Delta$. Il est aussi sur $(PQ)$, avec $t=0{,}5$. Les droites $(PQ)$ et $\Delta$ sont **sécantes** en ce point.
 
-   **L'oiseau et l'antenne.** Sur le segment $[PQ]$, la cote $z$ est comprise entre $5$ et $5{,}5$. Le point d'intersection des deux droites a pour cote $6$ : il n'est pas sur le segment. **L'oiseau ne va donc pas percuter l'antenne** : il passe au-dessus.
+   **L'oiseau et l'antenne.** Sur le segment $[PQ]$, la cote $z$ est comprise entre $5$ et $5{,}5$. Le point d'intersection des deux droites a pour cote $6$ : il n'est pas sur le segment. **L'oiseau ne va donc pas percuter l'antenne.** Il passe au-dessus.

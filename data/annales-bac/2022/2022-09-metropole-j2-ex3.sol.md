@@ -47,7 +47,7 @@
 
      $$f(0{,}5)\leqslant f(u_n)\leqslant f(u_{n+1})\leqslant f(1)$$
 
-     Or $f(u_n)=u_{n+1},$ $f(u_{n+1})=u_{n+2}$ et $f(1)=1.$ De plus, $f(0{,}5)=u_1,$ et $u_1\geqslant0{,}5.$ On obtient $0{,}5\leqslant u_{n+1}\leqslant u_{n+2}\leqslant1$ : $\mathcal{P}(n+1)$ est vraie.
+     Or $f(u_n)=u_{n+1},$ $f(u_{n+1})=u_{n+2}$ et $f(1)=1.$ De plus, $f(0{,}5)=u_1,$ et $u_1\geqslant0{,}5.$ On obtient $0{,}5\leqslant u_{n+1}\leqslant u_{n+2}\leqslant1.$ Donc $\mathcal{P}(n+1)$ est vraie.
    - **Conclusion.** Pour tout entier naturel $n,$ $0{,}5\leqslant u_n\leqslant u_{n+1}\leqslant1.$
 2.
    1. D'après la question précédente, la suite $(u_n)$ est croissante et majorée par $1.$ Or toute suite croissante majorée converge : la suite $(u_n)$ est convergente.
