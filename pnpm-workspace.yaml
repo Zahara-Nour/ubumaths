@@ -5,6 +5,9 @@
 # Correctifs de sécurité : planchers de version, et deux épinglages exacts.
 overrides:
   esbuild: '>=0.28.1'
+  # parse5 et jsdom : ne pas relever sans essai sur Vercel. jsdom 31 y plante au premier
+  # nettoyage de HTML (ERR_REQUIRE_ESM, essai du 2026-12-24), sans que les tests ni le build
+  # le voient. GHSA-wp8c-jm64-5g84 triée : docs/pratiques/failles-de-dependances.md.
   parse5: 7.2.1
   jsdom: 26.1.0
   dompurify@3: ^3.4.12
