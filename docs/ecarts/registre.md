@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V366 · L248 · M81 · C71 · D62 · T60 · E124
+Derniers numéros : V368 · L248 · M81 · C71 · D62 · T60 · E124
 
 ## Écarts
 
@@ -819,3 +819,5 @@ Derniers numéros : V366 · L248 · M81 · C71 · D62 · T60 · E124
 - ~~V364 · bug visible · typst · PDF : `\times\cdots` collés s’impriment « timesdots.c » (`convertLatexToTypstMath` remplace `\cdots` par `dots.c` sans espace, d’où la fausse commande `\timesdots`) ; contourné dans une annale par une espace · preuve : à la main · à faire~~ · clos le 2026-12-24 (#4525 : points espacés, vu au PDF)
 - ~~V365 · bug visible · typst · PDF : un `array` de deux lignes qui contiennent chacune des crochets, comme `\left[\ln(x)\right]^n`, s’imprime sur une seule ligne qui déborde (le `;` entre les lignes est pris pour celui d’un intervalle et devient `semi`) ; contourné dans une annale par des parenthèses · preuve : à la main · à faire~~ · clos le 2026-12-24 (#4525 : lignes séparées par un marqueur, vu au PDF)
 - V366 · bug visible · figure à compléter · Épure : la correction écrite nomme un point pris au hasard sur le cercle (P, A, B) et des croisements (E, M, N, C) que la figure du corrigé ne montre pas : l'élève ne sait pas quel point est P · preuve : à la main · à faire
+- V367 · bug visible · typst · PDF : du code en ligne dans une cellule de tableau s'imprime avec ses accents graves (`processTableCellContent` ne lit pas le code), alors que l'écran l'affiche bien ; contourné dans une annale par du texte simple · preuve : à la main · à faire
+- V368 · bug visible · ubumark · Du code en ligne dans du gras (« **réponse `x`** ») sort avec ses astérisques, sans alerte de `pnpm check:ubumark` ; vu par un rédacteur d'annales, contourné en sortant le code du gras · preuve : à la main · à faire
