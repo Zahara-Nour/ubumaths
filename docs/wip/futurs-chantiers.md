@@ -9,12 +9,6 @@
 
 ## ⚠️ Important
 
-- **Sauvegarde automatique de la base** (David, 2026-12-08 : « on reprendra plus tard » ; à faire
-  avant d'inscrire les classes entières). L'offre gratuite de Supabase ne garde **aucune** sauvegarde
-  et rien ne sauvegarde la base de notre côté. À faire : sauvegarde chiffrée chaque nuit sur le Mac
-  mini (base + fichiers déposés), répétition de restauration, fiche « piratage ». Réponses de David,
-  mesures de prod, phase 0 proposée et questions restées ouvertes :
-  [procedure-restauration.md](../pratiques/procedure-restauration.md) § Reprise du 2026-12-08.
 - **Citer les documents de chapitre dans le cahier de texte** (David, 2026-12-14 : « important à
   faire »). Exemple : « Pour jeudi : relire le PDF du cours » avec un lien direct vers le PDF dans
   « Mon travail » ; l'élève coche lui-même. Aujourd'hui les documents de chapitre (PDF, Drive) ne se
