@@ -37,6 +37,7 @@
 	import type { Variable } from '#lib/ubumark/index.ts';
 	import { Save, Loader2 } from '@lucide/svelte';
 	import { provideCapitalPairs } from '#lib/components/markdown/content-capital-pairs.ts';
+	import { OFF_PROGRAMME_REQUIRES_GRADE_MESSAGE } from '#lib/exercises/off-programme.ts';
 	import { exerciseCapitalPairs } from '#lib/questions/capital-pairs.ts';
 
 	type ExerciseInsert = Database['public']['Tables']['exercises']['Insert'];
@@ -57,6 +58,8 @@
 		sourceTypes?: { id: string; name: string }[];
 		/** Notions de l'exercice : nomment celles qui n'ont aucun point (niveau calculé) */
 		notions?: { node_id: string; label: string }[];
+		/** Note du prof sur un exercice hors programme, lue à part de l'exercice */
+		offProgrammeNote?: string | null;
 	}
 
 	let {
@@ -69,7 +72,8 @@
 		onvariationchange,
 		examPapers = undefined,
 		sourceTypes = [],
-		notions = []
+		notions = [],
+		offProgrammeNote = null
 	}: Props = $props();
 
 	// Snapshot of the initial exercise prop for $state initializers below.
@@ -101,6 +105,9 @@
 	// Les niveaux cochés (`grades`) ne sont plus envoyés : la base les garde tels quels.
 	let extraGrades = $state<GradeCode[]>(initialExercise?.extra_grades ?? []);
 	let level = $derived(exercise?.level ?? null);
+	let offProgramme = $state(initialExercise?.off_programme ?? false);
+	// svelte-ignore state_referenced_locally
+	let offNote = $state(offProgrammeNote ?? '');
 	let resources = $state<ExerciseResource[]>(
 		(initialExercise?.resources as unknown as ExerciseResource[]) || []
 	);
@@ -419,6 +426,12 @@
 			toaster.error(errors.examExerciseNumber);
 		}
 
+		if (offProgramme && extraGrades.length === 0) {
+			errors.extraGrades = OFF_PROGRAMME_REQUIRES_GRADE_MESSAGE;
+			metadataOpen = true;
+			toaster.error(errors.extraGrades);
+		}
+
 		// Validate slug format if provided
 		if (slug.trim()) {
 			const slugRegex = /^[a-z0-9][a-z0-9-]*[a-z0-9]$/;
@@ -460,6 +473,7 @@
 			variations?: ExerciseVariation[] | null;
 			shared?: SharedExerciseDefaults | null;
 			tags?: string[] | null;
+			off_programme_note?: string | null;
 		} = {
 			title: title.trim() || null,
 			// null efface la traduction : le titre français reprend sa place
@@ -478,6 +492,8 @@
 			tags,
 			topic: topic.trim() || null,
 			extra_grades: extraGrades,
+			off_programme: offProgramme,
+			off_programme_note: offProgramme ? offNote.trim() || null : null,
 			resources: (resources.length > 0 ? resources : null) as ExerciseInsert['resources'],
 			generic_functions: genericFunctions.length > 0 ? genericFunctions : null,
 			is_public: isPublic,
@@ -579,6 +595,7 @@
 	<!-- Pas de niveau calculé (ADR 0058) : visible même métadonnées repliées -->
 	<ExerciseLevelWarning
 		{level}
+		{offProgramme}
 		notionLabel={(id) => notions.find((n) => n.node_id === id)?.label}
 	/>
 
@@ -721,7 +738,15 @@
 							/>
 						</div>
 
-						<ExerciseLevelField {level} saved={!!exercise?.id} bind:extraGrades />
+						<ExerciseLevelField
+							{level}
+							saved={!!exercise?.id}
+							bind:extraGrades
+							bind:offProgramme
+							bind:note={offNote}
+							error={errors.extraGrades}
+							onchange={markDirty}
+						/>
 					</div>
 
 					<!-- Visibilité : publique, puis « Afficher sur Google » -->

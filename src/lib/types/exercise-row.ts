@@ -46,6 +46,8 @@ export interface ExerciseRow {
 	grades: string[] | null;
 	/** Absent des lectures qui ne le demandent pas : lu vide (ADR 0058). */
 	extra_grades?: string[] | null;
+	/** Absent des lectures qui ne le demandent pas : lu `false`. */
+	off_programme?: boolean;
 	generic_functions: string[] | null;
 	variables: Json;
 	variations: Json | null;
@@ -97,6 +99,7 @@ export function toExercise(row: ExerciseRow, tags: string[] = []): Exercise {
 		// into `GradeCode[]`.
 		grades: (row.grades ?? []).filter(isGradeCode) as GradeCode[],
 		extra_grades: (row.extra_grades ?? []).filter(isGradeCode),
+		off_programme: row.off_programme ?? false,
 		generic_functions: row.generic_functions ?? undefined,
 		variables: asArray<Variable>(row.variables),
 		variations: asArray<ExerciseVariation>(row.variations),

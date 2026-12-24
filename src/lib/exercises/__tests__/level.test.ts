@@ -16,9 +16,16 @@ describe('levelFromRow', () => {
 				basis: 'points',
 				computed_grades: ['1_SPE', '1re'],
 				extra_grades: ['T_EXP'],
-				unlinked_node_ids: []
+				unlinked_node_ids: [],
+				off_programme: false
 			})
-		).toEqual({ basis: 'points', computed: ['1_SPE'], extra: ['T_EXP'], unlinkedNodeIds: [] });
+		).toEqual({
+			basis: 'points',
+			computed: ['1_SPE'],
+			extra: ['T_EXP'],
+			unlinkedNodeIds: [],
+			offProgramme: false
+		});
 	});
 
 	it('une base inconnue ou absente devient null', () => {
@@ -27,9 +34,16 @@ describe('levelFromRow', () => {
 				basis: null,
 				computed_grades: null,
 				extra_grades: null,
-				unlinked_node_ids: null
+				unlinked_node_ids: null,
+				off_programme: null
 			})
-		).toEqual({ basis: null, computed: [], extra: [], unlinkedNodeIds: [] });
+		).toEqual({
+			basis: null,
+			computed: [],
+			extra: [],
+			unlinkedNodeIds: [],
+			offProgramme: false
+		});
 	});
 });
 
@@ -52,6 +66,18 @@ describe('displayedGrades', () => {
 	it('« possible aussi en… » s’ajoute aux niveaux cochés quand il n’y a pas de niveau calculé', () => {
 		expect(displayedGrades(level({ extra: ['T_EXP'] }), ['2'])).toEqual(['2', 'T_EXP']);
 		expect(displayedGrades(level({ extra: ['T_EXP'] }), [])).toEqual(['T_EXP']);
+	});
+});
+
+describe('hors programme', () => {
+	it('les niveaux choisis à la main seulement, jamais ceux cochés autrefois', () => {
+		expect(displayedGrades(level({ offProgramme: true, extra: ['T_SPE'] }), ['2'])).toEqual([
+			'T_SPE'
+		]);
+	});
+
+	it('rien à signaler, même sans niveau calculé', () => {
+		expect(levelProblem(level({ offProgramme: true, basis: null }))).toBeNull();
 	});
 });
 

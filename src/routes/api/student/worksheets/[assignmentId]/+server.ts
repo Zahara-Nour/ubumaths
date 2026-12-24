@@ -88,6 +88,8 @@ import {
 	toAnswerFrameLines
 } from '#lib/worksheets/document/answer-frame-lines.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { fetchTagNamesForResources } from '#lib/server/resource-tags.ts';
+import { isGreatClassic } from '#lib/exercises/great-classic.ts';
 
 const logger = createServerLogger('api/student/worksheets/[assignmentId]/+server');
 
@@ -267,6 +269,15 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 			exerciseIds
 		);
 
+		// Mention « Grand classique », d'après le tag ; illisible : la fiche s'ouvre sans elle
+		const tagsByExercise = await fetchTagNamesForResources(
+			locals.supabase,
+			'exercise',
+			worksheetExercises.flatMap(
+				(we) => getFirstOrSelf(we.exercise as unknown as ExerciseData | null)?.id ?? []
+			)
+		).catch((): Map<string, string[]> => new Map());
+
 		// Language of the whole sheet: exercise content and PDF chrome alike.
 		const locale = worksheetLocale(asWorksheetConfig(worksheet.config));
 
@@ -368,6 +379,8 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 			// Sens de `AB` (longueur ou produit) résolu ici depuis le thème (Q-J) :
 			// la vue reçoit le sens, pas le thème.
 			exerciseView.capital_pairs = exerciseCapitalPairs(exerciseData.topic);
+
+			if (isGreatClassic(tagsByExercise.get(exerciseData.id))) exerciseView.great_classic = true;
 
 			// Add hints if present (from the version given)
 			if (hints && hints.length > 0) {

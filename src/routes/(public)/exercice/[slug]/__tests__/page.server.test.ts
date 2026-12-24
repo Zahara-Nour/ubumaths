@@ -43,6 +43,7 @@ function exerciseRow(
 		format: 'classic',
 		grades: null,
 		extra_grades: [],
+		off_programme: false,
 		topic: null,
 		created_at: '2026-10-01T08:00:00+00:00',
 		updated_at: '2026-10-02T08:00:00+00:00',

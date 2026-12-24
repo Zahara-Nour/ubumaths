@@ -260,6 +260,8 @@ export const INVENTE: readonly string[] = [
 
 /** Tables ni copiées ni inventées : elles restent vides en local. */
 export const JAMAIS: readonly string[] = [
+	// Texte libre du prof, pour lui seul : l'exercice se copie avec sa case, sans la note
+	'exercise_off_programme_notes',
 	// Traces et compteurs techniques
 	'audit_logs',
 	'error_logs',

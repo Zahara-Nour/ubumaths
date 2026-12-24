@@ -19,6 +19,7 @@ import {
 import { loadActiveNodes } from '#lib/server/classification-nodes.ts';
 import { listExerciseNotions } from '#lib/server/exercise-notions.ts';
 import { listExerciseThemeIds, loadThemeCatalog } from '#lib/server/exercise-themes.ts';
+import { fetchOffProgrammeNote } from '#lib/server/exercise-off-programme.ts';
 import { listExamPapers, listSourceTypes } from '#lib/server/exam-papers.ts';
 import { GEOMETRY_BRANCH_NAME, nodesUnderBranch, proposeThemes } from '#lib/exercises/themes.ts';
 import type { ExerciseNotionView } from '#lib/types/exercise-notion-view.ts';
@@ -140,6 +141,12 @@ export const load: PageServerLoad = async ({ locals, params, fetch, url }) => {
 	}
 	const taggedPointIds = (tagRows ?? []).map((r) => r.point_id);
 
+	// Illisible → erreur : enregistrer la page avec une note vide l'effacerait
+	const offProgrammeNote = await fetchOffProgrammeNote(locals.supabase, id).catch((e: unknown) => {
+		logger.error('Lecture impossible :', e);
+		throw error(500, 'Impossible de charger les données');
+	});
+
 	// Rangement de l'exercice (D41) : ses notions, principale d'abord, et l'arbre
 	// pour en ajouter. La base n'accepte que les points posés sur l'un de ses
 	// nœuds ou sur leur notion (règle 1) ; non rangé, il n'en reçoit aucun.
@@ -210,6 +217,7 @@ export const load: PageServerLoad = async ({ locals, params, fetch, url }) => {
 		curriculumByGrade,
 		exerciseUnranked,
 		taggedPointIds,
+		offProgrammeNote,
 		notions,
 		nodes: activeNodes,
 		themeGroups: themeCatalog.groups,

@@ -151,6 +151,8 @@ async function loadWith(
 		}
 		if (table === 'exam_papers') return { data: EXAM_PAPERS };
 		if (table === 'source_types') return { data: SOURCE_TYPES };
+		// Note d'un exercice hors programme : aucune
+		if (table === 'exercise_off_programme_notes') return { data: null };
 		throw new Error(`Table inattendue : ${table}`);
 	});
 	const event = {

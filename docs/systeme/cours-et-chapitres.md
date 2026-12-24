@@ -478,7 +478,8 @@ _Vérifié le 2026-12-13._
   rangement ou sur leur notion (règle 1, en base aussi) ; un exercice non rangé n'en reçoit aucun :
   le prof le range d'abord, dans le bloc « Notions » de la même page ([exercices.md](exercices.md)).
 - Écritures de points (POST `exercise-tags`) : un point archivé est refusé (**400** « Point
-  archivé ») ; dans une séance, une pastille d'un point archivé ne compte pas. Les DELETE de
+  archivé »), tout point l'est sur un exercice hors programme (**400**,
+  [exercices.md](exercices.md)) ; dans une séance, une pastille d'un point archivé ne compte pas. Les DELETE de
   `exercise-tags` et `template-tags` relisent la ligne supprimée (zéro ligne → **404**, que
   l'écran traite comme « déjà retiré »).
 - `dashboard/teacher/avancement/` : nombre de séances de l'année par point, en lecture seule, sur

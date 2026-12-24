@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { lore } from '#lib/config/lore.ts';
 	import InlineMarkdown from '#lib/components/markdown/InlineMarkdown.svelte';
+	import GreatClassicBadge from '#lib/components/exercises/GreatClassicBadge.svelte';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import { CheckCircle, AlertCircle, BookOpen, Star } from '@lucide/svelte';
 	import type { StudentExerciseView } from '#lib/types/worksheets.ts';
@@ -61,6 +62,9 @@
 					/>
 				{/if}
 			</div>
+			{#if exercise.great_classic}
+				<div class="mt-1"><GreatClassicBadge /></div>
+			{/if}
 			{#if exercise.custom_instructions}
 				<p class="mt-0.5 line-clamp-1 text-sm text-muted-foreground">
 					{exercise.custom_instructions}

@@ -4402,6 +4402,40 @@ export type Database = {
 					}
 				];
 			};
+			exercise_off_programme_notes: {
+				Row: {
+					exercise_id: string;
+					note: string;
+					updated_at: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					exercise_id: string;
+					note: string;
+					updated_at?: string;
+				};
+				Update: {
+					exercise_id?: string;
+					note?: string;
+					updated_at?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'exercise_off_programme_notes_exercise_id_fkey';
+						columns: ['exercise_id'];
+						isOneToOne: true;
+						referencedRelation: 'exercise_levels';
+						referencedColumns: ['exercise_id'];
+					},
+					{
+						foreignKeyName: 'exercise_off_programme_notes_exercise_id_fkey';
+						columns: ['exercise_id'];
+						isOneToOne: true;
+						referencedRelation: 'exercises';
+						referencedColumns: ['id'];
+					}
+				];
+			};
 			exercise_share_tokens: {
 				Row: {
 					access_count: number;
@@ -4756,6 +4790,7 @@ export type Database = {
 					grades: string[] | null;
 					id: string;
 					is_public: boolean;
+					off_programme: boolean;
 					resources: Json | null;
 					search_indexed: boolean;
 					search_text: string | null;
@@ -4781,6 +4816,7 @@ export type Database = {
 					grades?: string[] | null;
 					id?: string;
 					is_public?: boolean;
+					off_programme?: boolean;
 					resources?: Json | null;
 					search_indexed?: boolean;
 					search_text?: never;
@@ -4805,6 +4841,7 @@ export type Database = {
 					grades?: string[] | null;
 					id?: string;
 					is_public?: boolean;
+					off_programme?: boolean;
 					resources?: Json | null;
 					search_indexed?: boolean;
 					search_text?: never;
@@ -16671,6 +16708,7 @@ export type Database = {
 					computed_grades: string[] | null;
 					exercise_id: string | null;
 					extra_grades: string[] | null;
+					off_programme: boolean | null;
 					unlinked_node_ids: string[] | null;
 				};
 				ComputedFields: never;

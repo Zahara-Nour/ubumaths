@@ -383,6 +383,9 @@ export interface Exercise {
 	 */
 	extra_grades?: GradeCode[];
 
+	/** Hors programme (ADR 0058) : ni niveau calculé, ni point du programme. */
+	off_programme?: boolean;
+
 	/**
 	 * Niveau calculé (vue `exercise_levels`), joint par les lectures serveur ;
 	 * absent ou `null` : non lu. Les badges passent par `displayedGrades`.
@@ -1225,6 +1228,8 @@ export interface ExerciseExportV2 {
 	grades?: GradeCode[];
 	/** « Possible aussi en… » (ADR 0058) ; absent des exports antérieurs. */
 	extra_grades?: GradeCode[];
+	/** Hors programme ; absent des exports antérieurs. La note du prof n'est jamais exportée. */
+	off_programme?: boolean;
 	topic?: string;
 
 	// Variations system
