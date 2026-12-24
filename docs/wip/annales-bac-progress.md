@@ -8,11 +8,11 @@ _Mis à jour le 2026-12-24, 9b appliquée et contrôlée en prod ; reste la clô
   947 exercices, 3 732 rangements, 2 452 liens de thème, inchangés ; un seul exercice sans niveau ni thème (« debug »).
 - **Prochaine action** : clôture : recompter le découpage validé contre les PR mergées, verser le durable dans `docs/systeme/`,
   archiver ce journal (renvois à suivre : ADR 0058, `docs/wip/futurs-chantiers.md`).
-- **En attente de David** : accord pour retirer `ubumaths-wt-annales-bac-2021` (page `/apercu-annales/`, non suivie).
+- **En attente de David** : rien. Worktree et branche `annales-bac-2021` supprimés avec son accord.
 - **Pièges** : contenu dans `exercise_versions.variations`. Ne jamais nommer la plateforme d'origine. `data/` est ignoré :
   `git add -f`. Sujet de commit sans majuscule au début. Serveur : `env -u PUBLIC_SUPABASE_URL pnpm dev`. Anciens scripts
   `scripts/create-*` : déjà joués, ils écrivent les colonnes retirées, ne plus les relancer tels quels.
-- **Worktree** : aucun (celui de la 9b est retiré au merge).
+- **Worktree** : aucun.
 
 ## But
 
