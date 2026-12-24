@@ -39,7 +39,7 @@ import {
 } from '#lib/server/validation/worksheets.ts';
 import { createExercise } from '#lib/server/exercises.ts';
 import { latestVersionId } from '#lib/server/exercise-versions.ts';
-import { fetchResourceTagNames, syncResourceTags } from '#lib/server/resource-tags.ts';
+import { fetchResourceTagNames } from '#lib/server/resource-tags.ts';
 import {
 	applyClassification,
 	prepareClassification
@@ -395,6 +395,26 @@ function verifier(
 		throw new Error(`${quoi} : ${r.error?.message ?? `${r.data?.length ?? 0}/${attendu} lignes`}`);
 }
 
+/**
+ * Ajoute le tag à un exercice déjà en base, sans toucher aux autres. Pas `syncResourceTags` : il
+ * efface tous les liens avant de réécrire, et ne réécrit rien si la résolution des noms échoue.
+ */
+async function ajouterTag(supabase: SB, id: string): Promise<void> {
+	const avant = await fetchResourceTagNames(supabase, 'exercise', id);
+	if (avant.includes(TAG)) return;
+	const { data: tags, error } = await supabase.rpc('resolve_tag_ids', { p_names: [TAG] });
+	if (error || tags.length !== 1)
+		throw new Error(`Tag « ${TAG} » introuvable : ${error?.message ?? tags?.length}`);
+	verifier(
+		`tag de ${id}`,
+		1,
+		await supabase
+			.from('resource_tags')
+			.insert({ resource_kind: 'exercise', resource_id: id, tag_id: tags[0].id })
+			.select('tag_id')
+	);
+}
+
 async function creerExercices(
 	supabase: SB,
 	auteur: Auteur,
@@ -569,30 +589,72 @@ async function relire(supabase: SB, exos: Exo[], traces: Traces, attendu: Map<st
 	console.log(`  ✓ relu : ${exos.length} exercices, niveaux et tags conformes`);
 }
 
-async function defaire(supabase: SB, traces: Traces): Promise<string[]> {
+/** Défait tout ce que le script a écrit ; rend ce qui n'a pas pu l'être */
+async function defaire(
+	supabase: SB,
+	traces: Traces,
+	auteur: Auteur,
+	exos: Exo[]
+): Promise<string[]> {
 	const restes: string[] = [];
-	const retirer = async (
+	// Une étape qui lève (réseau coupé) ne doit ni arrêter les suivantes ni cacher l'erreur d'origine
+	const etape = async (nom: string, ids: string[], faire: () => Promise<string[]>) => {
+		if (!ids.length) return;
+		try {
+			restes.push(...(await faire()));
+		} catch (err) {
+			restes.push(`${nom} ${ids.join(' ')} (${err instanceof Error ? err.message : String(err)})`);
+		}
+	};
+	const retirer = (
 		table: 'worksheets' | 'worksheet_sections' | 'exercises',
 		nom: string,
 		ids: string[]
-	) => {
-		if (!ids.length) return;
-		const { data } = await supabase.from(table).delete().in('id', ids).select('id');
-		const faits = new Set((data ?? []).map((l) => l.id));
-		restes.push(...ids.filter((id) => !faits.has(id)).map((id) => `${nom} ${id}`));
-	};
+	) =>
+		etape(nom, ids, async () => {
+			const { data, error } = await supabase.from(table).delete().in('id', ids).select('id');
+			if (error) throw new Error(error.message);
+			const faits = new Set(data.map((l) => l.id));
+			return ids.filter((id) => !faits.has(id)).map((id) => `${nom} ${id}`);
+		});
 	// Lignes d'abord : retirer une section laisse ses exercices dans la fiche, sans section
-	if (traces.sections.length) {
+	await etape('lignes des sections', traces.sections, async () => {
 		const { error } = await supabase
 			.from('worksheet_exercises')
 			.delete()
 			.in('section_id', traces.sections)
 			.select('id');
-		if (error) restes.push(`lignes de fiche (${error.message})`);
-	}
+		if (error) throw new Error(error.message);
+		return [];
+	});
 	await retirer('worksheet_sections', 'section', traces.sections);
 	await retirer('worksheets', 'fiche', traces.fiches);
+	// Les tags n'ont pas de clé étrangère vers l'exercice : sa suppression les laisserait
+	await etape('tags des exercices', traces.exercices, async () => {
+		const { error } = await supabase
+			.from('resource_tags')
+			.delete()
+			.eq('resource_kind', 'exercise')
+			.in('resource_id', traces.exercices)
+			.select('resource_id');
+		if (error) throw new Error(error.message);
+		return [];
+	});
 	await retirer('exercises', 'exercice', traces.exercices);
+	// `createExercise` qui échoue après son insertion peut laisser l'exercice sans rendre son id
+	const titres = exos.map((e) => e.title);
+	await etape('exercices à rechercher', titres, async () => {
+		const { data, error } = await supabase
+			.from('exercises')
+			.select('id')
+			.eq('topic', TOPIC)
+			.eq('created_by', auteur.id)
+			.in('title', titres);
+		if (error) throw new Error(error.message);
+		return data
+			.filter((e) => !traces.exercices.includes(e.id))
+			.map((e) => `exercice resté en base ${e.id}`);
+	});
 	return restes;
 }
 
@@ -713,23 +775,20 @@ async function main() {
 			])
 		);
 		if (ESSAI_LOCAL) throw new Error(ESSAI_REUSSI);
+		// En dernier : seul contenu déjà en base que le script touche. Un échec défait tout le reste
+		if (echiquier) {
+			await ajouterTag(supabase, echiquier);
+			console.log(`  ✓ « ${ECHIQUIER.titre} » : tag « ${TAG} »`);
+		}
 		console.log(
 			`\n✅ Fiche « ${TITRE_PLUS_LOIN} » : ${fiche} ; « ${TITRE_APPLICATIONS} » complétée.`
 		);
 	} catch (err) {
-		const restes = await defaire(supabase, traces);
+		const restes = await defaire(supabase, traces, auteur, tous);
 		const bilan = restes.length
 			? `⚠️ NON défait, à supprimer à la main : ${restes.join(', ')}`
 			: 'tout a été défait';
 		throw new Error(`${err instanceof Error ? err.message : String(err)} — ${bilan}`);
-	}
-
-	// En dernier, hors du retour arrière : seul contenu déjà en base que le script touche
-	if (echiquier) {
-		const noms = await fetchResourceTagNames(supabase, 'exercise', echiquier);
-		if (!noms.includes(TAG))
-			await syncResourceTags(supabase, 'exercise', echiquier, [...noms, TAG]);
-		console.log(`✅ « ${ECHIQUIER.titre} » : tag « ${TAG} »`);
 	}
 }
 
