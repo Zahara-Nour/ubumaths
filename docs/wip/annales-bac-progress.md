@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, PR 9a mergée (#4549), migration en prod ; reste `deploy:prod`, puis la 9b._
+_Mis à jour le 2026-12-24, PR 9a mergée (#4549), en ligne depuis la 0.176.1 (vérifié) ; reste la 9b._
 
 - **État** : annales 2021 à 2026 en prod (449 exercices). **PR 9a** mergée : code et fonctions SQL ne lisent plus `topic`, `grades`,
-  `is_primary` ; `20261224121005` appliquée en prod. Le code en prod est encore l'ancien.
-- **Prochaine action** : après le `deploy:prod` de David, **PR 9b**, destructive (liste en fin de journal, « À retirer en 9b ») :
+  `is_primary` ; `20261224121005` appliquée en prod. Code en ligne et vérifié (0.176.1).
+- **Prochaine action** : **PR 9b**, destructive (liste en fin de journal, « À retirer en 9b ») :
   s'arrêter, expliquer ce qui sera perdu, coller le grep, attendre son accord. Puis clôture : versement, archivage.
-- **En attente de David** : `pnpm deploy:prod` (rien ne le bloque plus) ; puis son accord pour la 9b.
+- **En attente de David** : son accord pour la 9b, une fois l'explication donnée.
 - **Pièges** : contenu dans
   `exercise_versions.variations`. Ne jamais nommer la plateforme d'origine. `data/` est ignoré : `git add -f`. Sujet de commit sans
   majuscule au début. Serveur : `env -u PUBLIC_SUPABASE_URL pnpm dev`.

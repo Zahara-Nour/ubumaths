@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V374 · L255 · M82 · C71 · D62 · T60 · E124
+Derniers numéros : V375 · L255 · M82 · C71 · D62 · T60 · E124
 
 ## Écarts
 
@@ -835,3 +835,4 @@ Derniers numéros : V374 · L255 · M82 · C71 · D62 · T60 · E124
 - L253 · bug latent · questions · src/routes/api/questions/generate/[id]/+server.ts:43-45 : toute erreur de lecture du modèle, panne de la base comprise, rend 404 « Template not found » sans rien journaliser ; un admin croit le modèle supprimé. Correction : 404 pour PGRST116 seulement, sinon journal et 500. Relevé par l'audit du lot questions-3, 2026-12-24 · preuve : à la main · à faire
 - L254 · bug latent · questions · src/lib/questions/generator/instance-generator.ts:2415-2419 : le catch global de generateInstance met error.message dans errors, même pour un vrai bug (TypeError) ; l'aperçu prof/admin le montre en 400, sans trace au journal. Ce canal porte aussi les raisons utiles à l'auteur : distinguer les deux, ne pas le fermer. Relevé par l'audit du lot questions-3, 2026-12-24 · preuve : à la main · à faire
 - L255 · bug latent · presques-évaluations · les policies de stockage du bucket parody-evaluations existent en prod mais, côté dépôt, seulement dans supabase/migrations_archive/20260524022316_create_parody_evaluations.sql : une base bâtie sur les migrations actives ne les a pas, le dépôt et le retrait d'un PDF n'y sont pas testables (security-auditor du lot tags-doublon, 2026-12-24) · preuve : à la main · à faire
+- V375 · bug visible · bilans quotidiens · Le « Bilan quotidien » des élèves ne part jamais : `run_daily_summaries` (tâche pg_cron) filtre sur `class_members.is_test`, colonne inexistante (elle est sur `profiles`). Échec à 18 h chaque lendemain de cours, constaté en prod du 4 au 24 décembre 2026 ; le `RAISE` final annule aussi l'inscription de l'échec dans `background_job_runs`, donc la page admin ne le montre pas · preuve : à la main · à faire
