@@ -74,7 +74,7 @@ import { findVariationsToFill } from '#lib/ubumark/parser/variation-table-parser
 import type { HiddenCellKind } from '#lib/ubumark/types/variation-table.ts';
 import { isSignTableCell, signCellToken } from './sign-table-case';
 import { blankErrorGuess, errorGuessSentence } from './error-kinds';
-import { expectedErrorOf } from './expected-errors';
+import { expectedErrorsOf } from './expected-errors';
 import { judgeRequiredForm } from './required-form-validator';
 import { readingOf } from './formula-reading';
 import { impossibleAnswerLatex, isImpossibleAnswer } from './impossible-answer';
@@ -929,10 +929,13 @@ function blankViews(
  * d'erreur deviné (chantier `type-erreur`, PR 3)
  */
 function blankRemarks(instance: QuestionInstance, detail: BlankVerdict): string[] {
-	const expected = expectedErrorOf(instance, detail);
-	// Case choix : seulement le message du choix coché, quand il vient d'une erreur
-	// prévue (idée 4) ; jamais de type deviné sur des numéros de choix
-	if (isChoiceBlank(instance.blanks?.[detail.index])) return expected ? [expected.message] : [];
+	const errors = expectedErrorsOf(instance, detail);
+	// Case choix : seulement les messages des choix cochés (erreurs prévues : idée 4,
+	// outil 124), chacun une fois ; jamais de type deviné sur des numéros de choix
+	if (isChoiceBlank(instance.blanks?.[detail.index])) {
+		return [...new Set(errors.map((error) => error.message))];
+	}
+	const expected = errors[0];
 	if (expected) {
 		// Mauvaise forme (n° 75) : le message de l'erreur prévue REMPLACE celui de la forme
 		const requiredForm = instance.blanks?.[detail.index]?.requiredForm;

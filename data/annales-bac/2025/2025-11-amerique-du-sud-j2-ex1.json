@@ -1,0 +1,22 @@
+{
+	"title": "Premier service au tennis et balles conformes",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale", "concentration"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-619",
+		"TSPE-526",
+		"TSPE-527",
+		"TSPE-533"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Partie A, question 1 : « Décrire l'évènement S » est repris tel quel de notre source ; S étant déjà décrit dans l'énoncé, le sujet demandait sans doute son contraire. La correction décrit les deux. À vérifier sur le PDF officiel.",
+		"Partie B, question 2 : « n variables aléatoires X » est repris tel quel (X_i attendu) ; « pour tout entier naturel n » s'entend n non nul."
+	]
+}

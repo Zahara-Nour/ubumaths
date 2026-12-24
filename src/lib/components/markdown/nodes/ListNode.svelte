@@ -41,6 +41,7 @@
 	import RangerPlacer from './RangerPlacer.svelte';
 	import QrBlock from './QrBlock.svelte';
 	import Engrenages from './Engrenages.svelte';
+	import Tri from './Tri.svelte';
 	import ScratchBlock from './ScratchBlock.svelte';
 	import Horloge from './Horloge.svelte';
 	import Partage from './Partage.svelte';
@@ -60,6 +61,7 @@
 	import type { StatChartNode } from '#lib/ubumark/types/stat-chart.ts';
 	import type { QrNode } from '#lib/ubumark/types/qr.ts';
 	import type { EngrenagesNode } from '#lib/ubumark/types/engrenages.ts';
+	import type { TriNode } from '#lib/ubumark/types/tri.ts';
 	import type { ScratchNode } from '#lib/ubumark/types/scratch.ts';
 	import type { HorlogeNode } from '#lib/ubumark/types/horloge.ts';
 	import type { PartageNode } from '#lib/ubumark/types/partage.ts';
@@ -281,6 +283,11 @@
 		return node.type === 'engrenages';
 	}
 
+	/** Bloc ```tri en retrait dans un item de liste */
+	function isTriNode(node: ASTNode): node is TriNode {
+		return node.type === 'tri';
+	}
+
 	/**
 	 * Bloc ```scratch en retrait dans un item de liste
 	 */
@@ -358,6 +365,7 @@
 			'stat-chart',
 			'qr',
 			'engrenages',
+			'tri',
 			'scratch',
 			'horloge',
 			'partage',
@@ -511,6 +519,8 @@
 						<QrBlock node={child} />
 					{:else if isEngrenagesNode(child)}
 						<Engrenages node={child} />
+					{:else if isTriNode(child)}
+						<Tri node={child} />
 					{:else if isScratchNode(child)}
 						<ScratchBlock node={child} />
 					{:else if isHorlogeNode(child)}
@@ -632,6 +642,8 @@
 						<QrBlock node={child} />
 					{:else if isEngrenagesNode(child)}
 						<Engrenages node={child} />
+					{:else if isTriNode(child)}
+						<Tri node={child} />
 					{:else if isScratchNode(child)}
 						<ScratchBlock node={child} />
 					{:else if isHorlogeNode(child)}

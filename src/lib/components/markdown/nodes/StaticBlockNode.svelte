@@ -30,6 +30,7 @@
 	import FigureBlock from './FigureBlock.svelte';
 	import QrBlock from './QrBlock.svelte';
 	import Engrenages from './Engrenages.svelte';
+	import Tri from './Tri.svelte';
 	import ScratchBlock from './ScratchBlock.svelte';
 	import Horloge from './Horloge.svelte';
 	import Partage from './Partage.svelte';
@@ -108,6 +109,8 @@
 	<QrBlock {node} />
 {:else if node.type === 'engrenages'}
 	<Engrenages {node} />
+{:else if node.type === 'tri'}
+	<Tri {node} />
 {:else if node.type === 'scratch'}
 	<ScratchBlock {node} />
 {:else if node.type === 'horloge'}

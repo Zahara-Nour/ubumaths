@@ -53,6 +53,16 @@ describe('Courbe — figure', () => {
 		expect(svg!.getAttribute('aria-label')).toBe('Hyperbole et droite.');
 	});
 
+	it('aire hachurée : le remplissage pointe vers le motif de cette figure', async () => {
+		const node = parseCourbeContent(
+			'x: 0 ; 4\ny: 0 ; 9\nf(x) = x^2\ng(x) = x\naire: f ; g ; 1 ; 2 hachures'
+		);
+		const { container } = await render(Courbe, { target: mainElement(), props: { node } });
+		const fill = container.querySelector<SVGElement>('.courbe-aire')!.style.fill;
+		const id = /#([^"')]+)/.exec(fill)?.[1];
+		expect(container.querySelector('pattern')?.id).toBe(id);
+	});
+
 	it('autant de tracés, de points et de disques que la scène (comportement 10)', async () => {
 		const node = parseCourbeContent(SOURCE);
 		const scene = buildCourbeScene(node.spec!);

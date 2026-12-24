@@ -22,6 +22,7 @@ import { operationEntry } from './operation';
 import { probtreeEntry } from './probtree';
 import { qrEntry } from './qr';
 import { engrenagesEntry } from './engrenages';
+import { triEntry } from './tri';
 import { scratchEntry } from './scratch';
 import { rangerEntry } from './ranger';
 import { associerEntry } from './associer';
@@ -78,7 +79,8 @@ export const BLOCK_CATALOG: BlockCatalogEntry[] = [
 	echiquierEntry,
 	motifEntry,
 	pythonAEcrireEntry,
-	engrenagesEntry
+	engrenagesEntry,
+	triEntry
 ];
 
 /** Fiche d'un bloc par son segment d'adresse */

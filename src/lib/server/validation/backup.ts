@@ -38,6 +38,15 @@ export const MAX_RECORDS = {
 /** UUID schema */
 const uuidSchema = z.string().uuid('Identifiant invalide');
 
+/** Notions, thèmes ou points d'un exercice : ces identifiants partent dans une adresse, bornée */
+const MAX_LINKS_PER_EXERCISE = 200;
+
+/** Thèmes ou points d'un exercice, sans doublon */
+const linkedIdsSchema = z
+	.array(uuidSchema)
+	.max(MAX_LINKS_PER_EXERCISE)
+	.transform((ids) => [...new Set(ids)]);
+
 /** ISO 8601 datetime schema */
 const datetimeSchema = z.string().datetime({ offset: true }).or(z.string().datetime());
 
@@ -114,6 +123,29 @@ export const exerciseBackupRecordSchema = z.object({
 			message: 'Numéros de version en double'
 		})
 		.optional(),
+	// Rangement de l'exercice (L244) : absent des sauvegardes antérieures ; une clé absente laisse en
+	// place ce qui est en base, une liste vide le retire.
+	exam_paper_id: uuidSchema.nullable().optional(),
+	exam_exercise_number: z.number().int().min(1).max(20).nullable().optional(),
+	source_type_id: uuidSchema.nullable().optional(),
+	classifications: z
+		.array(
+			z.object({
+				node_id: uuidSchema,
+				is_primary: z.boolean(),
+				position: z.number().int().min(-2147483648).max(2147483647)
+			})
+		)
+		.max(MAX_LINKS_PER_EXERCISE)
+		.refine((rows) => new Set(rows.map((c) => c.node_id)).size === rows.length, {
+			message: 'Notion en double'
+		})
+		.refine((rows) => rows.filter((c) => c.is_primary).length <= 1, {
+			message: 'Plusieurs notions principales'
+		})
+		.optional(),
+	theme_ids: linkedIdsSchema.optional(),
+	point_ids: linkedIdsSchema.optional(),
 
 	// Audit fields
 	created_at: datetimeSchema,

@@ -97,6 +97,7 @@ import {
 	parseEngrenagesContent,
 	isEngrenagesBlockStart
 } from './engrenages-parser';
+import { findTriBlocks, parseTri, parseTriContent, isTriBlockStart } from './tri-parser';
 import {
 	findScratchBlocks,
 	parseScratch,
@@ -628,6 +629,7 @@ function parseBlocks(
 	const motifBlocks = findMotifBlocks(lines);
 	const pythonAEcrireBlocks = findPythonAEcrireBlocks(lines);
 	const engrenagesBlocks = findEngrenagesBlocks(lines);
+	const triBlocks = findTriBlocks(lines);
 	const partageBlocks = findPartageBlocks(lines);
 	const espaceBlocks = findEspaceBlocks(lines);
 	const operationBlocks = findOperationBlocks(lines);
@@ -674,6 +676,7 @@ function parseBlocks(
 			language: 'python-a-ecrire'
 		},
 		{ ranges: engrenagesBlocks, parse: parseEngrenages, language: 'engrenages' },
+		{ ranges: triBlocks, parse: parseTri, language: 'tri' },
 		{ ranges: partageBlocks, parse: parsePartage, language: 'partage' },
 		{ ranges: espaceBlocks, parse: parseEspace, language: 'cubes' },
 		{ ranges: operationBlocks, parse: parseOperation, language: 'operation' },
@@ -759,6 +762,7 @@ function parseBlocks(
 			...motifBlocks,
 			...pythonAEcrireBlocks,
 			...engrenagesBlocks,
+			...triBlocks,
 			...partageBlocks,
 			...espaceBlocks,
 			...operationBlocks,
@@ -794,6 +798,7 @@ function parseBlocks(
 			...findMotifBlocks(originalLines),
 			...findPythonAEcrireBlocks(originalLines),
 			...findEngrenagesBlocks(originalLines),
+			...findTriBlocks(originalLines),
 			...findPartageBlocks(originalLines),
 			...findEspaceBlocks(originalLines),
 			...findOperationBlocks(originalLines),
@@ -1976,6 +1981,12 @@ const SPECIAL_BLOCK_KINDS = [
 		language: 'engrenages'
 	},
 	{
+		is: isTriBlockStart,
+		find: findTriBlocks,
+		parse: parseTri,
+		language: 'tri'
+	},
+	{
 		is: isScratchBlockStart,
 		find: findScratchBlocks,
 		parse: parseScratch,
@@ -2316,6 +2327,9 @@ function parseContentWithCodeBlocks(
 		} else if (language === 'engrenages') {
 			// Engrenages dans un item de liste : toujours un nœud, même en erreur (Q48)
 			blocks.push(parseEngrenagesContent(restoreMathPlaceholders(code, placeholders)));
+		} else if (language === 'tri') {
+			// Tri animé dans un item de liste : toujours un nœud, même en erreur (Q48)
+			blocks.push(parseTriContent(restoreMathPlaceholders(code, placeholders)));
 		} else if (language === 'horloge') {
 			// Horloge dans un item de liste : toujours un nœud, même en erreur (Q48)
 			blocks.push(parseHorlogeContent(restoreMathPlaceholders(code, placeholders)));

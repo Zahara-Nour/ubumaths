@@ -47,11 +47,8 @@ export function allNamedPointPositions(scene: FigureScene): Map<string, Position
 	const points = new Map<string, Position>();
 	for (const element of scene.figure.getAllElements()) {
 		if (!isPointElement(element) || !element.label) continue;
-		const position = scene.figure.getPosition(element.id);
-		if (!position) continue;
-		const x = geoToNumber(position.x);
-		const y = geoToNumber(position.y);
-		if (Number.isFinite(x) && Number.isFinite(y)) points.set(element.label, { x, y });
+		const position = numericPosition(scene, element.id);
+		if (position) points.set(element.label, position);
 	}
 	return points;
 }
@@ -86,13 +83,7 @@ function circleOf(element: GeoElement, scene: FigureScene): ExpectedCircle | nul
  * non ; quadrillage et fenêtre de l'en-tête.
  */
 export function figureShapes(scene: FigureScene, header: FigureHeader): FigureShapes {
-	const position = (id: string): Position | null => {
-		const p = scene.figure.getPosition(id);
-		if (!p) return null;
-		const x = geoToNumber(p.x);
-		const y = geoToNumber(p.y);
-		return Number.isFinite(x) && Number.isFinite(y) ? { x, y } : null;
-	};
+	const position = (id: string) => numericPosition(scene, id);
 	const label = (id: string) => scene.figure.getElementById(id)?.label || null;
 	const segments: FigureSegment[] = [];
 	const addSegment = (owner: string, from: string, to: string, dashed: boolean) => {
@@ -204,7 +195,9 @@ export function expectedPoints(
 		const node = parseFigureContent(`${figureSource}\n${EXPECTED_NAME} = ${check.expression}`);
 		const { scene, errors: sceneErrors } = buildFigureScene(node);
 		if (check.kind === 'point') {
-			const position = scene ? allNamedPointPositions(scene).get(EXPECTED_NAME) : undefined;
+			const element = scene ? expectedElement(scene) : null;
+			const position =
+				scene && element && isPointElement(element) ? numericPosition(scene, element.id) : null;
 			if (position) {
 				positions.set(check.name, position);
 				continue;
@@ -216,14 +209,8 @@ export function expectedPoints(
 				continue;
 			}
 		} else if (scene) {
-			// `cercle(O, rayon=distance(D, E))` : la distance intérieure porte aussi le nom
-			// interne ; on prend l'élément qui est un cercle (n° 19)
-			const circle =
-				scene.figure
-					.getAllElements()
-					.filter((e) => e.label === EXPECTED_NAME)
-					.map((e) => circleOf(e, scene))
-					.find((c) => c !== null) ?? null;
+			const element = expectedElement(scene);
+			const circle = element && circleOf(element, scene);
 			if (circle) {
 				circles.set(check.name, circle);
 				continue;
@@ -238,18 +225,34 @@ export function expectedPoints(
 	return { positions, lines, circles, errors };
 }
 
+/**
+ * L'objet que vaut l'expression attendue, lu par la valeur du nom interne et pas par son
+ * étiquette seule : les objets intérieurs la portent aussi (`perpendiculaire(A, droite(O, A))`,
+ * `cercle(O, rayon=distance(D, E))`). Un objet de la figure repris tel quel garde son propre
+ * nom : il n'y a rien à construire, null.
+ */
+function expectedElement(scene: FigureScene): GeoElement | null {
+	const id = scene.elementIdOf(EXPECTED_NAME);
+	const element = id ? scene.figure.getElementById(id) : undefined;
+	return element?.label === EXPECTED_NAME ? element : null;
+}
+
+/** Position numérique d'un point ; null si elle ne se calcule pas */
+function numericPosition(scene: FigureScene, id: string): Position | null {
+	const p = scene.figure.getPosition(id);
+	if (!p) return null;
+	const x = geoToNumber(p.x);
+	const y = geoToNumber(p.y);
+	return Number.isFinite(x) && Number.isFinite(y) ? { x, y } : null;
+}
+
 /** La droite (entière) que donne l'expression, par deux de ses points ; null sinon */
 function expectedLine(scene: FigureScene): SimpleCorrectionLine | null {
-	const element = scene.figure.getAllElements().find((e) => e.label === EXPECTED_NAME);
+	const element = expectedElement(scene);
 	if (!element || element.type !== 'line') return null;
-	const ends = straightEnds(element);
-	if (!ends) return null;
-	const [a, b] = ends.map((id) => {
-		const p = scene.figure.getPosition(id);
-		return p ? { x: geoToNumber(p.x), y: geoToNumber(p.y) } : null;
-	});
-	if (!a || !b || ![a.x, a.y, b.x, b.y].every(Number.isFinite)) return null;
-	return { a, b };
+	const a = numericPosition(scene, element.point1Id);
+	const b = numericPosition(scene, element.point2Id);
+	return a && b ? { a, b } : null;
 }
 
 /**

@@ -1,0 +1,22 @@
+{
+	"title": "Le point équidistant de quatre points de l'espace",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees"],
+	"points": [
+		"TSPE-339",
+		"TSPE-358",
+		"TSPE-367",
+		"TSPE-368",
+		"TSPE-552",
+		"TSPE-374",
+		"TSPE-551",
+		"TSPE-568"
+	],
+	"tags": [],
+	"official": "25-MATJ2ME3",
+	"notes": [
+		"3.a : la source tex écrit « plan P » ; le PDF officiel écrit bien « plan P_2 ».",
+		"Le point H est le centre de la sphère circonscrite au tétraèdre ABCD (TSPE-361), non retenu : le mot « sphère » n'apparait pas."
+	]
+}

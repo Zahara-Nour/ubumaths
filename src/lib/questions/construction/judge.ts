@@ -291,20 +291,22 @@ function assertLatticePaper(
  * chaque tirage, pour ne pas l'apprendre au premier élève. `shapes` : les
  * traits de la figure (vérification `symetrique`) ; `expected` : les points
  * attendus (vérification `point`), les droites (`droite`) et les cercles
- * attendus (`cercle`).
+ * attendus (`cercle`). `proven` : appel interne d'une épure, dont la solution, jugée
+ * ensuite, prouve la faisabilité.
  */
 export function assertConstructionChecks(
 	checks: readonly ConstructionCheck[],
 	points: ReadonlyMap<string, Position>,
 	shapes?: FigureShapes,
 	expected?: ExpectedPoints,
-	source?: string
+	source?: string,
+	{ proven = false }: { proven?: boolean } = {}
 ): void {
 	// Épure (chantier `epures-achras`) : la vérification est faisable, puis la solution de
 	// l'auteur passe au juge de l'élève
 	if (shapes?.epure) {
 		const { epure, ...plain } = shapes;
-		assertConstructionChecks(checks, points, plain, expected, source);
+		assertConstructionChecks(checks, points, plain, expected, source, { proven: true });
 		try {
 			assertEpure(epure, shapes.window);
 		} catch (error) {
@@ -351,7 +353,7 @@ export function assertConstructionChecks(
 	const pointChecks = checks.filter(isPointCheck);
 	if (pointChecks.length > 0) {
 		try {
-			assertPoints(pointChecks, expected, points, shapes);
+			assertPoints(pointChecks, expected, points, shapes, { proven });
 		} catch (error) {
 			throw asAuthorError(error);
 		}
@@ -359,7 +361,7 @@ export function assertConstructionChecks(
 	const lineChecks = checks.filter(isLineCheck);
 	if (lineChecks.length > 0) {
 		try {
-			assertLines(lineChecks, expected, points, shapes);
+			assertLines(lineChecks, expected, points, shapes, { proven });
 		} catch (error) {
 			throw asAuthorError(error);
 		}

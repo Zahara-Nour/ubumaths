@@ -467,6 +467,7 @@ Pour chaque province, on définit une **capitale** (toponyme du chef-lieu, utile
   4. **Le Pont du Torrent** : pont de pierre sur la Vistule naissante.
   5. **L'enceinte** à douze côtés, une tour à chaque angle.
   - **Couleur** : Vert chandelle `#1F9346`.
+- **Les Épures d'Achras** 🟡 (décision de David, 2026-12-23) : jeu de l'Arène des Polonais. Achras n'aime pas le gâchis de crayon ; l'élève construit chaque figure à la règle et au compas, avec le moins de gestes possible.
 
 #### Yoyolande — _Fonctions_
 

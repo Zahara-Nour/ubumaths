@@ -1,0 +1,24 @@
+{
+	"title": "Sept affirmations : un cube, un plan et des droites",
+	"category": "application",
+	"format": "true_false",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-sans-coordonnees",
+		"geometrie-avec-coordonnees",
+		"geometrie-mesures"
+	],
+	"points": [
+		"TSPE-335",
+		"TSPE-553",
+		"TSPE-342",
+		"TSPE-551",
+		"TSPE-367",
+		"TSPE-562",
+		"TSPE-567",
+		"TSPE-336"
+	],
+	"tags": [],
+	"official": null,
+	"notes": []
+}

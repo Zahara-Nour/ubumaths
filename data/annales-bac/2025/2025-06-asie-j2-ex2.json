@@ -1,0 +1,21 @@
+{
+	"title": "Deux suites liées et un programme à corriger",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites"],
+	"points": [
+		"TSPE-386",
+		"TSPE-383",
+		"TSPE-577",
+		"TSPE-578",
+		"1SPE-377",
+		"1SPE-378",
+		"1SPE-225"
+	],
+	"tags": ["python"],
+	"official": null,
+	"notes": [
+		"A.2 : virgule finale remplacée par un point.",
+		"Programme : numéros de lignes du sujet non repris, espaces ajoutées autour des opérateurs."
+	]
+}

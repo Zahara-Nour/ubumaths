@@ -1,0 +1,24 @@
+{
+	"title": "Croissance d'une population de bactéries",
+	"category": "application",
+	"format": "classic",
+	"themes": ["equations-differentielles", "exponentielle", "limites-fonctions"],
+	"points": [
+		"TSPE-469",
+		"TSPE-607",
+		"TSPE-473",
+		"TSPE-581",
+		"TSPE-595",
+		"TCOMP-250",
+		"TCOMP-253",
+		"TCOMP-254",
+		"TCOMP-255",
+		"TCOMP-344"
+	],
+	"tags": [],
+	"official": "25-MATJ1G11",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}

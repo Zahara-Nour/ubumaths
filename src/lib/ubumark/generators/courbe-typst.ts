@@ -113,8 +113,11 @@ export function generateCourbeTypst(node: CourbeNode, options: CourbeTypstOption
 	// Aires
 	for (const area of scene.areas) {
 		lines.push('  // aire');
+		// `std.line` : dans le canevas, `line` est celui de cetz
 		lines.push(
-			`  line(${path(area.polygon)}, close: true, stroke: none, fill: ${TYPST_COLORS[area.color]}.transparentize(78%))`
+			area.hatched
+				? `  line(${path(area.polygon)}, close: true, stroke: 0.6pt + ${TYPST_COLORS[area.color]}, fill: tiling(size: (5pt, 5pt))[#place(std.line(start: (0pt, 5pt), end: (5pt, 0pt), stroke: 0.6pt + ${TYPST_COLORS[area.color]}))])`
+				: `  line(${path(area.polygon)}, close: true, stroke: none, fill: ${TYPST_COLORS[area.color]}.transparentize(78%))`
 		);
 	}
 
@@ -386,7 +389,7 @@ export function generateCourbeTypst(node: CourbeNode, options: CourbeTypstOption
 	for (const l of scene.curveLabels) {
 		lines.push(`  // nom`);
 		lines.push(
-			`  content((${fmt(Number(X(l.x)) + 0.12)}, ${fmt(Number(Y(l.y)) + 0.12)}), anchor: "south-west", text(size: 9pt, fill: ${TYPST_COLORS[l.color]})[${labelToTypst(l.label)}])`
+			`  content((${fmt(Number(X(l.x)) + 0.12)}, ${fmt(Number(Y(l.y)) + (l.below ? -0.12 : 0.12))}), anchor: "${l.below ? 'north-west' : 'south-west'}", text(size: 9pt, fill: ${TYPST_COLORS[l.color]})[${labelToTypst(l.label)}])`
 		);
 	}
 

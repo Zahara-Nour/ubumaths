@@ -1,0 +1,25 @@
+{
+	"title": "Un rectangle d'aire maximale sous une courbe",
+	"category": "application",
+	"format": "classic",
+	"themes": ["logarithme", "optimisation", "derivation", "second-degre"],
+	"points": [
+		"TSPE-447",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-392",
+		"1SPE-284",
+		"1SPE-250",
+		"TCOMP-229",
+		"TCOMP-231",
+		"TCOMP-342",
+		"TCOMP-243"
+	],
+	"tags": ["python"],
+	"official": "25-MATJ2ME3",
+	"notes": [
+		"Partie C : le sujet officiel numérote les lignes du programme (question 1 : « lignes 8 et 10 ») ; le bloc python ne les numérote pas, les lignes vides comptent.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice.",
+		"Figure : la courbe est en rouge pour la distinguer du rectangle ; le sous-quadrillage fin de l'original n'est pas repris. Le bloc figure refuse les courbes : elle est tracée par 50 petits segments calculés avec la formule de f. Le bloc courbe ne sait pas coder les angles droits."
+	]
+}

@@ -191,6 +191,9 @@ export {
 	isEngrenagesBlockStart
 } from './engrenages-parser';
 
+// Bloc ```tri
+export { parseTri, parseTriContent, findTriBlocks, isTriBlockStart } from './tri-parser';
+
 // Bloc ```yohaku
 export {
 	parseYohaku,

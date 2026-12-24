@@ -1,0 +1,28 @@
+{
+	"title": "La posidonie de Porquerolles : deux modèles",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"suites",
+		"recurrence",
+		"limites-suites",
+		"equations-differentielles",
+		"limites-fonctions"
+	],
+	"points": [
+		"TSPE-387",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432",
+		"TSPE-392",
+		"TSPE-473",
+		"TSPE-607",
+		"TSPE-581",
+		"TSPE-595"
+	],
+	"tags": ["python"],
+	"official": "25-MATJ1ME1",
+	"notes": [
+		"A.3.b : le sujet écrit « il affiche » alors que la fonction renvoie n ; texte laissé tel quel."
+	]
+}

@@ -370,7 +370,7 @@ Dans un worktree (`git worktree add -b feat/questions-<lot> ../ubumaths-wt-quest
    **Erreurs prévues** (chantier `idees-format`, idée 3 ; décision de David du 2026-11-21) : le
    script **propose déjà** les erreurs typiques d'une case avec leur message à l'élève ; le prof
    les modifie ou les complète ensuite dans l'éditeur. Dans la case (écriture mathématique
-   ordinaire seulement : ni choix, ni geste, ni figure, ni primitive, ni solution d'équation
+   ordinaire, case texte tapée ou case choix : ni geste, ni figure, ni primitive, ni solution d'équation
    différentielle, ni `rulesSuffice`, ni `orderIndependent`) :
    `"expectedErrors": [{"answer": "{{eval:a-b}}", "message": "Tu as soustrait au lieu
 d'additionner.", "label": "Soustraction au lieu d'addition"}]`. `answer` s'écrit comme la
@@ -382,6 +382,9 @@ d'additionner.", "label": "Soustraction au lieu d'addition"}]`. `answer` s'écri
 "expectedErrorMessage": "Tu as soustrait au lieu d'additionner."}`, message tel que résolu
    pour les variables de la spec). Le rejeu de `checkTemplate` répond chaque erreur prévue sur
    ses tirages et refuse le modèle si elle ne déclenche pas son message.
+   **Case choix ou vrai/faux** (outil 124, 2026-12-23) : un message par mauvaise option, `answer` =
+   son indice dans l'ordre écrit : `{"answer": "1", "message": "…"}` ; sa spec répond `"1"`. Avec
+   `plusieurs: oui`, l'élève lit le message de chaque mauvaise option cochée.
    Viser **trois** erreurs prévues par case (jusqu'à cinq), de vraies erreurs d'élèves : une
    variation à une seule case qui en a trois peut se poser en QCM (le prof coche « en QCM »,
    idée 4) ; ne pas inventer une valeur au hasard pour atteindre trois. Le juge compare la
@@ -511,7 +514,8 @@ _Vérifié le 2026-12-08._
    strictement par son chemin, gardes « encore sans nœud ni tag », « niveaux exactement ceux
    du relevé », « tags exactement ceux du relevé » et « statut du relevé », tout ou rien, `updated_at` préservé, modèle absent toléré, rollback en
    commentaire, gardé lui aussi : il ne retire le nœud et ne rend les niveaux que s'ils sont
-   encore ceux posés par la migration, il ne retire que les tags qu'elle a posés, et il
+   encore ceux posés par la migration, il ne retire que les tags qu'elle a posés, il laisse
+   nœud et tags à un modèle rangé puis déplacé à la main, et il
    **ne touche pas un modèle dont le statut a changé depuis** : publié, il se défait à la main) et sa fixture `tests/integration/fixtures/rangement-tags/<même nom>.json`,
    rejouée par `tests/integration/migrations-rangement-tags.test.ts` : **aucun test à écrire**.
    Règles : `scripts/lib/migration-rangement.ts`.

@@ -64,6 +64,7 @@ fiches d'aide (le QCM n'a pas la sienne). Rangés ici à titre indicatif :
 - **primaire** : horloge, opération posée, collection à dénombrer, monnaie, figure partagée en
   parts égales, robot sur un quadrillage, labyrinthe de nombres, grille à rayer, échiquier, motif
   à continuer, engrenages, Yohaku ;
+- **lycée** : tri animé (tri à bulles) ;
 - **pour répondre** : un QCM (bloc `choix`), des étiquettes à ranger, à associer, un texte à
   trous, un QR code.
 
@@ -595,6 +596,7 @@ code, Q64).
 - `motif` — Nœud (`type`) : `motif` · Parseur (`src/lib/ubumark/parser/`) : `motif-parser.ts` · Rendu écran : `Motif.svelte` (dessin `MotifDessin.svelte` ; corrigé : le même, `BuildAnswer`) · Générateur PDF : `motif-typst.ts`
 - `python-a-ecrire` — Nœud (`type`) : `python-a-ecrire` · Parseur (`src/lib/ubumark/parser/`) : `python-a-ecrire-parser.ts` · Rendu écran : `PythonAEcrire.svelte` (case `PythonCaseInput.svelte` ; corrigé `PythonCorrige.svelte`) · Générateur PDF : `python-a-ecrire-typst.ts`
 - `engrenages` — Nœud (`type`) : `engrenages` · Parseur (`src/lib/ubumark/parser/`) : `engrenages-parser.ts` · Rendu écran : `Engrenages.svelte` (dessin `utils/engrenages-moteur.ts`) · Générateur PDF : `engrenages-typst.ts`
+- `tri` — Nœud (`type`) : `tri` · Parseur (`src/lib/ubumark/parser/`) : `tri-parser.ts` · Rendu écran : `Tri.svelte` (barres et boutons `TriBarres.svelte`, déroulé `utils/tri-moteur.ts`) · Générateur PDF : `tri-typst.ts`
 - `operation` — Nœud (`type`) : `operation` · Parseur (`src/lib/ubumark/parser/`) : `operation-parser.ts` · Rendu écran : `Operation.svelte` · Générateur PDF : `operation-typst.ts`
 - `collection` — Nœud (`type`) : `collection` · Parseur (`src/lib/ubumark/parser/`) : `collection-parser.ts` · Rendu écran : `Collection.svelte` · Générateur PDF : `collection-typst.ts`
 - `monnaie` — Nœud (`type`) : `monnaie` · Parseur (`src/lib/ubumark/parser/`) : `monnaie-parser.ts` · Rendu écran : `Monnaie.svelte` · Générateur PDF : `monnaie-typst.ts`
@@ -808,6 +810,10 @@ cachée = case à la place de la limite, de son côté de la barre (`hiddenAt(li
 sa hauteur (QCM, [questions.md](questions.md)) ; sinon `null`. ⚠️ Sur papier, une marque cachée ne se distingue pas encore d'une colonne « sans
 marque » donnée (vartable 0.2.1 ne place rien sur le trait).
 
+**Nombres du tableau** : abscisses, étiquettes de ligne, valeurs et limites passent par
+`toLocaleDecimal`, à l'écran comme au PDF (`0.6375` écrit par l'auteur → « 0,6375 » en français,
+« 0.6375 » en anglais ; [ecriture-des-nombres.md](ecriture-des-nombres.md)).
+
 **Tableau trop large** (téléphone ; `VariationTable.svelte`,
 `nodes/__tests__/VariationTable-telephone.svelte.test.ts`) : le tableau défile dans `.vt-defilement`
 (positionné : un descendant absolu y reste) ; une ombre marque le bord derrière lequel il en reste
@@ -1008,6 +1014,16 @@ f(x) = x^2 - 2
 
 Bornes à virgule décimale permises (`x: -2,5 ; 3`, écart D40) : le point-virgule sépare les deux
 bornes, la virgule y est décimale ; de même pour `y:` et `droite:`.
+
+**Nom d'une courbe** (`nom=\mathcal{C}_f`) : placé seul vers la droite du plus long morceau visible (`labelAnchor`,
+`courbe-scene.ts`), à l'écart des points nommés et des autres noms et, quand une des six positions essayées le
+permet, des deux axes et des autres courbes. Sous l'ancre quand la courbe monte (`below`), au-dessus sinon : il ne
+tombe pas sur son propre trait.
+
+**Aire** (`courbe-aire-entre.test.ts`) — `aire: f ; -2 ; 4` (entre f et l'axe des abscisses) ou `aire: f ; g ; 0 ; pi/2`
+(entre deux courbes, restreinte aux deux domaines), au plus `COURBE_LIMITS.areas`. Fond uni de la couleur de f ; avec
+`hachures` en fin de ligne, hachures et contour, à l'écran (`<pattern>`) et au PDF (`tiling`). Refusé : fonction
+inconnue, deux fois la même, bornes à l'envers.
 
 **Titres d'axes** — `axes: x = Durée (min) ; y = Température (°C)` (un axe ou les deux, 60 caractères
 au plus, `spec.axisTitles`), au bout de chaque axe, à l'écran (`Courbe.svelte`) et au PDF
@@ -1432,7 +1448,8 @@ figure de travail, `ConstructionSpec.solution`) et `vraie-grandeur: oui` (`realS
 croisement nommé (`P = intersection(c, d, 1)`, qui ne compte pas) : `ConstructionSpec.epure`, `epureTraceOf`.
 Refusées (`epureErrors`) : solution absente ou d'un autre nombre de traits que `gestes:`, outil hors de
 `EPURE_TOOLS` (règle, segment, compas, report, point), quadrillage, plus d'une vérification ou une autre que
-`droite`, `point`, `cercle`, `triangle`, figure de travail. Le nœud est un nœud **`figure`** qui porte `construction`
+`droite`, `point`, `cercle`, `triangle`, figure de travail. Dans une épure, `droite` et `point` admettent toute
+expression du langage des figures, imbriquée comprise (`droite t = perpendiculaire(A, droite(O, A))`). Le nœud est un nœud **`figure`** qui porte `construction`
 (`ConstructionSpec`, `types/construction.ts`) : partout où une figure s'affiche (écran, PDF, listes),
 le bloc s'affiche comme sa figure de départ (au PDF, une figure à `mesure AB` ou à `vraie-grandeur: oui` est imprimée à l'échelle 1 unité = 1 cm quand elle tient dans la place disponible, sinon réduite comme les autres : `atRealScale`, `figure-typst.ts`). Corrigé dessiné (`solution: oui`, outil 112) : à l'écran, `FigureBlock` ouvre la vue de correction comme `showSolution` ; au PDF, `figure-correction-typst.ts` dessine ce que montre la correction de l'écran (mêmes `solution*` de `drawing.ts`, mêmes étapes, `questions/construction/correction-steps.ts`) — la réponse en vert plein, les traits de construction en tirets fins (« une construction possible »), les codages en vert, un segment de longueur donnée avec son bout nommé et sa longueur ; ni règle ni rapporteur posés ; découpé à la fenêtre (`clippedOverlay`). Dans un item de liste, le bloc est lu comme une figure (`parseConstructionFigureContent`), jamais comme du code. Le repérage est celui de ` ```figure `
 (`isFigureBlockStart` reconnaît les trois mots, figure de travail comprise ; ` ```construction ` n'ouvre rien : le mot désigne les constructions animées, voir [CONTEXT.md](../../CONTEXT.md) « Figure à compléter ») ; l'éditeur riche rend le bloc à son mot
@@ -2655,6 +2672,34 @@ de chercher le multiple commun. PDF (`engrenages-typst.ts`) : la figure à l'arr
 (`gearsSvg`), légendes en texte Typst posées sous chaque roue (le moteur SVG de Typst n'a pas nos
 polices). Bloc en erreur : « Engrenages indisponibles ». Fiche du catalogue :
 `block-catalog/engrenages.ts`.
+
+**Tri animé** (outil n° 127, chantier [outil-127](../archive/wip/outil-127-progress.md)) —
+`src/lib/ubumark/__tests__/tri/` (`tri-parser`, `tri-moteur`, `tri-typst`),
+`components/markdown/nodes/__tests__/Tri.svelte.test.ts` :
+
+```tri
+valeurs: 5 ; 2 ; 4 ; 1 ; 3
+méthode: bulles
+légende: Chaque barre est un Palotin.
+```
+
+`valeurs:` obligatoire : 2 à 12 nombres entiers de 1 à 100 (`TRI_COUNT`, `TRI_VALUE`), dans l'ordre
+de départ. `méthode:` : `bulles`, seule et par défaut. `légende:` : texte simple, 120 caractères au
+plus. Refus : clé inconnue ou en double, nombre de valeurs, valeur non entière (`{{a}}` non résolu
+compris) ou hors bornes, méthode inconnue, légende vide. Le bloc ne pose pas de question.
+
+Déroulé (`utils/tri-moteur.ts`, `sortSteps`) : la liste de tous les pas (paire, échange ou non,
+ordre obtenu, barres rangées). Chaque passage s'arrête avant les barres déjà rangées ; un passage
+sans échange termine le tri. Deux valeurs égales ne s'échangent pas.
+
+Écran (`Tri.svelte`, qui recrée `TriBarres.svelte` quand les nombres changent) : **animé partout, énoncé compris** (décision de David, 2026-12-23), à la
+différence des engrenages : un article du Shtam n'est pas une correction. Conséquence écrite dans la
+fiche du catalogue : une question sur le nombre d'échanges garde le bloc pour la correction. Rien
+ne démarre tout seul ; Lecture / Pause (le pas commencé se termine), Pas suivant, Recommencer. Un
+pas : la paire se colore, puis l'échange glisse ; de 0,6 à 1 s selon le nombre de pas. Mouvement
+réduit : les barres changent de place sans glisser. La phrase sous les barres (« 5 et 2 : échange »)
+est lue par les lecteurs d'écran, sauf pendant la lecture. PDF (`tri-typst.ts`) : barres en Typst
+natif dans l'ordre de départ. Bloc en erreur : « Tri indisponible ». Fiche : `block-catalog/tri.ts`.
 
 **Figure partagée en parts égales** (chantier [fractions-a-colorier](../archive/wip/fractions-a-colorier-progress.md),
 PR 1 : affichage ; PR 2 : `colorier:` ; PR 3 : `unites:`) — `src/lib/ubumark/__tests__/partage/` :

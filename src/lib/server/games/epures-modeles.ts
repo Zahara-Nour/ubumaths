@@ -1,0 +1,139 @@
+/**
+ * Les Épures d'Achras — les 20 épures, tirées des modèles publiés
+ * ===============================================================
+ *
+ * Une épure de la campagne = une variation d'un modèle du lot 1 et une graine fixe : la même
+ * figure pour tous. Le contenu reste celui de la base : corriger un modèle corrige l'épure ;
+ * un modèle dépublié (ou une variation retirée) rend ses épures indisponibles, sans bloquer
+ * les suivantes.
+ *
+ * Lecture au client anonyme : un modèle publié est déjà lisible de tous.
+ *
+ * Identifiants des modèles : `scripts/questions/epures-lot1/`.
+ *
+ * @module server/games/epures-modeles
+ */
+
+import type { SupabaseClient } from '@supabase/supabase-js';
+import type { Database } from '#lib/types/database.ts';
+import type { Epure } from '#lib/games/epures/epures.ts';
+import type { QuestionTemplate } from '#lib/questions/types.ts';
+// Avant tout tirage : la figure et la solution de l'auteur se vérifient à la génération
+import '#lib/questions/construction/positions-setup.ts';
+import { generateInstance } from '#lib/questions/generator/instance-generator.ts';
+import { readConstructionHeader } from '#lib/ubumark/parser/construction-parser.ts';
+import { toQuestionTemplate, type QuestionTemplateRow } from '#lib/types/question-template.ts';
+import { createServerLogger } from '#lib/utils/logger.ts';
+
+// ============================================================================
+// TYPES
+// ============================================================================
+
+export interface EpureDuModele extends Epure {
+	templateId: string;
+}
+
+interface Place {
+	templateId: string;
+	/** Rang de la variation dans le modèle */
+	variation: number;
+}
+
+// ============================================================================
+// CONSTANTES
+// ============================================================================
+
+const logger = createServerLogger('server/games/epures-modeles');
+
+/** Les modèles dans l'ordre de la campagne, et leur nombre de variations */
+export const MODELES_EPURES: readonly { id: string; variations: number }[] = [
+	{ id: '815ffa21-d6e3-4d67-a0b7-40f9a9fc8812', variations: 3 }, // médiatrice, 1 à 3
+	{ id: '4ad75841-9ebc-49fd-923c-a7715c738c8c', variations: 3 }, // milieu, 4 à 6
+	{ id: 'e244ad54-d294-4676-8af6-63392fd7315e', variations: 3 }, // triangle équilatéral, 7 à 9
+	{ id: '227cdcce-8eb3-459d-85ee-4820eae97cb5', variations: 3 }, // bissectrice, 10 à 12
+	{ id: '08c43f21-1cf8-4007-a6db-34cd017c0730', variations: 2 }, // perpendiculaire, 13 et 14
+	{ id: '705ac6e1-a617-40c0-ab4b-f2bb59c32c66', variations: 3 }, // hauteur, 15 à 17
+	{ id: '2575b031-1c02-41a3-8698-e10cb7df902c', variations: 3 } // parallèle, 18 à 20
+];
+
+const PLACES: readonly Place[] = MODELES_EPURES.flatMap(({ id, variations }) =>
+	Array.from({ length: variations }, (_, variation) => ({ templateId: id, variation }))
+);
+
+/** Graine de l'épure n : fixe, la figure ne change jamais */
+const GRAINE = 8_100;
+
+const BLOC = '```figure-a-completer';
+
+// ============================================================================
+// FONCTIONS
+// ============================================================================
+
+/** L'épure n° `numero` tirée de son modèle ; null si le modèle ne la donne plus */
+export function epureDuModele(template: QuestionTemplate, numero: number): EpureDuModele | null {
+	const place = PLACES[numero - 1];
+	const variation = place && template.variations[place.variation];
+	if (!variation || template.id !== place.templateId) return null;
+	const tirage = generateInstance({ ...template, variations: [variation] }, GRAINE + numero);
+	if (!tirage.success) {
+		logger.error(`Épure ${numero} : tirage impossible`, tirage.errors);
+		return null;
+	}
+	const { statement, blanks, capitalPairs } = tirage.instance;
+	const source = blanks?.[0]?.construction?.source;
+	const budget = source ? readConstructionHeader(source).spec.epure?.budget : undefined;
+	const texte = String(statement);
+	const debut = texte.indexOf(BLOC);
+	if (!source || budget === undefined || debut < 0) {
+		logger.error(`Épure ${numero} : le modèle n’est plus une épure`);
+		return null;
+	}
+	return {
+		numero,
+		templateId: place.templateId,
+		enonce: texte.slice(0, debut).trim(),
+		source,
+		budget,
+		...(capitalPairs && { capitalPairs })
+	};
+}
+
+async function modelesPublies(
+	client: SupabaseClient<Database>,
+	ids: readonly string[]
+): Promise<Map<string, QuestionTemplate>> {
+	const { data, error } = await client
+		.from('question_templates')
+		.select('*')
+		.in('id', [...ids])
+		.eq('status', 'published');
+	if (error) throw new Error(`Modèles des Épures illisibles : ${error.message}`);
+	return new Map((data as QuestionTemplateRow[]).map((r) => [r.id, toQuestionTemplate(r)]));
+}
+
+/** Une épure, relue en base ; null si elle n'existe pas ou plus */
+export async function lireEpure(
+	client: SupabaseClient<Database>,
+	numero: number
+): Promise<EpureDuModele | null> {
+	const place = PLACES[numero - 1];
+	if (!place) return null;
+	const modeles = await modelesPublies(client, [place.templateId]);
+	const modele = modeles.get(place.templateId);
+	return modele ? epureDuModele(modele, numero) : null;
+}
+
+/** Les épures jouables de la campagne, dans l'ordre ; celles qui manquent sont indisponibles */
+export async function lireEpures(client: SupabaseClient<Database>): Promise<Epure[]> {
+	const modeles = await modelesPublies(
+		client,
+		MODELES_EPURES.map((m) => m.id)
+	);
+	return PLACES.flatMap(({ templateId }, i) => {
+		const modele = modeles.get(templateId);
+		const epure = modele ? epureDuModele(modele, i + 1) : null;
+		if (epure === null) return [];
+		const { templateId: _modele, ...jouable } = epure;
+		return [jouable];
+	});
+}

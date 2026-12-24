@@ -1,0 +1,20 @@
+{
+	"title": "La glycémie après un repas",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["equations-differentielles", "derivation", "continuite-tvi", "calcul-integral"],
+	"points": [
+		"TSPE-464",
+		"TSPE-470",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-488",
+		"TSPE-493",
+		"TSPE-487"
+	],
+	"tags": [],
+	"official": "25-MATJ1ME3",
+	"notes": []
+}

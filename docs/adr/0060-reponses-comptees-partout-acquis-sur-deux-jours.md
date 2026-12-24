@@ -1,7 +1,7 @@
 # 0060 — Toute réponse compte ; un acquis se prouve sur deux jours
 
 - **Statut** : acceptée — mise en œuvre par le chantier `regles-reponses` (journal :
-  [`docs/wip/regles-reponses-progress.md`](../wip/regles-reponses-progress.md))
+  [`docs/archive/wip/regles-reponses-progress.md`](../archive/wip/regles-reponses-progress.md))
 - **Date** : 2026-12-23 · **Décidée par** : David
 - **Remplace** : [ADR 0016](0016-auto-evaluation-meilleur-resultat-du-jour.md) (le meilleur résultat du jour)
 

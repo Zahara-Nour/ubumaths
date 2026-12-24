@@ -261,7 +261,6 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 				instructions,
 				available_from,
 				closes_at,
-				show_corrections,
 				worksheets!inner (
 					id,
 					title,
@@ -558,7 +557,8 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 			instructions: fullAssignment.instructions,
 			available_from: fullAssignment.available_from,
 			closes_at: fullAssignment.closes_at,
-			show_corrections: isTeacherMode ? true : (fullAssignment.show_corrections ?? false),
+			// Vue élève : la règle de sa propre page, date comprise (L241)
+			show_corrections: isTeacherMode || exercises.some((e) => e.correction_visible),
 			class_name: formatClassNames(targetClasses),
 			// L'aperçu est le geste du professeur : il n'est jamais en
 			// consultation seule, ce mode ne concerne que l'élève archivé.

@@ -1,0 +1,16 @@
+{
+	"title": "Vrai ou faux : volley-ball, suite, angle et convexité",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": [
+		"equations-differentielles",
+		"denombrement",
+		"limites-suites",
+		"geometrie-espace",
+		"convexite"
+	],
+	"points": ["TSPE-607", "TSPE-318", "TSPE-319", "TSPE-578", "TSPE-354", "TSPE-420", "TSPE-596"],
+	"tags": [],
+	"official": null,
+	"notes": ["Question 5 : « ]0 ; +∞] » corrigé deux fois en « ]0 ; +∞[ »."]
+}

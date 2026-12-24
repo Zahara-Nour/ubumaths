@@ -109,6 +109,7 @@ describe('blocs d’affichage dans un élément : lecture', () => {
 		'yohaku',
 		'echiquier',
 		'engrenages',
+		'tri',
 		'operation',
 		'qr',
 		'simulation',

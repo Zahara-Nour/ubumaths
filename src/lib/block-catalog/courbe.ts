@@ -144,10 +144,10 @@ export const courbeEntry: BlockCatalogEntry = {
 				},
 				{
 					key: 'aire',
-					values: 'f ; a ; b (f ; 0 ; 2)',
+					values: 'f ; a ; b (f ; 0 ; 2) ou f ; g ; a ; b, puis hachures',
 					defaultValue: 'aucune',
 					description:
-						'Colore l’aire sous la courbe de f entre a et b. La ligne peut se répéter, 10 au plus.'
+						'Colore l’aire sous la courbe de f entre a et b, ou entre les courbes de f et de g. Le mot hachures, en fin de ligne, remplace la couleur par des hachures. La ligne peut se répéter, 10 au plus.'
 				},
 				{
 					key: 'axes',

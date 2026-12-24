@@ -2,19 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, règles des acquis et des révisions validées._
+_Mis à jour le 2026-12-24, expressions imbriquées mergées (#4521), question L1 posée à David._
 
-- **État** : étapes 1 à 3 finies. Bloc en prod (v0.171.0), 7 modèles du lot 1 publiés. David a choisi la
-  **récréation** (étape 4) ; phase 0 commencée, arrêtée à la question 1 (compte comme du travail ?).
-- **Prochaine action** : le chantier [regles-reponses](regles-reponses-progress.md) passe **avant** la
-  récréation (§ Règle générale, en fin de journal). Ensuite, questions 2 à 5 de
-  [nouveau-defi.md](../pratiques/nouveau-defi.md), une par message ; puis lot 2 (tangente, centre, carré).
-- **En attente de David** : rien ici ; voir `regles-reponses`.
+- **État** : étapes 1 à 4 finies, récréation mergée (#4519), le jeu `/games/epures` part au prochain
+  `deploy:prod`. Expressions imbriquées et libres admises dans une épure (#4521, mergée).
+- **Prochaine action** : réponse de David à L1 (posée, recommandé : oui), puis L2 et L3, une par une ; puis
+  modèles, puis l'épure du jour et le classement de l'école.
+- **En attente de David** : § Lot 2, questions L1 à L3 (et le `deploy:prod`, quand il veut).
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
-  (les messages du juge la citent) ; points cachés non comptés comme départ ; `hauteur(A, B, C)` refusée
-  sur papier uni (écrire `perpendiculaire(A, BC)`) ; instruction imbriquée
-  (`perpendiculaire(A, droite(O, A))`) : la droite attendue lue est l'intérieure (§ Les deux
-  vérifications), à corriger avant le lot 2.
+  (les messages du juge la citent) ; points cachés non comptés comme départ ; tout point dont la solution se
+  sert doit être dans la fenêtre ; centre d'un cercle : `c = cercle_circonscrit(A, B, D)`, jamais un centre
+  O caché (« déjà dans la figure »).
 - **Worktree** : aucun ; en ouvrir un neuf pour la suite.
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 3 de
@@ -257,3 +255,91 @@ Déjà décidé ([ADR 0038](../adr/0038-contenu-d-une-trace.md)) : une trace par
 - **Existant en prod** : 16 points acquis, dont 13 en un seul jour (7 élèves). David : on les **recalcule**.
 - **À reprendre dans le code** : `update_student_point_state`, `reviewBestOfDay` et ses appels ; `isPointLost`
   (Mathoux) croirait « perdu » un point réussi un seul jour et endormirait le Mathou.
+
+## Étape 4 : la récréation (2026-12-23)
+
+**Tranché par David (« je valide », 2026-12-23)** :
+
+- **Q1** compte comme du travail : oui ([ADR 0060](../adr/0060-reponses-comptees-partout-acquis-sur-deux-jours.md)).
+- **Q2** jouable sans compte ; gains (et classement, plus tard) réservés aux élèves connectés.
+- **Q3** campagne de 20 épures, les 20 variations des 7 modèles publiés ; avancement dans le navigateur.
+- **Q4** épure du jour et classement de l'école : **après le lot 2** (7 constructions, la même reviendrait chaque semaine).
+- **Q5** une gidouille par jour, à la première épure réussie, rejugée par le serveur.
+- **Juste mais trop longue** : pas gagnée, aucun gain, mais réponse enregistrée **juste**, comme en série.
+
+### Phase 0 (validée par David le 2026-12-23, accès aux données et ajouts compris)
+
+**Nominal**
+
+1. Carte « Les Épures d'Achras » dans « Jeux », page publique `/games/epures`.
+2. 20 épures numérotées, les mêmes figures pour tous : médiatrice (1 à 3), milieu (4 à 6), triangle équilatéral
+   (7 à 9), bissectrice (10 à 12), perpendiculaire (13 et 14), hauteur (15 à 17), parallèle (18 à 20).
+3. L'énoncé est celui du modèle, sans décor. Le nombre de gestes visé et le nombre de gestes tracés sont affichés.
+4. Juste et dans le budget : épure gagnée, la suivante s'ouvre. Moins de gestes que l'auteur : gagnée aussi.
+5. Juste mais trop longue : « Juste, mais en 5 gestes : on peut en 3. » Pas gagnée ; **la suivante s'ouvre quand même**.
+   L'élève peut effacer et recommencer.
+6. Élève connecté : chaque construction vérifiée, juste ou fausse, compte comme une réponse au modèle.
+7. Première épure gagnée du jour : 1 gidouille. Valeur pour le bonus de la semaine : 2 (épures 1 à 6), 3 (7 à 12),
+   4 (13 et 14), 5 (15 à 20).
+
+**Limite**
+
+8. Sans compte, prof ou parent : tout se joue, rien n'est enregistré ni gagné.
+9. Élève sans consentement parental : pareil, avec le message habituel.
+10. Élève sans école : la réponse compte, pas de gidouille.
+11. Épure déjà gagnée : elle se rejoue, la réponse compte, pas de seconde gidouille le même jour.
+12. Autre appareil ou navigateur effacé : on repart de l'épure 1.
+13. Même construction revérifiée sans rien changer : une seule réponse.
+14. Ni indice ni corrigé dans le jeu.
+
+**Erreur**
+
+15. Construction fausse ou tracée à l'œil : message habituel du juge, rien d'effacé.
+16. Envoi forgé (épure inconnue, construction illisible) : 400, rien d'enregistré ni versé.
+17. Serveur en panne : l'épure reste gagnée à l'écran, « Gidouille non enregistrée, réessaie plus tard ».
+18. Réponse non enregistrée : la gidouille est versée quand même, l'erreur est journalisée.
+19. Modèle dépublié : l'épure est dite indisponible et ne bloque pas la suivante.
+
+**Base et accès** : une migration additive, le type `epures` dans la liste blanche de `credit_daily_game_reward`. Aucune
+table. **Personne ne lit rien de plus qu'avant.**
+
+**Compendium** : une ligne à la fiche du Professeur Achras.
+
+**Ajouts de Claude, validés avec le reste** : la suivante s'ouvre après une épure juste mais trop longue (5), les
+valeurs du bonus de la semaine (7), ni indice ni corrigé (14).
+
+### Écriture (2026-12-23)
+
+- `src/lib/games/epures/` (campagne, juge, avancement), `src/lib/server/games/epures-modeles.ts` (variation + graine
+  8100 + n), `epures.ts`, route `POST /api/games/epures`, `EpurePartie.svelte`, page, catalogue, plan du site.
+- Épure indisponible → 404 `epure_indisponible` ; construction illisible → 400.
+- Intégration rouge sans la migration (gidouille en échec, libellés absents), verte avec.
+- Vu à l'écran (téléphone, 390 px) : les 20 figures ; médiatrice fausse, trop longue, gagnée au toucher
+  (`e2e/verifs/epures-achras.spec.ts`).
+- Revues sans finding bloquant (code, sécurité). Corrigé : figure pleine annoncée, épure changée depuis l'ouverture
+  de la page dite sans « Réessayer », envoi perdu qui repart. Gardé : page sans cache (20 tirages, 11 à 46 ms).
+
+## Lot 2 : les expressions imbriquées, puis la phase 0 (2026-12-24)
+
+**Corrigé** : l'objet attendu est celui que vaut l'expression, plus le premier objet étiqueté ; dans une épure,
+`droite` et `point` admettent toute expression (la solution prouve la faisabilité) ; compas ouvert au hasard
+(D4) admis aussi pour `hauteur(…)`, une perpendiculaire, une parallèle ou une bissectrice imbriquées. Revue Opus :
+rien de bloquant ; corrigés aussi, points de la solution hors de la fenêtre et droite attendue déjà tracée.
+Pas fait : aucune garde contre deux croisements presque confondus (droite et cercle quasi tangents).
+
+**Sonde sur le vrai juge** (une figure par construction) :
+
+| Construction                                    | Gestes de la solution essayée | Garde                                           |
+| ----------------------------------------------- | ----------------------------- | ----------------------------------------------- |
+| Tangente en A au cercle de centre O (O visible) | 4                             | passe                                           |
+| Centre d'un cercle, A et B marqués dessus       | 5                             | passe                                           |
+| Carré de côté [AB]                              | -                             | refusé : `carre` n'est pas admis dans une épure |
+
+Ces nombres sont ceux des solutions essayées, pas des minimums prouvés.
+
+**Questions à poser à David** (sans réponse à ce jour) :
+
+- **L1** : l'élève peut-il prendre un point **au hasard sur un cercle** déjà tracé (tangente, centre) ? Le juge
+  le compte aujourd'hui « à l'œil ».
+- **L2** : quelles constructions dans le lot 2, et à quel niveau ?
+- **L3** : le carré : étendre l'épure à `carre`, ou le laisser hors du lot ?

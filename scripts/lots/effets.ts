@@ -21,6 +21,7 @@ import { copyFileSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { lancementZsh } from './commandes.ts';
 
 // Types
 
@@ -128,20 +129,14 @@ export function fenetreExiste(session: string, nom: string): boolean {
 	return r.status === 0 && r.stdout.split('\n').includes(nom);
 }
 
-/**
- * Une fenêtre tmux qui lance `commande` (zsh) depuis `dossier`. Rien de la
- * session qui lance ne passe à la nouvelle (variables CLAUDE*).
- */
+/** Une fenêtre tmux qui lance `commande` (zsh) depuis `dossier`. */
 export function ouvrirFenetre(
 	session: string,
 	nom: string,
 	dossier: string,
 	commande: string
 ): boolean {
-	const variables = Object.keys(process.env)
-		.filter((k) => k.startsWith('CLAUDE'))
-		.flatMap((k) => ['-u', k]);
-	const lancement = ['env', ...variables, 'zsh', '-lc', commande];
+	const lancement = lancementZsh(commande, Object.keys(process.env));
 	return tmux(['has-session', '-t', session])
 		? tmux(['new-window', '-d', '-t', `${session}:`, '-n', nom, '-c', dossier, ...lancement])
 		: tmux(['new-session', '-d', '-s', session, '-n', nom, '-c', dossier, ...lancement]);

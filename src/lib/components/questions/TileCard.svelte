@@ -97,7 +97,8 @@
 	// (comme l'ancienne fenêtre de choix), calculé pour la seule variation affichée
 	let choosable = $derived.by(() => {
 		const variation = template.variations?.[current];
-		if (!onchoicechange || !variation || !mayBeChoice(variation)) return false;
+		if (!onchoicechange || !variation || !mayBeChoice(variation, template.shared?.statement))
+			return false;
 		const example = variationExample(template, current, generateInstance);
 		return example !== null && canBeChoice(example);
 	});

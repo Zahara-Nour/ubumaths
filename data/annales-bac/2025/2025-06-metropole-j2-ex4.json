@@ -1,0 +1,32 @@
+{
+	"title": "Le freinage d'un chariot de manège",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"derivation",
+		"equations-differentielles",
+		"limites-fonctions",
+		"continuite-tvi",
+		"calcul-integral"
+	],
+	"points": [
+		"TSPE-404",
+		"TSPE-464",
+		"TSPE-470",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-580",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-488",
+		"TSPE-492"
+	],
+	"tags": [],
+	"official": "25-MATJ2ME1",
+	"notes": [
+		"Partie A, question 2 : « doit-être prévue » corrigé en « doit être prévue ».",
+		"Figure 2 : grille de 1 en 1 (papier millimétré au cinquième dans le sujet) ; l'asymptote se lit « un peu en dessous de 23 », et non 22,8.",
+		"Figure 2 : le bloc courbe refuse le nom Δ ; l'asymptote est désignée dans la légende.",
+		"C.2 : avec α ≈ 4,7, on trouve 20,95 ; avec une valeur plus précise de α, 20,94."
+	]
+}

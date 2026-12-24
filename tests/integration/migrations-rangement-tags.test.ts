@@ -751,6 +751,31 @@ describe('cas synthétique (générateur)', () => {
 		});
 	});
 
+	it('rollback : un modèle déplacé à la main depuis la migration garde aussi ses tags ; les autres sont défaits (L245)', async () => {
+		await enTransaction(pg, async () => {
+			// Point posé sur la notion : le tag reste permis quand le modèle remonte sur elle
+			const deplace = cas.ranges[1];
+			expect(deplace.sousNotion).not.toBeNull();
+			const notion = `${deplace.branche} > ${deplace.notion}`;
+			await poserEtatProd(pg, cas);
+			await pg.query(readFileSync(cas.migration, 'utf-8'));
+			await pg.query(
+				'update public.question_templates set classification_node_id = $2 where id = $1',
+				[deplace.id, await nodeIdByPath(pg, notion)]
+			);
+			await pg.query(extractRollback(cas.migration));
+			const annule = await lireEtat(pg, cas);
+			expect(annule.noeuds.get(deplace.id)).toBe(notion);
+			expect(annule.tags).toEqual(
+				[...tagsAvant(cas), ...deplace.points.map((code) => `${deplace.id}§${code}`)].sort()
+			);
+			// Témoin : les modèles restés sur le nœud posé sont bien défaits
+			const autres = cas.ranges.filter((m) => m.id !== deplace.id);
+			expect(autres.map((m) => annule.noeuds.get(m.id))).toEqual(autres.map(() => '∅'));
+			expect(annule.trigger).toBe('O');
+		});
+	});
+
 	it('un point du lot archivé fait échouer la migration (résolution stricte)', async () => {
 		await enTransaction(pg, async () => {
 			await poserEtatProd(pg, cas);

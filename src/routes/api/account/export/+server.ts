@@ -22,6 +22,11 @@ import type { RequestHandler } from './$types';
 import { requireAuth } from '#lib/server/middleware/auth.ts';
 import { rateLimit } from '#lib/server/middleware/rateLimit.ts';
 import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
+import {
+	EXPORT_SIGNED_URL_TTL,
+	signBugReportScreenshots
+} from '#lib/server/bug-report-screenshots.ts';
+import type { Json } from '#lib/types/database.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/account/export');
@@ -32,6 +37,20 @@ const PAGE_SIZE = 1000;
 /** Colonnes des Bêtes exportées (La Descente de la Vistule). */
 const BEAST_COLUMNS =
 	'beast_key, kind, province, point_id, max_hp, hp, appeared_at, leaves_at, defeated_at, rewarded_gidouilles';
+
+/** Colonnes des signalements exportées : pas `resolved_by`, l'identité de l'admin qui a répondu. */
+const BUG_REPORT_COLUMNS =
+	'id, category, severity, title, description, page_url, user_agent, viewport_size, session_context, screenshot_path, auto_generated, status, resolution_notes, resolved_at, created_at, updated_at';
+
+/**
+ * Contexte d'un signalement sans la copie du journal d'erreurs que portent les plus anciens :
+ * ce journal est réservé à l'admin (décision du 2026-10-13).
+ */
+function withoutErrorLog(context: Json | null): Json | null {
+	if (!context || typeof context !== 'object' || Array.isArray(context)) return context;
+	const { recentErrors: _errors, slowRequests: _requests, ...rest } = context;
+	return rest;
+}
 
 /**
  * Toutes les lignes d'une lecture, page par page : le plafond de 1 000 lignes de
@@ -97,6 +116,7 @@ export const GET: RequestHandler = async ({ locals }) => {
 			beastsResult,
 			combatMovesResult,
 			buddyResult,
+			bugReportsResult,
 			lastVisitResult
 		] = await Promise.all([
 			// Profile data
@@ -289,6 +309,17 @@ export const GET: RequestHandler = async ({ locals }) => {
 				.eq('student_id', userId)
 				.maybeSingle(),
 
+			// Signalements « Un souci ? » (écart T58), que l'élève relit déjà dans « Mes signalements »
+			readAllPages((from, to) =>
+				supabase
+					.from('bug_reports')
+					.select(BUG_REPORT_COLUMNS)
+					.eq('user_id', userId)
+					.order('created_at')
+					.order('id')
+					.range(from, to)
+			),
+
 			// Jeux — jour du dernier passage et retour à fêter (Palotin triste au retour,
 			// 2026-10-21). Lisibles par le serveur seul (aucune policy) : lus au client
 			// service, filtrés sur l'identité de la SESSION.
@@ -341,9 +372,25 @@ export const GET: RequestHandler = async ({ locals }) => {
 			throw new Error(`student_buddies illisible : ${buddyResult.error.message}`);
 		}
 
+		if (bugReportsResult.error) {
+			throw new Error(`bug_reports illisible : ${bugReportsResult.error.message}`);
+		}
+
 		if (lastVisitResult.error) {
 			throw new Error(`student_last_visits illisible : ${lastVisitResult.error.message}`);
 		}
+
+		// Image d'un signalement : lien d'un jour, signé avec les droits de l'élève. Image
+		// illisible : lien nul, `screenshot_path` dit qu'elle existe
+		const bugReports = await signBugReportScreenshots(
+			supabase,
+			bugReportsResult.data.map((report) => ({
+				...report,
+				session_context: withoutErrorLog(report.session_context),
+				screenshot_url: null
+			})),
+			EXPORT_SIGNED_URL_TTL
+		);
 
 		// Step 4: Build export object
 		const profile = profileResult.data;
@@ -392,7 +439,8 @@ export const GET: RequestHandler = async ({ locals }) => {
 					'gaming',
 					'rewards',
 					'classes',
-					'tuteur'
+					'tuteur',
+					'signalements'
 				]
 			},
 
@@ -452,6 +500,11 @@ export const GET: RequestHandler = async ({ locals }) => {
 			// Tuteur IA
 			tuteur: {
 				conversations: tutorConversationsResult.data || []
+			},
+
+			// Signalements « Un souci ? »
+			signalements: {
+				envoyes: bugReports
 			},
 
 			// Classes

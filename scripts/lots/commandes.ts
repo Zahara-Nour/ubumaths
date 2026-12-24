@@ -4,7 +4,7 @@
  *
  * Communes à `pnpm ecarts lancer`, `pnpm outils lancer` et au tri du matin de
  * la tâche de nuit (`scripts/nuit/`). Rien ne s'y exécute : ce sont des
- * chaînes pour `zsh -lc`, testées par les tests de chaque commande.
+ * chaînes pour `zsh -ilc`, testées par les tests de chaque commande.
  */
 
 // Types
@@ -18,7 +18,7 @@ export interface SessionClaude {
 	argument: string;
 	/** Nom de la session et de Remote Control. */
 	nom: string;
-	/** Dossiers mis en tête du `PATH` (launchd ne charge pas `.zshrc`). */
+	/** Dossiers mis en tête du `PATH` (tâche de nuit : launchd part d'un `PATH` minimal). */
 	chemins?: string[];
 }
 
@@ -27,6 +27,17 @@ export interface SessionClaude {
 /** Guillemets simples pour zsh, sans rien laisser interpréter. */
 export function citer(texte: string): string {
 	return `'${texte.replaceAll("'", `'\\''`)}'`;
+}
+
+/**
+ * Le lancement de `commande` dans une fenêtre tmux. Rien de la session qui
+ * lance ne passe à la nouvelle (variables CLAUDE* parmi `variables`).
+ * `-i` fait lire `~/.zshrc`, où vit `SUPABASE_ACCESS_TOKEN` : sans lui, le MCP
+ * Supabase de la session répond « Unauthorized » (L240).
+ */
+export function lancementZsh(commande: string, variables: string[]): string[] {
+	const retirees = variables.filter((v) => v.startsWith('CLAUDE')).flatMap((v) => ['-u', v]);
+	return ['env', ...retirees, 'zsh', '-ilc', commande];
 }
 
 /** Claude sur `argument`, nommé `nom`, avec Remote Control. */

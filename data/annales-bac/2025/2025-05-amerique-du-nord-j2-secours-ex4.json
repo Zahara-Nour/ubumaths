@@ -1,0 +1,10 @@
+{
+	"title": "Une suite où chaque terme dépend des deux précédents",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites"],
+	"points": ["TSPE-386", "TSPE-385", "TSPE-395", "1SPE-377", "1SPE-225", "1SPE-231"],
+	"tags": [],
+	"official": null,
+	"notes": []
+}

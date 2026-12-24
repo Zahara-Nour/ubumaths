@@ -378,7 +378,7 @@ Deux référentiels, deux usages (la famille A, ex-`skills`, n'existe plus :
   pas le cache d'un élève supprimé (cascade d'un compte : ses caches partent avec lui).
 - **Contenu d'une trace** ([ADR 0038](../adr/0038-contenu-d-une-trace.md), `20261111092522`) :
   colonnes facultatives `place` (lieu : `flash_cards`, `typing`, `mock_test`, `number_race`, `review`,
-  `evaluation`, `descente`, `grand_prix`), `response_ms`, `allotted_ms`, `end_reason` (`validated` / `timeout`), `seed`,
+  `evaluation`, `descente`, `grand_prix`, `czar`, `recreation`), `response_ms`, `allotted_ms`, `end_reason` (`validated` / `timeout`), `seed`,
   `answer_parts` (une chaîne par case) et `part_verdicts` (juste / faux par case). Bornes **et**
   cohérence par lieu en CHECK, parce que l'élève insère ses traces directement par PostgREST :
   50 cases, 2 000 caractères par case et 10 000 en tout (`trace_answer_parts_valid`), durées 0-24 h ; durées et fin
@@ -386,10 +386,10 @@ Deux référentiels, deux usages (la famille A, ex-`skills`, n'existe plus :
   `mock_test` / `number_race`, avec autant de verdicts que de cases ; sans lieu, aucune de ces
   colonnes (anciennes traces). Mêmes lecteurs que le reste de la ligne : l'élève, le professeur.
   Une trace `evaluation` (contrôle), `descente` (combat de la Descente de la Vistule),
-  `grand_prix` (Grand Prix de Phynances, ni durée ni réponse) ou `czar` (Bataille contre le Czar,
-  idem) est **écrite par le serveur seulement** : la policy `skill_attempts_insert_own_student` la
-  refuse à l'élève (`place not in ('evaluation', 'descente', 'grand_prix', 'czar')`,
-  `20261111111212`, `20261118060323`, `20261210055258` puis `20261213113628`) ; ses traces sans
+  `grand_prix` (Grand Prix de Phynances, ni durée ni réponse), `czar` (Bataille contre le Czar,
+  idem) ou `recreation` (Comptes de Mère Ubu, Épures d'Achras, idem) est **écrite par le serveur seulement** : la policy `skill_attempts_insert_own_student` la
+  refuse à l'élève (`place not in ('evaluation', 'descente', 'grand_prix', 'czar', 'recreation')`,
+  `20261111111212`, `20261118060323`, `20261210055258`, `20261213113628` puis `20261223182011`) ; ses traces sans
   lieu restent acceptées.
   **Répondu en QCM** (`20261121234509`, idée 4 du chantier `idees-format`) : `answered_as_choice`,
   faux par défaut, vrai quand l'élève a répondu en QCM à une case que le prof a mise « en QCM » ;
@@ -769,8 +769,10 @@ _Vérifié le 2026-12-13._
   (`reorder_worksheet_exercises` / `_sections`) : brouillon, ou lignes d'une version en préparation.
   **Affectations** (PR 1c, `20261204055137`, déclencheurs invoker) : une affectation ne désigne
   qu'une version **prête** de sa fiche, à la création comme au changement (`VF006`) ; au changement
-  de version, les réglages « correction visible » (`worksheet_assignment_exercise_settings`) passent
-  sur la ligne de même `line_id`, celui d'un exercice absent de la nouvelle version est effacé
+  de version, les réglages « correction visible » (`worksheet_assignment_exercise_settings`) sont
+  recopiés sur la ligne de même `line_id` (`20261223213441`) : la version quittée garde les siens,
+  qu'un ancien membre lit encore (une correction masquée le reste pour lui, L242) ; un exercice
+  absent de la nouvelle version n'y a pas de réglage et reprend le défaut s'il revient ensuite
   (Q14) ; les signalements restent sur la ligne de l'ancienne version. `line_id` et
   `worksheet_version_id` d'une ligne ou d'une section ne changent plus après création (`VF007`).
   Une version prête d'une fiche publiée garde sa **composition** (`20261204133101`) : ni ajout, ni
@@ -1225,7 +1227,7 @@ _Vérifié le 2026-12-08._
 
 ### Jeux, défis et récompenses
 
-Jeux (démineur, 2048, Mathémo, Comptes de Mère Ubu, combats), énigmes, succès, compagnons et économie (gidouilles, cartes
+Jeux (démineur, 2048, Mathémo, Comptes de Mère Ubu, Épures d'Achras, combats), énigmes, succès, compagnons et économie (gidouilles, cartes
 VIP, récompenses hebdomadaires). Détail : [jeux-et-economie.md](jeux-et-economie.md),
 [buddy-palotins.md](buddy-palotins.md). Pivots : `minesweeper_games`, `riddles` → `riddle_attempts`,
 `achievements` → `student_achievements`, `student_buddies`, `reward_events`, `gidouilles_activity`.
@@ -1309,6 +1311,9 @@ sur 24 heures glissantes**, coupé au plafond, libellé « Descente : victoire c
 en combat sont des traces au lieu `descente`, que la policy d'insertion de l'élève refuse ; le
 prof (source `teacher`) et l'admin peuvent en écrire, comme pour `evaluation` (leurs policies ne
 filtrent pas le lieu). Les deux tables figurent dans l'export RGPD (`src/routes/api/account/export/+server.ts`). Test : `tests/integration/descente-fondations.test.ts`.
+Les Épures d'Achras (migration `20261223215719`, chantier `epures-achras`) : le type de jeu `epures` seul, mêmes liste
+blanche, contraintes et libellés, aucune table. Test : `tests/integration/epures-achras.test.ts`.
+
 Les Comptes de Mère Ubu, jeu de récréation (migration `20261219210445`, chantier `comptes-mere-ubu`) :
 type de jeu `comptes` de `record_game_reward` (liste blanche de `credit_daily_game_reward`,
 contraintes de `daily_game_rewards` et `weekly_best_rewards`, libellés « Comptes de Mère Ubu : … »

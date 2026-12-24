@@ -71,6 +71,7 @@ import type { TrousNode } from '../types/trous';
 import { displayedTrousLabels, TROUS_RESERVE_COLUMNS } from '../utils/trous';
 import { generateQrTypst } from './qr-typst';
 import { generateEngrenagesTypst } from './engrenages-typst';
+import { generateTriTypst } from './tri-typst';
 import { generateScratchTypst } from './scratch-typst';
 import { generateHorlogeTypst } from './horloge-typst';
 import { generateTortueTypst } from './tortue-typst';
@@ -547,6 +548,9 @@ function generateBlock(node: BlockNode, options: ResolvedTypstTranspilerOptions)
 		case 'engrenages':
 			// Engrenages : la figure à l'arrêt (l'animation est réservée au corrigé à l'écran)
 			return generateEngrenagesTypst(node);
+		case 'tri':
+			// Tri animé : les barres dans l'ordre de départ
+			return generateTriTypst(node);
 		case 'scratch':
 			return generateScratchTypst(node);
 		case 'horloge':

@@ -1499,8 +1499,13 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    construit et ouvert au hasard construit ses croisements avec les traits droits construits
    (`freeOpening`, David, 2026-12-22), sauf sur la droite cherchée. La solution de l'auteur (`tracer:`) est calculée par `resolveEpure`
    (`positions-setup.ts`, `FigureShapes.epure`) ; `assertConstructionChecks` la fait juger à chaque
-   tirage, croisements dans la fenêtre compris (`assertEpure`), et la correction la dessine, écran et PDF
-   (`CorrectionStep.epure`). Écartée des jeux de classe (`construction.epure` de la case).
+   tirage, points et croisements dans la fenêtre compris (`assertEpure`), et la correction la dessine, écran et PDF
+   (`CorrectionStep.epure`). Cette solution prouve que la construction se fait : `droite` et `point` y
+   admettent toute expression, imbriquée comprise (`droite t = perpendiculaire(A, droite(O, A))`, `proven`
+   de `assertLines` et `assertPoints`) ; sans `gestes:`, la liste des constructions sur papier uni reste
+   fermée. L'objet attendu est celui que VAUT le nom interne (`expectedElement`, `FigureScene.elementIdOf`),
+   jamais le premier objet étiqueté : les appels intérieurs portent la même étiquette. Écartée des jeux
+   de classe (`construction.epure` de la case).
    Vérification `point A' = <expression>`
    (outil point, réponse `point(x;y)`, `construction/point.ts`, lot 2a du chantier) : l'élève place des
    points, non nommés, jugés comme un ensemble (chaque point attendu touché, aucun de trop ; traits de
@@ -2553,10 +2558,17 @@ tolérance de la bonne réponse (`isFuzzyTextMatch`, `text-answer.ts` : casse, a
 frappe dès 5 lettres : « sphre » déclenche « sphère », « cine » ne déclenche pas « cône ») ; une erreur
 prévue que la correction jugerait juste (l'attendu ou une autre réponse juste, à une faute près) fait
 échouer le tirage (« serait jugée juste »), une erreur prévue vide après tirage est retirée. Jamais posée en QCM. Autre case qu'une écriture
-mathématique ordinaire ou une case texte tapée (choix, geste, figure, case d'un bloc, case signe /
+mathématique ordinaire, une case texte tapée ou une case choix (geste, figure, case d'un bloc, case signe /
 marque / flèche d'un tableau, `rulesSuffice`, `orderIndependent`, réponse jugée sur autre chose que
 l'attendu : primitive, solution d'équation différentielle, résolution ligne par ligne, droite
-paramétrique) : génération refusée, message situé. Case `valeur`
+paramétrique) : génération refusée, message situé. **Case choix écrite par l'auteur** (outil 124,
+2026-12-23 ; `choice-errors.ts`) : un message par mauvaise option, `answer` = son indice d'origine
+(0 = la première écrite, calculable : `{{k}}`). L'élève lit le message de l'option cochée ; avec
+`plusieurs: oui`, celui de **chaque** mauvaise option cochée (`expectedErrorsOf`), jamais rien pour une
+bonne option oubliée. Bonne réponse ou numéro calculés qui tombent sur la même option : message retiré
+de ce tirage. Refusés : option inexistante, deux messages en dur pour une option, message sur une
+bonne réponse quand tout est écrit en dur. Une case choix sans message ne donne pas d'avertissement.
+Garde : `generation-case-choix-erreurs.test.ts`. Case `valeur`
 d'un tableau à compléter (valeur, limite ; chantier `variation-limite-infinie`) : erreurs prévues
 résolues comme pour une case de calcul, un infini écrit en LaTeX par `infinityToken`. Le rejeu de
 `checkTemplate` répond chaque erreur prévue de chaque tirage et refuse le modèle si elle n'est pas
@@ -2571,9 +2583,11 @@ ligne « Types d'erreur » des erreurs d'une question ([evaluations.md](evaluati
 (« Ajouter une erreur prévue ») ; trois champs : « Si l'élève répond » (`answer`), « Lui écrire »
 (`message`), « Nom court » facultatif (`label`, retiré quand il est vide : Zod refuse la chaîne
 vide) ; la dernière erreur retirée remet `expectedErrors` à `undefined`. Ligne sans réponse ou
-sans message : signalée sur la ligne (Zod refuse l'enregistrement). Pas sur une case choix ni une
-figure de travail : une telle case qui garde des erreurs prévues (case devenue choix) le dit et offre
-« Retirer » (sinon la génération échoue) ; sous une case texte tapée (outil 103), l'éditeur
+sans message : signalée sur la ligne (Zod refuse l'enregistrement). Case choix (`ChoiceCaseEditor`) :
+un champ « Message si l'élève coche ce choix » sous chaque mauvaise option, puis son nom court ;
+supprimer un choix renumérote les messages, une option devenue bonne garde le sien et demande de
+l'effacer, une erreur prévue d'aucun choix (case devenue choix) est signalée et se retire. Figure de
+travail qui garde des erreurs prévues : elle le dit et offre « Retirer » (sinon la génération échoue) ; sous une case texte tapée (outil 103), l'éditeur
 s'affiche sans « Jamais en QCM » (`textCase`), avec un mot pour exemple (« sphère »).
 Garde : `AnswerEditor-erreurs-prevues.svelte.test.ts`.
 
@@ -2605,7 +2619,7 @@ serveur le lit sur la copie figée. Réussite en QCM = demi-réussite pour la r�
 en QCM (`generateSRSInstance(template, { asChoice: true })`, variation où `mayBeChoice` tirée de
 préférence) ; le suivi des points du programme la compte comme une réussite (Q1, 2026-11-22).
 Réglage proposé au prof (panier, éditeur de série) seulement pour une variation qui peut se poser en
-QCM : `mayBeChoice(variation)` lit le modèle seul (une case, erreurs prévues, pas de veto), puis
+QCM : `mayBeChoice(variation)` lit le modèle seul (une case qui n'est pas déjà un choix, erreurs prévues, pas de veto), puis
 `canBeChoice(instance)` tranche sur l'exemple tiré de la variation (mêmes conditions que le tirage).
 Gardes : `choice-from-errors.test.ts`, `choice-eligibility.test.ts`, `AnswerEditor-jamais-en-qcm.svelte.test.ts`,
 `VariationPicker.svelte.test.ts`.
