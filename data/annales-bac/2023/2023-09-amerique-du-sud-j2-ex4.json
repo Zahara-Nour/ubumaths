@@ -1,0 +1,32 @@
+{
+	"title": "Une courbe enfermée dans un parallélogramme",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"logarithme",
+		"exponentielle",
+		"derivation",
+		"limites-fonctions",
+		"continuite-tvi",
+		"convexite"
+	],
+	"points": [
+		"TSPE-581",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-595",
+		"TSPE-430",
+		"TSPE-420",
+		"TSPE-417",
+		"TSPE-444",
+		"1SPE-272"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : comparé à la version typ et à l'image.",
+		"Virgule manquante ajoutée après « la courbe 𝒞f » dans la présentation du graphique ; « et que, pour tout réel x » pour « et pour tout réel x ».",
+		"Figure refaite avec le bloc figure : mêmes points, même fenêtre (−6 à 6 ; −1 à 5).",
+		"Points TCOMP non ajoutés : hésitation, car l'exercice s'appuie surtout sur la convexité et sur un parallélogramme démontré par vecteurs."
+	]
+}
