@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, après l'essai de la décision 2 (v0.175.0 en ligne)._
+_Mis à jour le 2026-12-24, décision 2 adoptée, phase 0 de la PR 7 à valider._
 
 - **État** : PR 1 (#4446), PR 2 (#4452), PR 3 (#4463), PR 4 (#4472), PR 5 (#4497, partage des tests ciblés entre les shards au-delà de 50) et PR 6 (#4499, calcul des tests liés en échec → job rouge au lieu de la suite entière) mergées.
-- **Prochaine action** : (1) si David adopte la décision 2 : phase 0 puis PR sur `scripts/deploy-prod.sh` (avancer `production` dès le tag, ne plus lire le statut `failure` de Vercel comme une construction ratée, relance de la CI inchangée) et amendement de l'ADR 0021 ; (2) à la mise en prod suivante, lire la ligne `ignoreCommand : … dernier déploiement …` du journal de construction de Vercel ; (3) décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards). Essai de la décision 2 fait le 2026-12-24 : section en fin de journal. Cron de la suite entière : David a dit non (2026-12-24), il reste à 2 heures.
-- **En attente de David** : adopter ou non la décision 2 après l'essai (question posée le 2026-12-24 : Vercel bascule seul après un rouge relancé, gain d'environ 3 minutes par mise en prod).
+- **Prochaine action** : (1) PR 7, décision 2 adoptée par David le 2026-12-24 : phase 0 écrite en fin de journal, **à faire valider avant de coder** ; puis tests rouges, `scripts/deploy-prod.sh`, ADR 0021 amendé ; (2) à la mise en prod suivante, lire la ligne `ignoreCommand : … dernier déploiement …` du journal de construction de Vercel ; (3) décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards). Cron de la suite entière : David a dit non (2026-12-24), il reste à 2 heures.
+- **En attente de David** : validation de la phase 0 de la PR 7 (section « Décision 2 adoptée », 6 comportements ; point à regarder : la garde 2, qui lit Vercel avant d'avancer `production` tôt).
 - **Pièges en cours** : un job de tests rouge « Calcul des tests liés en échec » se relance (si l'échec revient : étiquette `ci-complete` puis « Re-run all jobs », pas « Re-run failed jobs ») ; vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`) ; un rouge de `suite-entiere-main.yml` est rejoué au passage suivant, qui peut venir 2 à 7 heures plus tard (créneaux sautés par GitHub) ; un test qui lit les séries doit écrire `scripts/series/chapitres` en clair ; une autre session tient `ubumaths-wt-faille-parse5` : ne pas y toucher.
 - **Worktree / branche** : aucun.
 
@@ -281,3 +281,22 @@ Réponses aux points que la doc de Vercel n'écrivait pas :
 - **Restent ouverts** : le délai maximal d'attente (le contrôle porte un champ `timeout: 5000`, unité non écrite ; 16 minutes d'attente n'ont rien coupé) ; `VERCEL_GIT_PREVIOUS_SHA` (à lire dans le journal de construction de la mise en prod suivante, ligne `ignoreCommand`).
 
 Gain mesuré : la construction de Vercel (3 min) se fait pendant la CI au lieu d'après. Sans l'annulation, la version aurait été en ligne à la fin de la CI, soit environ 3 minutes plus tôt qu'une mise en prod ordinaire. Le `deploy:prod` lancé en fond s'est arrêté sur le rouge de l'annulation (« Rien n'est mis en prod », faux ce jour-là puisque `production` était déjà avancée).
+
+## Décision 2 adoptée (David, 2026-12-24) : phase 0 de la PR 7, à valider
+
+David : « oui, adopte la décision 2 ». `deploy:prod` avance `production` dès le tag poussé ; c'est Vercel (contrôle « CI Summary », qui retient le domaine) qui empêche la version d'être en ligne avant ses tests. Rien n'est codé avant la validation de cette phase 0.
+
+Comportements de `pnpm deploy:prod` :
+
+1. **Nominal.** Contrôles d'avant inchangés (migrations, « prod = dépôt », `--essai`). Version créée et tag poussé, puis `production` avancée aussitôt. Le script attend ensuite la CI de la version comme aujourd'hui (jobs lents signalés, plantage connu relancé, verrou tenu), puis que le site serve la nouvelle construction, puis vérifie les pages. La construction en ligne « d'avant » est lue juste avant d'avancer `production`.
+2. **Garde avant d'avancer tôt.** Le script lit chez Vercel (lecture seule) que le dernier déploiement de production porte un contrôle « CI Summary » qui retient le domaine. Contrôle absent ou illisible (réglage retiré, CLI déconnectée) : il le dit et revient à l'ordre d'avant, CI verte d'abord, `production` ensuite. Jamais de version en ligne sans ses tests parce qu'un réglage du tableau de bord a changé.
+3. **CI de la version rouge, hors plantage connu.** Arrêt, avec un message vrai : « `production` pointe sur la version, Vercel la retient, l'ancienne version reste en ligne ». Deux suites possibles, écrites dans le message : échec sans lien avec le code → `pnpm deploy:prod --relancer-ci` (Vercel bascule seul au vert) ; vrai défaut → PR, merge, nouveau `deploy:prod` (nouvelle version, l'ancienne retenue ne sert jamais).
+4. **Relance d'un `deploy:prod` dont `production` est déjà sur la version.** Aujourd'hui : « rien à livrer », sortie. Demain : si la CI de cette version n'est pas verte, le script la relance ou l'attend (mêmes règles), puis vérifie le site ; verte et site à jour : « rien à livrer » comme avant.
+5. **Statut « Vercel » du commit.** Tant que la CI n'est pas verte, `failure` n'est plus lu comme une construction ratée. Après le vert, `failure` relu trois fois de suite (90 s) : construction ratée, arrêt comme aujourd'hui.
+6. **CI trop longue** (45 min) : arrêt, même message vrai qu'en 3 ; relancer `deploy:prod` plus tard reprend en 4.
+
+Limite connue, écrite dans la doc et non couverte par du code : relancer au vert la CI d'une vieille version retenue, après qu'une plus récente est en ligne, pourrait remettre la vieille en ligne (non essayé). Le message de 3 dit de ne pas le faire.
+
+Hors de cette PR : `vercel-ignore-build.sh` (point ouvert, lu à la prochaine mise en prod), décision 3.
+
+Tests d'abord (`scripts/__tests__/deploy-prod.test.ts`) : un cas rouge par comportement 1 à 6. Doc dans la même PR : ADR 0021 amendé, `docs/pratiques/git-workflow.md` et les docs que la garde `docs:check-a-jour` désigne. Revue : `code-reviewer` (script de mise en prod, sans donnée d'élève). Branche `ci/vercel-pendant-ci`, worktree `ubumaths-wt-runners-satures`.
