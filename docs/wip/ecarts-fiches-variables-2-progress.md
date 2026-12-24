@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24 : phase 0 écrite, rien codé._
+_Mis à jour le 2026-12-24 : PR 1 codée et relue._
 
-- **État** : écart vérifié, toujours vrai. Les deux champs sont vides en prod.
-- **Prochaine action** : au oui de David, PR 1 (code).
-- **En attente de David** : la phase 0 ci-dessous, retrait de la colonne compris.
+- **État** : David a validé B1 à B4 et le retrait de la colonne (« je te suis », 2026-12-24). PR 1 prête : plus aucune
+  lecture ni écriture des deux champs.
+- **Prochaine action** : après le `deploy:prod` de la PR 1, écrire la PR 2 (migration).
+- **En attente de David** : un `deploy:prod` qui contient la PR 1.
 - **Pièges** : la PR #4563 (`annales-bac` 9b) retire d'autres colonnes d'`exercises` et supprime
   `get_exercise_by_share_token` : écrire la migration de la PR 2 après son merge et sa migration.
 - **Worktree** : `ubumaths-wt-ecarts-fiches-variables-2` (branche `fix/ecarts-fiches-variables-2`).
@@ -50,3 +51,16 @@ _Mis à jour le 2026-12-24 : phase 0 écrite, rien codé._
    avant ; usages à zéro, grep collé dans le message ; tests d'intégration.
 
 Revue des deux PR : `code-reviewer` + `security-auditor`.
+
+## Revues de la PR 1 (2026-12-24)
+
+- `code-reviewer` : aucun défaut bloquant ; exemples de `types.ts` et `instance-generator.ts` corrigés ; bouton
+  « Nouveau problème » sans effet sur la page publique → V377.
+- `security-auditor` : rien de bloquant, personne ne lit plus qu'avant. L'import acceptait `validate: false` et écrivait
+  alors l'ancien champ : option supprimée, un import est toujours validé.
+
+## À couvrir par la PR 2
+
+1. `database.ts` et `anon-option-b.test.ts` (`is_exercise_parameterized`) ; tests d'intégration qui insèrent `variables`.
+2. `scripts/reecrire-virgule-decimale-base.ts` nomme encore la colonne (script ponctuel, déjà incompatible).
+3. Un export **SQL** d'avant la PR 1 nomme la colonne : il ne se rejouera plus tel quel. Les sauvegardes JSON restent bonnes.

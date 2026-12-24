@@ -61,11 +61,10 @@ describe('ExerciseDisplay — boutons de tirage', () => {
 		expect(hasButton(container, 'Autres valeurs')).toBe(true);
 	});
 
-	it('exercice sans variable (colonne `variables` à null) : aucun bouton', async () => {
+	it('exercice sans variable : aucun bouton', async () => {
 		const { container } = await render(ExerciseDisplay, {
 			exercise: exercise({
-				variations: [{ label: 'default', statement_md: 'Calcule 2 + 1.', solution_md: 'R' }],
-				variables: null as unknown as Exercise['variables']
+				variations: [{ label: 'default', statement_md: 'Calcule 2 + 1.', solution_md: 'R' }]
 			}),
 			mode: 'template'
 		});

@@ -145,7 +145,7 @@ export interface ExerciseResource {
  * ```typescript
  * const exercise: Exercise = {
  *   distribution_mode: 'on_demand',
- *   variables: [{ name: 'a', expression: '{{1..10}}' }]
+ *   shared: { variables: [{ name: 'a', expression: '{{1..10}}' }] }
  * };
  * // Each refresh generates new values
  * ```
@@ -154,7 +154,7 @@ export interface ExerciseResource {
  * ```typescript
  * const exercise: Exercise = {
  *   distribution_mode: 'per_student',
- *   variables: [{ name: 'a', expression: '{{1..100}}' }]
+ *   shared: { variables: [{ name: 'a', expression: '{{1..100}}' }] }
  * };
  * // Each student gets consistent values (seeded by student_id)
  * ```
@@ -163,7 +163,7 @@ export interface ExerciseResource {
  * ```typescript
  * const exercise: Exercise = {
  *   distribution_mode: 'per_group',
- *   variables: [{ name: 'x', expression: '{{1..20}}' }]
+ *   shared: { variables: [{ name: 'x', expression: '{{1..20}}' }] }
  * };
  * // All students in assignment see same values
  * ```
@@ -290,11 +290,13 @@ export interface InstanceGenerationResult {
  * ```typescript
  * const exercise: Exercise = {
  *   id: 'ex-456',
- *   variables: [
- *     { name: 'a', expression: '{{1..10}}' },
- *     { name: 'b', expression: '{{1..10}}' },
- *     { name: 'sum', expression: '{{eval:a+b}}' }
- *   ],
+ *   shared: {
+ *     variables: [
+ *       { name: 'a', expression: '{{1..10}}' },
+ *       { name: 'b', expression: '{{1..10}}' },
+ *       { name: 'sum', expression: '{{eval:a+b}}' }
+ *     ]
+ *   },
  *   statement_md: 'Calculate ${{a}} + {{b}}$',
  *   solution_md: 'The answer is ${{sum}}$',
  *   distribution_mode: 'per_student',
@@ -752,10 +754,12 @@ export type ParameterizedExercise = Exercise;
  * // Template (what teacher creates)
  * const template: Exercise = {
  *   id: 'ex-123',
- *   variables: [
- *     { name: 'a', expression: '{{1..10}}' },
- *     { name: 'b', expression: '{{1..10}}' }
- *   ],
+ *   shared: {
+ *     variables: [
+ *       { name: 'a', expression: '{{1..10}}' },
+ *       { name: 'b', expression: '{{1..10}}' }
+ *     ]
+ *   },
  *   statement_md: 'Calculate ${{a}} + {{b}}$',
  *   solution_md: 'The answer is ${{eval:a+b}}$',
  *   distribution_mode: 'per_student',
@@ -931,10 +935,12 @@ export interface ExerciseInstance {
  *   title: 'Addition Practice',
  *   category: 'technique',
  *   tags: ['addition', 'arithmetic'],
- *   variables: [
- *     { name: 'a', expression: '{{1..20}}' },
- *     { name: 'b', expression: '{{1..20}}' }
- *   ],
+ *   shared: {
+ *     variables: [
+ *       { name: 'a', expression: '{{1..20}}' },
+ *       { name: 'b', expression: '{{1..20}}' }
+ *     ]
+ *   },
  *   statement_md: 'Calculate ${{a}} + {{b}}$',
  *   solution_md: 'The answer is ${{eval:a+b}}$',
  *   distribution_mode: 'on_demand',
@@ -978,9 +984,11 @@ export type ExerciseCreate = Omit<Exercise, 'id' | 'created_at' | 'updated_at'>;
  * ```typescript
  * const update: ExerciseUpdate = {
  *   id: 'ex-456',
- *   variables: [
- *     { name: 'a', expression: '{{1..10}}' }
- *   ],
+ *   shared: {
+ *     variables: [
+ *       { name: 'a', expression: '{{1..10}}' }
+ *     ]
+ *   },
  *   statement_md: 'Calculate {{a}} + 5',
  *   distribution_mode: 'per_student'
  * };
@@ -1309,8 +1317,6 @@ export interface ExportOptions {
 export interface ImportOptions {
 	/** How to handle duplicates (based on title + statement hash) */
 	onDuplicate: 'skip' | 'replace' | 'create-copy';
-	/** Validate exercises before import */
-	validate?: boolean;
 }
 
 // ============================================================================
@@ -2306,7 +2312,7 @@ export function mergeExerciseVariables(
  * @example Using shared solution
  * ```typescript
  * const shared = {
- *   variables: [{ name: 'a', expression: '{{1..10}}' }],
+ *   shared: { variables: [{ name: 'a', expression: '{{1..10}}' }] },
  *   solution_md: 'The answer is {{a}}'
  * };
  * const variation = {

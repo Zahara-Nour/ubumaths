@@ -117,8 +117,7 @@
 					format: selectedFormat,
 					content,
 					options: {
-						on_duplicate: onDuplicate,
-						validate: true
+						on_duplicate: onDuplicate
 					}
 				})
 			});

@@ -24,7 +24,6 @@ import { requireRole } from '#lib/server/middleware/auth.ts';
  *   content: string | object,  // JSON string/object or Markdown string
  *   options?: {
  *     on_duplicate?: 'skip' | 'replace' | 'create-copy',
- *     validate?: boolean
  *   }
  * }
  *
@@ -46,8 +45,7 @@ export const POST: RequestHandler = async ({ locals, request }) => {
 
 	// Build import options
 	const importOptions: ImportOptions = {
-		onDuplicate: options.on_duplicate || 'skip',
-		validate: options.validate !== false
+		onDuplicate: options.on_duplicate || 'skip'
 	};
 
 	// Import based on format

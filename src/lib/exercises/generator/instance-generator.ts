@@ -24,10 +24,12 @@
  * ```typescript
  * const template: Exercise = {
  *   id: 'ex-123',
- *   variables: [
- *     { name: 'a', expression: '{{1..10}}' },
- *     { name: 'b', expression: '{{1..10}}' }
- *   ],
+ *   shared: {
+ *     variables: [
+ *       { name: 'a', expression: '{{1..10}}' },
+ *       { name: 'b', expression: '{{1..10}}' }
+ *     ]
+ *   },
  *   statement_md: 'Calculate ${{a}} + {{b}}$',
  *   solution_md: 'The answer is ${{eval:a+b}}$',
  *   distribution_mode: 'on_demand',
@@ -162,11 +164,13 @@ import { createRandomSource, randomIndex } from '#lib/utils/random.ts';
  * ```typescript
  * const exercise: Exercise = {
  *   id: 'ex-param',
- *   variables: [
- *     { name: 'a', expression: '{{1..10}}' },
- *     { name: 'b', expression: '{{1..10}}' },
- *     { name: 'sum', expression: '{{eval:a+b}}' }
- *   ],
+ *   shared: {
+ *     variables: [
+ *       { name: 'a', expression: '{{1..10}}' },
+ *       { name: 'b', expression: '{{1..10}}' },
+ *       { name: 'sum', expression: '{{eval:a+b}}' }
+ *     ]
+ *   },
  *   statement_md: 'Calculate ${{a}} + {{b}}$',
  *   solution_md: 'The answer is ${{sum}}$',
  *   distribution_mode: 'per_student',
@@ -194,10 +198,12 @@ import { createRandomSource, randomIndex } from '#lib/utils/random.ts';
  * ```typescript
  * const exercise: Exercise = {
  *   // ... exercise with circular dependency
- *   variables: [
- *     { name: 'a', expression: '{{b}}' },
- *     { name: 'b', expression: '{{a}}' }  // Circular!
- *   ],
+ *   shared: {
+ *     variables: [
+ *       { name: 'a', expression: '{{b}}' },
+ *       { name: 'b', expression: '{{a}}' }  // Circular!
+ *     ]
+ *   },
  *   // ...
  * };
  *
@@ -465,7 +471,7 @@ export function generateGroupSeed(exerciseId: string, groupId: string): number {
  * console.log(isParameterized(staticExercise)); // false
  *
  * const parameterizedExercise: Exercise = {
- *   variables: [{ name: 'a', expression: '{{1..10}}' }],
+ *   shared: { variables: [{ name: 'a', expression: '{{1..10}}' }] },
  *   statement_md: 'Calculate ${{a}} + 3$'
  * };
  * console.log(isParameterized(parameterizedExercise)); // true

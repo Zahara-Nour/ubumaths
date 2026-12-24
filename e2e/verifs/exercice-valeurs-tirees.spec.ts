@@ -29,7 +29,7 @@ async function createPublicExercise(slug: string, statement: string, shared: unk
 		[
 			id,
 			JSON.stringify([{ label: 'autonomous', statement_md: statement, solution_md: 'Voir.' }]),
-			JSON.stringify(shared),
+			shared === null ? null : JSON.stringify(shared),
 			TEACHER_ID
 		]
 	);

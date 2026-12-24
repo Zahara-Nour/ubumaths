@@ -514,8 +514,7 @@ export const importExercisesSchema = z.object({
 					message: 'Option de doublon invalide (« skip », « replace » ou « create-copy »)'
 				})
 				.default('skip')
-				.optional(),
-			validate: z.boolean().default(true).optional()
+				.optional()
 		})
 		.optional()
 });
