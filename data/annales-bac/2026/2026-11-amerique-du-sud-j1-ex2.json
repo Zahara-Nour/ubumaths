@@ -1,0 +1,22 @@
+{
+	"title": "La pyramide ABCD et la distance de A au plan (BCD)",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-352",
+		"TSPE-367",
+		"TSPE-374",
+		"TSPE-563",
+		"TSPE-354",
+		"TSPE-355",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : énoncé comparé aux versions tex, typ et à l'image.",
+		"B.3 : virgule ajoutée après le produit scalaire, et virgule finale après π/4 remplacée par un point.",
+		"A.4 : l'énoncé dit que l'intersection des deux plans est la droite (Δ) ; la correction s'en sert."
+	]
+}

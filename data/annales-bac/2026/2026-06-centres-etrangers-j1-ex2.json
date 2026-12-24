@@ -1,0 +1,28 @@
+{
+	"title": "Vrai ou faux : équation avec cos(x), sinus et trois suites",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": [
+		"equations-differentielles",
+		"fonctions-trigonometriques",
+		"suites",
+		"recurrence",
+		"limites-suites"
+	],
+	"points": [
+		"TSPE-473",
+		"TSPE-413",
+		"TSPE-454",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-578",
+		"TSPE-386",
+		"1SPE-227",
+		"TSPE-577"
+	],
+	"tags": [],
+	"official": "26-MATJ1G11",
+	"notes": [
+		"Affirmation 1 : aucun point TSPE ne dit « vérifier qu'une fonction est solution d'une équation différentielle » ; TSPE-473 est le plus proche, avec TSPE-413 pour la dérivée."
+	]
+}

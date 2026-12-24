@@ -48,6 +48,10 @@ describe('nom de fichier', () => {
 		expect(lireBase('2023-03-reunion-j1-ex1').sujet.centre).toBe('La Réunion');
 	});
 
+	it('connaît les Antilles', () => {
+		expect(lireBase('2026-06-antilles-j2-ex4').sujet.centre).toBe('Antilles');
+	});
+
 	it('distingue un sujet dévoilé du sujet du même jour', () => {
 		const cle = (base: string) => cleSujet(lireBase(base).sujet);
 		expect(cle('2024-06-metropole-j1-devoile-ex1')).not.toBe(cle('2024-06-metropole-j1-ex1'));

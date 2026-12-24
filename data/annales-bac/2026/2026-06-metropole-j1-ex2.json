@@ -1,0 +1,24 @@
+{
+	"title": "Vrai ou faux : plan, droites, angle et digicodes",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-avec-coordonnees",
+		"geometrie-mesures",
+		"denombrement"
+	],
+	"points": [
+		"TSPE-563",
+		"TSPE-565",
+		"TSPE-567",
+		"TSPE-365",
+		"TSPE-336",
+		"TSPE-354",
+		"TSPE-318",
+		"TSPE-319"
+	],
+	"tags": [],
+	"official": "26-MATJ1ME1",
+	"notes": []
+}

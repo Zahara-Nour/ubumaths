@@ -1,0 +1,32 @@
+{
+	"title": "Vrai ou faux : intégrale, logarithme, suite et 3600 lancers",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": [
+		"equations-differentielles",
+		"calcul-integral",
+		"logarithme",
+		"suites",
+		"loi-binomiale",
+		"concentration"
+	],
+	"points": [
+		"TSPE-413",
+		"TSPE-473",
+		"TSPE-488",
+		"TSPE-447",
+		"1SPE-254",
+		"1SPE-213",
+		"TSPE-618",
+		"TSPE-621",
+		"TSPE-530"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé à deux transcriptions et à leur image.",
+		"Affirmation 1 : « (E) » mis en italique comme dans la définition de l'équation.",
+		"Affirmation 1 : aucun point du programme ne dit « vérifier qu'une fonction est solution d'une équation différentielle » ; TSPE-473 est le plus proche, TSPE-413 pour la dérivée à calculer.",
+		"Catégorie : synthèse, cinq chapitres différents."
+	]
+}

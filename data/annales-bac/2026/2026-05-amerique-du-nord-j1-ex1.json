@@ -1,0 +1,26 @@
+{
+	"title": "Abonnements à une plateforme de diffusion musicale",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"probabilites-conditionnelles",
+		"loi-binomiale",
+		"variables-aleatoires",
+		"concentration"
+	],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-619",
+		"TSPE-509",
+		"1SPE-355",
+		"1SPE-356",
+		"1SPE-357",
+		"TSPE-530"
+	],
+	"tags": [],
+	"official": "26-MATJ1AN1",
+	"notes": []
+}

@@ -2,17 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, annales 2021 importées et vérifiées en prod ; reste 2026._
+_Mis à jour le 2026-12-24, annales 2026 rédigées et relues, PR ouverte ; import en prod à lancer par David après le merge._
 
-- **État** : en prod, 2025 (76), 2024 (80), 2023 (84), 2022 (76), 2021 (65, dont 63 privées importées ; 13 sujets de 5 exercices, tous classés,
-  relance = 0 à créer).
-- **Prochaine action** : année 2026, la dernière : 17 sujets, 68 exercices dans `extern/banque-bac/2026/tex/`, aucun en prod (les 2 « Antilles 2026 »
-  en base sont des épreuves anticipées). Centre `antilles` à ajouter à `CENTRES` (`scripts/annales/lecture.ts`). Même méthode, nouveau worktree.
-- **En attente de David** : rien pour 2026.
+- **État** : en prod, 2025 (76), 2024 (80), 2023 (84), 2022 (76), 2021 (65). 2026 : 17 sujets, 68 exercices écrits, relus, PDF regardés.
+- **Prochaine action** : après le merge et l'import, vérifier en prod (68 exercices privés, 17 sujets, tous classés, relance = 0 à créer),
+  puis relire le découpage validé avec David avant de clore le chantier (2026 était la dernière année).
+- **En attente de David** : après le merge, `pnpm annales 2026 --publier` depuis le dépôt principal à jour.
 - **Pièges** : contenu dans `exercise_versions.variations`. Ne jamais nommer la plateforme d'origine. `data/` est ignoré : `git add -f`.
   Sujet de commit sans majuscule au début. Serveur : `env -u PUBLIC_SUPABASE_URL pnpm dev`. Regarder aussi le PDF, pas que l'écran.
-- **Worktree** : `ubumaths-wt-annales-bac-2021` garde la seule copie de la page de relecture `/apercu-annales/` (non suivie, à copier dans le
-  worktree de 2026 ; ne jamais la commiter).
+- **Worktree** : `ubumaths-wt-annales-bac-2026`, branche `feat/annales-bac-2026`, port 5176. Page de relecture `/apercu-annales/` non suivie, à
+  ne jamais commiter.
 
 ## But
 
@@ -1074,3 +1073,19 @@ sans classement par une coupure est maintenant signalée à la relance.
 - **Écarts à connaître** : mars J2 ex. 4, points M et N échangés sur la figure de la source, remis d'accord avec le texte ; Asie J2 ex. 1,
   question 5, boucle qui ne s'arrête jamais (défaut du sujet, remarque à l'élève) ; Centres étrangers J2 ex. 4, test supposé parfait sans que
   le sujet le dise. Polynésie ex. 2 est presque le même que Polynésie mai 2022 J1 ex. 2.
+
+## PR 13 — annales 2026
+
+- **Périmètre** : 17 sujets, 68 exercices, aucun en prod (les 2 « Antilles 2026 » en base sont des épreuves anticipées). Centre « Antilles » ajouté.
+- **PDF officiels trouvés** (12 sujets, Eduscol et education.gouv.fr, dont les téléchargements ont marché cette fois) : `1AN1`, `2AN1`, `1AG1`,
+  `2AG1` (Antilles), `1JA1`, `2JA1`, `1G11`, `2G11`, `1ME1`, `2ME1`, `1PO1`, `2PO1`. Rien pour Métropole septembre J2, Amérique du Sud et
+  Nouvelle-Calédonie (20 exercices comparés entre nos sources seulement).
+- **Rédaction** : 9 `pedagogy-expert`, 8 à 11 minutes chacun. **Relecture** : 5 relecteurs neufs, 68 exercices refaits, aucun résultat faux.
+  Repris : une figure dont le style des traits donnait la réponse (Métropole J2 ex. 4), deux indépendances affirmées sans que le sujet les dise
+  (Centres étrangers J2 ex. 2, Calédonie J1 ex. 2), classements, ponctuation et largeurs sur iPhone.
+- **Erreurs des sujets officiels**, corrigées dans l'énoncé et dites à l'élève : Amérique du Nord J2 ex. 4 (bornes d'une intégrale inversées),
+  Polynésie J1 ex. 4 (« k=-1/3 » et parenthèses du logiciel). Gardées et signalées : Polynésie J2 ex. 2 (parties dites indépendantes),
+  Amérique du Sud J1 ex. 3 (QCM : deux réponses renvoient la même valeur), Métropole J1 ex. 4 (courbe tracée aussi à gauche de 0).
+- **PDF** : 17 fiches et 17 corrigés compilés par le compilateur de la prod, toutes les pages regardées, 0 débord. `4!=24` s'imprime « 4 ≠ 24 » :
+  contourné ici, V371 au registre (deux corrections de 2025 en prod sont touchées).
+- **Pas de `code-reviewer`** : le seul code est une ligne dans la table des centres, avec son test.

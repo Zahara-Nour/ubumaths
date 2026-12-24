@@ -1,0 +1,23 @@
+{
+	"title": "Douze réacteurs nucléaires : contrôles et production",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "variables-aleatoires", "concentration"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"1SPE-355",
+		"1SPE-356",
+		"1SPE-357",
+		"TSPE-526",
+		"TSPE-527",
+		"TSPE-530"
+	],
+	"tags": [],
+	"official": "26-MATJ1AG1",
+	"notes": [
+		"« événement » harmonisé en « évènement ».",
+		"A : « arbre ci-contre » devient « ci-dessous » (mise en page) ; « c'est à dire » écrit « c'est-à-dire »."
+	]
+}

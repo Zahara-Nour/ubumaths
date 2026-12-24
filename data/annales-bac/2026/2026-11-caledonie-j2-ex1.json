@@ -1,0 +1,27 @@
+{
+	"title": "Des forages sur Mars à la recherche de traces de vie",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"probabilites-conditionnelles",
+		"loi-binomiale",
+		"variables-aleatoires",
+		"concentration"
+	],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-619",
+		"TSPE-509",
+		"TSPE-526",
+		"TSPE-527",
+		"TSPE-530"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : énoncé recoupé entre les trois versions de la source (tex, typ, image).",
+		"Corrigé : « Centre National d'Etudes Spatiales » (accent) et « C₁, et C₂ » (virgule en trop)."
+	]
+}

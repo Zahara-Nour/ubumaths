@@ -1,0 +1,22 @@
+{
+	"title": "Le tétraèdre ABCD et l'angle de sommet A",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-567",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-365",
+		"TSPE-369",
+		"TSPE-562",
+		"TSPE-354",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": "26-MATJ2JA1",
+	"notes": [
+		"Question 2.a : « équation paramétrique » du sujet gardé ; la correction dit « représentation paramétrique ».",
+		"Question 4 : la formule du volume est mise hors ligne, la phrase « où … » passe dessous."
+	]
+}

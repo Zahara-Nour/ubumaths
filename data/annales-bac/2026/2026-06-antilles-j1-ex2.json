@@ -1,0 +1,28 @@
+{
+	"title": "Deux protocoles d'injection et un seuil de toxicité",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"equations-differentielles",
+		"suites",
+		"recurrence",
+		"limites-suites",
+		"limites-fonctions"
+	],
+	"points": [
+		"TSPE-607",
+		"TSPE-581",
+		"TSPE-416",
+		"TSPE-595",
+		"TSPE-387",
+		"TSPE-386",
+		"TSPE-385",
+		"1SPE-225",
+		"TSPE-596"
+	],
+	"tags": [],
+	"official": "26-MATJ1AG1",
+	"notes": [
+		"B.4 : réponse 8. L'énoncé demande des injections supplémentaires : la dose initiale (n = 0) n'est pas comptée."
+	]
+}

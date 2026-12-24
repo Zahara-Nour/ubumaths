@@ -1,0 +1,19 @@
+{
+	"title": "La suite récurrente de la fonction 2x/√(1 + x²)",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["derivation", "suites", "recurrence", "limites-suites"],
+	"points": [
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432",
+		"1SPE-225",
+		"TSPE-577",
+		"TSPE-578"
+	],
+	"tags": ["python"],
+	"official": "26-MATJ2AN1",
+	"notes": []
+}

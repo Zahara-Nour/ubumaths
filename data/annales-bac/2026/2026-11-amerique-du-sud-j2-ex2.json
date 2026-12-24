@@ -1,0 +1,23 @@
+{
+	"title": "La suite récurrente de la fonction ln(3 + exp(x)) − a",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites", "logarithme", "exponentielle"],
+	"points": [
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432",
+		"TSPE-445",
+		"TSPE-447",
+		"TSPE-402",
+		"TSPE-392",
+		"1SPE-224"
+	],
+	"tags": ["python"],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : énoncé comparé aux versions tex, typ et à l'image.",
+		"B.5 : « la fonction seuil 1 » corrigé en « la fonction seuil », le nom donné dans le script.",
+		"B.5 : le script était dans un tableau aux lignes numérotées L1 à L9 ; les numéros sont repris en commentaires, que l'énoncé cite (« ligne 6 »)."
+	]
+}

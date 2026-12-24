@@ -1,0 +1,14 @@
+{
+	"title": "Vrai ou faux : suite, loi binomiale, intégrale, coloriages",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": ["limites-fonctions", "recurrence", "loi-binomiale", "calcul-integral", "denombrement"],
+	"points": ["TSPE-583", "TSPE-386", "TSPE-614", "TSPE-487", "TSPE-318", "TSPE-319"],
+	"tags": [],
+	"official": "26-MATJ1JA1",
+	"notes": [
+		"Question 4 : la source de travail écrit « n > 1 » (deux fois), le PDF officiel « n ⩾ 1 » ; l'officiel est suivi.",
+		"Les cinq mentions « Affirmation » sont en gras (deux ne le sont pas dans le sujet).",
+		"TSPE-614 (expression de la loi binomiale) est un point « connaissance » : l'affirmation 3 porte sur la formule elle-même, sans calcul numérique."
+	]
+}

@@ -42,6 +42,7 @@ export type Classement = z.infer<typeof classementSchema>;
 export const CENTRES: Record<string, string> = {
 	'amerique-du-nord': 'Amérique du Nord',
 	'amerique-du-sud': 'Amérique du Sud',
+	antilles: 'Antilles',
 	asie: 'Asie',
 	caledonie: 'Nouvelle-Calédonie',
 	'centres-etrangers': 'Centres étrangers',

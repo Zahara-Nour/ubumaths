@@ -1,0 +1,26 @@
+{
+	"title": "Un plan passant par le milieu de [AB] et deux droites",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-avec-coordonnees",
+		"geometrie-mesures"
+	],
+	"points": [
+		"TSPE-367",
+		"TSPE-368",
+		"TSPE-365",
+		"TSPE-369",
+		"TSPE-562",
+		"TSPE-357",
+		"TSPE-336",
+		"TSPE-372"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : énoncé recoupé entre les trois versions de la source (tex, typ, image).",
+		"Points donnés dans le texte et non sur une ligne centrée (trop large sur iPhone)."
+	]
+}

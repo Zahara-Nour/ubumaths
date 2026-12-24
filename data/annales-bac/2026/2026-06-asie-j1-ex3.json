@@ -1,0 +1,21 @@
+{
+	"title": "Six points de l'espace, une droite et deux plans",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-configurations"],
+	"points": [
+		"TSPE-567",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-371",
+		"TSPE-551",
+		"TSPE-365",
+		"TSPE-374"
+	],
+	"tags": [],
+	"official": "26-MATJ1JA1",
+	"notes": [
+		"« un repère orthonormé … de l'espace » après « Dans l'espace » : répétition du sujet, gardée.",
+		"Deux points ajoutés après « les points suivants », et les points séparés par des virgules au lieu de points-virgules."
+	]
+}

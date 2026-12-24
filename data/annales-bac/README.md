@@ -84,7 +84,7 @@ ou `<année>-<mois>-sujet-zero-ex<n>` ; en 2021 seulement, `2021-03-j<jour>-ex<n
 - `variation` : une borne `ln(k)` sort coupée et les flèches disparaissent, sans alerte : `\ln k`, dans `domain:` comme dans la clé.
 - `figure`, beaucoup de courbes : `polygone` sans remplissage refermé hors de la fenêtre (modèle `2024-01-sujet-zero-ex7`) ; point visible
   sans nom : `etiquette="aucune"`.
-- Défauts du PDF, invisibles à l'écran : `\times \cdots` avec une espace (collé, « timesdots » s'imprime) ; pas de crochets `[…]` dans
+- Défauts du PDF, invisibles à l'écran : `4!=24` s'imprime « 4 ≠ 24 », écrire `4!\;=24` ; `\times \cdots` avec une espace (collé, « timesdots » s'imprime) ; pas de crochets `[…]` dans
   un `array` (ses lignes se mettent bout à bout).
 - `barres` avec `valeurs: oui` : 8 barres dépassent l'écran d'un iPhone → les dessiner en `figure`
   (modèle `2024-11-amerique-du-sud-j2-ex1`). Tableau à compléter : « … » dans les cases (colonnes invisibles sinon).
@@ -126,6 +126,18 @@ ou `<année>-<mois>-sujet-zero-ex<n>` ; en 2021 seulement, `2021-03-j<jour>-ex<n
 - Liste interrompue par un paragraphe : reprendre à `3.`, le numéro est gardé.
 - **Titre : ni la réponse, ni la méthode** (limite, nombre d'inflexions, coefficients à trouver, « par deux volumes »), sauf si l'énoncé les donne.
 - Loi binomiale en Terminale complémentaires : `TCOMP-297` (`TCOMP-298` est la loi géométrique). Croissances comparées : pas de point `TCOMP`.
+- `\*` dans un tableau Markdown : barre oblique affichée et italique, sans alerte. Affichage d'un logiciel : bloc de code sans langage.
+- `courbe`, nuage d'une suite : `u(0) = 2 ; u(n+1) = ln(3*u(n)^2+1) pour n de 0 à 13   noir`. `aire:` prend la couleur de la première courbe.
+  Un seul style interrompu, `pointillé` ; plusieurs styles de traits → `figure`, un segment par tiret (`trait="tirets"` ne donne rien sur de petits
+  segments ; `trait="pointille"` se voit avec `epaisseur=3` et une couleur vive).
+- `figure`, courbe économe : nommer les points (`p0`, `p1`…) puis `segment(p0, p1)`, 2 objets par pas au lieu de 3. Ellipse : `polygone` de 30 points.
+  Point en croix sur une courbe : deux petits `segment`. Graduations « 0,05 » : 1,7 unité libre à gauche de l'axe.
+- `variation`, borne ouverte à droite : `domain: ]-inf, \dfrac{3}{2}[` puis `\dfrac{3}{2}: ||, left, +inf, top`.
+- Énumération : `$X_1,X_2,\ldots,X_n$` en une seule formule (`$X_1,$ $X_2,$` laisse de grands blancs) ; points à longues coordonnées : liste à puces.
+- Signe collé après un crochet ou une grande parenthèse : `\Big]_a^b\;=\;`, `\bigr)\;<\;`. `\cap\;\overline{H}` espace mieux que `\,`.
+- Intégration par parties : annoncer le membre de gauche dans la phrase, la ligne entière est trop large.
+- « 3 parmi 5 » à écrire en formule : `\begin{pmatrix}5\\3\end{pmatrix}`. Formule dans du gras : elle n'est pas en gras.
+- Question « laquelle de ces courbes… » : même style de trait pour toutes les courbes, sinon le dessin désigne la réponse.
 
 ## Contrôles
 
@@ -133,6 +145,7 @@ ou `<année>-<mois>-sujet-zero-ex<n>` ; en 2021 seulement, `2021-03-j<jour>-ex<n
 2. Aperçu : `pnpm voir "/apercu-annales/<base>"` (image iPhone ; lire les tranches). Les formules du bas d'une page longue ne sont pas
    dessinées par la capture : `?fin=<texte de la correction>` (encodé ; texte exact, sinon correction vide) montre la suite à partir de ce texte.
    Question qui s'ouvre sur une sous-question : `4.%0A%20%20%201.%20On%20calcule` (retour à la ligne compris). `.captures/voir/` est commun à tous.
+   Page longue entière d'un coup : capture Chromium, fenêtre de 393 × 6500.
    LaTeX brut ou blancs partout = machine chargée : relancer la capture. `?fin=` : un début de phrase, pas un numéro seul.
 3. Relire la correction en élève : chaque question a sa réponse, rien n'est utilisé avant d'être établi.
 

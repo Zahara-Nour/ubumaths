@@ -1,0 +1,20 @@
+{
+	"title": "Distance de D au plan (ABC) dans un tétraèdre",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-366",
+		"TSPE-367",
+		"TSPE-368",
+		"TSPE-369",
+		"TSPE-339",
+		"TSPE-370",
+		"TSPE-355",
+		"TSPE-562",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": "26-MATJ2AN1",
+	"notes": []
+}

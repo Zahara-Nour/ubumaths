@@ -1,0 +1,29 @@
+{
+	"title": "Lancers francs au basket : une joueuse, puis un joueur",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"loi-binomiale",
+		"probabilites-conditionnelles",
+		"suites",
+		"recurrence",
+		"limites-suites"
+	],
+	"points": [
+		"TSPE-618",
+		"TSPE-620",
+		"TSPE-509",
+		"TSPE-596",
+		"TSPE-392",
+		"TSPE-506",
+		"TSPE-617",
+		"TSPE-386",
+		"TSPE-385"
+	],
+	"tags": ["python"],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé à deux transcriptions et à leur image.",
+		"Ponctuation : point ajouté après « est de 0,5 », point-virgule à la fin de la première puce de la partie B, virgule retirée après « p_n »."
+	]
+}
