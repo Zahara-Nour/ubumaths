@@ -10,13 +10,14 @@ status: en cours
 
 _Mis à jour le 2026-12-24._
 
-- **État** : 9 exercices rédigés et relus (deux fiches, deux langues), simulation sur la prod et essai local réussis ; PR de
-  contenu ouverte.
-- **Prochaine action** : merger la PR dès la CI verte, puis `git pull` du dépôt principal.
-- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-1spe-exponentielle --publier`
-  depuis le dépôt principal. Ensuite : vérifier en base, PDF par `regen-depuis-base.ts`, tableau des lots, archivage.
-- **Pièges** : PyMuPDF et sympy ne sont pas dans le worktree : `PYTHON_FICHES=<venv>/bin/python`.
-- **Worktree / branche** : `ubumaths-wt-classiques-1spe-exponentielle`, `feat/classiques-1spe-exponentielle`.
+- **État** : 9 exercices (deux fiches, deux langues) mergés par #4571 ; simulation sur la prod réussie depuis `main`. Rien n'est
+  encore écrit en prod.
+- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-1spe-exponentielle --publier`, depuis le dépôt
+  principal. À savoir avant : l'exercice sur Bernoulli recoupe en partie « Un encadrement du nombre e » `94ab6221`.
+- **Prochaine action** (après ce geste) : vérifier en base (9 exercices, sections, brouillon, 2 tags), PDF par
+  `scripts/fiches/regen-depuis-base.ts`, `fait (#4571, date)` dans `classiques-lots.md`, archiver ce journal.
+- **Pièges** : `PYTHON_FICHES=<venv>/bin/python` (PyMuPDF et sympy) pour `pnpm fiche:verifier`.
+- **Worktree / branche** : retirés au merge.
 
 ## Contenu
 
