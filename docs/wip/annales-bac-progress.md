@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, annales 2026 importées et vérifiées en prod ; reste la PR destructive finale._
+_Mis à jour le 2026-12-24, PR 9a codée, revue, en CI._
 
-- **État** : les annales 2021 à 2026 sont en prod (449 exercices). 2026 vérifié : 68 exercices privés, 17 sujets, tous classés, relance = 0 à créer.
-- **Prochaine action** : **PR 9a** (le code et les fonctions SQL ne lisent plus `topic`, `grades`, `is_primary`), phase 0 écrite en fin de
-  journal, à coder dès qu'elle est validée. Puis `deploy:prod` par David, puis 9b, la migration destructive (s'arrêter, expliquer, grep).
-- **En attente de David** : valider la phase 0 de la 9a ; plus tard, son accord avant 9b.
-- **Pièges** : `scripts/annales/import.ts` et `exerciseCapitalPairs(topic)` dépendent aussi de ces champs. Contenu dans
+- **État** : annales 2021 à 2026 en prod (449 exercices). **PR 9a** : code et fonctions SQL ne lisent plus `topic`, `grades`, `is_primary`.
+- **Prochaine action** : PR 9a mergée → `pnpm db:migrate` depuis `main` (`20261224121005`, additive, 4 conditions remplies ; lister avant)
+  → `deploy:prod` par David (la migration AVANT le code : il appelle `get_shared_exercise`) → 9b, destructive : s'arrêter, expliquer, grep.
+- **En attente de David** : `pnpm deploy:prod` après la migration ; puis son accord pour la 9b.
+- **Pièges** : contenu dans
   `exercise_versions.variations`. Ne jamais nommer la plateforme d'origine. `data/` est ignoré : `git add -f`. Sujet de commit sans
   majuscule au début. Serveur : `env -u PUBLIC_SUPABASE_URL pnpm dev`.
 - **Worktree** : `ubumaths-wt-annales-bac-champs` (`refactor/annales-bac-anciens-champs`). `ubumaths-wt-annales-bac-2021` ne garde que la page de relecture `/apercu-annales/` (non suivie) :
@@ -1124,3 +1124,23 @@ Sens de `AB` dans un exercice rédigé (Q-J) : **les nouveaux thèmes prennent l
 5. **Recherche globale** — sous-titre = thèmes choisis ; filtre de niveau d'après le niveau calculé et « possible aussi en… ».
 6. **Badges de niveau** — niveau calculé seul, sans repli sur les niveaux cochés.
 7. **Import, sauvegarde** — un ancien fichier avec ces champs est accepté, les champs sont ignorés ; ils ne sont plus écrits.
+
+Validés par David le 2026-12-24 : « oui, code la 9a avec ces sept comportements ».
+
+### Fait (2026-12-24)
+
+- Migration `20261224121005` : `resources`, `search_exercise_bank`, `get_student_exercises` redéfinies, `get_shared_exercise` créée.
+  Rouge sans elle (6 tests d'intégration), verte avec. `security-auditor` : rien de bloquant.
+- `code-reviewer` : la page élève d'un exercice donné seul ne recevait pas les thèmes (corrigé, testé) ; `pnpm evaluation:creer`
+  lisait encore `topic` (corrigé, `topic` retiré des `plan.json`).
+- Mesure prod : 0,2 à 0,5 s pour le niveau des 947 exercices à la fois ; une recherche ne le calcule que pour ceux qu'elle trouve.
+- 17 exercices privés récents (ancien thème « Suites », chantier `aller-plus-loin`) n'ont aucun thème : sous-titre vide dans la recherche.
+- À l'écran : `e2e/verifs/exercices-sans-anciens-champs.spec.ts` (éditeur, PDF, recherche, lien de partage).
+
+### À retirer en 9b
+
+Colonnes `exercises.topic`, `exercises.grades`, `exercise_classifications.is_primary` ; index `exercise_classifications_one_primary`,
+`idx_exercises_grades`, `idx_exercises_topic`, `idx_exercises_topic_fulltext` ; fonctions `search_exercises` et
+`get_exercise_by_share_token`. Tests qui écrivent encore ces colonnes : `arbre-des-notions`, `exercices-classement-*`, `exercices-reponses-7a`,
+`exercices-sans-anciens-champs`, `e2e/verifs/programme.spec.ts`. Scripts ponctuels déjà joués : `create-*`, `ajout-*`,
+`refonte-variables-aleatoires-1spe`, `reponses-variables-aleatoires-1spe`, `add-crepes-loi-binomiale-tcomp`, `fix-titre-forme-canonique`.
