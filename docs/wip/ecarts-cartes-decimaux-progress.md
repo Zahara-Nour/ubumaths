@@ -10,13 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-24._
 
-- **État** : phase 0 validée par David le 2026-12-24 ; code, tests et doc écrits, revue sans défaut.
-- **Prochaine action** : (1) `pnpm check:incremental` puis `pnpm types:cliquet` (non rejoués sur
-  le dernier code) ; (2) `pnpm test:client src/lib/components/atelier src/lib/components/calculator
---maxWorkers=3` (suite entière non finie ; les fichiers touchés sont verts) ; (3) la vérification
-  à l'écran, jamais jouée : `VERIFS_PORT=<libre> pnpm test:verifs
-e2e/verifs/atelier-frontiere-virgule.spec.ts --project=ordi-chrome` ; puis PR, `pnpm pr:merger`,
-  et clore le lot (registre, `ecarts-lots.md`).
+- **État** : code, tests, doc et contrôle à l'écran faits ; revue sans défaut ; types à 0 erreur.
+- **Prochaine action** : suite navigateur Atelier + calculatrice verte (en trois `--shard`), PR,
+  `pnpm pr:merger`, puis clore le lot (registre, `ecarts-lots.md`).
 - **En attente de David** : rien.
 - **Pièges en cours** : machine chargée = délais dépassés (serveur de dev, tests à 17 s), pas de
   vrais rouges : rejouer seul. Verrou des types : exit 2, attendre ; `| tail` cache ce code.
@@ -37,6 +33,8 @@ e2e/verifs/atelier-frontiere-virgule.spec.ts --project=ordi-chrome` ; puis PR, `
   elle, `1,5/2` devenait 1,(5/2), dans la carte d'une fonction aussi ; faite avant chaque touche,
   car `input` arrive trop tard à une frappe rapide.
 - `commaRefusalLatex` (`decimal-comma.ts`) : le refus de `max(1,2)` pour le LaTeX d'une carte.
+- Vu à l'écran : le refus d'une carte débordait et se coupait (tous les refus, avant ce lot) ; il
+  s'écrit maintenant sous le champ.
 - Tests au vrai clavier sur les cinq types de carte (`carte-virgule-decimale.svelte.test.ts`),
   vérification à l'écran dans `e2e/verifs/atelier-frontiere-virgule.spec.ts`.
 
