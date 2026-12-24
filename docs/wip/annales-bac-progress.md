@@ -2,16 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, annales 2026 rédigées et relues, PR ouverte ; import en prod à lancer par David après le merge._
+_Mis à jour le 2026-12-24, annales 2026 mergées (#4545) ; import en prod à lancer par David._
 
-- **État** : en prod, 2025 (76), 2024 (80), 2023 (84), 2022 (76), 2021 (65). 2026 : 17 sujets, 68 exercices écrits, relus, PDF regardés.
-- **Prochaine action** : après le merge et l'import, vérifier en prod (68 exercices privés, 17 sujets, tous classés, relance = 0 à créer),
-  puis relire le découpage validé avec David avant de clore le chantier (2026 était la dernière année).
-- **En attente de David** : après le merge, `pnpm annales 2026 --publier` depuis le dépôt principal à jour.
+- **État** : en prod, 2025 (76), 2024 (80), 2023 (84), 2022 (76), 2021 (65). 2026 : 17 sujets, 68 exercices écrits, relus, mergés, pas importés.
+- **Prochaine action** : après l'import, vérifier en prod (68 exercices privés, 17 sujets, tous classés, relance = 0 à créer), puis recompter
+  le découpage validé contre les PR mergées et proposer à David de clore (2026 était la dernière année).
+- **En attente de David** : lancer l'import, depuis le dépôt principal : `pnpm annales 2026 --publier` (simulation : 68 à créer, 17 sujets).
 - **Pièges** : contenu dans `exercise_versions.variations`. Ne jamais nommer la plateforme d'origine. `data/` est ignoré : `git add -f`.
   Sujet de commit sans majuscule au début. Serveur : `env -u PUBLIC_SUPABASE_URL pnpm dev`. Regarder aussi le PDF, pas que l'écran.
-- **Worktree** : `ubumaths-wt-annales-bac-2026`, branche `feat/annales-bac-2026`, port 5176. Page de relecture `/apercu-annales/` non suivie, à
-  ne jamais commiter.
+- **Worktree** : aucun pour 2026 (retiré). `ubumaths-wt-annales-bac-2021` ne garde que la page de relecture `/apercu-annales/` (non suivie) :
+  à retirer à la clôture, avec l'accord de David.
 
 ## But
 
