@@ -1,20 +1,17 @@
 ---
 title: Lot d'écarts ubumark-formules (V362, V363, L248)
 date: 2026-12-24
-status: en cours
+status: fini (#4529, 2026-12-24)
 ---
 
 # Lot `ubumark-formules`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, PR ouverte._
+_Mis à jour le 2026-12-24, après #4529._
 
-- **État** : L248, V363 et V362 codés, revus, suites de revue faites, vérifiés à l'écran ; PR unique ouverte.
-- **Prochaine action** : merger la PR (CI verte), `db:migrate` de `20261224003924` (lister avant les migrations en attente), puis clore V362, V363, L248 et le lot dans le registre, archiver ce journal.
-- **En attente de David** : rien.
-- **Pièges** : le chapeau est faux dans tous les navigateurs, pas seulement WebKit.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-ubumark-formules`, `fix/ecarts-ubumark-formules`.
+- **État** : lot fini, V362, V363 et L248 clos (#4529). Migration `20261224003924` jouée en prod et relue :
+  15 `\cdots`, plus aucun `\dots`. Rien ne reste à faire.
 
 ## Constats (2026-12-24)
 
