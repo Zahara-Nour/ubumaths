@@ -1,12 +1,13 @@
 # Rédiger une annale du bac
 
-Un exercice = trois fichiers dans `data/annales-bac/<année>/`, de même base `<année>-<mois>-<centre>-j<jour>[-secours]-ex<n>` :
+Un exercice = trois fichiers dans `data/annales-bac/<année>/`, de même base `<année>-<mois>-<centre>-j<jour>[-secours|-devoile]-ex<n>`,
+ou `<année>-<mois>-sujet-zero-ex<n>` :
 `.md` (énoncé), `.sol.md` (correction), `.json` (classement). Modèles validés par David : `2025-05-amerique-du-nord-j1-ex1` à `ex4`.
 `/data/` est ignoré par git : `git add -f`.
 
 ## Énoncé
 
-- Le texte officiel, mot pour mot. Source de travail : `extern/banque-bac/2025/tex/`, comparée au PDF officiel quand il existe
+- Le texte officiel, mot pour mot. Source de travail : `extern/banque-bac/<année>/tex/`, comparée au PDF officiel quand il existe
   (sinon à la version `typ/` et à l'image `tex/png/`). Une coquille évidente du sujet peut être corrigée : le noter dans le `.json`.
 - Seule la mise en forme est la nôtre. Pas de barème, de numéro d'exercice ni de source dans le texte.
 - Tableaux en Markdown, code en ` ```python `, arbres en ` ```probtree `, courbes en ` ```courbe `, autres dessins en ` ```figure `
@@ -43,7 +44,7 @@ Un exercice = trois fichiers dans `data/annales-bac/<année>/`, de même base `<
   branche sans poids : `R:\;`.
 - `courbe` : `nom=` = une lettre latine ou `\mathcal{C}`, avec indice ; `sur [a ; b]` dessine un rond aux bornes visibles : borne hors fenêtre.
 - Trop larges sur iPhone : `P(…)=P(…)×P_…(…)=…×…=…` sur une ligne ; une longue équation suivie de `&\iff&`.
-- `variation` : jamais `{,}` (la virgule coupe la colonne), écrire `6.5` ; case vide `+inf: \,, bottom`.
+- `variation` : jamais `{,}` (la virgule coupe la colonne), écrire `6.5` ; case vide `+inf: \;, bottom` (`\,` est coupé par sa virgule, sans erreur).
 - `courbe` : aire entre deux courbes `aire: f ; g ; 0 ; pi/2 hachures` (ou `aire: f ; 0 ; 2`) ; jamais de fausse fonction pour dessiner
   des hachures ou placer un nom. 10 fonctions au plus ; pas d'indice dans un nom de point (`A0`).
 - `courbe` : fonctions de `x` seulement ; point décimal dans `points:`. `\vec{n}_1` et `\vec{n}\,'`, jamais `\vec{n_1}`.
@@ -57,10 +58,37 @@ Un exercice = trois fichiers dans `data/annales-bac/<année>/`, de même base `<
 - Défaut du sujet lui-même : énoncé gardé, noté dans le `.json`, et signalé à l'élève par une `*Remarque :*` courte.
 - `cases` : deux lignes voisines en `\dfrac` se touchent, écrire `\tfrac`. Bloc de code dans un item : 35 caractères par ligne environ.
 - `figure` : vecteurs `texte(x, y, "i⃗")` (flèche combinante) ; couleurs entre guillemets.
+- Du gras dans de l'italique perd le gras : fermer l'italique avant. `\vec{n}\,\cdot`, jamais `\vec{n}\cdot` (point collé à la flèche).
+- « : » ou virgule après une formule en bout de ligne peut aussi passer seul à la ligne : tourner la phrase autrement.
+- Python : `ln` n'existe pas dans le module `math` (c'est `log`). Énoncé gardé, `*Remarque :*` dans la correction.
+- `variation`, borne ouverte sans limite demandée : `0: ||, right, \;, top` (`0: ||` seul ne dessine pas la double barre).
+- Tableau sans en-tête (`| | |`) : une ligne grise vide s'affiche, mettre la première ligne en en-tête. `\mu` sort dans une autre police.
+- Espace insécable (U+00A0) devant `: ; ? »` et après `«` : permis, évite un signe seul à la ligne ; en tenir compte dans `?fin=`.
+- `courbe` : axes toujours gradués, et le nom peut tomber sur une tangente. Sinon, bloc `figure` avec `graduations: non`, la courbe en
+  petits segments (`pour k de …`) et des `texte(…)` ; `axes: oui` y écrit déjà le O. Modèle : `2024-05-amerique-du-nord-j1-ex3`.
+- `courbe` : `ln(x^2)` trace aussi la branche x < 0, écrire `2*ln(x)`. Intégrale : `=\,\Big[…\Big]_0^{\pi}\;-\;n\,J_n` (signes collés sinon).
+- `\dots` sort en code brut sans alerte : `\cdots` ou `\ldots`. Une adresse web longue déborde. Deux intégrales voisines d'un `array` se touchent.
+- `probtree` dans une sous-question a) avec de longues étiquettes (`G_{n+1}`) sort de l'écran : le placer au niveau de la question.
+- `variation` : un libellé de ligne long fait défiler le tableau sur iPhone. Unité composée : `\text{mg}{\cdot}\text{L}^{-1}`.
+- `courbe` : points séparés par des virgules (`points: M(-2 ; 0), N(0 ; 2)`) ; repère orthonormé = largeur de fenêtre égale aux 4/3 de la hauteur.
+- `variation`, limites des deux côtés d'une double barre : `-2: ||, -inf, bottom, -inf, bottom`.
+- `]{-}\infty` (moins espacé sinon) ; `\overline{D}\,\cap\,S` ; exposant en fraction minuscule : `\mathrm{e}^{1/6}`.
+- `?fin=` pris au milieu d'une sous-question cache les suivantes et sort le code en brut : partir du numéro de la question.
+- `figure` : `e` est réservé (pas une variable de boucle) ; 400 objets au plus, points cachés compris ; l'ordre d'écriture est l'ordre de
+  dessin ; une couleur hexadécimale trop sombre est refusée. Empilement, boucles imbriquées : modèle `2024-09-polynesie-j1-ex3`.
+- `array` : pour écarter deux lignes de fractions, une ligne `\;\\` entre elles.
+- `variation` : une borne `ln(k)` sort coupée et les flèches disparaissent, sans alerte : `\ln k`, dans `domain:` comme dans la clé.
+- `figure`, beaucoup de courbes : `polygone` sans remplissage refermé hors de la fenêtre (modèle `2024-01-sujet-zero-ex7`) ; point visible
+  sans nom : `etiquette="aucune"`.
+- Défauts du PDF, invisibles à l'écran : `\times \cdots` avec une espace (collé, « timesdots » s'imprime) ; pas de crochets `[…]` dans
+  un `array` (ses lignes se mettent bout à bout).
+- `barres` avec `valeurs: oui` : 8 barres dépassent l'écran d'un iPhone → les dessiner en `figure`
+  (modèle `2024-11-amerique-du-sud-j2-ex1`). Tableau à compléter : « … » dans les cases (colonnes invisibles sinon).
+- `$A{+}$` (blanc avant le signe sinon).
 
 ## Contrôles
 
-1. `pnpm check:ubumark data/annales-bac/2025` : 0 problème.
+1. `pnpm check:ubumark data/annales-bac/<année>` : 0 problème.
 2. Aperçu : `pnpm voir "/apercu-annales/<base>"` (image iPhone ; lire les tranches). Les formules du bas d'une page longue ne sont pas
    dessinées par la capture : `?fin=<texte de la correction>` (encodé ; texte exact, sinon correction vide) montre la suite à partir de ce texte.
 3. Relire la correction en élève : chaque question a sa réponse, rien n'est utilisé avant d'être établi.

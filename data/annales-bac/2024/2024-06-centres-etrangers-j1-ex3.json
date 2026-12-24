@@ -1,0 +1,24 @@
+{
+	"title": "Une équation différentielle avec cosinus et sinus",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"equations-differentielles",
+		"fonctions-trigonometriques",
+		"calcul-integral"
+	],
+	"points": [
+		"TSPE-464",
+		"TSPE-454",
+		"TSPE-303",
+		"TSPE-470",
+		"TSPE-467",
+		"TSPE-487"
+	],
+	"tags": [],
+	"official": "24-MATJ1G11",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"Question 7 : parenthèses dans l'intégrale comme dans le PDF officiel (crochets dans la source tex)."
+	]
+}

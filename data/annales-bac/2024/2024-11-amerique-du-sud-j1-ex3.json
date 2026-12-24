@@ -1,0 +1,24 @@
+{
+	"title": "Vrai ou faux : quatre suites, dont une d'intégrales",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": [
+		"suites",
+		"limites-suites",
+		"logarithme",
+		"calcul-integral"
+	],
+	"points": [
+		"TSPE-578",
+		"TSPE-385",
+		"1SPE-228",
+		"TSPE-416",
+		"TSPE-488",
+		"TSPE-491"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : énoncé comparé aux versions tex, typ et à l'image."
+	]
+}

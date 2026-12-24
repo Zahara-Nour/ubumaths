@@ -1,0 +1,19 @@
+{
+	"title": "Une suite du second degré selon son premier terme",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites", "logarithme"],
+	"points": [
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-577",
+		"TSPE-402",
+		"TSPE-444",
+		"TSPE-447",
+		"1SPE-378",
+		"1SPE-225"
+	],
+	"tags": ["python"],
+	"official": null,
+	"notes": ["« ci-contre » remplacé par « ci-dessous » (programme)."]
+}

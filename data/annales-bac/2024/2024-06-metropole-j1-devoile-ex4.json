@@ -1,0 +1,12 @@
+{
+	"title": "Vrai ou faux : asymptotes, inflexion et x ln(x) = 1",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": ["limites-fonctions", "convexite", "continuite-tvi", "derivation"],
+	"points": ["TSPE-404", "TSPE-581", "TSPE-413", "TSPE-420", "TSPE-416", "TSPE-430"],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"« définie sur ℝ {−2} » corrigé en « ℝ \\ {−2} » (barre perdue dans la source)."
+	]
+}

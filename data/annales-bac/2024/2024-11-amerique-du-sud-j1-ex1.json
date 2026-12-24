@@ -1,0 +1,28 @@
+{
+	"title": "Une équation différentielle, puis une dichotomie en Python",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"equations-differentielles",
+		"exponentielle",
+		"derivation",
+		"continuite-tvi"
+	],
+	"points": [
+		"TSPE-464",
+		"TSPE-470",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-433"
+	],
+	"tags": [
+		"python"
+	],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : énoncé comparé aux versions tex, typ et à l'image.",
+		"B.2.b : fonction « ci-contre » écrite « ci-dessous » (mise en page d'une seule colonne) ; les deux cases noircies du tableau sont marquées ■, les cases à compléter « … » ; « Condition f(m) > 8 » abrégé en « f(m) > 8 » pour la largeur du téléphone."
+	]
+}

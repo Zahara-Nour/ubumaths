@@ -1,0 +1,28 @@
+{
+	"title": "Acheteurs d'un téléviseur : satisfaction et livraison",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"probabilites-conditionnelles",
+		"loi-binomiale",
+		"variables-aleatoires",
+		"concentration"
+	],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-619",
+		"TSPE-509",
+		"TSPE-596",
+		"TSPE-526",
+		"TSPE-527",
+		"TSPE-530"
+	],
+	"tags": [],
+	"official": "24-MATJ1ME1",
+	"notes": [
+		"« ci-contre » remplacé par « ci-dessous » (arbre)."
+	]
+}

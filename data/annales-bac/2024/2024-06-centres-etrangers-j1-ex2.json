@@ -1,0 +1,30 @@
+{
+	"title": "Une suite récurrente qui converge vers ln(2)",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"exponentielle",
+		"derivation",
+		"suites",
+		"recurrence",
+		"limites-suites"
+	],
+	"points": [
+		"TSPE-445",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432",
+		"TSPE-392",
+		"TSPE-393"
+	],
+	"tags": [
+		"python"
+	],
+	"official": "24-MATJ1G11",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"Python : le sujet écrit « ln(2) », qui n'existe pas dans le module math (log) ; énoncé gardé, une remarque de la correction le signale à l'élève."
+	]
+}

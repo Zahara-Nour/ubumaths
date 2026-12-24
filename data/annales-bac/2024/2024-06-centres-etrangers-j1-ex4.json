@@ -1,0 +1,26 @@
+{
+	"title": "Deux hauteurs d'un tétraèdre qui se coupent",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-avec-coordonnees",
+		"geometrie-mesures"
+	],
+	"points": [
+		"TSPE-339",
+		"TSPE-352",
+		"TSPE-367",
+		"TSPE-366",
+		"TSPE-563",
+		"TSPE-336",
+		"TSPE-567",
+		"TSPE-369",
+		"TSPE-562"
+	],
+	"tags": [],
+	"official": "24-MATJ1G11",
+	"notes": [
+		"PDF comparé : version en caractères agrandis."
+	]
+}

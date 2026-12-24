@@ -1,0 +1,27 @@
+{
+	"title": "Cinq affirmations : une suite, une équation différentielle",
+	"category": "application",
+	"format": "true_false",
+	"themes": [
+		"suites",
+		"recurrence",
+		"limites-suites",
+		"equations-differentielles"
+	],
+	"points": [
+		"TSPE-386",
+		"TSPE-385",
+		"1SPE-216",
+		"TSPE-469",
+		"TSPE-607",
+		"1SPE-269"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : énoncé comparé aux versions tex, typ et à l'image.",
+		"Partie 2 : dans le tex, la phrase qui définit f et l'affirmation 5 sont deux items (2 et 3) ; réunies en un seul item 2, car la phrase ne pose aucune question.",
+		"Point final ajouté après « dérivable sur R » ; « (E) » en italique partout.",
+		"Pas de point TCOMP : le raisonnement par récurrence n'est pas au programme de Tle complémentaires, mais tout le reste l'est."
+	]
+}

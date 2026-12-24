@@ -1,0 +1,19 @@
+{
+	"title": "Un pavé droit coupé par le plan (HMF)",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees"],
+	"points": [
+		"TSPE-352",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-565",
+		"TSPE-552",
+		"TSPE-365",
+		"TSPE-567",
+		"TSPE-369"
+	],
+	"tags": [],
+	"official": "24-MATJ2AN1",
+	"notes": []
+}

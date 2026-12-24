@@ -1,0 +1,29 @@
+{
+	"title": "Réussite ressentie et notes à un examen",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"probabilites-conditionnelles",
+		"loi-binomiale",
+		"variables-aleatoires",
+		"concentration"
+	],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-509",
+		"TSPE-619",
+		"TSPE-526",
+		"TSPE-527",
+		"TSPE-524",
+		"TSPE-622",
+		"TSPE-530"
+	],
+	"tags": [],
+	"official": "24-MATJ2ME2",
+	"notes": [
+		"« ci-contre » remplacé par « ci-dessous » (arbre).",
+		"Question 4 : P(N ≥ 12) ≈ 0,649 ; le sujet demande « 65 % », atteint seulement à l'arrondi près."
+	]
+}

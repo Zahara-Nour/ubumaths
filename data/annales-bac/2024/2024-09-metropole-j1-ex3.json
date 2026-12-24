@@ -1,0 +1,10 @@
+{
+	"title": "Vrai ou faux : cinq suites et leurs limites",
+	"category": "application",
+	"format": "true_false",
+	"themes": ["suites", "limites-suites", "recurrence"],
+	"points": ["TSPE-578", "TSPE-386", "TSPE-576", "TSPE-579", "TSPE-385", "TSPE-432", "1SPE-378"],
+	"tags": ["python"],
+	"official": "24-MATJ1ME3",
+	"notes": []
+}

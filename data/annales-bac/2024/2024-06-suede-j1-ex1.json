@@ -1,0 +1,34 @@
+{
+	"title": "Vrai ou faux : équation, somme, programme et tangente",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": [
+		"equations-differentielles",
+		"suites",
+		"limites-suites",
+		"logarithme",
+		"derivation"
+	],
+	"points": [
+		"TSPE-577",
+		"TSPE-414",
+		"1SPE-227",
+		"1SPE-380",
+		"1SPE-378",
+		"1SPE-272",
+		"TCOMP-250",
+		"TCOMP-210",
+		"TCOMP-229"
+	],
+	"tags": [
+		"python"
+	],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé aux deux versions de travail (LaTeX et Typst) et à l'image.",
+		"« II existe » (deux i majuscules) corrigé en « Il existe ».",
+		"Programme : espaces ajoutées autour des signes ; les lignes, numérotées dans la source, ne le sont pas dans le bloc python.",
+		"Affirmation 1 : on vérifie seulement qu'une fonction est solution ; aucun point TSPE ne dit ce geste.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}
