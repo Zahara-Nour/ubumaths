@@ -15,9 +15,9 @@ export const calculEntry: BlockCatalogEntry = {
 	fences: ['calcul'],
 	nodeType: 'calcul',
 	summary:
-		'L’élève assemble un programme de calcul en blocs (nombre choisi, + − × ÷, résultat, afficher, répéter ; en 4e et 3e, variables, « si », comparaisons, et / ou / non, « répéter jusqu’à ») et l’essaie sur les nombres qu’il veut ; il est jugé sur ce que son programme affiche, pas sur son écriture.',
+		'L’élève assemble un programme de calcul en blocs (nombre choisi, + − × ÷, résultat, afficher, répéter ; en 4e et 3e, variables, « si », comparaisons, et / ou / non, « répéter jusqu’à », nombre aléatoire) et l’essaie sur les nombres qu’il veut ; il est jugé sur ce que son programme affiche, pas sur son écriture.',
 	intro:
-		'Écrivez le programme de référence en texte, dans attendu: . L’élève assemble ses blocs, tape un nombre dans « Essayer avec », appuie sur « Lancer » autant de fois qu’il veut pour voir ce que son programme affiche, puis valide. Les deux programmes sont rejoués sur chaque nombre d’essai : la réponse est juste s’ils affichent les mêmes nombres, dans le même ordre (« afficher nombre × 4 + 8 » est juste pour « afficher (nombre + 2) × 4 »). Instructions : afficher <calcul>, résultat = <calcul> (une seule variable, résultat, qui vaut 0 au départ), répéter n [ … ], séparées par « ; ». Calculs : des nombres, nombre (le nombre choisi), résultat, + − × ÷ et des parenthèses. Avec niveau: 4e, l’élève crée ses variables (mettre x à <calcul>, ajouter <calcul> à x), utilise si <condition> alors [ … ] sinon [ … ], les comparaisons = ≠ < > ≤ ≥, reste de a par b et répéter <calcul> [ … ] ; avec niveau: 3e, aussi et, ou, non (…) et répéter jusqu’à <condition> [ … ]. La consigne (« Écris un programme qui ajoute 2 au nombre choisi, puis multiplie par 4. ») va dans l’énoncé, au-dessus. Sur la fiche PDF : « À faire sur Chiphre ».',
+		'Écrivez le programme de référence en texte, dans attendu: . L’élève assemble ses blocs, tape un nombre dans « Essayer avec », appuie sur « Lancer » autant de fois qu’il veut pour voir ce que son programme affiche, puis valide. Les deux programmes sont rejoués sur chaque nombre d’essai : la réponse est juste s’ils affichent les mêmes nombres, dans le même ordre (« afficher nombre × 4 + 8 » est juste pour « afficher (nombre + 2) × 4 »). Instructions : afficher <calcul>, résultat = <calcul> (une seule variable, résultat, qui vaut 0 au départ), répéter n [ … ], séparées par « ; ». Calculs : des nombres, nombre (le nombre choisi), résultat, + − × ÷ et des parenthèses. Avec niveau: 4e, l’élève crée ses variables (mettre x à <calcul>, ajouter <calcul> à x), utilise si <condition> alors [ … ] sinon [ … ], les comparaisons = ≠ < > ≤ ≥, reste de a par b et répéter <calcul> [ … ] ; avec niveau: 3e, aussi et, ou, non (…) répéter jusqu’à <condition> [ … ] et nombre aléatoire entre a et b (deux entiers, compris). Avec du hasard, rien n’est tiré pour juger : tous les cas sont examinés, et la réponse est juste si les deux programmes peuvent afficher les mêmes résultats avec les mêmes chances. La consigne (« Écris un programme qui ajoute 2 au nombre choisi, puis multiplie par 4. ») va dans l’énoncé, au-dessus. Sur la fiche PDF : « À faire sur Chiphre ».',
 	settingGroups: [
 		{
 			settings: [
@@ -40,7 +40,7 @@ export const calculEntry: BlockCatalogEntry = {
 					values: '5e, 4e ou 3e',
 					defaultValue: '5e',
 					description:
-						'Les blocs proposés à l’élève, et les seuls admis : 4e ajoute les variables qu’il crée, « si … alors (sinon) », les comparaisons, le reste de la division et la répétition à nombre de tours calculé (sans la variable résultat) ; 3e ajoute et / ou / non et « répéter jusqu’à ». attendu: et départ: doivent tenir dans le niveau. Chaque « si » de attendu: doit être vrai et faux au moins une fois sur les essais.'
+						'Les blocs proposés à l’élève, et les seuls admis : 4e ajoute les variables qu’il crée, « si … alors (sinon) », les comparaisons, le reste de la division et la répétition à nombre de tours calculé (sans la variable résultat) ; 3e ajoute et / ou / non, « répéter jusqu’à » et « nombre aléatoire entre a et b ». attendu: et départ: doivent tenir dans le niveau. Chaque « si » de attendu: doit être vrai et faux au moins une fois sur les essais (ou dans l’un des cas, avec du hasard).'
 				},
 				{
 					key: 'départ',
@@ -99,6 +99,27 @@ export const calculEntry: BlockCatalogEntry = {
 			),
 			explanation:
 				'Le nombre est doublé jusqu’à dépasser 100. Les essais sont positifs : en partant de 0 ou d’un nombre négatif, le programme ne s’arrêterait pas.'
+		},
+		{
+			title: 'La somme de deux dés (3e)',
+			source: fence(
+				'calcul',
+				'attendu: afficher nombre aléatoire entre 1 et 6 + nombre aléatoire entre 1 et 6',
+				'niveau: 3e'
+			),
+			explanation:
+				'Les 36 cas sont examinés : 7 doit sortir 6 fois sur 36. « nombre aléatoire entre 2 et 12 » est faux : mêmes résultats, mais pas les mêmes chances.'
+		},
+		{
+			title: 'Compter les 6, nombre de lancers choisi (3e)',
+			source: fence(
+				'calcul',
+				'attendu: répéter nombre [ si nombre aléatoire entre 1 et 6 = 6 alors [ ajouter 1 à compteur ] ] ; afficher compteur',
+				'essais: 1 ; 2',
+				'niveau: 3e'
+			),
+			explanation:
+				'Le nombre choisi est le nombre de lancers : l’élève essaie avec 100 ou 1 000, la réponse est jugée sur tous les cas de 1 puis de 2 lancers.'
 		}
 	],
 	mistakes: [
@@ -132,6 +153,17 @@ export const calculEntry: BlockCatalogEntry = {
 			message: 'ce programme n’affiche rien',
 			explanation:
 				'Le programme calcule mais n’affiche rien : il faut un bloc afficher, sinon il n’y a rien à comparer.'
+		},
+		{
+			title: 'Trop de lancers imposés',
+			source: fence(
+				'calcul',
+				'attendu: répéter 100 [ ajouter nombre aléatoire entre 1 et 6 à somme ] ; afficher somme',
+				'niveau: 3e'
+			),
+			message: 'trop de cas à examiner',
+			explanation:
+				'Avec 100 dés, il y a trop de cas pour les examiner tous. Laissez l’élève choisir le nombre de lancers : répéter nombre [ … ], avec essais: 1 ; 2.'
 		},
 		{
 			title: 'Division par zéro sur un essai',

@@ -18,6 +18,8 @@
  * - `niveau:` (5e, 4e, 3e ; défaut 5e) : les blocs proposés et admis. `attendu:` et `départ:`
  *   doivent tenir dans le niveau ; chaque « si » de la référence doit être vrai et faux au moins
  *   une fois sur les essais (sinon l'élève qui oublie une branche serait jugé juste).
+ * - `nombre aléatoire entre a et b` (3e) : tous les cas sont examinés, l'attendu ne doit pas en
+ *   avoir trop. Pour beaucoup de lancers : `répéter nombre [ … ]` et `essais: 1 ; 2`.
  * - `case: N` : posée par le générateur.
  *
  * Tout bloc ```calcul est une question : il porte toujours sa case.
@@ -33,8 +35,11 @@ import {
 	NIVEAUX_CALCUL,
 	type NiveauCalcul
 } from '#lib/shared/blockly/calcul/interpreteur.ts';
+import { tireAuHasard } from '#lib/shared/blockly/calcul/bilan.ts';
 import {
+	bilanMuet,
 	ESSAIS_PAR_DEFAUT,
+	lireBilansCalcul,
 	lireEssais,
 	lireProgrammeCalcul
 } from '#lib/shared/blockly/calcul/jugement.ts';
@@ -146,6 +151,29 @@ function normalizeKey(raw: string): Key | null {
 	const lower = raw.toLowerCase();
 	if (lower === 'depart') return 'départ';
 	return KEY_NAMES.find((k) => k === lower) ?? null;
+}
+
+const CONSEIL_TROP_DE_CAS =
+	'écrire « répéter nombre [ … ] » (l’élève choisit le nombre de lancers) avec essais: 1 ; 2, ou moins de tirages';
+
+/** Le programme de référence rejoué : son erreur, ou le rang du premier essai sans affichage (−1). */
+function lireReference(
+	attendu: string,
+	essais: number[],
+	niveau: NiveauCalcul
+): { ok: true; muet: number } | { ok: false; message: string } {
+	if (!tireAuHasard(attendu)) {
+		const lu = lireProgrammeCalcul(attendu, essais, niveau);
+		return lu.ok ? { ok: true, muet: lu.sorties.findIndex((s) => s.length === 0) } : lu;
+	}
+	const lu = lireBilansCalcul(attendu, essais, niveau);
+	if (lu.ok) return { ok: true, muet: lu.bilans.findIndex(bilanMuet) };
+	if (!lu.tropDeCas) return lu;
+	const essai = ecrireNombreCalcul(lu.essai ?? essais[0]);
+	return {
+		ok: false,
+		message: `trop de cas à examiner avec le nombre ${essai} : ${CONSEIL_TROP_DE_CAS}`
+	};
 }
 
 /**
@@ -271,11 +299,11 @@ export function parseCalculContent(source: string): CalculNode {
 	// programme d'élève ne serait jugé juste
 	if (attendu !== null && essaisLus && niveauLu && !attenduHorsNiveau) {
 		const ligne = seen.get('attendu') ?? 1;
-		const reference = lireProgrammeCalcul(attendu, essais, niveau);
+		const reference = lireReference(attendu, essais, niveau);
 		if (!reference.ok) {
 			fail(ligne, `attendu: ${reference.message}`);
 		} else {
-			const muet = reference.sorties.findIndex((s) => s.length === 0);
+			const { muet } = reference;
 			if (muet >= 0) {
 				fail(
 					ligne,
