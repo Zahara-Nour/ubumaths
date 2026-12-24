@@ -53,9 +53,26 @@ describe('nom de fichier', () => {
 		expect(cle('2024-06-metropole-j1-devoile-ex1')).not.toBe(cle('2024-06-metropole-j1-ex1'));
 	});
 
+	it('lit les sujets de 2021 sans centre (mars) ou sans jour (une seule épreuve)', () => {
+		expect(lireBase('2021-03-j2-ex2')).toEqual({
+			sujet: { year: 2021, month: 3, centre: null, day: 2, variant: null },
+			numero: 2
+		});
+		expect(lireBase('2021-05-amerique-du-nord-ex4')).toEqual({
+			sujet: { year: 2021, month: 5, centre: 'Amérique du Nord', day: null, variant: null },
+			numero: 4
+		});
+		expect(lireBase('2021-06-asie-j2-ex5').sujet).toMatchObject({ centre: 'Asie', day: 2 });
+		expect(lireBase('2021-01-sujet-zero-ex1').sujet.variant).toBe('sujet-zero');
+	});
+
 	it.each([
 		'2025-06-sujet-zero-j1-ex2',
 		'2025-06-asie-ex2',
+		'2025-03-j1-ex1',
+		'2021-03-ex1',
+		'2021-06-asie-j4-ex1',
+		'2021-06-atlantide-ex1',
 		'2025-06-atlantide-j1-ex1',
 		'2025-06-asie-j4-ex1'
 	])('refuse « %s »', (base) => expect(() => lireBase(base)).toThrow(base));

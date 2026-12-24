@@ -1,7 +1,7 @@
 # Rédiger une annale du bac
 
 Un exercice = trois fichiers dans `data/annales-bac/<année>/`, de même base `<année>-<mois>-<centre>-j<jour>[-secours|-devoile|-groupe-1|-groupe-2]-ex<n>`,
-ou `<année>-<mois>-sujet-zero-ex<n>` :
+ou `<année>-<mois>-sujet-zero-ex<n>` ; en 2021 seulement, `2021-03-j<jour>-ex<n>` (sans centre) et `2021-<mois>-<centre>-ex<n>` (sans jour) :
 `.md` (énoncé), `.sol.md` (correction), `.json` (classement). Modèles validés par David : `2025-05-amerique-du-nord-j1-ex1` à `ex4`.
 `/data/` est ignoré par git : `git add -f`.
 
@@ -13,6 +13,9 @@ ou `<année>-<mois>-sujet-zero-ex<n>` :
 - Tableaux en Markdown, code en ` ```python `, arbres en ` ```probtree `, courbes en ` ```courbe `, autres dessins en ` ```figure `
   (syntaxe : `docs/systeme/ubumark.md`, chercher le bloc voulu, ne pas tout lire). **Chaque figure est refaite avec nos outils**,
   fidèle à l'officiel (mêmes points, noms, fenêtre), avec `description:`. Figure irréalisable : le signaler, ne pas la remplacer en silence.
+
+- Sujets de 2021, exercice au choix : « Exercice A » = `ex4`, « Exercice B » = `ex5`, noté dans le `.json`. Ni « Commun à tous les candidats »,
+  ni encadré « Principaux domaines abordés », ni consigne de choix dans l'énoncé.
 
 ## Correction
 

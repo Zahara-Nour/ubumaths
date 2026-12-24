@@ -18,7 +18,7 @@ import type { ExamPaperVariant } from '#lib/exercises/exam-papers.ts';
 export interface Sujet {
 	year: number;
 	month: number;
-	/** Absents d'un sujet zéro */
+	/** Absents d'un sujet zéro ; en 2021, pas de centre en mars, pas de jour s'il n'y a qu'une épreuve */
 	centre: string | null;
 	day: number | null;
 	variant: ExamPaperVariant | null;
@@ -55,6 +55,9 @@ export const CENTRES: Record<string, string> = {
 const BASE_REGEX =
 	/^(\d{4})-(\d{2})-(?:(sujet-zero)|([a-z-]+)-j([123])(?:-(secours|devoile|groupe-1|groupe-2))?)-ex(\d{1,2})$/;
 
+/** Formes propres à 2021 : `2021-<mois>-j<jour>-ex<n>` (sans centre), `2021-<mois>-<centre>-ex<n>` (sans jour) */
+const BASE_2021_REGEX = /^2021-(\d{2})-(?:j([12])|([a-z-]+))-ex(\d{1,2})$/;
+
 export const classementSchema = z
 	.object({
 		title: z.string().trim().min(1).max(60),
@@ -83,6 +86,22 @@ export const classementSchema = z
 /** `2025-06-asie-j1-ex2` → sujet et numéro d'exercice */
 export function lireBase(base: string): { sujet: Sujet; numero: number } {
 	const m = BASE_REGEX.exec(base);
+	const m2021 = m ? null : BASE_2021_REGEX.exec(base);
+	if (m2021) {
+		const [, mois, jour, cleCentre, numero] = m2021;
+		const centre = cleCentre ? CENTRES[cleCentre] : null;
+		if (centre === undefined) throw new Error(`${base} : centre « ${cleCentre} » inconnu`);
+		return {
+			sujet: {
+				year: 2021,
+				month: Number(mois),
+				centre,
+				day: jour ? Number(jour) : null,
+				variant: null
+			},
+			numero: Number(numero)
+		};
+	}
 	if (!m) throw new Error(`${base} : nom de fichier inattendu`);
 	const [, annee, mois, sujetZero, cleCentre, jour, precision, numero] = m;
 	const centre = sujetZero ? null : CENTRES[cleCentre];
