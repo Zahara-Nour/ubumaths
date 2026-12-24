@@ -4,11 +4,11 @@
 
 _Mis à jour le 2026-12-24._
 
-- **État** : phase 0 validée (4 points), T61 et L256 corrigés, tests et doc écrits.
-- **Prochaine action** : PR ouverte, merge à la CI verte, puis clore le lot (registre, `ecarts-lots.md`, archive).
+- **État** : lot terminé, journal archivé. T61 et L256 clos par #4568 (mergée le 2026-12-24), en ligne au prochain `deploy:prod`.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
 - **Pièges** : `max_rows` de PostgREST vaut 1 000 : `.limit(5000)` coupe en réalité à 1 000. Le mock de `export.test.ts` ne coupe rien de lui-même (`pagesByTable`).
-- **Worktree / branche** : `../ubumaths-wt-ecarts-export-messages-2`, `fix/ecarts-export-messages-2`.
+- **Worktree / branche** : aucun.
 
 ## Vérification (2026-12-24)
 
