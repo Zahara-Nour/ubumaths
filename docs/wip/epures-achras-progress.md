@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, les 3 modèles du lot 2 écrits (fichiers seulement)._
+_Mis à jour le 2026-12-24, les 3 modèles du lot 2 mergés (#4528, fichiers seulement)._
 
 - **État** : étapes 1 à 4 finies, récréation mergée (#4519), le jeu `/games/epures` part au prochain
   `deploy:prod`. Lot 2 : juge prêt (#4521, #4523), 3 modèles dans `scripts/questions/epures-lot2` (§ Les modèles du
@@ -10,13 +10,12 @@ _Mis à jour le 2026-12-24, les 3 modèles du lot 2 écrits (fichiers seulement)
 - **Prochaine action** : après le `deploy:prod`, créer les brouillons (`create-questions.ts --publier`), puis la
   migration de rangement ; en attendant, l'épure du jour et le classement de l'école (phase 0) ; puis lot 3 (carré,
   figures longues).
-- **En attente de David** : (1) le `deploy:prod`, quand il veut, avant la création des modèles du lot 2 ; (2) la
-  tangente à centre donné se fait aussi en 3 gestes (celle à centre inconnu y marche) : garder le budget de 4 ?
+- **En attente de David** : le `deploy:prod`, quand il veut, avant la création des modèles du lot 2.
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; tout point dont la solution se
   sert doit être dans la fenêtre ; centre d'un cercle : `c = cercle_circonscrit(A, B, D)`, jamais un centre
   O caché (« déjà dans la figure »).
-- **Worktree** : aucun après le merge ; en ouvrir un neuf.
+- **Worktree** : aucun ; en ouvrir un neuf.
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 3 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
@@ -375,7 +374,7 @@ qu'on **efface** ne laisse pas de trace. Il faut le vouloir, et viser une répon
   recoupe en M, droite (MP) qui le recoupe en N, droite (AN). C'est le triangle rectangle inscrit dans un cercle,
   au programme de 4e (4-036).
 - **Relevé en l'écrivant** : la construction en 3 gestes du centre inconnu marche aussi quand O est marqué, depuis
-  L1. Le budget de 4 est donc battable (jugé juste, sans message) ; la description ne dit pas « la plus courte connue ».
+  L1. Le budget de 4 est donc battable (jugé juste, sans message) ; **gardé à 4 (David, 2026-12-24)** ; la description ne dit pas « la plus courte connue ».
 - **À relire par David** : le point 6-207 (construire le cercle circonscrit) pour le centre ; pas de point pour la
   tangente à centre inconnu (aucun point de 4e ne convient).
 - **Preuves** : 34 specs vertes, réponses calculées en Python sans le moteur ; 300 tirages par variation, la solution
