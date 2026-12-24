@@ -35,3 +35,38 @@ describe('.asymptotes dans l’Atelier', () => {
 		expect(result.asymptotes?.map((a) => a.latex)).toEqual(['x = 2', 'y = x + 5']);
 	});
 });
+
+describe('V212 — asymptotes exactes, sans repli approché', () => {
+	const outputOf = (input: string): string => {
+		const outcome = runInput({ atelier: new Atelier(), engine: new WebReplEngine() }, input);
+		return outcome.kind === 'commande' ? (outcome.output ?? '') : '';
+	};
+
+	it.each([
+		[
+			'.asymptotes xe^{1/x}-x',
+			'Asymptote verticale : x = 0 (à droite). Asymptote horizontale : y = 1 en -∞ et en +∞.'
+		],
+		[
+			'.asymptotes 2x-1+\\frac{\\ln(x)}{x}',
+			'Asymptote verticale : x = 0 (à droite). Asymptote oblique : y = 2x - 1 en +∞.'
+		],
+		[
+			'.asymptotes \\frac{1}{1+e^{-x}}',
+			'Asymptote horizontale : y = 0 en -∞. Asymptote horizontale : y = 1 en +∞.'
+		],
+		[
+			'.asymptotes \\ln(1+e^x)',
+			'Asymptote horizontale : y = 0 en -∞. Asymptote oblique : y = x en +∞.'
+		],
+		['.asymptotes |x-2|', 'Aucune asymptote.']
+	])('%s', (input, expected) => {
+		expect(outputOf(input)).toBe(expected);
+	});
+
+	it('arctan : ±π/2, plus de valeur approchée', () => {
+		const output = outputOf('.asymptotes \\arctan(x)');
+		expect(output).not.toContain('≈');
+		expect(output).toContain('π');
+	});
+});
