@@ -24,6 +24,7 @@
 	"tags": [],
 	"official": "26-MATJ1PO1",
 	"notes": [
-		"Définition de la suite : « u0 = 2 et pour tout entier n ≥ 0 » mis dans la phrase, la relation de récurrence seule hors ligne (largeur de l'écran)."
+		"Définition de la suite : « u0 = 2 et pour tout entier n ≥ 0 » mis dans la phrase, la relation de récurrence seule hors ligne (largeur de l'écran).",
+		"Figure : les noms des axes (u_n et n) ne sont pas repris."
 	]
 }

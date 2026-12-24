@@ -29,12 +29,12 @@ $$I_n=\displaystyle\int_1^n\dfrac{\ln(x)}{x^2}\,\mathrm{d}x.$$
 3. On souhaite calculer une approximation de $\displaystyle\int_1^{10}f(x)\,\mathrm{d}x$ en déterminant la somme des aires des rectangles tracés dans le graphique ci-dessous.
 
    ```figure
-   fenetre: -1.7 ; 11.9 ; -1.2 ; 7.9
+   fenetre: -1.7 ; 11.9 ; -1.2 ; 7.4
    taille: grande
    axes: oui
    grille: 1 ; 1.5
    graduations: non
-   description: Repère gradué de 1 en 1 en abscisse, de 0 à 11, et de 0,05 en 0,05 en ordonnée, jusqu'à 0,25. La courbe de f coupe l'axe des abscisses en 1, monte jusqu'à son point le plus haut, marqué par une croix entre les abscisses 1 et 2, puis redescend lentement vers l'axe. Neuf rectangles de largeur 1 sont posés sur l'axe entre les abscisses 1 et 10. Le premier, de 1 à 2, a la hauteur du point le plus haut de la courbe. Chacun des suivants a son coin supérieur gauche sur la courbe.
+   description: Repère gradué de 1 en 1 en abscisse, de 0 à 11, et de 0,05 en 0,05 en ordonnée, jusqu'à 0,2. La courbe de f coupe l'axe des abscisses en 1, monte jusqu'à son point le plus haut, marqué par une croix entre les abscisses 1 et 2, puis redescend lentement vers l'axe. Neuf rectangles de largeur 1 sont posés sur l'axe entre les abscisses 1 et 10. Le premier, de 1 à 2, a la hauteur du point le plus haut de la courbe. Chacun des suivants a son coin supérieur gauche sur la courbe.
    ---
    r1 = polygone(point(1, 0, visible=faux), point(2, 0, visible=faux), point(2, 5.5182, visible=faux), point(1, 5.5182, visible=faux), couleur="orange", remplissage="orange", opacite_fond=0.2, epaisseur=1.5)
    pour k de 2 a 9:
@@ -68,7 +68,6 @@ $$I_n=\displaystyle\int_1^n\dfrac{\ln(x)}{x^2}\,\mathrm{d}x.$$
    texte(-0.12, 3.0, "0,1", ancre="droite")
    texte(-0.12, 4.5, "0,15", ancre="droite")
    texte(-0.12, 6.0, "0,2", ancre="droite")
-   texte(-0.12, 7.5, "0,25", ancre="droite")
    texte(10.6, 1.45, "𝒞", couleur="vert")
    texte(11.05, 1.2, "f", couleur="vert")
    ```

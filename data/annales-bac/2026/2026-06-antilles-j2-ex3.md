@@ -16,6 +16,6 @@
       $$f(x)=1+\dfrac{\sin(x)}{x}.$$
 
       **Affirmation 3 :** La droite d'équation $y=1$ est une asymptote horizontale de la courbe représentative de la fonction $f$.
-2. On considère l'équation différentielle $(E_2)$ : $y'-3y=2-6x$, où $y$ est une fonction de la variable $x$ définie sur $\mathbb{R}$.
+2. On considère l'équation différentielle $(E_2)\;:$ $y'-3y=2-6x$, où $y$ est une fonction de la variable $x$ définie sur $\mathbb{R}$.
 
    **Affirmation 4 :** La fonction $f$ définie sur $\mathbb{R}$ par $f(x)=2x-\mathrm{e}^{3x}$ est une solution de l'équation $(E_2)$.

@@ -59,7 +59,7 @@ Le nombre de patients est suffisamment important pour assimiler le choix d'un é
    2. Énoncer l'inégalité de Bienaymé-Tchebychev.
    3. On admet que $V(R_n)=\dfrac{0{,}071\,916}{n}$.
 
-      Montrer que : $P\left(\left|R_n-0{,}078\right|\geqslant0{,}1\right)\leqslant\dfrac{7{,}2}{n}$.
+      Montrer que : $P\left(\left|R_n-0{,}078\right|\geqslant0{,}1\right)\leqslant\dfrac{7{,}2}{n}.$
    4. Un laboratoire effectue des prélèvements sur un échantillon de $500$ patients hospitalisés dans ce centre. $20\,\%$ de ces prélèvements indiquent la présence d'une infection.
 
       En exploitant l'inégalité précédente, justifier que cette situation peut être considérée comme exceptionnelle.

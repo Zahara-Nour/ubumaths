@@ -24,8 +24,9 @@
 	"tags": [],
 	"official": null,
 	"notes": [
+		"« événement » harmonisé en « évènement ».",
 		"Aucun PDF officiel : énoncé recoupé entre les trois versions de la source (tex, typ, image).",
 		"Partie C : les deux petits dessins d'illustration (piquet et anneaux, quatre dés) sont refaits en blocs figure et placés sous le texte.",
-		"Question C.3 : l'indépendance des deux jeux n'est pas écrite dans le sujet ; la correction l'utilise en le disant."
+		"Question C.3 : l'indépendance des deux jeux n'est pas écrite dans le sujet ; la correction la suppose et le dit. Elle est nécessaire pour ajouter les variances."
 	]
 }

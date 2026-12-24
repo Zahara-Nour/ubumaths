@@ -16,7 +16,7 @@
 
    La fonction doit s'arrêter dès que $u_n\geqslant100$. La boucle `while` continue donc tant que la condition contraire est vraie, c'est-à-dire tant que $u_n<100$.
 
-   *Avec la réponse a)*, la boucle ferait un tour de trop si un terme était égal à $100$. *Avec la réponse b)*, elle ne démarrerait pas, car $u_0=1$. *Avec la réponse d)*, elle s'arrêterait seulement à $n=101$.
+   *Avec la réponse a)*, la boucle ferait un tour de trop si un terme était égal à $100$. Ici, aucun terme ne vaut $100$ ($u_6\approx73{,}7$ et $u_7\approx113{,}6$) : elle renverrait aussi $7$, mais sa condition n'est pas le contraire de $u_n\geqslant100$. *Avec la réponse b)*, elle ne démarrerait pas, car $u_0=1$. *Avec la réponse d)*, elle s'arrêterait seulement à $n=101$.
 4. **Réponse d) : $f(x)=-\dfrac{3}{2}\,\mathrm{e}^{3(1-x)}+\dfrac{3}{2}$.**
 
    L'équation s'écrit $y'=-3y+\dfrac{9}{2}$. Ses solutions sont les fonctions définies sur $\mathbb{R}$ par :

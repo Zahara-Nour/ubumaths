@@ -53,7 +53,7 @@
       On obtient $x=y=1-\dfrac{8}{9}=\dfrac{1}{9}$ et $z=\dfrac{4}{9}$, donc :
 
       $$L\left(\dfrac{1}{9}\,;\,\dfrac{1}{9}\,;\,\dfrac{4}{9}\right).$$
-   2. La distance du point $C$ au plan $(AIJ)$ est la longueur $CL$, car $L$ est le projeté orthogonal de $C$ sur ce plan. D'après la question précédente, $\overrightarrow{CL}\,=-\dfrac{8}{9}\,\overrightarrow{KC}$. Or :
+   2. La distance du point $C$ au plan $(AIJ)$ est la longueur $CL$, car $L$ est le projeté orthogonal de $C$ sur ce plan. D'après la question précédente, $\overrightarrow{CL}\,=-\dfrac{8}{9}\,\overrightarrow{KC}$. Or :
 
       $$KC=\sqrt{1^2+1^2+\left(-\dfrac{1}{2}\right)^2}=\sqrt{\dfrac{9}{4}}=\dfrac{3}{2}$$
 

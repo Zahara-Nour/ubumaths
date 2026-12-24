@@ -42,7 +42,7 @@
 
    $$P(X_n\geqslant1)=1-P(X_n=0)=1-0{,}88^n$$
 
-   On cherche donc $n$ tel que $1-0{,}88^n\geqslant0{,}999$, c'est-à-dire $0{,}88^n\leqslant0{,}001$. On utilise la croissance de la fonction $\ln$ :
+   On cherche donc $n$ tel que $1-0{,}88^n\geqslant0{,}999,$ c'est-à-dire $0{,}88^n\leqslant0{,}001$. On utilise la croissance de la fonction $\ln$ :
 
    $$\begin{array}{rcl}0{,}88^n\leqslant0{,}001&\iff&n\ln(0{,}88)\leqslant\ln(0{,}001)\\
    &\iff&n\geqslant\dfrac{\ln(0{,}001)}{\ln(0{,}88)}\end{array}$$

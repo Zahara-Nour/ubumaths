@@ -11,6 +11,7 @@
 	],
 	"points": [
 		"TSPE-473",
+		"TSPE-413",
 		"TSPE-454",
 		"TSPE-416",
 		"TSPE-430",
@@ -22,6 +23,6 @@
 	"tags": [],
 	"official": "26-MATJ1G11",
 	"notes": [
-		"TSPE-473 : l'affirmation 1 demande seulement de vérifier qu'une fonction est solution ; c'est le point le plus proche."
+		"Affirmation 1 : aucun point TSPE ne dit « vérifier qu'une fonction est solution d'une équation différentielle » ; TSPE-473 est le plus proche, avec TSPE-413 pour la dérivée."
 	]
 }

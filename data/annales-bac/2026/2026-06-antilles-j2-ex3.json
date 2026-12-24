@@ -8,10 +8,10 @@
 		"limites-fonctions",
 		"fonctions-trigonometriques"
 	],
-	"points": ["TSPE-464", "TSPE-420", "TSPE-413", "TSPE-582", "TSPE-404"],
+	"points": ["TSPE-464", "TSPE-473", "TSPE-420", "TSPE-413", "TSPE-582", "TSPE-404"],
 	"tags": [],
 	"official": "26-MATJ2AG1",
 	"notes": [
-		"Affirmation 4 (vérifier qu'une fonction est solution de y′ − 3y = 2 − 6x) : aucun point TSPE ne dit exactement cela ; TSPE-413 et le thème la couvrent."
+		"Affirmation 4 : aucun point TSPE ne dit « vérifier qu'une fonction est solution d'une équation différentielle » ; TSPE-473 est le plus proche, avec TSPE-413 pour la dérivée."
 	]
 }

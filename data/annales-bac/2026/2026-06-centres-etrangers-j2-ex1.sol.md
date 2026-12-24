@@ -1,4 +1,4 @@
-1. On calcule les coordonnées de deux vecteurs : $\overrightarrow{AB}\,(1\,;\,1\,;\,-4)$ et $\overrightarrow{AC}\,(0\,;\,1\,;\,-2)$.
+1. On calcule les coordonnées de deux vecteurs : $\overrightarrow{AB}\,(1\,;\,1\,;\,-4)$ et $\overrightarrow{AC}\,(0\,;\,1\,;\,-2).$
 
    La première coordonnée de $\overrightarrow{AC}$ est nulle, pas celle de $\overrightarrow{AB}$, et $\overrightarrow{AC}$ n'est pas nul : ces vecteurs ne sont pas colinéaires. Les points $A$, $B$ et $C$ ne sont donc pas alignés, et ils définissent un plan.
 2. On calcule les produits scalaires de $\vec{n}$ avec les deux vecteurs précédents :

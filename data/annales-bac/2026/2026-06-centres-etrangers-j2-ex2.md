@@ -14,12 +14,12 @@ On interroge une personne âgée d'au moins $15$ ans vivant en France et on lui 
 
 On note :
 
-- $J$ l'événement : « la personne interrogée a entre $15$ et $29$ ans » ;
-- $M$ l'événement : « la personne interrogée a entre $30$ et $59$ ans » ;
-- $S$ l'événement : « la personne interrogée a au moins $60$ ans » ;
-- $R$ l'événement : « la personne interrogée a déjà publié sur ce réseau social ».
+- $J$ l'évènement : « la personne interrogée a entre $15$ et $29$ ans » ;
+- $M$ l'évènement : « la personne interrogée a entre $30$ et $59$ ans » ;
+- $S$ l'évènement : « la personne interrogée a au moins $60$ ans » ;
+- $R$ l'évènement : « la personne interrogée a déjà publié sur ce réseau social ».
 
-On note $\overline{R}$ l'événement contraire de l'événement $R$.
+On note $\overline{R}$ l'évènement contraire de l'évènement $R$.
 
 Dans tout l'exercice, les valeurs approchées seront arrondies au millième.
 

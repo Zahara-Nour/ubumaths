@@ -18,12 +18,11 @@
 		"TSPE-386",
 		"TSPE-385",
 		"1SPE-225",
-		"TSPE-392"
+		"TSPE-596"
 	],
 	"tags": [],
 	"official": "26-MATJ1AG1",
 	"notes": [
-		"B.4 : réponse 8. L'énoncé demande des injections supplémentaires : la dose initiale (n = 0) n'est pas comptée.",
-		"TSPE-392 (recherche de seuils) : ici par le logarithme, sans programme."
+		"B.4 : réponse 8. L'énoncé demande des injections supplémentaires : la dose initiale (n = 0) n'est pas comptée."
 	]
 }

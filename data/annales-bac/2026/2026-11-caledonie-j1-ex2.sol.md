@@ -65,11 +65,11 @@
 
    **Espérance et variance de $Z$.** Par linéarité de l'espérance, $E(Z)=E(X)+E(Y)=10+14=24.$
 
-   Les deux jeux se déroulent indépendamment l'un de l'autre, donc $X$ et $Y$ sont indépendantes et leurs variances s'ajoutent :
+   L'énoncé ne le dit pas, mais on suppose que les résultats des deux jeux sont indépendants : les anneaux lancés n'influencent pas les dés. Les variables aléatoires $X$ et $Y$ sont alors indépendantes, donc leurs variances s'ajoutent :
 
    $$V(Z)=V(X)+V(Y)=80+\dfrac{35}{3}=\dfrac{275}{3}$$
 
-   **Lien avec un écart à l'espérance.** Si $Z\geqslant44$, alors $Z-24\geqslant20$, donc $|Z-24|\geqslant20$. L'évènement $\{Z\geqslant44\}$ est inclus dans l'évènement $\{|Z-24|\geqslant20\}$, donc :
+   **Lien avec un écart à l'espérance.** Si $Z\geqslant44,$ alors $Z-24\geqslant20$, donc $|Z-24|\geqslant20$. L'évènement $\{Z\geqslant44\}$ est inclus dans l'évènement $\{|Z-24|\geqslant20\}$, donc :
 
    $$P(Z\geqslant44)\leqslant P\left(|Z-24|\geqslant20\right)$$
 

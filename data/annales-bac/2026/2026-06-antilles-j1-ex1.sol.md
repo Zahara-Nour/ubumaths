@@ -20,7 +20,8 @@
    &=&0{,}17.\end{array}$$
 3. Les évènements $A$, $R$ et $N$ forment une partition de l'univers. D'après la formule des probabilités totales :
 
-   $$\begin{array}{rcl}P(C)&=&P(A\cap C)+P(R\cap C)+P(N\cap C)\\
+   $$\begin{array}{rcl}P(C)&=&P(A\cap C)+P(R\cap C)\\
+   &&+\;P(N\cap C)\\
    &=&0{,}17+0{,}05\times0{,}60+0{,}75\,x\\
    &=&0{,}20+0{,}75\,x\end{array}$$
 
@@ -62,7 +63,7 @@
       Les variables $X_1, X_2, \ldots, X_{12}$ sont indépendantes, donc la variance de leur somme est la somme de leurs variances :
 
       $$V(S)=12\times V(X)=12\times40{,}75=489.$$
-   2. On cherche à minorer $P(100<S<200)$. Comme $E(S)=150$, l'évènement $100<S<200$ s'écrit aussi $\left|S-150\right|<50$. Son évènement contraire est $\left|S-150\right|\geqslant50$.
+   2. On cherche à minorer $P(100<S<200)$. Comme $E(S)=150$, l'évènement $100<S<200$ s'écrit aussi $\left|S-150\right|<50.$ Son évènement contraire est $\left|S-150\right|\geqslant50$.
 
       On applique l'inégalité de Bienaymé-Tchebychev à $S$, avec $\delta=50$ :
 
@@ -73,4 +74,4 @@
       $$\begin{array}{rcl}P(100<S<200)&\geqslant&1-0{,}1956\\
       &\geqslant&0{,}8044\end{array}$$
 
-      Comme $0{,}8044>0{,}80$, **on peut l'affirmer** : la probabilité d'éviter la surcharge et de couvrir l'ensemble des besoins est supérieure à $0{,}80$.
+      Comme $0{,}8044>0{,}80$, **on peut l'affirmer :** la probabilité d'éviter la surcharge et de couvrir l'ensemble des besoins est supérieure à $0{,}80$.

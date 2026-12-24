@@ -25,7 +25,8 @@
 	"tags": ["python"],
 	"official": "26-MATJ2AG1",
 	"notes": [
-		"Courbe 3 (sans formule dans le sujet) : tracée avec ln(0,4x), qui suit la courbe officielle.",
+		"Courbe 3 (sans formule dans le sujet) : tracée avec ln(0,4x), comparée au PDF agrandi en sept points : même tracé à 0,02 près.",
+		"Courbes 1, 2 et 3 l'une sous l'autre, côte à côte dans le sujet ; courbes en couleur, noires dans le sujet ; axes gradués de 0,5 en 0,5, seul 1 est écrit dans le sujet.",
 		"B.2.d : le programme utilise ln, qui n'existe pas dans le module math de Python (log) ; laissé tel quel, signalé dans la correction.",
 		"B : virgule ajoutée après « Dans cette partie »."
 	]

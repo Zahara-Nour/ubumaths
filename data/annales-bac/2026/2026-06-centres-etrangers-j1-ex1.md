@@ -14,14 +14,14 @@ Une étude qualité a montré que :
 
 Un contrôle est déclenché sur une des lames vendues par l'équipementier.
 
-On considère les événements suivants :
+On considère les évènements suivants :
 
 - $A$ : « La lame testée provient du fournisseur $A$ » ;
 - $B$ : « La lame testée provient du fournisseur $B$ » ;
 - $C$ : « La lame testée provient du fournisseur $C$ » ;
 - $T$ : « La lame testée est conforme ».
 
-On note $\overline{T}$ l'événement contraire de $T$.
+On note $\overline{T}$ l'évènement contraire de $T$.
 
 1. Recopier et compléter l'arbre de probabilité ci-dessous représentant la situation.
 
@@ -60,7 +60,7 @@ Il apporte à chaque fois un échantillon de $75$ lames. Les variables aléatoir
 
 On pose $M_n=\dfrac{X_1+X_2+\cdots+X_n}{n}$.
 
-1. Déterminer l'espérance $E(M_n)$ et la variance $V(M_n)$ de la variable aléatoire $M_n$.
+1. Déterminer l'espérance $E(M_n)$ et la variance $V(M_n)$ de la variable aléatoire $M_n.$
 2. Justifier l'inégalité suivante, pour tout entier naturel $n$ non nul :
 
    $$P\left(\left|M_n-8{,}1\right|\geqslant2\right)\leqslant\dfrac{1{,}8063}{n}.$$

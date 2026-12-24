@@ -22,7 +22,7 @@
 
    **Interprétation :** parmi les habitants âgés d'au moins $15$ ans, environ $21{,}2\,\%$ ont entre $30$ et $59$ ans et ont déjà publié sur ce réseau social.
 3.
-   1. Les événements $J$, $M$ et $S$ forment une partition de l'univers. D'après la formule des probabilités totales :
+   1. Les évènements $J$, $M$ et $S$ forment une partition de l'univers. D'après la formule des probabilités totales :
 
       $$\begin{array}{l}P(R)\\
       =P(J\cap R)+P(M\cap R)+P(S\cap R)\\
@@ -38,7 +38,7 @@
 **Partie B**
 
 1. On interroge $100$ personnes, et chacune a déjà publié avec la probabilité $0{,}41$ : $X$ suit la loi binomiale de paramètres $n=100$ et $p=0{,}41$.
-2. « Au moins la moitié » se traduit par $X\geqslant50$. L'événement contraire est $X\leqslant49$. À la calculatrice :
+2. « Au moins la moitié » se traduit par $X\geqslant50$. L'évènement contraire est $X\leqslant49$. À la calculatrice :
 
    $$P(X\geqslant50)=1-P(X\leqslant49)\approx0{,}043.$$
 3. L'espérance d'une loi binomiale est $np$ :
@@ -49,7 +49,11 @@
 
 **Partie C**
 
-Les sondages sont faits dans les mêmes conditions. Chaque variable $X_i$ suit donc la loi binomiale de paramètres $100$ et $0{,}41$, et les variables $X_1,X_2,\ldots,X_{150}$ sont indépendantes. Pour chacune :
+Les sondages sont faits dans les mêmes conditions. Chaque variable $X_i$ suit donc la loi binomiale de paramètres $100$ et $0{,}41$. De plus, on considère que les variables $X_1,X_2,\ldots,X_{150}$ sont indépendantes, comme le sont les personnes interrogées dans la partie B.
+
+*Remarque :* l'énoncé n'écrit pas cette indépendance, mais elle est nécessaire pour calculer la variance de $Y$.
+
+Pour chacune des variables :
 
 $$E(X_i)=41$$
 
@@ -65,7 +69,7 @@ $$E(Y)=\dfrac{1}{150}\times150\times41=41.$$
 
 $$V(Y)=\dfrac{1}{150^2}\times150\times24{,}19=\dfrac{24{,}19}{150}.$$
 
-**Conclusion.** Les nombres $37$ et $45$ sont tous les deux à la distance $4$ de $41$. Dire que $37<Y<45$ revient donc à dire que $|Y-41|<4$. L'événement contraire est $|Y-41|\geqslant4$. D'après l'inégalité de Bienaymé-Tchebychev :
+**Conclusion.** Les nombres $37$ et $45$ sont tous les deux à la distance $4$ de $41$. Dire que $37<Y<45$ revient donc à dire que $|Y-41|<4$. L'évènement contraire est $|Y-41|\geqslant4$. D'après l'inégalité de Bienaymé-Tchebychev :
 
 $$P\left(|Y-41|\geqslant4\right)\leqslant\dfrac{V(Y)}{4^2}$$
 

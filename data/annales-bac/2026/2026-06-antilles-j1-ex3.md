@@ -10,7 +10,7 @@ On considère :
   $$\begin{cases}x=2-k\\
   y=\sqrt{2}\,k\\
   z=-1-k\end{cases},\ k\in\mathbb{R}\ ;$$
-- le plan $P$ dont une équation cartésienne est : $x-z+1=0$.
+- le plan $P$ dont une équation cartésienne est : $x-z+1=0$.
 
 On admet que les points $A$, $B$ et $C$ ne sont pas alignés.
 

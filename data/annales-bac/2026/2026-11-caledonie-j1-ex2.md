@@ -24,10 +24,10 @@ On dispose des informations suivantes :
 - $20\,\%$ des participants à la fête habitent le village. Parmi eux, les trois quarts ont consommé une boisson ;
 - la moitié des participants ont consommé une boisson.
 
-On choisit au hasard un participant à la fête et on note les événements suivants :
+On choisit au hasard un participant à la fête et on note les évènements suivants :
 
 - $V$ : « le participant habite le village » ;
-- $B$ : « le participant consomme une boisson ».
+- $B$ : « le participant consomme une boisson ».
 
 1. L'arbre pondéré ci-dessous représente la situation.
 

@@ -58,7 +58,7 @@ Pour tout entier naturel $n$, $a_{n+1}=f(a_n)$, où $f$ est la fonction de la pa
 
    La suite $(b_n)$ est décroissante et converge vers $\alpha$, donc tous ses termes sont supérieurs ou égaux à sa limite : $\alpha\leqslant b_n$.
 
-   Ainsi, pour tout entier naturel $n$, $a_n\leqslant\alpha\leqslant b_n$, donc $a_n\leqslant b_n$.
+   Ainsi, pour tout entier naturel $n$, $a_n\leqslant\alpha\leqslant b_n,$ donc $a_n\leqslant b_n$.
 2.
    1. On programme la fonction à la calculatrice. L'instruction `algo(2)` renvoie $n=9$ et $a\approx4{,}044$.
 

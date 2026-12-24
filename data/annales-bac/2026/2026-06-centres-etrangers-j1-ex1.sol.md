@@ -15,12 +15,15 @@
    ```
 2. On multiplie les probabilités le long du chemin :
 
-   $$P\left(A\,\cap\,\overline{T}\right)=P(A)\times P_A\left(\overline{T}\right)=0{,}6\times0{,}1=0{,}06.$$
+   $$\begin{array}{rcl}P\left(A\,\cap\,\overline{T}\right)&=&P(A)\times P_A\left(\overline{T}\right)\\
+   &=&0{,}6\times0{,}1\\
+   &=&0{,}06.\end{array}$$
 
    **Interprétation :** $6\,\%$ des lames de l'équipementier proviennent du fournisseur $A$ et ne sont pas conformes.
-3. Les événements $A$, $B$ et $C$ forment une partition de l'univers. D'après la formule des probabilités totales :
+3. Les évènements $A$, $B$ et $C$ forment une partition de l'univers. D'après la formule des probabilités totales :
 
-   $$\begin{array}{rcl}P(T)&=&P(A\cap T)+P(B\cap T)+P(C\cap T)\\
+   $$\begin{array}{rcl}P(T)&=&P(A\cap T)+P(B\cap T)\\
+   &&+\;P(C\cap T)\\
    &=&0{,}6\times0{,}9+0{,}12\times0{,}95\\
    &&+\;0{,}28\times0{,}85\\
    &=&0{,}54+0{,}114+0{,}238\\
@@ -40,7 +43,7 @@
 2. À la calculatrice :
 
    $$P(X=6)=\dbinom{75}{6}\times0{,}108^6\times0{,}892^{69}\approx0{,}120.$$
-3. « Strictement plus de $8$ » est l'événement contraire de « au plus $8$ ». À la calculatrice, $P(X\leqslant8)\approx0{,}578$, donc :
+3. « Strictement plus de $8$ » est l'évènement contraire de « au plus $8$ ». À la calculatrice, $P(X\leqslant8)\approx0{,}578$, donc :
 
    $$P(X>8)=1-P(X\leqslant8)\approx0{,}422$$
 
@@ -70,7 +73,7 @@
    Or $E(M_n)=8{,}1$ et $\dfrac{V(M_n)}{4}=\dfrac{7{,}2252}{4n}=\dfrac{1{,}8063}{n}.$ Donc, pour tout entier $n$ non nul :
 
    $$P\left(\left|M_n-8{,}1\right|\geqslant2\right)\leqslant\dfrac{1{,}8063}{n}.$$
-3. En passant à l'événement contraire, l'inégalité précédente donne :
+3. En passant à l'évènement contraire, l'inégalité précédente donne :
 
    $$P\left(\left|M_n-8{,}1\right|<2\right)\geqslant1-\dfrac{1{,}8063}{n}$$
 

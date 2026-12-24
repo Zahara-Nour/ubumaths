@@ -15,7 +15,7 @@ Dans l'espace muni d'un repère orthonormal $(O\,;\vec{i},\vec{j},\vec{k})$, on 
 
    $$\begin{cases}x=-4+t\\
    y=-11+6t\\
-   z=2-t\end{cases}\quad\text{où }t\in\mathbb{R}.$$
+   z=2-t\end{cases},\ t\in\mathbb{R}.$$
 
    Démontrer que la droite $(d)$ intersecte le plan $(ABC)$ en un unique point qu'on nommera $E$, et qui a pour coordonnées $E(-3\,;\,-5\,;\,1)$.
 4. Soit $H(-2\,;\,1\,;\,0)$.

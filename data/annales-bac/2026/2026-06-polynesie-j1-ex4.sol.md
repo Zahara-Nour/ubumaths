@@ -62,6 +62,8 @@
       L'entrée 1 est donc le calcul de $\overrightarrow{AH}\,\cdot\,\overrightarrow{BC}$, et la sortie 1 indique que ce produit scalaire est nul. La droite $(AH)$ est perpendiculaire à $(BC)$.
 
       Le point $H$ est donc le projeté orthogonal du point $A$ sur la droite $(BC).$
+
+      *Remarque :* le sujet distribué affichait par erreur $k=-\tfrac{1}{3}$ dans la sortie 2. L'équation $-2k=-\tfrac{2}{3}$ donne bien $k=\tfrac{1}{3}$. L'énoncé a été corrigé ici, ainsi que des parenthèses mal placées dans les entrées 3 et 4.
    2. L'entrée 3 calcule la longueur $AH$, à partir des coordonnées de $\overrightarrow{AH}$ : la sortie 3 donne $AH=\sqrt{10}$. L'entrée 4 calcule la longueur $BC$ : la sortie 4 donne $BC=3$.
 
       D'après la question 3.a, $[AH]$ est la hauteur issue de $A$ dans le triangle $ABC$. L'aire de ce triangle est :

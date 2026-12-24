@@ -1,6 +1,6 @@
 {
 	"title": "La fonction (3x − 1)exp(−x) + 2 et l'aire sous sa courbe",
-	"category": "application",
+	"category": "synthese",
 	"format": "classic",
 	"themes": [
 		"exponentielle",
@@ -26,6 +26,6 @@
 	"notes": [
 		"Aucun PDF officiel trouvé : texte comparé à deux transcriptions et à leur image.",
 		"4.d : « l'axe de abscisses » corrigé en « l'axe des abscisses ».",
-		"Catégorie : application ou synthèse ; application retenue, une seule fonction étudiée de façon guidée."
+		"Catégorie : synthèse (limites, TVI, aire, convexité), comme les autres études de fonction de ce genre."
 	]
 }

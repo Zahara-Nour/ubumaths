@@ -9,6 +9,7 @@
 	"notes": [
 		"Aucun PDF officiel trouvé : énoncé comparé aux versions tex, typ et à l'image.",
 		"Q1 : courbe refaite avec les six morceaux (courbes de Bézier) de la source, en petits segments ; même fenêtre et même quadrillage. Quelques nombres des axes sont décalés pour ne pas être barrés par la courbe.",
-		"Q3 : un commentaire « # ligne 4 » repère la ligne, que le bloc python ne numérote pas."
+		"Q3 : un commentaire « # ligne 4 » repère la ligne, que le bloc python ne numérote pas.",
+		"Q3 : défaut du sujet, la réponse a) renvoie elle aussi 7 pour cette suite (aucun terme n'est égal à 100) ; la réponse attendue reste c), et la correction le dit."
 	]
 }
