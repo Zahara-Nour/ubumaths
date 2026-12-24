@@ -1,4 +1,5 @@
 {
+	"id": "654a7604-7eea-4e2b-b7cf-77adb7c5bfe7",
 	"title": "Tangente à un cercle de centre inconnu, avec le moins de traits possible",
 	"description": "Épure : construire la perpendiculaire au rayon [OA] en A (la tangente) sans que le centre O soit marqué, à la règle et au compas, par deux cercles ; le nombre de traits est comparé à la construction la plus courte connue",
 	"grades": ["4"],

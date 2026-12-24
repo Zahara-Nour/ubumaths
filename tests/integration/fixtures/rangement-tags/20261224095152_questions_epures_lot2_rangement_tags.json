@@ -1,0 +1,34 @@
+{
+	"migration": "supabase/migrations/20261224095152_questions_epures_lot2_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "b5044663-ee81-446b-8ee3-1669fce4cdee",
+			"title": "Centre d’un cercle, avec le moins de traits possible",
+			"fichier": "01-epure-centre-cercle.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-207"]
+		},
+		{
+			"id": "752bb254-12e4-46b7-acf2-16a73249268c",
+			"title": "Tangente à un cercle de centre donné, avec le moins de traits possible",
+			"fichier": "02-epure-tangente-centre-donne.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["4-036"]
+		},
+		{
+			"id": "654a7604-7eea-4e2b-b7cf-77adb7c5bfe7",
+			"title": "Tangente à un cercle de centre inconnu, avec le moins de traits possible",
+			"fichier": "03-epure-tangente-centre-inconnu.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": []
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

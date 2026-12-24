@@ -13,7 +13,7 @@
  *
  * Lecture au client anonyme : un modèle publié est déjà lisible de tous.
  *
- * Identifiants des modèles : `scripts/questions/epures-lot1/`.
+ * Identifiants des modèles : `scripts/questions/epures-lot1/` et `epures-lot2/`.
  *
  * @module server/games/epures-modeles
  */
@@ -76,15 +76,18 @@ const GRAINE = 8_100;
 
 /**
  * Les constructions de l'épure du jour, dans l'ordre où elles tombent (faciles et longues
- * mêlées). Le lot 2 (`scripts/questions/epures-lot2/`) s'y ajoute quand ses modèles ont un id.
+ * mêlées) : lots 1 et 2. Un modèle encore en brouillon est sauté jusqu'à sa publication.
  */
 export const MODELES_DU_JOUR: readonly string[] = [
 	'815ffa21-d6e3-4d67-a0b7-40f9a9fc8812', // médiatrice
 	'705ac6e1-a617-40c0-ab4b-f2bb59c32c66', // hauteur
+	'b5044663-ee81-446b-8ee3-1669fce4cdee', // centre d'un cercle
 	'4ad75841-9ebc-49fd-923c-a7715c738c8c', // milieu
 	'2575b031-1c02-41a3-8698-e10cb7df902c', // parallèle
+	'752bb254-12e4-46b7-acf2-16a73249268c', // tangente, centre donné
 	'e244ad54-d294-4676-8af6-63392fd7315e', // triangle équilatéral
 	'08c43f21-1cf8-4007-a6db-34cd017c0730', // perpendiculaire
+	'654a7604-7eea-4e2b-b7cf-77adb7c5bfe7', // tangente, centre inconnu
 	'227cdcce-8eb3-459d-85ee-4820eae97cb5' // bissectrice
 ];
 

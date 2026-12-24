@@ -1,4 +1,5 @@
 {
+	"id": "752bb254-12e4-46b7-acf2-16a73249268c",
 	"title": "Tangente à un cercle de centre donné, avec le moins de traits possible",
 	"description": "Épure : construire la perpendiculaire au rayon [OA] en A (la tangente), le centre O étant marqué, à la règle et au compas, par un triangle rectangle inscrit dans un cercle ; le nombre de traits est comparé à celui de cette construction",
 	"grades": ["4"],
