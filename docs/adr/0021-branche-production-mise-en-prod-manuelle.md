@@ -50,11 +50,14 @@ l'inverse.
   attend la CI. Vercel construit pendant la CI (3 minutes gagnées par mise en prod) et son contrôle
   de déploiement « CI Summary » bloque l'attribution du domaine tant que la CI n'est pas verte. Ce
   qui tient la règle « rien en ligne sans la CI complète de la version », c'est donc ce réglage du
-  projet Vercel, et plus l'ordre du script. Deux conséquences :
+  projet Vercel, et plus l'ordre du script. Trois conséquences :
 
   - avant d'avancer `production`, le script relit ce réglage chez Vercel
     (`scripts/vercel-controle-ci.py`, lecture seule). Contrôle absent ou illisible : il le dit et
     garde l'ordre d'avant, CI verte d'abord ;
+  - la CI de la version ne peut plus comparer avec `origin/production`, qui vaut déjà la version
+    elle-même : le Lint prend pour base la dernière version à la CI verte
+    (`scripts/ci-base-version-verte.sh`) ;
   - CI de la version rouge : la version reste, `production` pointe dessus, Vercel la retient et
     l'ancienne version reste en ligne. Relancer `deploy:prod` reprend l'attente (ou relance la CI
     avec `--relancer-ci`), et Vercel bascule seul au vert. Vrai défaut : PR, merge, nouveau

@@ -231,6 +231,8 @@ Pour un changement de schéma **non rétro-compatible** ou un gros cutover :
 3. **Vérifier via le bypass opérateur** (`/?bypass=<secret>`, cookie valable 8 h).
 4. `pnpm maintenance:off`.
 
+⚠️ **Pas de `maintenance:on` ni `:off` pendant qu'une version est retenue par Vercel** (CI de la version en cours ou rouge, [§ 5](#5-déploiement)) : le script redéploie le dernier déploiement de production prêt, qui serait la version retenue, et ce redéploiement attendrait lui aussi la CI. Non essayé (2026-12-24) : passer en maintenance avant `deploy:prod`, ou après la bascule.
+
 ### Hotfix
 
 Même flux, expédié : `fix/<slug>` → fix **+ test de non-régression** → PR → CI verte → merge → deploy (sur demande de David). Maintenance si le bug touche les données.

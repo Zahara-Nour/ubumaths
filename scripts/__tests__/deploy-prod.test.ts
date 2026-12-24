@@ -863,7 +863,68 @@ describe('deploy-prod.sh — production avance dès le tag, Vercel retient la ve
 		expect(r.sortie).not.toContain('rien à livrer');
 		expect(git(local, 'tag')).toBe(v.tag); // pas de seconde version
 		expect(production()).toBe(v.sha);
-		expect(gardeAppelee()).toBe(false); // production n'a plus à avancer
+		expect(r.sortie).not.toContain('ne garantit plus');
+	});
+
+	it('reprise alors que le contrôle a disparu chez Vercel : prévient que la version est peut-être en ligne', () => {
+		pousser('success', 'src/a.ts');
+		ciVersion = 'pending';
+		expect(lancer([], { DEPLOY_PROD_ATTENTE_MAX: '0' }).status).toBe(1);
+		appendFileSync(etats, `${version().sha} running-then-success\n`);
+		const r = lancer([], { LECTURES_EN_COURS: '4', GARDE_VERCEL_CODE: '1' });
+		expect(r.status, r.sortie).toBe(0);
+		expect(r.sortie).toContain('ne garantit plus');
+	});
+
+	it('reprise : migrations et « prod = dépôt » ne sont pas rejoués (la base a pu avancer depuis)', () => {
+		pousser('success', 'src/a.ts');
+		ciVersion = 'failure';
+		expect(lancer().status).toBe(1);
+		const v = version();
+		// une autre PR a joué une migration en prod depuis : le dépôt de la version ne la connaît pas
+		decor = { TYPES_PROD_ETAT: 'ecart' };
+		rmSync(join(racine, 'types-prod-appels'));
+		const r = lancer(['--relancer-ci']);
+		expect(r.status, r.sortie).toBe(0);
+		expect(r.sortie).toContain('pas rejoués');
+		expect(r.sortie).not.toContain("Rien n'est créé");
+		expect(existsSync(join(racine, 'types-prod-appels'))).toBe(false);
+		expect(r.sortie).toMatch(/✅ v0\.\d+\.0 en ligne/);
+		expect(production()).toBe(v.sha);
+	});
+
+	it('reprise avec --migration-apres : le rappel de la jouer est donné à la fin', () => {
+		const m = '20250202000000';
+		pousser('success', `supabase/migrations/${m}_retire.sql`);
+		ciVersion = 'failure';
+		expect(lancer(['--migration-apres', m]).status).toBe(1);
+		const r = lancer(['--relancer-ci', '--migration-apres', m]);
+		expect(r.status, r.sortie).toBe(0);
+		expect(r.sortie).toContain(`Reste à jouer en prod`);
+		expect(r.sortie).toContain(m);
+	});
+
+	it('gh refuse la relance d’une version retenue : le message ne dit pas « rien n’est mis en prod »', () => {
+		pousser('success', 'src/a.ts');
+		ciVersion = 'failure';
+		expect(lancer().status).toBe(1);
+		const r = lancer(['--relancer-ci'], { RELANCE_REFUSEE: '1' });
+		expect(r.status, r.sortie).toBe(1);
+		expect(r.sortie).toContain('Vercel la retient');
+		expect(r.sortie).not.toContain("Rien n'est mis en prod");
+	});
+
+	it('CI devenue verte entre deux lancements : rien à livrer, renvoi vers --verifier, rappel de la migration', () => {
+		const m = '20250202000000';
+		pousser('success', `supabase/migrations/${m}_retire.sql`);
+		ciVersion = 'pending';
+		expect(lancer(['--migration-apres', m], { DEPLOY_PROD_ATTENTE_MAX: '0' }).status).toBe(1);
+		appendFileSync(etats, `${version().sha} success\n`);
+		const r = lancer(['--migration-apres', m]);
+		expect(r.status, r.sortie).toBe(0);
+		expect(r.sortie).toContain('rien à livrer');
+		expect(r.sortie).toContain('pnpm deploy:prod --verifier');
+		expect(r.sortie).toContain(m);
 	});
 
 	it('relance sur une version rouge retenue, sans --relancer-ci : arrêt, les deux suites sont dites', () => {

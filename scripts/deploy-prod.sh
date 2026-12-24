@@ -190,7 +190,7 @@ etat_vercel() {
 # ici : `production` a déjà avancé, et c'est David qui décide de la suite.
 REVOIR="Rien n'est défait. Pour revérifier seul : pnpm deploy:prod --verifier"
 # Les deux suites d'une version que Vercel retient (CI pas verte).
-SUITES="Échec sans lien avec le code : pnpm deploy:prod --relancer-ci (Vercel bascule seul au vert). Vrai défaut : PR, merge, puis pnpm deploy:prod (nouvelle version) ; ne plus relancer ensuite la CI de celle-ci."
+SUITES="Échec sans lien avec le code : pnpm deploy:prod --relancer-ci, avec les mêmes options (--migration-apres compris) : Vercel bascule seul au vert. Vrai défaut : PR, merge, puis pnpm deploy:prod (nouvelle version) ; ne plus relancer ensuite la CI de celle-ci."
 RETENUE="production pointe déjà sur cette version : Vercel la retient, l'ancienne version reste en ligne. $SUITES"
 verifier_le_site() {
 	local sha="$1" avant="$2" attendu=0 lu etat lien sortie nom servi accueil debut rouges=0 ci
@@ -354,7 +354,7 @@ relance_n=0
 # `production` avancée dès le tag (étape 3).
 ETAT_PROD="Rien n'est mis en prod."
 relancer() {
-	local sha="$1" etat="$2" motif run
+	local sha="$1" etat="$2" motif run reste
 	[ "$essai" = 0 ] || return 1
 	[ "$sha" = "$relance_sha" ] || {
 		relance_sha="$sha"
@@ -371,9 +371,12 @@ relancer() {
 	fi
 	relance_n=$((relance_n + 1))
 	run="$(run_de "$sha")"
-	[ -n "$run" ] || arreter "⛔ Aucun run de CI à relancer pour $(decrire "$sha")." "$ETAT_PROD"
+	# Ce commit est déjà celui de `production` (version retenue) : le dire.
+	reste="$ETAT_PROD"
+	[ -z "${prod_distante:-}" ] || [ "$sha" != "$prod_distante" ] || reste="$RETENUE"
+	[ -n "$run" ] || arreter "⛔ Aucun run de CI à relancer pour $(decrire "$sha")." "$reste"
 	gh run rerun "$run" --failed ||
-		arreter "⛔ gh n'a pas pu relancer la CI de $(decrire "$sha")." "$ETAT_PROD"
+		arreter "⛔ gh n'a pas pu relancer la CI de $(decrire "$sha")." "$reste"
 	echo "🔁 $motif sur $(decrire "$sha") : relance $relance_n/$RELANCES_MAX sous le verrou"
 	# Attendre que GitHub repasse le run « en cours » : relu trop tôt, il rendrait
 	# encore la conclusion rouge de la tentative précédente (et une 2e relance
@@ -489,6 +492,8 @@ cible=""
 # 1 : la CI de la cible vient d'être relancée ici (elle n'est donc pas verte,
 # quoi que GitHub réponde dans les secondes qui suivent).
 relancee=0
+# Le commit que porte `production` chez GitHub (vide : pas encore de branche, ou illisible).
+prod_distante="$(git ls-remote origin refs/heads/production 2>/dev/null | cut -f1 || true)"
 for c in $(git rev-list --first-parent -n "$PROFONDEUR" origin/main); do
 	etat="$(etat_ci "$c")"
 	case "$etat" in
@@ -501,7 +506,11 @@ for c in $(git rev-list --first-parent -n "$PROFONDEUR" origin/main); do
 		echo "↷ enjambé (doc seule, sans CI) : $(decrire "$c")"
 		;;
 	pending)
-		echo "⏩ CI allégée en cours sur $(decrire "$c") : non attendue, la CI complète de la version fait foi."
+		if git tag --points-at "$c" | grep -q '^v'; then
+			echo "⏩ CI de la version en cours sur $(decrire "$c")."
+		else
+			echo "⏩ CI allégée en cours sur $(decrire "$c") : non attendue, la CI complète de la version fait foi."
+		fi
 		cible="$c"
 		break
 		;;
@@ -514,7 +523,7 @@ for c in $(git rev-list --first-parent -n "$PROFONDEUR" origin/main); do
 		fi
 		# La pointe rouge est la version que `production` porte déjà (arrêt d'un
 		# deploy:prod précédent) : dire que Vercel la retient, et les deux suites.
-		[ "$(git ls-remote origin refs/heads/production 2>/dev/null | cut -f1)" != "$c" ] ||
+		[ "$prod_distante" != "$c" ] ||
 			arreter "⛔ « $CHECK » = $etat sur la version $(decrire "$c")." "$RETENUE"
 		arreter "⛔ « $CHECK » = $etat sur $(decrire "$c")" "Rien n'est créé. $CONSEIL"
 		;;
@@ -537,6 +546,8 @@ if git ls-remote --exit-code origin refs/heads/production >/dev/null 2>&1; then
 		else
 			echo "✅ production est déjà sur $(decrire "$cible") : rien à livrer."
 			echo "   Le site n'est pas revérifié ici : pnpm deploy:prod --verifier"
+			[ -z "$migrations_apres" ] ||
+				echo "👉 Reste à jouer en prod si ce n'est pas fait :$migrations_apres (pnpm db:migrate), une fois la version en ligne."
 			exit 0
 		fi
 	else
@@ -549,8 +560,15 @@ else
 	echo "Première mise en prod par la branche production : $(decrire "$cible")."
 fi
 
-controler_migrations "$cible"
-controler_types "$cible"
+# Reprise : ces deux contrôles ont passé avant que `production` avance. Les
+# rejouer n'arrêterait plus rien (Vercel basculera au vert de toute façon), et
+# la base a pu avancer depuis par une migration mergée entre-temps.
+if [ "$reprise" = 1 ]; then
+	echo "↷ migrations et « prod = dépôt » : contrôlés avant d'avancer production, pas rejoués."
+else
+	controler_migrations "$cible"
+	controler_types "$cible"
+fi
 
 if [ "$essai" = 1 ]; then
 	echo "(--essai : rien n'est créé, rien n'est poussé)"
@@ -592,6 +610,10 @@ if [ "$reprise" = 1 ]; then
 	# à tout instant). Le statut « Vercel » vert suffit : il n'est posé qu'à la bascule.
 	tot=1
 	[ -z "${DEPLOY_PROD_LIVRE:-}" ] || echo "$version" >"$DEPLOY_PROD_LIVRE"
+	# `production` a déjà avancé : la garde ne peut plus rien retenir, mais si le
+	# contrôle a disparu chez Vercel, la version est peut-être déjà en ligne.
+	$GARDE_VERCEL >/dev/null 2>&1 ||
+		echo "⚠️  Vercel ne garantit plus qu'il retient la version : elle est peut-être déjà en ligne. À vérifier : pnpm deploy:prod --verifier"
 elif garde="$($GARDE_VERCEL 2>&1)"; then
 	avancer_production
 	tot=1
@@ -625,7 +647,7 @@ while :; do
 	esac
 	if [ "$attendu" -ge "$ATTENTE_MAX" ]; then
 		[ "$tot" = 0 ] ||
-			arreter "⏳ CI de la version toujours pas verte après ${ATTENTE_MAX} s." "production pointe déjà sur cette version : Vercel la retient, l'ancienne version reste en ligne. Relancer pnpm deploy:prod plus tard reprend l'attente."
+			arreter "⏳ CI de la version toujours pas verte après ${ATTENTE_MAX} s." "production pointe déjà sur cette version : Vercel la retient, l'ancienne version reste en ligne, et il bascule seul si la CI finit verte. Relancer pnpm deploy:prod reprend l'attente tant que la CI tourne ; CI déjà verte : pnpm deploy:prod --verifier. Si main a bougé entre-temps, deploy:prod crée la version suivante."
 		arreter "⏳ CI de la version toujours pas verte après ${ATTENTE_MAX} s." "Relancer pnpm deploy:prod plus tard : la version existe, seule la mise en prod reste."
 	fi
 	echo "⏳ CI de la version : ${etat}… (${attendu} s)"

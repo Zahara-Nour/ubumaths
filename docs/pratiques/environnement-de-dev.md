@@ -29,6 +29,7 @@ couvre:
   - scripts/ci-tests-contenu.sh
   - scripts/ci-tests-lies.ts
   - scripts/ci-lancer-tests-cibles.sh
+  - scripts/ci-base-version-verte.sh
   - scripts/ci-suite-entiere-utile.sh
   - scripts/lib/tests-cibles.ts
   - scripts/garde-migrations-horodatage.sh
@@ -200,8 +201,11 @@ la PR touche la config ESLint, une règle maison, les dépendances, `.gitignore`
 `tsconfig`, un `.d.ts` ou `.nvmrc`, ou plus de 300 fichiers de code. Le filet :
 `lint-nocturne.yml` relit tout l'arbre chaque nuit sur `main` et y enregistre le cache ESLint que
 les PR restaurent (`main` ne lance pas le Lint sur push). Sur le commit de version de
-`pnpm deploy:prod`, le Lint relit seulement ce qui a changé depuis la version en prod, avec ses
-importeurs (`CI_LINT_BASE=origin/production`), sans jamais repasser à tout l'arbre pour une config ou
+`pnpm deploy:prod`, le Lint relit seulement ce qui a changé depuis la dernière version à la CI
+verte, avec ses importeurs. Cette base est cherchée chez GitHub par
+`scripts/ci-base-version-verte.sh` (une version rouge ou en cours est enjambée ; aucune trouvée :
+tout l'arbre). Ce n'est plus `origin/production` depuis le 2026-12-24 : `deploy:prod` l'avance avant
+la CI, le diff serait vide et rien ne serait relu. Le Lint ne repasse jamais repasser à tout l'arbre pour une config ou
 une dépendance changée : la PR qui les a changées a déjà tout relu. Le 2026-12-11, une config ESLint
 changée le midi avait invalidé le cache ; tout l'arbre a dépassé 45 min et fait abandonner la mise en
 prod de la v0.145.0. Le cache d'une PR n'y était pour rien : GitHub ne laisse jamais un run de

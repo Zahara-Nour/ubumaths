@@ -44,7 +44,8 @@ jobs:
   # push de main, seuls typecheck et build tournent (ils attrapent l'essentiel de
   # deux PR vertes chacune mais incompatibles). Le passage complet a lieu sur le
   # commit de version `chore(release): …` de `pnpm deploy:prod`, qui le pousse sur
-  # main et l'attend avant d'avancer `production` : rien n'entre en prod sans lui.
+  # main puis avance `production` : Vercel construit la version et la retient
+  # (contrôle « CI Summary ») jusqu'au vert, rien n'est en ligne sans lui.
   # Le 2026-11-01, 89 merges ont relancé chacun ~15 jobs sur main ; avec 20 jobs
   # simultanés au plus pour le dépôt, main occupait les trois quarts des runners.
   # PR et workflow_dispatch : CI complète (sauf PR de contenu, voir plus bas).
@@ -256,15 +257,23 @@ jobs:
       # ESLint, les dépendances, les ignores, un tsconfig, un .d.ts… ; le filet est
       # lint-nocturne.yml.
       # Commit de version (`chore(release): …` de `pnpm deploy:prod`) : seulement ce
-      # qui a changé depuis la version en prod (`origin/production`, présente grâce au
-      # checkout complet) ; tout l'arbre avec un cache de PR a dépassé 45 min le
-      # 2026-12-11 et fait abandonner la mise en prod.
+      # qui a changé depuis la dernière version à la CI verte
+      # (scripts/ci-base-version-verte.sh, tags présents grâce au checkout complet) ;
+      # tout l'arbre avec un cache de PR a dépassé 45 min le 2026-12-11 et fait
+      # abandonner la mise en prod. Jamais `origin/production` : deploy:prod l'avance
+      # avant cette CI (2026-12-24), le diff serait vide et rien ne serait relu.
+      # Aucune version verte trouvée : base « introuvable », donc tout l'arbre.
       - name: Run ESLint
         if: needs.version.outputs.contenu != 'true'
         env:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
-          CI_LINT_BASE: "${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(release): ') && 'origin/production' || '' }}"
+          CI_LINT_VERSION: "${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(release): ') && '1' || '' }}"
+          GH_TOKEN: ${{ github.token }}
         run: |
+          if [ -n "$CI_LINT_VERSION" ]; then
+            CI_LINT_BASE="$(bash scripts/ci-base-version-verte.sh)"
+            export CI_LINT_BASE="${CI_LINT_BASE:-introuvable}"
+          fi
           bash scripts/ci-lint-fichiers.sh > "$RUNNER_TEMP/eslint-fichiers.txt"
           if [ ! -s "$RUNNER_TEMP/eslint-fichiers.txt" ]; then
             echo "Aucun fichier de code dans la PR : ESLint n'a rien à relire."
