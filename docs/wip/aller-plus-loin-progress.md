@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-24, après #4539 (PR 2 mergée, migration en prod)._
 
 - **État** : PR 1 (#4532) et PR 2 (#4539) sur `main` ; migration `20261224070502` appliquée en prod. Code pas encore déployé.
-- **Prochaine action** : pilote « Suites » en 1re spé (comportement 10), dès que David a donné sa liste.
-- **En attente de David** : sa liste des grands classiques de « Suites » en 1re spé ; un `pnpm deploy:prod` quand il veut.
+- **Prochaine action** : pilote « Suites » en 1re spé (comportement 10), dès que David a répondu sur la sélection.
+- **En attente de David** : la sélection proposée (§ Grands classiques de « Suites ») lui convient-elle, que retirer ou ajouter ? Un `pnpm deploy:prod` quand il veut.
 - **Pièges** : la case « Hors programme » n'existe à l'écran en prod qu'après le déploiement.
   La base refuse la case et un point du programme ensemble : retirer les points, puis cocher.
   La note du prof reste dans sa table : la ligne `exercises` est lue par les élèves.
@@ -75,6 +75,19 @@ compris) ; la **note**, par l'auteur de l'exercice et l'admin seulement, donc ho
   (`admin/exercise-backup.ts` et `-placement.ts`), `exercise-import-export.ts`, API `teacher/curriculum/exercise-tags`.
 - **Écran** : mention « Grand classique » pour l'élève d'après le tag (6) ; avertissement à l'ajout dans une évaluation (11).
 - **Revue** : `code-reviewer` + `security-auditor` (RLS). ADR 0058 à amender, `CONTEXT.md` à compléter.
+
+## Grands classiques de « Suites » en 1re spé (proposés le 2026-12-24, PAS validés)
+
+Relevé : fiche « Suites · Applications » (13 exercices), énoncés de toute la banque, programme de 1re spé.
+
+- **Déjà dans la fiche** : « La légende de l'échiquier » ; peut-être « Balle qui rebondit » et « Pyramide de gobelets ».
+- **À écrire, outils de 1re (Applications)** : flocon de Koch, tours de Hanoï, lapins de Fibonacci, Syracuse, somme des
+  carrés et des cubes, emprunt à annuités constantes, Achille et la tortue, Sierpiński, carrés emboîtés, poignées de main.
+  Hanoï, Syracuse et Fibonacci existent en modèles de questions, pas en exercices.
+- **À écrire, vers la Terminale** : méthode de Héron, série harmonique, Archimède et π, première récurrence.
+- **À écrire, au-delà du programme** : formule de Binet, récurrences linéaires d'ordre 2, suites homographiques.
+- **Sélection proposée** : Applications = Koch, Hanoï, Fibonacci, mention sur l'échiquier ; « Pour aller plus loin » =
+  Héron, série harmonique, Binet.
 
 ## Découpage
 

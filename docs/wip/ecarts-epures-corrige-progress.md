@@ -2,18 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, PR #4536 mergée._
+_Mis à jour le 2026-12-24, migration de contenu commitée, PR à ouvrir._
 
-- **État** : PR #4536 mergée (`c41c5a8eed`) : `nommer: P, R` (écran, PDF, gardes, masquage), JSON des lots 1 et 2
-  régénérés. Pas encore en production ; les 5 modèles publiés du lot 1 ont toujours l'ancien contenu en base.
-- **Prochaine action** : vérifier `git merge-base --is-ancestor c41c5a8eed origin/production`. Si oui, worktree neuf,
-  migration de contenu du lot 1 (`pnpm tsx scripts/questions/migration-contenu.ts --dir scripts/questions/epures-lot1`),
-  `security-auditor`, PR, `check:migrations`, merge, `migration list --linked`, `db:migrate`, vérification en prod.
-  Puis barrer V366, clore le lot dans `ecarts-lots.md`, archiver ce journal.
-- **En attente de David** : un `pnpm deploy:prod` (en prod, l'ancien code refuserait la clé `nommer:`).
-- **Pièges** : ne pas migrer avant ce déploiement ; les 3 modèles du lot 2 ne sont pas en base, ils relèvent du
-  chantier `epures-achras` (leurs JSON portent déjà `nommer:`).
-- **Worktree** : aucun (retiré au merge).
+- **État** : PR #4536 mergée et **en production** (0.175.0). Migration de contenu des 5 modèles publiés du lot 1,
+  `20261224094807_questions_epures_lot1_contenu.sql`, commitée en local (non poussée) ; seuls `nommer:` et les
+  croisements échangés changent ; test d'intégration vert (8 cas, rollback compris).
+- **Prochaine action** : retour du `security-auditor` (le relancer si perdu), puis PR, `check:migrations --pr <n>`,
+  merge, `migration list --linked`, `db:migrate`, vérification en prod. Ensuite barrer V366, clore le lot dans
+  `ecarts-lots.md`, archiver ce journal.
+- **En attente de David** : rien.
+- **Pièges** : migration d'une autre session en attente → ne pas pousser ; les 3 modèles du lot 2 ne sont pas en
+  base, ils relèvent du chantier `epures-achras` (leurs JSON portent déjà `nommer:`).
+- **Worktree** : `ubumaths-wt-epures-corrige-contenu`, branche `fix/epures-corrige-contenu`.
 
 ## Relevé (2026-12-24)
 
