@@ -1,7 +1,7 @@
 ---
 title: Écarts, lot typst-formules (V364, V365)
 date: 2026-12-24
-status: phase 0 posée, attend la réponse de David
+status: correctif prêt, PR ouverte
 ---
 
 # Lot `typst-formules` : formules cassées au PDF
@@ -10,10 +10,9 @@ status: phase 0 posée, attend la réponse de David
 
 _Mis à jour le 2026-12-24, avant toute PR._
 
-- **État** : V364 et V365 reproduits avec le compilateur de prod, causes trouvées, rien codé.
-- **Prochaine action** : après la réponse de David, tests rouges, puis correctif dans
-  `src/lib/ubumark/generators/typst-generator.ts` (voir « Causes »).
-- **En attente de David** : validation de la phase 0 ci-dessous.
+- **État** : phase 0 validée par David le 2026-12-24 ; correctif, 13 tests, doc et revue faits, PR ouverte.
+- **Prochaine action** : merger la PR, barrer V364 et V365 au registre, clore le lot.
+- **En attente de David** : rien.
 - **Pièges** : témoin = `scripts/fiches/compile-prod.mjs`, pas le Typst local ; mesurer l'effet sur
   les exercices réels par `scripts/fiches/empreinte-typst.ts` avant et après.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-typst-formules`, `fix/ecarts-typst-formules`.
@@ -33,3 +32,9 @@ _Mis à jour le 2026-12-24, avant toute PR._
 - V365 : les lignes de `mat(…)` sont jointes par `;` ; la règle des intervalles (crochet, `;`,
   crochet) prend ce `;` entre le `]` d'une ligne et le `[` de la suivante. Remède : un marqueur de
   fin de ligne, rendu `;` tout à la fin.
+
+## Mesures (2026-12-24)
+
+- Empreinte avant/après des 2316 textes d'exercices en base : 0 changement (aucun ne porte le
+  défaut, les deux annales le contournaient) ; la preuve est dans les tests unitaires et le PDF compilé.
+- Revue `code-reviewer` : aucun défaut, environ 40 formules comparées avant/après.
