@@ -1,0 +1,19 @@
+{
+  "fiche": "Suites · Pour aller plus loin",
+  "fiche_en": "Sequences: going further",
+  "grade": "1_SPE",
+  "topic": "Suites",
+  "sections": [
+    { "id": "S1", "title": "Vers la Terminale", "position": 1, "en": "Towards the final year" },
+    { "id": "S2", "title": "Au-delà du programme", "position": 2, "en": "Beyond the syllabus" }
+  ],
+  "exercises": [
+    { "key": "P01", "section": "S1", "title": "Une première récurrence", "en_title": "A first proof by induction", "category": "recherche", "subnotion": null },
+    { "key": "P02", "section": "S1", "title": "La méthode de Héron", "en_title": "Heron's method", "category": "recherche", "subnotion": null },
+    { "key": "P03", "section": "S1", "title": "La série harmonique", "en_title": "The harmonic series", "category": "recherche", "subnotion": null },
+    { "key": "P04", "section": "S1", "title": "Archimède encadre π", "en_title": "Archimedes traps π", "category": "recherche", "subnotion": null },
+    { "key": "P05", "section": "S2", "title": "La formule de Binet", "en_title": "Binet's formula", "category": "recherche", "subnotion": null },
+    { "key": "P06", "section": "S2", "title": "Récurrences linéaires d'ordre 2", "en_title": "Second-order linear recurrences", "category": "recherche", "subnotion": null },
+    { "key": "P07", "section": "S2", "title": "Suites homographiques", "en_title": "Homographic sequences", "category": "recherche", "subnotion": null }
+  ]
+}

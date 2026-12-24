@@ -205,6 +205,15 @@ que l'original (élèves seuls). Type de source **« Épreuve anticipée »** aj
 `data/fiches/dm-vacances-eam-1spe/`. ⚠️ `scripts/` n'est pas couvert par `check:incremental` : vérifier
 le typage d'un script avec `tsgo --noEmit -p` sur un tsconfig temporaire qui l'inclut.
 
+Première spécialité, thème Suites : **17 « grands classiques »** (2026-12-24) — section « Grands
+classiques » ajoutée à la fiche Applications `2d043bf5` (10 ex. : Koch, Hanoï, Fibonacci…) et fiche
+neuve **« Suites · Pour aller plus loin »** `11ba7893` (catégorie `going_further` : « Vers la Terminale », 4 ex. aux
+points de Terminale spécialité ; « Au-delà du programme », 3 ex. à case « Hors programme ») —
+`create-suites-classiques-1spe.ts` (`--publier` : David), sources dans
+`data/fiches/suites-classiques-1spe/`. ⚠️ Pour ajouter un tag à un exercice déjà en base, insérer le
+seul lien : `syncResourceTags` efface d'abord tous les tags. Et `resource_tags` n'a pas de clé
+étrangère vers l'exercice : un script qui défait ses exercices supprime aussi leurs tags.
+
 Terminale spécialité : **« Continuité »** (2026-12-02, notion Continuité de la branche Fonctions) —
 technique `cfc5339b` (6 sections, 12 ex.) et applications `bdd6939a` (5 sections, 6 ex., dont 3
 avec une variante `autonomous` ; courbes et tableaux en blocs natifs, sans image), brouillons —
