@@ -80,6 +80,8 @@ ou `<année>-<mois>-sujet-zero-ex<n>` :
 - `variation` : une borne `ln(k)` sort coupée et les flèches disparaissent, sans alerte : `\ln k`, dans `domain:` comme dans la clé.
 - `figure`, beaucoup de courbes : `polygone` sans remplissage refermé hors de la fenêtre (modèle `2024-01-sujet-zero-ex7`) ; point visible
   sans nom : `etiquette="aucune"`.
+- Défauts du PDF, invisibles à l'écran : `\times \cdots` avec une espace (collé, « timesdots » s'imprime) ; pas de crochets `[…]` dans
+  un `array` (ses lignes se mettent bout à bout).
 - `barres` avec `valeurs: oui` : 8 barres dépassent l'écran d'un iPhone → les dessiner en `figure`
   (modèle `2024-11-amerique-du-sud-j2-ex1`). Tableau à compléter : « … » dans les cases (colonnes invisibles sinon).
 - `$A{+}$` (blanc avant le signe sinon).

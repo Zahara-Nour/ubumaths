@@ -30,8 +30,8 @@
    Quel est le nombre de listes ordonnées possibles ?
    1. $2\times10$
    2. $2^{10}$
-   3. $1\times2\times3\times\cdots\times10$
-   4. $\dfrac{1\times2\times3\times\cdots\times10}{1\times2}$
+   3. $1\times2\times3\times \cdots\times 10$
+   4. $\dfrac{1\times2\times3\times \cdots\times 10}{1\times2}$
 5. On effectue $n$ lancers d'une pièce de monnaie équilibrée. Le résultat d'un lancer est « pile » ou « face ». On considère la liste ordonnée des $n$ résultats.
 
    Quelle est la probabilité d'obtenir au plus deux fois « pile » dans cette liste ?

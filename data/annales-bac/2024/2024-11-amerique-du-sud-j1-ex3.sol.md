@@ -35,8 +35,8 @@
 
    Soit $n$ un entier naturel. On calcule $I_{n+1}$ par une intégration par parties. Pour $x\in[1\,;\,\mathrm{e}]$, on pose :
 
-   $$\begin{array}{ll}u(x)=\left[\ln(x)\right]^{n+1}&\quad v'(x)=1\\
-   u'(x)=\frac{n+1}{x}\left[\ln(x)\right]^n&\quad v(x)=x\end{array}$$
+   $$\begin{array}{ll}u(x)=\left(\ln(x)\right)^{n+1}&\quad v'(x)=1\\
+   u'(x)=\frac{n+1}{x}\left(\ln(x)\right)^n&\quad v(x)=x\end{array}$$
 
    Les fonctions $u$ et $v$ sont dérivables sur $[1\,;\,\mathrm{e}]$, et leurs dérivées sont continues. Le produit $u'(x)\,v(x)$ est égal à $(n+1)\left[\ln(x)\right]^n$, et son intégrale entre $1$ et $\mathrm{e}$ vaut $(n+1)I_n$ par linéarité. Donc :
 

@@ -58,7 +58,8 @@ const GRADES = ['T_SPE'];
 // Règles pures
 // ============================================================================
 
-export const cleSujet = (s: Sujet) =>
+/** Même clé pour un sujet lu dans un fichier et pour une ligne de `exam_papers` */
+export const cleSujet = (s: Omit<Sujet, 'variant'> & { variant: string | null }) =>
 	[s.year, s.month, (s.centre ?? '').toLowerCase(), s.day ?? '', s.variant ?? ''].join('|');
 
 /**
@@ -115,12 +116,7 @@ async function lireSujets(supabase: Client, typeBac: string, annees: number[]) {
 		.eq('source_type_id', typeBac)
 		.in('year', annees);
 	if (error) throw new Error(`Lecture des sujets impossible : ${error.message}`);
-	return new Map(
-		data.map((p) => [
-			[p.year, p.month, (p.centre ?? '').toLowerCase(), p.day ?? '', p.variant ?? ''].join('|'),
-			p.id
-		])
-	);
+	return new Map(data.map((p) => [cleSujet(p), p.id]));
 }
 
 // ============================================================================

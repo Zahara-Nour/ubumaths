@@ -31,6 +31,10 @@ describe('nom de fichier', () => {
 		});
 	});
 
+	it('connaît la Suède', () => {
+		expect(lireBase('2024-06-suede-j1-ex2').sujet.centre).toBe('Suède');
+	});
+
 	it('distingue un sujet dévoilé du sujet du même jour', () => {
 		const cle = (base: string) => cleSujet(lireBase(base).sujet);
 		expect(cle('2024-06-metropole-j1-devoile-ex1')).not.toBe(cle('2024-06-metropole-j1-ex1'));
