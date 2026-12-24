@@ -13,6 +13,8 @@
 	  (`POST /api/games/epures`), qui la rejuge : elle compte comme une réponse (ADR 0060), et
 	  l'épure gagnée peut rapporter la gidouille du jour. Une même construction, revérifiée sans
 	  rien changer, ne part qu'une fois.
+	- `partie` : numéro de la campagne, ou date de l'épure du jour. Celle d'hier rendue après
+	  minuit (409) : `onperimee`, le parent charge celle du jour.
 
 	Le parent change d'épure par un `{#key}` : l'état repart de zéro.
 
@@ -27,8 +29,9 @@
 		figurePleine,
 		gestesTraces,
 		jugerEpure,
-		type Epure,
-		type JugementEpure
+		type FigureEpure,
+		type JugementEpure,
+		type PartieEpure
 	} from '#lib/games/epures/epures.ts';
 	import { parseFigure } from '#lib/ubumark/parser/figure-parser.ts';
 	import { createLogger } from '#lib/utils/logger.ts';
@@ -38,11 +41,16 @@
 	// =========================================================================
 
 	interface Props {
-		epure: Epure;
+		epure: FigureEpure;
+		partie: PartieEpure;
 		/** Élève avec consentement : la construction vérifiée part au serveur */
 		envoyer: boolean;
 		/** Verdict du navigateur (avancement de la campagne) */
 		onverdict?: (verdict: VerdictEpure) => void;
+		/** Épure gagnée, confirmée et enregistrée par le serveur */
+		onenregistree?: () => void;
+		/** Épure du jour d'hier, refusée par le serveur */
+		onperimee?: () => void;
 	}
 
 	/** Réponse du serveur : ce qu'il est advenu de la gidouille du jour */
@@ -66,7 +74,7 @@
 	/** Au-delà, un envoi est abandonné : il ne retient pas les suivants */
 	const DELAI_ENVOI_MS = 15_000;
 
-	let { epure, envoyer, onverdict }: Props = $props();
+	let { epure, partie, envoyer, onverdict, onenregistree, onperimee }: Props = $props();
 
 	// =========================================================================
 	// Variables
@@ -117,11 +125,7 @@
 		else envoyerReponse();
 	}
 
-	function poster(corps: {
-		numero: number;
-		construction: string;
-		renvoi?: true;
-	}): Promise<Response> {
+	function poster(corps: PartieEpure & { construction: string; renvoi?: true }): Promise<Response> {
 		return fetch('/api/games/epures', {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
@@ -135,11 +139,12 @@
 		if (envoyees.has(construction)) return;
 		const envoyee = construction;
 		envoyees.add(envoyee);
-		const corps = { numero: epure.numero, construction: envoyee };
+		const corps = { ...partie, construction: envoyee };
 		dernierEnvoi = dernierEnvoi
 			.then(() => poster(corps))
 			.then((reponse) => {
-				if (!reponse.ok) throw new Error(`statut ${reponse.status}`);
+				if (reponse.status === 409) onperimee?.();
+				else if (!reponse.ok) throw new Error(`statut ${reponse.status}`);
 			})
 			.catch((e: unknown) => {
 				// Revérifiée plus tard, elle repartira
@@ -155,10 +160,16 @@
 	 */
 	async function envoyerGagnee(renvoi = false) {
 		envoi = { etat: 'en-cours' };
-		const corps = { numero: epure.numero, construction };
+		const corps = { ...partie, construction };
 		try {
 			await dernierEnvoi;
 			const reponse = await poster(renvoi ? { ...corps, renvoi: true } : corps);
+			if (reponse.status === 409) {
+				// Lu seulement si le parent n'a pas pu charger la nouvelle épure
+				envoi = { etat: 'perimee' };
+				onperimee?.();
+				return;
+			}
 			if (reponse.status === 404) {
 				envoi = { etat: 'perimee' };
 				return;
@@ -180,6 +191,7 @@
 				recompense === 'versee' || recompense === 'deja_gagnee' || recompense === 'sans_ecole'
 					? { etat: 'fait', recompense }
 					: { etat: 'echec', reponseGardee: true };
+			onenregistree?.();
 		} catch {
 			envoi = { etat: 'echec', reponseGardee: renvoi };
 		}
@@ -234,7 +246,7 @@
 			{#if envoi.etat === 'en-cours'}
 				<p class="text-muted-foreground">Achras vérifie ton épure…</p>
 			{:else if envoi.etat === 'fait' && envoi.recompense === 'versee'}
-				<p class="text-foreground">+1 gidouille : ta première épure du jour.</p>
+				<p class="text-foreground">+1 gidouille : ta première épure gagnée aujourd’hui.</p>
 			{:else if envoi.etat === 'fait' && envoi.recompense === 'deja_gagnee'}
 				<p class="text-muted-foreground">Ta gidouille du jour est déjà gagnée.</p>
 			{:else if envoi.etat === 'fait' && envoi.recompense === 'sans_ecole'}

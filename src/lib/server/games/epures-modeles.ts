@@ -1,11 +1,15 @@
 /**
- * Les Épures d'Achras — les 20 épures, tirées des modèles publiés
- * ===============================================================
+ * Les Épures d'Achras — la campagne et l'épure du jour, tirées des modèles publiés
+ * ================================================================================
  *
  * Une épure de la campagne = une variation d'un modèle du lot 1 et une graine fixe : la même
  * figure pour tous. Le contenu reste celui de la base : corriger un modèle corrige l'épure ;
  * un modèle dépublié (ou une variation retirée) rend ses épures indisponibles, sans bloquer
  * les suivantes.
+ *
+ * L'épure du jour (phase 0 validée par David le 2026-12-24) : les modèles PUBLIÉS de
+ * `MODELES_DU_JOUR` se suivent, un par jour ; à chaque tour, une autre variation, et une graine
+ * tirée de la date. Publier ou dépublier un modèle change l'épure du jour en cours.
  *
  * Lecture au client anonyme : un modèle publié est déjà lisible de tous.
  *
@@ -14,9 +18,10 @@
  * @module server/games/epures-modeles
  */
 
+import { createHash } from 'node:crypto';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
-import type { Epure } from '#lib/games/epures/epures.ts';
+import type { Epure, FigureEpure } from '#lib/games/epures/epures.ts';
 import type { QuestionTemplate } from '#lib/questions/types.ts';
 // Avant tout tirage : la figure et la solution de l'auteur se vérifient à la génération
 import '#lib/questions/construction/positions-setup.ts';
@@ -31,6 +36,12 @@ import { createServerLogger } from '#lib/utils/logger.ts';
 
 export interface EpureDuModele extends Epure {
 	templateId: string;
+}
+
+export interface EpureDuJour extends FigureEpure {
+	templateId: string;
+	/** Change dès que la figure change : l'envoi de l'élève la rappelle */
+	empreinte: string;
 }
 
 interface Place {
@@ -63,20 +74,42 @@ const PLACES: readonly Place[] = MODELES_EPURES.flatMap(({ id, variations }) =>
 /** Graine de l'épure n : fixe, la figure ne change jamais */
 const GRAINE = 8_100;
 
+/**
+ * Les constructions de l'épure du jour, dans l'ordre où elles tombent (faciles et longues
+ * mêlées). Le lot 2 (`scripts/questions/epures-lot2/`) s'y ajoute quand ses modèles ont un id.
+ */
+export const MODELES_DU_JOUR: readonly string[] = [
+	'815ffa21-d6e3-4d67-a0b7-40f9a9fc8812', // médiatrice
+	'705ac6e1-a617-40c0-ab4b-f2bb59c32c66', // hauteur
+	'4ad75841-9ebc-49fd-923c-a7715c738c8c', // milieu
+	'2575b031-1c02-41a3-8698-e10cb7df902c', // parallèle
+	'e244ad54-d294-4676-8af6-63392fd7315e', // triangle équilatéral
+	'08c43f21-1cf8-4007-a6db-34cd017c0730', // perpendiculaire
+	'227cdcce-8eb3-459d-85ee-4820eae97cb5' // bissectrice
+];
+
+/** Graine du jour : la même base plus le nombre de jours depuis 1970, loin de la campagne */
+const GRAINE_DU_JOUR = 1_000_000;
+const JOUR_MS = 86_400_000;
+
 const BLOC = '```figure-a-completer';
 
 // ============================================================================
 // FONCTIONS
 // ============================================================================
 
-/** L'épure n° `numero` tirée de son modèle ; null si le modèle ne la donne plus */
-export function epureDuModele(template: QuestionTemplate, numero: number): EpureDuModele | null {
-	const place = PLACES[numero - 1];
-	const variation = place && template.variations[place.variation];
-	if (!variation || template.id !== place.templateId) return null;
-	const tirage = generateInstance({ ...template, variations: [variation] }, GRAINE + numero);
+/** Une variation d'un modèle, tirée avec une graine ; null si le modèle ne donne pas d'épure */
+function tirerEpure(
+	template: QuestionTemplate,
+	rangVariation: number,
+	graine: number,
+	nom: string
+): FigureEpure | null {
+	const variation = template.variations[rangVariation];
+	if (!variation) return null;
+	const tirage = generateInstance({ ...template, variations: [variation] }, graine);
 	if (!tirage.success) {
-		logger.error(`Épure ${numero} : tirage impossible`, tirage.errors);
+		logger.error(`${nom} : tirage impossible`, tirage.errors);
 		return null;
 	}
 	const { statement, blanks, capitalPairs } = tirage.instance;
@@ -85,17 +118,30 @@ export function epureDuModele(template: QuestionTemplate, numero: number): Epure
 	const texte = String(statement);
 	const debut = texte.indexOf(BLOC);
 	if (!source || budget === undefined || debut < 0) {
-		logger.error(`Épure ${numero} : le modèle n’est plus une épure`);
+		logger.error(`${nom} : le modèle n’est plus une épure`);
 		return null;
 	}
 	return {
-		numero,
-		templateId: place.templateId,
 		enonce: texte.slice(0, debut).trim(),
 		source,
 		budget,
 		...(capitalPairs && { capitalPairs })
 	};
+}
+
+/** L'épure n° `numero` tirée de son modèle ; null si le modèle ne la donne plus */
+export function epureDuModele(template: QuestionTemplate, numero: number): EpureDuModele | null {
+	const place = PLACES[numero - 1];
+	if (!place || template.id !== place.templateId) return null;
+	const figure = tirerEpure(template, place.variation, GRAINE + numero, `Épure ${numero}`);
+	return figure && { ...figure, numero, templateId: place.templateId };
+}
+
+/** Nombre de jours depuis 1970 d'une date `AAAA-MM-JJ` ; null si elle n'existe pas */
+export function rangDuJour(date: string): number | null {
+	const instant = new Date(`${date}T00:00:00Z`);
+	if (Number.isNaN(instant.getTime()) || instant.toISOString().slice(0, 10) !== date) return null;
+	return instant.getTime() / JOUR_MS;
 }
 
 async function modelesPublies(
@@ -136,4 +182,33 @@ export async function lireEpures(client: SupabaseClient<Database>): Promise<Epur
 		const { templateId: _modele, ...jouable } = epure;
 		return [jouable];
 	});
+}
+
+/**
+ * L'épure du jour, la même pour tous ; null si la date est impossible ou si aucun modèle publié
+ * ne donne d'épure. Un modèle publié qui n'en donne plus laisse sa place au suivant.
+ */
+export async function lireEpureDuJour(
+	client: SupabaseClient<Database>,
+	date: string
+): Promise<EpureDuJour | null> {
+	const rang = rangDuJour(date);
+	if (rang === null) return null;
+	const modeles = await modelesPublies(client, MODELES_DU_JOUR);
+	const publies = MODELES_DU_JOUR.flatMap((id) => modeles.get(id) ?? []);
+	const tour = Math.floor(rang / publies.length);
+	for (let pas = 0; pas < publies.length; pas++) {
+		const modele = publies[(rang + pas) % publies.length];
+		const figure = tirerEpure(
+			modele,
+			tour % modele.variations.length,
+			GRAINE_DU_JOUR + rang,
+			`Épure du ${date}`
+		);
+		if (figure !== null) {
+			const empreinte = createHash('sha256').update(figure.source).digest('hex').slice(0, 16);
+			return { ...figure, templateId: modele.id, empreinte };
+		}
+	}
+	return null;
 }

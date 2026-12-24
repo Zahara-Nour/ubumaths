@@ -7,15 +7,14 @@ import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
 import EpurePartie from '../EpurePartie.svelte';
 import type { VerdictEpure } from '#lib/games/epures/campagne.ts';
-import type { Epure } from '#lib/games/epures/epures.ts';
+import type { FigureEpure, PartieEpure } from '#lib/games/epures/epures.ts';
 
 // ============================================================================
 // CONSTANTES
 // ============================================================================
 
 /** Médiatrice de [AB] : A(3 ; 4), B(7 ; 4), en 3 gestes */
-const EPURE: Epure = {
-	numero: 1,
+const EPURE: FigureEpure = {
 	enonce: 'À la règle et au compas, construis la médiatrice de $[AB]$.',
 	budget: 3,
 	source: [
@@ -64,14 +63,24 @@ const json = (corps: unknown) =>
 const corps = (f: ReturnType<typeof serveur>, n: number): Record<string, unknown> =>
 	JSON.parse(String(f.mock.calls[n][1].body));
 
-async function ouvrir(envoyer = true) {
+async function ouvrir(
+	envoyer = true,
+	partie: PartieEpure = { numero: 1 },
+	suites: { onenregistree?: () => void; onperimee?: () => void } = {}
+) {
 	const verdicts: VerdictEpure[] = [];
 	const target = document.body.appendChild(document.createElement('main'));
 	target.style.width = '600px';
 	mains.push(target);
 	await render(EpurePartie, {
 		target,
-		props: { epure: EPURE, envoyer, onverdict: (v: VerdictEpure) => verdicts.push(v) }
+		props: {
+			epure: EPURE,
+			partie,
+			envoyer,
+			onverdict: (v: VerdictEpure) => verdicts.push(v),
+			...suites
+		}
 	});
 	await expect.element(page.getByTestId('zone-de-trace')).toBeInTheDocument();
 	return verdicts;
@@ -116,7 +125,9 @@ describe('Épure : après « Vérifier »', () => {
 		await mediatrice();
 		await bouton('Vérifier').click();
 		await expect.element(page.getByText('Épure gagnée en 3 gestes.')).toBeVisible();
-		await expect.element(page.getByText('+1 gidouille : ta première épure du jour.')).toBeVisible();
+		await expect
+			.element(page.getByText('+1 gidouille : ta première épure gagnée aujourd’hui.'))
+			.toBeVisible();
 		await expect.element(bouton('Vérifier')).not.toBeInTheDocument();
 		expect(verdicts).toEqual(['gagnee']);
 		expect(f).toHaveBeenCalledTimes(1);
@@ -219,6 +230,35 @@ describe('Épure : après « Vérifier »', () => {
 		await bouton('Vérifier').click();
 		await vi.waitFor(() => expect(f).toHaveBeenCalledTimes(2));
 		expect(corps(f, 1)).toEqual(corps(f, 0));
+	});
+
+	it('épure du jour : la date part, la réussite enregistrée est annoncée', async () => {
+		const f = serveur(json({ verdict: 'gagnee', recompense: 'deja_gagnee' }));
+		const suites = { onenregistree: vi.fn(), onperimee: vi.fn() };
+		await ouvrir(true, { date: '2026-12-24', empreinte: 'a1' }, suites);
+		await mediatrice();
+		await bouton('Vérifier').click();
+		await vi.waitFor(() => expect(suites.onenregistree).toHaveBeenCalledOnce());
+		expect(corps(f, 0)).toEqual({
+			date: '2026-12-24',
+			empreinte: 'a1',
+			construction: expect.stringContaining('droite(')
+		});
+		expect(suites.onperimee).not.toHaveBeenCalled();
+	});
+
+	it('épure d’hier (409), gagnée ou fausse : le parent est prévenu, pas d’erreur', async () => {
+		for (const tracer of [mediatrice, cercles]) {
+			serveur(new Response('{"error":"epure_perimee"}', { status: 409 }));
+			const suites = { onenregistree: vi.fn(), onperimee: vi.fn() };
+			await ouvrir(true, { date: '2026-12-23', empreinte: 'a1' }, suites);
+			await tracer();
+			await bouton('Vérifier').click();
+			await vi.waitFor(() => expect(suites.onperimee).toHaveBeenCalledOnce());
+			expect(suites.onenregistree).not.toHaveBeenCalled();
+			await expect.element(bouton('Réessayer')).not.toBeInTheDocument();
+			mains.pop()?.remove();
+		}
 	});
 
 	it('sans compte : tout se joue, rien ne part', async () => {

@@ -260,17 +260,27 @@ export const comptesGrilleResponseSchema = z.object({
  * Une construction vérifiée, juste ou fausse
  * POST /api/games/epures
  *
- * Le serveur retire l'épure de son numéro et rejuge la construction.
+ * Le serveur retire l'épure de son numéro (campagne) ou de sa date (épure du jour), et rejuge
+ * la construction.
  */
-export const epuresConstructionSchema = z
-	.object({
-		numero: z.number().int().min(1).max(NOMBRE_EPURES),
-		/** Ce que l'élève a tracé (`droite(…)|cercle(…)`) */
-		construction: z.string().min(1).max(CONSTRUCTION_ANSWER_LIMITS.chars),
-		/** « Réessayer » la gidouille : la réponse est déjà enregistrée, on ne la compte pas deux fois */
-		renvoi: z.boolean().default(false)
-	})
-	.strict();
+const epuresEnvoi = {
+	/** Ce que l'élève a tracé (`droite(…)|cercle(…)`) */
+	construction: z.string().min(1).max(CONSTRUCTION_ANSWER_LIMITS.chars),
+	/** « Réessayer » la gidouille : la réponse est déjà enregistrée, on ne la compte pas deux fois */
+	renvoi: z.boolean().default(false)
+};
+
+export const epuresConstructionSchema = z.union([
+	z.object({ numero: z.number().int().min(1).max(NOMBRE_EPURES), ...epuresEnvoi }).strict(),
+	z
+		.object({
+			date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date AAAA-MM-JJ attendue'),
+			/** Empreinte de la figure affichée (`lireEpureDuJour`) */
+			empreinte: z.string().regex(/^[0-9a-f]{16}$/, 'Empreinte attendue'),
+			...epuresEnvoi
+		})
+		.strict()
+]);
 
 export type EpuresConstruction = z.infer<typeof epuresConstructionSchema>;
 

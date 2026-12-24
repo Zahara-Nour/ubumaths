@@ -7,7 +7,7 @@ import { serializeConstructionAnswer } from '#lib/questions/construction/answer.
 import { recordStudentAttempt } from '#lib/server/skill-attempts/record-attempt.ts';
 import { epuresConstructionSchema } from '#lib/server/validation/games.ts';
 import { EpuresRefus, rendreEpure } from '../epures.ts';
-import { lireEpure, MODELES_EPURES } from '../epures-modeles.ts';
+import { lireEpure, lireEpureDuJour, MODELES_EPURES } from '../epures-modeles.ts';
 
 vi.mock('#lib/server/skill-attempts/record-attempt.ts', () => ({ recordStudentAttempt: vi.fn() }));
 const enregistrer = vi.mocked(recordStudentAttempt);
@@ -169,5 +169,170 @@ describe('rendreEpure', () => {
 		]) {
 			expect(epuresConstructionSchema.safeParse(mauvais).success).toBe(false);
 		}
+	});
+});
+
+describe('rendreEpure : l’épure du jour', () => {
+	const MAINTENANT = new Date('2026-12-24T10:00:00Z');
+	const AUJOURDHUI = '2026-12-24';
+	const HIER = '2026-12-23';
+
+	/** Service : la récompense et la table des épures du jour gagnées */
+	function service(options: { panne?: boolean } = {}) {
+		const { rpc } = faux();
+		const upsert = vi.fn(async () => ({
+			error: options.panne ? { message: 'panne' } : null
+		}));
+		const from = vi.fn(() => ({ upsert }));
+		return { rpc, from, upsert, client: { rpc, from } as unknown as SupabaseClient<Database> };
+	}
+
+	async function traitsDu(date: string) {
+		const source = (await lireEpureDuJour(MODELES, date))!.source;
+		return constructionShapes(source).epure!.solution;
+	}
+
+	const empreinteDu = async (date: string) =>
+		(await lireEpureDuJour(MODELES, date))?.empreinte ?? '0'.repeat(16);
+
+	const rendreJour = async (
+		client: SupabaseClient<Database>,
+		date: string,
+		construction: string,
+		plus: { renvoi?: boolean; schoolId?: string | null; empreinte?: string } = {}
+	) =>
+		rendreEpure(
+			{
+				service: client,
+				eleve: CLIENT_ELEVE,
+				modeles: MODELES,
+				studentId: ELEVE,
+				schoolId: plus.schoolId === undefined ? ECOLE : plus.schoolId,
+				maintenant: MAINTENANT
+			},
+			{
+				date,
+				empreinte: plus.empreinte ?? (await empreinteDu(date)),
+				construction,
+				renvoi: plus.renvoi ?? false
+			}
+		);
+	const code = (p: Promise<unknown>) =>
+		p.then(
+			() => 'accepté',
+			(e: unknown) => (e instanceof EpuresRefus ? e.code : e)
+		);
+
+	it('gagnée : gardée pour le classement, réponse juste, gidouille de valeur 4', async () => {
+		const s = service();
+		const gagnante = serializeConstructionAnswer(await traitsDu(AUJOURDHUI));
+		expect(await rendreJour(s.client, AUJOURDHUI, gagnante)).toEqual({
+			verdict: 'gagnee',
+			recompense: 'versee'
+		});
+		expect(s.from).toHaveBeenCalledExactlyOnceWith('epures_daily_wins');
+		expect(s.upsert).toHaveBeenCalledExactlyOnceWith(
+			{ student_id: ELEVE, played_on: AUJOURDHUI },
+			{ onConflict: 'student_id,played_on', ignoreDuplicates: true }
+		);
+		expect(s.rpc).toHaveBeenCalledExactlyOnceWith(
+			'record_game_reward',
+			expect.objectContaining({ p_game_type: 'epures', p_theoretical_reward: 4 })
+		);
+		reponseEnregistree(true);
+	});
+
+	it('trop longue ou fausse : pas au classement, la réponse compte', async () => {
+		const s = service();
+		const solution = await traitsDu(AUJOURDHUI);
+		const longue = serializeConstructionAnswer([...solution, solution[0]]);
+		expect((await rendreJour(s.client, AUJOURDHUI, longue)).verdict).toBe('trop_longue');
+		const fausse = serializeConstructionAnswer(solution.slice(0, 1));
+		expect((await rendreJour(s.client, AUJOURDHUI, fausse)).verdict).toBe('fausse');
+		expect(s.from).not.toHaveBeenCalled();
+		expect(s.rpc).not.toHaveBeenCalled();
+		expect(enregistrer.mock.calls.map(([, a]) => a.success)).toEqual([true, false]);
+	});
+
+	it('sans école : gardée, sans gidouille', async () => {
+		const s = service();
+		const gagnante = serializeConstructionAnswer(await traitsDu(AUJOURDHUI));
+		const r = await rendreJour(s.client, AUJOURDHUI, gagnante, { schoolId: null });
+		expect(r.recompense).toBe('sans_ecole');
+		expect(s.upsert).toHaveBeenCalledOnce();
+		expect(s.rpc).not.toHaveBeenCalled();
+	});
+
+	it('réussite non gardée : tout échoue, rien n’est compté, l’élève renvoie tout', async () => {
+		const s = service({ panne: true });
+		const gagnante = serializeConstructionAnswer(await traitsDu(AUJOURDHUI));
+		await expect(rendreJour(s.client, AUJOURDHUI, gagnante)).rejects.toThrow(/panne/);
+		expect(enregistrer).not.toHaveBeenCalled();
+		expect(s.rpc).not.toHaveBeenCalled();
+	});
+
+	it('celle d’hier : refusée, mais la réponse compte (une seule fois)', async () => {
+		const s = service();
+		const gagnante = serializeConstructionAnswer(await traitsDu(HIER));
+		expect(await code(rendreJour(s.client, HIER, gagnante))).toBe('epure_perimee');
+		reponseEnregistree(true);
+		expect(await code(rendreJour(s.client, HIER, gagnante, { renvoi: true }))).toBe(
+			'epure_perimee'
+		);
+		expect(enregistrer).toHaveBeenCalledOnce();
+		expect(s.from).not.toHaveBeenCalled();
+		expect(s.rpc).not.toHaveBeenCalled();
+	});
+
+	it('plus ancienne : périmée sans rien écrire ; future ou impossible : refusée', async () => {
+		const s = service();
+		expect(await code(rendreJour(s.client, '2026-12-20', GAGNANTE))).toBe('epure_perimee');
+		expect(await code(rendreJour(s.client, '2026-12-25', GAGNANTE))).toBe('date_invalide');
+		expect(await code(rendreJour(s.client, '2026-02-30', GAGNANTE))).toBe('date_invalide');
+		expect(enregistrer).not.toHaveBeenCalled();
+		expect(s.from).not.toHaveBeenCalled();
+	});
+
+	it('figure changée depuis l’ouverture de la page : refusée, rien n’est compté', async () => {
+		const s = service();
+		const gagnante = serializeConstructionAnswer(await traitsDu(AUJOURDHUI));
+		const envoi = rendreJour(s.client, AUJOURDHUI, gagnante, {
+			empreinte: await empreinteDu(HIER)
+		});
+		expect(await code(envoi)).toBe('epure_indisponible');
+		expect(enregistrer).not.toHaveBeenCalled();
+		expect(s.from).not.toHaveBeenCalled();
+	});
+
+	it('le jour est celui de Paris', async () => {
+		const s = service();
+		const gagnante = serializeConstructionAnswer(await traitsDu('2026-12-25'));
+		const r = await rendreEpure(
+			{
+				service: s.client,
+				eleve: CLIENT_ELEVE,
+				modeles: MODELES,
+				studentId: ELEVE,
+				schoolId: ECOLE,
+				maintenant: new Date('2026-12-24T23:30:00Z')
+			},
+			{
+				date: '2026-12-25',
+				empreinte: await empreinteDu('2026-12-25'),
+				construction: gagnante,
+				renvoi: false
+			}
+		);
+		expect(r.verdict).toBe('gagnee');
+	});
+
+	it('schéma : un numéro ou une date, jamais les deux', () => {
+		const lit = (corps: unknown) => epuresConstructionSchema.safeParse(corps).success;
+		const jour = { date: AUJOURDHUI, empreinte: '0123456789abcdef', construction: GAGNANTE };
+		expect(lit(jour)).toBe(true);
+		expect(lit({ ...jour, numero: 1 })).toBe(false);
+		expect(lit({ ...jour, empreinte: 'xyz' })).toBe(false);
+		expect(lit({ construction: GAGNANTE })).toBe(false);
+		expect(lit({ ...jour, date: '24/12/2026' })).toBe(false);
 	});
 });

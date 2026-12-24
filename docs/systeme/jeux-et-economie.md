@@ -128,7 +128,11 @@ elle est juste et tient dans ce nombre. Juste mais plus longue (« Juste, mais e
 rapporte rien mais ouvre la suivante, et compte comme une bonne réponse. Ni indice ni corrigé. Tout se joue sans
 compte ; pour un élève connecté (avec consentement), chaque construction vérifiée compte comme une réponse, et la
 première épure gagnée du jour rapporte une gidouille, une fois la construction rejugée par le serveur. L'avancement
-est gardé sur l'appareil.
+est gardé sur l'appareil. L'**épure du jour**, pour les élèves connectés, est la même figure pour tous, une nouvelle
+chaque jour : les constructions se suivent, et la même revient une semaine plus tard avec une autre figure. Le
+classement de l'école compte les épures du jour gagnées dans le mois (prénom seul) ; juste mais trop longue, elle n'y
+compte pas, mais on peut recommencer toute la journée. Celle de la veille rendue après minuit est refusée : « Cette
+épure était celle d'hier : voici celle du jour » ; la réponse compte quand même.
 
 Trio ne rapporte rien. Le démineur a en plus des **tournois** (créés par le prof pour ses classes,
 avec un podium payé en gidouilles), des statistiques et des succès.
@@ -194,7 +198,7 @@ classe, à son niveau et à son école, jamais au-delà. Elle s'ouvre depuis le 
 
 1. Jouer depuis « Jeux » ; la première victoire du jour à chaque jeu rapporte sa gidouille.
    Comptes de Mère Ubu : « Campagne » ou « Compte du jour », toucher un nombre pour le rayer,
-   « Vérifier ».
+   « Vérifier ». Épures d'Achras : « Campagne » ou « Épure du jour ».
 2. « Énigmes » (tuile de l'accueil) : « Énigme du jour », « Archives », « Classement », « Mon
    historique » (avec les badges). « Tenter l'énigme », puis « Réessayer » si c'est faux ou en
    attente du prof.
@@ -270,9 +274,10 @@ sont ouverts comme à tous.
   sans donnée de plus) ; classement du Compte du jour au nombre de réussites du mois, jamais au
   temps (pas de chronomètre déguisé). Les défis restent hors des jeux de classe et de la Descente :
   trop longs pour leur rythme.
-- **Les Épures d'Achras** (2026-12-23, chantier `epures-achras`) : deuxième défi passé par toute la chaîne. Pas encore
-  d'épure du jour ni de classement : avec 7 constructions, la même reviendrait chaque semaine ; ils viendront
-  avec les constructions du lot 2. Une épure juste mais trop longue ouvre la suivante, pour ne bloquer personne.
+- **Les Épures d'Achras** (2026-12-23, chantier `epures-achras`) : deuxième défi passé par toute la chaîne. Une
+  épure juste mais trop longue ouvre la suivante, pour ne bloquer personne. Épure du jour et classement ajoutés le
+  2026-12-24 : toutes les constructions y tombent, même celles d'un niveau plus haut, pour que l'école joue la même ;
+  seule une épure dans le nombre de gestes compte au classement, puisque chercher le chemin court est le jeu.
 
 ### Ce qu'on pourrait améliorer
 
@@ -502,6 +507,7 @@ _Vérifié le 2026-12-08._
 | **Classements unifiés** (2048, Mathémo, Démineur) | `src/routes/(protected)/games/leaderboards/+page.server.ts` → `game_leaderboard`, `minesweeper_scoped_leaderboard` ; constantes `src/lib/games/leaderboards.ts` | portée `class` / `grade` / `school`, toutes bornées par `my_school()` |
 | Tournoi                                           | `src/routes/api/games/minesweeper/tournaments/[id]/standings/+server.ts`                                                                                        | classes du tournoi                                                    |
 | Comptes du jour                                   | `src/routes/(public)/games/comptes/+page.server.ts` (`comptes_school_leaderboard`)                                                                              | école (`my_school()`), mois de Paris                                  |
+| Épures du jour                                    | `src/routes/(public)/games/epures/+page.server.ts` (`epures_school_leaderboard`)                                                                                | école (`my_school()`), mois de Paris                                  |
 | Énigmes                                           | `src/routes/(protected)/dashboard/student/riddles/leaderboard/+page.server.ts` (`riddle_school_leaderboard`)                                                    | voir Doutes                                                           |
 | Succès                                            | `src/routes/api/achievements/leaderboard/+server.ts` → `get_achievement_leaderboard`                                                                            | —                                                                     |
 
@@ -579,6 +585,13 @@ _Vérifié le 2026-12-19._
      `renvoi` et limite de 20 par minute comme les Comptes. Avancement : `src/lib/games/epures/progression.ts`
      (épures gagnées, épures justes). Limites connues : le texte du bloc, solution de l'auteur comprise, est dans la
      page (comme dans une série libre) ; le serveur ne sait pas quelles épures l'élève a ouvertes. Gain borné par les plafonds.
+     **Épure du jour** (valeur 4) : `lireEpureDuJour` prend, parmi les modèles **publiés** de `MODELES_DU_JOUR`, celui
+     du rang du jour (jours depuis 1970, date de Paris), une autre variation à chaque tour et une graine tirée de la
+     date ; publier ou dépublier un modèle change donc l'épure du jour en cours. Un modèle créé s'ajoute à cette liste
+     à la main (un test le rappelle dès que son fichier a un `id`). Gagnée, elle s'écrit dans `epures_daily_wins`
+     **avant** la réponse et la gidouille : si l'écriture échoue (500), l'élève renvoie tout. Celle d'hier (409
+     `epure_perimee`) compte comme réponse, sans gidouille ni classement ; une date future ou impossible rend 400. La page renvoie l'`empreinte` de la
+     figure : changée entre-temps, 404 et rien n'est compté.
    - **Cache-cache** : `soloRewardValue` / `duelRewardValue` (`src/lib/games/polonais-masque/reward.ts`) :
      solo contre le Galopin 1, contre le Czar 3, duel gagné 4 ; +1 pour les fractions, les figures et
      les courbes (au plus 5). Solo : la partie vit dans le navigateur, qui déclare la victoire

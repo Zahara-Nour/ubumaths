@@ -146,6 +146,9 @@ const mockAvatars = [
 // Les Comptes de Mère Ubu (2026-12-19) : Comptes du jour réussis
 const mockComptesDuJour = [{ played_on: '2026-12-19', created_at: '2026-12-19T10:00:00Z' }];
 
+// Épures d'Achras (phase 0 du 2026-12-24) : épures du jour gagnées
+const mockEpuresDuJour = [{ played_on: '2026-12-24', created_at: '2026-12-24T10:00:00Z' }];
+
 // La Descente de la Vistule (étape 2, 2026-11-18) : Bêtes et coups gagnés de l'élève
 const mockBeasts = [
 	{
@@ -285,6 +288,8 @@ function setupMockSupabase() {
 						return mockAvatars;
 					case 'comptes_daily_wins':
 						return mockComptesDuJour;
+					case 'epures_daily_wins':
+						return mockEpuresDuJour;
 					case 'student_beasts':
 						return mockBeasts;
 					case 'student_combat_moves':
@@ -600,6 +605,7 @@ describe('GET /api/account/export', () => {
 			const data = await response.json();
 
 			expect(data.gaming.comptes_du_jour).toEqual(mockComptesDuJour);
+			expect(data.gaming.epures_du_jour).toEqual(mockEpuresDuJour);
 			const appel = mockSupabase.from.mock.calls.findIndex(
 				(c: unknown[]) => c[0] === 'comptes_daily_wins'
 			);
@@ -841,6 +847,7 @@ describe('GET /api/account/export', () => {
 			'student_mathou_decorations',
 			'student_avatars',
 			'comptes_daily_wins',
+			'epures_daily_wins',
 			'student_beasts',
 			'student_combat_moves',
 			'student_buddies',
