@@ -27,6 +27,7 @@ import {
 } from '#lib/server/resource-tags.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import { fetchExerciseLevel, fetchExerciseLevels } from '#lib/server/exercise-levels.ts';
+import { saveOffProgrammeNote } from '#lib/server/exercise-off-programme.ts';
 import {
 	createFirstVersion,
 	saveExerciseWithVersion,
@@ -369,10 +370,15 @@ export async function createExercise(
 	// Strip them from the row insert; we'll attach them via the junction below.
 	const exerciseTags = (exercise as { tags?: unknown }).tags;
 	const tagNames: string[] = Array.isArray(exerciseTags) ? (exerciseTags as string[]) : [];
-	const { tags: _droppedTags, ...exerciseWithoutTags } = exercise as Omit<
-		ExerciseInsert,
-		'created_by'
-	> & { tags?: string[] };
+	// La note du prof non plus n'est pas une colonne : elle est écrite à part (ADR 0058).
+	const {
+		tags: _droppedTags,
+		off_programme_note: offProgrammeNote,
+		...exerciseWithoutTags
+	} = exercise as Omit<ExerciseInsert, 'created_by'> & {
+		tags?: string[];
+		off_programme_note?: string | null;
+	};
 
 	// Le contenu (variations, shared, generic_functions) va dans la version 1 (ADR 0044) ;
 	// la ligne d'`exercises` ne garde que la fiche d'identité. Contenu validé par Zod à l'API.
@@ -432,6 +438,19 @@ export async function createExercise(
 			return {
 				data: null,
 				error: e instanceof Error ? e : new Error('Failed to attach tags to exercise')
+			};
+		}
+	}
+
+	if (exerciseWithoutTags.off_programme && offProgrammeNote) {
+		try {
+			await saveOffProgrammeNote(supabase, data.id, offProgrammeNote);
+		} catch (e) {
+			logger.error('Failed to save the off-programme note — rolling back:', e);
+			await supabase.from('exercises').delete().eq('id', data.id).select('id');
+			return {
+				data: null,
+				error: e instanceof Error ? e : new Error('Failed to save the off-programme note')
 			};
 		}
 	}
@@ -511,10 +530,16 @@ export async function updateExercise(
 	const tagsUpdate: string[] | undefined = Array.isArray((updates as { tags?: unknown }).tags)
 		? ((updates as { tags: string[] }).tags ?? undefined)
 		: undefined;
-	const { tags: _droppedTags, ...updatesWithoutTags } = updates as Omit<
-		ExerciseUpdate,
-		'id' | 'created_by' | 'created_at'
-	> & { tags?: string[] };
+	// La note du prof vit dans sa table ; décocher « Hors programme » la retire (ADR 0058).
+	const {
+		tags: _droppedTags,
+		off_programme_note: noteUpdate,
+		...updatesWithoutTags
+	} = updates as Omit<ExerciseUpdate, 'id' | 'created_by' | 'created_at'> & {
+		tags?: string[];
+		off_programme_note?: string | null;
+	};
+	const offProgrammeNote = updatesWithoutTags.off_programme === false ? null : noteUpdate;
 
 	// Le contenu (validé par Zod à l'API) va dans la version demandée, la DERNIÈRE par défaut,
 	// modifiée sur place (ADR 0044 point 3) ; la fiche d'identité reste sur `exercises`. Les deux
@@ -541,6 +566,19 @@ export async function updateExercise(
 				? e
 				: Object.assign(new Error(String((e as { message?: unknown }).message ?? e)), e);
 		return { data: null, error: err as Error & { code?: string } };
+	}
+
+	if (offProgrammeNote !== undefined && data) {
+		try {
+			// Pas de note sur un exercice au programme
+			await saveOffProgrammeNote(supabase, id, data.off_programme ? offProgrammeNote : null);
+		} catch (e) {
+			logger.error('Failed to save the off-programme note:', e);
+			return {
+				data: null,
+				error: e instanceof Error ? e : new Error('Failed to save the off-programme note')
+			};
+		}
 	}
 
 	// Sync tags via the junction if the caller supplied any.

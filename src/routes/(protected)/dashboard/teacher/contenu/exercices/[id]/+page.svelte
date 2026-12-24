@@ -640,6 +640,7 @@
 			examPapers={data.examPapers}
 			sourceTypes={data.sourceTypes}
 			notions={data.notions}
+			offProgrammeNote={data.offProgrammeNote}
 		/>
 	{/key}
 
@@ -703,7 +704,11 @@
 			</Card.Description>
 		</Card.Header>
 		<Card.Content class="space-y-4">
-			{#if data.exerciseUnranked}
+			{#if data.exercise.off_programme}
+				<p class="text-sm text-muted-foreground">
+					Cette {lore.learning.exercise} est hors programme : elle ne porte aucun point du programme.
+				</p>
+			{:else if data.exerciseUnranked}
 				<p class="text-sm text-muted-foreground">
 					Cette {lore.learning.exercise} n’est rangée dans aucune notion : ajoute une notion ci-dessus
 					pour cocher ses points du programme.
@@ -713,7 +718,7 @@
 					Aucun point du programme sur les notions où elle est rangée.
 				</p>
 			{/if}
-			{#each data.curriculumByGrade as { grade, tree } (grade)}
+			{#each data.exercise.off_programme ? [] : data.curriculumByGrade as { grade, tree } (grade)}
 				{#if data.curriculumByGrade.length > 1}
 					<p class="text-sm font-semibold text-muted-foreground">
 						{formatGradeForDisplay(grade as GradeCode)}

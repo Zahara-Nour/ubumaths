@@ -41,6 +41,11 @@ import {
 } from '#lib/server/admin/exercise-backup-placement.ts';
 import { asExerciseFormat } from '#lib/types/exercise-row.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import {
+	fetchAllOffProgrammeNotes,
+	offProgrammeSQL,
+	restoreOffProgramme
+} from '#lib/server/exercise-off-programme.ts';
 
 const logger = createServerLogger('server/admin/exercise-backup');
 
@@ -200,6 +205,7 @@ export async function exportBackupJSON(
 
 	// Notions, thèmes et points du programme
 	const placements = await fetchAllPlacements(supabase);
+	const offProgrammeNotes = await fetchAllOffProgrammeNotes(supabase);
 
 	// Tags depuis `resource_tags`, en requêtes groupées.
 	const tagsByExercise = await fetchAllTagNames(
@@ -267,6 +273,8 @@ export async function exportBackupJSON(
 			solution_md: firstVariation?.solution_md || '',
 			grades: ex.grades,
 			extra_grades: ex.extra_grades,
+			off_programme: ex.off_programme,
+			off_programme_note: offProgrammeNotes.get(ex.id) ?? null,
 			topic: ex.topic,
 			is_public: ex.is_public,
 			search_indexed: ex.search_indexed,
@@ -416,7 +424,7 @@ export async function exportBackupSQL(
 			const sourceColumns = sourceColumnsSQL(ex, escapeSQL);
 			lines.push(`INSERT INTO exercises (
   id, slug, title, source, category, format,
-  grades, extra_grades, topic, is_public, search_indexed, distribution_mode, variables,
+  grades, extra_grades, off_programme, topic, is_public, search_indexed, distribution_mode, variables,
   resources, translations, exam_paper_id, exam_exercise_number, source_type_id,
   created_at, updated_at, created_by
 ) VALUES (
@@ -428,6 +436,7 @@ export async function exportBackupSQL(
   ${escapeSQL(asExerciseFormat(ex.format))},
   ${escapeTextArray(ex.grades)},
   ${escapeTextArray(ex.extra_grades ?? [])},
+  FALSE,
   ${escapeSQL(ex.topic)},
   ${ex.is_public},
   ${consistentSearchIndexed(ex.is_public, ex.search_indexed)},
@@ -449,6 +458,7 @@ export async function exportBackupSQL(
   format = EXCLUDED.format,
   grades = EXCLUDED.grades,
   extra_grades = EXCLUDED.extra_grades,
+  off_programme = EXCLUDED.off_programme,
   topic = EXCLUDED.topic,
   is_public = EXCLUDED.is_public,
   search_indexed = EXCLUDED.search_indexed,
@@ -487,6 +497,10 @@ export async function exportBackupSQL(
 
 			// Notions, points du programme, thèmes
 			lines.push(linksSQL(ex, escapeSQL));
+			lines.push('');
+
+			// Hors programme : recoché après les points, que la base refuse avec la case
+			lines.push(offProgrammeSQL(ex, escapeSQL));
 			lines.push('');
 
 			// Tags via the exercise_tags junction (source of truth since the
@@ -944,6 +958,8 @@ async function restoreExercises(
 						grades: record.grades,
 						// Sauvegarde antérieure à la colonne : l'exception en place reste
 						...(record.extra_grades !== undefined && { extra_grades: record.extra_grades }),
+						// Décochée ici, avant les points ; recochée après eux (`restoreOffProgramme`)
+						...(record.off_programme === false && { off_programme: false }),
 						topic: record.topic,
 						is_public: record.is_public,
 						// Même écriture que is_public : la base refuse « privé + Google »,
@@ -973,6 +989,7 @@ async function restoreExercises(
 					await restoreVersions(supabase, record, createdBy, result);
 					await attachBackupTags(supabase, record.id, recordTags, result, record.id);
 					await placement.restoreLinks(record);
+					await restoreOffProgramme(supabase, record, result);
 					result.stats.exercises.replaced++;
 				}
 			} else {
@@ -1009,6 +1026,7 @@ async function restoreExercises(
 					await restoreVersions(supabase, record, createdBy, result);
 					await attachBackupTags(supabase, record.id, recordTags, result, record.id);
 					await placement.restoreLinks(record);
+					await restoreOffProgramme(supabase, record, result);
 					result.stats.exercises.imported++;
 				}
 			}

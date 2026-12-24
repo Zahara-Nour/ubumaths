@@ -9,6 +9,7 @@
 
 import { z } from 'zod';
 import { EXERCISE_FORMAT_VALUES, fromFormerCategory } from '#lib/exercises/categories.ts';
+import { OFF_PROGRAMME_NOTE_MAX } from '#lib/exercises/off-programme.ts';
 
 // ============================================================================
 // CONSTANTS
@@ -98,6 +99,9 @@ export const exerciseBackupRecordSchema = z.object({
 	grades: z.array(z.string()).nullable(),
 	// « Possible aussi en… » (ADR 0058) : absent des sauvegardes antérieures à la colonne
 	extra_grades: z.array(z.string()).max(18).optional(),
+	// Hors programme et note du prof : absents des sauvegardes antérieures
+	off_programme: z.boolean().optional(),
+	off_programme_note: z.string().max(OFF_PROGRAMME_NOTE_MAX).nullable().optional(),
 	topic: z.string().nullable(),
 	is_public: z.boolean(),
 	// « Afficher sur Google » : absent des sauvegardes antérieures à la colonne.

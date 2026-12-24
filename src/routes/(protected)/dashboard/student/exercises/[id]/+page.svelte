@@ -6,11 +6,13 @@
 	import { studentExerciseReturnHref } from '#lib/navigation/return-links.ts';
 	import ConsentButton from '#lib/components/ConsentButton.svelte';
 	import * as Card from '#lib/components/ui/card/index.ts';
+	import GreatClassicBadge from '#lib/components/exercises/GreatClassicBadge.svelte';
 	import ExerciseDisplay from '#lib/components/exercises/ExerciseDisplay.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { formatUserError, logNonCriticalError } from '#lib/utils/errors.ts';
 	import { formatDeadlineFull, getDeadlineStatus } from '#lib/utils/dates.ts';
 	import { formatGradeShort } from '#lib/utils/grades.ts';
+	import { isGreatClassic } from '#lib/exercises/great-classic.ts';
 	import { displayedGrades } from '#lib/exercises/level.ts';
 	import { exerciseCategoryLabel } from '#lib/exercises/types.ts';
 	import type { PageData } from './$types';
@@ -27,6 +29,10 @@
 	const gradeLabels = $derived(
 		displayedGrades(data.exercise.level, data.exercise.grades).map(formatGradeShort).join(', ')
 	);
+
+	// « Grand classique » a sa mention : le tag ne se répète pas dessous
+	const greatClassic = $derived(isGreatClassic(data.exercise.tags));
+	const otherTags = $derived((data.exercise.tags ?? []).filter((tag) => !isGreatClassic([tag])));
 
 	// State
 	let showSolution = $state(false);
@@ -154,9 +160,12 @@
 						</h1></Card.Title
 					>
 
-					{#if data.exercise.tags && data.exercise.tags.length > 0}
+					{#if greatClassic}
+						<div class="mt-2"><GreatClassicBadge /></div>
+					{/if}
+					{#if otherTags.length > 0}
 						<div class="mt-2 flex flex-wrap gap-1">
-							{#each data.exercise.tags as tag, idx (idx)}
+							{#each otherTags as tag, idx (idx)}
 								<span class="rounded bg-secondary px-2 py-1 text-xs">{tag}</span>
 							{/each}
 						</div>

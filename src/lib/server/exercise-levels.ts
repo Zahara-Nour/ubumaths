@@ -12,7 +12,8 @@ import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('server/exercise-levels');
 
-const LEVEL_COLUMNS = 'exercise_id, basis, computed_grades, extra_grades, unlinked_node_ids';
+const LEVEL_COLUMNS =
+	'exercise_id, basis, computed_grades, extra_grades, unlinked_node_ids, off_programme';
 
 /**
  * Niveau calculé de chaque exercice, en une requête. Illisible → carte vide et

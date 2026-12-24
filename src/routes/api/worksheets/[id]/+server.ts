@@ -123,7 +123,8 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 				title,
 				translations,
 				variables,
-				topic
+				topic,
+				off_programme
 			),
 			${WORKSHEET_LINE_VERSION}
 		`

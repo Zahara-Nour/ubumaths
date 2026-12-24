@@ -22,6 +22,7 @@ import {
 	isSearchIndexedViolation
 } from '#lib/server/exercise-search-indexed.ts';
 import { examPaperWriteRefusal } from '#lib/server/exam-papers.ts';
+import { offProgrammeWriteRefusal } from '#lib/server/exercise-off-programme.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/exercises/+server');
@@ -118,6 +119,9 @@ export const POST: RequestHandler = async ({ locals, request }) => {
 		// Sujet d'examen (ADR 0058) : numéro déjà pris dans ce sujet, ou sujet inconnu
 		const examRefusal = examPaperWriteRefusal(result.error as { code?: string; message: string });
 		if (examRefusal) throw error(examRefusal.status, examRefusal.message);
+		// Hors programme (ADR 0058) : sans niveau, ou avec des points du programme
+		const offProgrammeRefusal = offProgrammeWriteRefusal(result.error);
+		if (offProgrammeRefusal) throw error(400, offProgrammeRefusal);
 		logger.error('Failed to create exercise:', result.error);
 		throw error(500, 'Impossible de créer l’exercice');
 	}

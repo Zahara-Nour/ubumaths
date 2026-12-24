@@ -6,6 +6,7 @@
 	import * as Tabs from '#lib/components/ui/tabs/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import ConsentButton from '#lib/components/ConsentButton.svelte';
+	import GreatClassicBadge from '#lib/components/exercises/GreatClassicBadge.svelte';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import {
 		ChevronLeft,
@@ -202,6 +203,9 @@
 				<!-- Exercise Content -->
 				<div class="flex-1 overflow-y-auto p-6">
 					{#if exercise}
+						{#if exercise.great_classic}
+							<div class="mb-4"><GreatClassicBadge /></div>
+						{/if}
 						{#if exercise.custom_instructions}
 							<div
 								class="mb-4 rounded-md border border-amber-200 bg-amber-50 p-3 dark:border-amber-900 dark:bg-amber-950/50"
@@ -391,6 +395,9 @@
 			<!-- Exercise Content -->
 			<div class="flex-1 overflow-y-auto p-4">
 				{#if exercise}
+					{#if exercise.great_classic}
+						<div class="mb-4"><GreatClassicBadge /></div>
+					{/if}
 					{#if exercise.custom_instructions}
 						<div
 							class="mb-4 rounded-md border border-amber-200 bg-amber-50 p-3 dark:border-amber-900 dark:bg-amber-950/50"

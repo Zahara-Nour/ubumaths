@@ -784,6 +784,8 @@ export interface WorksheetExerciseWithExercise extends WorksheetExerciseRow {
 		generic_functions?: string[] | null;
 		/** Thème de l'exercice : décide du sens de `AB` (longueur ou produit, Q-J) */
 		topic?: string | null;
+		/** Hors programme (ADR 0058) : signalé dans une évaluation écrite */
+		off_programme?: boolean;
 	};
 }
 
@@ -855,6 +857,8 @@ export interface StudentExerciseView {
 	title?: string | null;
 	/** Tags associated with the exercise */
 	tags?: string[];
+	/** Tag « grand classique » : mention montrée à l'élève */
+	great_classic?: boolean;
 	/** Hints from the selected variation (for guided exercises) */
 	hints?: ExerciseHint[];
 	/** Supplementary resources (videos, PDFs, links) */
