@@ -1,0 +1,10 @@
+{
+	"title": "La fonction x² − 6x + 4 ln(x) et ses cordes issues de A",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["logarithme", "limites-fonctions", "derivation", "continuite-tvi", "convexite"],
+	"points": ["TSPE-581", "TSPE-404", "TSPE-414", "TSPE-416", "TSPE-430", "TSPE-420"],
+	"tags": [],
+	"official": "22-MATJ1NC1",
+	"notes": []
+}

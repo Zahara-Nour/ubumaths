@@ -1,0 +1,13 @@
+{
+	"title": "Le toit d'une maison et une tranchée électrique",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": ["TSPE-566", "TSPE-367", "TSPE-354", "TSPE-365", "TSPE-567"],
+	"tags": [],
+	"official": "22-MATJ1NC1",
+	"notes": [
+		"Question 3 : l'énoncé ne dit pas que le prisme est droit ; la correction place le triangle EIF dans le plan de la façade (ABF), comme sur la figure.",
+		"Figure : comme sur l'officiel, R n'est pas placé à l'échelle de la perspective ; le segment part du milieu de [BC]."
+	]
+}

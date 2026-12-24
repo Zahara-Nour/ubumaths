@@ -100,6 +100,13 @@ ou `<année>-<mois>-sujet-zero-ex<n>` :
   Flèche courbe : modèle `2023-08-caledonie-j2-ex4`.
 - Lignes de programme citées par leur numéro : un commentaire `# ligne 5` (ou `# L1`), le bloc ne les numérote pas.
 - PDF officiel « agrandi » : texte et ordre des réponses parfois adaptés ; garder la source et noter l'écart.
+- `\dbinom{5}{1}` (deux nombres d'un chiffre) : parenthèses minuscules, écrire « le coefficient binomial « 1 parmi 5 » ». `D\,\cap\,\overline{A}` aussi.
+- `figure` : `trait="pointille"` presque invisible sur iPhone, prendre `tirets` et une couleur ; pas de `rtexte` ; l'étiquette d'un point entre deux
+  arêtes serrées les efface : `etiquette="aucune"` et un `texte` un peu plus loin. Courbe nommée avec un prime : `figure` (`courbe` le refuse).
+- Un tableau de loi à 5 colonnes dans une sous-question est coupé sur iPhone : le mettre en colonnes (une ligne par valeur).
+- Après un vecteur seul, la virgule ou le point reste hors de la formule (il passe sous la flèche sinon).
+- `\mathcal{A}` s'affiche comme un A droit : nommer une aire `S`. Produit scalaire de trois termes dans une sous-question : le couper en `array`.
+- Étude de signe cas par cas dans une sous-question : pas de liste à puces suivie d'un paragraphe (avalé par la dernière puce).
 
 ## Contrôles
 

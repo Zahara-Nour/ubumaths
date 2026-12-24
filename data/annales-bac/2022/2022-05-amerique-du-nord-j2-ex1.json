@@ -1,0 +1,25 @@
+{
+	"title": "Des vélos de location entre deux points A et B",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"probabilites-conditionnelles",
+		"suites",
+		"recurrence",
+		"limites-suites"
+	],
+	"points": [
+		"TSPE-506",
+		"TSPE-617",
+		"TSPE-616",
+		"TSPE-387",
+		"TSPE-386",
+		"TSPE-577",
+		"TSPE-596"
+	],
+	"tags": [],
+	"official": "22-MATJ2AN1",
+	"notes": [
+		"3 : l'arbre est placé au-dessus de la sous-question a) (« ci-dessus » au lieu de « ci-dessous », et « Soit n un entier naturel non nul. » ajouté) : dans la sous-question, il sortait de l'écran d'un téléphone."
+	]
+}

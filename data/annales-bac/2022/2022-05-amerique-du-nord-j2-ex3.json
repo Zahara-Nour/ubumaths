@@ -1,0 +1,24 @@
+{
+	"title": "Deux rayons laser dans une salle d'exposition",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-avec-coordonnees",
+		"geometrie-mesures"
+	],
+	"points": [
+		"TSPE-355",
+		"TSPE-354",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-365",
+		"TSPE-567",
+		"TSPE-352"
+	],
+	"tags": [],
+	"official": "22-MATJ2AN1",
+	"notes": [
+		"Dans la seconde figure, le point N est placé comme dans l'officiel (t ≈ 0,78), pas à la position solution (t = 0,85)."
+	]
+}

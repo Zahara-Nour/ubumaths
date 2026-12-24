@@ -1,0 +1,23 @@
+{
+	"title": "Un triangle isocèle posé sur trois arêtes d'un cube",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-355",
+		"TSPE-352",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-365",
+		"TSPE-369",
+		"TSPE-562",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": "22-MATJ1JA1",
+	"notes": [
+		"Question 1 : « sur la figure en ANNEXE qui sera à rendre avec la copie » écrit « sur la figure » ; l'annexe est la même figure en plus grand.",
+		"4.a : coordonnées du vecteur u séparées par des points-virgules (des virgules dans l'officiel).",
+		"La figure de la correction (question 1) est la nôtre."
+	]
+}

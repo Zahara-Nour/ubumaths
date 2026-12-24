@@ -1,0 +1,14 @@
+{
+	"title": "Six questions : suites liées, Python et courbe de f′",
+	"category": "synthese",
+	"format": "mcq",
+	"themes": ["suites", "convexite", "derivation", "primitives"],
+	"points": ["1SPE-216", "1SPE-377", "1SPE-378", "TSPE-588", "TSPE-413"],
+	"tags": ["python"],
+	"official": "22-MATJ2ME3",
+	"notes": [
+		"Question 1 : « les suites (aₙ) et (bₙ) définie par » corrigé en « définies par ».",
+		"La courbe de f′ est tracée avec (x + 2)(1 − x)exp(x/2), qui redonne la courbe du sujet ; sa tangente en B a pour pente −4,95 environ, la droite (BC), dessinée par B et C, −5 (écart invisible).",
+		"Les graphiques et les réponses, côte à côte dans le sujet, sont placés les uns sous les autres."
+	]
+}

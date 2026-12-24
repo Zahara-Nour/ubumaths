@@ -1,0 +1,19 @@
+{
+	"title": "Le musée ou la grotte : les visites des clients d'un hôtel",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "variables-aleatoires", "loi-binomiale"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-619",
+		"1SPE-355",
+		"1SPE-356",
+		"1SPE-358"
+	],
+	"tags": [],
+	"official": "22-MATJ1ME3",
+	"notes": ["1.b : l'arbre est sous la question (« ci-contre » devient « ci-dessous »)."]
+}

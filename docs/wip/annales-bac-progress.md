@@ -2,18 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, annales 2023 importées et vérifiées en prod._
+_Mis à jour le 2026-12-24, annales 2022 en cours de rédaction._
 
-- **État** : en prod, 2025 (76), 2024 (80) et **2023 (84, 21 sujets à 4 exercices)**. Vérifié : les 84 sont privées, toutes classées, relance = 0
-  à créer.
-- **Prochaine action** : année 2022, même méthode : nouveau worktree, `data/annales-bac/README.md` (règle du jeu) et
-  `data/annales-bac/brief-redacteurs.md` ; d'abord une seule passe de recherche des PDF officiels (Eduscol, codes `22-MATJ…`). Rédacteurs, puis
-  relecteurs neufs, puis PDF, simulation, PR. Ensuite 2021 et 2026.
+- **État** : en prod, 2025 (76), 2024 (80), 2023 (84). **2022 en cours** : 19 sujets, 76 exercices, branche `feat/annales-bac-2022`. Rédigés :
+  Amérique du Nord, Asie, Métropole septembre, Amérique du Sud, Calédonie. En rédaction : Centres étrangers, La Réunion, Métropole mai, Polynésie.
+- **Prochaine action** : finir la rédaction (`data/annales-bac/2022/`, compter 76), relecteurs neufs, PDF des fiches, `pnpm annales 2022`
+  (simulation), PR. Puis David lance l'import. Ensuite 2021 et 2026.
 - **En attente de David** : rien.
 - **Pièges** : contenu dans `exercise_versions.variations`. Ne jamais nommer la plateforme d'origine. `data/` est ignoré : `git add -f`.
   Sujet de commit sans majuscule au début. Serveur : `env -u PUBLIC_SUPABASE_URL pnpm dev`. Regarder aussi le PDF, pas que l'écran.
-- **Worktree** : `ubumaths-wt-annales-bac-2024` garde la page de relecture `/apercu-annales/` (non suivie, à copier dans le worktree suivant ;
-  ne jamais la commiter).
+- **Worktree** : `ubumaths-wt-annales-bac-2022` (page de relecture `/apercu-annales/` non suivie, ne jamais la commiter).
 
 ## But
 
@@ -1046,3 +1044,11 @@ sans classement par une coupure est maintenant signalée à la relance.
   ex. 1 : la lettre L désigne deux points, remarque à l'élève ; Amérique du Sud J1 ex. 4 : b strictement positif puis nul, remarque aussi.
 - **PDF** : 21 fiches et 21 corrigés compilés par le compilateur de la prod et regardés en image ; un défaut contourné (code dans un tableau),
   inscrit au registre. Étape à refaire : `scripts/fiches/rendu-fiche.ts` puis `scripts/fiches/compile-prod.mjs` (`--polices-corrige`).
+
+## PR 11 — annales 2022
+
+- **Périmètre** : 19 sujets, 76 exercices, aucun en prod avant l'import. Les sujets « madagascar » de nos sources sont ceux de La Réunion (`LR1`).
+- **PDF officiels trouvés** (17 sujets, sur Eduscol) : tous sauf Polynésie mai J1 et J2, qui ne sont que sur education.gouv.fr (téléchargement
+  automatique refusé). Versions agrandies : La Réunion J1 et J2, Métropole mai J1 et J2.
+- **À trancher en relecture** : points `TCOMP` d'Asie J1 ex. 4 et J2 ex. 2 ; tableau à 9 valeurs d'Amérique du Nord J1 ex. 1 (défile-t-il ?) ;
+  « descendances » et « générations » d'Asie J2 ex. 4 ; phrases retouchées sans nouvelle capture.

@@ -1,0 +1,19 @@
+{
+	"title": "Vélos de route ou tout terrain, électriques ou non",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "variables-aleatoires", "loi-binomiale"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-619",
+		"1SPE-355",
+		"1SPE-356"
+	],
+	"tags": [],
+	"official": "22-MATJ2ME3",
+	"notes": ["L'arbre est placé sous la phrase qui l'annonce (« ci-contre » devient « ci-dessous »)."]
+}

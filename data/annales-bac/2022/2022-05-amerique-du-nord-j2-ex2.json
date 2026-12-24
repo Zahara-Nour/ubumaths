@@ -1,0 +1,29 @@
+{
+	"title": "Le profil d'un toboggan et ses points d'inflexion",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"derivation",
+		"continuite-tvi",
+		"convexite",
+		"exponentielle"
+	],
+	"points": [
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-413",
+		"TSPE-587",
+		"TSPE-420",
+		"TCOMP-229",
+		"TCOMP-233",
+		"TCOMP-235",
+		"TCOMP-353",
+		"TCOMP-265"
+	],
+	"tags": [],
+	"official": "22-MATJ2AN1",
+	"notes": [
+		"Les deux dessins, côte à côte dans l'officiel, sont l'un sous l'autre, chacun sous son titre."
+	]
+}

@@ -1,0 +1,22 @@
+{
+	"title": "Un médicament en perfusion : deux modèles",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites", "exponentielle", "equations-inequations"],
+	"points": [
+		"TSPE-387",
+		"1SPE-377",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-392",
+		"1SPE-225",
+		"TSPE-595",
+		"TSPE-447"
+	],
+	"tags": ["python"],
+	"official": "22-MATJ1JA1",
+	"notes": [
+		"A.5.a : « le premier terme (v0) » écrit « le premier terme v0 », sans parenthèses.",
+		"Points TCOMP non ajoutés : la démonstration par récurrence n'est pas au programme de Terminale complémentaires."
+	]
+}

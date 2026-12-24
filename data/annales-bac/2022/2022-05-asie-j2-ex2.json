@@ -1,0 +1,29 @@
+{
+	"title": "La fonction ln(x² − x − 6) et sa dérivée à reconnaître",
+	"category": "application",
+	"format": "classic",
+	"themes": ["logarithme", "derivation", "limites-fonctions", "continuite-tvi", "convexite"],
+	"points": [
+		"TSPE-419",
+		"TSPE-581",
+		"TSPE-404",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-420",
+		"TCOMP-229",
+		"TCOMP-230",
+		"TCOMP-231",
+		"TCOMP-233",
+		"TCOMP-235",
+		"TCOMP-264",
+		"TCOMP-265"
+	],
+	"tags": [],
+	"official": "22-MATJ2JA1",
+	"notes": [
+		"Courbes : fenêtre un peu plus haute que l'officielle, pour garder le repère orthonormé dans notre format.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice (dérivée de ln u, limites, convexité)."
+	]
+}
