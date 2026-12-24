@@ -77,7 +77,7 @@ Tranchés hors appli : 5-011, 040, 130, 065, 042, 043, 059, 075, 084 (David, `qu
 
 ## 4. Livré (pour mémoire)
 
-Bloc **« nombre aléatoire entre a et b »** du programme de calcul à écrire (ancien n° 125 : ` ```calcul `, `niveau: 3e`, `afficher nombre aléatoire entre 1 et 6` ; jugé sur tous les cas, mêmes résultats avec les mêmes chances ; beaucoup de lancers : `répéter nombre [ … ]` avec `essais: 1 ; 2` ; corrigé en tableau de chances ; aucun modèle ne s'en sert encore : 3-034, 3-051 ; journal [archivé](../archive/wip/outil-125-progress.md)) — #4522, 2026-12-24.
+Bloc **« nombre aléatoire entre a et b »** du programme de calcul à écrire (ancien n° 125 : ` ```calcul `, `niveau: 3e`, `afficher nombre aléatoire entre 1 et 6` ; jugé sur tous les cas, mêmes résultats avec les mêmes chances ; beaucoup de lancers : `répéter nombre [ … ]` avec `essais: 1 ; 2` ; corrigé en tableau de chances ; aucun modèle ne s'en sert encore : 3-034, 3-051, modèles candidats dans [futurs-chantiers](futurs-chantiers.md) § Modèles de questions ; journal [archivé](../archive/wip/outil-125-progress.md)) — #4522, 2026-12-24.
 
 Bloc **tri animé** (ancien n° 127 : ` ```tri `, `valeurs:` de 2 à 12 nombres, `méthode: bulles`, `légende:` ; barres, paire comparée en couleur, échanges qui glissent, Lecture / Pause / Pas suivant / Recommencer, compteurs ; animé partout, énoncé compris ; posé dans l'article 34 du Shtam ; autres tris à ajouter sous `méthode:`, journal [archivé](../archive/wip/outil-127-progress.md)) — #4517, 2026-12-23.
 
