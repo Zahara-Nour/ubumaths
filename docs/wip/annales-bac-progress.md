@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, annales 2022 rédigées et relues, PR 11._
+_Mis à jour le 2026-12-24, annales 2022 mergées (#4537), import à lancer par David._
 
 - **État** : en prod, 2025 (76), 2024 (80), 2023 (84). **2022 prête** : 19 sujets, 76 exercices, relus, PDF regardés, simulation d'import bonne.
 - **Prochaine action** : après l'import par David, vérifier en prod (76 privées, toutes classées, relance = 0 à créer). Ensuite année 2021,
@@ -10,8 +10,8 @@ _Mis à jour le 2026-12-24, annales 2022 rédigées et relues, PR 11._
 - **En attente de David** : lancer l'import, `pnpm annales 2022 --publier`, depuis le dépôt principal à jour.
 - **Pièges** : contenu dans `exercise_versions.variations`. Ne jamais nommer la plateforme d'origine. `data/` est ignoré : `git add -f`.
   Sujet de commit sans majuscule au début. Serveur : `env -u PUBLIC_SUPABASE_URL pnpm dev`. Regarder aussi le PDF, pas que l'écran.
-- **Worktree** : `ubumaths-wt-annales-bac-2024` garde la page de relecture `/apercu-annales/` (non suivie, à copier dans le worktree suivant ;
-  ne jamais la commiter).
+- **Worktrees** : `ubumaths-wt-annales-bac-2022` et `-2024` gardent chacun la page de relecture `/apercu-annales/` (non suivie, à copier dans le
+  worktree suivant ; ne jamais la commiter). L'un des deux suffit : l'autre peut être retiré, avec l'accord de David.
 
 ## But
 
@@ -1055,7 +1055,7 @@ sans classement par une coupure est maintenant signalée à la relance.
   la réponse, deux codes de classement, des figures et des tableaux.
 - **PDF** : 19 fiches et 19 corrigés compilés par le compilateur de la prod, regardés en image, 0 débord. Trois défauts invisibles à l'écran,
   corrigés dans le contenu : deux tableaux trop larges, des astérisques dans une cellule. Apostrophe d'un vecteur (`\vec{u}\,'`) imprimée sur
-  la ligne : défaut du générateur, au registre des écarts.
+  la ligne : défaut du générateur, V370 au registre des écarts.
 - **Écarts à connaître** : Polynésie mai J1 ex. 2, « On choisit 10 personnes » (la source oublie le nombre) ; Centres étrangers J2 ex. 1,
   question 3, « Si F est une primitive de f » ajouté (absent du PDF) ; Métropole mai J2 ex. 3, question 9, point P (le PDF agrandi dit L, déjà
   pris) ; Asie J2 ex. 4, « descendances » expliqué à l'élève. Le détail est dans les `notes` des `.json`.

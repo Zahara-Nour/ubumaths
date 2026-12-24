@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V369 · L249 · M81 · C71 · D62 · T60 · E124
+Derniers numéros : V370 · L249 · M81 · C71 · D62 · T60 · E124
 
 ## Écarts
 
@@ -823,3 +823,4 @@ Derniers numéros : V369 · L249 · M81 · C71 · D62 · T60 · E124
 - V368 · bug visible · ubumark · Du code en ligne dans du gras (« **réponse `x`** ») sort avec ses astérisques, sans alerte de `pnpm check:ubumark` ; vu par un rédacteur d'annales, contourné en sortant le code du gras · preuve : à la main · à faire
 - V369 · bug visible · Atelier (console) · simplifier exp(10000000 ln 2) fige de nouveau l'Atelier, plus d'une heure (estimé) au lieu d'une douzaine de secondes (V86, clos le 2026-12-13) : la réponse est courte, mais son champ texte garde l'entier de 3 010 300 chiffres, et V341 (en prod depuis 0.168.0) le groupe par displayText, dont l'expression régulière (groupIntegerDigits, digit-grouping.ts) est quadratique : 0,2 s à 20 000 chiffres, 3,2 s à 80 000 ; trouvé par la nuit du 2026-12-24 (preuves des écarts), reproduit seul dans vitest · preuve : test tests/ecarts/mathast.test.ts › V86 · à faire
 - L249 · bug latent · outillage · pnpm ecarts rejouer joue toutes les preuves dans un seul vitest : un test qui boucle, même celui d'un écart clos, fait perdre le compte rendu de toutes les autres (dix preuves dites cassées la nuit du 2026-12-24), et au délai de 10 min le processus de test survit, orphelin, et garde un cœur occupé · preuve : à la main · à faire
+- V370 · bug visible · typst · Fiches PDF : l'apostrophe d'un vecteur, écrite \vec{u}\,' (forme conseillée par data/annales-bac/README.md), s'imprime en gras sur la ligne au lieu d'être en exposant. Vu sur le corrigé de l'annale 2022-09-metropole-j2-ex4 ; même écriture dans quatre annales déjà en prod (2023-09-metropole-j2-ex4, 2024-05-amerique-du-nord-j1-ex2, 2025-06-centres-etrangers-j1-ex2, 2025-11-amerique-du-sud-j2-ex2), pas regardées. · preuve : à la main · à faire
