@@ -923,7 +923,7 @@ _Vérifié le 2026-12-08._
 Fonctionnalites implementees :
 
 - **Rate limiting** : 1 export réussi par heure et par personne ; un export en échec ne compte pas, dans la limite de 5 essais par heure (écart L256, 2026-12-24)
-- **Exhaustivité** : chaque liste est lue par pages, sans plafond, et une lecture en échec rend 500 : jamais un export incomplet sans le dire (écart T61, 2026-12-24)
+- **Exhaustivité** : chaque liste est lue par pages, sans plafond, et une lecture en échec rend 500 : jamais une liste vide à la place d'une panne (écart T61, 2026-12-24). Seules les listes imbriquées gardent un plafond : 1 000 réponses par session, 1 000 messages par conversation avec le tuteur
 - **Format** : JSON structure avec categories
 - **Headers** : Content-Disposition pour telechargement automatique
 - **Securite** : Exclusion des tokens OAuth sensibles

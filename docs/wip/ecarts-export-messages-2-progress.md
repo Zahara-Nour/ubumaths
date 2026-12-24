@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-24._
 
 - **État** : phase 0 validée (4 points), T61 et L256 corrigés, tests et doc écrits.
-- **Prochaine action** : revues, PR, merge, puis clore le lot (registre, `ecarts-lots.md`, archive).
+- **Prochaine action** : PR ouverte, merge à la CI verte, puis clore le lot (registre, `ecarts-lots.md`, archive).
 - **En attente de David** : rien.
 - **Pièges** : `max_rows` de PostgREST vaut 1 000 : `.limit(5000)` coupe en réalité à 1 000. Le mock de `export.test.ts` ne coupe rien de lui-même (`pagesByTable`).
 - **Worktree / branche** : `../ubumaths-wt-ecarts-export-messages-2`, `fix/ecarts-export-messages-2`.
@@ -25,3 +25,9 @@ _Mis à jour le 2026-12-24._
 - **Extension proposée** : même règle (tout lire, échouer sur une panne) pour toutes les listes de l'export.
 - **Limite gardée** : les listes imbriquées (réponses d'une session, messages d'une conversation avec le tuteur) restent sous le plafond de 1 000 lignes par parent.
 - **Preuve** : `tests/integration/export-messages-chat.test.ts`, 1 001 messages privés : 500 sans le correctif, 1 001 avec.
+
+## Revues (2026-12-24)
+
+- `code-reviewer` : aucun défaut ; test des clés de tri ajouté, table par table.
+- `security-auditor` : aucun bloquant, personne ne lit de données d'autrui. Laissés tels quels : après une panne, les autres lectures finissent pendant que le quota est déjà rendu (borné par les 5 essais) ; limiteur en panne, un second export dans l'heure reste possible (il échouait déjà ouvert).
+- Listes imbriquées, maximums en prod : 11 réponses par session, 30 messages par conversation.
