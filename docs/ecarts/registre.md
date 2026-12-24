@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V380 · L261 · M82 · C71 · D62 · T62 · E124
+Derniers numéros : V380 · L262 · M82 · C71 · D62 · T62 · E124
 
 ## Écarts
 
@@ -849,3 +849,4 @@ Derniers numéros : V380 · L261 · M82 · C71 · D62 · T62 · E124
 - L259 · bug latent · chat · les 4 règles de stockage du bucket chat-attachments (dépôt par le prof, lecture par les participants, 2 retraits) existent en prod mais, côté dépôt, seulement dans supabase/migrations_archive/043_create_storage_bucket_for_chat.sql : une base bâtie sur les migrations actives ne les a pas ; à recopier de la prod comme L255 (#4565, migration 20261224181132) ; l'une est fausse (L258), la corriger en même temps ; de plus supabase/seed.sql crée ce bucket public alors qu'il est privé en prod (relevé par le lot presques-stockage, 2026-12-24) · preuve : à la main · à faire
 - L260 · bug latent · exercices · les 4 règles de stockage du bucket exercise-images (lecture par tous ; dépôt, remplacement et retrait par le prof) existent en prod mais, côté dépôt, seulement dans supabase/migrations_archive/20251026080000_create_exercises_table.sql : une base bâtie sur les migrations actives ne les a pas ; à recopier de la prod comme L255 (#4565, migration 20261224181132) (relevé par le lot presques-stockage, 2026-12-24) · preuve : à la main · à faire
 - L261 · bug latent · cartes VIP · les 4 règles de stockage du bucket vip-card-images (lecture par tous ; dépôt, remplacement et retrait par l'admin) existent en prod mais, côté dépôt, seulement dans supabase/migrations_archive/20251105000001_create_vip_card_images_bucket.sql : une base bâtie sur les migrations actives ne les a pas ; à recopier de la prod comme L255 (#4565, migration 20261224181132) (relevé par le lot presques-stockage, 2026-12-24) · preuve : à la main · à faire
+- L262 · bug latent · tests · capital-pairs-typst-empreinte.test.ts, « longueur : seules changent des saisies à majuscules collées » : trop juste en CI chargée, coupé à 5 045 ms pour une limite de 5 000 (Server Tests shard 1/4, PR #4571, 2026-12-24, sans lien avec son contenu) ; moins d'une seconde rejoué seul. Le corpus de plus de 1 200 saisies est rendu plusieurs fois. Pistes : calculer chaque rendu une seule fois, ou fixer un délai plus long à ce test · preuve : à la main · à faire
