@@ -2,16 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, PR 9a codée, revue, en CI._
+_Mis à jour le 2026-12-24, PR 9a mergée (#4549), migration en prod ; reste `deploy:prod`, puis la 9b._
 
-- **État** : annales 2021 à 2026 en prod (449 exercices). **PR 9a** : code et fonctions SQL ne lisent plus `topic`, `grades`, `is_primary`.
-- **Prochaine action** : PR 9a mergée → `pnpm db:migrate` depuis `main` (`20261224121005`, additive, 4 conditions remplies ; lister avant)
-  → `deploy:prod` par David (la migration AVANT le code : il appelle `get_shared_exercise`) → 9b, destructive : s'arrêter, expliquer, grep.
-- **En attente de David** : `pnpm deploy:prod` après la migration ; puis son accord pour la 9b.
+- **État** : annales 2021 à 2026 en prod (449 exercices). **PR 9a** mergée : code et fonctions SQL ne lisent plus `topic`, `grades`,
+  `is_primary` ; `20261224121005` appliquée en prod. Le code en prod est encore l'ancien.
+- **Prochaine action** : après le `deploy:prod` de David, **PR 9b**, destructive (liste en fin de journal, « À retirer en 9b ») :
+  s'arrêter, expliquer ce qui sera perdu, coller le grep, attendre son accord. Puis clôture : versement, archivage.
+- **En attente de David** : `pnpm deploy:prod` (rien ne le bloque plus) ; puis son accord pour la 9b.
 - **Pièges** : contenu dans
   `exercise_versions.variations`. Ne jamais nommer la plateforme d'origine. `data/` est ignoré : `git add -f`. Sujet de commit sans
   majuscule au début. Serveur : `env -u PUBLIC_SUPABASE_URL pnpm dev`.
-- **Worktree** : `ubumaths-wt-annales-bac-champs` (`refactor/annales-bac-anciens-champs`). `ubumaths-wt-annales-bac-2021` ne garde que la page de relecture `/apercu-annales/` (non suivie) :
+- **Worktree** : aucun pour la 9b. `ubumaths-wt-annales-bac-2021` ne garde que la page de relecture `/apercu-annales/` (non suivie) :
   à retirer à la clôture, avec l'accord de David.
 
 ## But
