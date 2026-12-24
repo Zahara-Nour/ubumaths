@@ -16,8 +16,8 @@
   notions elle traite.
 - **Amendée** le 2026-12-24 (David, chantier `aller-plus-loin`) : **cinquième catégorie, « Pour aller
   plus loin »** (`going_further`, en anglais « Going further »), pour les exercices qui dépassent le
-  programme de la classe. Une fiche à part, ouverte à toute la classe, avec la mention « Facultatif :
-  pas exigible cette année » à l'écran et au PDF. Écarté : une section en fin de fiche au programme
+  programme de la classe. Une fiche à part, ouverte à toute la classe, sans autre mention que sa
+  catégorie (« Facultatif : pas exigible cette année », ajoutée puis retirée le même jour par David). Écarté : une section en fin de fiche au programme
   (toute la classe la reçoit, la fiche n'est plus strictement au programme) ; une déclinaison (jamais
   visible par l'élève) ; le nom « Approfondissement » (déjà les points facultatifs du BO).
 
