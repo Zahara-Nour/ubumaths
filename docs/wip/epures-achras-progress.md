@@ -2,20 +2,21 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, phase 0 du lot 2 validée, point au hasard sur un cercle mergé (#4523)._
+_Mis à jour le 2026-12-24, les 3 modèles du lot 2 écrits (fichiers seulement)._
 
 - **État** : étapes 1 à 4 finies, récréation mergée (#4519), le jeu `/games/epures` part au prochain
-  `deploy:prod`. Juge prêt pour le lot 2 (#4521, #4523). Phase 0 du lot 2 entièrement tranchée (§ Lot 2).
-- **Prochaine action** : écrire les 3 modèles du lot 2 (centre d'un cercle nu, 6e, 5 gestes ; tangente en A, centre
-  donné, 4e, 4 gestes ; tangente en A, centre inconnu, 4e, 3 gestes), comme le lot 1 (§ Étape 2) ; puis l'épure du
-  jour et le classement de l'école ; puis lot 3 (carré, figures longues).
-- **En attente de David** : rien (le `deploy:prod`, quand il veut ; il doit précéder la publication des modèles du
-  lot 2, dont le juge n'est pas encore en prod).
+  `deploy:prod`. Lot 2 : juge prêt (#4521, #4523), 3 modèles dans `scripts/questions/epures-lot2` (§ Les modèles du
+  lot 2), pas encore en base.
+- **Prochaine action** : après le `deploy:prod`, créer les brouillons (`create-questions.ts --publier`), puis la
+  migration de rangement ; en attendant, l'épure du jour et le classement de l'école (phase 0) ; puis lot 3 (carré,
+  figures longues).
+- **En attente de David** : (1) le `deploy:prod`, quand il veut, avant la création des modèles du lot 2 ; (2) la
+  tangente à centre donné se fait aussi en 3 gestes (celle à centre inconnu y marche) : garder le budget de 4 ?
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; tout point dont la solution se
   sert doit être dans la fenêtre ; centre d'un cercle : `c = cercle_circonscrit(A, B, D)`, jamais un centre
   O caché (« déjà dans la figure »).
-- **Worktree** : aucun ; en ouvrir un neuf pour les modèles.
+- **Worktree** : aucun après le merge ; en ouvrir un neuf.
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 3 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
@@ -361,3 +362,22 @@ juste) ; `carriesEyeballed` le refuse. Corrigé aussi : deux cercles de même ra
 placer. **Limite connue** : le juge ne voit que la figure finale ; un trait à l'œil dont on refait les bouts puis
 qu'on **efface** ne laisse pas de trace. Il faut le vouloir, et viser une réponse aux coordonnées rondes
 (au centième) : dans les modèles, donner au centre des coordonnées non rondes.
+
+### Les modèles du lot 2 (2026-12-24)
+
+| Modèle                   | Niveau | Point | Gestes | Variations                                  |
+| ------------------------ | ------ | ----- | ------ | ------------------------------------------- |
+| Centre d'un cercle       | 6e, 8  | 6-207 | 5      | cercle nu, cercle circonscrit à un triangle |
+| Tangente, centre donné   | 4e, 8  | 4-036 | 4      | A à droite, A en bas                        |
+| Tangente, centre inconnu | 4e, 9  | aucun | 3      | A à droite, A en bas                        |
+
+- **Centre donné, solution de 4 gestes** : cercle de centre P (pris sur le cercle) passant par A, droite (OA) qui le
+  recoupe en M, droite (MP) qui le recoupe en N, droite (AN). C'est le triangle rectangle inscrit dans un cercle,
+  au programme de 4e (4-036).
+- **Relevé en l'écrivant** : la construction en 3 gestes du centre inconnu marche aussi quand O est marqué, depuis
+  L1. Le budget de 4 est donc battable (jugé juste, sans message) ; la description ne dit pas « la plus courte connue ».
+- **À relire par David** : le point 6-207 (construire le cercle circonscrit) pour le centre ; pas de point pour la
+  tangente à centre inconnu (aucun point de 4e ne convient).
+- **Preuves** : 34 specs vertes, réponses calculées en Python sans le moteur ; 300 tirages par variation, la solution
+  de l'auteur jugée à chacun, croisements dans la fenêtre et séparés d'au moins 0,6 cm ; écran 390 px, énoncé, réponse
+  et correction. Vu à l'écran seulement : un `vecteur(...)` passé en argument se dessinait dans la figure (retiré).
