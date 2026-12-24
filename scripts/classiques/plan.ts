@@ -12,7 +12,10 @@
  *
  * `plan.json` et ses dossiers gardent la disposition que lit `pnpm fiche:verifier`. Un exercice a
  * des `points` (au programme d'un niveau) OU une `note` (hors programme) : la base refuse les deux
- * ensemble. Tests : `scripts/__tests__/classiques-plan.test.ts`.
+ * ensemble. Dans « Pour aller plus loin », un exercice à `points` dit dans `explique` la notion
+ * nouvelle que son énoncé explique entièrement : il reçoit « possible aussi en… » au niveau du
+ * chapitre (David, 2026-12-24 : une fiche ne contient que ce qu'un élève du niveau peut faire
+ * seul). Tests : `scripts/__tests__/classiques-plan.test.ts`.
  */
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -63,7 +66,9 @@ const exerciceSchema = z
 		/** Noms des thèmes d'exercice (ADR 0058) */
 		themes: z.array(z.string().min(1).max(100)).min(1).max(8),
 		points: z.array(z.string().min(1).max(40)).min(1).max(20).optional(),
-		note: z.string().trim().min(1).max(1000).optional()
+		note: z.string().trim().min(1).max(1000).optional(),
+		/** Notion de l'année suivante que l'énoncé explique avant de s'en servir */
+		explique: z.string().trim().min(1).max(300).optional()
 	})
 	.strict();
 
@@ -90,7 +95,7 @@ const planSchema = z
 
 // Types
 
-export type Placement = { points: string[] } | { note: string };
+export type Placement = { points: string[]; explique?: string } | { note: string };
 export type Section = z.infer<typeof planSchema>['sections'][number];
 
 export interface Variation {
@@ -206,10 +211,22 @@ function lireLettres(base: string, cles: string[]): Map<string, string[]> {
 	return lettres;
 }
 
-function placementDe(e: z.infer<typeof exerciceSchema>): Placement {
-	if (e.points && !e.note) return { points: e.points };
-	if (e.note && !e.points) return { note: e.note };
-	throw new Error(`${e.key} : des points du programme OU une note (hors programme), pas les deux`);
+function placementDe(e: z.infer<typeof exerciceSchema>, categorie: Fiche['categorie']): Placement {
+	if (!e.points === !e.note)
+		throw new Error(
+			`${e.key} : des points du programme OU une note (hors programme), pas les deux`
+		);
+	const suivant = categorie === 'going_further' && e.points !== undefined;
+	if (suivant && !e.explique)
+		throw new Error(
+			`${e.key} : « explique » manque — quelle notion nouvelle l'énoncé explique-t-il entièrement ? Sinon, l'exercice n'a pas sa place dans une fiche de ce niveau`
+		);
+	if (!suivant && e.explique)
+		throw new Error(
+			`${e.key} : « explique » ne sert qu'à « Pour aller plus loin », avec des points`
+		);
+	if (e.points) return { points: e.points, ...(e.explique && { explique: e.explique }) };
+	return { note: e.note ?? '' };
 }
 
 function lireFiche(base: string, categorie: Fiche['categorie'], noeudsConnus: Set<string>): Fiche {
@@ -236,7 +253,7 @@ function lireFiche(base: string, categorie: Fiche['categorie'], noeudsConnus: Se
 			categorie: e.category,
 			noeuds: e.noeuds,
 			themes: e.themes,
-			placement: placementDe(e),
+			placement: placementDe(e, categorie),
 			lettres: lettres.get(e.key) ?? null,
 			variations: lireVariations(base, e.key)
 		};
@@ -310,11 +327,12 @@ export function refusDeNiveau(
 /** Ce que `createExercise` reçoit ; le niveau n'y est pas : la base le calcule d'après les points */
 export function donneesExercice(chapitre: Chapitre, e: Exercice) {
 	const note = 'note' in e.placement ? e.placement.note : null;
+	const possibleAussi = note !== null || 'explique' in e.placement;
 	return {
 		title: e.titre,
 		translations: { en: { title: e.titreEn } },
 		category: e.categorie,
-		extra_grades: note === null ? [] : [chapitre.grade],
+		extra_grades: possibleAussi ? [chapitre.grade] : [],
 		off_programme: note !== null,
 		off_programme_note: note,
 		tags: [TAG],
