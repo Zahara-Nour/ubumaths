@@ -2,20 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, règle de niveau adoptée, PR ouverte._
+_Mis à jour le 2026-12-24, règle de niveau mergée (#4564), lots de 1re spé ouverts._
 
-- **État** : outillage sur `main` (#4561) ; [liste de 1re spé](classiques-liste-1spe.md) validée ; thèmes et titres anglais du
-  pilote écrits en prod. **Règle de niveau validée par David** (ADR 0058, amendement) : codée, testée, énoncés contrôlés ;
-  revue faite (rien à corriger), PR ouverte.
-- **Prochaine action** : merger la PR (`pnpm pr:merger`). Au merge, sur
-  `main` : retirer « attend la règle de niveau » des 7 lots de 1re spé dans [classiques-lots.md](classiques-lots.md), puis
-  `pnpm classiques lancer --essai` et `pnpm classiques lancer` (second degré, dérivation, exponentielle).
-- **En attente de David** (après le merge et `git pull`) : lancer
-  `! pnpm tsx scripts/classiques/marquer-possible-aussi-1spe.ts --publier` (six exercices, simulation conforme).
+- **État** : outillage (#4561) et règle de niveau (#4564) sur `main` ; [liste de 1re spé](classiques-liste-1spe.md) validée ;
+  les 7 chapitres de 1re spé sont libres dans [classiques-lots.md](classiques-lots.md), trois sessions à la fois.
+- **Prochaine action** : suivre les lots (`pnpm classiques`) et relancer `pnpm classiques lancer` quand une place se libère ;
+  ensuite, la liste du niveau suivant, en page à cocher pour David (skill `/classiques-chapitre`, § 6).
+- **En attente de David** : lancer `! pnpm tsx scripts/classiques/marquer-possible-aussi-1spe.ts --publier` (six exercices).
 - **Pièges** : la base refuse la case « Hors programme » et un point du programme ensemble : retirer les points d'abord.
   Défauts du PDF contournés dans les textes : V372 à V374 (`v_nu_n`, `\phantom`, `\varphi`). Un même titre de fiche
   (« Suites · Grands classiques ») est permis à deux niveaux, pas deux fois au même niveau.
-- **Worktree / branche** : `ubumaths-wt-aller-plus-loin-niveau`, `feat/aller-plus-loin-niveau`.
+- **Worktree / branche** : aucun (retirés au merge de #4564).
 
 ## But
 

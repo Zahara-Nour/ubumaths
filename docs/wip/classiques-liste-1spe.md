@@ -112,6 +112,6 @@ mention « Grand classique ». **Vers la Terminale** et **Au-delà** = les deux 
 ## Suites de la validation
 
 - Les exercices « à marquer » reçoivent la mention sans changer de fiche (validés avec la liste).
-- Les sections « Pour aller plus loin (terminale) » déjà en base (« Dérivation · Entraînement technique », « Fonctions
-  trigonométriques · Applications » et « · Entraînement technique », 9 exercices) dépendent de la règle de niveau, posée à
-  David : journal [aller-plus-loin-progress.md](aller-plus-loin-progress.md), « Reprendre ici ».
+- Les 9 exercices des sections « Pour aller plus loin (terminale) » déjà en base restent dans leurs fiches (règle de niveau,
+  [aller-plus-loin-progress.md](aller-plus-loin-progress.md)).
+- Chaque sujet « Vers la Terminale » explique entièrement sa notion nouvelle : `explique` dans `plan.json`.
