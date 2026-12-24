@@ -24,13 +24,18 @@ import {
 } from '../epures-modeles.ts';
 
 const DOSSIER = 'scripts/questions/epures-lot1';
-const lignes = readdirSync(DOSSIER)
-	.filter((f) => f.endsWith('.json'))
-	.sort()
-	.map((f) => {
-		const brut = JSON.parse(readFileSync(`${DOSSIER}/${f}`, 'utf8'));
-		return { ...brut, status: 'published' } as QuestionTemplateRow;
-	});
+/** Les modèles d'un lot, comme s'ils étaient publiés */
+const lireLot = (dossier: string) =>
+	readdirSync(dossier)
+		.filter((f) => f.endsWith('.json'))
+		.sort()
+		.map((f) => {
+			const brut = JSON.parse(readFileSync(`${dossier}/${f}`, 'utf8'));
+			return { ...brut, status: 'published' } as QuestionTemplateRow;
+		});
+const lignes = lireLot(DOSSIER);
+/** Lots 1 et 2 : toutes les constructions de l'épure du jour */
+const lignesDuJour = [...lignes, ...lireLot('scripts/questions/epures-lot2')];
 
 /** Faux client : rend les modèles demandés parmi `publies` */
 function client(publies: QuestionTemplateRow[]) {
@@ -160,7 +165,7 @@ describe('épure introuvable ou réponse vide', () => {
 describe('l’épure du jour', () => {
 	const jour = (n: number) => new Date(Date.UTC(2026, 11, 24 + n)).toISOString().slice(0, 10);
 	const rang = (date: string) => Date.parse(`${date}T00:00:00Z`) / 86_400_000;
-	const tous = client(lignes);
+	const tous = client(lignesDuJour);
 
 	it('la même figure pour tous le même jour, une autre le lendemain', async () => {
 		const [a, b, demain] = await Promise.all([0, 0, 1].map((n) => lireEpureDuJour(tous, jour(n))));
@@ -169,15 +174,15 @@ describe('l’épure du jour', () => {
 		expect(demain?.templateId).not.toBe(a?.templateId);
 	});
 
-	it('chaque construction une fois en 7 jours, puis la même avec une autre figure', async () => {
-		const semaines = await Promise.all(
-			Array.from({ length: 14 }, (_, n) => lireEpureDuJour(tous, jour(n)))
+	it('chaque construction une fois en 10 jours, puis la même avec une autre figure', async () => {
+		const tours = await Promise.all(
+			Array.from({ length: 20 }, (_, n) => lireEpureDuJour(tous, jour(n)))
 		);
-		const ids = semaines.map((e) => e!.templateId);
-		expect(new Set(ids.slice(0, 7)).size).toBe(7);
-		expect(ids.slice(7)).toEqual(ids.slice(0, 7));
-		for (let n = 0; n < 7; n++) {
-			expect(semaines[n + 7]!.source).not.toBe(semaines[n]!.source);
+		const ids = tours.map((e) => e!.templateId);
+		expect(new Set(ids.slice(0, 10)).size).toBe(10);
+		expect(ids.slice(10)).toEqual(ids.slice(0, 10));
+		for (let n = 0; n < 10; n++) {
+			expect(tours[n + 10]!.source).not.toBe(tours[n]!.source);
 		}
 	});
 
@@ -190,6 +195,16 @@ describe('l’épure du jour', () => {
 			expect(jugerEpure(epure!, reponse)?.verdict, jour(n)).toBe('gagnee');
 		}
 	}, 60_000);
+
+	it('lot 2 encore en brouillon : les 7 constructions du lot 1 se suivent', async () => {
+		const ids = await Promise.all(
+			Array.from(
+				{ length: 7 },
+				async (_, n) => (await lireEpureDuJour(client(lignes), jour(n)))?.templateId
+			)
+		);
+		expect(new Set(ids)).toEqual(new Set(lignes.map((l) => l.id)));
+	});
 
 	it('modèle dépublié : les autres se partagent les jours, sans trou', async () => {
 		const reste = client(lignes.slice(1));
@@ -216,10 +231,6 @@ describe('l’épure du jour', () => {
 	});
 
 	it('tout modèle d’épure créé en base est dans la liste', () => {
-		const lot2 = readdirSync('scripts/questions/epures-lot2')
-			.filter((f) => f.endsWith('.json'))
-			.map((f) => JSON.parse(readFileSync(`scripts/questions/epures-lot2/${f}`, 'utf8')).id)
-			.filter((id: unknown) => typeof id === 'string');
-		expect([...MODELES_DU_JOUR].sort()).toEqual([...lignes.map((l) => l.id), ...lot2].sort());
+		expect([...MODELES_DU_JOUR].sort()).toEqual(lignesDuJour.map((l) => l.id).sort());
 	});
 });

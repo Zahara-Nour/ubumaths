@@ -1,4 +1,5 @@
 {
+	"id": "b5044663-ee81-446b-8ee3-1669fce4cdee",
 	"title": "Centre d’un cercle, avec le moins de traits possible",
 	"description": "Épure : retrouver le centre d’un cercle déjà tracé (cercle nu, cercle circonscrit à un triangle) par deux médiatrices, à la règle et au compas ; le nombre de traits est comparé à la construction la plus courte connue",
 	"grades": ["6"],
