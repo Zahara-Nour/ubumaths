@@ -18,6 +18,7 @@ const STATEMENT = [
 	'fenetre: 0 ; 10 ; 0 ; 8',
 	'verifier: droite p = perpendiculaire(A, d)',
 	'gestes: 3',
+	'nommer: Q',
 	'tracer: c = cercle(K, passant=A)',
 	'tracer: k = cercle(L, passant=A)',
 	'tracer: P = intersection(c, k, 1)',
@@ -71,6 +72,7 @@ describe('copie corrigée : épure', () => {
 		await expect
 			.poll(() => recto.textContent, { timeout: 5000 })
 			.toContain('Construite en 4 gestes, on peut en 3.');
+		expect(recto.querySelector('[data-testid="bon-point"]')).toBeNull();
 	});
 
 	it('fausse : les trois traits de l’auteur, pas la construction à l’équerre', async () => {
@@ -83,6 +85,9 @@ describe('copie corrigée : épure', () => {
 		expect(recto.querySelectorAll('[data-testid="bonne-epure-trait"]')).toHaveLength(1);
 		expect(recto.querySelectorAll('[data-testid="bonne-droite"]')).toHaveLength(1);
 		expect(recto.querySelector('[data-testid="bonne-droite-perpendiculaire"]')).toBeNull();
+		// Le point que le texte cite, seul nommé (V366) : le symétrique de A
+		const points = [...recto.querySelectorAll('[data-testid="bon-point"]')];
+		expect(points.map((p) => p.textContent?.trim())).toEqual(['Q']);
 		expect(verdictOf(recto)).toBe('incorrect');
 		expect(recto.textContent).not.toContain('gestes');
 	});

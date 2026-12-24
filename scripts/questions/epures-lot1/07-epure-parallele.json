@@ -8,7 +8,7 @@
 	"status": "draft",
 	"variations": [
 		{
-			"statement": "À la règle et au compas, construis la parallèle à la droite $(BC)$ qui passe par $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\noutils: droite, compas, report\nverifier: droite q = parallele(A, BC)\ngestes: 3\ntracer: c1 = cercle(A, rayon=distance(B, C))\ntracer: c2 = cercle(C, rayon=distance(B, A))\ntracer: P = intersection(c1, c2, 1)\ntracer: q = droite(A, P)\n---\nB = point({{b}}, 2, etiquette=\"bas\")\nC = point({{eval:b+4;d}}, {{eval:2+h/2;d}}, etiquette=\"bas\")\nA = point({{a}}, 5.5)\nBC = droite(B, C)\n```",
+			"statement": "À la règle et au compas, construis la parallèle à la droite $(BC)$ qui passe par $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\noutils: droite, compas, report\nverifier: droite q = parallele(A, BC)\ngestes: 3\nnommer: P\ntracer: c1 = cercle(A, rayon=distance(B, C))\ntracer: c2 = cercle(C, rayon=distance(B, A))\ntracer: P = intersection(c1, c2, 1)\ntracer: q = droite(A, P)\n---\nB = point({{b}}, 2, etiquette=\"bas\")\nC = point({{eval:b+4;d}}, {{eval:2+h/2;d}}, etiquette=\"bas\")\nA = point({{a}}, 5.5)\nBC = droite(B, C)\n```",
 			"variables": [
 				{
 					"name": "b",
@@ -33,7 +33,7 @@
 			"hint": "Cherche un point $P$ pour que $ABCP$ soit un parallélogramme : ses côtés opposés ont la même longueur."
 		},
 		{
-			"statement": "À la règle et au compas, construis la parallèle à la droite $(BC)$ qui passe par $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\noutils: droite, compas, report\nverifier: droite q = parallele(A, BC)\ngestes: 3\ntracer: c1 = cercle(A, rayon=distance(B, C))\ntracer: c2 = cercle(C, rayon=distance(B, A))\ntracer: P = intersection(c1, c2, 2)\ntracer: q = droite(A, P)\n---\nB = point({{b}}, 1.5, etiquette=\"gauche\")\nC = point({{eval:b+2;d}}, {{eval:4+h/2;d}}, etiquette=\"gauche\")\nA = point({{a}}, 2)\nBC = droite(B, C)\n```",
+			"statement": "À la règle et au compas, construis la parallèle à la droite $(BC)$ qui passe par $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\noutils: droite, compas, report\nverifier: droite q = parallele(A, BC)\ngestes: 3\nnommer: P\ntracer: c1 = cercle(A, rayon=distance(B, C))\ntracer: c2 = cercle(C, rayon=distance(B, A))\ntracer: P = intersection(c1, c2, 2)\ntracer: q = droite(A, P)\n---\nB = point({{b}}, 1.5, etiquette=\"gauche\")\nC = point({{eval:b+2;d}}, {{eval:4+h/2;d}}, etiquette=\"gauche\")\nA = point({{a}}, 2)\nBC = droite(B, C)\n```",
 			"variables": [
 				{
 					"name": "b",
@@ -58,7 +58,7 @@
 			"hint": "Cherche un point $P$ pour que $ABCP$ soit un parallélogramme : ses côtés opposés ont la même longueur."
 		},
 		{
-			"statement": "À la règle et au compas, construis la parallèle au côté $[BC]$ du triangle $ABC$ qui passe par $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\noutils: droite, compas, report\nverifier: droite q = parallele(A, BC)\ngestes: 3\ntracer: c1 = cercle(A, rayon=distance(B, C))\ntracer: c2 = cercle(C, rayon=distance(B, A))\ntracer: P = intersection(c1, c2, 1)\ntracer: q = droite(A, P)\n---\nA = point({{a}}, 6.5)\nB = point(1.5, 4, etiquette=\"gauche\")\nC = point(5, {{eval:1.5+h/2;d}}, etiquette=\"bas\")\nsegment(A, B)\nBC = segment(B, C)\nsegment(C, A)\n```",
+			"statement": "À la règle et au compas, construis la parallèle au côté $[BC]$ du triangle $ABC$ qui passe par $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\noutils: droite, compas, report\nverifier: droite q = parallele(A, BC)\ngestes: 3\nnommer: P\ntracer: c1 = cercle(A, rayon=distance(B, C))\ntracer: c2 = cercle(C, rayon=distance(B, A))\ntracer: P = intersection(c1, c2, 1)\ntracer: q = droite(A, P)\n---\nA = point({{a}}, 6.5)\nB = point(1.5, 4, etiquette=\"gauche\")\nC = point(5, {{eval:1.5+h/2;d}}, etiquette=\"bas\")\nsegment(A, B)\nBC = segment(B, C)\nsegment(C, A)\n```",
 			"variables": [
 				{
 					"name": "a",

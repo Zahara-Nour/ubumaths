@@ -85,11 +85,14 @@ def variables(**v):
     return [{'name': k, 'expression': x} for k, x in v.items()]
 
 
-def figure(verifier, gestes, tracer, corps, outils=None):
+def figure(verifier, gestes, tracer, corps, outils=None, nommer=None):
     lignes = ['fenetre: 0 ; 10 ; 0 ; 8']
     if outils:
         lignes.append('outils: ' + outils)
     lignes += ['verifier: ' + verifier, 'gestes: {}'.format(gestes)]
+    # Les points que le texte de la correction cite, nommés au corrigé (V366)
+    if nommer:
+        lignes.append('nommer: ' + nommer)
     lignes += ['tracer: ' + t for t in tracer]
     return '```figure-a-completer\n' + '\n'.join(lignes + ['---'] + corps) + '\n```'
 
@@ -234,7 +237,7 @@ for i, (nom, tirages, corps, val, pts) in enumerate(EQUI):
         'Le côté $[AB]$ est tracé. ' + DEBUT + 'construis un triangle équilatéral $ABC$' + FIN,
         figure('triangle ABC : AC = AB ; BC = AB', 4,
                ['c1 = cercle(A, passant=B)', 'c2 = cercle(B, passant=A)',
-                'C = intersection(c1, c2, 1)', 'a = segment(A, C)', 'b = segment(B, C)'], corps),
+                'C = intersection(c1, c2, 1)', 'a = segment(A, C)', 'b = segment(B, C)'], corps, nommer='C'),
         variables(**tirages),
         ['**Le point $C$.** On veut $AC = AB$ : $C$ est sur le cercle de centre $A$ qui passe par '
          '$B$. On veut $BC = AB$ : $C$ est aussi sur le cercle de centre $B$ qui passe par $A$. Les '
@@ -286,13 +289,13 @@ def bissectrice_steps(o, a, b):
 def bissectrice_tracer(o, a):
     return [f'c = cercle({o}, passant={a})', 'P = intersection(c, v, 2)',
             f'c1 = cercle({a}, passant={o})', f'c2 = cercle(P, passant={o})',
-            'R = intersection(c1, c2, 1)', 'S = intersection(c1, c2, 2)', 'd = droite(R, S)']
+            'R = intersection(c1, c2, 2)', 'S = intersection(c1, c2, 1)', 'd = droite(R, S)']
 
 
 variations = [
     variation(DEBUT + 'construis la bissectrice de l’angle $\\widehat{AOB}$' + FIN,
               figure('droite d = bissectrice(A, O, B)', 4, bissectrice_tracer('O', 'A'),
-                     demi_droites(ox, oy)),
+                     demi_droites(ox, oy), nommer='P, R'),
               variables(a=angles, f=f), bissectrice_steps('O', 'A', 'B'),
               'Commence par un cercle de centre $O$ : il donne deux points à égale distance de $O$, '
               'un sur chaque côté.')
@@ -302,7 +305,7 @@ variations.append(
               figure('droite d = bissectrice(B, A, C)', 4, bissectrice_tracer('A', 'B'),
                      ['A = point(1.5, 1.5, etiquette="bas-gauche")', 'B = point(' + ev('5+g/2') + ', ' + ev('1.5+h/2') + ', etiquette="droite")',
                       'C = point(' + ev('3+j/2') + ', 7)', 'segment(A, B)', 'v = segment(A, C)',
-                      'segment(B, C)']),
+                      'segment(B, C)'], nommer='P, R'),
               variables(g='0..1', h='0..2', j='0..2'), bissectrice_steps('A', 'B', 'C'),
               'Commence par un cercle de centre $A$ : il donne deux points à égale distance de $A$, '
               'un sur chaque côté.'))
@@ -347,7 +350,8 @@ modele('04-epure-bissectrice.json', 'Bissectrice au compas, avec le moins de tra
 # ---------------------------------------------------------------------------------------------
 
 DEUX_PAR_A = ['c1 = cercle(B, passant=A)', 'c2 = cercle(C, passant=A)',
-              'P = intersection(c1, c2, 1)', 'Q = intersection(c1, c2, 2)']
+              # L'autre croisement est A lui-même
+              'P = intersection(c1, c2, 2)', 'Q = intersection(c1, c2, 1)']
 
 
 def par_a(a, b, c):
@@ -363,7 +367,7 @@ variations = [
     variation(DEBUT + 'construis la perpendiculaire à la droite $(BC)$ qui passe par $A$' + FIN,
               figure('droite p = perpendiculaire(A, BC)', 3, DEUX_PAR_A + ['p = droite(P, Q)'],
                      ['B = point({{b}}, 4, etiquette="bas")', 'C = point({{c}}, ' + ev('3+h/2') + ', etiquette="bas")',
-                      'A = point({{a}}, 6.5)', 'BC = droite(B, C)']),
+                      'A = point({{a}}, 6.5)', 'BC = droite(B, C)'], nommer='P'),
               variables(b='1..2', c='8..9', h='0..4', a='3..6'),
               ['**Deux cercles qui passent par $A$.** On trace le cercle de centre $B$ et le cercle '
                'de centre $C$ qui passent par $A$ : ils se recoupent en un point $P$.',
@@ -378,7 +382,7 @@ variations = [
                       'P = intersection(c1, c2, 1)', 'Q = intersection(c1, c2, 2)',
                       'p = droite(P, Q)'],
                      ['B = point(' + ev('p-2') + ', ' + ev('4-h/2') + ', etiquette="bas")', 'A = point({{p}}, 4, etiquette="bas")',
-                      'C = point(' + ev('p+3') + ', ' + ev('4+3*h/4') + ', etiquette="bas")', 'BC = droite(B, C)']),
+                      'C = point(' + ev('p+3') + ', ' + ev('4+3*h/4') + ', etiquette="bas")', 'BC = droite(B, C)'], nommer='M'),
               variables(p='4..6', h='0..1'),
               ['**$A$ devient un milieu.** Le cercle de centre $A$ qui passe par $B$ recoupe $(BC)$ '
                'en un point $M$ : $A$ est le milieu de $[BM]$.',
@@ -435,7 +439,7 @@ for i, (nom, tirages, corps, val, pts) in enumerate(HAUTEURS):
         debut + DEBUT + 'construis la hauteur issue de $A$'
         + ('' if i == 2 else ' du triangle $ABC$') + FIN,
         figure('droite h = perpendiculaire(A, BC)', 3, DEUX_PAR_A + ['h = droite(P, Q)'],
-               corps + ['segment(A, B)', 'BC = segment(B, C)', 'segment(C, A)']),
+               corps + ['segment(A, B)', 'BC = segment(B, C)', 'segment(C, A)'], nommer='P'),
         variables(**tirages),
         ['**Deux cercles qui passent par $A$.** On trace le cercle de centre $B$ et le cercle de '
          'centre $C$ qui passent par $A$ : ils se recoupent en un point $P$.',
@@ -490,7 +494,7 @@ for i, (nom, tirages, corps, val, pts) in enumerate(PARALLELES):
         figure('droite q = parallele(A, BC)', 3,
                ['c1 = cercle(A, rayon=distance(B, C))', 'c2 = cercle(C, rayon=distance(B, A))',
                 'P = intersection(c1, c2, {})'.format(2 if i == 1 else 1), 'q = droite(A, P)'],
-               corps + traces, outils='droite, compas, report'),
+               corps + traces, outils='droite, compas, report', nommer='P'),
         variables(**tirages),
         ['**Le quatrième sommet d’un parallélogramme.** On reporte la longueur $BC$ à partir de $A$, '
          'et la longueur $BA$ à partir de $C$ : les deux cercles se coupent en un point $P$ tel que '

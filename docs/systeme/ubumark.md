@@ -1466,7 +1466,10 @@ par le générateur de questions ; deux clés posées par une série d'automatis
 figure de travail, `ConstructionSpec.solution`) et `vraie-grandeur: oui` (`realSize`). Deux clés font une **épure** (chantier `epures-achras`) : `gestes: 3`
 (le budget, 1 à 20) et la solution de l'auteur, une ligne `tracer:` par trait (`c = cercle(A, passant=B)`,
 `c = cercle(O, rayon=distance(A, B))` pour un report, `d = droite(P, Q)`, `s = segment(P, Q)`), plus une par
-croisement nommé (`P = intersection(c, d, 1)`, qui ne compte pas) : `ConstructionSpec.epure`, `epureTraceOf`.
+croisement nommé (`P = intersection(c, d, 1)`, qui ne compte pas) : `ConstructionSpec.epure`, `epureTraceOf`. Une ligne
+`nommer: P, R` (facultative) donne les points que le texte de la correction cite : croisement ou point caché,
+marqué et nommé au corrigé seulement (écran et PDF, `correctionPoints`) ; refusé s'il est déjà visible, s'il est
+la réponse ou s'il tombe sur un point visible (`assertNamedPoints`).
 Refusées (`epureErrors`) : solution absente ou d'un autre nombre de traits que `gestes:`, outil hors de
 `EPURE_TOOLS` (règle, segment, compas, report, point), quadrillage, plus d'une vérification ou une autre que
 `droite`, `point`, `cercle`, `triangle`, figure de travail. Dans une épure, `droite` et `point` admettent toute

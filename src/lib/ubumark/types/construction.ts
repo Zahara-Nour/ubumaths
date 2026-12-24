@@ -1075,6 +1075,8 @@ export interface EpureStep {
 export interface EpureSpec {
 	budget: number;
 	steps: EpureStep[];
+	/** `nommer: P, R` : les points que le texte de la correction cite, nommés au corrigé (V366) */
+	named: string[];
 }
 
 /** Budget d'une épure : au plus la place d'une réponse (`CONSTRUCTION_ANSWER_LIMITS.objects`) */

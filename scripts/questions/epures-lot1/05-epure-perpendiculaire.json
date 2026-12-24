@@ -8,7 +8,7 @@
 	"status": "draft",
 	"variations": [
 		{
-			"statement": "À la règle et au compas, construis la perpendiculaire à la droite $(BC)$ qui passe par $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite p = perpendiculaire(A, BC)\ngestes: 3\ntracer: c1 = cercle(B, passant=A)\ntracer: c2 = cercle(C, passant=A)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: p = droite(P, Q)\n---\nB = point({{b}}, 4, etiquette=\"bas\")\nC = point({{c}}, {{eval:3+h/2;d}}, etiquette=\"bas\")\nA = point({{a}}, 6.5)\nBC = droite(B, C)\n```",
+			"statement": "À la règle et au compas, construis la perpendiculaire à la droite $(BC)$ qui passe par $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite p = perpendiculaire(A, BC)\ngestes: 3\nnommer: P\ntracer: c1 = cercle(B, passant=A)\ntracer: c2 = cercle(C, passant=A)\ntracer: P = intersection(c1, c2, 2)\ntracer: Q = intersection(c1, c2, 1)\ntracer: p = droite(P, Q)\n---\nB = point({{b}}, 4, etiquette=\"bas\")\nC = point({{c}}, {{eval:3+h/2;d}}, etiquette=\"bas\")\nA = point({{a}}, 6.5)\nBC = droite(B, C)\n```",
 			"variables": [
 				{
 					"name": "b",
@@ -37,7 +37,7 @@
 			"hint": "Cherche un point $P$ pour que $(BC)$ soit la médiatrice de $[AP]$."
 		},
 		{
-			"statement": "Le point $A$ est sur la droite $(BC)$. À la règle et au compas, construis la perpendiculaire à $(BC)$ qui passe par $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite p = perpendiculaire(A, BC)\ngestes: 4\ntracer: c = cercle(A, passant=B)\ntracer: M = intersection(c, BC, 2)\ntracer: c1 = cercle(B, passant=M)\ntracer: c2 = cercle(M, passant=B)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: p = droite(P, Q)\n---\nB = point({{eval:p-2;d}}, {{eval:4-h/2;d}}, etiquette=\"bas\")\nA = point({{p}}, 4, etiquette=\"bas\")\nC = point({{eval:p+3;d}}, {{eval:4+3*h/4;d}}, etiquette=\"bas\")\nBC = droite(B, C)\n```",
+			"statement": "Le point $A$ est sur la droite $(BC)$. À la règle et au compas, construis la perpendiculaire à $(BC)$ qui passe par $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite p = perpendiculaire(A, BC)\ngestes: 4\nnommer: M\ntracer: c = cercle(A, passant=B)\ntracer: M = intersection(c, BC, 2)\ntracer: c1 = cercle(B, passant=M)\ntracer: c2 = cercle(M, passant=B)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: p = droite(P, Q)\n---\nB = point({{eval:p-2;d}}, {{eval:4-h/2;d}}, etiquette=\"bas\")\nA = point({{p}}, 4, etiquette=\"bas\")\nC = point({{eval:p+3;d}}, {{eval:4+3*h/4;d}}, etiquette=\"bas\")\nBC = droite(B, C)\n```",
 			"variables": [
 				{
 					"name": "p",

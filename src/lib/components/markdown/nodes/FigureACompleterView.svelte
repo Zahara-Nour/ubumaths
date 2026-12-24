@@ -454,7 +454,9 @@
 	);
 	/** Points à placer, montrés à la correction (calculés à part : jamais aimantés) */
 	let pointSolutions = $derived(
-		corrected && correctionFigure ? correctionPoints(correctionFigure, compositeCorrection) : []
+		corrected && correctionFigure
+			? correctionPoints(correctionFigure, compositeCorrection, lines)
+			: []
 	);
 	/** Curseur clavier sur le quadrillage (nœud), affiché quand la zone a le focus */
 	let cursor = $state.raw<Position | null>(null);
@@ -1933,7 +1935,8 @@
 					{#if c.corner}<path class="bon-point-codage" d={c.corner} />{/if}
 					{#each c.ticks as t, i (i)}<line class="bon-point-codage" {...t} />{/each}
 				{/if}
-				<circle cx={p.x} cy={p.y} r="6" />
+				<!-- Point d'une étape (`nommer:` d'une épure) : plein, la réponse reste cerclée -->
+				<circle class:etape={solution.step} cx={p.x} cy={p.y} r={solution.step ? 3.5 : 6} />
 				<text x={p.x + 9} y={p.y - 9}>{solution.name.replaceAll("'", '’')}</text>
 			</g>
 		{/each}
@@ -2379,6 +2382,18 @@
 		stroke: var(--color-success);
 		stroke-width: 2.5;
 		stroke-dasharray: 4 3;
+	}
+
+	.bon-point circle.etape {
+		fill: var(--color-success);
+		stroke: none;
+	}
+
+	/* Nom d'un point d'étape : des traits passent souvent dessous, un liseré du fond le détache */
+	.bon-point circle.etape + text {
+		stroke: var(--color-background);
+		stroke-width: calc(3px * var(--figure-zoom, 1));
+		paint-order: stroke;
 	}
 
 	.bon-point text {
