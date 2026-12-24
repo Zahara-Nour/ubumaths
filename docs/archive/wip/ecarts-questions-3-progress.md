@@ -1,18 +1,18 @@
 ---
 title: Écarts, lot questions-3 — journal
 date: 2026-12-24
-status: en cours
+status: clos (#4556)
 ---
 
 ## Reprendre ici
 
 _Mis à jour le 2026-12-24._
 
-- **État** : lot d'un seul écart, L211, corrigé et relu ; PR ouverte.
-- **Prochaine action** : merger la PR, puis clore le lot (registre, `ecarts-lots.md`, archive).
+- **État** : lot clos, L211 corrigé (#4556 mergée). Restes inscrits au registre : L253, L254.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien (lot sans décision).
 - **Pièges** : aucun.
-- **Worktree** : `../ubumaths-wt-ecarts-questions-3`, branche `fix/ecarts-questions-3`.
+- **Worktree** : retiré.
 
 ---
 
