@@ -4,7 +4,7 @@
 > (`pnpm db:types` régénère les deux, depuis les **migrations du dépôt**). Ne pas éditer à la main :
 > le texte explicatif vit dans [base-de-donnees.md](base-de-donnees.md).
 
-266 tables · 25 vues · 420 fonctions. Colonne suivie de `?` : peut être nulle.
+267 tables · 25 vues · 420 fonctions. Colonne suivie de `?` : peut être nulle.
 
 ## Établissement et personnes (29)
 
@@ -258,7 +258,7 @@ Liens : `point_id` → `curriculum_points` · `student_id` → `profiles`
 
 `created_at` · `created_by?` · `id` · `name` · `slug?`
 
-## Questions et exercices (19)
+## Questions et exercices (20)
 
 ### `exercise_assignments`
 
@@ -289,6 +289,12 @@ Liens : `exercise_id` → `exercises` · `point_id` → `curriculum_points`
 `created_at` · `exercise_id` · `user_id`
 
 Liens : `exercise_id` → `exercises` · `user_id` → `profiles`
+
+### `exercise_off_programme_notes`
+
+`exercise_id` · `note` · `updated_at`
+
+Liens : `exercise_id` → `exercises`
 
 ### `exercise_share_tokens`
 
@@ -332,7 +338,7 @@ Liens : `created_by` → `profiles` · `exercise_id` → `exercises`
 
 ### `exercises`
 
-`category` · `created_at` · `created_by` · `distribution_mode` · `exam_exercise_number?` · `exam_paper_id?` · `extra_grades` · `format` · `grades?` · `id` · `is_public` · `resources?` · `search_indexed` · `search_text?` · `slug?` · `source?` · `source_type_id?` · `title?` · `topic?` · `translations?` · `updated_at` · `variables`
+`category` · `created_at` · `created_by` · `distribution_mode` · `exam_exercise_number?` · `exam_paper_id?` · `extra_grades` · `format` · `grades?` · `id` · `is_public` · `off_programme` · `resources?` · `search_indexed` · `search_text?` · `slug?` · `source?` · `source_type_id?` · `title?` · `topic?` · `translations?` · `updated_at` · `variables`
 
 Liens : `created_by` → `profiles` · `exam_paper_id` → `exam_papers` · `source_type_id` → `source_types`
 
