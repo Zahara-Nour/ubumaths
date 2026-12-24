@@ -1,0 +1,16 @@
+{
+	"title": "Un plan (IJK) normal à la diagonale [AG] d'un cube",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees"],
+	"points": ["TSPE-563", "TSPE-352", "TSPE-367", "TSPE-365", "TSPE-567"],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : comparé à la version typ et à l'image.",
+		"Exercice A du sujet, au choix du candidat.",
+		"« donné en annexe » écrit « donné ci-dessous », « figure donnée en annexe, à compléter et à rendre avec la copie » écrit « figure ci-dessous, à compléter » et « sur la figure en annexe » écrit « sur la figure » : la figure de l'annexe est placée dans l'énoncé.",
+		"Question 6 : « la face (BCGF) », avec des parenthèses, est gardé tel quel.",
+		"La figure complétée de la correction (question 6) est la nôtre."
+	]
+}

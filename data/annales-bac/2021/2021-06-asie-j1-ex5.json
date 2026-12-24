@@ -1,0 +1,35 @@
+{
+	"title": "L'accès des écoles à internet : un modèle logistique",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"equations-differentielles",
+		"exponentielle",
+		"derivation",
+		"limites-fonctions",
+		"continuite-tvi"
+	],
+	"points": [
+		"TSPE-469",
+		"TSPE-607",
+		"TSPE-473",
+		"TSPE-581",
+		"TSPE-413",
+		"TSPE-430",
+		"TSPE-431",
+		"TCOMP-254",
+		"TCOMP-255",
+		"TCOMP-250",
+		"TCOMP-230",
+		"TCOMP-229",
+		"TCOMP-233",
+		"TCOMP-235"
+	],
+	"tags": [],
+	"official": "21-MATJ1JA1",
+	"notes": [
+		"Exercice B du sujet, au choix du candidat.",
+		"Partie III, question 2 : « question II 3(b) » écrit « question II 3. b) », comme l'affichage des sous-questions.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}

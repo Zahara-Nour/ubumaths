@@ -1,0 +1,15 @@
+{
+	"title": "Cinq questions : adresses illisibles et tirage sans remise",
+	"category": "application",
+	"format": "mcq",
+	"themes": ["loi-binomiale", "probabilites-conditionnelles"],
+	"points": ["TSPE-510", "TSPE-614", "TSPE-616", "TSPE-617", "TCOMP-297", "TCOMP-290", "TCOMP-302"],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : texte recoupé entre les trois versions de la source (tex, typ, image).",
+		"Question 3 : la dernière réponse porte deux fois la lettre b dans une des versions, corrigé en d.",
+		"Barème de la consigne retiré (« Une réponse exacte rapporte un point »).",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires couvre tout l'exercice."
+	]
+}

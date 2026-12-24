@@ -1,0 +1,15 @@
+{
+	"title": "Cinq questions sur trois points et une droite de l'espace",
+	"category": "application",
+	"format": "mcq",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees"],
+	"points": ["TSPE-366", "TSPE-365", "TSPE-367", "TSPE-567"],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : comparé à la version typ et à l'image.",
+		"Réponses A à D présentées en liste a) à d).",
+		"« Une réponse exacte rapporte un point » (barème) retiré de la consigne.",
+		"Question 5 : le sujet ne pose pas de question après la définition du point D ; gardé tel quel."
+	]
+}

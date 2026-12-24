@@ -1,0 +1,13 @@
+{
+	"title": "Quatre questions sur la fonction exp(2x)/x",
+	"category": "application",
+	"format": "mcq",
+	"themes": ["derivation", "limites-fonctions", "convexite", "exponentielle"],
+	"points": ["TSPE-413", "TSPE-416", "TSPE-580", "TSPE-420", "1SPE-249"],
+	"tags": [],
+	"official": "21-MATJ1ME2",
+	"notes": [
+		"Consigne : la phrase « Une réponse exacte rapporte un point » (barème) est retirée.",
+		"Pas de points TCOMP : la question 3 demande une croissance comparée."
+	]
+}

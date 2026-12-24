@@ -1,0 +1,32 @@
+{
+	"title": "Mélanger les prélèvements pour dépister moins cher",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"variables-aleatoires",
+		"logarithme",
+		"derivation",
+		"limites-fonctions",
+		"continuite-tvi"
+	],
+	"points": [
+		"TSPE-507",
+		"1SPE-355",
+		"TSPE-526",
+		"1SPE-358",
+		"TSPE-416",
+		"TSPE-581",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-596"
+	],
+	"tags": [],
+	"official": "21-MATJ2G11",
+	"notes": [
+		"Exercice A (au choix du candidat).",
+		"A.1 : « Montrer Xn prend » corrigé en « Montrer que Xn prend ». B.2 : « On rappelle lim » complété en « On rappelle que lim ».",
+		"B.3 : solution notée alpha, comme dans le PDF officiel (« a » dans la source de travail).",
+		"Le sujet suppose sans le dire que le test ne se trompe jamais (positif dès qu'une personne du mélange est malade) ; la correction l'utilise.",
+		"Points TCOMP non ajoutés : hésitation, l'espérance d'une variable quelconque et la limite de f sont à la marge du programme."
+	]
+}

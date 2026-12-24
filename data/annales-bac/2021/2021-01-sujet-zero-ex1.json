@@ -1,0 +1,15 @@
+{
+	"title": "Cinq questions : gendarmes, dérivée, limite et lecture de g′",
+	"category": "synthese",
+	"format": "mcq",
+	"themes": ["limites-suites", "derivation", "limites-fonctions", "continuite-tvi", "convexite"],
+	"points": ["TSPE-578", "1SPE-216", "TSPE-413", "TSPE-583", "TSPE-430", "TSPE-588", "1SPE-283"],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé entre la source tex, la version Typst et l'image.",
+		"Consigne : « Une réponse exacte rapporte un point. » retirée (barème).",
+		"Question 5 : le graphique, à droite des réponses dans le sujet, est placé au-dessus d'elles (« ci-contre » devient « ci-dessous »).",
+		"Question 5 : aucune formule de g′ n'est donnée ; courbe refaite par morceaux, qui passe par les six points marqués du sujet (−4 ; 0), (−2 ; 3), (0 ; 0), (1 ; −1), (2 ; 0), (4 ; 2), avec le même maximum d'environ 2,25 en 3,5."
+	]
+}

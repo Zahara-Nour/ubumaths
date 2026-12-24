@@ -1,0 +1,10 @@
+{
+	"title": "Pavé droit : l'aire d'un triangle par deux volumes égaux",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": ["TSPE-352", "TSPE-367", "TSPE-365", "TSPE-369", "TSPE-562", "TSPE-625"],
+	"tags": [],
+	"official": "21-MATJ2JA1",
+	"notes": ["Volume noté V (cursive dans le sujet)."]
+}

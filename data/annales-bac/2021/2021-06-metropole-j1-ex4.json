@@ -1,0 +1,28 @@
+{
+	"title": "Une droite passant par O, un point proche et une pyramide",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-avec-coordonnees",
+		"geometrie-mesures",
+		"optimisation"
+	],
+	"points": [
+		"TSPE-365",
+		"TSPE-346",
+		"1SPE-402",
+		"TSPE-357",
+		"TSPE-563",
+		"TSPE-359",
+		"TSPE-561",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": "21-MATJ1ME2",
+	"notes": [
+		"Exercice A, au choix du candidat.",
+		"« figure ci-contre » écrit « figure ci-dessous » : la figure suit le texte.",
+		"Coordonnées du vecteur u écrites en ligne (en colonne dans l'officiel) ; la droite d et le vecteur u sont en bleu sur la figure (tout est noir dans l'officiel)."
+	]
+}

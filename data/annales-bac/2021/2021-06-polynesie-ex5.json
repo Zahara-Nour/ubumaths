@@ -1,0 +1,25 @@
+{
+	"title": "Vendre du jus de fruits au meilleur bénéfice",
+	"category": "application",
+	"format": "classic",
+	"themes": ["logarithme", "derivation", "optimisation", "continuite-tvi"],
+	"points": [
+		"TSPE-414",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-447",
+		"1SPE-284",
+		"TCOMP-229",
+		"TCOMP-231",
+		"TCOMP-233",
+		"TCOMP-235"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Exercice B du sujet, au choix du candidat.",
+		"Aucun PDF officiel trouvé : comparé à la version typ et à l'image.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}

@@ -1,0 +1,15 @@
+{
+	"title": "Quatre questions : tangente, inflexion et suite majorée",
+	"category": "application",
+	"format": "mcq",
+	"themes": ["derivation", "exponentielle", "convexite", "limites-suites"],
+	"points": ["1SPE-270", "TSPE-420", "TSPE-381"],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : comparé à la version typ et à l'image.",
+		"Consigne : la phrase « Une réponse exacte rapporte un point » (barème) est retirée.",
+		"Graphique « ci-contre » devenu « ci-dessous ». La tangente en C, tracée dans la source sans être annoncée dans le texte, est gardée.",
+		"Question 4 : les deux hypothèses, en liste à puces dans la source, sont précédées d'un tiret."
+	]
+}

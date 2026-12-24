@@ -1,0 +1,24 @@
+{
+	"title": "Usagers réguliers des transports en commun, jeunes ou non",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-619",
+		"TCOMP-302",
+		"TCOMP-367",
+		"TCOMP-297",
+		"TCOMP-300"
+	],
+	"tags": [],
+	"official": "21-MATJ1G11",
+	"notes": [
+		"Partie A, question 4 : 0,067 avec la valeur exacte 0,0556 comme avec la valeur arrondie 0,056.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}
