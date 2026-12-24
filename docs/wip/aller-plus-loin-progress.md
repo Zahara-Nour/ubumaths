@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, liste de Terminale spé validée, ses 14 lots ouverts._
+_Mis à jour le 2026-12-24, listes de Terminale spé et de 2de validées, leurs lots ouverts._
 
-- **État** : outillage (#4561) et règle de niveau (#4564) sur `main`. Listes de [1re spé](classiques-liste-1spe.md) et de
-  [Terminale spé](classiques-liste-tspe.md) validées, leurs lots ouverts dans [classiques-lots.md](classiques-lots.md).
-- **Prochaine action** : la liste de 2de, `classiques-liste-2de.md` et sa page à cocher, comme pour la Terminale spé ;
-  `pnpm classiques lancer` quand une place se libère (trois sessions à la fois, 1re spé d'abord).
+- **État** : outillage (#4561) et règle de niveau (#4564) sur `main`. Listes de [1re spé](classiques-liste-1spe.md),
+  [Terminale spé](classiques-liste-tspe.md) et [2de](classiques-liste-2de.md) validées, leurs lots ouverts dans
+  [classiques-lots.md](classiques-lots.md).
+- **Prochaine action** : les listes de Terminale comp. (`classiques-liste-tcomp.md`) puis de 1re générale, avec leur page à
+  cocher ; `pnpm classiques lancer` quand une place se libère (trois sessions à la fois, 1re spé d'abord).
 - **En attente de David** : rien ici ; chaque lot lui donnera sa commande `--publier`.
 - **Chercher un doublon** : dans `exercise_versions.variations` ; `exercises.search_text` ne contient que le titre et la source.
 - **Pièges** : la base refuse la case « Hors programme » et un point du programme ensemble : retirer les points d'abord.
