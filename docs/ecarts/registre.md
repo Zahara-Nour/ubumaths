@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V371 · L249 · M81 · C71 · D62 · T60 · E124
+Derniers numéros : V374 · L249 · M81 · C71 · D62 · T60 · E124
 
 ## Écarts
 
@@ -825,3 +825,6 @@ Derniers numéros : V371 · L249 · M81 · C71 · D62 · T60 · E124
 - ~~L249 · bug latent · outillage · pnpm ecarts rejouer joue toutes les preuves dans un seul vitest : un test qui boucle, même celui d'un écart clos, fait perdre le compte rendu de toutes les autres (dix preuves dites cassées la nuit du 2026-12-24), et au délai de 10 min le processus de test survit, orphelin, et garde un cœur occupé · preuve : à la main · à faire~~ · clos le 2026-12-24 (#4533 : une preuve par vitest, tuée au délai avec sa descendance)
 - V370 · bug visible · typst · Fiches PDF : l'apostrophe d'un vecteur, écrite \vec{u}\,' (forme conseillée par data/annales-bac/README.md), s'imprime en gras sur la ligne au lieu d'être en exposant. Vu sur le corrigé de l'annale 2022-09-metropole-j2-ex4 ; même écriture dans quatre annales déjà en prod (2023-09-metropole-j2-ex4, 2024-05-amerique-du-nord-j1-ex2, 2025-06-centres-etrangers-j1-ex2, 2025-11-amerique-du-sud-j2-ex2), pas regardées. · preuve : à la main · à faire
 - V371 · bug visible · typst · Fiches PDF : une factorielle suivie d'un égal (`4!=24`, écrit sans espace en LaTeX) s'imprime « 4 ≠ 24 », car Typst lit `!=` comme « différent de » ; à l'écran la formule est juste, et rien n'alerte. Vu sur le corrigé de 2026-11-caledonie-j2-ex3 (contourné par `4!\;=`) ; même écriture dans deux corrections déjà en prod, pas regardées en PDF : 2025-09-polynesie-j1-ex4 (`n\times(n-1)!=n!`, `k!=k\times(k-1)!`) et 2025-11-caledonie-j1-ex4 (`5!=120`, `3!=6`). · preuve : à la main · à faire
+- V372 · bug visible · typst · Fiches PDF : v_nu_n écrit sans espace en LaTeX (produit de v_n par u_n) sort tel quel dans Typst, qui lit nu comme la lettre grecque ; à l'écran la formule est juste. Contourné par v_n\times u_n. · preuve : à la main · à faire
+- V373 · bug visible · typst · Fiches PDF : \phantom{=} s'imprime « phantom = » au lieu de laisser un blanc (commande inconnue recopiée en texte). · preuve : à la main · à faire
+- V374 · bug visible · typst · Fiches PDF : une seule formule avec \varphi fait échouer le PDF entier (« unknown variable: varphi ») : le générateur recopie le mot tel quel, alors que Typst dit phi pour φ (et phi.alt pour ϕ) ; à l'écran la formule est juste et pnpm check:ubumark n'alerte pas ; le test typst-authoring-defects.test.ts ligne 92 attend la sortie fautive. Contourné par \phi dans la fiche « Pour aller plus loin » des suites. · preuve : à la main · à faire
