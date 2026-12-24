@@ -29,7 +29,8 @@
       "en_title": "Calculating without a calculator",
       "category": "application",
       "noeuds": [
-        "approx"
+        "approx",
+        "derivees"
       ],
       "themes": [
         "Dérivation",
@@ -49,7 +50,8 @@
       "category": "application",
       "noeuds": [
         "tangente",
-        "position"
+        "position",
+        "derivees"
       ],
       "themes": [
         "Dérivation",
@@ -70,7 +72,8 @@
       "en_title": "The parabolic mirror",
       "category": "application",
       "noeuds": [
-        "tangente"
+        "tangente",
+        "derivees"
       ],
       "themes": [
         "Dérivation",
@@ -90,7 +93,8 @@
       "category": "application",
       "noeuds": [
         "tangente",
-        "position"
+        "position",
+        "derivees"
       ],
       "themes": [
         "Dérivation",
@@ -122,7 +126,6 @@
       "points": [
         "1SPE-283",
         "1SPE-401",
-        "1SPE-402",
         "1SPE-399",
         "1SPE-272",
         "1SPE-286"
