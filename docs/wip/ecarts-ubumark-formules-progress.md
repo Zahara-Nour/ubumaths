@@ -8,10 +8,10 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, avant toute PR._
+_Mis à jour le 2026-12-24, PR ouverte._
 
-- **État** : L248, V363 et V362 codés, testés et poussés, sans PR. `security-auditor` (2026-12-24) : rien de bloquant, `db:migrate` permis. `code-reviewer` : rien de bloquant, suites à donner ci-dessous.
-- **Prochaine action** : (1) rollback de la migration `20261224003924` : ajouter `and v.variations #>> r.champ::text[] is not null`, rejouer son test ; (2) suites de la revue de code (section du même nom) ; (3) `check:incremental` et `pnpm voir /dev/cadres --compte admin` si pas encore vus verts ; (4) PR unique, merge, `db:migrate`, clore le lot.
+- **État** : L248, V363 et V362 codés, revus, suites de revue faites, vérifiés à l'écran ; PR unique ouverte.
+- **Prochaine action** : merger la PR (CI verte), `db:migrate` de `20261224003924` (lister avant les migrations en attente), puis clore V362, V363, L248 et le lot dans le registre, archiver ce journal.
 - **En attente de David** : rien.
 - **Pièges** : le chapeau est faux dans tous les navigateurs, pas seulement WebKit.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-ubumark-formules`, `fix/ecarts-ubumark-formules`.
@@ -51,12 +51,15 @@ inchangés. Fichiers à patcher : `mathlive.mjs`, `mathlive.min.mjs`, `mathlive-
   32 px : `\widehat{ABC}` sous Chromium 158, 39,8 px sur 75,6 avant, 75,6 après ; sous WebKit 27.2,
   34,6 sur 69,8 avant, 69,8 après. `\hat` et `\vec` inchangés.
 
-## Suites de la revue de code
+## Suites de la revue de code (faites le 2026-12-24)
 
-- **Dependabot** : une montée de `mathlive` dans le groupe `appli-minor-and-patch` ferait échouer l'installation (patch d'une version exacte) et bloquerait tout le groupe → ignorer `mathlive` dans `.github/dependabot.yml`, avec un commentaire, et le dire dans la doc.
-- **Contrôle des blocs** : vérifier si un bloc refusé peut être dans une citation ou un tableau (`problemesDeBlocs` ne descend que dans `children`, `items`, `choices`).
-- **Listes `SPECIALS` / `SPECIAL_BLOCK_LANGUAGES`** : complètes aujourd'hui ; un test qui les compare éviterait un oubli.
+- **Dependabot** ignore `mathlive` (`.github/dependabot.yml`), dit dans `environnement-de-dev.md`.
+- **Contrôle des blocs** : citations et encadrés sont vus (`children`), figé par un test ; une cellule de
+  tableau ne porte que du texte.
+- **`SPECIALS`** : typé par `SpecialBlockLanguage`, un langage absent de la liste ne compile pas.
+- **Rollback** de la migration : ignore un texte absent.
 - Laissés : faux positif rare de la virgule (`Pile: 2,5 €`), chemin relatif du test.
+- Écran : `/dev/cadres`, Safari et Chrome, le chapeau couvre « ABC ».
 
 ## Commentaire amont
 
