@@ -162,8 +162,6 @@ n'y entre pas, même si le site le laisserait supprimer n'importe quel message d
 - **Trois pages sans lien** : « Mes notifications » du prof, celle de l'admin, et la page des
   amitiés ne s'ouvrent qu'en tapant leur adresse.
 - **L'admin n'a aucune page de modération** : il ne voit ni les signalements ni les restrictions.
-- **Le bouton « Supprimer » du chat** s'affiche pour le prof sur tous les messages, même ceux de
-  l'admin, que le site refuse ensuite de supprimer (V283).
 - **Une question à trancher** : un message marqué automatiquement dans une conversation à deux
   entre élèves vaut-il un signalement ? Aujourd'hui le prof en lit le texte et le nom de l'auteur
   sans qu'aucun élève ne se soit plaint (T43).
@@ -352,7 +350,9 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   décision de David du 2026-12-05). La liste (`MessageReportsTable`) en
   garde un aperçu de 60 caractères ; `ActiveRestrictionsTable`, `ModerationLogsTable` ;
   `DeleteMessageDialog` et `RestrictedUserBanner` servent dans le chat (`ChatMessageList`,
-  `ChatWindow`).
+  `ChatWindow`). « Supprimer » n'y est proposé que là où la route l'accepte : à l'admin partout, au
+  prof sur ses messages et ceux d'un élève (`canDeleteMessage`, d'après `chatStore.staffIds` ;
+  personnel inconnu : sur les siens seulement).
 - API : `src/routes/api/moderation/` —
   - `reports/[id]/` (PUT) → RPC `review_report` (statut `reviewed` / `dismissed` / `actioned`,
     option de suppression du message : le prof ne supprime qu'un message d'élève, l'admin tout ;

@@ -13,6 +13,8 @@
 	Props:
 		- messages: Message[]
 		- currentUserId: string
+		- currentUserRole: 'student' | 'teacher' | 'admin'
+		- staffIds: identifiants du personnel, null si inconnus
 		- hasMore: boolean
 		- isLoading: boolean
 		- onLoadMore: () => void
@@ -42,7 +44,8 @@
 	interface Props {
 		messages: Message[];
 		currentUserId: string;
-		currentUserRole?: string;
+		currentUserRole?: 'student' | 'teacher' | 'admin';
+		staffIds?: ReadonlySet<string> | null;
 		hasMore?: boolean;
 		isLoading?: boolean;
 		onLoadMore?: () => void;
@@ -55,6 +58,7 @@
 		messages,
 		currentUserId,
 		currentUserRole = 'student',
+		staffIds = null,
 		hasMore = false,
 		isLoading = false,
 		onLoadMore,
@@ -165,10 +169,17 @@
 	}
 
 	/**
-	 * Check if user can delete this message (teacher/admin only)
+	 * « Supprimer » suit la règle de `DELETE /api/moderation/messages/[id]`, qui fait
+	 * foi : l'admin supprime tout ; le prof, ses messages et ceux d'un élève, jamais
+	 * ceux du personnel ni un message sans auteur (V283). Personnel inconnu : le prof
+	 * ne l'a que sur les siens, plutôt que de promettre un geste refusé.
 	 */
 	function canDeleteMessage(message: Message): boolean {
-		return (currentUserRole === 'teacher' || currentUserRole === 'admin') && !message.deleted_at;
+		if (message.deleted_at) return false;
+		if (currentUserRole === 'admin') return true;
+		if (currentUserRole !== 'teacher') return false;
+		if (isOwnMessage(message)) return true;
+		return !!message.sender_id && staffIds !== null && !staffIds.has(message.sender_id);
 	}
 
 	/**
