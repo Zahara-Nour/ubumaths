@@ -1,11 +1,15 @@
 /**
- * La virgule décimale tapée dans la carte d'une fonction (ou d'une suite).
+ * La virgule décimale tapée dans une carte, quel que soit son type (V360).
  *
  * Signalé par David le 2026-11-29 : `h(x) = 1,4` passe dans la console, `3,5`
  * tapé dans la carte était refusé (« « 3,5 » n'est pas une expression
  * valide »). Le champ de la carte rend une virgule NUE (`3,5`), que la lecture
  * LaTeX prend pour un séparateur ; la console lit son champ en texte, où une
  * virgule entre deux chiffres est décimale (`max(1,2)` y est refusé : « ; »).
+ *
+ * V360 (2026-12-24) : la correction n'avait couvert que les fonctions et les
+ * suites ; `a = 0,5+1` et `y = 0,5x+1` restaient refusés. Un type de carte
+ * ajouté doit entrer dans `CARDS`.
  */
 
 import { describe, it, expect, vi } from 'vitest';
@@ -14,6 +18,7 @@ import { userEvent } from 'vitest/browser';
 import type { MathfieldElement } from 'mathlive';
 import WithAtelier from './harness/WithAtelier.svelte';
 import { Atelier } from '#lib/atelier/atelier.svelte.ts';
+import type { ObjectKind } from '#lib/atelier/types.ts';
 import { intervalLabelOf } from '#lib/atelier/interval.ts';
 import { cardOf } from './harness/function-card';
 import { onDesktopScreen } from './harness/desktop-screen';
@@ -25,12 +30,22 @@ onDesktopScreen();
 // Décor
 // =============================================================================
 
-async function typeInCard(kind: 'function' | 'sequence', name: string, keys: string) {
+type Kind = Exclude<ObjectKind, 'list'>;
+
+/** Chaque type de carte qui a un champ de définition (une liste a le sien, sans formule). */
+const CARDS: Record<Kind, { name: string; definition: string }> = {
+	value: { name: 'a', definition: '1' },
+	function: { name: 'g', definition: 'x' },
+	sequence: { name: 'u', definition: 'n' },
+	curve: { name: 'c', definition: 'y=x' },
+	point: { name: 'P', definition: '(1;2)' }
+};
+
+async function typeInCard(kind: Kind, keys: string) {
+	const { name, definition } = CARDS[kind];
 	const atelier = new Atelier();
-	atelier.create(
-		kind === 'function' ? { kind, name, definition: 'x' } : { kind, name, definition: 'n' },
-		'keyboard'
-	);
+	const created = atelier.create({ kind, name, definition }, 'keyboard');
+	if (!created.ok) throw new Error(created.message);
 	const { container } = await render(WithAtelier, { atelier });
 	const card = cardOf(container, name);
 	const field = card.querySelector('math-field') as MathfieldElement;
@@ -39,33 +54,81 @@ async function typeInCard(kind: 'function' | 'sequence', name: string, keys: str
 	field.executeCommand('selectAll');
 	await userEvent.keyboard(keys);
 	await userEvent.keyboard('{Enter}');
-	return { atelier, card };
+	return { atelier, card, name, before: definition };
 }
+
+/** Le refus affiché, vide s'il n'y en a pas (l'alerte d'une suite est toujours là). */
+const alertOf = (card: HTMLElement) =>
+	[...card.querySelectorAll('[role="alert"]')].map((el) => el.textContent?.trim()).join('');
 
 // =============================================================================
 // Cas normal
 // =============================================================================
 
 describe('la virgule entre deux chiffres est décimale, comme dans la console', () => {
-	it.each([
-		['3,5', '3{,}5'],
-		['2,5x', '2{,}5x']
-	])('fonction : %s', async (keys, stored) => {
-		const { atelier, card } = await typeInCard('function', 'g', keys);
-		await vi.waitFor(() => expect(atelier.get('g')?.definition).toBe(stored));
-		expect(card.querySelector('[role="alert"]')).toBeNull();
+	it.each<[Kind, string, string]>([
+		['value', '0,5+1', '0{,}5+1'],
+		['value', '2,5*10^3', '2{,}5\\cdot10^3'],
+		['value', '1,5/2', '\\frac{1{,}5}{2}'],
+		['value', '0,25/0,5', '\\frac{0{,}25}{0{,}5}'],
+		['function', '3,5', '3{,}5'],
+		['function', 'x+1,5/x', 'x+\\frac{1{,}5}{x}'],
+		['function', '2,5x', '2{,}5x'],
+		['sequence', '0,5n', '0{,}5n'],
+		['curve', 'y=0,5x+1', 'y=0{,}5x+1'],
+		['point', '(1,5;2)', '\\left(1{,}5;2\\right)']
+	])('%s : %s', async (kind, keys, stored) => {
+		const { atelier, card, name } = await typeInCard(kind, keys);
+		await vi.waitFor(() => expect(atelier.get(name)?.definition).toBe(stored));
+		expect(atelier.get(name)?.status).toBe('ok');
+		expect(alertOf(card)).toBe('');
 	});
 
 	it('condition d’une fonction : x pour x > 1,5', async () => {
-		const { atelier, card } = await typeInCard('function', 'g', 'x pour x>1,5');
+		const { atelier, card } = await typeInCard('function', 'x pour x>1,5');
 		await vi.waitFor(() => expect(intervalLabelOf(atelier.get('g')!)).toBe(']1,5 ; +∞['));
-		expect(card.querySelector('[role="alert"]')).toBeNull();
+		expect(alertOf(card)).toBe('');
+	});
+});
+
+// =============================================================================
+// Cas limites
+// =============================================================================
+
+describe('ce qui passait reste rangé pareil', () => {
+	it.each([
+		['0,5', '0,5'],
+		['2,5 m', '2{,}5\\unit{m}'],
+		['max(1;2)', '\\max\\left(1;2\\right)'],
+		['max(1,5;2)', '\\max\\left(1{,}5;2\\right)']
+	])('valeur : %s', async (keys, stored) => {
+		const { atelier, card } = await typeInCard('value', keys);
+		await vi.waitFor(() => expect(atelier.get('a')?.definition).toBe(stored));
+		expect(alertOf(card)).toBe('');
+	});
+});
+
+// =============================================================================
+// Refus
+// =============================================================================
+
+describe('une virgule qui voudrait séparer est refusée, rien n’est rangé', () => {
+	it.each<[Kind, string]>([
+		['value', 'max(1,2)'],
+		['function', 'max(1,2)'],
+		['sequence', 'max(1,2)'],
+		['curve', 'y=max(1,2)']
+	])('%s : %s demande « ; »', async (kind, keys) => {
+		const { atelier, card, name, before } = await typeInCard(kind, keys);
+		await vi.waitFor(() =>
+			expect(alertOf(card)).toBe('Sépare les valeurs avec « ; » : max(1 ; 2)')
+		);
+		expect(atelier.get(name)?.definition).toBe(before);
 	});
 
-	it('suite : u(n) = 0,5n', async () => {
-		const { atelier, card } = await typeInCard('sequence', 'u', '0,5n');
-		await vi.waitFor(() => expect(atelier.get('u')?.definition).toBe('0{,}5n'));
-		// L'alerte de la carte d'une suite est toujours là, vide sans refus
-		expect(card.querySelector('[role="alert"]')?.textContent ?? '').toBe('');
+	it('valeur : 1,2,3, redit comme tapé', async () => {
+		const { atelier, card } = await typeInCard('value', '1,2,3');
+		await vi.waitFor(() => expect(alertOf(card)).toContain('« 1,2,3 »'));
+		expect(atelier.get('a')?.definition).toBe('1');
 	});
 });

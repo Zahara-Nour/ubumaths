@@ -2431,11 +2431,14 @@ valeurs, suites et listes ont la leur depuis le lot 4a, points et courbes depuis
   l'erreur est sur le champ (`aria-invalid`, message relié par `aria-describedby`) ; **Échap**
   rétablit l'ancienne valeur (et ne ferme alors pas la console). La lettre (`f(t)`) et
   l'intervalle (`sur [0 ; 1]`) se règlent toujours dans le champ.
-- **Virgule décimale dans la carte d'une fonction ou d'une suite** : le champ rend une virgule NUE
-  (`3,5`), que la lecture LaTeX prenait pour un séparateur (« « 3,5 » n'est pas une expression
-  valide », signalé par David le 2026-11-29). `withDecimalCommas` (`mathfield.ts`) en fait `3{,}5`
-  entre deux chiffres, avant le découpage de « pour » / « sur » — la règle de la console, où
-  `max(1,2)` est refusé (« ; » sépare les valeurs).
+- **Virgule décimale dans toutes les cartes** (valeur, fonction, suite, courbe, point ; V360) : le
+  champ rend une virgule NUE (`3,5`), que la lecture LaTeX prenait pour un séparateur (« « 3,5 »
+  n'est pas une expression valide », signalé par David le 2026-11-29). `withDecimalCommas`
+  (`mathfield.ts`) en fait `3{,}5` entre deux chiffres, avant le découpage de « pour » / « sur »,
+  sans regarder le type de l'objet ; `tidyDecimalCommas` (`tidy-decimal.ts`, commun avec
+  `NaturalField`) le fait déjà pendant la frappe, sinon `1,5/2` devenait 1,(5/2). Règle de la
+  console (ADR 0046) : `max(1,2)` est refusé, « Sépare les valeurs avec « ; » : max(1 ; 2) »
+  (`commaRefusalLatex`, `decimal-comma.ts`), et rien n'est rangé.
 - **Fonction par morceaux au repos** (chantier `carte-morceaux-lignes`, phase 0 validée par David
   le 2026-11-29) : un morceau par ligne derrière l'accolade (`\begin{cases}`, « pour » devant
   chaque condition, « sinon » en dernier) — sur une ligne, `… pour x ≠ 0, 1 pour x = 0` se lisait

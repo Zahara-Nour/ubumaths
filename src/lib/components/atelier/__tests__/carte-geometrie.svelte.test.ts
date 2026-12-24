@@ -170,8 +170,8 @@ describe('la carte d’un objet de la figure', () => {
 
 		field.executeCommand('selectAll');
 		await userEvent.keyboard('(1,5;2){Enter}');
-		// Mesuré : la virgule arrive nue, `\left(1,5;2\right)`
-		await vi.waitFor(() => expect(atelier.get('A')?.definition).toBe('\\left(1,5;2\\right)'));
+		// La virgule arrive nue, elle est rangée décimale (`{,}`) comme dans toute carte (V360)
+		await vi.waitFor(() => expect(atelier.get('A')?.definition).toBe('\\left(1{,}5;2\\right)'));
 		expect(atelier.get('A')?.status).toBe('ok');
 		const s = { atelier, engine: new WebReplEngine(), seed: () => 1 };
 		const line = runInput(s, 'A');
