@@ -2,18 +2,21 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, après #4539 (PR 2 mergée, migration en prod)._
+_Mis à jour le 2026-12-24, pilote « Suites » écrit, PR 3 ouverte._
 
-- **État** : PR 1 (#4532) et PR 2 (#4539) sur `main` ; migration `20261224070502` appliquée en prod. Code pas encore déployé.
-- **Prochaine action** : pilote « Suites » en 1re spé (comportement 10), écrire **tous** les classiques listés
-  (§ Grands classiques de « Suites ») : 10 en Applications, 7 en « Pour aller plus loin ». Worktree à créer d'abord.
-- **En attente de David** : rien pour commencer. À demander à la relecture : mention « Grand classique » aussi sur
-  « Balle qui rebondit » et « Pyramide de gobelets » ? Un `pnpm deploy:prod` quand il veut.
+- **État** : PR 1 (#4532) et PR 2 (#4539) sur `main`, migration en prod, code pas encore déployé. PR 3 : les
+  17 grands classiques de « Suites » (1re spé) et `scripts/create-suites-classiques-1spe.ts`. Essai en base
+  locale et simulation sur la prod réussis, rendu vu en PDF et à largeur de téléphone. **Rien en prod.**
+- **Prochaine action** : après la publication par David, sa relecture des deux fiches (brouillons) ; puis
+  thème suivant.
+- **En attente de David** : `pnpm tsx scripts/create-suites-classiques-1spe.ts --publier`, dans le dépôt
+  principal, une fois la PR 3 mergée. À la relecture : tag « grand classique » aussi sur « Balle qui
+  rebondit » et « Pyramide de gobelets » ? Un `pnpm deploy:prod` quand il veut.
 - **Pièges** : la case « Hors programme » n'existe à l'écran en prod qu'après le déploiement.
   La base refuse la case et un point du programme ensemble : retirer les points, puis cocher.
   La note du prof reste dans sa table : la ligne `exercises` est lue par les élèves.
-  « Approfondissement » = points facultatifs du BO, « Classique » = format d'exercice.
-- **Worktree / branche** : aucun, à créer pour le pilote.
+  Défauts du PDF contournés dans les textes : V372 à V374 (`v_nu_n`, `\phantom`, `\varphi`).
+- **Worktree / branche** : `ubumaths-wt-aller-plus-loin`, `feat/aller-plus-loin-suites`.
 
 ## But
 
