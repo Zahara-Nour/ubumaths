@@ -44,8 +44,8 @@ async function createExercise(title: string, category: string): Promise<FicheExe
 	const variations = [{ label: 'guided', hints: [], statement_md: `Calculer (${word}).` }];
 	const rows = await sql<{ id: string }>(
 		withFirstVersion(
-			`insert into exercises (title, source, grades, topic, created_by, category)
-			 values ($1, $5, '{}', 'Verifs', $2, $4) returning id`,
+			`insert into exercises (title, source, created_by, category)
+			 values ($1, $5, $2, $4) returning id`,
 			{ variations: '$3::jsonb' }
 		),
 		[title, TEACHER_ID, JSON.stringify(variations), category, source]

@@ -533,8 +533,6 @@ _Vérifié le 2026-12-08._
     (`count(*) over ()`) ; bornée même par un appel direct (20 nœuds, 20 thèmes, 20 tags, 200
     caractères ; un nœud ou un thème inconnu est ignoré). Sous la RLS de l'appelant : elle ne rend rien qu'il ne lise déjà. Mesure
     locale : 4 ms sans filtre, ~50 ms avec niveau ou recherche dans l'énoncé (459 exercices).
-    L'ancienne `search_exercises(...)` (sans la classe) reste le temps que la prod l'appelle, à retirer
-    après le `deploy:prod` de la PR 6 d'`annales-bac`.
     Test : `tests/integration/exercices-filtres.test.ts`. _Vérifié le 2026-12-22._
 - `exercise_versions` (ADR 0044, `20261125163605`) : les versions successives d'un exercice
   (`number` ≥ 1, unique par exercice ; `note` facultative, 1 à 500 caractères). Elles portent le

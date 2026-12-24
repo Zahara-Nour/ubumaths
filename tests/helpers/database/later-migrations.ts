@@ -83,11 +83,18 @@ export const POINTS_1GEN_PROBABILITES_CONDITIONNELLES =
 export const FUSION_ECRITURE_SIMPLIFIEE =
 	'supabase/migrations/20261221081901_questions_5_calcul_litteral_rangement_fusion_ecriture_simplifiee.sql';
 /**
+ * Retrait de `exercises.topic`, `exercises.grades` et `exercise_classifications.is_primary` (ADR 0058) :
+ * les migrations de rangement antérieures écrivent encore `is_primary`.
+ */
+export const RETRAIT_ANCIENS_CHAMPS =
+	'supabase/migrations/20261224174100_exercices_retrait_anciens_champs.sql';
+/**
  * Du plus récent au plus ancien. Une migration qui change l'arbre APRÈS coup (nœud archivé, point
  * re-rattaché) va AUSSI dans `TREE_CHANGES` (plus bas), pour les tests qui rejouent une migration
  * plus ancienne.
  */
 const LATER = [
+	RETRAIT_ANCIENS_CHAMPS,
 	FUSION_ECRITURE_SIMPLIFIEE,
 	POINTS_1GEN_PROBABILITES_CONDITIONNELLES,
 	QUESTIONS_TCOMP_0B,
@@ -124,12 +131,12 @@ export async function undoLaterMigrations(pg: Client, after?: string): Promise<v
 
 /**
  * Migrations qui changent l'arbre APRÈS coup (nœud archivé, point re-rattaché), dans l'ordre
- * chronologique. La pile de test les porte toutes : le test d'une migration plus ANCIENNE ne
+ * chronologique, et celle qui retire les anciens champs que ces migrations écrivent. La pile de test les porte toutes : le test d'une migration plus ANCIENNE ne
  * retrouverait plus le nœud ou le point de son époque. Chacune doit avoir un rollback qui passe sur
  * une base sans les contenus (forme de la CI), prouvé par son propre test. Chacune va AUSSI dans
  * `LATER` (plus haut), pour les tests qui défont toutes les migrations postérieures.
  */
-const TREE_CHANGES = [FUSION_ECRITURE_SIMPLIFIEE];
+const TREE_CHANGES = [FUSION_ECRITURE_SIMPLIFIEE, RETRAIT_ANCIENS_CHAMPS];
 
 /**
  * Horodatage (14 chiffres) d'une migration ; `null` hors de `supabase/migrations/` (migration

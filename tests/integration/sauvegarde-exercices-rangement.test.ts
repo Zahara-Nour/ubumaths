@@ -443,10 +443,6 @@ describe('lecture du fichier', () => {
 		};
 		expect((await restore(former, 'replace')).errors).toEqual([]);
 		expect(await placementOf(exerciseId)).toEqual(initialPlacement());
-		const row = await must(
-			service.from('exercises').select('topic, grades').eq('id', exerciseId).single()
-		);
-		expect(row).toEqual({ topic: null, grades: null });
 	});
 
 	it('même notion deux fois : fichier refusé, rien n’est écrit', async () => {

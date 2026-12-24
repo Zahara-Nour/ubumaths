@@ -668,9 +668,9 @@ describe('fiche restée en v1, exercice passé en v2', () => {
 		});
 	});
 
-	it('get_exercise_by_share_token (hors fiche) rend la dernière version', async () => {
+	it('get_shared_exercise (hors fiche) rend la dernière version', async () => {
 		const { data, error } = await visiteur
-			.rpc('get_exercise_by_share_token', { p_token: EXERCISE_TOKEN })
+			.rpc('get_shared_exercise', { p_token: EXERCISE_TOKEN })
 			.maybeSingle();
 		expect(error).toBeNull();
 		expect(contenuDe(data as LigneRendue['exercise'])).toEqual(V2);

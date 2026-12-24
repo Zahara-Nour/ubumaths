@@ -60,7 +60,6 @@ interface ExerciseSpec {
 	format?: string;
 	nodeIds?: string[];
 	themeIds?: string[];
-	grades?: string[];
 	extraGrades?: string[];
 	sourceTypeId?: string | null;
 	source?: string | null;
@@ -124,7 +123,6 @@ describe('filtres de la banque d’exercices', () => {
 				format: spec.format ?? 'classic',
 				title: spec.title ?? `Exercice ${crypto.randomUUID().slice(0, 6)}`,
 				is_public: spec.isPublic ?? false,
-				grades: spec.grades ?? [],
 				extra_grades: spec.extraGrades ?? [],
 				source_type_id: spec.sourceTypeId ?? null,
 				source: spec.source ?? null,
@@ -398,7 +396,7 @@ describe('filtres de la banque d’exercices', () => {
 			expect(await search({ p_level: '2', p_new_only: true })).toEqual([second]);
 		});
 
-		it('les niveaux cochés autrefois ne comptent plus (ADR 0058)', async () => {
+		it('le niveau vient des points des notions (ADR 0058)', async () => {
 			const notion = await node(branchId);
 			await service.from('curriculum_points').insert({
 				code: `TST-${crypto.randomUUID().slice(0, 8)}`,
@@ -407,7 +405,7 @@ describe('filtres de la banque d’exercices', () => {
 				grade: '1_SPE',
 				node_id: notion
 			});
-			const computed = await exercise({ nodeIds: [notion], grades: ['2'] });
+			const computed = await exercise({ nodeIds: [notion] });
 
 			expect(await search({ p_level: '2' })).not.toContain(computed);
 			expect(await search({ p_level: '1_SPE' })).toContain(computed);
@@ -419,7 +417,7 @@ describe('filtres de la banque d’exercices', () => {
 		});
 
 		it('« Sans niveau » : ni calculé, ni exception', async () => {
-			const none = await exercise({ grades: ['3'] });
+			const none = await exercise();
 			await exercise({ extraGrades: ['2'] });
 
 			expect(await search({ p_level: 'none' })).toEqual([none]);

@@ -42,6 +42,9 @@ interface LigneDePartage {
 // CONSTANTES
 // ============================================================================
 
+/** Venue après : elle a retiré la fonction du lien de partage que le rollback d'ici remplace. */
+const RETRAIT_ANCIENS_CHAMPS =
+	'supabase/migrations/20261224174100_exercices_retrait_anciens_champs.sql';
 const MIGRATION =
 	'supabase/migrations/20261126221127_versions_exercices_retrait_ancien_contenu.sql';
 
@@ -174,7 +177,7 @@ describe('exercises ne garde que sa fiche d’identité', () => {
 describe('lien de partage d’un exercice', () => {
 	it('rend au visiteur la fiche d’identité et le contenu de la dernière version', async () => {
 		const { data, error } = await visiteur
-			.rpc('get_exercise_by_share_token' as never, { p_token: TOKEN } as never)
+			.rpc('get_shared_exercise' as never, { p_token: TOKEN } as never)
 			.maybeSingle();
 		expect(error).toBeNull();
 		const ligne = data as LigneDePartage | null;
@@ -195,7 +198,7 @@ describe('lien de partage d’un exercice', () => {
 
 	it('un jeton inconnu ne rend rien', async () => {
 		const { data, error } = await visiteur
-			.rpc('get_exercise_by_share_token' as never, { p_token: `${TOKEN}x` } as never)
+			.rpc('get_shared_exercise' as never, { p_token: `${TOKEN}x` } as never)
 			.maybeSingle();
 		expect(error).toBeNull();
 		expect(data).toBeNull();
@@ -206,6 +209,7 @@ describe('rollback documenté', () => {
 	it('remet les colonnes, remplies avec la dernière version, et l’ancienne forme du lien', async () => {
 		await pg.query('begin');
 		try {
+			await pg.query(extractRollback(RETRAIT_ANCIENS_CHAMPS));
 			await pg.query(extractRollback(MIGRATION));
 			expect(await colonnesDeContenu()).toEqual([
 				'generic_functions',

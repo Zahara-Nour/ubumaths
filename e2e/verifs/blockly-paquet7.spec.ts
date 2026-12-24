@@ -799,8 +799,8 @@ const sourceExercices = (): string =>
 async function exercice(titre: string, enonce: string): Promise<{ id: string; title: string }> {
 	const rows = await sql<{ id: string }>(
 		withFirstVersion(
-			`insert into exercises (title, source, grades, topic, created_by, category)
-			 values ($1, $4, '{}', 'Verifs7', $2, 'technique') returning id`,
+			`insert into exercises (title, source, created_by, category)
+			 values ($1, $4, $2, 'technique') returning id`,
 			{ variations: '$3::jsonb' }
 		),
 		[

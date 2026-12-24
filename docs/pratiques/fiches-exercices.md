@@ -139,7 +139,7 @@ parfois `autonomous`). Depuis le 2026-10-12, David veut des **sections dans les 
 **illustrations** dans la fiche d'applications : le thème « Variables aléatoires » a été refait
 ainsi (voir la ligne du tableau) et sert de modèle.
 
-| Thème (topic en base)              | Entraînement technique                                               | Applications                     | Script                                                                                     |
+| Thème                              | Entraînement technique                                               | Applications                     | Script                                                                                     |
 | ---------------------------------- | -------------------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------ |
 | Second degré                       | `b5ca9ed3`                                                           | `d6c03510` (de David, complétée) | `create-exercices-technique-second-degre.ts` puis `create-fiche-technique-second-degre.ts` |
 | Suites                             | `f09992e6`                                                           | `2d043bf5`                       | `create-suites-1spe.ts`                                                                    |
@@ -256,8 +256,11 @@ _Vérifié le 2026-12-08._ (§ 1 : chemins de scripts et dossiers `data/fiches/`
   leur présence dans des fiches, leur corrigé et leur traduction.
 
   ```sql
-  select left(id::text,8), title, topic from exercises
-  where '1_SPE' = any(grades) and variations::text ilike '%vecteur normal%';
+  select left(e.id::text, 8), e.title from exercises e
+  join exercise_levels l on l.exercise_id = e.id
+  where '1_SPE' = any(l.computed_grades || l.extra_grades)
+    and exists (select 1 from exercise_versions v
+                where v.exercise_id = e.id and v.variations::text ilike '%vecteur normal%');
   ```
 
 ### 2.2 Écrire les conventions du thème
@@ -862,7 +865,7 @@ _Vérifié le 2026-12-08 (de « Règles d'écriture qui évitent un défaut » �
   les modifier (ils restent aussi dans leurs fiches d'origine). Ne jamais modifier une fiche ou un
   exercice publié de David sans son accord.
 - **Brouillons** (`status: draft`) : David relit et publie.
-- **Thème (topic)** : un par chapitre du programme (`Suites`, `Variables aléatoires`, `Géométrie
+- **Thème** : un par chapitre du programme (`Suites`, `Variables aléatoires`, `Géométrie
 repérée`…). Les titres d'exercices sont uniques par thème (« Bilan technique » existe dans chacun).
 - **Hors programme** (nouveau programme, 2026-09-25) : dans les brouillons, un exercice entièrement
   hors programme va dans une section « Pour aller plus loin (terminale) » ; une question hors

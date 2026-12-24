@@ -32,8 +32,8 @@ let assignmentId: string;
 
 async function newExercise(title: string, offProgramme: boolean): Promise<string> {
 	const [{ id }] = await sql<{ id: string }>(
-		`insert into exercises (title, grades, extra_grades, off_programme, created_by, category)
-		 values ($1, '{}', $2, $3, $4, 'technique') returning id`,
+		`insert into exercises (title, extra_grades, off_programme, created_by, category)
+		 values ($1, $2, $3, $4, 'technique') returning id`,
 		[title, offProgramme ? ['1_SPE'] : [], offProgramme, TEACHER_ID]
 	);
 	await sql(
