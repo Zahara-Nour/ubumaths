@@ -34,7 +34,21 @@ const AUTRE_ELEVE = 'zz-autre-eleve';
 // ============================================================================
 
 const chatStore = vi.hoisted(() => ({
-	conversations: [],
+	conversations: [
+		{
+			id: 'zz-conversation',
+			name: 'Groupe fictif',
+			is_group: true,
+			class_id: null,
+			last_message_preview: null,
+			last_message_at: null,
+			unread_count: 0,
+			participant_count: 4,
+			other_user_firstname: null,
+			other_user_lastname: null,
+			other_user_avatar_url: null
+		}
+	],
 	activeConversationId: 'zz-conversation',
 	activeConversation: { id: 'zz-conversation', is_group: true, name: 'zz', participant_count: 4 },
 	activeMessages: [] as unknown[],
@@ -42,14 +56,12 @@ const chatStore = vi.hoisted(() => ({
 	staffIds: null as ReadonlySet<string> | null,
 	init: vi.fn(),
 	loadConversations: vi.fn(),
+	setActiveConversation: vi.fn(),
 	loadStaffDirectory: vi.fn(() => Promise.resolve()),
 	cleanup: vi.fn(() => Promise.resolve())
 }));
 
 vi.mock('#lib/stores/chat.svelte.ts', () => ({ chatStore }));
-vi.mock('../ChatConversationList.svelte', async () => ({
-	default: (await import('./ComposantVide.svelte')).default
-}));
 vi.mock('../ChatComposer.svelte', async () => ({
 	default: (await import('./ComposantVide.svelte')).default
 }));
@@ -175,6 +187,16 @@ describe('« Supprimer le message » dans le chat (V283)', () => {
 	it("seul le prof fait lire l'annuaire à l'ouverture du chat", async () => {
 		await afficher('teacher', ELEVE);
 		expect(chatStore.loadStaffDirectory).toHaveBeenCalled();
+	});
+
+	it("choisir une conversation redemande l'annuaire (lecture manquée rattrapée)", async () => {
+		await afficher('teacher', ELEVE);
+		chatStore.loadStaffDirectory.mockClear();
+
+		await userEvent.click(page.getByText('Groupe fictif'));
+
+		expect(chatStore.setActiveConversation).toHaveBeenCalledWith('zz-conversation');
+		expect(chatStore.loadStaffDirectory).toHaveBeenCalledOnce();
 	});
 
 	it.each(['student', 'admin'] as const)("%s : l'annuaire n'est pas lu", async (role) => {

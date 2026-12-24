@@ -1085,15 +1085,21 @@ class ChatStore {
 	async loadStaffDirectory(): Promise<void> {
 		if (this.annuairePersonnel || !this.supabase) return;
 
-		this.lectureAnnuaire ??= this.fetchStaffDirectory(this.supabase).finally(() => {
-			this.lectureAnnuaire = null;
-		});
+		if (!this.lectureAnnuaire) {
+			const lecture = this.fetchStaffDirectory(this.supabase).finally(() => {
+				// Chat rouvert entre-temps : ne pas effacer la lecture suivante.
+				if (this.lectureAnnuaire === lecture) this.lectureAnnuaire = null;
+			});
+			this.lectureAnnuaire = lecture;
+		}
 		await this.lectureAnnuaire;
 	}
 
 	private async fetchStaffDirectory(supabase: SupabaseClient<Database>): Promise<void> {
 		try {
 			const { data, error } = await supabase.rpc('get_staff_directory');
+			// Chat fermé pendant la lecture : `cleanup()` a tout remis à zéro.
+			if (this.supabase !== supabase) return;
 			// Il y a toujours un prof : un annuaire vide est une lecture manquée.
 			if (error || !data || data.length === 0) {
 				logger.warn('Annuaire du personnel illisible :', error);
@@ -1930,6 +1936,7 @@ class ChatStore {
 		this.userId = null;
 		this.currentUser = null;
 		this.annuairePersonnel = null;
+		this.lectureAnnuaire = null;
 
 		// Unsubscribe from all active conversations
 		for (const conversationId of conversationIds) {

@@ -66,4 +66,22 @@ describe('chatStore.staffIds (V283)', () => {
 
 		expect(store.staffIds).toBeNull();
 	});
+
+	it('réponse arrivée après la fermeture : ignorée, le chat rouvert relit', async () => {
+		let repondre: (reponse: unknown) => void = () => {};
+		const lente = vi.fn(() => new Promise((resolve) => (repondre = resolve)));
+		const store = ouvrirChat(lente);
+		const lecture = store.loadStaffDirectory();
+		await store.cleanup();
+
+		const relecture = vi.fn(() => Promise.resolve({ data: ANNUAIRE, error: null }));
+		repondre({ data: [{ ...ANNUAIRE[0], id: 'zz-perime' }], error: null });
+		await lecture;
+		expect(store.staffIds).toBeNull();
+
+		ouvrirChat(relecture);
+		await store.loadStaffDirectory();
+		expect(relecture).toHaveBeenCalledOnce();
+		expect(store.staffIds?.has('zz-perime')).toBe(false);
+	});
 });
