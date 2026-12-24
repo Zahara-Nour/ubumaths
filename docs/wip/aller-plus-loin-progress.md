@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, fiche « Grands classiques » créée en prod._
+_Mis à jour le 2026-12-24, pilote « Suites » validé par David._
 
 - **État** : pilote « Suites » complet, trois fiches en brouillon, contrôlées en base : Applications `2d043bf5`
   (13 ex.), « Grands classiques » `8f3c2580` (10 ex., 4 sections), « Pour aller plus loin » `11ba7893` (7 ex.).
   Code en ligne depuis la v0.176.1 (mention « Facultatif » retirée, case « Hors programme », catégorie `classics`).
-- **Prochaine action** : corriger d'après la relecture de David, puis thème suivant (créer directement la fiche
-  « Grands classiques », sans passer par Applications).
-- **En attente de David** : relire les trois fiches.
+- **Pilote validé par David (2026-12-24)** ; la publication des brouillons lui revient.
+- **Prochaine action** : thème suivant de 1re spé. D'abord proposer la liste des grands classiques et des sujets « Pour
+  aller plus loin », puis rédiger ; fiche « Grands classiques » créée directement, sans passer par Applications.
+- **En attente de David** : quel thème ensuite ? (proposé : probabilités conditionnelles)
 - **Tranché (David, 2026-12-24)** : pas de tag « grand classique » sur « Balle qui rebondit » ni sur
   « Pyramide de gobelets ».
 - **Pièges** : la base refuse la case « Hors programme » et un point du programme ensemble : retirer les points d'abord.
@@ -96,7 +97,7 @@ Relevé : fiche « Suites · Applications » (13 exercices), énoncés de toute 
 
 - [x] **PR 1** — catégorie de fiche, mention à l'écran et au PDF, rangement dans le chapitre (7, 8, 9)
 - [x] **PR 2** (#4539) — case, note, niveau, points, tag « grand classique », avertissement en évaluation (1 à 6, 11)
-- [ ] **Pilote** — « Suites » en 1re spé : liste des grands classiques, fiche « Pour aller plus loin » (10) ; relecture de David
+- [x] **Pilote** — « Suites » en 1re spé : liste des grands classiques, fiche « Pour aller plus loin » (10) ; relecture de David
 - [ ] Autres chapitres, après la relecture du pilote ; sort des sections « Pour aller plus loin » existantes
 
 ## Journal
