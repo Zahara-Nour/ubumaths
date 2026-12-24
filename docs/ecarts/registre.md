@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V365 · L248 · M81 · C71 · D62 · T60 · E124
+Derniers numéros : V366 · L248 · M81 · C71 · D62 · T60 · E124
 
 ## Écarts
 
@@ -818,3 +818,4 @@ Derniers numéros : V365 · L248 · M81 · C71 · D62 · T60 · E124
 - V363 · bug visible · ubumark · `\dots` dans une formule s'affiche en code brut sur fond rose (`\cdots` et `\ldots` vont bien), sans alerte de `pnpm check:ubumark` ; 4 exercices privés en prod en contiennent : `automatismes-6zgdcjw7`, `variables-aleatoires-85peyr4q`, `variables-aleatoires-wbxd6cp3`, `loi-geometrique-vj23a5cr` · preuve : à la main · à faire
 - ~~V364 · bug visible · typst · PDF : `\times\cdots` collés s’impriment « timesdots.c » (`convertLatexToTypstMath` remplace `\cdots` par `dots.c` sans espace, d’où la fausse commande `\timesdots`) ; contourné dans une annale par une espace · preuve : à la main · à faire~~ · clos le 2026-12-24 (#4525 : points espacés, vu au PDF)
 - ~~V365 · bug visible · typst · PDF : un `array` de deux lignes qui contiennent chacune des crochets, comme `\left[\ln(x)\right]^n`, s’imprime sur une seule ligne qui déborde (le `;` entre les lignes est pris pour celui d’un intervalle et devient `semi`) ; contourné dans une annale par des parenthèses · preuve : à la main · à faire~~ · clos le 2026-12-24 (#4525 : lignes séparées par un marqueur, vu au PDF)
+- V366 · bug visible · figure à compléter · Épure : la correction écrite nomme un point pris au hasard sur le cercle (P, A, B) et des croisements (E, M, N, C) que la figure du corrigé ne montre pas : l'élève ne sait pas quel point est P · preuve : à la main · à faire
