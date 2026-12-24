@@ -184,7 +184,8 @@ la Province du coup, non acquis d'abord. Le serveur génère l'instance et la **
 tire une autre (8 essais). Les modèles déjà posés dans le combat passent en dernier.
 
 **Réponses** (`recordCombatAnswer`) : comptées comme partout (`recordStudentAttempt` : FSRS, trace
-`auto` au lieu `descente` écrite au client service, deck Programme, suivi des points) ; puis le
+`auto` au lieu `descente` écrite au client service, réponse tapée case par case comprise, que
+l'élève et son prof lisent comme en Saisie, deck Programme, suivi des points) ; puis le
 serveur retire les dégâts (écriture conditionnée aux PV lus, refaite si deux réponses se croisent).
 À 0 : `record_beast_victory`. Une trace non écrite n'arrête pas le combat (`recorded: false`) ;
 une victoire non enregistrée se renvoie (`claimBeastVictory`, route `…/victory`).

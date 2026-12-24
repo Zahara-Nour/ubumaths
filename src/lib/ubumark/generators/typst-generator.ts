@@ -3054,7 +3054,9 @@ export function convertLatexToTypstMath(latex: string): string {
 			);
 		const idx = matPrefixes.length;
 		matPrefixes.push(`mat(delim: ${delim}, `);
-		const mat = `<<<mat${idx}>>>${rows.join('; ')})`;
+		// Fin de ligne par un marqueur, rendu `;` à la fin : entre deux lignes à crochets
+		// (`[a] ; [b]`), la règle des intervalles y lisait le `;` de `[a ; b]` (V365)
+		const mat = `<<<mat${idx}>>>${rows.join('<<<MATROW>>> ')})`;
 		return display ? `display(${mat})` : mat;
 	};
 	for (const [env, delim] of Object.entries(matrixDelimiters)) {
@@ -3224,9 +3226,10 @@ export function convertLatexToTypstMath(latex: string): string {
 	}
 
 	// Ellipsis (dots) - MUST be before \cdot conversion
-	result = result.replace(/\\cdots/g, 'dots.c');
-	result = result.replace(/\\vdots/g, 'dots.v');
-	result = result.replace(/\\ddots/g, 'dots.down');
+	// Collés à une commande (`\times\cdots`), ils formaient `\timesdots.c` (V364)
+	result = replaceLatexCmd(result, 'cdots', 'dots.c');
+	result = replaceLatexCmd(result, 'vdots', 'dots.v');
+	result = replaceLatexCmd(result, 'ddots', 'dots.down');
 	result = result.replace(/\\ldots/g, '...');
 	// \dots (et \dotsc, \dotsb, \dotsm d'amsmath) : sortait en texte « dots »
 	result = result.replace(/\\dots[cbmio]?(?![a-zA-Z])/g, '...');
@@ -3661,12 +3664,10 @@ export function convertLatexToTypstMath(latex: string): string {
 	// Fix: replace brackets with Typst symbol names (bracket.l / bracket.r)
 	// which render identically but are NOT parsed as delimiters.
 	// Detect interval patterns by the semicolon separator (French notation).
+	// Les lignes d'une matrice sont encore séparées par <<<MATROW>>>, pas par `;`.
 	result = result.replace(
 		/([[\]])\s*([^[\]]*?)\s*;\s*([^[\]]*?)\s*([[\]])/g,
-		(match: string, open: string, left: string, right: string, close: string) => {
-			// Une matrice entre `]` et `[` (ses lignes sont séparées par `;`) n'est pas un
-			// intervalle : ses crochets sont convertis plus bas, un par un
-			if (match.includes('<<<mat')) return match;
+		(_match: string, open: string, left: string, right: string, close: string) => {
 			const openSym = open === '[' ? 'bracket.l' : 'bracket.r';
 			const closeSym = close === '[' ? 'bracket.l' : 'bracket.r';
 			// Leading/trailing spaces prevent variable fusion (e.g., "xbracket.l")
@@ -3737,6 +3738,7 @@ export function convertLatexToTypstMath(latex: string): string {
 	// MATRIX PLACEHOLDER RESTORATION
 	// ========================================================================
 	result = result.replace(/<<<mat(\d+)>>>/g, (_, idx) => matPrefixes[parseInt(idx)]);
+	result = result.replace(/<<<MATROW>>>/g, ';');
 
 	// DIÈSE (Étape 2 sur 2). Un `\` juste devant est le saut de ligne d'un `\\` (règle 10) :
 	// collé, il échapperait l'antislash du dièse (`\\#`) et `#` ouvrirait du code
