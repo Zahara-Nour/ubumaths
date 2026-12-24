@@ -15,7 +15,7 @@ import {
 } from '#lib/server/constructions-access.ts';
 import type { TablesInsert } from '#lib/types/database.ts';
 import { toJson } from '#lib/types/database-helpers.ts';
-import { syncResourceTags } from '#lib/server/resource-tags.ts';
+import { tagNewResourceOrUndo } from '#lib/server/resource-tags.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import { librarySchema } from '#lib/constructions-library/library.ts';
 
@@ -171,14 +171,26 @@ export const POST: RequestHandler = async ({ locals, request }) => {
 		.select(CONSTRUCTION_COLUMNS)
 		.single();
 
-	// Les étiquettes ne sont plus une colonne : elles vont dans `resource_tags`.
-	if (!insertError && data && tags && tags.length > 0) {
-		await syncResourceTags(locals.supabase, 'construction', data.id, tags);
-	}
-
 	if (insertError) {
 		logger.error('Error creating construction:', insertError);
 		throw error(500, 'Impossible de créer la construction');
+	}
+
+	// Les étiquettes ne sont plus une colonne : elles vont dans `resource_tags`.
+	if (tags && tags.length > 0) {
+		const tagsOutcome = await tagNewResourceOrUndo(
+			locals.supabase,
+			'construction',
+			'constructions',
+			data.id,
+			tags
+		);
+		if (tagsOutcome === 'undone') {
+			throw error(500, 'Impossible d’enregistrer les tags : la construction n’a pas été créée');
+		}
+		if (tagsOutcome === 'kept') {
+			throw error(500, 'La construction existe déjà, mais ses tags n’ont pas été enregistrés');
+		}
 	}
 
 	return Response.json({ construction: data }, { status: 201 });

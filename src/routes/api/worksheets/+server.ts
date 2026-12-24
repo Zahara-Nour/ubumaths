@@ -7,7 +7,7 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
-import { syncResourceTags, fetchTagNamesForResources } from '#lib/server/resource-tags.ts';
+import { fetchTagNamesForResources, tagNewResourceOrUndo } from '#lib/server/resource-tags.ts';
 import {
 	validateListWorksheetsQuery,
 	validateCreateWorksheet,
@@ -188,7 +188,19 @@ export const POST: RequestHandler = async ({ locals, request }) => {
 	}
 
 	// Les tags vivent dans `resource_tags`, plus dans une colonne de la fiche.
-	await syncResourceTags(locals.supabase, 'worksheet', worksheet.id, data.tags ?? []);
+	const tagsOutcome = await tagNewResourceOrUndo(
+		locals.supabase,
+		'worksheet',
+		'worksheets',
+		worksheet.id,
+		data.tags ?? []
+	);
+	if (tagsOutcome === 'undone') {
+		throw error(500, 'Impossible d’enregistrer les tags : la fiche n’a pas été créée');
+	}
+	if (tagsOutcome === 'kept') {
+		throw error(500, 'La fiche existe déjà, mais ses tags n’ont pas été enregistrés');
+	}
 
 	// Validate response
 	const validated = validateJsonResponse(
