@@ -55,8 +55,16 @@ export const CENTRES: Record<string, string> = {
 const BASE_REGEX =
 	/^(\d{4})-(\d{2})-(?:(sujet-zero)|([a-z-]+)-j([123])(?:-(secours|devoile|groupe-1|groupe-2))?)-ex(\d{1,2})$/;
 
-/** Formes propres à 2021 : `2021-<mois>-j<jour>-ex<n>` (sans centre), `2021-<mois>-<centre>-ex<n>` (sans jour) */
-const BASE_2021_REGEX = /^2021-(\d{2})-(?:j([12])|([a-z-]+))-ex(\d{1,2})$/;
+/**
+ * Sujets de 2021 sans centre (mars) ou sans jour (une seule épreuve). Liste fermée : ailleurs,
+ * un centre ou un jour absent du nom est un oubli, refusé.
+ */
+const SUJETS_2021: ReadonlyMap<string, Pick<Sujet, 'month' | 'centre' | 'day'>> = new Map([
+	['2021-03-j1', { month: 3, centre: null, day: 1 }],
+	['2021-03-j2', { month: 3, centre: null, day: 2 }],
+	['2021-05-amerique-du-nord', { month: 5, centre: CENTRES['amerique-du-nord'], day: null }],
+	['2021-06-polynesie', { month: 6, centre: CENTRES.polynesie, day: null }]
+]);
 
 export const classementSchema = z
 	.object({
@@ -85,23 +93,11 @@ export const classementSchema = z
 
 /** `2025-06-asie-j1-ex2` → sujet et numéro d'exercice */
 export function lireBase(base: string): { sujet: Sujet; numero: number } {
+	const [, debut, n] = /^(.+)-ex(\d{1,2})$/.exec(base) ?? [];
+	const sujet2021 = SUJETS_2021.get(debut);
+	if (sujet2021) return { sujet: { year: 2021, ...sujet2021, variant: null }, numero: Number(n) };
+
 	const m = BASE_REGEX.exec(base);
-	const m2021 = m ? null : BASE_2021_REGEX.exec(base);
-	if (m2021) {
-		const [, mois, jour, cleCentre, numero] = m2021;
-		const centre = cleCentre ? CENTRES[cleCentre] : null;
-		if (centre === undefined) throw new Error(`${base} : centre « ${cleCentre} » inconnu`);
-		return {
-			sujet: {
-				year: 2021,
-				month: Number(mois),
-				centre,
-				day: jour ? Number(jour) : null,
-				variant: null
-			},
-			numero: Number(numero)
-		};
-	}
 	if (!m) throw new Error(`${base} : nom de fichier inattendu`);
 	const [, annee, mois, sujetZero, cleCentre, jour, precision, numero] = m;
 	const centre = sujetZero ? null : CENTRES[cleCentre];

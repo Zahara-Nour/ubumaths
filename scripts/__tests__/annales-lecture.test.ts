@@ -62,6 +62,7 @@ describe('nom de fichier', () => {
 			sujet: { year: 2021, month: 5, centre: 'Amérique du Nord', day: null, variant: null },
 			numero: 4
 		});
+		expect(lireBase('2021-06-polynesie-ex5').sujet).toMatchObject({ month: 6, day: null });
 		expect(lireBase('2021-06-asie-j2-ex5').sujet).toMatchObject({ centre: 'Asie', day: 2 });
 		expect(lireBase('2021-01-sujet-zero-ex1').sujet.variant).toBe('sujet-zero');
 	});
@@ -71,6 +72,8 @@ describe('nom de fichier', () => {
 		'2025-06-asie-ex2',
 		'2025-03-j1-ex1',
 		'2021-03-ex1',
+		'2021-06-j1-ex1',
+		'2021-06-asie-ex1',
 		'2021-06-asie-j4-ex1',
 		'2021-06-atlantide-ex1',
 		'2025-06-atlantide-j1-ex1',
