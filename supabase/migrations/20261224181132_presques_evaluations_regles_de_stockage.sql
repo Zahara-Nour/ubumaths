@@ -3,8 +3,8 @@
 -- ============================================================================
 -- Les quatre règles d'accès du bucket `parody-evaluations` existent en prod, mais
 -- côté dépôt seulement dans `supabase/migrations_archive/` (jamais rejouée). Sur
--- une base recréée depuis le dépôt (base locale, pile de test, reprise après
--- sinistre), le prof ne pouvait ni déposer un PDF, ni le retirer.
+-- une base recréée depuis le dépôt (base locale, pile de test), le prof ne
+-- pouvait ni déposer un PDF, ni le retirer.
 --
 -- Accès : AUCUN changement en prod. Les règles ci-dessous sont celles de la prod,
 -- relues le 2026-12-24 dans `pg_policies` (lecture seule), recopiées telles
@@ -17,6 +17,7 @@
 --
 -- Le bucket lui-même n'est pas créé ici : il existe en prod, et `supabase/seed.sql`
 -- le crée en local (une insertion ici ferait échouer le seed sur un doublon).
+-- Une base recréée sans ce seed doit donc créer le bucket à part.
 --
 -- Prouvée par tests/integration/presques-evaluations-stockage.test.ts (rouge
 -- sans elle).

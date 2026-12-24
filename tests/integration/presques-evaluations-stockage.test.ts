@@ -11,7 +11,8 @@
  *   2. l'admin, un élève, un visiteur ne déposent rien (la règle ne nomme que le prof) ;
  *   3. l'admin, un élève, un visiteur ne retirent ni ne remplacent le PDF
  *      (silence de la RLS au retrait : on vérifie que le fichier est resté) ;
- *   4. un visiteur lit le PDF par l'API du stockage.
+ *   4. le prof ne retire ni ne remplace un PDF qu'il n'a pas déposé ;
+ *   5. un visiteur lit le PDF par l'API du stockage.
  *
  * @vitest-environment node
  */
@@ -133,6 +134,23 @@ describe('Presques évaluations — stockage des PDF', () => {
 		expect(retrait.data ?? []).toEqual([]);
 
 		const remplacement = await client().storage.from(BUCKET).update(chemin, AUTRE_PDF, OPTIONS);
+		expect(remplacement.error).not.toBeNull();
+		expect(await tailleAuStockage(chemin)).toBe(PDF.length);
+	});
+
+	/**
+	 * La règle tient au PROPRIÉTAIRE du fichier, pas au rôle : la base n'admet qu'un
+	 * prof, le fichier d'un autre est donc ici un fichier déposé par le serveur.
+	 */
+	it('le prof ne retire ni ne remplace un PDF qu’il n’a pas déposé', async () => {
+		const chemin = nouveauChemin();
+		const depot = await service.storage.from(BUCKET).upload(chemin, PDF, OPTIONS);
+		expect(depot.error).toBeNull();
+
+		const retrait = await prof.storage.from(BUCKET).remove([chemin]);
+		expect(retrait.data ?? []).toEqual([]);
+
+		const remplacement = await prof.storage.from(BUCKET).update(chemin, AUTRE_PDF, OPTIONS);
 		expect(remplacement.error).not.toBeNull();
 		expect(await tailleAuStockage(chemin)).toBe(PDF.length);
 	});
