@@ -36,7 +36,9 @@ export function formatDateForDisplay(date: string | Date, locale: string = 'fr-F
 		return dateObj.toLocaleDateString(locale, {
 			day: 'numeric',
 			month: 'long',
-			year: 'numeric'
+			year: 'numeric',
+			// « 2026-12-18 » est lu à minuit UTC : l'afficher en UTC, sinon la veille aux Antilles
+			timeZone: 'UTC'
 		});
 	} catch {
 		// Fallback to ISO string if formatting fails

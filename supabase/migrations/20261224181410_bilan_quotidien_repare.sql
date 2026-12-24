@@ -13,6 +13,7 @@
 --   4. elle arrondissait les gidouilles, qui sont en numeric(10,2) → décimales gardées ;
 --   5. relancée à la main dans la même heure, elle aurait échoué sur l'index unique
 --      → ON CONFLICT DO NOTHING, sans deuxième notification.
+--   6. elle annonçait « 1 reçu » pour un avertissement retiré le jour même → ignoré.
 --
 -- Accès : inchangé. L'élève lit son bilan ; prof et admin lisent `daily_summaries` par leurs
 -- policies d'origine. EXECUTE reste au seul service_role (CREATE OR REPLACE garde les droits,
@@ -158,6 +159,8 @@ BEGIN
                         WHERE sw.class_id = v_class.id
                           AND sw.created_at >= v_day_start
                           AND sw.created_at <= v_day_end
+                          -- Donné par erreur et retiré le jour même : jamais annoncé
+                          AND (sw.deleted_at IS NULL OR sw.deleted_at > v_day_end)
                         GROUP BY sw.student_id
                     ),
                     warnings_removed_agg AS (

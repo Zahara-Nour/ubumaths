@@ -1,5 +1,6 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import {
+	formatDateForDisplay,
 	formatDailySummaryFromMetadata,
 	type DailySummaryMetadata
 } from '#lib/utils/notification-formatters.ts';
@@ -16,6 +17,18 @@ const VIDE: DailySummaryMetadata = {
 	vip_cards_gained: 0,
 	vip_cards_used: 0
 };
+
+describe('formatDateForDisplay', () => {
+	afterEach(() => vi.unstubAllEnvs());
+
+	it.each(['Europe/Paris', 'America/Martinique', 'Asia/Riyadh'])(
+		'garde le jour du bilan quel que soit le fuseau de l’appareil (%s)',
+		(tz) => {
+			vi.stubEnv('TZ', tz);
+			expect(formatDateForDisplay('2026-12-18')).toBe('18 décembre 2026');
+		}
+	);
+});
 
 describe('formatDailySummaryFromMetadata', () => {
 	it('écrit la date, la classe et les seules lignes utiles', () => {

@@ -98,6 +98,23 @@ async function gidouilles(pg: Client, tz: string, studentId: string, delta: numb
 	);
 }
 
+/**
+ * Avertissement donné à midi il y a `donne` jours, retiré à 13 h il y a `retire` jours.
+ * Clés étrangères et triggers coupés le temps de l'écriture : ni période ni prof à créer.
+ */
+async function avertissement(pg: Client, tz: string, donne: number, retire: number | null) {
+	await pg.query('set local session_replication_role = replica');
+	await pg.query(
+		`insert into public.student_warnings
+		   (student_id, class_id, academic_period_id, warning_type, created_by, created_at, deleted_at)
+		 values ($1, $2, gen_random_uuid(), 'C', gen_random_uuid(),
+		         ((now() at time zone $3)::date - $4::int + time '12:00') at time zone $3,
+		         ((now() at time zone $3)::date - $5::int + time '13:00') at time zone $3)`,
+		[eleve, classId, tz, donne, retire]
+	);
+	await pg.query('set local session_replication_role = origin');
+}
+
 async function lancer(pg: Client) {
 	await pg.query('select public.run_daily_summaries()');
 }
@@ -274,6 +291,29 @@ describe('bilan quotidien (V375)', () => {
 			await lancer(pg);
 			expect(await passage(pg)).toMatchObject({ status: 'success' });
 			expect(await bilans(pg)).toEqual([]);
+		});
+	});
+
+	it('avertissement donné puis retiré le même jour : l’élève n’en entend pas parler', async () => {
+		await aLHeure(18, async (pg, tz) => {
+			await cours(pg, tz);
+			await avertissement(pg, tz, 1, 1);
+			await lancer(pg);
+			expect(await passage(pg)).toMatchObject({ status: 'success' });
+			expect(await bilans(pg)).toEqual([]);
+		});
+	});
+
+	it('avertissement : « reçu » le jour où il est donné, « retiré » le jour où il est retiré', async () => {
+		await aLHeure(18, async (pg, tz) => {
+			await cours(pg, tz);
+			await avertissement(pg, tz, 1, null);
+			await avertissement(pg, tz, 1, 0);
+			await avertissement(pg, tz, 3, 1);
+			await lancer(pg);
+			expect((await bilans(pg)).map((b) => b.metadata)).toMatchObject([
+				{ warnings_issued: 2, warnings_removed: 1 }
+			]);
 		});
 	});
 

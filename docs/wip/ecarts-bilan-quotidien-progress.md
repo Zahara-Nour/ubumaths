@@ -9,7 +9,7 @@ status: en cours, réparation validée par David
 ## Reprendre ici
 
 - **État** : David a dit « on répare » (2026-12-24). Migration, tests et doc écrits sur la branche.
-- **Prochaine action** : revues, PR, CI verte, merge, puis `pnpm db:migrate` (4 conditions) et
+- **Prochaine action** : revues faites (rien de bloquant) ; PR, CI verte, merge, puis `pnpm db:migrate` (4 conditions) et
   clôture du lot.
 - **En attente de David** : rien.
 - **Pièges** : une deuxième panne se cache derrière la première (voir Constats) ; David avait
@@ -36,3 +36,12 @@ status: en cours, réparation validée par David
 - Gidouilles à la virgule, sans arrondi à l'entier. Rien la veille ou pas de cours : aucun bilan.
 - Aucun rattrapage des jours passés. Une panne apparaît sur la page admin.
 - Accès : aucun droit de lecture ne change.
+
+## Revues (2026-12-24)
+
+`code-reviewer` et `security-auditor` : rien de bloquant, aucun droit ne change. Corrigés avant la
+PR : avertissement retiré le jour même (jamais annoncé), date décalée d'un jour aux Antilles.
+Laissés, dits à David : carte VIP comptée dans deux bilans si l'élève a deux classes le même jour ;
+lancement manuel qui répond « lancée » même si la tâche échoue (l'historique dit « failed »).
+À inscrire au registre : `daily_summaries` sans durée de conservation ni export ; page
+Notifications serrée sur téléphone (vue par `pnpm voir`).
