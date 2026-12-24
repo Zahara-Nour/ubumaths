@@ -879,7 +879,7 @@ _Vérifié le 2026-12-13._
   supprimée emporte ses lignes d'historique (l'ancien membre parti avec elle ne lit plus rien par l'affectation : jamais une version d'après son départ).
   Test : `tests/integration/versions-fiche-ancien-membre.test.ts`.
 - **Catégorie et notions d'une fiche** ([ADR 0041](../adr/0041-categorie-et-notions-d-une-fiche.md),
-  `20261119173341`, `20261224013847`) : `worksheets.category` (`technical_practice`, `applications`, `automatisms`,
+  `20261119173341`, `20261224013847`, `20261224122645`) : `worksheets.category` (`technical_practice`, `applications`, `classics`, `automatisms`,
   `review`, `going_further` ; NULL hors `type = 'worksheet'`, CHECK 23514) et `worksheet_classifications` (fiche →
   notion ou sous-notion, `position` = ordre d'impression ; FK RESTRICT : un nœud cité ne se supprime
   pas). Lecture quand on lit la fiche (RLS de `worksheets`), écriture par l'auteur ou l'admin, anon
