@@ -23,6 +23,8 @@
 --       answer_parts is null
 --       or coalesce(place in ('typing', 'mock_test', 'number_race'), false)
 --     );
+--   comment on column public.skill_attempts.answer_parts is
+--     'Réponse de l''élève, une chaîne par case (50 cases, 2 000 caractères par case, 10 000 en tout au plus). Saisie, Contrôle blanc, Course aux nombres seulement. Purgée en fin d''année scolaire.';
 --   commit;
 --
 -- Tests : tests/integration/descente-combat.test.ts, traces-lieu-durees-reponses.test.ts
@@ -35,3 +37,6 @@ alter table public.skill_attempts
 		answer_parts is null
 		or coalesce(place in ('typing', 'mock_test', 'number_race', 'descente'), false)
 	);
+
+comment on column public.skill_attempts.answer_parts is
+	'Réponse de l''élève, une chaîne par case (50 cases, 2 000 caractères par case, 10 000 en tout au plus). Saisie, Contrôle blanc, Course aux nombres, combat de la Descente seulement. Purgée en fin d''année scolaire.';
