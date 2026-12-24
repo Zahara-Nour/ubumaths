@@ -1,0 +1,222 @@
+{
+	"title": "Centre d’un cercle, avec le moins de traits possible",
+	"description": "Épure : retrouver le centre d’un cercle déjà tracé (cercle nu, cercle circonscrit à un triangle) par deux médiatrices, à la règle et au compas ; le nombre de traits est comparé à la construction la plus courte connue",
+	"grades": ["6"],
+	"level": 8,
+	"delay": 300,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Le centre de ce cercle a été effacé. À la règle et au compas, retrouve ce centre $I$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: point I = intersection(mediatrice(A, B), mediatrice(B, C))\ngestes: 5\ntracer: c1 = cercle(A, passant=B)\ntracer: c2 = cercle(B, passant=A)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: m = droite(P, Q)\ntracer: E = intersection(c2, c, 1)\ntracer: c3 = cercle(E, passant=B)\ntracer: S = intersection(c2, c3, 1)\ntracer: T = intersection(c2, c3, 2)\ntracer: n = droite(S, T)\n---\nA = point({{eval:2+p/2;d}}, 3.2, visible=faux)\nB = point({{eval:2+p/2;d}}, {{eval:4.7+h/10;d}}, visible=faux)\nC = point({{eval:7+p/2;d}}, 5.3, visible=faux)\nc = cercle_circonscrit(A, B, C)\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "0..2"
+				},
+				{
+					"name": "h",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Une première médiatrice.** On choisit deux points $A$ et $B$ sur le cercle, assez proches. On trace le cercle de centre $A$ qui passe par $B$, le cercle de centre $B$ qui passe par $A$, puis la droite qui joint leurs deux croisements : c’est la médiatrice de $[AB]$. Le point $I$ est à égale distance de $A$ et de $B$ : il est sur cette droite.",
+					"**Une deuxième, avec un cercle de moins.** Le cercle de centre $B$ recoupe le cercle de départ en un point $E$ : $BE = BA$. Il suffit donc de tracer le cercle de centre $E$ qui passe par $B$, puis la droite qui joint ses croisements avec le cercle de centre $B$ : c’est la médiatrice de $[BE]$.",
+					"**Le centre.** $I$ est à égale distance de $A$, de $B$ et de $E$ : il est sur les deux médiatrices. On le place à leur croisement."
+				]
+			},
+			"hint": "Le centre est à égale distance de tous les points du cercle : il est sur la médiatrice de toutes les cordes."
+		},
+		{
+			"statement": "Le cercle circonscrit au triangle $ABC$ est tracé, mais son centre a été effacé. À la règle et au compas, retrouve ce centre $I$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: point I = intersection(mediatrice(A, B), mediatrice(B, C))\ngestes: 5\ntracer: c1 = cercle(A, passant=B)\ntracer: c2 = cercle(B, passant=A)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: m = droite(P, Q)\ntracer: E = intersection(c2, c, 1)\ntracer: c3 = cercle(E, passant=B)\ntracer: S = intersection(c2, c3, 1)\ntracer: T = intersection(c2, c3, 2)\ntracer: n = droite(S, T)\n---\nA = point({{eval:2.4+p/2;d}}, 2.7, etiquette=\"bas-gauche\")\nB = point({{eval:2+p/2;d}}, {{eval:4.3+h/10;d}}, etiquette=\"gauche\")\nC = point({{eval:7+p/2;d}}, 5.4, etiquette=\"droite\")\nc = cercle_circonscrit(A, B, C)\nsegment(A, B)\nsegment(B, C)\nsegment(C, A)\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "0..2"
+				},
+				{
+					"name": "h",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Une première médiatrice.** On trace le cercle de centre $A$ qui passe par $B$, le cercle de centre $B$ qui passe par $A$, puis la droite qui joint leurs deux croisements : c’est la médiatrice de $[AB]$. Le point $I$ est à égale distance de $A$ et de $B$ : il est sur cette droite.",
+					"**Une deuxième, avec un cercle de moins.** Le cercle de centre $B$ recoupe le cercle de départ en un point $E$ : $BE = BA$. Il suffit donc de tracer le cercle de centre $E$ qui passe par $B$, puis la droite qui joint ses croisements avec le cercle de centre $B$ : c’est la médiatrice de $[BE]$.",
+					"**Le centre.** $I$ est à égale distance de $A$, de $B$ et de $E$ : il est sur les deux médiatrices. On le place à leur croisement."
+				]
+			},
+			"hint": "Le centre est à égale distance de tous les points du cercle : il est sur la médiatrice de toutes les cordes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Cercle nu : trois cercles et deux droites",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"h": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(2.5;3.2;2.5;4.8)|cercle(2.5;4.8;2.5;3.2)|droite(1.1143593539449;4;3.8856406460551;4)|cercle(3.39803091155766;6.12421315575964;2.5;4.8)|droite(4.09581768869224;4.68438899508719;1.80221322286542;6.23982416067245)|point(5.105;4)"
+			]
+		},
+		{
+			"description": "Rien de tracé",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"h": "1"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Cercle nu : trois points au hasard, un trait de trop, juste quand même",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"h": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(7.66573135897859;4.93202999262025;4.86749420434701;6.7147036665226)|cercle(4.86749420434701;6.7147036665226;7.66573135897859;4.93202999262025)|droite(4.72277209340562;3.400022367847;7.81045346991998;8.24671129129585)|cercle(4.86749420434701;6.7147036665226;3.35335658716722;1.91247266981255)|cercle(3.35335658716722;1.91247266981255;4.86749420434701;6.7147036665226)|droite(8.26927943374908;3.00230652686424;-0.04842864223485;5.62486980947091)|point(5.105;4)"
+			]
+		},
+		{
+			"description": "Cercle nu : centre bien placé, mais à l’œil",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"h": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["point(5.105;4)"]
+		},
+		{
+			"description": "Cercle nu : une seule médiatrice, centre à l’œil dessus",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"h": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"cercle(2.5;3.2;2.5;4.8)|cercle(2.5;4.8;2.5;3.2)|droite(1.1143593539449;4;3.8856406460551;4)|point(5.105;4)"
+			]
+		},
+		{
+			"description": "Cercle nu : milieu d’une corde à la place",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"h": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"droite(7.66573135897859;4.93202999262025;3.35335658716722;1.91247266981255)|cercle(7.66573135897859;4.93202999262025;3.35335658716722;1.91247266981255)|cercle(3.35335658716722;1.91247266981255;7.66573135897859;4.93202999262025)|droite(8.1245573228077;-0.31237477181137;2.89453062333811;7.15687743424416)|point(5.5095439730729;3.4222513312164)"
+			]
+		},
+		{
+			"description": "Triangle : trois cercles et deux droites",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"h": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(2.9;2.7;2.5;4.4)|cercle(2.5;4.4;2.9;2.7)|droite(1.22775681356646;3.20358983848622;4.17224318643354;3.89641016151378)|cercle(3.23701500608355;5.98329052318507;2.5;4.4)|droite(4.2396773176912;4.55337154335384;1.49733768839234;5.82991897983123)|point(5.15449438202247;4.12752808988764)"
+			]
+		},
+		{
+			"description": "Triangle : médiatrices de [AB] et [BC], un trait de trop, juste quand même",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"h": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(2.9;2.7;2.5;4.4)|cercle(2.5;4.4;2.9;2.7)|droite(1.22775681356646;3.20358983848622;4.17224318643354;3.89641016151378)|cercle(2.5;4.4;7.5;5.4)|cercle(7.5;5.4;2.5;4.4)|droite(4.13397459621556;9.23012701892219;5.86602540378444;0.56987298107781)|point(5.15449438202247;4.12752808988764)"
+			]
+		},
+		{
+			"description": "Cercle circonscrit : trois points au hasard, un trait de trop, juste quand même",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"h": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(7.66200940223488;5.04018891922037;4.92192435943919;6.78581561206893)|cercle(4.92192435943919;6.78581561206893;7.66200940223488;5.04018891922037)|droite(4.78020981930597;3.54001901005381;7.8037239423681;8.28598552123549)|cercle(4.92192435943919;6.78581561206893;3.43925308881384;2.08338311654032)|cercle(3.43925308881384;2.08338311654032;4.92192435943919;6.78581561206893)|droite(8.25301472483575;3.15056837848172;0.10816272341728;5.71863035012753)|point(5.15449438202247;4.12752808988764)"
+			]
+		},
+		{
+			"description": "Cercle circonscrit : centre bien placé, mais à l’œil",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"h": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["point(5.15449438202247;4.12752808988764)"]
+		},
+		{
+			"description": "Cercle circonscrit : une seule médiatrice, centre à l’œil dessus",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"h": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"cercle(2.9;2.7;2.5;4.4)|cercle(2.5;4.4;2.9;2.7)|droite(1.22775681356646;3.20358983848622;4.17224318643354;3.89641016151378)|point(5.15449438202247;4.12752808988764)"
+			]
+		},
+		{
+			"description": "Cercle circonscrit : milieu d’une corde à la place",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"h": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"droite(7.66200940223488;5.04018891922037;3.43925308881384;2.08338311654032)|cercle(7.66200940223488;5.04018891922037;3.43925308881384;2.08338311654032)|cercle(3.43925308881384;2.08338311654032;7.66200940223488;5.04018891922037)|droite(8.11130018470253;-0.0952282235334;2.9899623063462;7.21880025929409)|point(5.55063124552436;3.56178601788034)"
+			]
+		}
+	],
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "6-207"
+	}
+}
