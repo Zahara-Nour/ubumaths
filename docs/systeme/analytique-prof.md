@@ -50,8 +50,8 @@ ce qu'ils ont déjà fait (séries, contrôles, révisions, observations du prof
   nom de l'élève (« (avec indice) » s'il a ouvert le coup de pouce), l'énoncé qu'il avait, ce qu'il
   a répondu et la correction ; en tête, le nombre de « sans réponse », les erreurs case par case et
   leurs types. Elles viennent des contrôles (la meilleure copie de chaque élève) et des séries en
-  Saisie, Contrôle blanc et Course aux nombres (les 200 plus récentes par question, depuis sa
-  dernière modification). Deux élèves qui ont eu le même énoncé et donné la même réponse sont
+  Saisie, Contrôle blanc et Course aux nombres, et des combats de la Descente de la Vistule (les
+  200 plus récentes par question, depuis sa dernière modification). Deux élèves qui ont eu le même énoncé et donné la même réponse sont
   regroupés (« 2 élèves ont répondu ainsi »). Les flash-cards n'y sont pas : l'élève n'y écrit
   rien.
 - **Taux de réussite** : chaque notion travaillée depuis la rentrée, avec son pourcentage de
@@ -270,7 +270,8 @@ contrôle (`QuestionErrorsPanel.svelte`, partagé avec [evaluations.md](evaluati
 - **Élèves** : membres actifs de la classe (`class_members`) ; noms en texte, nominatif (décision Q2).
 - **Contrôles** : réponses `test_answers` des séances de contrôle (`evaluation_id` non nul), meilleure
   copie de chaque élève **pour chaque contrôle** (`bestCopies`), énoncé tiré lu tel quel.
-- **Séries** (Saisie, Contrôle blanc, Course aux nombres : lieux `typing`, `mock_test`, `number_race`) :
+- **Séries** (Saisie, Contrôle blanc, Course aux nombres : lieux `typing`, `mock_test`, `number_race`)
+  et combats de la Descente (lieu `descente`) :
   traces `skill_attempts` avec graine, **postérieures à `question_templates.updated_at`** ; énoncé rejoué
   par `generateInstance(modèle, graine)` (une génération par graine) ; trace réussie = juste, ratée =
   faux ; verdict par case = `part_verdicts` stocké, jamais recalculé (longueur différente des réponses →

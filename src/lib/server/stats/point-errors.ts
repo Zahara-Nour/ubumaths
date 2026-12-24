@@ -10,7 +10,8 @@
  * - **Contrôles** : réponses `test_answers` des élèves de la classe, meilleure
  *   copie de chaque élève **pour chaque contrôle** (`bestCopies`, règle du
  *   bilan). L'énoncé tiré est stocké entier : aucun filtre de date.
- * - **Séries** (Saisie, Contrôle blanc, Course aux nombres) : traces
+ * - **Séries** (Saisie, Contrôle blanc, Course aux nombres) et combats de la
+ *   Descente de la Vistule (V361) : traces
  *   `skill_attempts` avec graine, **postérieures à la dernière modification du
  *   modèle** (graine + modèle modifié = relecture fausse, décision du
  *   2026-11-11). L'énoncé est rejoué par `generateInstance` ; réussie = juste,
@@ -98,8 +99,8 @@ interface ControlAnswerRow {
 
 const logger = createServerLogger('server/stats/point-errors');
 
-/** Lieux de série où l'élève tape sa réponse (les seuls qui gardent une réponse) */
-const ANSWERED_PLACES = ['typing', 'mock_test', 'number_race'];
+/** Lieux où l'élève tape sa réponse (les seuls qui la gardent, CHECK `chk_trace_answer_by_place`) */
+const ANSWERED_PLACES = ['typing', 'mock_test', 'number_race', 'descente'];
 
 /** Élèves par requête (l'adresse porte chaque identifiant) */
 const STUDENT_BATCH_SIZE = 100;

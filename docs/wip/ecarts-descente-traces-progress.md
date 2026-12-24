@@ -1,18 +1,19 @@
 ---
 title: Lot d'écarts « descente-traces » (V361)
 date: 2026-12-24
-status: phase 0, question d'accès posée à David
+status: question d'accès tranchée, correction en PR
 ---
 
 # Lot `descente-traces`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, avant tout code._
+_Mis à jour le 2026-12-24, à l'ouverture de la PR._
 
-- **État** : V361 relu dans le code, toujours vrai ; aucun code écrit.
-- **Prochaine action** : à la réponse de David, tests d'intégration rouges, puis migration.
-- **En attente de David** : la question d'accès ci-dessous.
+- **État** : migration, lecture par les erreurs d'un point et tests écrits (rouges sans la
+  migration, verts avec).
+- **Prochaine action** : merger la PR, `db:migrate`, clore V361 et le lot.
+- **En attente de David** : rien avant le merge ; ensuite `deploy:prod` pour la page du prof.
 - **Pièges** : la fiche de révision est écrite avant la trace, donc un refus de la base passe
   inaperçu (`recorded: false`) ; les tests du combat envoient `answerParts: null`, d'où le vert.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-descente-traces`, `fix/ecarts-descente-traces`.
@@ -28,7 +29,7 @@ _Mis à jour le 2026-12-24, avant tout code._
   filtre sur `ANSWERED_PLACES`, sans `descente`. L'export de compte la lit sans filtre de lieu.
 - La purge de fin d'année (`purge_trace_answers`) ne filtre pas le lieu : rien à y changer.
 
-## Phase 0 : question d'accès (posée le 2026-12-24, sans réponse)
+## Phase 0 : question d'accès (posée et tranchée le 2026-12-24 : « oui »)
 
 Le prof pourra-t-il lire ce qu'un élève a tapé en combat, comme en Saisie ?
 
