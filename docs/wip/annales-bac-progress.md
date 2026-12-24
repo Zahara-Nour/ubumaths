@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, annales 2021 mergées (#4540), import à lancer par David._
+_Mis à jour le 2026-12-24, annales 2021 importées et vérifiées en prod ; reste 2026._
 
-- **État** : en prod, 2025 (76), 2024 (80), 2023 (84), 2022 (76). **2021 prête** : 63 exercices, relus, PDF regardés, simulation d'import bonne.
-- **Prochaine action** : après l'import par David, vérifier en prod (63 privées créées, 65 exercices 2021 en tout, 13 sujets, toutes classées,
-  relance = 0 à créer). Ensuite année 2026, même méthode (`data/annales-bac/README.md`, `brief-redacteurs.md`).
-- **En attente de David** : lancer l'import, `pnpm annales 2021 --publier`, depuis le dépôt principal à jour.
+- **État** : en prod, 2025 (76), 2024 (80), 2023 (84), 2022 (76), 2021 (65, dont 63 privées importées ; 13 sujets de 5 exercices, tous classés,
+  relance = 0 à créer).
+- **Prochaine action** : année 2026, la dernière : 17 sujets, 68 exercices dans `extern/banque-bac/2026/tex/`, aucun en prod (les 2 « Antilles 2026 »
+  en base sont des épreuves anticipées). Centre `antilles` à ajouter à `CENTRES` (`scripts/annales/lecture.ts`). Même méthode, nouveau worktree.
+- **En attente de David** : rien pour 2026.
 - **Pièges** : contenu dans `exercise_versions.variations`. Ne jamais nommer la plateforme d'origine. `data/` est ignoré : `git add -f`.
   Sujet de commit sans majuscule au début. Serveur : `env -u PUBLIC_SUPABASE_URL pnpm dev`. Regarder aussi le PDF, pas que l'écran.
 - **Worktrees** : `ubumaths-wt-annales-bac-2021` et `-2022` gardent chacun la page de relecture `/apercu-annales/` (non suivie, à copier dans le
@@ -1065,7 +1066,7 @@ sans classement par une coupure est maintenant signalée à la relance.
 - **Périmètre** : 13 sujets, 65 exercices, dont 2 déjà en prod et publiés (mars J2 ex. 2, Amérique du Nord ex. 2), non repris : 63 écrits.
 - **Exercices au choix** : A = ex. 4, B = ex. 5 (la base n'accepte que des nombres).
 - **Noms de fichiers** : quatre sujets sans centre (mars J1, J2) ou sans jour (Amérique du Nord, Polynésie), liste fermée `SUJETS_2021` de
-  `scripts/annales/lecture.ts`. En 2026, les sujets « Antilles » déjà en base n'ont pas de jour : regarder avant d'écrire.
+  `scripts/annales/lecture.ts`.
 - **PDF officiels trouvés** (Eduscol) : Amérique du Nord, et les deux jours de Métropole juin, Asie, Centres étrangers. Rien pour le sujet
   zéro, mars, Polynésie, Métropole septembre (29 exercices comparés entre nos sources seulement).
 - **Rédaction** : 9 `pedagogy-expert`, 7 à 9 minutes chacun. **Relecture** : 5 relecteurs neufs, 63 exercices refaits, aucun résultat faux.
