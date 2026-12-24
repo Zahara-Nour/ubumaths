@@ -176,13 +176,18 @@ export const GET: RequestHandler = async ({ locals }) => {
 				.select('id, name, description, deck_type, created_at, updated_at')
 				.eq('owner_id', userId),
 
-			// Messages sent
-			supabase
-				.from('messages')
-				.select('id, conversation_id, content, plain_text, created_at')
-				.eq('sender_id', userId)
-				.order('created_at', { ascending: false })
-				.limit(500),
+			// Messages de chat écrits par la personne (écart T44), lus au client service et filtrés
+			// sur l'identité de la SESSION : la RLS cache ceux d'une conversation quittée et ceux
+			// qui sont supprimés, encore en base (`deleted_at` le dit ; pas qui a supprimé)
+			readAllPages((from, to) =>
+				createServiceRoleClient()
+					.from('messages')
+					.select('id, conversation_id, content, plain_text, created_at, deleted_at')
+					.eq('sender_id', userId)
+					.order('created_at')
+					.order('id')
+					.range(from, to)
+			),
 
 			// Private messages sent
 			supabase
@@ -349,6 +354,11 @@ export const GET: RequestHandler = async ({ locals }) => {
 			throw new Error(`tutor_conversations illisible : ${tutorConversationsResult.error.message}`);
 		}
 
+		// Même règle pour les messages de chat.
+		if (messagesResult.error) {
+			throw new Error(`messages illisible : ${messagesResult.error.message}`);
+		}
+
 		// Même règle pour la mémoire des Mathoux.
 		if (mathouxResult.error) {
 			throw new Error(`student_mathoux illisible : ${mathouxResult.error.message}`);
@@ -476,7 +486,7 @@ export const GET: RequestHandler = async ({ locals }) => {
 
 			// Communications
 			communications: {
-				messages_sent: messagesResult.data || [],
+				messages_sent: messagesResult.data,
 				private_messages_sent: privateMessagesResult.data || [],
 				notifications: notificationsResult.data || []
 			},

@@ -10,7 +10,7 @@
  *
  * Toute la décision d'accès est prise en base
  * (`get_assessment_worksheet_for_student`, SECURITY DEFINER) : ici, seulement
- * la forme du paramètre. Sujet encore caché, fiche non citée ou inexistante :
+ * la forme du paramètre, et le sens de `AB` ajouté aux lignes rendues. Sujet encore caché, fiche non citée ou inexistante :
  * même 404.
  */
 
@@ -18,6 +18,7 @@ import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { requireRole } from '#lib/server/middleware/auth.ts';
 import { validateUuidParam } from '#lib/server/validation/params.ts';
+import { withLineCapitalPairs } from '#lib/server/worksheets/line-contents.ts';
 import { withBranches } from '#lib/server/worksheets/worksheet-classification.ts';
 import type { PublicWorksheet } from '#lib/server/journal-share-tokens.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -53,5 +54,10 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 		? await withBranches(locals.supabase, worksheet.classifications)
 		: worksheet.classifications;
 
-	return { worksheet: { ...worksheet, classifications } };
+	// Sens de `AB` d'après les thèmes, pour le PDF : lignes rendues par la base à CET élève
+	const exercises = await withLineCapitalPairs(
+		worksheet.exercises as { id: string; exercise?: object | null }[]
+	);
+
+	return { worksheet: { ...worksheet, classifications, exercises } };
 };

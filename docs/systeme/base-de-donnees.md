@@ -92,7 +92,6 @@ Des écarts ouverts au registre, tous invisibles pour un élève qui ne cherche 
   en brouillon et les élèves qui l'ont travaillé (T48) ;
 - un élève qui connaît l'identifiant d'un modèle en brouillon peut y enregistrer une tentative (L221) ;
 - un élève peut rattacher sa propre réussite d'exercice à une autre affectation et fausser les statistiques de celle-ci (L223) ;
-- l'export des données d'un élève (RGPD) oublie les messages d'un chat qu'il a quitté (T44) ;
 - une table des fiches, vide et qu'aucun code n'utilise plus, attend d'être effacée (M4).
 
 Et des limites connues :
