@@ -1,0 +1,6 @@
+Comment calculer $\sqrt{1.02}$ de tête, et avec quelle précision ? Près d'un point, une courbe est très proche de sa tangente : pour ~h~ proche de ~0~, on remplace donc ~f(a+h)~ par ~f(a)+f'(a)h~.
+
+1. Avec $f(x)=\sqrt{x}$, établir que, pour ~h~ proche de ~0~, $\sqrt{1+h}\approx1+\dfrac{h}{2}$. En déduire, sans calculatrice, une valeur approchée de $\sqrt{1.02}$, de $\sqrt{0.98}$, puis de $\sqrt{50}$ et de $\sqrt{26}$, en remarquant que ~50=49(1+1/49)~ et ~26=25*1.04~.
+2. Soit ~h>=0~. Démontrer que $0\leqslant1+\dfrac{h}{2}-\sqrt{1+h}\leqslant\dfrac{h^2}{8}$. On pourra utiliser la quantité conjuguée. Majorer l'erreur commise à la question 1) sur $\sqrt{1.02}$, $\sqrt{50}$ et $\sqrt{26}$. La formule est-elle utilisable pour ~h=3~ ?
+3. Trouver de la même façon une formule approchée pour ~(1+h)^3~ et une autre pour $\dfrac{1}{1+h}$. Dans chaque cas, calculer l'écart exact entre les deux membres. En déduire de tête une valeur approchée de $\dfrac{1}{1.02}$ et de la hausse totale après trois hausses de ~1~ %.
+4. Un loyer augmente deux années de suite du même taux, et la hausse totale est de ~4~ %. Donner de tête une valeur approchée de ce taux, puis sa valeur exacte et son arrondi à ~0.01~ % près.
