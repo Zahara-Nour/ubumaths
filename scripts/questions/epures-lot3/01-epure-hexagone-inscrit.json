@@ -1,4 +1,5 @@
 {
+	"id": "3f736f73-25ad-4b44-aa64-b8cad9fef47f",
 	"title": "Hexagone régulier dans un cercle, avec le moins de traits possible",
 	"description": "Épure : construire l’hexagone régulier inscrit dans un cercle de centre donné, un sommet étant donné, à la règle et au compas ; le nombre de traits, côtés compris, est comparé à celui de la construction la plus courte connue",
 	"grades": ["6"],

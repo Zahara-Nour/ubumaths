@@ -13,7 +13,7 @@
  *
  * Lecture au client anonyme : un modèle publié est déjà lisible de tous.
  *
- * Identifiants des modèles : `scripts/questions/epures-lot1/` et `epures-lot2/`.
+ * Identifiants des modèles : `scripts/questions/epures-lot1/`, `epures-lot2/` et `epures-lot3/`.
  *
  * @module server/games/epures-modeles
  */
@@ -76,19 +76,23 @@ const GRAINE = 8_100;
 
 /**
  * Les constructions de l'épure du jour, dans l'ordre où elles tombent (faciles et longues
- * mêlées) : lots 1 et 2. Un modèle encore en brouillon est sauté jusqu'à sa publication.
+ * mêlées, les figures du lot 3 jamais à moins de trois jours) : lots 1 à 3. Un modèle encore en brouillon est sauté jusqu'à sa publication.
  */
 export const MODELES_DU_JOUR: readonly string[] = [
 	'815ffa21-d6e3-4d67-a0b7-40f9a9fc8812', // médiatrice
 	'705ac6e1-a617-40c0-ab4b-f2bb59c32c66', // hauteur
 	'b5044663-ee81-446b-8ee3-1669fce4cdee', // centre d'un cercle
+	'3f736f73-25ad-4b44-aa64-b8cad9fef47f', // hexagone inscrit
 	'4ad75841-9ebc-49fd-923c-a7715c738c8c', // milieu
 	'2575b031-1c02-41a3-8698-e10cb7df902c', // parallèle
 	'752bb254-12e4-46b7-acf2-16a73249268c', // tangente, centre donné
+	'f656b992-36d1-4440-ba77-dc6aade06548', // carré de côté donné
 	'e244ad54-d294-4676-8af6-63392fd7315e', // triangle équilatéral
 	'08c43f21-1cf8-4007-a6db-34cd017c0730', // perpendiculaire
+	'847cadc6-658c-4a57-9551-c10cdee0e8d0', // triangle équilatéral inscrit
 	'654a7604-7eea-4e2b-b7cf-77adb7c5bfe7', // tangente, centre inconnu
-	'227cdcce-8eb3-459d-85ee-4820eae97cb5' // bissectrice
+	'227cdcce-8eb3-459d-85ee-4820eae97cb5', // bissectrice
+	'd452031a-2fa9-4833-9e75-7bd7fdcc8647' // carré inscrit
 ];
 
 /** Graine du jour : la même base plus le nombre de jours depuis 1970, loin de la campagne */

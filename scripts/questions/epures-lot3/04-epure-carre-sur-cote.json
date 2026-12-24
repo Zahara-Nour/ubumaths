@@ -1,4 +1,5 @@
 {
+	"id": "f656b992-36d1-4440-ba77-dc6aade06548",
 	"title": "Carré de côté donné, avec le moins de traits possible",
 	"description": "Épure : construire un carré dont un côté est tracé, à la règle et au compas, avec quatre cercles de même rayon et une droite ; le nombre de traits, côtés compris, est comparé à celui de la construction la plus courte connue",
 	"grades": ["5"],
