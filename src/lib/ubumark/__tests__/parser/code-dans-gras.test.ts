@@ -41,6 +41,12 @@ describe('code en ligne dans une mise en forme', () => {
 		expect(inline('**un ` seul**')).toEqual([{ type: 'text', content: 'un ` seul', bold: true }]);
 	});
 
+	it('accent grave isolé dans un gras, code plus loin : le code l’emporte (CommonMark)', () => {
+		expect(inline('**l`a** puis `x`').filter((n) => n.type === 'text' && n.code)).toEqual([
+			{ type: 'text', content: 'a** puis ', code: true }
+		]);
+	});
+
 	it('beaucoup de codes sans gras refermé : lecture rapide', () => {
 		const start = performance.now();
 		inline('**' + '`a` '.repeat(2000));

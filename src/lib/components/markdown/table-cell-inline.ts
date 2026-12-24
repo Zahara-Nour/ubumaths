@@ -30,8 +30,36 @@ const MARK_HINT = /[*_`]|\]\{\./;
 /** Formules `$…$` et `~…~`, retirées avant de chercher un `_` dans un mot */
 const MATH_SPANS = /\$[^$]*\$|~[^~\n]*~/g;
 
-/** Code en ligne, retiré lui aussi : son `_` ou son `*` n'est jamais une marque (V367, V368) */
-const CODE_SPANS = /`[^`]+`/g;
+/** Code en ligne : son `_` ou son `*` n'est jamais une marque (V367, V368) */
+const CODE_SPAN = /`[^`]+`/;
+const CODE_SPANS = new RegExp(CODE_SPAN.source, 'g');
+
+/**
+ * Formule ou code (laissés tels quels), sinon délimiteur douteux (capturé) : `_` ou `*`
+ * dans un mot (`x_1`) ou entre deux espaces (`3 * 4`).
+ */
+const DOUBTFUL_DELIMITER =
+	/\$[^$]*\$|~[^~\n]*~|`[^`]+`|((?<=[\p{L}\p{N}])[*_]+(?=[\p{L}\p{N}])|(?<=\s)[*_]+(?=\s))/gu;
+
+/** Remplaçants de `*` et `_` le temps de la lecture (usage privé, hors des bornes du parseur) */
+const STAR_MARK = '\uf8f0';
+const UNDERSCORE_MARK = '\uf8f1';
+
+/**
+ * Cellule à code : ses délimiteurs douteux sont mis à l'abri, pour que le code et le gras
+ * voisins soient lus quand même (`` `n` : x_1 et y_2 ``).
+ */
+function shieldDoubtful(content: string): string {
+	return content.replace(DOUBTFUL_DELIMITER, (span: string, doubtful?: string) =>
+		doubtful === undefined
+			? span
+			: doubtful.replaceAll('*', STAR_MARK).replaceAll('_', UNDERSCORE_MARK)
+	);
+}
+
+function unshield(text: string): string {
+	return text.replaceAll(STAR_MARK, '*').replaceAll(UNDERSCORE_MARK, '_');
+}
 
 /** `_` ou `*` entre deux lettres ou chiffres (`x_1`, `snake_case`, `a*b*c`) : pas une marque */
 const INTRAWORD_DELIMITER = /[\p{L}\p{N}][*_]+[\p{L}\p{N}]/u;
@@ -43,6 +71,16 @@ const INTRAWORD_DELIMITER = /[\p{L}\p{N}][*_]+[\p{L}\p{N}]/u;
  */
 export function tableCellMarkedInline(content: string): TableCellInline[] | null {
 	if (!MARK_HINT.test(content)) return null;
+	if (!CODE_SPAN.test(content)) return readMarkedInline(content);
+	const nodes = readMarkedInline(shieldDoubtful(content));
+	return (
+		nodes?.map((node) =>
+			node.type === 'text' ? { ...node, content: unshield(node.content) } : node
+		) ?? null
+	);
+}
+
+function readMarkedInline(content: string): TableCellInline[] | null {
 	const blocks = parseMarkdown(content).children;
 	if (blocks.length !== 1 || blocks[0].type !== 'paragraph') return null;
 	const nodes: TableCellInline[] = [];

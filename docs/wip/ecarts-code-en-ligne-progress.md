@@ -4,9 +4,9 @@
 
 _Mis à jour le 2026-12-24, avant toute PR._
 
-- **État** : écarts vérifiés (tous deux vrais), causes trouvées, rien codé.
-- **Prochaine action** : après le go, tests rouges, puis correction, `code-reviewer`, PR.
-- **En attente de David** : validation de la phase 0 ci-dessous.
+- **État** : phase 0 validée par David ; corrigé, tests, revue `code-reviewer` et rendu écran + PDF faits ; PR ouverte.
+- **Prochaine action** : `pnpm pr:merger`, puis clore le lot (registre, `ecarts-lots.md`, archivage de ce journal).
+- **En attente de David** : rien.
 - **Pièges en cours** : le cas du registre (gras autour de `x`) marche déjà dans un paragraphe ; il faut un `_` ou un `*` dans le code pour voir V368.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-code-en-ligne`, `fix/ecarts-code-en-ligne`.
 
@@ -24,7 +24,7 @@ _Mis à jour le 2026-12-24, avant toute PR._
   (`src/lib/ubumark/generators/typst-generator.ts`) échappe les accents graves. Elle sert aussi aux
   titres d'exercice (`render-exercise.ts`).
 
-## Phase 0 : comportements proposés (à valider)
+## Phase 0 : comportements (validés par David le 2026-12-24)
 
 - **Nominal** : le code en ligne s'affiche en police de code, sans accents graves, et le gras autour
   s'applique sans astérisques visibles ; dans un paragraphe et dans une cellule, à l'écran et au PDF.

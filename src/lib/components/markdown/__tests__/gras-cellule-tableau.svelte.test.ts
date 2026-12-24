@@ -112,6 +112,19 @@ describe('TableNode — code en ligne dans une cellule (écarts V367, V368)', ()
 		}
 	);
 
+	it.each([
+		['`n` : x_1 et y_2', 'n : x_1 et y_2'],
+		['`n` vaut 3 * 4 * 5', 'n vaut 3 * 4 * 5'],
+		['**réponse `n`** pour u_1', 'réponse n pour u_1'],
+		['`n` et a*b*c, $x_1$ aussi', 'n et a*b*c, ']
+	])('`%s` : code lu, `_` et `*` hors code inchangés', async (source, texte) => {
+		const el = await tableau(`| a |\n| --- |\n| ${source} |`);
+		const td = el.querySelector('td');
+		expect(td?.querySelector('code')?.textContent).toBe('n');
+		expect(td?.textContent?.trim().startsWith(texte)).toBe(true);
+		expect(td?.querySelector('em')).toBeNull();
+	});
+
 	it('code à côté d’un `x_1` écrit hors code : `x_1` inchangé', async () => {
 		const el = await tableau('| a |\n| --- |\n| `n` et x_1 |');
 		const td = el.querySelector('td');
