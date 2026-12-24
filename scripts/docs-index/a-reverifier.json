@@ -4,27 +4,27 @@
 		{
 			"doc": "systeme/base-de-donnees.md",
 			"verifie": "2026-12-10",
-			"count": 224
+			"count": 228
 		},
 		{
 			"doc": "systeme/questions.md",
 			"verifie": "2026-12-13",
-			"count": 223
+			"count": 225
 		},
 		{
 			"doc": "systeme/ubumark.md",
 			"verifie": "2026-12-08",
-			"count": 185
+			"count": 195
 		},
 		{
 			"doc": "systeme/mathast/README.md",
 			"verifie": "2026-12-08",
-			"count": 149
+			"count": 154
 		},
 		{
 			"doc": "systeme/cours-et-chapitres.md",
 			"verifie": "2026-12-08",
-			"count": 128
+			"count": 129
 		},
 		{
 			"doc": "systeme/jeux-et-economie.md",
@@ -34,12 +34,12 @@
 		{
 			"doc": "systeme/fiches-et-pdf.md",
 			"verifie": "2026-12-08",
-			"count": 110
+			"count": 114
 		},
 		{
 			"doc": "systeme/atelier.md",
 			"verifie": "2026-12-08",
-			"count": 91
+			"count": 97
 		},
 		{
 			"doc": "systeme/geometrie/README.md",
@@ -69,7 +69,7 @@
 		{
 			"doc": "systeme/utilitaires-et-demos.md",
 			"verifie": "2026-12-08",
-			"count": 52
+			"count": 53
 		},
 		{
 			"doc": "systeme/python/README.md",
@@ -112,14 +112,14 @@
 			"count": 21
 		},
 		{
-			"doc": "systeme/buddy-palotins.md",
-			"verifie": "2026-12-15",
+			"doc": "pratiques/environnement-de-dev.md",
+			"verifie": "2026-12-08",
 			"count": 20
 		},
 		{
-			"doc": "pratiques/environnement-de-dev.md",
-			"verifie": "2026-12-08",
-			"count": 19
+			"doc": "systeme/buddy-palotins.md",
+			"verifie": "2026-12-15",
+			"count": 20
 		},
 		{
 			"doc": "systeme/calculatrice.md",
@@ -135,6 +135,11 @@
 			"doc": "systeme/serveur.md",
 			"verifie": "2026-12-09",
 			"count": 17
+		},
+		{
+			"doc": "systeme/blockly.md",
+			"verifie": "2026-12-13",
+			"count": 15
 		},
 		{
 			"doc": "systeme/conformite/rgpd.md",
@@ -217,8 +222,8 @@
 			"count": 6
 		},
 		{
-			"doc": "systeme/blockly.md",
-			"verifie": "2026-12-13",
+			"doc": "pratiques/registre-des-ecarts.md",
+			"verifie": "2026-12-08",
 			"count": 5
 		},
 		{
@@ -257,6 +262,11 @@
 			"count": 4
 		},
 		{
+			"doc": "systeme/descente.md",
+			"verifie": "2026-12-08",
+			"count": 4
+		},
+		{
 			"doc": "systeme/editeur-riche.md",
 			"verifie": "2026-12-08",
 			"count": 4
@@ -287,12 +297,12 @@
 			"count": 3
 		},
 		{
-			"doc": "systeme/atelier-syntaxe.md",
-			"verifie": "2026-12-08",
+			"doc": "systeme/analytique-prof.md",
+			"verifie": "2026-12-19",
 			"count": 3
 		},
 		{
-			"doc": "systeme/descente.md",
+			"doc": "systeme/atelier-syntaxe.md",
 			"verifie": "2026-12-08",
 			"count": 3
 		},
@@ -313,11 +323,6 @@
 		},
 		{
 			"doc": "pratiques/observabilite-erreurs-prod.md",
-			"verifie": "2026-12-08",
-			"count": 2
-		},
-		{
-			"doc": "pratiques/registre-des-ecarts.md",
 			"verifie": "2026-12-08",
 			"count": 2
 		},
@@ -367,6 +372,11 @@
 			"count": 1
 		},
 		{
+			"doc": "pratiques/failles-de-dependances.md",
+			"verifie": "2026-12-08",
+			"count": 1
+		},
+		{
 			"doc": "pratiques/safari-webkit-tdz.md",
 			"verifie": "2026-12-08",
 			"count": 1
@@ -374,11 +384,6 @@
 		{
 			"doc": "pratiques/svelte-typescript.md",
 			"verifie": "2026-12-08",
-			"count": 1
-		},
-		{
-			"doc": "systeme/analytique-prof.md",
-			"verifie": "2026-12-19",
 			"count": 1
 		},
 		{
