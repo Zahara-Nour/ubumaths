@@ -1,0 +1,52 @@
+{
+  "fiche": "Fonction exponentielle · Pour aller plus loin",
+  "fiche_en": "Exponential function: going further",
+  "sections": [
+    { "id": "S1", "title": "Vers la Terminale", "position": 1, "en": "Towards the final year" },
+    { "id": "S2", "title": "Au-delà du programme", "position": 2, "en": "Beyond the syllabus" }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "La courbe en cloche de Gauss",
+      "en_title": "The Gaussian bell curve",
+      "category": "recherche",
+      "noeuds": ["composees", "deriveeSeconde", "inflexion"],
+      "themes": ["Exponentielle", "Dérivation", "Convexité"],
+      "points": ["TSPE-408", "TSPE-409", "TSPE-412"],
+      "explique": "la dérivée de x ↦ exp(u(x)), la dérivée seconde et le point d'inflexion"
+    },
+    {
+      "key": "P02",
+      "section": "S1",
+      "title": "L'exponentielle l'emporte sur les puissances",
+      "en_title": "The exponential beats every power",
+      "category": "recherche",
+      "noeuds": ["croissancesComparees"],
+      "themes": ["Exponentielle", "Limites de fonctions"],
+      "points": ["TSPE-405", "TSPE-397"],
+      "explique": "ce que veut dire « tendre vers +∞ » pour une fonction : dépasser tout nombre à partir d'une certaine abscisse"
+    },
+    {
+      "key": "P03",
+      "section": "S2",
+      "title": "Le nombre e, somme d'inverses de factorielles",
+      "en_title": "The number e as a sum of reciprocals of factorials",
+      "category": "recherche",
+      "noeuds": ["exponentielle", "factorielle"],
+      "themes": ["Exponentielle", "Suites", "Dérivation"],
+      "note": "Développement de e en série : hors programme du lycée. La factorielle, vue en Terminale spé, est définie dans l'énoncé."
+    },
+    {
+      "key": "P04",
+      "section": "S2",
+      "title": "Le nombre e est irrationnel",
+      "en_title": "The number e is irrational",
+      "category": "recherche",
+      "noeuds": ["irrationnels", "absurde", "exponentielle"],
+      "themes": ["Exponentielle", "Logique et raisonnement", "Nombres réels et intervalles"],
+      "note": "Irrationalité de e : hors programme du lycée. L'encadrement de e par les inverses de factorielles est admis dans l'énoncé."
+    }
+  ]
+}
