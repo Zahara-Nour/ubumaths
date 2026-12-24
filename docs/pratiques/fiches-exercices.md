@@ -207,7 +207,7 @@ le typage d'un script avec `tsgo --noEmit -p` sur un tsconfig temporaire qui l'i
 
 Première spécialité, thème Suites : **17 « grands classiques »** (2026-12-24) — section « Grands
 classiques » ajoutée à la fiche Applications `2d043bf5` (10 ex. : Koch, Hanoï, Fibonacci…) et fiche
-neuve **« Suites · Pour aller plus loin »** (catégorie `going_further` : « Vers la Terminale », 4 ex. aux
+neuve **« Suites · Pour aller plus loin »** `11ba7893` (catégorie `going_further` : « Vers la Terminale », 4 ex. aux
 points de Terminale spécialité ; « Au-delà du programme », 3 ex. à case « Hors programme ») —
 `create-suites-classiques-1spe.ts` (`--publier` : David), sources dans
 `data/fiches/suites-classiques-1spe/`. ⚠️ Pour ajouter un tag à un exercice déjà en base, insérer le
