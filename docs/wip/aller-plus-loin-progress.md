@@ -7,8 +7,8 @@ _Mis à jour le 2026-12-24, fiche « Grands classiques » à part._
 - **État** : pilote « Suites » publié en brouillon (#4548) : Applications `2d043bf5`, « Pour aller plus loin »
   `11ba7893`. Mention « Facultatif » retirée (#4550). PR « Grands classiques » : catégorie `classics`
   (migration `20261224122645`) et `scripts/deplacer-classiques-suites-1spe.ts`, essayé en local, simulé en prod.
-- **Prochaine action** : traiter la revue du script et l'audit de la migration, vérifier #4550 mergée, ouvrir la PR,
-  merger ; ensuite `db:migrate` ; puis corriger d'après la relecture, puis thème suivant.
+- **Prochaine action** : merger #4550 puis la PR « Grands classiques » (audit et revue traités) ; ensuite
+  `db:migrate`, depuis `main` ; puis corriger d'après la relecture, puis thème suivant.
 - **En attente de David**, dans l'ordre : (1) un `deploy:prod` (retire la mention, montre la case « Hors
   programme », apprend la catégorie au site) ; (2) `pnpm tsx scripts/deplacer-classiques-suites-1spe.ts --publier` ;
   (3) relire les trois fiches.
