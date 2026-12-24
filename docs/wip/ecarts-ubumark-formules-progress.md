@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-24, avant toute PR._
 
 - **État** : L248, V363 et V362 codés, testés et poussés, sans PR. `security-auditor` (2026-12-24) : rien de bloquant, `db:migrate` permis. `code-reviewer` : rien de bloquant, suites à donner ci-dessous.
 - **Prochaine action** : (1) rollback de la migration `20261224003924` : ajouter `and v.variations #>> r.champ::text[] is not null`, rejouer son test ; (2) suites de la revue de code (section du même nom) ; (3) `check:incremental` et `pnpm voir /dev/cadres --compte admin` si pas encore vus verts ; (4) PR unique, merge, `db:migrate`, clore le lot.
-- **En attente de David** : accord sur le texte du commentaire à poster sur arnog/mathlive#3184 (il finit en disant qu'il a été fait à l'aide d'une IA).
+- **En attente de David** : rien.
 - **Pièges** : le chapeau est faux dans tous les navigateurs, pas seulement WebKit.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-ubumark-formules`, `fix/ecarts-ubumark-formules`.
 
@@ -58,19 +58,6 @@ inchangés. Fichiers à patcher : `mathlive.mjs`, `mathlive.min.mjs`, `mathlive-
 - **Listes `SPECIALS` / `SPECIAL_BLOCK_LANGUAGES`** : complètes aujourd'hui ; un test qui les compare éviterait un oubli.
 - Laissés : faux positif rare de la virgule (`Pile: 2,5 €`), chemin relatif du test.
 
-## Brouillon du commentaire pour arnog/mathlive#3184 (à faire valider par David avant de poster)
+## Commentaire amont
 
-> I measured this fix in real browsers, since the description says browser rendering was not run.
->
-> Setup: published 0.111.4 `mathlive.min.mjs` against the same file with only this PR's formula applied, read-only `<math-field>` at 32px. Accent width / base width, in px:
->
-> | LaTeX             | Chromium 158, before | Chromium 158, after | WebKit 27.2, before | WebKit 27.2, after |
-> | ----------------- | -------------------- | ------------------- | ------------------- | ------------------ |
-> | `\widehat{ABC}`   | 39.8 / 75.6          | 75.6 / 75.6         | 34.6 / 69.8         | 69.8 / 69.8        |
-> | `\widetilde{ABC}` | 39.8 / 75.6          | 75.6 / 75.6         | 34.6 / 69.8         | 69.8 / 69.8        |
-> | `\overarc{ABC}`   | 39.8 / 75.6          | 75.6 / 75.6         | 34.6 / 69.8         | 69.8 / 69.8        |
-> | `\widehat{A}`     | 11.8 / 24            | 24 / 24             | 11.8 / 24           | 24 / 24            |
->
-> After the fix, every accent starts at the left edge of its base. In the screenshots, `\hat{A}` and `\vec{u}` look the same before and after. I did not run the MathLive test suite.
->
-> This comment and these measurements were made with the help of an AI.
+Posté le 2026-12-24 avec l'accord de David : <https://github.com/arnog/mathlive/pull/3184#issuecomment-8015211282>. Texte et mesures y sont.
