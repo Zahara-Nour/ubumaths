@@ -10,7 +10,6 @@ const dossiers: string[] = [];
 function planValide() {
 	return {
 		grades: ['1_SPE'],
-		topic: 'Probabilités',
 		duration_minutes: 55,
 		calculator: 'forbidden',
 		description: 'Calculatrice interdite.',

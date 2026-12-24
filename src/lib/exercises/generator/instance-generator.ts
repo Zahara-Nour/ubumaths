@@ -360,8 +360,6 @@ function generateVariationsInstance(
 		category: exercise.category,
 		tags: exercise.tags,
 		source: exercise.source,
-		grades: exercise.grades,
-		topic: exercise.topic,
 
 		// Instance-specific data
 		seed,

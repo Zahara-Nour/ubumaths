@@ -54,12 +54,6 @@ const tagsSchema = z
 	.default([])
 	.transform((tags) => tags.filter(Boolean)); // Remove empty strings
 
-/**
- * Schema for grades array - uses centralized grade validation
- * Accepts only valid GradeCode values from the unified grade system
- */
-const gradesSchema = z.array(gradeCodeSchema).optional();
-
 // ============================================================================
 // EXPORT FORMAT SCHEMA
 // ============================================================================
@@ -149,11 +143,7 @@ const exerciseExportSchemaV1 = z.object({
 
 	// Content (required)
 	statement_md: z.string().trim().min(1, 'Exercise statement cannot be empty'),
-	solution_md: z.string().trim().min(1, 'Exercise solution cannot be empty'),
-
-	// Additional metadata
-	grades: gradesSchema,
-	topic: z.string().trim().optional()
+	solution_md: z.string().trim().min(1, 'Exercise solution cannot be empty')
 });
 
 /**
@@ -189,12 +179,10 @@ const exerciseExportSchemaV2 = z.object({
 	solution_md: z.string().trim().min(1, 'Exercise solution cannot be empty'),
 
 	// Additional metadata
-	grades: gradesSchema,
 	// « Possible aussi en… » (ADR 0058) : absent des exports antérieurs
 	extra_grades: z.array(gradeCodeSchema).max(18).optional(),
 	// Hors programme : absent des exports antérieurs ; la base exige alors un niveau ci-dessus
 	off_programme: z.boolean().optional(),
-	topic: z.string().trim().optional(),
 
 	// Variations system
 	variations: z.array(exerciseVariationSchema).optional(),
@@ -272,9 +260,7 @@ export const exerciseFrontmatterSchema = z.object({
 	source: z.string().trim().optional(),
 	category: categorySchema,
 	format: z.enum(EXERCISE_FORMAT_VALUES).optional(),
-	tags: tagsSchema,
-	grades: gradesSchema,
-	topic: z.string().trim().optional()
+	tags: tagsSchema
 });
 
 /**

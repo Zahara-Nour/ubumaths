@@ -473,7 +473,9 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   qui ne peut pas revenir (disparu, notion ou thème archivés et pas déjà posés, point hors des notions de l'exercice, numéro de
   sujet pris par un autre exercice) est écarté et l'exercice revient sans lui : le compte rendu JSON
   le signale, le fichier SQL l'écarte sans rien dire. Les listes de référence elles-mêmes (arbre,
-  thèmes, points, sujets) ne sont pas sauvegardées. Test :
+  thèmes, points, sujets) ne sont pas sauvegardées. Une sauvegarde d'avant le 2026-12-24 peut porter le
+  thème libre (`topic`), les niveaux cochés (`grades`) et la notion principale (`is_primary`) : elle est
+  acceptée, ces champs sont ignorés (ADR 0058). Test :
   `tests/integration/sauvegarde-exercices-rangement.test.ts`.
   Le titre anglais (`exercises.translations`) est sauvegardé et restauré ; une sauvegarde antérieure
   à la colonne ne l'efface pas à la restauration. De même pour « possible aussi en… »

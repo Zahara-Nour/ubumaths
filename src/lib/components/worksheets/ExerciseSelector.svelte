@@ -434,7 +434,7 @@
 							{@const selected = isSelected(exercise.id)}
 							{@const disabled = alreadyAdded || (!selected && !canSelectMore)}
 							{@const content = getExerciseContentSafe(exercise)}
-							{@const shownGrades = displayedGrades(exercise.level, exercise.grades)}
+							{@const shownGrades = displayedGrades(exercise.level)}
 
 							<div
 								class="flex items-start gap-3 rounded-lg border p-3 transition-colors hover:bg-muted/50 {selected &&

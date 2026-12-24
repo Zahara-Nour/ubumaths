@@ -354,8 +354,8 @@ Le Markdown → Typst lui-même vit dans ubumark : `src/lib/ubumark/generators/t
 est en consultation seule, `read_only` — [composants-ui.md § BackLink](../pratiques/composants-ui.md#backlink--bouton-retour-obligatoire)).
 
 `ExerciseSelector.svelte` (choisir les exercices d'une fiche, `GET /api/exercises`) et son aperçu
-`ExercisePreview.svelte` montrent le **niveau calculé** de chaque exercice, à défaut ses niveaux
-cochés (`displayedGrades`, ADR 0058 ; détail dans [exercices.md](exercices.md)). Ses
+`ExercisePreview.svelte` montrent le **niveau calculé** de chaque exercice et « possible aussi
+en… » (`displayedGrades`, ADR 0058 ; détail dans [exercices.md](exercices.md)). Ses
 filtres sont ceux de la bibliothèque (`ExerciseFiltersPanel`, dont « Pas encore donné à » une classe,
 qui cache ce qu'elle a déjà eu), gardés dans l'adresse de la fiche ;
 leurs listes viennent du chargement de la page (`filterOptions`), dont l'arbre sert aussi aux notions.
@@ -445,8 +445,8 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
   via `getExerciseContentSafe` / `generateExerciseInstance` (`src/lib/exercises/`) ;
   `worksheet_exercises.variation_index` force une variation. Les **fonctions déclarées**
   (`generic_functions`) suivent l'exercice jusqu'au PDF. Le **sens de `AB`** (longueur ou produit,
-  `capital_pairs`) aussi : résolu depuis le thème de l'exercice (`exerciseCapitalPairs`,
-  `Graphes et matrices` ou physique → produit, sinon longueur), à la génération de l'instance
+  `capital_pairs`) aussi : résolu depuis les thèmes de l'exercice (`exerciseCapitalPairs`,
+  groupe Matrices ou Graphes → produit, sinon longueur), à la génération de l'instance
   (`buildWorksheetCopy`) et par les API qui composent la vue élève
   (`StudentExerciseView.capital_pairs` : le sens, pas le thème). Une instance stockée sans le
   champ s'imprime comme avant (produit).

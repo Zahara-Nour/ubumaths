@@ -109,8 +109,8 @@
 		guided: 'Rookie'
 	};
 
-	// Niveau calculé, à défaut les niveaux cochés (ADR 0058)
-	const shownGrades = $derived(displayedGrades(data.exercise.level, data.exercise.grades));
+	// Niveau calculé et « possible aussi en… » (ADR 0058)
+	const shownGrades = $derived(displayedGrades(data.exercise.level));
 	// Mention d'après le tag ; un visiteur sans compte ne lit pas les tags, il ne la voit pas
 	const greatClassic = $derived(isGreatClassic(data.exercise.tags));
 	const hasVariations = $derived(isVariationsExercise(data.exercise));

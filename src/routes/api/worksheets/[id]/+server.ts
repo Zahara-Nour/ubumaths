@@ -5,6 +5,7 @@
  * DELETE - Delete worksheet (draft only)
  */
 
+import { EXERCISE_THEME_LINKS } from '#lib/server/exercise-themes.ts';
 import { error } from '@sveltejs/kit';
 import {
 	assertWorksheetVersionEditable,
@@ -123,7 +124,7 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 				title,
 				translations,
 				variables,
-				topic,
+				${EXERCISE_THEME_LINKS},
 				off_programme
 			),
 			${WORKSHEET_LINE_VERSION}

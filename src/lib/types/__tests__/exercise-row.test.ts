@@ -12,11 +12,9 @@ const row = (overrides: Partial<ExerciseRow> = {}): ExerciseRow => ({
 	slug: null,
 	title: null,
 	source: null,
-	topic: null,
 	category: 'application',
 	distribution_mode: 'per_student',
 	is_public: false,
-	grades: ['3'],
 	generic_functions: null,
 	variables: [{ name: 'a', expression: '{{1..10}}' }],
 	variations: null,
@@ -52,7 +50,7 @@ describe('toExercise', () => {
 	});
 
 	it('écarte un niveau que l’application ne connaît pas', () => {
-		expect(toExercise(row({ grades: ['3', 'terminale-euro'] })).grades).toEqual(['3']);
+		expect(toExercise(row({ extra_grades: ['3', 'terminale-euro'] })).extra_grades).toEqual(['3']);
 	});
 
 	it('rend les colonnes jsonb non listées comme absentes', () => {
@@ -69,7 +67,6 @@ describe('toExercise', () => {
 
 		expect(exercice.slug).toBeUndefined();
 		expect(exercice.title).toBeUndefined();
-		expect(exercice.topic).toBeUndefined();
 		expect(exercice.generic_functions).toBeUndefined();
 	});
 

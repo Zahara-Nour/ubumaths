@@ -86,7 +86,6 @@ verif/           facultatif : vérification des calculs (assert_all.py en fracti
 ```json
 {
 	"grades": ["1_SPE"],
-	"topic": "Probabilités",
 	"duration_minutes": 55,
 	"calculator": "forbidden",
 	"description": "Calculatrice interdite. Rédiger les calculs et justifier les réponses sur la copie.",
@@ -111,10 +110,10 @@ verif/           facultatif : vérification des calculs (assert_all.py en fracti
 
 - **Un sujet = une fiche** de type `assessment`. Deux sujets (A, B) quand des élèves voisins ne
   doivent pas avoir le même : même structure, même difficulté, **aucun résultat commun**.
-- `grades` et `topic` : ceux des fiches du thème (`topic` est le thème en base, par exemple
-  `Probabilités`) ; `category` : une catégorie d'exercice de l'application (`automatisme`,
+- `grades` : les niveaux de la fiche. Ceux d'un exercice se calculent, et ses thèmes se cochent après
+  coup sur sa page ([ADR 0058](../adr/0058-classement-des-exercices.md)) ; `category` : une catégorie d'exercice de l'application (`automatisme`,
   `application`…).
-- **Titres uniques** : un titre d'exercice ne doit exister ni dans le plan ni dans le thème en base ;
+- **Titres uniques** : un titre d'exercice ne doit exister ni dans le plan ni parmi les exercices du prof ;
   suffixer par le sujet, « (sujet A) ».
 - `generic_functions` (facultatif, par exercice) : lettres lues comme des fonctions (`f`, `g`).
   Inutile pour `P(A)` en probabilités, qui s'affiche bien sans. ⚠️ `evaluation:verifier` les passe

@@ -382,9 +382,9 @@ describe('filtres de la banque d’exercices', () => {
 
 	describe('Niveau', () => {
 		it('possible au niveau choisi, ceux de ce niveau exactement en tête', async () => {
-			const third = await exercise({ grades: ['3'] });
-			const second = await exercise({ grades: ['2'] });
-			const first = await exercise({ grades: ['1_SPE'] });
+			const third = await exercise({ extraGrades: ['3'] });
+			const second = await exercise({ extraGrades: ['2'] });
+			const first = await exercise({ extraGrades: ['1_SPE'] });
 
 			const ids = await search({ p_level: '2' });
 			expect(ids).toEqual([second, third]);
@@ -392,13 +392,13 @@ describe('filtres de la banque d’exercices', () => {
 		});
 
 		it('« seulement ce qui est nouveau à ce niveau »', async () => {
-			await exercise({ grades: ['3'] });
-			const second = await exercise({ grades: ['2'] });
+			await exercise({ extraGrades: ['3'] });
+			const second = await exercise({ extraGrades: ['2'] });
 
 			expect(await search({ p_level: '2', p_new_only: true })).toEqual([second]);
 		});
 
-		it('le niveau calculé passe avant le niveau coché', async () => {
+		it('les niveaux cochés autrefois ne comptent plus (ADR 0058)', async () => {
 			const notion = await node(branchId);
 			await service.from('curriculum_points').insert({
 				code: `TST-${crypto.randomUUID().slice(0, 8)}`,
@@ -407,20 +407,20 @@ describe('filtres de la banque d’exercices', () => {
 				grade: '1_SPE',
 				node_id: notion
 			});
-			const computed = await exercise({ nodeIds: [notion], grades: ['3'] });
+			const computed = await exercise({ nodeIds: [notion], grades: ['2'] });
 
 			expect(await search({ p_level: '2' })).not.toContain(computed);
 			expect(await search({ p_level: '1_SPE' })).toContain(computed);
 		});
 
 		it('« possible aussi en… » compte', async () => {
-			const extra = await exercise({ grades: ['1_SPE'], extraGrades: ['2'] });
+			const extra = await exercise({ extraGrades: ['2'] });
 			expect(await search({ p_level: '2', p_new_only: true })).toEqual([extra]);
 		});
 
-		it('« Sans niveau » : ni calculé, ni coché, ni exception', async () => {
-			const none = await exercise();
-			await exercise({ grades: ['2'] });
+		it('« Sans niveau » : ni calculé, ni exception', async () => {
+			const none = await exercise({ grades: ['3'] });
+			await exercise({ extraGrades: ['2'] });
 
 			expect(await search({ p_level: 'none' })).toEqual([none]);
 		});
