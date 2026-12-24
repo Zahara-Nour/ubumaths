@@ -1,0 +1,12 @@
+{
+	"title": "Vrai ou faux : x sin(x), convexité et fonction mystère",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": ["limites-fonctions", "convexite", "calcul-integral", "equations-differentielles"],
+	"points": ["TSPE-580", "TSPE-420", "TSPE-488", "TSPE-466", "1SPE-238"],
+	"tags": ["python"],
+	"official": "26-MATJ1PO1",
+	"notes": [
+		"Affirmation 2 : « convexe sur l'intervalle sur [−2 ; +∞[ » corrigé en « convexe sur l'intervalle [−2 ; +∞[ »."
+	]
+}

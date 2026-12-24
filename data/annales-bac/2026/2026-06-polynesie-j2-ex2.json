@@ -1,0 +1,30 @@
+{
+	"title": "La suite récurrente de la fonction ln(8x³ − 1)",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"derivation",
+		"logarithme",
+		"continuite-tvi",
+		"suites",
+		"recurrence",
+		"limites-suites"
+	],
+	"points": [
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"1SPE-377",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432",
+		"TSPE-392"
+	],
+	"tags": ["python"],
+	"official": "26-MATJ2PO1",
+	"notes": [
+		"« le fonction f » corrigé en « la fonction f » ; A.1 : « Montrer pour tout x […], on a » corrigé en « Montrer que, pour tout x […], on a ».",
+		"Le sujet annonce des parties A et B indépendantes, mais la partie B utilise f, sa croissance et α : énoncé gardé, remarque dans la correction."
+	]
+}
