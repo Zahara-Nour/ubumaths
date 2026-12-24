@@ -182,7 +182,7 @@ import { expectedParametricLatex } from '../parametric/parametric-line-answer';
 import { formatParametricAnswer, parseParametricAnswer } from '../parametric/parametric-lines';
 import { evaluateConditions } from './condition-evaluator';
 import { createRandomSource, randomIndex, type RandomSource } from '#lib/utils/random.ts';
-import { createLogger } from '#lib/utils/logger.ts';
+import { createServerLogger } from '#lib/utils/logger.ts';
 import { expectedInRequiredUnit } from '#lib/questions/units/required-unit.ts';
 import {
 	IMPOSSIBLE_EXPECTED,
@@ -190,7 +190,8 @@ import {
 	isImpossibleExpected
 } from '#lib/questions/impossible-answer.ts';
 
-const logger = createLogger('questions/generator/instance-generator');
+// Journaliseur serveur : `createLogger` est muet en production
+const logger = createServerLogger('questions/generator/instance-generator');
 
 /** Rendu à la place du message d'un bug : il ne dirait rien à l'auteur du modèle */
 const INTERNAL_ERROR_MESSAGE = 'Erreur interne du générateur de questions';

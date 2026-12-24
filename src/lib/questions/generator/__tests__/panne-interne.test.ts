@@ -11,6 +11,9 @@ import type { QuestionTemplate } from '../../types';
 
 const { failure } = vi.hoisted(() => ({ failure: { error: undefined as unknown } }));
 
+// Comme en production : `createLogger` y est muet, la trace doit quand même exister
+vi.mock('$app/env', () => ({ dev: false, browser: false, building: false }));
+
 vi.mock('../correction-generator', () => ({
 	generateCorrection: (instance: unknown) => {
 		if (failure.error !== undefined) throw failure.error;
@@ -58,7 +61,9 @@ describe('L254 : bug du générateur et raison de l’auteur', () => {
 			internal: true
 		});
 		expect(consoleError).toHaveBeenCalledTimes(1);
-		expect(consoleError.mock.calls[0]).toContain(error);
+		const logged = JSON.stringify(consoleError.mock.calls[0]);
+		expect(logged).toContain(error.message);
+		expect(logged).toContain('panne-interne.test.ts'); // la pile
 	});
 
 	it.each([
