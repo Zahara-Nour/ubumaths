@@ -2,18 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, migration de contenu commitée, PR à ouvrir._
+_Lot clos le 2026-12-24._
 
-- **État** : PR #4536 mergée et **en production** (0.175.0). Migration de contenu des 5 modèles publiés du lot 1,
-  `20261224094807_questions_epures_lot1_contenu.sql`, commitée en local (non poussée) ; seuls `nommer:` et les
-  croisements échangés changent ; test d'intégration vert (8 cas, rollback compris).
-- **Prochaine action** : retour du `security-auditor` (le relancer si perdu), puis PR, `check:migrations --pr <n>`,
-  merge, `migration list --linked`, `db:migrate`, vérification en prod. Ensuite barrer V366, clore le lot dans
-  `ecarts-lots.md`, archiver ce journal.
-- **En attente de David** : rien.
-- **Pièges** : migration d'une autre session en attente → ne pas pousser ; les 3 modèles du lot 2 ne sont pas en
-  base, ils relèvent du chantier `epures-achras` (leurs JSON portent déjà `nommer:`).
-- **Worktree** : `ubumaths-wt-epures-corrige-contenu`, branche `fix/epures-corrige-contenu`.
+- **État** : fini. PR #4536 (clé `nommer:`) et #4541 (contenu des 5 modèles publiés du lot 1) mergées ; migration
+  appliquée en prod et relue en base (14 variations). V366 clos.
+- **Reste ailleurs** : les 3 modèles du lot 2 ne sont pas en base ; leurs JSON portent déjà `nommer:`, ils relèvent
+  du chantier `epures-achras`.
+- **Worktree** : aucun.
 
 ## Relevé (2026-12-24)
 
