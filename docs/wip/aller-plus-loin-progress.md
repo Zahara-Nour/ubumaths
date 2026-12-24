@@ -2,15 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, PR 2 prête à partir._
+_Mis à jour le 2026-12-24, après #4539 (PR 2 mergée, migration en prod)._
 
-- **État** : PR 1 (#4532) sur `main`. PR 2 (#4539 : hors programme, grand classique) codée, testée, relue. Rien n'est déployé.
-- **Prochaine action** : PR 2 ouverte et mergée ? Puis `db:migrate` (migration `20261224070502`, additive). Ensuite le pilote.
-- **En attente de David** : sa liste des grands classiques de « Suites » en 1re spé, pour le pilote.
-- **Pièges** : la ligne `exercises` est lue par les élèves, la note du prof reste dans sa table.
-  La base refuse la case et un point du programme ensemble : décocher avant de poser les points, recocher après.
+- **État** : PR 1 (#4532) et PR 2 (#4539) sur `main` ; migration `20261224070502` appliquée en prod. Code pas encore déployé.
+- **Prochaine action** : pilote « Suites » en 1re spé (comportement 10), dès que David a donné sa liste.
+- **En attente de David** : sa liste des grands classiques de « Suites » en 1re spé ; un `pnpm deploy:prod` quand il veut.
+- **Pièges** : la case « Hors programme » n'existe à l'écran en prod qu'après le déploiement.
+  La base refuse la case et un point du programme ensemble : retirer les points, puis cocher.
+  La note du prof reste dans sa table : la ligne `exercises` est lue par les élèves.
   « Approfondissement » = points facultatifs du BO, « Classique » = format d'exercice.
-- **Worktree / branche** : `ubumaths-wt-aller-plus-loin`, `feat/aller-plus-loin-pr2`.
+- **Worktree / branche** : aucun, à créer pour le pilote.
 
 ## But
 
@@ -78,7 +79,7 @@ compris) ; la **note**, par l'auteur de l'exercice et l'admin seulement, donc ho
 ## Découpage
 
 - [x] **PR 1** — catégorie de fiche, mention à l'écran et au PDF, rangement dans le chapitre (7, 8, 9)
-- [x] **PR 2** — case, note, niveau, points, tag « grand classique », avertissement en évaluation (1 à 6, 11)
+- [x] **PR 2** (#4539) — case, note, niveau, points, tag « grand classique », avertissement en évaluation (1 à 6, 11)
 - [ ] **Pilote** — « Suites » en 1re spé : liste des grands classiques, fiche « Pour aller plus loin » (10) ; relecture de David
 - [ ] Autres chapitres, après la relecture du pilote ; sort des sections « Pour aller plus loin » existantes
 
