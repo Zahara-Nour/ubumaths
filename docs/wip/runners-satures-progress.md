@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23 au soir, après #4499 et la lecture de la doc de Vercel._
+_Mis à jour le 2026-12-24 au matin, après le relevé de la deuxième nuit._
 
 - **État** : PR 1 (#4446), PR 2 (#4452), PR 3 (#4463), PR 4 (#4472), PR 5 (#4497, partage des tests ciblés entre les shards au-delà de 50) et PR 6 (#4499, calcul des tests liés en échec → job rouge au lieu de la suite entière) mergées.
-- **Prochaine action** : (1) regarder la première PR en portée « cible » avec plus de 50 tests liés : durée des deux shards client, et `--shard` avec des fichiers nommés sur le projet `client (chromium)` ; (2) compter les passages de `suite-entiere-main.yml` sur la deuxième nuit (du 23 au 24/12) : si des créneaux sautent encore, proposer à David un cron horaire ; (3) décision 2 de David (essai de « Vercel pendant la CI de la version », amende l'ADR 0021) ; puis décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards).
-- **En attente de David** : qu'il demande une mise en prod. Il a dit oui (2026-12-23) à l'essai de la décision 2 pendant sa prochaine mise en prod : dès qu'il la demande, suivre le protocole « Essai de la décision 2 » (fin de journal) au lieu d'un `deploy:prod` ordinaire, et le lui rappeler avant de commencer. **Reporté le 2026-12-24 par David** : la mise en prod de ce jour a été ordinaire ; l'essai se fait à la suivante, après avoir vérifié chez Vercel que les Deployment Checks (« CI Summary ») retiennent bien la mise en ligne (sinon la version serait en ligne avant ses tests). Les points (1) et (2) de la prochaine action n'attendent pas.
+- **Prochaine action** : (1) cron horaire de `suite-entiere-main.yml` si David dit oui (question posée le 2026-12-24 : 3 passages sur 10 créneaux la deuxième nuit) : petite PR, `23 * * * *` ; (2) décision 2 de David (essai de « Vercel pendant la CI de la version », amende l'ADR 0021) ; puis décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards). Le partage des tests ciblés (PR 5) est vérifié en CI : relevé du 2026-12-24.
+- **En attente de David** : (a) oui ou non au cron horaire de la suite entière sur `main` ; (b) qu'il demande une mise en prod. Il a dit oui (2026-12-23) à l'essai de la décision 2 pendant sa prochaine mise en prod : dès qu'il la demande, suivre le protocole « Essai de la décision 2 » (fin de journal) au lieu d'un `deploy:prod` ordinaire, et le lui rappeler avant de commencer. **Reporté le 2026-12-24 par David** : la mise en prod de ce jour a été ordinaire ; l'essai se fait à la suivante, après avoir vérifié chez Vercel que les Deployment Checks (« CI Summary ») retiennent bien la mise en ligne (sinon la version serait en ligne avant ses tests).
 - **Pièges en cours** : un job de tests rouge « Calcul des tests liés en échec » se relance (si l'échec revient : étiquette `ci-complete` puis « Re-run all jobs », pas « Re-run failed jobs ») ; vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`) ; un rouge de `suite-entiere-main.yml` est rejoué au passage suivant, qui peut venir 2 à 7 heures plus tard (créneaux sautés par GitHub) ; un test qui lit les séries doit écrire `scripts/series/chapitres` en clair ; une autre session tient `ubumaths-wt-faille-parse5` : ne pas y toucher.
 - **Worktree / branche** : aucun.
 
@@ -229,6 +229,14 @@ Limite relevée par la revue de la PR 5, soumise à David le 2026-12-23. Deux co
 
 - **Portée « cible » au-delà de 50 tests** : aucune PR concernée depuis la PR 5 (mergée à 16 h 51 UTC). Seule PR ouverte depuis : #4500, des modèles de questions (contenu).
 - **`suite-entiere-main.yml`** : 3 passages programmés en 15 heures (22/12 23 h 20, 23/12 6 h 17 et 14 h 04 UTC), tous verts, pour un cron toutes les 2 heures. La deuxième nuit reste à compter le 24/12.
+
+## Relevé du 2026-12-24 au matin (07:30 UTC)
+
+- **Partage des tests ciblés (PR 5) vu en CI** : une seule PR en portée « cible » au-delà de 50 tests liés sur les 42 runs de PR depuis le merge de #4497, branche `fix/ecarts-fiches-corrections-2` (run 51409906714, vert). Les 42 runs : 16 en « plus de 200 tests liés », 4 avec 50 tests liés au plus ou aucun, 1 partagé, les autres hors portée « cible » (contenu, complet).
+  - `--shard` avec des fichiers nommés marche sur le projet navigateur : 98 fichiers client liés, 49 lancés par shard (317 et 418 tests), sans doublon ni oubli. Côté serveur : 161 fichiers liés, 40 + 40 + 40 + 41.
+  - Shards client : 229 s et 275 s, contre 655 à 674 s pour le shard 1 avant le partage (197 fichiers sur un seul runner). Shards serveur : 132 à 176 s.
+  - Le job le plus long du run est Type Check (498 s) : l'attente de la PR ne tient plus qu'à lui (décision 3).
+- **Suite entière sur `main`, deuxième nuit** (cron `23 */2 * * *`) : 3 passages sur les 10 créneaux de 12:23 UTC le 23 à 06:23 UTC le 24 (14:04, 20:00, 00:31 UTC, tous verts, 9 à 12 min). Écarts entre deux passages : 7 h 47, 5 h 56, 4 h 31 ; rien depuis 00:31 à 07:21 UTC, alors que `main` a reçu 102 commits. Les créneaux sautent toujours : cron horaire proposé à David.
 
 ## Essai de la décision 2 : ce que la doc de Vercel dit, et ne dit pas (2026-12-23)
 
