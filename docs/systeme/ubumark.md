@@ -120,7 +120,9 @@ ni couleur, ni formule trop longue ou porteuse de commandes douteuses (écrite a
 **David, ou Claude pour lui** — avant d'enregistrer des énoncés ou des corrigés en base,
 `pnpm check:ubumark <dossier>` relit chaque fichier : formule qui ne se lit pas, lettre grecque
 sans antislash, `CM` lu comme `C × M`, courbe ou figure hors de sa fenêtre, et les erreurs d'une
-douzaine de blocs (horloge, opération, monnaie, cubes, Scratch…), pas de tous.
+douzaine de blocs (horloge, opération, monnaie, cubes, Scratch…), pas de tous. Il signale aussi une
+commande que MathLive ne connaît pas, un bloc refusé (affiché en code brut) et un arbre de
+probabilités écrit avec une virgule (`A:0,25` donne une probabilité 0 : écrire `A:0.25`).
 
 **L'élève** ne voit jamais ubumark : il voit le texte mis en forme, les dessins, les cases.
 
@@ -270,6 +272,11 @@ _Vérifié le 2026-12-08._
   `style`. Recalé au rendu paresseux de MathLive, au changement de taille, à la fin d'une
   transition. Tests : `src/lib/components/markdown/__tests__/cadre-mesure.svelte.test.ts`. À revoir
   si arnog/mathlive#3108 (`\enclose{roundedbox}` à la taille du contenu) est publiée.
+- **Chapeau des angles** (`\widehat`, `\widetilde`, `\overarc` ; V362) : MathLive, de 0.108.0 à 0.111.4,
+  pousse l'accent d'une demi-largeur vers la droite. Notre copie est corrigée par
+  `patches/mathlive-0.111.4.patch`, avec la formule d'arnog/mathlive#3184 ; garde :
+  `src/lib/utils/__tests__/mathlive-chapeau.test.ts`. Monter ou retirer le patch :
+  [environnement-de-dev](../pratiques/environnement-de-dev.md).
 - **Instanciation** des modèles : `src/lib/questions/generator/instance-generator.ts`
   (`generateInstance`) et `src/lib/questions/generator/content-resolver.ts` appellent le paramétrage.
 
@@ -3934,8 +3941,11 @@ Passe chaque `.md` du dossier : formules `~…~` et `$…$` en erreur rouge, let
 de fonction non déclaré, `CM` lu `C·M`), grec sans antislash (`findBareGreekNames`), `\unit`
 résiduel, blocs ` ```courbe ` / ` ```figure ` en erreur ou hors fenêtre, blocs ` ```horloge `,
 ` ```operation `, ` ```collection `, ` ```monnaie `, ` ```partage `, ` ```cubes `, ` ```solide `,
-` ```patron ` et ` ```scratch ` en erreur (dans les choix d'un ` ```choix ` aussi). Sortie 1 si un
-problème. À lancer **avant** d'écrire des énoncés ou corrigés en base.
+` ```patron ` et ` ```scratch ` en erreur (dans les choix d'un ` ```choix ` aussi).
+`scripts/lib/controle-ubumark.ts` ajoute : commande inconnue de MathLive (`validateLatex`), bloc
+refusé par son parseur (un `code-block` d'un langage de `SPECIAL_BLOCK_LANGUAGES`), et pour
+` ```probtree ` la virgule décimale (`A:0,25` est lu « probabilité 0, issue 25 ») et une somme
+différente de 1. Sortie 1 si un problème. À lancer **avant** d'écrire des énoncés ou corrigés en base.
 
 _Vérifié le 2026-12-08._
 
