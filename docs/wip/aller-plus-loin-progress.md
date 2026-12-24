@@ -2,22 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, outillage mergé (#4561), liste de 1re spé validée._
+_Mis à jour le 2026-12-24, règle de niveau adoptée, PR en préparation._
 
-- **État** : pilote « Suites » validé (fiches `8f3c2580` et `11ba7893`, brouillons). `pnpm classiques:creer`,
-  `pnpm classiques`, skill `/classiques-chapitre` et [classiques-lots.md](classiques-lots.md) sur `main`.
-  [Liste de 1re spé](classiques-liste-1spe.md) validée sans retrait.
-- **Prochaine action** : une fois la règle de niveau tranchée, l'écrire dans la skill et le script (refus d'un exercice de
-  l'année suivante sans la mention), relire en entier les 4 « Vers la Terminale » du pilote et les 9 exercices des sections
-  « Pour aller plus loin (terminale) » ; puis retirer « attend » des 7 lots et `pnpm classiques lancer --essai`, `lancer`.
-- **En attente de David** : **règle de niveau**. Il refuse un exercice marqué Terminale seulement dans une fiche de 1re
-  (corrige le comportement 5 de la phase 0). Proposé : « Terminale, possible aussi en 1re spé » (`extra_grades`) si l'énoncé
-  explique toute la notion nouvelle ; sinon pas dans une fiche de 1re.
-  Fait le 2026-12-24 : thèmes et titres anglais des 17 du pilote, écrits en prod.
+- **État** : outillage sur `main` (#4561) ; [liste de 1re spé](classiques-liste-1spe.md) validée ; thèmes et titres anglais du
+  pilote écrits en prod. **Règle de niveau validée par David** (ADR 0058, amendement) : codée, testée, énoncés contrôlés ;
+  commitée sur la branche, revue `code-reviewer` lancée, **pas encore de PR**.
+- **Prochaine action** : relancer la revue si son résultat est perdu, corriger, ouvrir la PR, `pnpm pr:merger`. Au merge, sur
+  `main` : retirer « attend la règle de niveau » des 7 lots de 1re spé dans [classiques-lots.md](classiques-lots.md), puis
+  `pnpm classiques lancer --essai` et `pnpm classiques lancer` (second degré, dérivation, exponentielle).
+- **En attente de David** (après le merge et `git pull`) : lancer
+  `! pnpm tsx scripts/classiques/marquer-possible-aussi-1spe.ts --publier` (six exercices, simulation conforme).
 - **Pièges** : la base refuse la case « Hors programme » et un point du programme ensemble : retirer les points d'abord.
   Défauts du PDF contournés dans les textes : V372 à V374 (`v_nu_n`, `\phantom`, `\varphi`). Un même titre de fiche
   (« Suites · Grands classiques ») est permis à deux niveaux, pas deux fois au même niveau.
-- **Worktree / branche** : aucun (retirés au merge de #4561).
+- **Worktree / branche** : `ubumaths-wt-aller-plus-loin-niveau`, `feat/aller-plus-loin-niveau`.
 
 ## But
 
@@ -34,7 +32,8 @@ suivante, savoir-faire d'anciens programmes, recherche), sans brouiller les fich
 | Grands classiques       | Les outils du programme suffisent → fiche **« Grands classiques »** (à part, trop long pour Applications) ; sinon → « Pour aller plus loin » |
 
 Aller plus loin est un rapport entre l'exercice et la classe, pas une propriété de l'exercice : un
-exercice de Terminale donné en 1re reste un exercice de Terminale.
+exercice de Terminale donné en 1re reste un exercice de Terminale, marqué « possible aussi en 1re spé »
+quand son énoncé suffit à un élève de 1re (règle du 2026-12-24).
 
 ## Phase 0 — comportements validés (David, 2026-12-24)
 
@@ -45,7 +44,8 @@ exercice de Terminale donné en 1re reste un exercice de Terminale.
 3. Case cochée sans niveau : enregistrement refusé, message clair.
 4. Un exercice hors programme ne porte aucun point du programme (il ne compte jamais dans le suivi) ; cocher
    la case sur un exercice qui en a demande de les retirer d'abord.
-5. Un exercice de l'année suivante **n'est pas** hors programme : il garde son niveau calculé.
+5. Un exercice de l'année suivante **n'est pas** hors programme : il garde son niveau calculé. Dans une fiche du niveau
+   d'avant, il porte en plus « possible aussi en… », et son énoncé explique toute la notion nouvelle (David, 2026-12-24).
 6. Tag **« grand classique »**, indépendant de la case, avec une mention visible par l'élève sur l'exercice.
 
 **Fiche « Pour aller plus loin »**
@@ -156,3 +156,9 @@ aucun en Tle expertes ni en techno (`/chapitres-niveau` d'abord).
   Rattrapage : `completer-pilote-suites.ts`.
 - Revue de code : un défaut corrigé (un échec pendant le marquage des exercices déjà en base laissait des mentions sans le
   dire) ; `--essai-local` passe désormais par ce chemin.
+- **Règle de niveau** (David, 2026-12-24) : une fiche de 1re ne contient que ce qu'un élève de 1re peut faire seul. Posée
+  dans l'ADR 0058, la skill et le script (`explique` obligatoire dans `plus-loin/plan.json`).
+- Relecture des 13 exercices concernés : les 4 du pilote expliquent tout ; 7 des 9 exercices des sections « Pour aller plus
+  loin (terminale) » se font avec les outils de 1re et restent « 1re spé » ; « Dériver une fonction composée avec une
+  fonction affine » `4c1eea1a` et « Parité et périodicité » `e4ea47ab` reçoivent une explication et leurs points de Terminale
+  (`scripts/classiques/marquer-possible-aussi-1spe.ts`, lancé par David).

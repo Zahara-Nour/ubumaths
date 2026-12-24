@@ -517,10 +517,17 @@ async function relire(
 		const id = crees.get(e.cle)?.id ?? '';
 		const n = niveaux.find((x) => x.exercise_id === id);
 		const hors = 'note' in e.placement;
-		const voulu = hors ? [chapitre.grade] : (resolus.get(e.cle)?.niveaux ?? []);
-		const lu = (hors ? n?.extra_grades : n?.computed_grades) ?? [];
-		if (!n || n.off_programme !== hors || !memeEnsemble(lu, voulu))
-			throw new Error(`${e.cle} : niveau « ${lu} » lu, « ${voulu} » attendu`);
+		const calcules = hors ? [] : (resolus.get(e.cle)?.niveaux ?? []);
+		const aussi: string[] = donneesExercice(chapitre, e).extra_grades;
+		if (
+			!n ||
+			n.off_programme !== hors ||
+			!memeEnsemble(n.computed_grades ?? [], calcules) ||
+			!memeEnsemble(n.extra_grades ?? [], aussi)
+		)
+			throw new Error(
+				`${e.cle} : niveau « ${n?.computed_grades} + ${n?.extra_grades} » lu, « ${calcules} + ${aussi} » attendu`
+			);
 		if (!memeEnsemble(await listExerciseThemeIds(supabase, id), resolus.get(e.cle)?.themes ?? []))
 			throw new Error(`${e.cle} : thèmes absents ou en trop`);
 		if (!(await fetchResourceTagNames(supabase, 'exercise', id)).includes(TAG))

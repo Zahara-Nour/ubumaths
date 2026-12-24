@@ -109,7 +109,9 @@ describe('chargerChapitre', () => {
 	});
 
 	it('accepte une seule fiche, refuse un dossier sans fiche', () => {
-		expect(chargerChapitre(creer({ 'plus-loin': plan([exercice('P01')]) })).fiches).toHaveLength(1);
+		expect(
+			chargerChapitre(creer({ 'plus-loin': plan([exercice('P01', { explique: 'x' })]) })).fiches
+		).toHaveLength(1);
 		expect(() => chargerChapitre(creer({}))).toThrow(/aucune fiche/);
 	});
 
@@ -154,11 +156,17 @@ describe('chargerChapitre', () => {
 
 	it('refuse deux exercices de même titre ou de même clé, fiches confondues', () => {
 		const deux = (b: Objet) =>
-			creer({ classiques: plan([exercice('C01')]), 'plus-loin': plan([exercice('P01', b)]) });
+			creer({
+				classiques: plan([exercice('C01')]),
+				'plus-loin': plan([exercice('P01', { explique: 'x', ...b })])
+			});
 		expect(() => chargerChapitre(deux({ title: 'Exercice C01' }))).toThrow(/Titre en double/);
 		expect(() =>
 			chargerChapitre(
-				creer({ classiques: plan([exercice('C01')]), 'plus-loin': plan([exercice('c01')]) })
+				creer({
+					classiques: plan([exercice('C01')]),
+					'plus-loin': plan([exercice('c01', { explique: 'x' })])
+				})
 			)
 		).toThrow(/Clé en double/);
 	});
@@ -170,6 +178,26 @@ describe('chargerChapitre', () => {
 			'B'
 		]);
 		expect(() => chargerChapitre(creer(p, {}, 'C09: A'))).toThrow(/generic\.txt.*C09/);
+	});
+
+	// Règle de David (2026-12-24) : une fiche ne contient que ce qu'un élève du niveau peut faire seul
+	it('« Pour aller plus loin » avec des points : dit quelle notion l’énoncé explique', () => {
+		const lire = (plus: Objet) =>
+			chargerChapitre(creer({ 'plus-loin': plan([exercice('P01', plus)]) }));
+		expect(() => lire({})).toThrow(/P01.*explique/);
+		expect(() => lire({ explique: ' ' })).toThrow(/explique/);
+		expect(lire({ explique: 'la récurrence' }).fiches[0].exercices[0].placement).toEqual({
+			points: ['1SPE-1'],
+			explique: 'la récurrence'
+		});
+	});
+
+	it('`explique` refusé ailleurs : grand classique, exercice hors programme', () => {
+		expect(() =>
+			chargerChapitre(creer({ classiques: plan([exercice('C01', { explique: 'x' })]) }))
+		).toThrow(/C01.*explique/);
+		const hors = exercice('P01', { points: undefined, note: 'n', explique: 'x' });
+		expect(() => chargerChapitre(creer({ 'plus-loin': plan([hors]) }))).toThrow(/P01.*explique/);
 	});
 
 	it('lit le dossier du pilote : 10 grands classiques, 7 exercices plus loin', () => {
@@ -213,11 +241,11 @@ describe('niveaux', () => {
 });
 
 describe('donneesExercice', () => {
-	const lire = (plus: Objet) =>
-		chargerChapitre(creer({ 'plus-loin': plan([exercice('P01', plus)]) }));
+	const lire = (dossier: string, plus: Objet) =>
+		chargerChapitre(creer({ [dossier]: plan([exercice('P01', plus)]) }));
 
-	it('au programme : niveau calculé, pas de note', () => {
-		const c = lire({});
+	it('grand classique : niveau calculé seul', () => {
+		const c = lire('classiques', {});
 		expect(donneesExercice(c, c.fiches[0].exercices[0])).toMatchObject({
 			title: 'Exercice P01',
 			translations: { en: { title: 'Exercise P01' } },
@@ -229,8 +257,17 @@ describe('donneesExercice', () => {
 		});
 	});
 
+	it('année suivante, notion expliquée : « possible aussi » au niveau du chapitre', () => {
+		const c = lire('plus-loin', { explique: 'la récurrence' });
+		expect(donneesExercice(c, c.fiches[0].exercices[0])).toMatchObject({
+			extra_grades: ['1_SPE'],
+			off_programme: false,
+			off_programme_note: null
+		});
+	});
+
 	it('hors programme : niveau du chapitre choisi à la main, avec la note', () => {
-		const c = lire({ points: undefined, note: 'Ancien programme' });
+		const c = lire('plus-loin', { points: undefined, note: 'Ancien programme' });
 		expect(donneesExercice(c, c.fiches[0].exercices[0])).toMatchObject({
 			extra_grades: ['1_SPE'],
 			off_programme: true,

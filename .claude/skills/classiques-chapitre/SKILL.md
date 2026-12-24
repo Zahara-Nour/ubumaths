@@ -35,8 +35,16 @@ loin » (`plus-loin/`), en deux sections au plus :
 - « Vers la Terminale » (ou « Vers la 1re » en 2de, « Vers le supérieur » en Terminale) ;
 - « Au-delà du programme ».
 
-L'outil neuf est toujours expliqué dans l'énoncé avant de servir. Un exercice de l'année suivante porte ses `points` : il
-n'est pas hors programme. Un exercice hors programme porte une `note` (lue par le prof seul) et aucun point.
+**Une fiche ne contient que des exercices qu'un élève du niveau peut faire seul** (David, 2026-12-24) :
+
+- les outils du niveau suffisent (résoudre cos x = 1/2 en lisant le cercle, en 1re) → points du niveau, rien d'autre ;
+- l'exercice fait découvrir une notion de l'année suivante → l'énoncé l'explique **entièrement** avant de s'en servir. Il
+  porte ses `points` de l'année suivante et `explique`, la notion en quelques mots : le script pose alors « possible aussi
+  en… » au niveau du chapitre. `explique` affirme qu'un élève y arrive sans le cours suivant : relire l'énoncé, chaque
+  variante comprise, avant de l'écrire ;
+- l'énoncé suppose la notion connue → pas dans une fiche de ce niveau. Le réécrire, ou le laisser à l'année suivante.
+
+Un exercice hors programme porte une `note` (lue par le prof seul) et aucun point ; ses outils s'expliquent de même.
 Une fiche vide n'existe pas : ne pas créer son dossier.
 
 ## 3. Rédiger
