@@ -574,7 +574,7 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   élève lit le nom et l'avatar du prof.
 - Page « Mon profil » : `src/routes/(protected)/dashboard/profile/+page.svelte` (pour un élève, la
   boutique d'avatars, voir [jeux-et-economie.md](jeux-et-economie.md) ; préférences,
-  « Changer mon mot de passe » → `/auth/update-password?depuis=profil`, export des données,
+  « Changer mon mot de passe » → `/auth/update-password?depuis=profil`, export des données (un réussi par heure, cinq essais au plus),
   suppression du compte, déconnexion). Pour un enfant inscrit par son parent, elle affiche
   « Identifiant : noelie042 » au lieu de l'adresse fictive (`childLoginIdOf`).
 - Champ mot de passe : `src/lib/components/MyPasswordInput.svelte` (afficher/masquer ; `data-secret` : masqué sur l’image d’un signalement), utilisé par

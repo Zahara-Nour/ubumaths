@@ -29,7 +29,10 @@ vi.mock('#lib/server/serviceRoleClient.ts', async () => {
 	return { createServiceRoleClient: helpers.createServiceRoleClient };
 });
 // Un export par heure : hors sujet ici
-vi.mock('#lib/server/middleware/rateLimit.ts', () => ({ rateLimit: vi.fn() }));
+vi.mock('#lib/server/middleware/rateLimit.ts', () => ({
+	rateLimit: vi.fn(),
+	releaseRateLimit: vi.fn()
+}));
 
 import { GET } from '../../src/routes/api/account/export/+server';
 
@@ -39,6 +42,12 @@ const ANON_KEY =
 	'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5OTZ9.CRXP1A7WOeoJeXxjNni43kdQwgnWNReilDMblYTn_I0';
 
 const service = createServiceRoleClient();
+
+interface ExportedPrivateMessage {
+	id: string;
+	plain_text: string | null;
+	deleted_by_sender: boolean | null;
+}
 
 interface ExportedMessage {
 	id: string;
@@ -75,7 +84,11 @@ async function envoyer(conversationId: string, senderId: string, text: string): 
 async function exporter(
 	client: SupabaseClient<Database>,
 	userId: string
-): Promise<{ text: string; messages: ExportedMessage[] }> {
+): Promise<{
+	text: string;
+	messages: ExportedMessage[];
+	privateMessages: ExportedPrivateMessage[];
+}> {
 	const user = { id: userId } as User;
 	const response = await GET({
 		locals: {
@@ -86,7 +99,8 @@ async function exporter(
 	} as unknown as Parameters<typeof GET>[0]);
 	expect(response.status).toBe(200);
 	const text = await response.text();
-	return { text, messages: JSON.parse(text).communications.messages_sent };
+	const { messages_sent, private_messages_sent } = JSON.parse(text).communications;
+	return { text, messages: messages_sent, privateMessages: private_messages_sent };
 }
 
 describe('T44 — messages de chat dans l’export RGPD', () => {
@@ -184,5 +198,80 @@ describe('T44 — messages de chat dans l’export RGPD', () => {
 		expect(text).not.toContain(dUnAutre);
 		expect(text).not.toContain('zz-message-d-un-autre');
 		expect(text).not.toContain(otherId);
+	});
+});
+
+/**
+ * Écart T61 (décisions de David du 2026-12-24, journal `ecarts-export-messages-2`) : tous les
+ * messages privés envoyés, au-delà des 1 000 lignes d'une lecture PostgREST, ceux que la
+ * personne a retirés de ses envoyés compris et marqués ; jamais ceux qu'elle a reçus.
+ */
+describe('T61 — messages privés dans l’export RGPD', () => {
+	const TOTAL = 1001;
+	let student: SupabaseClient<Database>;
+	let studentId: string;
+	let otherId: string;
+	let retire: string;
+
+	const message = (senderId: string, text: string) => ({
+		sender_id: senderId,
+		subject: 'zz-sujet',
+		content: { type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text }] }] },
+		plain_text: text,
+		// Même instant pour tous : seule la clé `id` départage les pages
+		sent_at: '2026-12-01T10:00:00Z'
+	});
+
+	beforeAll(async () => {
+		await cleanupAllTestData();
+		const s = await TestData.profile().withRole('student').create();
+		const o = await TestData.profile().withRole('student').create();
+		studentId = s.id;
+		otherId = o.id;
+
+		const { data, error } = await service
+			.from('private_messages')
+			.insert(Array.from({ length: TOTAL }, (_, n) => message(studentId, `zz-prive-${n}`)))
+			.select('id');
+		if (error || !data?.length) throw new Error(`messages privés impossibles : ${error?.message}`);
+		retire = data[0].id;
+
+		const { data: received, error: receivedError } = await service
+			.from('private_messages')
+			.insert(message(otherId, 'zz-recu-d-un-autre'))
+			.select('id')
+			.single();
+		if (receivedError || !received) throw new Error(`reçu impossible : ${receivedError?.message}`);
+		const { error: inboxError } = await service
+			.from('message_inbox')
+			.insert({ message_id: received.id, recipient_id: studentId });
+		if (inboxError) throw new Error(`boîte de réception impossible : ${inboxError.message}`);
+
+		student = await clientFor(s.email);
+		// Décor : l'élève retire lui-même un message de ses envoyés, et lit bien celui reçu
+		const { data: removed } = await student
+			.from('private_messages')
+			.update({ deleted_by_sender: true })
+			.eq('id', retire)
+			.select('id');
+		if (removed?.length !== 1) throw new Error('retrait des envoyés impossible');
+		const { data: visible } = await student
+			.from('private_messages')
+			.select('id')
+			.eq('id', received.id);
+		if (visible?.length !== 1) throw new Error('message reçu illisible : décor faux');
+	});
+
+	afterAll(async () => {
+		await service.from('private_messages').delete().in('sender_id', [studentId, otherId]);
+		await cleanupAllTestData();
+	});
+
+	it('tous les messages envoyés, une fois chacun, celui retiré marqué, aucun reçu', async () => {
+		const { text, privateMessages } = await exporter(student, studentId);
+		expect(new Set(privateMessages.map((m) => m.id)).size).toBe(TOTAL);
+		expect(privateMessages).toHaveLength(TOTAL);
+		expect(privateMessages.filter((m) => m.deleted_by_sender).map((m) => m.id)).toEqual([retire]);
+		expect(text).not.toContain('zz-recu-d-un-autre');
 	});
 });

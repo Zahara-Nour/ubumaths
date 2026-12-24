@@ -519,16 +519,20 @@ export async function checkLoginRateLimitByEmail(email: string): Promise<RateLim
  */
 export async function clearLoginRateLimitByEmail(email: string): Promise<void> {
 	if (!email) return;
-	const key = `ratelimit:login:email:${email.toLowerCase().trim()}`;
+	await clearRateLimit(`ratelimit:login:email:${email.toLowerCase().trim()}`);
+}
+
+/** Efface le compteur d'une clé. Ne lève jamais : une panne laisse le compteur tel quel. */
+async function clearRateLimit(key: string): Promise<void> {
 	try {
 		const { error } = await getServiceRoleClient()
 			.from('rate_limits')
 			.delete()
 			.eq('key', key)
 			.select('key');
-		if (error) logger.error('Login rate limit reset failed', { email: maskKey(key) });
+		if (error) logger.error('Rate limit reset failed', { key: maskKey(key) });
 	} catch (error) {
-		logger.error('Login rate limit reset error:', error);
+		logger.error('Rate limit reset error:', error);
 	}
 }
 
@@ -1457,4 +1461,9 @@ export async function checkEndpointRateLimit(
 	windowSeconds: number
 ): Promise<RateLimitResult> {
 	return checkRateLimitWithMessage(key, maxRequests, windowSeconds, 'Trop de requêtes.');
+}
+
+/** Efface le compteur d'un endpoint (`checkEndpointRateLimit`). Ne lève jamais. */
+export async function clearEndpointRateLimit(key: string): Promise<void> {
+	await clearRateLimit(key);
 }
