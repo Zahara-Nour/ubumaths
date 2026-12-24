@@ -82,9 +82,13 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
 			throw err;
 		}
 
-		return Response.json({
-			success: false,
-			errors: ['Internal server error: ' + (err instanceof Error ? err.message : String(err))]
-		});
+		// 500, corps fixe : le détail de la panne reste dans le journal du serveur
+		return Response.json(
+			{
+				success: false,
+				errors: ['Internal server error']
+			},
+			{ status: 500 }
+		);
 	}
 };
