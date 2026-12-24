@@ -298,10 +298,12 @@ const EXPLANATIONS: Record<
 	Partial<Record<EquationOperation['kind'], ExplanationFn>>
 > = {
 	lycee: {
-		'identify-equation': (_op, step) =>
-			isInequalityStep(step)
-				? 'Une inéquation du second degré s’écrit ax² + bx + c ⊻ 0 avec a ≠ 0 (où ⊻ ∈ $\\{<, >, \\leq, \\geq, \\neq\\}$). On calcule le discriminant pour déterminer les racines, puis on dresse le tableau de signes pour lire la solution.'
-				: 'Une équation du second degré s’écrit ax² + bx + c = 0 avec a ≠ 0. On va calculer le discriminant pour déterminer le nombre de solutions.',
+		'identify-equation': (op, step) =>
+			op.kind === 'identify-equation' && op.equationType === 'rational'
+				? 'L’inconnue est au dénominateur : on étudie les signes du numérateur et du dénominateur, puis on dresse le tableau de signes pour lire la solution.'
+				: isInequalityStep(step)
+					? 'Une inéquation du second degré s’écrit ax² + bx + c ⊻ 0 avec a ≠ 0 (où ⊻ ∈ $\\{<, >, \\leq, \\geq, \\neq\\}$). On calcule le discriminant pour déterminer les racines, puis on dresse le tableau de signes pour lire la solution.'
+					: 'Une équation du second degré s’écrit ax² + bx + c = 0 avec a ≠ 0. On va calculer le discriminant pour déterminer le nombre de solutions.',
 		standardize: (_op, step) =>
 			isInequalityStep(step)
 				? `On déplace tous les termes dans le membre de gauche : $f(x) - g(x) ${relationLatex(step)} 0$. La nouvelle inéquation est équivalente à la précédente.`
@@ -368,7 +370,7 @@ const EXPLANATIONS: Record<
 		'rational-domain-restriction': () =>
 			'On exclut du domaine les valeurs qui annulent le dénominateur — la fraction n’y est pas définie.',
 		'rational-locate-roots': () =>
-			'Le numérateur s’annule en ses racines (la fraction y vaut 0). Le dénominateur s’annule en ses zéros (la fraction y est indéfinie).',
+			'Le numérateur s’annule en ses racines (la fraction y vaut 0, sauf si le dénominateur s’y annule aussi). Le dénominateur s’annule en ses zéros (la fraction n’y est pas définie).',
 		'rational-sign-table': () =>
 			'On porte le signe de P(x) et de Q(x) sur chaque intervalle, puis on en déduit le signe du quotient. Une double-barre marque les valeurs interdites.',
 		'inequality-conclude-rational': () =>
