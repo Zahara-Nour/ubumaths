@@ -272,6 +272,11 @@ _Vérifié le 2026-12-08._
   `style`. Recalé au rendu paresseux de MathLive, au changement de taille, à la fin d'une
   transition. Tests : `src/lib/components/markdown/__tests__/cadre-mesure.svelte.test.ts`. À revoir
   si arnog/mathlive#3108 (`\enclose{roundedbox}` à la taille du contenu) est publiée.
+- **Chapeau des angles** (`\widehat`, `\widetilde`, `\overarc` ; V362) : MathLive, de 0.108.0 à 0.111.4,
+  pousse l'accent d'une demi-largeur vers la droite. Notre copie est corrigée par
+  `patches/mathlive-0.111.4.patch`, avec la formule d'arnog/mathlive#3184 ; garde :
+  `src/lib/utils/__tests__/mathlive-chapeau.test.ts`. Monter ou retirer le patch :
+  [environnement-de-dev](../pratiques/environnement-de-dev.md).
 - **Instanciation** des modèles : `src/lib/questions/generator/instance-generator.ts`
   (`generateInstance`) et `src/lib/questions/generator/content-resolver.ts` appellent le paramétrage.
 

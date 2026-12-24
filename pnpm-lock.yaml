@@ -181,6 +181,9 @@ overrides:
   minimatch@>=7.4.0 <=11.0.7: ^11.0.8
   tar@<8.0.2: ^8.0.2
 
+patchedDependencies:
+  mathlive@0.111.4: cf5dbef337ede04db3e8daa0178acc354b28c6408af24396434ebee262fe90b6
+
 importers:
 
   .:
@@ -367,7 +370,7 @@ importers:
         version: 15.2.0
       mathlive:
         specifier: ^0.111.4
-        version: 0.111.4
+        version: 0.111.4(patch_hash=cf5dbef337ede04db3e8daa0178acc354b28c6408af24396434ebee262fe90b6)
       mode-watcher:
         specifier: ^1.1.0
         version: 1.1.0(svelte@5.57.3(@typescript-eslint/types@8.72.1))
@@ -8167,7 +8170,7 @@ snapshots:
       tiny-emitter: 2.1.0
       typed-function: 4.2.2
 
-  mathlive@0.111.4: {}
+  mathlive@0.111.4(patch_hash=cf5dbef337ede04db3e8daa0178acc354b28c6408af24396434ebee262fe90b6): {}
 
   meow@8.1.2:
     dependencies:

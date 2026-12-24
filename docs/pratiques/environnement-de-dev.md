@@ -623,6 +623,15 @@ _Vérifié le 2026-12-08._
   `prettier-plugin-svelte` 4.1.1 **exactes** (#1179) : une montée reformate des centaines de
   fichiers, elle se fait dans sa propre PR. `typst` reste en 0.6.1-rc5 tant qu'aucune nouveauté
   n'est nécessaire. Une PR Dependabot qui touche l'une d'elles échoue en CI ou se ferme.
+- **Paquet corrigé chez nous : `mathlive` 0.111.4** (2026-12-24, écart V362, `pnpm patch`) :
+  `patches/mathlive-0.111.4.patch`, déclaré dans `patchedDependencies` (`pnpm-workspace.yaml`) et
+  réappliqué à chaque installation. Il corrige les trois fichiers que le site charge
+  (`mathlive.mjs`, `mathlive.min.mjs`, `mathlive-ssr.min.mjs`) ; 1,1 Mo parce que deux sont minifiés.
+  Le patch vaut pour cette version **exacte**. À une montée de MathLive : si la version contient
+  arnog/mathlive#3184, supprimer le fichier et la ligne `patchedDependencies` ; sinon, refaire le
+  patch (`pnpm patch mathlive@<version>`, même formule dans les trois fichiers, puis la commande qu'elle affiche).
+  Dans les deux cas, `src/lib/utils/__tests__/mathlive-chapeau.test.ts` : ses tests de rendu doivent
+  rester verts ; ceux qui lisent la formule dans les fichiers partent avec le patch.
 - **Paquets de la config ESLint** (`typescript-eslint`, `eslint-plugin-svelte`, `globals`) : leur
   montée invalide tout le cache ESLint, donc relecture de tout l'arbre à froid en CI (au-delà de 30 min sur #2537 et
   #2577) ; le job Lint a 60 min. `typescript-eslint` n'est plus épinglé depuis la 8.72.1 : le faux
