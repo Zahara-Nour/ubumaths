@@ -1,0 +1,19 @@
+{
+	"title": "Un stock de tomates, commercialisables ou non",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale", "concentration"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-619",
+		"TSPE-526",
+		"TSPE-527",
+		"TSPE-530"
+	],
+	"tags": [],
+	"official": "26-MATJ2AN1",
+	"notes": []
+}

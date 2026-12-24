@@ -1,0 +1,21 @@
+{
+	"title": "La perche-soleil dans un étang : deux modèles",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites", "equations-differentielles"],
+	"points": [
+		"TSPE-387",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432",
+		"TSPE-392",
+		"TSPE-469",
+		"TSPE-607",
+		"TSPE-581"
+	],
+	"tags": ["python"],
+	"official": "26-MATJ1AN1",
+	"notes": [
+		"A.1 : « donnée par ce modèle » corrigé en « donné » (accord avec « le nombre »)."
+	]
+}
