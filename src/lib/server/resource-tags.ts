@@ -139,6 +139,52 @@ export async function syncResourceTags(
 	}
 }
 
+/** Tables dont une ligne neuve s'annule si ses tags ne s'enregistrent pas */
+type UndoableTable = 'worksheets' | 'constructions' | 'parody_evaluations';
+
+/**
+ * - `saved` : tags enregistrés ;
+ * - `undone` : tags en échec, la ligne créée est supprimée ;
+ * - `kept` : tags en échec, et la ligne n'a pas pu être supprimée.
+ */
+export type NewResourceTagsOutcome = 'saved' | 'undone' | 'kept';
+
+/**
+ * Enregistre les tags d'une ligne que la requête en cours VIENT de créer ; en cas
+ * d'échec, supprime cette ligne. Sans cela, la ligne restait derrière une erreur et un
+ * nouvel essai créait un doublon (L252). Ne lève pas : l'appelant répond selon l'issue.
+ */
+export async function tagNewResourceOrUndo(
+	supabase: SB,
+	kind: TaggableKind,
+	table: UndoableTable,
+	resourceId: string,
+	tagNames: string[]
+): Promise<NewResourceTagsOutcome> {
+	try {
+		await syncResourceTags(supabase, kind, resourceId, tagNames);
+		return 'saved';
+	} catch (cause) {
+		logger.error('[resource-tags] tags non enregistrés, création annulée', {
+			kind,
+			resourceId,
+			cause
+		});
+	}
+
+	// Un refus RLS ne rend pas d'erreur : seule la ligne rendue prouve la suppression
+	const { data: deleted, error } = await supabase
+		.from(table)
+		.delete()
+		.eq('id', resourceId)
+		.select('id');
+	if (error || deleted?.length !== 1) {
+		logger.error('[resource-tags] ligne sans tags non supprimée', { kind, resourceId, error });
+		return 'kept';
+	}
+	return 'undone';
+}
+
 /**
  * The tag names attached to a resource, alphabetically.
  */

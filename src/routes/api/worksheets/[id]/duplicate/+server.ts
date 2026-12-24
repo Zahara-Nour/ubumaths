@@ -256,7 +256,9 @@ export const POST: RequestHandler = async ({ locals, params, url }) => {
 		() => []
 	);
 	if (tags.length > 0) {
-		await syncResourceTags(locals.supabase, 'worksheet', duplicate.id, tags);
+		await syncResourceTags(locals.supabase, 'worksheet', copyId, tags).catch((cause: unknown) =>
+			abortCopy('tags', cause)
+		);
 	}
 
 	// Validate response
