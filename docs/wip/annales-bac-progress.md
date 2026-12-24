@@ -10,8 +10,8 @@ _Mis à jour le 2026-12-24, annales 2022 mergées (#4537), import à lancer par 
 - **En attente de David** : lancer l'import, `pnpm annales 2022 --publier`, depuis le dépôt principal à jour.
 - **Pièges** : contenu dans `exercise_versions.variations`. Ne jamais nommer la plateforme d'origine. `data/` est ignoré : `git add -f`.
   Sujet de commit sans majuscule au début. Serveur : `env -u PUBLIC_SUPABASE_URL pnpm dev`. Regarder aussi le PDF, pas que l'écran.
-- **Worktrees** : `ubumaths-wt-annales-bac-2022` et `-2024` gardent chacun la page de relecture `/apercu-annales/` (non suivie, à copier dans le
-  worktree suivant ; ne jamais la commiter). L'un des deux suffit : l'autre peut être retiré, avec l'accord de David.
+- **Worktree** : `ubumaths-wt-annales-bac-2022` garde la seule copie de la page de relecture `/apercu-annales/` (non suivie, à copier dans le
+  worktree suivant avant de le retirer ; ne jamais la commiter). Celui de 2024 est retiré.
 
 ## But
 
