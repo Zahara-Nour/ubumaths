@@ -1,0 +1,242 @@
+{
+	"title": "Hexagone régulier dans un cercle, avec le moins de traits possible",
+	"description": "Épure : construire l’hexagone régulier inscrit dans un cercle de centre donné, un sommet étant donné, à la règle et au compas ; le nombre de traits, côtés compris, est comparé à celui de la construction la plus courte connue",
+	"grades": ["6"],
+	"level": 8,
+	"delay": 360,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Le cercle a pour centre $O$. À la règle et au compas, construis l’hexagone régulier inscrit dans ce cercle, dont $A$ est un sommet, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: regulier 6 dans O ; A\ngestes: 9\nnommer: B, C, D, E, F\ntracer: d = droite(O, A)\ntracer: D = intersection(d, c, 1)\ntracer: c1 = cercle(A, passant=O)\ntracer: c2 = cercle(D, passant=O)\ntracer: B = intersection(c, c1, 1)\ntracer: F = intersection(c, c1, 2)\ntracer: C = intersection(c, c2, 2)\ntracer: E = intersection(c, c2, 1)\ntracer: s1 = segment(A, B)\ntracer: s2 = segment(B, C)\ntracer: s3 = segment(C, D)\ntracer: s4 = segment(D, E)\ntracer: s5 = segment(E, F)\ntracer: s6 = segment(F, A)\n---\nO = point({{eval:4.63+o/10;d}}, 4.03, etiquette=\"bas\")\nH = point({{eval:6.68+o/10;d}}, 4.03, visible=faux)\nA = rotation(H, angle={{f}}, centre=O, etiquette=\"droite\")\nc = cercle(O, passant=A)\n```",
+			"variables": [
+				{
+					"name": "o",
+					"expression": "0..9"
+				},
+				{
+					"name": "f",
+					"expression": "8..28"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Le sommet opposé.** On trace la droite $(OA)$ : elle recoupe le cercle en $D$.",
+					"**Les quatre autres sommets.** Le cercle de centre $A$ qui passe par $O$ coupe le cercle de départ en $B$ et $F$. Le cercle de centre $D$ qui passe par $O$ le coupe en $C$ et $E$.",
+					"**Les côtés.** On trace les six côtés de $ABCDEF$.",
+					"**Pourquoi il est régulier.** $OA = OB = AB$ : le triangle $OAB$ est équilatéral, ses angles mesurent $60°$. De même pour $OAF$, $ODC$ et $ODE$. L’angle $\\widehat{AOD}$ est plat, donc $\\widehat{BOC} = 180° - 60° - 60° = 60°$ : comme $OB = OC$, le triangle $OBC$ est équilatéral lui aussi, et $OEF$ de même. Les six côtés sont égaux au rayon."
+				]
+			},
+			"hint": "Un hexagone régulier se découpe en six triangles équilatéraux autour de son centre : ses côtés sont égaux au rayon du cercle."
+		},
+		{
+			"statement": "Le cercle a pour centre $O$. À la règle et au compas, construis l’hexagone régulier inscrit dans ce cercle, dont $A$ est un sommet, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: regulier 6 dans O ; A\ngestes: 9\nnommer: B, C, D, E, F\ntracer: d = droite(O, A)\ntracer: D = intersection(d, c, 1)\ntracer: c1 = cercle(A, passant=O)\ntracer: c2 = cercle(D, passant=O)\ntracer: B = intersection(c, c1, 1)\ntracer: F = intersection(c, c1, 2)\ntracer: C = intersection(c, c2, 2)\ntracer: E = intersection(c, c2, 1)\ntracer: s1 = segment(A, B)\ntracer: s2 = segment(B, C)\ntracer: s3 = segment(C, D)\ntracer: s4 = segment(D, E)\ntracer: s5 = segment(E, F)\ntracer: s6 = segment(F, A)\n---\nO = point({{eval:4.67+o/10;d}}, 3.96, etiquette=\"bas\")\nH = point({{eval:6.72+o/10;d}}, 3.96, visible=faux)\nA = rotation(H, angle={{f}}, centre=O, etiquette=\"haut\")\nc = cercle(O, passant=A)\n```",
+			"variables": [
+				{
+					"name": "o",
+					"expression": "0..9"
+				},
+				{
+					"name": "f",
+					"expression": "112..128"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Le sommet opposé.** On trace la droite $(OA)$ : elle recoupe le cercle en $D$.",
+					"**Les quatre autres sommets.** Le cercle de centre $A$ qui passe par $O$ coupe le cercle de départ en $B$ et $F$. Le cercle de centre $D$ qui passe par $O$ le coupe en $C$ et $E$.",
+					"**Les côtés.** On trace les six côtés de $ABCDEF$.",
+					"**Pourquoi il est régulier.** $OA = OB = AB$ : le triangle $OAB$ est équilatéral, ses angles mesurent $60°$. De même pour $OAF$, $ODC$ et $ODE$. L’angle $\\widehat{AOD}$ est plat, donc $\\widehat{BOC} = 180° - 60° - 60° = 60°$ : comme $OB = OC$, le triangle $OBC$ est équilatéral lui aussi, et $OEF$ de même. Les six côtés sont égaux au rayon."
+				]
+			},
+			"hint": "Un hexagone régulier se découpe en six triangles équilatéraux autour de son centre : ses côtés sont égaux au rayon du cercle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "A à droite : le diamètre et deux cercles",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "17"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"droite(5.03;4.03;6.99042474972422;4.62936199468161)|cercle(6.99042474972422;4.62936199468161;5.03;4.03)|cercle(3.06957525027578;3.43063800531839;5.03;4.03)|segment(6.99042474972422;4.62936199468161;5.49114966140492;6.02745863280973)|segment(5.49114966140492;6.02745863280973;3.5307249116807;5.42809663812812)|segment(3.5307249116807;5.42809663812812;3.06957525027578;3.43063800531839)|segment(3.06957525027578;3.43063800531839;4.56885033859508;2.03254136719027)|segment(4.56885033859508;2.03254136719027;6.5292750883193;2.63190336187188)|segment(6.5292750883193;2.63190336187188;6.99042474972422;4.62936199468161)"
+			]
+		},
+		{
+			"description": "A à droite : le rayon reporté tout autour, plus long, juste quand même",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "17"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(6.99042474972422;4.62936199468161;5.03;4.03)|cercle(5.49114966140492;6.02745863280973;5.03;4.03)|cercle(3.5307249116807;5.42809663812812;5.03;4.03)|cercle(3.06957525027578;3.43063800531839;5.03;4.03)|cercle(4.56885033859508;2.03254136719027;5.03;4.03)|segment(6.99042474972422;4.62936199468161;5.49114966140492;6.02745863280973)|segment(5.49114966140492;6.02745863280973;3.5307249116807;5.42809663812812)|segment(3.5307249116807;5.42809663812812;3.06957525027578;3.43063800531839)|segment(3.06957525027578;3.43063800531839;4.56885033859508;2.03254136719027)|segment(4.56885033859508;2.03254136719027;6.5292750883193;2.63190336187188)|segment(6.5292750883193;2.63190336187188;6.99042474972422;4.62936199468161)"
+			]
+		},
+		{
+			"description": "A à droite : les côtés tracés en droites",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "17"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"droite(5.03;4.03;6.99042474972422;4.62936199468161)|cercle(6.99042474972422;4.62936199468161;5.03;4.03)|cercle(3.06957525027578;3.43063800531839;5.03;4.03)|droite(6.99042474972422;4.62936199468161;5.49114966140492;6.02745863280973)|droite(5.49114966140492;6.02745863280973;3.5307249116807;5.42809663812812)|droite(3.5307249116807;5.42809663812812;3.06957525027578;3.43063800531839)|droite(3.06957525027578;3.43063800531839;4.56885033859508;2.03254136719027)|droite(4.56885033859508;2.03254136719027;6.5292750883193;2.63190336187188)|droite(6.5292750883193;2.63190336187188;6.99042474972422;4.62936199468161)"
+			]
+		},
+		{
+			"description": "A à droite : un côté oublié",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "17"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"droite(5.03;4.03;6.99042474972422;4.62936199468161)|cercle(6.99042474972422;4.62936199468161;5.03;4.03)|cercle(3.06957525027578;3.43063800531839;5.03;4.03)|segment(6.99042474972422;4.62936199468161;5.49114966140492;6.02745863280973)|segment(5.49114966140492;6.02745863280973;3.5307249116807;5.42809663812812)|segment(3.5307249116807;5.42809663812812;3.06957525027578;3.43063800531839)|segment(3.06957525027578;3.43063800531839;4.56885033859508;2.03254136719027)|segment(4.56885033859508;2.03254136719027;6.5292750883193;2.63190336187188)"
+			]
+		},
+		{
+			"description": "A à droite : sommets bien placés, mais à l’œil",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "17"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"segment(6.99042474972422;4.62936199468161;5.49114966140492;6.02745863280973)|segment(5.49114966140492;6.02745863280973;3.5307249116807;5.42809663812812)|segment(3.5307249116807;5.42809663812812;3.06957525027578;3.43063800531839)|segment(3.06957525027578;3.43063800531839;4.56885033859508;2.03254136719027)|segment(4.56885033859508;2.03254136719027;6.5292750883193;2.63190336187188)|segment(6.5292750883193;2.63190336187188;6.99042474972422;4.62936199468161)"
+			]
+		},
+		{
+			"description": "A à droite : un sommet sur deux, le triangle",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "17"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"droite(5.03;4.03;6.99042474972422;4.62936199468161)|cercle(6.99042474972422;4.62936199468161;5.03;4.03)|cercle(3.06957525027578;3.43063800531839;5.03;4.03)|segment(6.99042474972422;4.62936199468161;3.5307249116807;5.42809663812812)|segment(3.5307249116807;5.42809663812812;4.56885033859508;2.03254136719027)|segment(4.56885033859508;2.03254136719027;6.99042474972422;4.62936199468161)"
+			]
+		},
+		{
+			"description": "Rien de tracé",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "17"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "A en haut : le diamètre et deux cercles",
+			"variationIndex": 1,
+			"variables": {
+				"o": "5",
+				"f": "121"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"droite(5.17;3.96;4.11417194643439;5.71719296643933)|cercle(4.11417194643439;5.71719296643933;5.17;3.96)|cercle(6.22582805356561;2.20280703356067;5.17;3.96)|segment(4.11417194643439;5.71719296643933;3.1203122249294;3.92422256680357)|segment(3.1203122249294;3.92422256680357;4.17614027849501;2.16702960036424)|segment(4.17614027849501;2.16702960036424;6.22582805356561;2.20280703356067)|segment(6.22582805356561;2.20280703356067;7.2196877750706;3.99577743319643)|segment(7.2196877750706;3.99577743319643;6.16385972150499;5.75297039963576)|segment(6.16385972150499;5.75297039963576;4.11417194643439;5.71719296643933)"
+			]
+		},
+		{
+			"description": "A en haut : le rayon reporté tout autour, plus long, juste quand même",
+			"variationIndex": 1,
+			"variables": {
+				"o": "5",
+				"f": "121"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(4.11417194643439;5.71719296643933;5.17;3.96)|cercle(3.1203122249294;3.92422256680357;5.17;3.96)|cercle(4.17614027849501;2.16702960036424;5.17;3.96)|cercle(6.22582805356561;2.20280703356067;5.17;3.96)|cercle(7.2196877750706;3.99577743319643;5.17;3.96)|segment(4.11417194643439;5.71719296643933;3.1203122249294;3.92422256680357)|segment(3.1203122249294;3.92422256680357;4.17614027849501;2.16702960036424)|segment(4.17614027849501;2.16702960036424;6.22582805356561;2.20280703356067)|segment(6.22582805356561;2.20280703356067;7.2196877750706;3.99577743319643)|segment(7.2196877750706;3.99577743319643;6.16385972150499;5.75297039963576)|segment(6.16385972150499;5.75297039963576;4.11417194643439;5.71719296643933)"
+			]
+		},
+		{
+			"description": "A en haut : les côtés tracés en droites",
+			"variationIndex": 1,
+			"variables": {
+				"o": "5",
+				"f": "121"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"droite(5.17;3.96;4.11417194643439;5.71719296643933)|cercle(4.11417194643439;5.71719296643933;5.17;3.96)|cercle(6.22582805356561;2.20280703356067;5.17;3.96)|droite(4.11417194643439;5.71719296643933;3.1203122249294;3.92422256680357)|droite(3.1203122249294;3.92422256680357;4.17614027849501;2.16702960036424)|droite(4.17614027849501;2.16702960036424;6.22582805356561;2.20280703356067)|droite(6.22582805356561;2.20280703356067;7.2196877750706;3.99577743319643)|droite(7.2196877750706;3.99577743319643;6.16385972150499;5.75297039963576)|droite(6.16385972150499;5.75297039963576;4.11417194643439;5.71719296643933)"
+			]
+		},
+		{
+			"description": "A en haut : un côté oublié",
+			"variationIndex": 1,
+			"variables": {
+				"o": "5",
+				"f": "121"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"droite(5.17;3.96;4.11417194643439;5.71719296643933)|cercle(4.11417194643439;5.71719296643933;5.17;3.96)|cercle(6.22582805356561;2.20280703356067;5.17;3.96)|segment(4.11417194643439;5.71719296643933;3.1203122249294;3.92422256680357)|segment(3.1203122249294;3.92422256680357;4.17614027849501;2.16702960036424)|segment(4.17614027849501;2.16702960036424;6.22582805356561;2.20280703356067)|segment(6.22582805356561;2.20280703356067;7.2196877750706;3.99577743319643)|segment(7.2196877750706;3.99577743319643;6.16385972150499;5.75297039963576)"
+			]
+		},
+		{
+			"description": "A en haut : sommets bien placés, mais à l’œil",
+			"variationIndex": 1,
+			"variables": {
+				"o": "5",
+				"f": "121"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"segment(4.11417194643439;5.71719296643933;3.1203122249294;3.92422256680357)|segment(3.1203122249294;3.92422256680357;4.17614027849501;2.16702960036424)|segment(4.17614027849501;2.16702960036424;6.22582805356561;2.20280703356067)|segment(6.22582805356561;2.20280703356067;7.2196877750706;3.99577743319643)|segment(7.2196877750706;3.99577743319643;6.16385972150499;5.75297039963576)|segment(6.16385972150499;5.75297039963576;4.11417194643439;5.71719296643933)"
+			]
+		},
+		{
+			"description": "A en haut : un sommet sur deux, le triangle",
+			"variationIndex": 1,
+			"variables": {
+				"o": "5",
+				"f": "121"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"droite(5.17;3.96;4.11417194643439;5.71719296643933)|cercle(4.11417194643439;5.71719296643933;5.17;3.96)|cercle(6.22582805356561;2.20280703356067;5.17;3.96)|segment(4.11417194643439;5.71719296643933;4.17614027849501;2.16702960036424)|segment(4.17614027849501;2.16702960036424;7.2196877750706;3.99577743319643)|segment(7.2196877750706;3.99577743319643;4.11417194643439;5.71719296643933)"
+			]
+		}
+	],
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "6-173"
+	}
+}
