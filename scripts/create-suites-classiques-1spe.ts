@@ -602,15 +602,22 @@ async function defaire(supabase: SB, traces: Traces): Promise<string[]> {
 
 async function lireAuteur(supabase: SB): Promise<Auteur> {
 	if (!ESSAI_LOCAL) return { id: DAVID, ecole: ECOLE };
+	// Base locale : ses profs n'ont pas toujours d'école ; à défaut, la première école
 	const { data: prof, error } = await supabase
 		.from('profiles')
 		.select('id, school_id')
-		.eq('role', 'teacher')
-		.not('school_id', 'is', null)
+		.in('role', ['teacher', 'admin'])
 		.limit(1)
 		.maybeSingle();
-	if (error || !prof?.school_id) throw new Error('Aucun prof avec école dans la base locale');
-	return { id: prof.id, ecole: prof.school_id };
+	if (error || !prof) throw new Error(`Aucun prof dans la base locale : ${error?.message ?? ''}`);
+	if (prof.school_id) return { id: prof.id, ecole: prof.school_id };
+	const { data: ecole, error: ee } = await supabase
+		.from('schools')
+		.select('id')
+		.limit(1)
+		.maybeSingle();
+	if (ee || !ecole) throw new Error(`Aucune école dans la base locale : ${ee?.message ?? ''}`);
+	return { id: prof.id, ecole: ecole.id };
 }
 
 async function main() {
