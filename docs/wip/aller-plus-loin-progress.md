@@ -8,9 +8,8 @@ _Mis à jour le 2026-12-24, pilote « Suites » validé par David._
   (13 ex.), « Grands classiques » `8f3c2580` (10 ex., 4 sections), « Pour aller plus loin » `11ba7893` (7 ex.).
   Code en ligne depuis la v0.176.1 (mention « Facultatif » retirée, case « Hors programme », catégorie `classics`).
 - **Pilote validé par David (2026-12-24)** ; la publication des brouillons lui revient.
-- **Prochaine action** : thème suivant de 1re spé. D'abord proposer la liste des grands classiques et des sujets « Pour
-  aller plus loin », puis rédiger ; fiche « Grands classiques » créée directement, sans passer par Applications.
-- **En attente de David** : quel thème ensuite ? (proposé : probabilités conditionnelles)
+- **Prochaine action** : industrialiser avant tout autre thème (demande de David) : voir « Industrialisation » plus bas.
+- **En attente de David** : valider la phase 0 « Industrialisation » (rien n'est codé).
 - **Tranché (David, 2026-12-24)** : pas de tag « grand classique » sur « Balle qui rebondit » ni sur
   « Pyramide de gobelets ».
 - **Pièges** : la base refuse la case « Hors programme » et un point du programme ensemble : retirer les points d'abord.
@@ -92,6 +91,21 @@ Relevé : fiche « Suites · Applications » (13 exercices), énoncés de toute 
 - **À écrire, au-delà du programme** : formule de Binet, récurrences linéaires d'ordre 2, suites homographiques.
 - **Décision de David** : écrire tous ceux de la liste, pas une sélection (remplace « deux ou trois » du comportement 10
   pour ce chapitre). « La légende de l'échiquier » reçoit la mention.
+
+## Industrialisation — phase 0 proposée le 2026-12-24, PAS validée
+
+Demande de David : un skill, et plusieurs chantiers en parallèle pour tous les chapitres de tous les niveaux du lycée.
+Relevé (prod) : 52 modèles de chapitre au lycée (2de 14, 1re gén. 6, 1re spé 8, Tle spé 14, Tle comp. 10), 51 restants ;
+aucun en Tle expertes ni en techno (`/chapitres-niveau` d'abord).
+
+1. **Listes par niveau, avant de lancer** : une page par niveau, tous les chapitres, classiques et sujets « Pour aller
+   plus loin » ; un classique n'est rangé que dans un chapitre, tous niveaux confondus. David valide la page.
+2. **Tableau de répartition** `docs/wip/classiques-lots.md` : un chapitre par ligne, réservé par un commit poussé.
+3. **Skill `/classiques-chapitre`** : un chapitre = une session, de la liste validée aux fiches en brouillon.
+4. **Script commun** : remplace `create-suites-classiques-1spe.ts` (803 lignes) ; ce qui est propre au chapitre passe
+   dans son dossier `data/fiches/…`. Un chapitre n'ajoute alors que des données.
+5. **Lanceur** sur le modèle de `pnpm outils lancer` (`scripts/lots/effets.ts` réutilisable) ; trois sessions à la fois.
+6. Un chapitre sans matière n'a qu'une fiche, ou aucune. Terminale : « Vers le supérieur » au lieu de « Vers la Terminale ».
 
 ## Découpage
 
