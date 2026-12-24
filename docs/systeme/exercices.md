@@ -599,7 +599,9 @@ La page publique résout le jeton par la RPC ; une adresse à jeton n'est jamais
 géométrique stockée `geometry_figure`…).
 `syncResourceTags` remplace l'ensemble (résolution des noms, suppression, puis upsert) et **lève** en
 cas d'échec ; si la résolution des noms échoue, les étiquettes en place ne sont pas touchées. À la
-création, un échec d'étiquetage **supprime** l'exercice qui vient d'être créé ; à la mise à jour,
+création, un échec d'étiquetage **supprime** la ligne qui vient d'être créée, pour qu'un nouvel essai
+ne fasse pas de doublon : exercice, exercice Python, copie de fiche, et par `tagNewResourceOrUndo`
+fiche, construction, presque-évaluation (une figure est gardée, `tagsSaved: false`) ; à la mise à jour,
 la ligne reste modifiée et l'erreur remonte. `getExercise` / `getExerciseBySlug` rajoutent
 `tags: string[]` à la ligne lue. `GET /api/tags` (lisible sans compte, `?kind=` place en tête les
 étiquettes déjà utilisées sur ce type) ; `POST /api/tags` : prof ou admin.

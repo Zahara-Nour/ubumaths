@@ -205,14 +205,13 @@ que l'original (élèves seuls). Type de source **« Épreuve anticipée »** aj
 `data/fiches/dm-vacances-eam-1spe/`. ⚠️ `scripts/` n'est pas couvert par `check:incremental` : vérifier
 le typage d'un script avec `tsgo --noEmit -p` sur un tsconfig temporaire qui l'inclut.
 
-Première spécialité, thème Suites : **17 « grands classiques »** (2026-12-24) — section « Grands
-classiques » ajoutée à la fiche Applications `2d043bf5` (10 ex. : Koch, Hanoï, Fibonacci…) et fiche
-neuve **« Suites · Pour aller plus loin »** `11ba7893` (catégorie `going_further` : « Vers la Terminale », 4 ex. aux
-points de Terminale spécialité ; « Au-delà du programme », 3 ex. à case « Hors programme ») —
-`create-suites-classiques-1spe.ts` (`--publier` : David), sources dans
-`data/fiches/suites-classiques-1spe/`. Trop longs pour la fiche Applications distribuée sur papier (5 pages),
-les 10 premiers vont dans une fiche à part, **« Suites · Grands classiques »** (catégorie `classics`,
-4 sections) : `deplacer-classiques-suites-1spe.ts`. Les thèmes suivants la créent directement. ⚠️ Pour ajouter un tag à un exercice déjà en base, insérer le
+Première spécialité, thème Suites : **17 « grands classiques »** (2026-12-24), en deux fiches :
+**« Suites · Grands classiques »** `8f3c2580` (catégorie `classics`, 4 sections, 10 ex. : Koch, Hanoï, Fibonacci…),
+à part parce que trop longue (5 pages) pour la fiche Applications `2d043bf5` distribuée sur papier (13 ex.) ; et
+**« Suites · Pour aller plus loin »** `11ba7893` (catégorie `going_further` : « Vers la Terminale », 4 ex. aux
+points de Terminale spécialité ; « Au-delà du programme », 3 ex. à case « Hors programme »). Scripts :
+`create-suites-classiques-1spe.ts` puis `deplacer-classiques-suites-1spe.ts` (`--publier` : David), sources dans
+`data/fiches/suites-classiques-1spe/`. Les thèmes suivants créent la fiche « Grands classiques » directement. ⚠️ Pour ajouter un tag à un exercice déjà en base, insérer le
 seul lien : `syncResourceTags` efface d'abord tous les tags. Et `resource_tags` n'a pas de clé
 étrangère vers l'exercice : un script qui défait ses exercices supprime aussi leurs tags.
 
