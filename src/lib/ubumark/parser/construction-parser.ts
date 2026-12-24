@@ -81,6 +81,7 @@ import {
 	isSquaresLength,
 	DIAGONAL_RECTANGLE_TOOLS,
 	losangeTools,
+	REGULAR_SIDES,
 	RULED_POLYGON_TOOLS,
 	compositeBuiltNames,
 	compositeFamilyOf,
@@ -103,6 +104,7 @@ import {
 	type PaveCheck,
 	type CircleCheck,
 	type CenteredCircle,
+	type RegularCheck,
 	type RuledPolygonCheck,
 	type SegmentSumCheck,
 	type TriangleAngle,
@@ -188,7 +190,8 @@ type NamedKind =
 	| 'demidroite_par'
 	| 'point_sur'
 	| 'pave'
-	| 'losange';
+	| 'losange'
+	| 'regulier';
 
 /** Nombre de points de chaque vérification, et comment l'écrire */
 const CHECK_ARITY: Record<
@@ -1359,6 +1362,25 @@ function paveError(spec: ConstructionSpec, grid: boolean): string | null {
 	return null;
 }
 
+const REGULAR_EXAMPLES =
+	'« regulier 4 sur A ; B » (de côté [AB]) ou « regulier 6 dans O ; A » (centre, sommet)';
+const REGULAR_REGEX = /^(\d{1,3})\s+(sur|dans)\s+(.+)$/;
+
+/** `regulier 4 sur A ; B`, `regulier 6 dans O ; A` (chantier `epures-achras`, lot 3) */
+function readRegular(text: string, line: number): RegularCheck {
+	const match = REGULAR_REGEX.exec(text.trim());
+	const points = match ? splitPoints(match[3]) : [];
+	if (!match || points.length !== 2 || !points.every((name) => POINT_NAME_REGEX.test(name))) {
+		throw new LineError(`regulier s’écrit ${REGULAR_EXAMPLES}`);
+	}
+	const sides = REGULAR_SIDES.find((n) => n === Number(match[1]));
+	if (!sides) throw new LineError(`regulier : un polygone de 3, 4 ou 6 côtés (${match[1]} écrit)`);
+	const [first, second] = points;
+	if (first === second) throw new LineError('regulier attend deux points différents');
+	const by = match[2] === 'sur' ? 'cote' : 'centre';
+	return { kind: 'regulier', sides, by, points: [first, second], line };
+}
+
 function readCheck(value: string, line: number): ConstructionCheck {
 	if (ARC_START_REGEX.test(value.trim())) return readArc(value, line);
 	const [rawWord = '', ...rest] = value.split(/\s+/);
@@ -1386,6 +1408,7 @@ function readCheck(value: string, line: number): ConstructionCheck {
 		throw new LineError(`pour mesurer un segment, écrire « ${SEGMENT_MEASURE_EXAMPLE} »`);
 	}
 	if (word === 'losange') return readLosange(rest.join(' '), line);
+	if (word === 'regulier') return readRegular(rest.join(' '), line);
 	if (word === 'carre' || word === 'rectangle') {
 		const ruled = readRuledPolygon(word, rest.join(' '), line);
 		if (ruled) return ruled;
@@ -1639,6 +1662,12 @@ function coherenceError(
 	}
 	if (check.kind === 'colorier') return regionError(check, spec, grid);
 	if (check.kind === 'pave') return paveError(spec, grid);
+	// Chantier `epures-achras`, lot 3 : ses règles sont celles de l'épure (`epureErrors`)
+	if (check.kind === 'regulier') {
+		return spec.epure
+			? null
+			: 'regulier ne se demande que dans une épure : ajouter « gestes: » et la solution (« tracer: »)';
+	}
 	if (check.kind === 'translation') return translationError(spec, grid);
 	// Outil n° 97 : une mesure après un triangle a ses propres règles
 	if (isFigureMeasureCheck(check)) {

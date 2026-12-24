@@ -79,7 +79,9 @@ export const PLAIN_PAPER_TOOLS: Partial<Record<ConstructionCheckKind, Constructi
 	mesure_segment: ['regle'],
 	// Outil n° 83 (`outil-compas-arcs`) : reports bout à bout, papier uni seulement ; ni règle
 	// graduée (on mesurerait au lieu de reporter), ni compas libre
-	segment_somme: ['report', 'segment']
+	segment_somme: ['report', 'segment'],
+	// Chantier `epures-achras`, lot 3 : comme le triangle, papier uni (épure) seulement
+	regulier: ['segment', 'compas', 'report', 'droite']
 };
 
 /** `bissectrice(A, O, B)` : trois points nommés, le sommet au milieu (lot 9, § 25) */
@@ -322,7 +324,9 @@ export const CONSTRUCTION_CHECK_KINDS = [
 	// Outil n° 106 : losange à construire (`LosangeCheck`)
 	'losange',
 	// Outil n° 1 (§ 1b) : image par une translation (`TranslationCheck`)
-	'translation'
+	'translation',
+	// Épure (chantier `epures-achras`, lot 3) : polygone régulier (`RegularCheck`)
+	'regulier'
 ] as const;
 export type ConstructionCheckKind = (typeof CONSTRUCTION_CHECK_KINDS)[number];
 
@@ -435,6 +439,24 @@ export interface LosangeCheck {
 				/** Mesure de l'angle DAB, en degrés entiers de 1 à 179 */
 				measure: number;
 		  };
+	line: number;
+}
+
+/** Nombre de côtés d'un polygone régulier à construire (les épures du lot 3) */
+export const REGULAR_SIDES = [3, 4, 6] as const;
+export type RegularSides = (typeof REGULAR_SIDES)[number];
+
+/**
+ * Polygone régulier à construire, dans une épure seulement (chantier `epures-achras`, lot 3) :
+ * - `regulier 4 sur A ; B` : de côté [AB], déjà tracé, d'un côté ou de l'autre de (AB) ;
+ * - `regulier 6 dans O ; A` : inscrit dans le cercle de centre O, de sommet A.
+ */
+export interface RegularCheck {
+	kind: 'regulier';
+	sides: RegularSides;
+	by: 'cote' | 'centre';
+	/** A et B (côté), ou O et A (centre, sommet) */
+	points: [string, string];
 	line: number;
 }
 
@@ -913,7 +935,8 @@ export type ConstructionCheck =
 	| SegmentLengthCheck
 	| SegmentSumCheck
 	| SegmentMeasureCheck
-	| PaveCheck;
+	| PaveCheck
+	| RegularCheck;
 
 /** L'outil avec lequel se trace chaque vérification */
 export const CHECK_TOOL: Record<ConstructionCheckKind, ConstructionTool> = {
@@ -941,7 +964,8 @@ export const CHECK_TOOL: Record<ConstructionCheckKind, ConstructionTool> = {
 	point_sur: 'point',
 	pave: 'segment',
 	losange: 'segment',
-	translation: 'segment'
+	translation: 'segment',
+	regulier: 'segment'
 };
 
 /** Palette d'une région à colorier : celle de son cercle, puis le pot de peinture */
@@ -1091,12 +1115,13 @@ export const EPURE_TOOLS: readonly ConstructionTool[] = [
 	'report'
 ];
 
-/** Les constructions qu'une épure peut demander (lot 1 : les classiques) */
+/** Les constructions qu'une épure peut demander (lot 1 : les classiques ; lot 3 : `regulier`) */
 export const EPURE_CHECK_KINDS: readonly ConstructionCheckKind[] = [
 	'droite',
 	'point',
 	'cercle',
-	'triangle'
+	'triangle',
+	'regulier'
 ];
 
 const EPURE_NAME = '([A-Za-z][A-Za-z0-9_]*)';

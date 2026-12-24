@@ -29,6 +29,7 @@ import {
 	type DroiteParCheck,
 	type FigureMeasureCheck,
 	type PolygonCheck,
+	type RegularCheck,
 	type TriangleCheck
 } from '#lib/ubumark/types/construction.ts';
 import {
@@ -69,6 +70,7 @@ import {
 	judgeDiagonalRectangle
 } from './diagonal-rectangle';
 import { LosangeAuthorError, assertLosange, judgeLosange } from './losange';
+import { RegularAuthorError, assertRegular, judgeRegular } from './regular';
 import { SymmetryAuthorError, assertSymmetry, judgeSymmetry, type FigureShapes } from './symmetry';
 import {
 	TriangleAuthorError,
@@ -228,6 +230,7 @@ export function asAuthorError(error: unknown): unknown {
 		error instanceof RuledPolygonAuthorError ||
 		error instanceof DiagonalRectangleAuthorError ||
 		error instanceof LosangeAuthorError ||
+		error instanceof RegularAuthorError ||
 		error instanceof SymmetryAuthorError ||
 		error instanceof PointAuthorError ||
 		error instanceof LineAuthorError ||
@@ -479,6 +482,14 @@ export function assertConstructionChecks(
 			}
 			continue;
 		}
+		if (check.kind === 'regulier') {
+			try {
+				assertRegular(check, points, shapes);
+			} catch (error) {
+				throw asAuthorError(error);
+			}
+			continue;
+		}
 		if (isDiagonalRectangleCheck(check)) {
 			try {
 				assertDiagonalRectangle(check, points, shapes);
@@ -558,7 +569,12 @@ export function judgeConstruction(
 	if (objects.some((o) => o.kind === 'repere' || o.kind === 'regle'))
 		return { status: 'incorrect' };
 	const starts = startingPoints(points, shapes.visiblePoints);
-	const verdict = judgeFigure(checks, starts, answer, shapes, expected, source);
+	// Polygone régulier (lot 3) : son centre peut être caché, la réponse se calcule sur tous les points
+	const regular = checks.find((c) => c.kind === 'regulier');
+	const verdict =
+		regular && objects.length > 0
+			? judgeRegularFigure(regular, starts, points, shapes, objects)
+			: judgeFigure(checks, starts, answer, shapes, expected, source);
 	if (verdict.status !== 'correct') return verdict;
 	const count = countGestures(objects);
 	return count > epure.budget
@@ -578,6 +594,20 @@ function solutionMarks(
 		const at = check.kind === 'point' ? expected?.positions.get(check.name) : undefined;
 		return at ? [{ kind: 'point', x: at.x, y: at.y }] : [];
 	});
+}
+
+function judgeRegularFigure(
+	check: RegularCheck,
+	starts: ReadonlyMap<string, Position>,
+	points: ReadonlyMap<string, Position>,
+	shapes: FigureShapes,
+	objects: readonly DrawnObject[]
+): ConstructionVerdict {
+	try {
+		return judgeRegular(check, starts, shapes, objects, points);
+	} catch (error) {
+		throw asAuthorError(error);
+	}
 }
 
 /** `judgeConstruction`, sans le compte des gestes d'une épure */
