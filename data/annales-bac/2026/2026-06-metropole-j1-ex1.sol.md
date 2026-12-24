@@ -68,7 +68,7 @@
 3.
    1. On note $S_n=Z_1+Z_2+\ldots+Z_n$, de sorte que $M_n=\dfrac{1}{n}S_n$.
 
-      Chaque variable $Z_i$ a la même loi que $Z$, donc la même espérance $120$. Par linéarité, $E(S_n)=120\,n$ et :
+      Chaque variable $Z_i$ a la même loi que $Z,$ donc la même espérance $120$. Par linéarité, $E(S_n)=120\,n$ et :
 
       $$E(M_n)=\dfrac{1}{n}\,E(S_n)=\dfrac{120\,n}{n}=120.$$
 

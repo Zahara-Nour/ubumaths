@@ -53,7 +53,7 @@ Les parties A et B sont indépendantes.
 
 **Partie A**
 
-1. Donner les coordonnées des points $A$ et $D$.
+1. Donner les coordonnées des points $A$ et $D.$
 2. Calculer le produit scalaire $\overrightarrow{SC}\,\cdot\,\overrightarrow{SB}$.
 3. En déduire la mesure de l'angle $\widehat{BSC}$ arrondie au dixième de degré près.
 

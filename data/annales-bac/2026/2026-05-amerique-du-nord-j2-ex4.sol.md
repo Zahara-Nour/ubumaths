@@ -89,6 +89,8 @@
       $$\begin{array}{l}\displaystyle\int_a^1f(x)\,\mathrm{d}x\\
       \;\\
       =-\dfrac{a^2}{2}(\ln a)^2-\displaystyle\int_a^1x\ln x\,\mathrm{d}x.\end{array}$$
+
+      *Remarque :* le sujet original écrivait la dernière intégrale de $1$ à $a$. C'était une erreur : son signe change, et l'égalité est fausse dès que $a<1$. Les bornes ont été corrigées dans l'énoncé.
    3. On calcule la dernière intégrale. On pose $u(x)=\ln x$ et $v'(x)=x$. Alors :
 
       $$u'(x)=\dfrac{1}{x}\quad\text{et}\quad v(x)=\dfrac{x^2}{2}$$
@@ -110,7 +112,8 @@
       =-\dfrac{a^2}{2}(\ln a)^2+\dfrac{a^2}{2}\ln a+\dfrac{1}{4}-\dfrac{a^2}{4}.\end{array}$$
    4. On étudie chaque terme quand $a$ tend vers $0$. Par croissances comparées, $\lim\limits_{a\to0}a\ln a=0$. On fait apparaître ce produit :
 
-      $$a^2(\ln a)^2=(a\ln a)^2\quad\text{et}\quad a^2\ln a=a\times a\ln a$$
+      $$\begin{array}{l}a^2(\ln a)^2=(a\ln a)^2\\
+      a^2\ln a=a\times a\ln a\end{array}$$
 
       Ces deux expressions tendent donc vers $0$. Comme $\lim\limits_{a\to0}\dfrac{a^2}{4}=0$, il reste par somme :
 

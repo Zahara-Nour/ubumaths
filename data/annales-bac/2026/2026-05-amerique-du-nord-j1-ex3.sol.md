@@ -25,7 +25,7 @@
       $$\begin{array}{l}\vec{n}\;\cdot\,\overrightarrow{SC}\,=0\times1+2\times1+1\times(-2)=0\\
       \vec{n}\;\cdot\,\overrightarrow{SB}\,=0\times(-1)+2\times1+1\times(-2)=0\end{array}$$
 
-      Le vecteur $\vec{n}$ est orthogonal à deux vecteurs non colinéaires du plan $(SBC)$ : il est normal à ce plan.
+      Le vecteur $\vec{n}$ est orthogonal à deux vecteurs non colinéaires du plan $(SBC)$, donc il est normal à ce plan.
    2. Le vecteur $\vec{n}\,(0\,;\,2\,;\,1)$ est normal au plan $(SBC)$, qui a donc une équation de la forme :
 
       $$2y+z+d=0$$

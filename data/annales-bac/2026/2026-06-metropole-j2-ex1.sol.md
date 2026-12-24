@@ -72,7 +72,7 @@
 
       $$DH=\dfrac{1}{6}\times3\sqrt{2}=\dfrac{\sqrt{2}}{2}$$
 
-      Le volume du tétraèdre $ABCD$ est donc :
+      On en déduit le volume du tétraèdre $ABCD\;:$
 
       $$V=\dfrac{1}{3}\times3\sqrt{2}\times\dfrac{\sqrt{2}}{2}=\dfrac{2}{2}=1.$$
    2. On prend maintenant le triangle $BCD$ comme base, et on note $S$ son aire. La hauteur relative à cette base est la distance du point $A$ au plan $(BCD)$, c'est-à-dire $\sqrt{2}$. Le volume est toujours $1$ :

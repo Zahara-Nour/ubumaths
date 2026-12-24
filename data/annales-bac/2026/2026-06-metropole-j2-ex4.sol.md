@@ -8,7 +8,7 @@
    $$f'\left(\dfrac{1}{2}\right)=\dfrac{\mathrm{e}^2-0}{1-\tfrac{1}{2}}=2\,\mathrm{e}^2.$$
 3. Soit $F$ une primitive de $f$ : on a $F'=f$, donc le signe de $f$ donne les variations de $F$.
 
-   Sur le graphique, $f$ est négative sur $\left[0\,;\,0{,}5\right]$, puis positive à partir de $0{,}5$. Donc $F$ est décroissante sur $\left[0\,;\,0{,}5\right]$, puis croissante : son minimum est atteint en $0{,}5$.
+   Sur le graphique, $f$ est négative sur $\left[0\,;\,0{,}5\right],$ puis positive à partir de $0{,}5$. Donc $F$ est décroissante sur $\left[0\,;\,0{,}5\right]$, puis croissante : son minimum est atteint en $0{,}5$.
 
    La courbe $\mathcal{C}_3$ descend encore après l'abscisse $0{,}5$, jusqu'à l'abscisse $0{,}9$ environ. Elle ne représente donc pas une primitive de $f$.
 

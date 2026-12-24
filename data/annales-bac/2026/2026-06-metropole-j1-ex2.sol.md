@@ -1,7 +1,7 @@
 1.
    1. **Affirmation 1 : vraie.**
 
-      D'après son équation, le plan $(P)$ a pour vecteur normal $\vec{n}\,(-1\,;\,1\,;\,-5)$. Or $\overrightarrow{AB}\,$ a pour coordonnées $(2-3\,;\,1-0\,;\,-3-2)$, c'est-à-dire $(-1\,;\,1\,;\,-5)$. Donc $\overrightarrow{AB}\,=\,\vec{n}$ : la droite $(AB)$ est orthogonale au plan $(P)$.
+      D'après son équation, le plan $(P)$ a pour vecteur normal $\vec{n}\,(-1\,;\,1\,;\,-5)$. Or $\overrightarrow{AB}\,$ a pour coordonnées $(2-3\,;\,1-0\,;\,-3-2)$, c'est-à-dire $(-1\,;\,1\,;\,-5)$. Donc $\overrightarrow{AB}\,=\,\vec{n}$, et la droite $(AB)$ est orthogonale au plan $(P)$.
 
       Le milieu $M$ de $[AB]$ a pour coordonnées :
 

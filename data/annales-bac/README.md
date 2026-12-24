@@ -137,6 +137,7 @@ ou `<année>-<mois>-sujet-zero-ex<n>` ; en 2021 seulement, `2021-03-j<jour>-ex<n
 - Signe collé après un crochet ou une grande parenthèse : `\Big]_a^b\;=\;`, `\bigr)\;<\;`. `\cap\;\overline{H}` espace mieux que `\,`.
 - Intégration par parties : annoncer le membre de gauche dans la phrase, la ligne entière est trop large.
 - « 3 parmi 5 » à écrire en formule : `\begin{pmatrix}5\\3\end{pmatrix}`. Formule dans du gras : elle n'est pas en gras.
+- Question « laquelle de ces courbes… » : même style de trait pour toutes les courbes, sinon le dessin désigne la réponse.
 
 ## Contrôles
 

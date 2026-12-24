@@ -48,4 +48,4 @@
 
    D'après le principe multiplicatif, on peut former $6\times20=120$ équipes différentes.
 
-   *Remarque :* on compte ici les équipes possibles, comme le demande l'affirmation, et non les matchs. Quand une équipe est choisie, les 5 personnes restantes forment l'équipe adverse, qui compte bien 2 musiciens et 3 autres joueurs.
+   *Remarque :* on compte ici les équipes possibles, comme le demande l'affirmation, et non les matchs. Quand une équipe est choisie, les 5 personnes restantes forment l'équipe adverse, qui compte bien 2 musiciens et 3 autres joueurs. Chaque match réunit deux de ces 120 équipes, il y a donc 60 matchs possibles.

@@ -85,7 +85,7 @@
 
       $$u_n=\sqrt{\dfrac{1{,}5}{\tfrac{1}{4^n}+0{,}5}}$$
 
-      Comme $4>1$, $\lim\limits_{n\to+\infty}4^n=+\infty$, donc $\tfrac{1}{4^n}$ tend vers $0$. Le quotient tend vers $\tfrac{1{,}5}{0{,}5}=3$. La fonction racine carrée est continue en $3$, donc :
+      Comme $4>1$, $\lim\limits_{n\to+\infty}4^n=+\infty$, donc $\tfrac{1}{4^n}$ tend vers $0$. Le quotient tend vers $\tfrac{1{,}5}{0{,}5}=3.$ La fonction racine carrée est continue en $3$, donc :
 
       $$\lim\limits_{n\to+\infty}u_n=\sqrt{3}.$$
 
