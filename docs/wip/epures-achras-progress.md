@@ -2,19 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, lot 2 mergé (#4543), rangé et publié en prod._
+_Mis à jour le 2026-12-24, lot 3 : outil et modèles écrits, PR ouverte._
 
 - **État** : étapes 1 à 4 finies, récréation mergée (#4519), le jeu `/games/epures` est en prod
   (0.174.0). Lot 2 : juge prêt (#4521, #4523), 3 modèles dans `scripts/questions/epures-lot2` (§ Les modèles du
   lot 2), **publiés** en prod (2026-12-24), ajoutés à `MODELES_DU_JOUR`. Épure du jour et classement : en prod (0.175.0).
-- **Prochaine action** : lot 3 (figures longues), phase 0 écrite (§ Lot 3) ; coder après les réponses de David.
-- **En attente de David** : question F4 du lot 3, puis validation de la phase 0 ; et `deploy:prod`, plutôt le soir (liste du jour à dix constructions : il peut changer l'épure
-  du jour en cours). Ne bloque pas le lot 3.
+- **Prochaine action** : lot 3, une fois la PR mergée ET le `deploy:prod` fait : ouvrir un worktree
+  `ubumaths-wt-epures-achras-lot3-suite` ; David y crée les brouillons (`create-questions --publier`, chemin absolu) ; puis
+  migration de rangement, `id` ajoutés à `MODELES_DU_JOUR` (figures longues espacées), publication par David.
+- **En attente de David** : `deploy:prod`, plutôt le soir (il peut changer l'épure du jour en cours) ; il livre aussi l'outil du lot 3.
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; tout point dont la solution se
   sert doit être dans la fenêtre ; centre d'un cercle : `c = cercle_circonscrit(A, B, D)`, jamais un centre
   O caché (« déjà dans la figure »).
-- **Worktree** : aucun ; en ouvrir un neuf pour la suite.
+- **Worktree** : `ubumaths-wt-epures-achras-lot3` (retiré au merge).
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 3 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
@@ -464,7 +465,7 @@ côtés se tracent en segments entre deux sommets construits, et comptent comme 
   carré définis en 5e ; polygones réguliers à la règle et au compas, et hexagone par les triangles
   équilatéraux, en 3e (prolongements).
 
-### Phase 0 (proposée, à valider)
+### Phase 0 (validée par David le 2026-12-24)
 
 **Nominal**
 
@@ -494,4 +495,18 @@ côtés se tracent en segments entre deux sommets construits, et comptent comme 
   Les droites restent permises pour la construction.
 - **F3** : niveau de chaque modèle ? → **Validé (David, 2026-12-24)** : hexagone inscrit 6e, difficulté 8, point 6-173 ;
   triangle équilatéral inscrit 5e, 6, 5-060 ; carré inscrit 5e, 8, 5-072 ; carré de côté [AB] 5e, 9, 5-072.
-- **F4** : seulement dans l'épure du jour (comme le lot 2), ou aussi dans la campagne ? →
+- **F4** : seulement dans l'épure du jour (comme le lot 2), ou aussi dans la campagne ? → **Épure du jour seulement
+  (David, 2026-12-24)**, les figures longues espacées dans la liste. Piste pour plus tard : une deuxième campagne (lots 2 et 3).
+
+### Écriture (2026-12-24)
+
+- **Outil** : vérification `regulier 4 sur A ; B` (côté tracé) ou `regulier 6 dans O ; A` (inscrit), 3, 4 ou 6 côtés, épure
+  seulement ; juge `construction/regular.ts`. Le centre doit être visible : caché, il se devinerait par deux cercles égaux.
+- **Modèles** : `scripts/questions/epures-lot3` (générateur `docs/wip/questions/lot-epures-3.py`), deux variations chacun ;
+  les deux carrés rangés dans « parallélogrammes ».
+- **Preuves** : 54 réponses de contrôle calculées en Python, 300 tirages par variation, croisements dans la fenêtre et séparés
+  d'au moins 1,2 cm ; `e2e/verifs/epures-longues.spec.ts` joue les quatre modèles au toucher (téléphone).
+- **Vu à l'écran seulement** : les côtés manquaient au corrigé (la scène ne porte pas la solution) ; corrigé, test compris.
+- **Revue Opus** : rien de bloquant. Corrigé : perpendiculaire « de l'école » au compas ouvert au hasard refusée à tort (D4
+  étendue au polygone) ; centre caché devinable ; essai raté de l'autre côté de [AB] qui gâchait le bon carré ; figure dite
+  « pas fermée » à cause d'un rayon. Gardé : le corrigé dessine le carré du côté de l'auteur, même si l'élève a pris l'autre.

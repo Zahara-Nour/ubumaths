@@ -1,0 +1,240 @@
+{
+	"title": "Triangle équilatéral dans un cercle, avec le moins de traits possible",
+	"description": "Épure : construire le triangle équilatéral inscrit dans un cercle de centre donné, un sommet étant donné, à la règle et au compas ; le nombre de traits, côtés compris, est comparé à celui de la construction la plus courte connue",
+	"grades": ["5"],
+	"level": 6,
+	"delay": 300,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Le cercle a pour centre $O$. À la règle et au compas, construis le triangle équilatéral inscrit dans ce cercle, dont $A$ est un sommet, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: regulier 3 dans O ; A\ngestes: 5\nnommer: B, C, D\ntracer: d = droite(O, A)\ntracer: D = intersection(d, c, 1)\ntracer: c1 = cercle(D, passant=O)\ntracer: B = intersection(c, c1, 1)\ntracer: C = intersection(c, c1, 2)\ntracer: s1 = segment(A, B)\ntracer: s2 = segment(B, C)\ntracer: s3 = segment(C, A)\n---\nO = point({{eval:4.63+o/10;d}}, 4.03, etiquette=\"bas\")\nH = point({{eval:6.68+o/10;d}}, 4.03, visible=faux)\nA = rotation(H, angle={{f}}, centre=O, etiquette=\"droite\")\nc = cercle(O, passant=A)\n```",
+			"variables": [
+				{
+					"name": "o",
+					"expression": "0..9"
+				},
+				{
+					"name": "f",
+					"expression": "8..28"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Le point opposé à $A$.** On trace la droite $(OA)$ : elle recoupe le cercle en $D$.",
+					"**Les deux autres sommets.** Le cercle de centre $D$ qui passe par $O$ coupe le cercle de départ en $B$ et $C$. On trace les trois côtés de $ABC$.",
+					"**Pourquoi il est équilatéral.** $OD = OB = DB$ et $OD = OC = DC$ : les triangles $ODB$ et $ODC$ sont équilatéraux, donc $\\widehat{BOC} = 60° + 60° = 120°$. L’angle $\\widehat{AOD}$ est plat, donc $\\widehat{AOB} = \\widehat{AOC} = 180° - 60° = 120°$. Les triangles $AOB$, $BOC$ et $COA$ ont deux côtés égaux au rayon et le même angle entre eux : leurs troisièmes côtés sont égaux, $AB = BC = CA$."
+				]
+			},
+			"hint": "Vus du centre $O$, les trois côtés sont sous le même angle : $360° \\div 3 = 120°$. Un angle de $60°$ se construit avec un triangle équilatéral."
+		},
+		{
+			"statement": "Le cercle a pour centre $O$. À la règle et au compas, construis le triangle équilatéral inscrit dans ce cercle, dont $A$ est un sommet, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: regulier 3 dans O ; A\ngestes: 5\nnommer: B, C, D\ntracer: d = droite(O, A)\ntracer: D = intersection(d, c, 1)\ntracer: c1 = cercle(D, passant=O)\ntracer: B = intersection(c, c1, 1)\ntracer: C = intersection(c, c1, 2)\ntracer: s1 = segment(A, B)\ntracer: s2 = segment(B, C)\ntracer: s3 = segment(C, A)\n---\nO = point({{eval:4.67+o/10;d}}, 3.96, etiquette=\"bas\")\nH = point({{eval:6.72+o/10;d}}, 3.96, visible=faux)\nA = rotation(H, angle={{f}}, centre=O, etiquette=\"haut\")\nc = cercle(O, passant=A)\n```",
+			"variables": [
+				{
+					"name": "o",
+					"expression": "0..9"
+				},
+				{
+					"name": "f",
+					"expression": "112..128"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Le point opposé à $A$.** On trace la droite $(OA)$ : elle recoupe le cercle en $D$.",
+					"**Les deux autres sommets.** Le cercle de centre $D$ qui passe par $O$ coupe le cercle de départ en $B$ et $C$. On trace les trois côtés de $ABC$.",
+					"**Pourquoi il est équilatéral.** $OD = OB = DB$ et $OD = OC = DC$ : les triangles $ODB$ et $ODC$ sont équilatéraux, donc $\\widehat{BOC} = 60° + 60° = 120°$. L’angle $\\widehat{AOD}$ est plat, donc $\\widehat{AOB} = \\widehat{AOC} = 180° - 60° = 120°$. Les triangles $AOB$, $BOC$ et $COA$ ont deux côtés égaux au rayon et le même angle entre eux : leurs troisièmes côtés sont égaux, $AB = BC = CA$."
+				]
+			},
+			"hint": "Vus du centre $O$, les trois côtés sont sous le même angle : $360° \\div 3 = 120°$. Un angle de $60°$ se construit avec un triangle équilatéral."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "A à droite : le diamètre et un cercle",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "17"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"droite(5.03;4.03;6.99042474972422;4.62936199468161)|cercle(3.06957525027578;3.43063800531839;5.03;4.03)|segment(6.99042474972422;4.62936199468161;3.5307249116807;5.42809663812812)|segment(3.5307249116807;5.42809663812812;4.56885033859508;2.03254136719027)|segment(4.56885033859508;2.03254136719027;6.99042474972422;4.62936199468161)"
+			]
+		},
+		{
+			"description": "A à droite : un sommet sur deux de l’hexagone, plus long, juste quand même",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "17"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(6.99042474972422;4.62936199468161;5.03;4.03)|cercle(5.49114966140492;6.02745863280973;5.03;4.03)|cercle(3.5307249116807;5.42809663812812;5.03;4.03)|cercle(3.06957525027578;3.43063800531839;5.03;4.03)|segment(6.99042474972422;4.62936199468161;3.5307249116807;5.42809663812812)|segment(3.5307249116807;5.42809663812812;4.56885033859508;2.03254136719027)|segment(4.56885033859508;2.03254136719027;6.99042474972422;4.62936199468161)"
+			]
+		},
+		{
+			"description": "A à droite : les côtés tracés en droites",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "17"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"droite(5.03;4.03;6.99042474972422;4.62936199468161)|cercle(3.06957525027578;3.43063800531839;5.03;4.03)|droite(6.99042474972422;4.62936199468161;3.5307249116807;5.42809663812812)|droite(3.5307249116807;5.42809663812812;4.56885033859508;2.03254136719027)|droite(4.56885033859508;2.03254136719027;6.99042474972422;4.62936199468161)"
+			]
+		},
+		{
+			"description": "A à droite : un côté oublié",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "17"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"droite(5.03;4.03;6.99042474972422;4.62936199468161)|cercle(3.06957525027578;3.43063800531839;5.03;4.03)|segment(6.99042474972422;4.62936199468161;3.5307249116807;5.42809663812812)|segment(3.5307249116807;5.42809663812812;4.56885033859508;2.03254136719027)"
+			]
+		},
+		{
+			"description": "A à droite : sommets bien placés, mais à l’œil",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "17"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"segment(6.99042474972422;4.62936199468161;3.5307249116807;5.42809663812812)|segment(3.5307249116807;5.42809663812812;4.56885033859508;2.03254136719027)|segment(4.56885033859508;2.03254136719027;6.99042474972422;4.62936199468161)"
+			]
+		},
+		{
+			"description": "A à droite : cercle centré en A, triangle isocèle",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "17"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"droite(5.03;4.03;6.99042474972422;4.62936199468161)|cercle(6.99042474972422;4.62936199468161;5.03;4.03)|segment(6.99042474972422;4.62936199468161;5.49114966140492;6.02745863280973)|segment(5.49114966140492;6.02745863280973;6.5292750883193;2.63190336187188)|segment(6.5292750883193;2.63190336187188;6.99042474972422;4.62936199468161)"
+			]
+		},
+		{
+			"description": "Rien de tracé",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "17"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "A en haut : le diamètre et un cercle",
+			"variationIndex": 1,
+			"variables": {
+				"o": "5",
+				"f": "121"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"droite(5.17;3.96;4.11417194643439;5.71719296643933)|cercle(6.22582805356561;2.20280703356067;5.17;3.96)|segment(4.11417194643439;5.71719296643933;4.17614027849501;2.16702960036424)|segment(4.17614027849501;2.16702960036424;7.2196877750706;3.99577743319643)|segment(7.2196877750706;3.99577743319643;4.11417194643439;5.71719296643933)"
+			]
+		},
+		{
+			"description": "A en haut : un sommet sur deux de l’hexagone, plus long, juste quand même",
+			"variationIndex": 1,
+			"variables": {
+				"o": "5",
+				"f": "121"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(4.11417194643439;5.71719296643933;5.17;3.96)|cercle(3.1203122249294;3.92422256680357;5.17;3.96)|cercle(4.17614027849501;2.16702960036424;5.17;3.96)|cercle(6.22582805356561;2.20280703356067;5.17;3.96)|segment(4.11417194643439;5.71719296643933;4.17614027849501;2.16702960036424)|segment(4.17614027849501;2.16702960036424;7.2196877750706;3.99577743319643)|segment(7.2196877750706;3.99577743319643;4.11417194643439;5.71719296643933)"
+			]
+		},
+		{
+			"description": "A en haut : les côtés tracés en droites",
+			"variationIndex": 1,
+			"variables": {
+				"o": "5",
+				"f": "121"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"droite(5.17;3.96;4.11417194643439;5.71719296643933)|cercle(6.22582805356561;2.20280703356067;5.17;3.96)|droite(4.11417194643439;5.71719296643933;4.17614027849501;2.16702960036424)|droite(4.17614027849501;2.16702960036424;7.2196877750706;3.99577743319643)|droite(7.2196877750706;3.99577743319643;4.11417194643439;5.71719296643933)"
+			]
+		},
+		{
+			"description": "A en haut : un côté oublié",
+			"variationIndex": 1,
+			"variables": {
+				"o": "5",
+				"f": "121"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"droite(5.17;3.96;4.11417194643439;5.71719296643933)|cercle(6.22582805356561;2.20280703356067;5.17;3.96)|segment(4.11417194643439;5.71719296643933;4.17614027849501;2.16702960036424)|segment(4.17614027849501;2.16702960036424;7.2196877750706;3.99577743319643)"
+			]
+		},
+		{
+			"description": "A en haut : sommets bien placés, mais à l’œil",
+			"variationIndex": 1,
+			"variables": {
+				"o": "5",
+				"f": "121"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"segment(4.11417194643439;5.71719296643933;4.17614027849501;2.16702960036424)|segment(4.17614027849501;2.16702960036424;7.2196877750706;3.99577743319643)|segment(7.2196877750706;3.99577743319643;4.11417194643439;5.71719296643933)"
+			]
+		},
+		{
+			"description": "A en haut : cercle centré en A, triangle isocèle",
+			"variationIndex": 1,
+			"variables": {
+				"o": "5",
+				"f": "121"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"droite(5.17;3.96;4.11417194643439;5.71719296643933)|cercle(4.11417194643439;5.71719296643933;5.17;3.96)|segment(4.11417194643439;5.71719296643933;3.1203122249294;3.92422256680357)|segment(3.1203122249294;3.92422256680357;6.16385972150499;5.75297039963576)|segment(6.16385972150499;5.75297039963576;4.11417194643439;5.71719296643933)"
+			]
+		}
+	],
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "5-060"
+	}
+}

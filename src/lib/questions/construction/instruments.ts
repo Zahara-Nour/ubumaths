@@ -623,9 +623,10 @@ export interface ConstructionOptions {
 	 * cercle à l'œil centré sur un point construit construit ses croisements avec TOUT
 	 * trait droit construit (piqué en A, ouvert au hasard, il coupe (d) en U et V), sans
 	 * devenir un trait. `isTarget` : les points de la droite cherchée, jamais construits
-	 * ainsi (un pied posé à l'œil, pile à sa place, passerait pour construit)
+	 * ainsi (un pied posé à l'œil, pile à sa place, passerait pour construit) ; `targets` :
+	 * les points cherchés, un compas ouvert jusqu'à l'un d'eux ne construit rien
 	 */
-	freeOpening?: { isTarget: (p: Position) => boolean };
+	freeOpening?: { isTarget: (p: Position) => boolean; targets?: readonly Position[] };
 	/**
 	 * Épure (L1 de David, 2026-12-24) : un point pris au hasard SUR un cercle de la figure ou
 	 * un cercle construit est construit (trois points quelconques pour trouver le centre).
@@ -826,6 +827,7 @@ function arcsOnSides(
 		if (built.has(index) || (object.kind !== 'cercle' && object.kind !== 'report')) return [];
 		const circle = traitOf(object);
 		if (!circle || isStraight(circle) || !isBuilt(circle.center)) return [];
+		if (free?.targets?.some((t) => isOnSomeTrait(t, [circle]))) return [];
 		const sides = traits.filter(
 			(t) => isStraight(t) && (free !== undefined || isOnSomeTrait(circle.center, [t]))
 		);

@@ -23,6 +23,7 @@ import { paveBackLabels } from './pave';
 import type { ExpectedPoints, PointSolution } from './point';
 import { constructionExpected, constructionPositions, constructionShapes } from './positions';
 import { solutionLines, solutionPoints } from './drawing';
+import { regularSolution } from './regular';
 import type { FigureShapes } from './symmetry';
 
 /** Ce que dessine la correction : la figure entière, ou une étape d'une figure composée */
@@ -76,8 +77,15 @@ export function expectedOf(source: string): ExpectedPoints | undefined {
 function epureSolutionOf(figure: CorrectionFigure): readonly DrawnObject[] | null {
 	if (!figure.construction.epure) return null;
 	try {
-		const epure = constructionShapes(figure.source).epure;
+		const shapes = constructionShapes(figure.source);
+		const { epure } = shapes;
 		if (!epure || epure.error) return null;
+		// Polygone régulier (lot 3) : ses côtés sont la réponse, dessinée à part
+		const regular = figure.construction.checks.find((c) => c.kind === 'regulier');
+		if (regular) {
+			const sides = regularSolution(regular, constructionPositions(figure.source), shapes);
+			return epure.solution.filter((o) => !sides.some((side) => side === o));
+		}
 		// Triangle : C peut être de l'autre côté de (AB) que celui de l'auteur ; ses côtés sont
 		// la réponse, dessinée à part (sinon deux triangles) ; les cercles valent des deux côtés
 		return figure.construction.checks.some((c) => c.kind === 'triangle')
@@ -107,11 +115,13 @@ export function correctionSteps(
 		}));
 	}
 	const epure = epureSolutionOf(figure);
+	// Polygone régulier (lot 3) : ses côtés se lisent dans la solution, absente de la scène
+	const regular = epure && figure.construction.checks.some((c) => c.kind === 'regulier');
 	return [
 		{
 			checks: figure.construction.checks,
 			points: allPoints,
-			shapes,
+			shapes: regular ? { ...shapes, epure: constructionShapes(figure.source).epure } : shapes,
 			expected: expectedOf(figure.source),
 			...(epure && { epure })
 		}
