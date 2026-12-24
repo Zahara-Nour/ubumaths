@@ -5,11 +5,11 @@ Branche `relecture/shtam` (worktree `ubumaths-wt-relecture`).
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-23, après l'article 49._
+_Mis à jour le 2026-12-24, article 50 en cours._
 
 - **État** : articles 1 à 49 relus (48 validés, 1 abandonné), chacun commité et poussé sur `main`. Journal sorti des archives le 2026-12-20 (archivé par erreur le 2026-10-10).
-- **Prochaine action** : article 50, `glitchistan-mot-de-passe-gidouille`, puis les 5 suivants dans l'ordre des dates. Afficher **le texte complet** de chaque article, puis les remarques. Un « oui » à une proposition n'est pas une validation : remontrer l'article et demander « tu valides l'article N ? ». (41 et 42, poussés sans cette question, confirmés par David le 2026-12-23.)
-- **En attente de David** : rien. Tri à bulles animé (article 34) : barres validées, n° 127 de `outils-manquants.md`, chantier à lancer à part ; outil de pavages : ligne « 1re techno » gardée, pas de chantier.
+- **Prochaine action** : finir l'article 50, `glitchistan-mot-de-passe-gidouille` : modifs **non commitées** dans le worktree (titre « Mère Ubu a de la suite dans les idées », palais d'Hiver au lieu de Moscou, « centaines de milliers d'années », exemple ×94 dans l'encadré, chapô « Mère Ubu ne compte que sur elle-même… Les pirates du Czar aussi. » : tout accepté). Reste la **chute** (papier sous le clavier) : refusée deux fois (l'originale, puis « deviné la suite » / « retenu leur salaire » / « gidouille12 ») → question de direction posée : manie de Mère Ubu, phynances, Père Ubu cité, riposte des pirates ? Sans réponse : la reposer. Puis les 5 suivants. Afficher **le texte complet** de chaque article, puis les remarques. Un « oui » à une proposition n'est pas une validation : remontrer l'article et demander « tu valides l'article N ? ». (41 et 42, poussés sans cette question, confirmés par David le 2026-12-23.)
+- **En attente de David** : direction de la chute de l'article 50. Tri à bulles animé (article 34) : barres validées, n° 127 de `outils-manquants.md`, chantier à lancer à part ; outil de pavages : ligne « 1re techno » gardée, pas de chantier.
 - **Titres** : David préfère les titres **courts** à double sens (« La Garde joue les dominos », « La tortue partait favorite », « Mère Ubu fait demi-tour ») aux titres en deux moitiés.
 - **Pièges** : la course au push (`main` avance pendant les vérifs) → un seul nouvel essai, rebase puis push ; prettier du hook n'abîme pas les articles (`.prettierignore`) ; une personne vivante peut être citée dans le vrai du faux, jamais parodiée (règle du 2026-12-20).
 - **Worktree** : `ubumaths-wt-relecture`, branche `relecture/shtam`, remise sur `origin/main` par rebase avant chaque push. Hors relecture : `czar-cle-publique.md` non suivi dans `ubumaths-wt-shtam-rsa`, jamais commité.
