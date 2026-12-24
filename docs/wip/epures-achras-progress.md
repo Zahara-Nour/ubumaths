@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, lot 3 : outil et modèles en prod (0.176.0), modèles rangés, à publier._
+_Mis à jour le 2026-12-24, lot 3 : outil et modèles en prod (0.176.0), modèles publiés, liste du jour à déployer._
 
 - **État** : étapes 1 à 4 finies, récréation mergée (#4519), le jeu `/games/epures` est en prod
   (0.174.0). Lot 2 : juge prêt (#4521, #4523), 3 modèles dans `scripts/questions/epures-lot2` (§ Les modèles du
   lot 2), **publiés** en prod (2026-12-24), ajoutés à `MODELES_DU_JOUR`. Épure du jour et classement : en prod (0.175.0).
-- **Prochaine action** : lot 3 mergé (#4562), rangé en prod, modèles validés par David. Une fois publiés et déployés : vérifier
-  l'épure du jour en prod, puis fin de chantier (versement, archivage) ou deuxième campagne (lots 2 et 3), à trancher par David.
-- **En attente de David** : publier depuis le dépôt principal,
-  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/epures-lot3 --publier` ; puis un `deploy:prod` (liste du jour).
+- **Prochaine action** : lot 3 mergé (#4562), rangé et publié en prod (2026-12-24). Après le `deploy:prod` : vérifier l'épure du
+  jour en prod, puis fin de chantier (versement, archivage) ou deuxième campagne (lots 2 et 3), à trancher par David.
+- **En attente de David** : un `deploy:prod`, plutôt le soir (liste du jour de 14 constructions, peut changer la figure en cours).
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; tout point dont la solution se
   sert doit être dans la fenêtre ; centre d'un cercle : `c = cercle_circonscrit(A, B, D)`, jamais un centre
