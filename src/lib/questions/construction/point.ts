@@ -691,6 +691,12 @@ export function judgePoints(
 			usesRulerMidpoint(shapes) && checks.some((c) => homothetyOf(c.expression) !== null);
 		const { isBuilt } = constructionOf(objects, base, shapes.traits, {
 			noSquare: shapes.epure !== undefined,
+			...(shapes.epure && {
+				freeOnCircles: {
+					isTarget: (p: Position) => targets.some((t) => near(p, t.at, tolerance(p, t.at))),
+					targets: targets.map((t) => t.at)
+				}
+			}),
 			...((ruled || homothety) && { rulerLength: rulerLengthOf(shapes.window) })
 		});
 		const eyeballed = unused.find((p) => !isBuilt(p));
