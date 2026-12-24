@@ -20,14 +20,28 @@ export const MIN_DIGITS_FOR_GROUPING = 5;
 /** Seuil de la règle de l'école, pour un modèle réglé « Espaces dès 4 chiffres ». */
 export const SCHOOL_MIN_DIGITS_FOR_GROUPING = 4;
 
-/** Partie entière groupée depuis la droite : `30000` → `30 000`, `1024` inchangé. */
+/** Une suite de chiffres coupée en groupes de trois depuis la droite, en temps linéaire. */
+function groupDigitRun(run: string, separator: string): string {
+	const groups: string[] = [];
+	const firstLength = run.length % 3 || 3;
+	groups.push(run.slice(0, firstLength));
+	for (let i = firstLength; i < run.length; i += 3) groups.push(run.slice(i, i + 3));
+	return groups.join(separator);
+}
+
+/**
+ * Partie entière groupée depuis la droite : `30000` → `30 000`, `1024` inchangé.
+ * Pas d'expression régulière qui regarde la fin du nombre depuis chaque chiffre
+ * (`(?=(\d{3})+(?!\d))`) : quadratique, elle figeait l'Atelier sur un entier de
+ * trois millions de chiffres (V369).
+ */
 export function groupIntegerDigits(
 	digits: string,
 	separator: string,
 	minDigits = MIN_DIGITS_FOR_GROUPING
 ): string {
 	if (digits.length < minDigits) return digits;
-	return digits.replace(/\B(?=(\d{3})+(?!\d))/g, separator);
+	return digits.replace(/\d+/g, (run) => groupDigitRun(run, separator));
 }
 
 /** Partie décimale groupée depuis la virgule : `12345` → `123 45`, `1234` inchangé. */

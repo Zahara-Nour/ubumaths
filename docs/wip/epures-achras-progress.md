@@ -7,8 +7,8 @@ _Mis à jour le 2026-12-24, lot 2 mergé (#4543), rangé et publié en prod._
 - **État** : étapes 1 à 4 finies, récréation mergée (#4519), le jeu `/games/epures` est en prod
   (0.174.0). Lot 2 : juge prêt (#4521, #4523), 3 modèles dans `scripts/questions/epures-lot2` (§ Les modèles du
   lot 2), **publiés** en prod (2026-12-24), ajoutés à `MODELES_DU_JOUR`. Épure du jour et classement : en prod (0.175.0).
-- **Prochaine action** : phase 0 du lot 3 (carré, figures longues).
-- **En attente de David** : `deploy:prod`, plutôt le soir (liste du jour à dix constructions : il peut changer l'épure
+- **Prochaine action** : lot 3 (figures longues), phase 0 écrite (§ Lot 3) ; coder après les réponses de David.
+- **En attente de David** : questions F3 et F4 du lot 3, une par message ; et `deploy:prod`, plutôt le soir (liste du jour à dix constructions : il peut changer l'épure
   du jour en cours). Ne bloque pas le lot 3.
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; tout point dont la solution se
@@ -435,3 +435,62 @@ fonction `epures_school_leaderboard`.
 - Revues (code, sécurité) sans finding bloquant. Laissé, comme pour les Comptes : un élève dont le consentement tombe
   en cours de mois reste au classement jusqu'à la fin du mois (à changer sur les deux classements ensemble, si David
   le veut).
+
+## Lot 3 : les figures longues (2026-12-24)
+
+### Budgets cherchés par calcul
+
+Recherche exhaustive (script jetable, non commité), à partir des seuls points donnés, sans point pris au hasard. Les
+côtés se tracent en segments entre deux sommets construits, et comptent comme gestes (comme pour le triangle
+équilatéral du lot 1). Aucune construction plus courte n'existe dans ce cadre.
+
+| Figure                                      | Donné          | Construction | Côtés | Gestes |
+| ------------------------------------------- | -------------- | ------------ | ----- | ------ |
+| Triangle équilatéral inscrit dans un cercle | cercle, O, A   | 2            | 3     | 5      |
+| Carré inscrit dans un cercle                | cercle, O, A   | 4            | 4     | 8      |
+| Hexagone régulier inscrit dans un cercle    | cercle, O, A   | 3            | 6     | 9      |
+| Carré de côté [AB]                          | [AB]           | 5            | 3     | 8      |
+| Hexagone régulier de côté [AB]              | [AB]           | 5            | 5     | 10     |
+| Carré de diagonale [AB]                     | la droite (AB) | 4            | 4     | 8      |
+| Octogone régulier inscrit                   | cercle, O, A   | plus de 5    | 8     | > 13   |
+
+- **Côtés tracés en droites** : parfois plus court (carré inscrit en 7, hexagone inscrit en 8), par des croisements
+  avec les côtés prolongés, difficiles à trouver et à justifier.
+- **Carré de côté [AB] en 8** : cercles de centres A et B, de rayon AB ; droite par leurs croisements P et Q
+  (médiatrice) ; cercle de centre Q et de rayon AB, qui recoupe la médiatrice en K entre P et Q ; cercle de centre K et
+  de rayon AB, qui recoupe les deux premiers en D et C. AQKD est un losange, donc (AD) est parallèle à (QK),
+  perpendiculaire à (AB).
+- **Programme** : construire un carré au compas est nommé en CM1 et CM2 ; triangle équilatéral en 6e ; losange et
+  carré définis en 5e ; polygones réguliers à la règle et au compas, et hexagone par les triangles
+  équilatéraux, en 3e (prolongements).
+
+### Phase 0 (proposée, à valider)
+
+**Nominal**
+
+1. Une épure peut demander un carré, un triangle équilatéral ou un hexagone régulier, sur un côté donné ou inscrit
+   dans un cercle donné avec un sommet donné.
+2. Juste si chaque sommet est construit et si tous les côtés sont tracés ; les traits de construction restent sans pénalité
+   de justesse. Le budget compte construction et côtés.
+3. Sur un côté [AB], la figure est acceptée des deux côtés de (AB).
+
+**Limite**
+
+4. Juste mais trop longue : juste, avec le message habituel.
+5. Figure juste mais il manque un côté : faux, « Ta figure n’est pas fermée. »
+6. Un côté repassé ou tracé en deux morceaux : accepté, chaque trait compte comme un geste.
+
+**Erreur**
+
+7. Sommet placé à l'œil : faux, même bien placé. Autre polygone (rectangle, losange) : faux.
+8. À l'écriture : solution de l'auteur fausse, hors de la fenêtre ou d'une autre longueur que `gestes:` : refusée.
+
+**Questions à David**
+
+- **F1** : quelles figures dans le lot 3 ? → **Les quatre conseillées (David, 2026-12-24)** : triangle
+  équilatéral, carré et hexagone inscrits dans un cercle, carré de côté [AB].
+- **F2** : un côté tracé en droite (qui dépasse) est-il accepté, ou faut-il des segments ? → **Des segments (David,
+  2026-12-24)** ; quatre droites par les bons sommets : faux, « Tes côtés dépassent : trace-les avec l’outil Segment. »
+  Les droites restent permises pour la construction.
+- **F3** : niveau de chaque modèle ? →
+- **F4** : seulement dans l'épure du jour (comme le lot 2), ou aussi dans la campagne ? →
