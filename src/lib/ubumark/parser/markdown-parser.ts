@@ -2104,6 +2104,18 @@ const SPECIAL_BLOCK_KINDS = [
 ] as const;
 
 /**
+ * Langages des blocs dont la source INVALIDE devient un bloc de code (Q64). Un
+ * `code-block` de l'un d'eux est donc un bloc refusé : lu par `pnpm check:ubumark`.
+ */
+export const SPECIAL_BLOCK_LANGUAGES: readonly string[] = [
+	...SPECIAL_BLOCK_KINDS.map((kind) => kind.language),
+	// Lus hors des listes seulement (`SPECIALS`)
+	'choix',
+	'associer',
+	'trous'
+];
+
+/**
  * Les blocs ```variation / ```probtree / ```trig / ```line ouverts en tête de
  * `lines` (Q66 dans les listes) : leur fin selon leur repérage, et leur nœud
  * — ou leur source en bloc de code s'ils sont invalides (Q64). null sinon.

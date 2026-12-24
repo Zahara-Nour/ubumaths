@@ -120,7 +120,9 @@ ni couleur, ni formule trop longue ou porteuse de commandes douteuses (écrite a
 **David, ou Claude pour lui** — avant d'enregistrer des énoncés ou des corrigés en base,
 `pnpm check:ubumark <dossier>` relit chaque fichier : formule qui ne se lit pas, lettre grecque
 sans antislash, `CM` lu comme `C × M`, courbe ou figure hors de sa fenêtre, et les erreurs d'une
-douzaine de blocs (horloge, opération, monnaie, cubes, Scratch…), pas de tous.
+douzaine de blocs (horloge, opération, monnaie, cubes, Scratch…), pas de tous. Il signale aussi une
+commande que MathLive ne connaît pas, un bloc refusé (affiché en code brut) et un arbre de
+probabilités écrit avec une virgule (`A:0,25` donne une probabilité 0 : écrire `A:0.25`).
 
 **L'élève** ne voit jamais ubumark : il voit le texte mis en forme, les dessins, les cases.
 
@@ -3929,8 +3931,11 @@ Passe chaque `.md` du dossier : formules `~…~` et `$…$` en erreur rouge, let
 de fonction non déclaré, `CM` lu `C·M`), grec sans antislash (`findBareGreekNames`), `\unit`
 résiduel, blocs ` ```courbe ` / ` ```figure ` en erreur ou hors fenêtre, blocs ` ```horloge `,
 ` ```operation `, ` ```collection `, ` ```monnaie `, ` ```partage `, ` ```cubes `, ` ```solide `,
-` ```patron ` et ` ```scratch ` en erreur (dans les choix d'un ` ```choix ` aussi). Sortie 1 si un
-problème. À lancer **avant** d'écrire des énoncés ou corrigés en base.
+` ```patron ` et ` ```scratch ` en erreur (dans les choix d'un ` ```choix ` aussi).
+`scripts/lib/controle-ubumark.ts` ajoute : commande inconnue de MathLive (`validateLatex`), bloc
+refusé par son parseur (un `code-block` d'un langage de `SPECIAL_BLOCK_LANGUAGES`), et pour
+` ```probtree ` la virgule décimale (`A:0,25` est lu « probabilité 0, issue 25 ») et une somme
+différente de 1. Sortie 1 si un problème. À lancer **avant** d'écrire des énoncés ou corrigés en base.
 
 _Vérifié le 2026-12-08._
 
