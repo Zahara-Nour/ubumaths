@@ -12,7 +12,23 @@
  * La ligne ci-dessous a la forme réelle d'un modèle importé (question
  * TinyMath #139, « Trouver le double ») : ses variables vivent dans `shared`.
  */
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
+
+const { failure } = vi.hoisted(() => ({ failure: { error: undefined as unknown } }));
+
+// Vrai générateur ; seule sa dernière étape peut tomber en panne à la demande (L254)
+vi.mock('#lib/questions/generator/correction-generator.ts', async (importOriginal) => {
+	const original =
+		await importOriginal<typeof import('#lib/questions/generator/correction-generator.ts')>();
+	return {
+		...original,
+		generateCorrection: (...args: Parameters<typeof original.generateCorrection>) => {
+			if (failure.error !== undefined) throw failure.error;
+			return original.generateCorrection(...args);
+		}
+	};
+});
+
 import { POST } from '../+server';
 
 const USER_ID = '11111111-1111-4111-8111-111111111111';
@@ -108,5 +124,76 @@ describe('POST /api/questions/generate/[id]', () => {
 
 		expect(response.status).toBe(500);
 		expect(await response.json()).toEqual({ success: false, errors: ['Internal server error'] });
+	});
+
+	describe('lecture du modèle en échec (écart L253)', () => {
+		function postWithReadError(readError: { code: string; message: string }) {
+			const locals = fakeLocals('admin');
+			const from = locals.supabase.from;
+			locals.supabase.from = ((table: string) =>
+				table === 'question_templates'
+					? {
+							select: () => ({
+								eq: () => ({ single: async () => ({ data: null, error: readError }) })
+							})
+						}
+					: from(table)) as typeof from;
+			const request = new Request(`http://localhost/api/questions/generate/${TEMPLATE_ID}`, {
+				method: 'POST'
+			});
+			return POST({ request, params: { id: TEMPLATE_ID }, locals } as never);
+		}
+
+		it('modèle absent (PGRST116) : 404', async () => {
+			await expect(
+				postWithReadError({ code: 'PGRST116', message: 'no rows' })
+			).rejects.toMatchObject({ status: 404 });
+		});
+
+		it('panne de la base : 500 sans le détail, et le détail au journal', async () => {
+			const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+			try {
+				const response = await postWithReadError({ code: '57014', message: 'délai dépassé' });
+
+				expect(response.status).toBe(500);
+				expect(await response.json()).toEqual({
+					success: false,
+					errors: ['Internal server error']
+				});
+				expect(JSON.stringify(consoleError.mock.calls)).toContain('57014');
+			} finally {
+				consoleError.mockRestore();
+			}
+		});
+	});
+
+	describe('génération en échec (écart L254)', () => {
+		it("bug du générateur : 500 sans le message de l'exception", async () => {
+			const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+			failure.error = new TypeError('detail interne');
+			try {
+				const response = await generate('teacher');
+
+				expect(response.status).toBe(500);
+				expect(JSON.stringify(await response.json())).not.toContain('detail interne');
+			} finally {
+				failure.error = undefined;
+				consoleError.mockRestore();
+			}
+		});
+
+		it("erreur du modèle : 400 avec la raison, pour l'auteur", async () => {
+			failure.error = new Error('Case 1 : règle ensemble, borne manquante');
+			try {
+				const response = await generate('teacher');
+
+				expect(response.status).toBe(400);
+				expect((await response.json()).errors).toEqual([
+					'Case 1 : règle ensemble, borne manquante'
+				]);
+			} finally {
+				failure.error = undefined;
+			}
+		});
 	});
 });

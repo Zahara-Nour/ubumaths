@@ -1181,6 +1181,8 @@ export type GenerationResult =
 	| {
 			success: false;
 			errors: string[]; // List of error messages
+			/** Bug du générateur, pas une erreur de l'auteur : message fixe, détail au journal */
+			internal?: true;
 	  };
 
 // ============================================================================
