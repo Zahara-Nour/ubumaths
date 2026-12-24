@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, après le merge de la PR 7 (#4544)._
+_Mis à jour le 2026-12-24, après la revue de la PR 8 (décision 3), avant son ouverture._
 
 - **État** : PR 1 à 6 mergées (#4446, #4452, #4463, #4472, #4497, #4499). PR 7 (#4544) mergée le 2026-12-24 : décision 2, `deploy:prod` avance `production` dès le tag, Vercel retient la version pendant sa CI ; base du lint d'une version = dernière version à la CI verte. v0.175.0 en prod (mise en prod de l'essai, faite avec l'ancien script).
-- **Prochaine action** : (1) à la prochaine mise en prod demandée par David, la première avec le script changé : la suivre de près (garde Vercel, `production` avancée avant la CI, ligne `ci-base-version-verte` et nombre de fichiers relus dans le job Lint, bascule seule au vert), et lire la ligne `ignoreCommand : … dernier déploiement …` du journal de construction de Vercel ; (2) décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards) : phase 0 écrite le 2026-12-24 (dernière section du journal), **à faire valider par David**, avec la question des tests serveur ; rien à coder avant.
-- **En attente de David** : (a) valider la phase 0 de la décision 3 ; (b) « les tests serveur de la version passent-ils de 4 à 6 shards dans la même PR ? » (sans cela, la décision 3 ne retire qu'environ 40 s d'attente). La prochaine mise en prod, quand il la demandera, sert de vérification réelle de la PR 7.
+- **Prochaine action** : (1) à la prochaine mise en prod demandée par David, la première avec le script changé : la suivre de près (garde Vercel, `production` avancée avant la CI, ligne `ci-base-version-verte` et nombre de fichiers relus dans le job Lint, bascule seule au vert), et lire la ligne `ignoreCommand : … dernier déploiement …` du journal de construction de Vercel ; (2) PR 8 (décision 3) : code, tests et doc commités sur `ci/runners-satures-decision-3`, branche poussée, **PR pas encore ouverte**. Reste, dans l'ordre : traiter la revue (section « Revue de la PR 8 », points 2, 3 et 5), relancer `pnpm test:server scripts/__tests__/ci-typecheck-repris.test.ts`, ouvrir la PR, `pnpm pr:merger <n>` en tâche de fond, merger au vert, puis réécrire ce bloc. À la mise en prod suivante, lire aussi la ligne `ci-typecheck-repris : …` de la Porte de la CI, le Type Check sauté ou non, les 6 jobs « Server Tests (shard n/6) » et la durée du plus long.
+- **En attente de David** : rien (phase 0 de la décision 3 et 6 shards serveur : « je suis tes recos », 2026-12-24). À lui dire : la référence des durées (`pnpm durees`) n'a pas de ligne pour les nouveaux noms de jobs. La prochaine mise en prod, quand il la demandera, sert de vérification réelle de la PR 7.
 - **Pièges en cours** : pas de `maintenance:on|off` pendant qu'une version est retenue par Vercel (non essayé) ; ne jamais relancer la CI d'une version dépassée ; un job de tests rouge « Calcul des tests liés en échec » se relance (si l'échec revient : étiquette `ci-complete` puis « Re-run all jobs », pas « Re-run failed jobs ») ; vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`) ; un rouge de `suite-entiere-main.yml` est rejoué au passage suivant, qui peut venir 2 à 7 heures plus tard (créneaux sautés par GitHub) ; un test qui lit les séries doit écrire `scripts/series/chapitres` en clair ; une autre session tient `ubumaths-wt-faille-parse5` : ne pas y toucher.
-- **Worktree / branche** : aucun.
+- **Worktree / branche** : `ubumaths-wt-runners-satures`, `ci/runners-satures-decision-3` (PR 8).
 
 ## La demande (David, 2026-12-22)
 
@@ -347,6 +347,28 @@ Phase 0 validée par David le 2026-12-24 (« oui, je valide, garde 2 comprise »
 - Erreur : le plantage connu des tests navigateur reste reconnu et relancé par `deploy:prod` sous les nouveaux noms de jobs.
 - À vérifier en codant : tout ce qui lit le nom « shard n/2 » (`deploy-prod.sh`, `pr-merger`, contrôles obligatoires de la branche, docs).
 
-### Question posée à David
+### Question posée à David, et sa réponse (2026-12-24)
 
 Les tests serveur de la version passent-ils de 4 à 6 shards dans la même PR ? Estimation, non mesurée : shard le plus long vers 350 s au lieu de 500 s, donc environ 2 min 30 d'attente en moins par mise en prod, pour 2 runners de plus pendant 6 min. Sans cela, la décision 3 ne retire qu'environ 40 s.
+
+Réponse de David, à la phase 0 et à cette question posées dans le même message, avec mon avis « oui » : **« je suis tes recos »**. Retenu : phase 0 telle qu'écrite, tests serveur en 6 shards sur le commit de version.
+
+## PR 8 : Type Check repris de main, 6 shards serveur sur la version, 4 shards client (2026-12-24)
+
+Branche `ci/runners-satures-decision-3`, worktree `ubumaths-wt-runners-satures`.
+
+- **`scripts/ci-typecheck-repris.sh`** (nouveau, 19 tests rouges avant lui) : lancé par la Porte de la CI, écrit `typecheck_repris=true|false`. Vrai seulement sur un push de `main`, commit de version, trois fichiers touchés au plus (`CHANGELOG.md`, `package.json` sur sa seule ligne `version`, `scripts/docs-index/a-reverifier.json`), et Type Check vert du dernier commit de `main` qui a une CI. Seuls les commits de doc sont enjambés (même filtre que `sans_ci` de `deploy-prod.sh`) : sur `main`, un run en attente peut être remplacé par le suivant, un commit de code peut donc n'avoir aucun verdict, et on ne remonte jamais au-delà.
+- **`quality.yml`** : Type Check sauté si `typecheck_repris` ; « CI Summary » l'accepte sauté dans ce cas. Tests serveur en matrice calculée par la porte : 6 shards sur un commit de version, 4 ailleurs. Tests client : 4 shards partout.
+- **Contrôles exigés par la protection de `main`** (lus le 2026-12-24) : Lint, Type Check, Build, « Server Tests (shard 1/4) » à « 4/4 », CI Summary. D'où les 4 shards serveur gardés sur les PR ; les tests client n'en font pas partie.
+- **Non changé** : `suite-entiere-main.yml` (4 shards serveur, 2 client : personne ne l'attend) ; `scripts/durees/reference.json` (changée par David seul) : les jobs « Server Tests (shard n/6) » et « Client Tests (browser, shard n/4) » n'y ont pas de référence, donc plus d'alerte de durée sur eux tant qu'elle n'est pas relevée.
+- **Vérifiable seulement à la prochaine mise en prod** : la ligne `ci-typecheck-repris : …` dans le journal de la Porte de la CI, le Type Check sauté (ou lancé, si la CI de `main` tournait encore), les 6 jobs serveur, la durée du plus long.
+
+### Revue de la PR 8 (`code-reviewer`, 2026-12-24) : rien de bloquant, à traiter avant d'ouvrir la PR
+
+Aucun cas trouvé où le Type Check serait sauté à tort. Expressions de `quality.yml` relues sans défaut (lecture seule, rien n'a tourné chez GitHub). Points relevés, **pas encore traités** :
+
+1. `scripts/durees/reference.json` n'a pas de ligne pour « Client Tests (browser, shard n/4) » ni « Server Tests (shard n/6) » : plus d'alerte de durée sur ces jobs. Référence changée par David seul : le lui dire, ne pas y toucher.
+2. `ci-typecheck-repris.sh` lit `check_runs[0]` sans savoir de quel run il vient : un commit arrivé sur `main` par avance rapide avec le sha d'une tête de PR prêterait le vert de la PR. Impossible avec `gh pr merge --merge` (sha neuf). À faire : lire le run de push de `main` (`actions/runs?head_sha=…&event=push&branch=main`) ou, à défaut, l'écrire dans l'en-tête du script.
+3. `git diff-tree -m --first-parent` ignore `--first-parent` : sur un merge, la liste est l'union des deux parents. Plus prudent qu'annoncé (jamais « doc seule » à tort). À faire : corriger le commentaire, garder la commande. Même forme dans `sans_ci` de `deploy-prod.sh`.
+4. La regex de la ligne `version` accepte un `"version"` imbriqué dans `package.json` : sans effet sur les types, laissé.
+5. Tests à ajouter : un commit de merge dans la chaîne, `data/x.md` (a une CI, n'est pas enjambé), le plafond de 30 commits de doc.
