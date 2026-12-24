@@ -394,7 +394,7 @@ tard le jour même ; ce qui suit évite de tout redemander.
   déposés, dans un dossier daté et chiffré hors du dépôt ; contrôle que la sauvegarde n'est pas vide
   (comptes et lignes proches de la veille) ; échec → notification et rouge dans `pnpm nuit`, les
   sauvegardes précédentes intactes ; ménage automatique au-delà de la durée de conservation.
-- Répétition (`pnpm sauvegarde:repeter`, chaque semaine) : restauration de la dernière sauvegarde dans
+- Répétition (une commande à créer, rejouée chaque semaine) : restauration de la dernière sauvegarde dans
   une base isolée du Mac mini, comparaison table par table avec la prod.
 - Restauration réelle : fiche pas à pas (maintenance, changement de toutes les clés, restauration,
   vérification, réouverture, déclaration à la CNIL sous 72 h si fuite) ; la commande qui écrit en prod
