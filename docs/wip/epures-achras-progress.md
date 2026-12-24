@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, lot 3 : outil et modèles écrits, PR ouverte._
+_Mis à jour le 2026-12-24, lot 3 : outil et modèles mergés (#4554), pas encore déployés._
 
 - **État** : étapes 1 à 4 finies, récréation mergée (#4519), le jeu `/games/epures` est en prod
   (0.174.0). Lot 2 : juge prêt (#4521, #4523), 3 modèles dans `scripts/questions/epures-lot2` (§ Les modèles du
   lot 2), **publiés** en prod (2026-12-24), ajoutés à `MODELES_DU_JOUR`. Épure du jour et classement : en prod (0.175.0).
-- **Prochaine action** : lot 3, une fois la PR mergée ET le `deploy:prod` fait : ouvrir un worktree
+- **Prochaine action** : lot 3, une fois le `deploy:prod` fait : ouvrir un worktree
   `ubumaths-wt-epures-achras-lot3-suite` ; David y crée les brouillons (`create-questions --publier`, chemin absolu) ; puis
   migration de rangement, `id` ajoutés à `MODELES_DU_JOUR` (figures longues espacées), publication par David.
 - **En attente de David** : `deploy:prod`, plutôt le soir (il peut changer l'épure du jour en cours) ; il livre aussi l'outil du lot 3.
@@ -15,7 +15,7 @@ _Mis à jour le 2026-12-24, lot 3 : outil et modèles écrits, PR ouverte._
   (les messages du juge la citent) ; points cachés non comptés comme départ ; tout point dont la solution se
   sert doit être dans la fenêtre ; centre d'un cercle : `c = cercle_circonscrit(A, B, D)`, jamais un centre
   O caché (« déjà dans la figure »).
-- **Worktree** : `ubumaths-wt-epures-achras-lot3` (retiré au merge).
+- **Worktree** : aucun (`ubumaths-wt-epures-achras-lot3` retiré).
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 3 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
