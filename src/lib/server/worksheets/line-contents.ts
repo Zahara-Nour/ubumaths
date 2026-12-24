@@ -15,6 +15,9 @@
 
 import { withLineVersion, WORKSHEET_LINE_VERSION } from '#lib/server/exercise-versions.ts';
 import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
+import { EXERCISE_THEME_LINKS, toThemeRefs } from '#lib/server/exercise-themes.ts';
+import type { CapitalPairs } from '#lib/mathAST/parser/types.ts';
+import { exerciseCapitalPairs } from '#lib/questions/capital-pairs.ts';
 import type { ExerciseVersionContent } from '#lib/types/database-helpers.ts';
 
 /** Lignes par requête : la liste part dans l'adresse, dont la longueur est bornée */
@@ -47,6 +50,36 @@ export async function fetchLineContents(
 		throw new Error(`Lignes de fiche sans contenu lisible : ${missing.join(', ')}`);
 	}
 	return contents;
+}
+
+/**
+ * Les lignes d'une fiche rendue par la base (lien sans compte, sujet d'évaluation passée), chaque
+ * exercice avec le sens de `AB` (`capital_pairs`) d'après ses thèmes. Le sens seul est ajouté,
+ * jamais les thèmes : sans lui, le PDF lirait `AB` comme une longueur même en matrices (M82).
+ */
+export async function withLineCapitalPairs<L extends { id: string; exercise?: object | null }>(
+	lines: readonly L[]
+): Promise<L[]> {
+	const ids = [...new Set(lines.filter((line) => line.exercise).map((line) => line.id))];
+	if (ids.length === 0) return [...lines];
+
+	const meanings = new Map<string, CapitalPairs>();
+	const service = createServiceRoleClient();
+	for (let start = 0; start < ids.length; start += LINES_PER_QUERY) {
+		const { data, error } = await service
+			.from('worksheet_exercises')
+			.select(`id, exercise:exercises(${EXERCISE_THEME_LINKS})`)
+			.in('id', ids.slice(start, start + LINES_PER_QUERY));
+		if (error) throw new Error(`Thèmes des lignes illisibles : ${error.message}`);
+		for (const line of data ?? []) {
+			meanings.set(line.id, exerciseCapitalPairs(toThemeRefs(line.exercise?.theme_links ?? null)));
+		}
+	}
+	return lines.map((line) =>
+		line.exercise
+			? { ...line, exercise: { ...line.exercise, capital_pairs: meanings.get(line.id) } }
+			: line
+	);
 }
 
 /**

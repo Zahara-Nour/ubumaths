@@ -29,7 +29,7 @@ import {
 	type ExerciseContentRow
 } from '#lib/worksheets/worksheet-copy.ts';
 import { worksheetHeader } from '#lib/worksheets/worksheet-header.ts';
-import { fetchLineContents } from './line-contents';
+import { fetchLineContents, withLineCapitalPairs } from './line-contents';
 
 // ============================================================================
 // TYPES
@@ -49,7 +49,7 @@ interface SharedLine {
 // ============================================================================
 
 /** Ce que le visiteur reçoit d'un exercice, en plus de l'énoncé rempli : rien d'autre ne part */
-const VISIBLE_KEYS = new Set(['id', 'title', 'generic_functions']);
+const VISIBLE_KEYS = new Set(['id', 'title', 'generic_functions', 'capital_pairs']);
 
 // ============================================================================
 // FONCTIONS
@@ -72,11 +72,11 @@ function filledExercise(exercise: ExerciseContentRow, statement: string): Exerci
 
 /** La fiche telle qu'elle part au navigateur d'un visiteur sans compte */
 export async function forVisitor(worksheet: PublicWorksheet): Promise<PublicWorksheet> {
-	// Sujet d'évaluation passée : la base a ouvert la correction
-	if (worksheet.correction_visible === true) return worksheet;
-
 	// jsonb composé par la base, une ligne de fiche par élément
-	const lines = worksheet.exercises as SharedLine[];
+	const lines = await withLineCapitalPairs(worksheet.exercises as SharedLine[]);
+	// Sujet d'évaluation passée : la base a ouvert la correction
+	if (worksheet.correction_visible === true) return { ...worksheet, exercises: lines };
+
 	const config = asWorksheetConfig(worksheet.config);
 	const { answersOnSheet } = worksheetHeader(worksheet.type as WorksheetType, config);
 	// La copie que compose la page : hors affectation, niveau par défaut, langue de la fiche ; le

@@ -9,6 +9,7 @@ import { expect, it } from 'vitest';
 
 const CALLERS = [
 	'src/lib/server/worksheets/shared-worksheet.ts',
+	'src/routes/(protected)/dashboard/student/cahier-texte/fiche/[id]/+page.server.ts',
 	'src/routes/api/student/worksheets/[assignmentId]/+server.ts',
 	'src/routes/api/student/worksheets/[assignmentId]/exercises/[exerciseId]/report/+server.ts'
 ];
