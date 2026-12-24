@@ -28,7 +28,7 @@
 -- Additive : une colonne à défaut faux, une table vide, deux déclencheurs, un tag.
 --
 -- ROLLBACK :
---   drop trigger exercise_curriculum_points_off_programme on public.exercise_curriculum_points;
+--   drop trigger exercise_curriculum_points_without_off_programme on public.exercise_curriculum_points;
 --   drop trigger exercises_off_programme_without_points on public.exercises;
 --   drop function public.exercise_curriculum_points_refuse_off_programme();
 --   drop function public.exercises_off_programme_guard();
@@ -117,7 +117,9 @@ begin
 	return new;
 end $fn$;
 
-create trigger exercise_curriculum_points_off_programme
+-- Nom rangé APRÈS `exercise_curriculum_points_rules` : les déclencheurs passent dans l'ordre
+-- alphabétique, et c'est la garde des règles qui doit répondre la première (refus neutre).
+create trigger exercise_curriculum_points_without_off_programme
 	before insert or update on public.exercise_curriculum_points
 	for each row execute function public.exercise_curriculum_points_refuse_off_programme();
 

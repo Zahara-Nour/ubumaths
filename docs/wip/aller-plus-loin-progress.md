@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-24, PR 2 prête à partir._
 
-- **État** : PR 1 (#4532) sur `main`. PR 2 (hors programme, grand classique) codée, testée, relue. Rien n'est déployé.
+- **État** : PR 1 (#4532) sur `main`. PR 2 (#4539 : hors programme, grand classique) codée, testée, relue. Rien n'est déployé.
 - **Prochaine action** : PR 2 ouverte et mergée ? Puis `db:migrate` (migration `20261224070502`, additive). Ensuite le pilote.
 - **En attente de David** : sa liste des grands classiques de « Suites » en 1re spé, pour le pilote.
 - **Pièges** : la ligne `exercises` est lue par les élèves, la note du prof reste dans sa table.
@@ -105,3 +105,5 @@ compris) ; la **note**, par l'auteur de l'exercice et l'admin seulement, donc ho
 - Revue sécurité : aucun bloquant ; trois preuves d'accès ajoutées.
 - Revue de code : rien d'important. Corrigé : refus en français à l'import. Laissé : une sauvegarde antérieure à la case,
   restaurée sur un exercice devenu hors programme, peut être refusée (signalé au compte rendu, rien n'est perdu).
+- CI, premier passage : deux rouges, corrigés. Le déclencheur des points passait avant la garde des règles (ordre
+  alphabétique des noms) : renommé. La table des notes n'était pas classée pour la base locale : jamais copiée.
