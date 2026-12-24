@@ -2,20 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, lot 3 : outil et modèles en prod (0.176.0), modèles créés en brouillon._
+_Mis à jour le 2026-12-24, lot 3 : outil et modèles en prod (0.176.0), modèles rangés, à publier._
 
 - **État** : étapes 1 à 4 finies, récréation mergée (#4519), le jeu `/games/epures` est en prod
   (0.174.0). Lot 2 : juge prêt (#4521, #4523), 3 modèles dans `scripts/questions/epures-lot2` (§ Les modèles du
   lot 2), **publiés** en prod (2026-12-24), ajoutés à `MODELES_DU_JOUR`. Épure du jour et classement : en prod (0.175.0).
-- **Prochaine action** : lot 3, brouillons créés en prod ; rangement (`20261224174305`) à jouer au merge ; puis David relit et
-  publie. Les figures n'entrent dans l'épure du jour qu'au `deploy:prod` suivant (liste `MODELES_DU_JOUR`).
-- **En attente de David** : relire les 4 brouillons dans `/dev/modeles`, puis
-  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/epures-lot3 --publier` ; ensuite un `deploy:prod`.
+- **Prochaine action** : lot 3 mergé (#4562), rangé en prod, modèles validés par David. Une fois publiés et déployés : vérifier
+  l'épure du jour en prod, puis fin de chantier (versement, archivage) ou deuxième campagne (lots 2 et 3), à trancher par David.
+- **En attente de David** : publier depuis le dépôt principal,
+  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/epures-lot3 --publier` ; puis un `deploy:prod` (liste du jour).
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; tout point dont la solution se
   sert doit être dans la fenêtre ; centre d'un cercle : `c = cercle_circonscrit(A, B, D)`, jamais un centre
   O caché (« déjà dans la figure »).
-- **Worktree** : `ubumaths-wt-epures-achras-lot3-suite`, branche `feat/epures-achras-lot3-suite`.
+- **Worktree** : aucun.
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 3 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
