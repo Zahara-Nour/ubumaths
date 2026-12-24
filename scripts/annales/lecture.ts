@@ -47,12 +47,13 @@ export const CENTRES: Record<string, string> = {
 	'centres-etrangers': 'Centres étrangers',
 	metropole: 'Métropole',
 	polynesie: 'Polynésie',
+	reunion: 'La Réunion',
 	suede: 'Suède'
 };
 
 /** `<année>-<mois>-<centre>-j<jour>[-<précision>]-ex<n>`, ou `<année>-<mois>-sujet-zero-ex<n>` */
 const BASE_REGEX =
-	/^(\d{4})-(\d{2})-(?:(sujet-zero)|([a-z-]+)-j([123])(?:-(secours|devoile))?)-ex(\d{1,2})$/;
+	/^(\d{4})-(\d{2})-(?:(sujet-zero)|([a-z-]+)-j([123])(?:-(secours|devoile|groupe-1|groupe-2))?)-ex(\d{1,2})$/;
 
 export const classementSchema = z
 	.object({

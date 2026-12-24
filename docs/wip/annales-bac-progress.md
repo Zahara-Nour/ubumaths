@@ -1027,3 +1027,13 @@ sans classement par une coupure est maintenant signalée à la relance.
 - **Outils de la session** : PDF officiels et référentiels de classement dans `/private/tmp/claude-501/s/442968264775/scratchpad/` (`pdf/`,
   `ref/`, `brief.md` = brief des rédacteurs, à reprendre pour 2023) ; ce dossier peut disparaître au redémarrage.
 - **Rédacteurs** : `pedagogy-expert`, un par paire de sujets, environ 10 minutes chacun.
+
+## PR 10 — annales 2023
+
+- **Périmètre** : 21 sujets, 84 exercices, aucun en prod avant l'import. Pas d'autre sujet connu dans nos sources.
+- **PDF officiels trouvés** (11 sujets, sur Eduscol, codes `23-MATJ…`) : Amérique du Nord J1 `1AN1` ; Asie J2 `2JA1` ; Centres étrangers
+  groupe 1 `1G11`, `2G11` (versions agrandies) ; Métropole mars `1ME1` (agrandie), `2ME1` ; Polynésie mars J2 `2PO1` ; La Réunion `1LR1`,
+  `2LR1` (agrandies) ; Nouvelle-Calédonie `1NC1`, `2NC1`.
+- **Sans PDF officiel** : Amérique du Nord J2, Asie J1, Centres étrangers groupe 2 (J1, J2), Polynésie mars J1, Métropole septembre (J1, J2),
+  Polynésie septembre J1, Amérique du Sud (J1, J2). Le site education.gouv.fr refuse les téléchargements automatiques. Une seule passe.
+- **Import** : centre « La Réunion » et précisions « groupe 1 », « groupe 2 » lus dans le nom de fichier (`…-j1-groupe-2-ex1`).

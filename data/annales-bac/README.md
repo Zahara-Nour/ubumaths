@@ -1,6 +1,6 @@
 # Rédiger une annale du bac
 
-Un exercice = trois fichiers dans `data/annales-bac/<année>/`, de même base `<année>-<mois>-<centre>-j<jour>[-secours|-devoile]-ex<n>`,
+Un exercice = trois fichiers dans `data/annales-bac/<année>/`, de même base `<année>-<mois>-<centre>-j<jour>[-secours|-devoile|-groupe-1|-groupe-2]-ex<n>`,
 ou `<année>-<mois>-sujet-zero-ex<n>` :
 `.md` (énoncé), `.sol.md` (correction), `.json` (classement). Modèles validés par David : `2025-05-amerique-du-nord-j1-ex1` à `ex4`.
 `/data/` est ignoré par git : `git add -f`.
