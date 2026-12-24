@@ -679,7 +679,7 @@ _Vérifié le 2026-12-08._
   `requireAdmin` et écrivent avec le client rendu (vrai compte admin, ou prof en mode
   administration : [auth.md](auth.md) § Élévation admin ; la RLS réserve l'écriture des modèles
   au compte admin) ; un `DELETE` qui ne supprime aucune ligne répond 404 ; une panne imprévue
-  de `POST` ou `PUT` répond 500 `{ success: false, errors: ['Internal server error'] }` (un refus
+  de `POST` ou `PUT`, `generate/[id]` compris, répond 500 `{ success: false, errors: ['Internal server error'] }` (un refus
   du modèle, lui, garde son code et ses raisons dans `errors`). Admin
   `src/routes/(protected)/dashboard/admin/questions/`
   (liste, `create`, `[id]/edit`, `[id]/preview`), Automaths `src/routes/(public)/automaths/`

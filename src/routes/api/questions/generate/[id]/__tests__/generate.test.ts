@@ -92,4 +92,21 @@ describe('POST /api/questions/generate/[id]', () => {
 		expect([1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 25, 30, 40, 50, 100]).toContain(a);
 		expect(body.instance.blanks[0].expectedAnswer).toBe(String(2 * a));
 	});
+
+	// Écart L211 : la route rendait 200 et le message brut de l'exception
+	it("rend 500 sans le message de l'exception quand une panne imprévue survient", async () => {
+		const locals = fakeLocals('teacher');
+		const from = locals.supabase.from;
+		locals.supabase.from = (table: string) => {
+			if (table === 'question_templates') throw new Error('relation "secrete" does not exist');
+			return from(table);
+		};
+		const request = new Request(`http://localhost/api/questions/generate/${TEMPLATE_ID}`, {
+			method: 'POST'
+		});
+		const response = await POST({ request, params: { id: TEMPLATE_ID }, locals } as never);
+
+		expect(response.status).toBe(500);
+		expect(await response.json()).toEqual({ success: false, errors: ['Internal server error'] });
+	});
 });
