@@ -210,7 +210,9 @@ classiques » ajoutée à la fiche Applications `2d043bf5` (10 ex. : Koch, Hano�
 neuve **« Suites · Pour aller plus loin »** `11ba7893` (catégorie `going_further` : « Vers la Terminale », 4 ex. aux
 points de Terminale spécialité ; « Au-delà du programme », 3 ex. à case « Hors programme ») —
 `create-suites-classiques-1spe.ts` (`--publier` : David), sources dans
-`data/fiches/suites-classiques-1spe/`. ⚠️ Pour ajouter un tag à un exercice déjà en base, insérer le
+`data/fiches/suites-classiques-1spe/`. Trop longs pour la fiche Applications distribuée sur papier (5 pages),
+les 10 premiers vont dans une fiche à part, **« Suites · Grands classiques »** (catégorie `classics`,
+4 sections) : `deplacer-classiques-suites-1spe.ts`. Les thèmes suivants la créent directement. ⚠️ Pour ajouter un tag à un exercice déjà en base, insérer le
 seul lien : `syncResourceTags` efface d'abord tous les tags. Et `resource_tags` n'a pas de clé
 étrangère vers l'exercice : un script qui défait ses exercices supprime aussi leurs tags.
 

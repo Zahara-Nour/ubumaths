@@ -24,10 +24,11 @@ import type { WorksheetType } from '#lib/types/worksheets.ts';
 // Types
 // ============================================================================
 
-/** Les cinq catégories de fiche d'exercices (contrainte `worksheets_category_check`) */
+/** Les six catégories de fiche d'exercices (contrainte `worksheets_category_check`) */
 export const WORKSHEET_CATEGORIES = [
 	'technical_practice',
 	'applications',
+	'classics',
 	'automatisms',
 	'review',
 	'going_further'
@@ -95,6 +96,7 @@ export const CATEGORY_LABELS: Record<ContentLocale, Record<WorksheetCategory, st
 	fr: {
 		technical_practice: 'Entraînement technique',
 		applications: 'Applications',
+		classics: 'Grands classiques',
 		automatisms: 'Automatismes',
 		review: 'Révisions',
 		going_further: 'Pour aller plus loin'
@@ -102,6 +104,7 @@ export const CATEGORY_LABELS: Record<ContentLocale, Record<WorksheetCategory, st
 	en: {
 		technical_practice: 'Technical practice',
 		applications: 'Applications',
+		classics: 'Great classics',
 		automatisms: 'Fluency',
 		review: 'Review',
 		going_further: 'Going further'

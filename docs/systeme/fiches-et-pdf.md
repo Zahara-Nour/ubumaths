@@ -49,12 +49,16 @@ sous quatre types, qui décident de ce que porte l'en-tête de la feuille :
 | **Examen blanc**      | Nom, classe, date, la durée, les points et le total ; au choix la calculatrice et la place pour répondre.      |
 
 Une fiche d'exercices a en plus une **catégorie** (Entraînement technique, Applications,
-Automatismes, Révisions, Pour aller plus loin) et des **notions** du programme (« Suites », « Dérivation »…). Sans titre
+Grands classiques, Automatismes, Révisions, Pour aller plus loin) et des **notions** du programme (« Suites », « Dérivation »…). Sans titre
 écrit à la main, c'est elles qui font le titre imprimé : « Suites · Dérivation » en grand, la
 catégorie en petit dessous, le badge du niveau (« 1ère Spé ») à gauche.
 
 Une fiche **Pour aller plus loin** dépasse le programme de la classe (préparer l'année suivante, aller
 au-delà du programme). On peut l'ouvrir à toute la classe ; seule sa catégorie la distingue.
+
+Une fiche **Grands classiques** réunit des problèmes célèbres, plus longs que ceux de la fiche
+Applications, mais faisables avec le programme de la classe. On y pioche un exercice (devoir maison,
+travail de groupe) ; la fiche Applications reste assez courte pour être distribuée sur papier.
 
 **Le PDF** est fabriqué dans le navigateur, sans serveur d'impression. Une même fiche donne quatre
 documents :
@@ -396,8 +400,8 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
   ligne). Statut `draft` / `published` / `archived` (garde des libellés :
   `src/lib/utils/__tests__/type-de-fiche-controle.test.ts`).
 - **Catégorie, notions, titre** ([ADR 0041](../adr/0041-categorie-et-notions-d-une-fiche.md)) :
-  `category` (fiche d'exercices seulement : Entraînement technique, Applications, Automatismes,
-  Révisions, Pour aller plus loin), notions de l'arbre (`worksheet_classifications`, notion ou sous-notion, autant qu'on
+  `category` (fiche d'exercices seulement : Entraînement technique, Applications, Grands
+  classiques, Automatismes, Révisions, Pour aller plus loin), notions de l'arbre (`worksheet_classifications`, notion ou sous-notion, autant qu'on
   veut pour toute fiche depuis le 2026-11-19), `custom_title`. L'éditeur
   (`MetadataCards`) les règle et envoie `category`, `custom_title`, `notions` (identifiants, dans
   l'ordre) à `PUT /api/worksheets/[id]`, qui passe par `worksheet-classification.ts` : sans titre
