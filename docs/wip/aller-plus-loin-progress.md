@@ -2,18 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, après #4539 (PR 2 mergée, migration en prod)._
+_Mis à jour le 2026-12-24, pilote « Suites » commencé._
 
-- **État** : PR 1 (#4532) et PR 2 (#4539) sur `main` ; migration `20261224070502` appliquée en prod. Code pas encore déployé.
-- **Prochaine action** : pilote « Suites » en 1re spé (comportement 10), écrire **tous** les classiques listés
-  (§ Grands classiques de « Suites ») : 10 en Applications, 7 en « Pour aller plus loin ». Worktree à créer d'abord.
+- **État** : PR 1 (#4532) et PR 2 (#4539) sur `main`, migration en prod, code pas encore déployé. Pilote « Suites »
+  commencé : conventions et plan des 17 exercices dans `data/fiches/suites-classiques-1spe/`.
+- **Prochaine action** : rédaction (deux agents, un par fiche), `pnpm fiche:verifier`, relecture des pages, puis script
+  de création (modèle `create-continuite-tspe.ts`) en simulation. `--publier` : David seul.
 - **En attente de David** : rien pour commencer. À demander à la relecture : mention « Grand classique » aussi sur
   « Balle qui rebondit » et « Pyramide de gobelets » ? Un `pnpm deploy:prod` quand il veut.
 - **Pièges** : la case « Hors programme » n'existe à l'écran en prod qu'après le déploiement.
   La base refuse la case et un point du programme ensemble : retirer les points, puis cocher.
   La note du prof reste dans sa table : la ligne `exercises` est lue par les élèves.
   « Approfondissement » = points facultatifs du BO, « Classique » = format d'exercice.
-- **Worktree / branche** : aucun, à créer pour le pilote.
+- **Worktree / branche** : `ubumaths-wt-aller-plus-loin`, `feat/aller-plus-loin-suites`.
 
 ## But
 
