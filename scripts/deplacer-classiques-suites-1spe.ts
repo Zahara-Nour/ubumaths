@@ -116,6 +116,22 @@ async function lireSource(supabase: SB, id: string): Promise<Source> {
 		throw new Error(
 			`Section modifiée depuis sa création — absents : ${manquants.join(', ') || 'aucun'} ; en trop : ${enTrop.join(', ') || 'aucun'}`
 		);
+	// Retirer une ligne efface en cascade ses exclusions de déclinaison et ses signalements
+	const { count: declinaisons, error: ed } = await supabase
+		.from('worksheet_tracks')
+		.select('id', { count: 'exact', head: true })
+		.eq('worksheet_id', id);
+	if (ed || declinaisons !== 1)
+		throw new Error(`Fiche source à ${declinaisons ?? '?'} déclinaisons : ne pas la modifier`);
+	const { count: signalements, error: er } = await supabase
+		.from('worksheet_error_reports')
+		.select('id', { count: 'exact', head: true })
+		.in(
+			'worksheet_exercise_id',
+			lignes.map((l) => l.id)
+		);
+	if (er || signalements !== 0)
+		throw new Error(`Exercices signalés par des élèves (${signalements ?? '?'}) : à traiter avant`);
 	return { fiche, sectionId, lignes: parTitre };
 }
 
@@ -157,7 +173,7 @@ async function lireNotions(supabase: SB, id: string): Promise<string[]> {
 // ÉCRITURE
 // ============================================================================
 
-/** Crée la fiche cible ; `noter` reçoit son id dès l'insertion, pour pouvoir défaire */
+/** Crée la fiche cible ; `noter` reçoit son id, pour pouvoir défaire */
 async function creerCible(
 	supabase: SB,
 	source: Source,
@@ -165,9 +181,13 @@ async function creerCible(
 	noter: (id: string) => void
 ): Promise<string> {
 	const f = source.fiche;
+	// Noté avant l'insertion : si la réponse se perd, le nettoyage atteint quand même la fiche
+	const id = crypto.randomUUID();
+	noter(id);
 	const { data: fiche, error } = await supabase
 		.from('worksheets')
 		.insert({
+			id,
 			title: TITRE_CIBLE,
 			description: DESCRIPTION,
 			type: 'worksheet',
@@ -183,7 +203,6 @@ async function creerCible(
 		.select('id, type, category, custom_title')
 		.single();
 	if (error || !fiche) throw new Error(`Fiche « ${TITRE_CIBLE} » refusée : ${error?.message}`);
-	noter(fiche.id);
 	const plan = await prepareClassification(supabase, fiche, {
 		category: 'classics',
 		custom_title: false,
@@ -271,9 +290,16 @@ async function viderSource(supabase: SB, source: Source): Promise<string | null>
 
 async function supprimer(supabase: SB, table: 'worksheets' | 'exercises', ids: string[]) {
 	if (!ids.length) return;
-	const { data, error } = await supabase.from(table).delete().in('id', ids).select('id');
-	if (error || data.length !== ids.length)
-		throw new Error(`${table} à supprimer à la main : ${ids.join(' ')} (${error?.message ?? ''})`);
+	const { error } = await supabase.from(table).delete().in('id', ids);
+	// Compter ce qui reste, pas ce qui part : la fiche a pu ne jamais être créée
+	const { count, error: ec } = await supabase
+		.from(table)
+		.select('id', { count: 'exact', head: true })
+		.in('id', ids);
+	if (error || ec || count !== 0)
+		throw new Error(
+			`${table} à supprimer à la main : ${ids.join(' ')} (${(error ?? ec)?.message ?? `${count} reste(nt)`})`
+		);
 }
 
 async function deplacer(supabase: SB, source: Source, notions: string[]): Promise<string> {
