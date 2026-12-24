@@ -57,7 +57,6 @@ const subjectSchema = z
 export const planSchema = z
 	.object({
 		grades: z.array(z.string().min(1).max(20)).min(1).max(10),
-		topic: z.string().trim().min(1).max(100),
 		duration_minutes: z.number().int().min(5).max(480),
 		calculator: z.enum(['allowed', 'forbidden']),
 		description: z.string().trim().min(1).max(1000),

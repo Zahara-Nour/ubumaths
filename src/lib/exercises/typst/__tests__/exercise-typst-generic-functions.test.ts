@@ -49,28 +49,39 @@ describe('generateExerciseTypst — fonctions déclarées', () => {
 
 // Sens de deux majuscules collées (lot 6 des longueurs, Q-J) : le thème de l'exercice décide
 describe('generateExerciseTypst — sens de AB selon le thème', () => {
-	const exerciseOn = (topic: string | undefined): Exercise =>
+	const exerciseOn = (themes: Exercise['themes']): Exercise =>
 		({
 			...exerciseWith(undefined),
-			topic,
+			themes,
 			variations: [{ label: 'default', statement_md: "Calculer ~A'B'~.", solution_md: "~A'B'=5~" }]
 		}) as unknown as Exercise;
+	const MATRICES = { name: 'Calcul matriciel', group_key: 'matrices' };
+	const REPERE = { name: 'Dans un repère du plan', group_key: 'geometrie-ou' };
+	const typstOf = async (themes: Exercise['themes'], includeMetadata = false) =>
+		(
+			await generateExerciseTypst({
+				exercise: exerciseOn(themes),
+				includeSolution: true,
+				includeMetadata
+			})
+		).typstContent;
 
-	it.each([['Géométrie'], [undefined]])('thème %s : longueur, A′B′ sans erreur', async (topic) => {
-		const result = await generateExerciseTypst({
-			exercise: exerciseOn(topic),
-			includeSolution: true,
-			includeMetadata: false
-		});
-		expect(result.typstContent).not.toContain('Unexpected token');
+	it.each([[[REPERE]], [[]], [undefined]])(
+		'thèmes %j : longueur, A′B′ sans erreur',
+		async (themes) => {
+			expect(await typstOf(themes)).not.toContain('Unexpected token');
+		}
+	);
+
+	it('un thème de matrices : produit, l’écriture d’avant (A′B′ en erreur)', async () => {
+		expect(await typstOf([REPERE, MATRICES])).toContain('Unexpected token');
 	});
 
-	it('thème Graphes et matrices : produit, l’écriture d’avant (A′B′ en erreur)', async () => {
-		const result = await generateExerciseTypst({
-			exercise: exerciseOn('Graphes et matrices'),
-			includeSolution: true,
-			includeMetadata: false
-		});
-		expect(result.typstContent).toContain('Unexpected token');
+	it('l’en-tête nomme les thèmes choisis ; rien sans thème', async () => {
+		expect(await typstOf([REPERE, MATRICES], true)).toContain(
+			'[Thèmes : Dans un repère du plan, Calcul matriciel]'
+		);
+		expect(await typstOf([REPERE], true)).toContain('[Thème : Dans un repère du plan]');
+		expect(await typstOf([], true)).not.toContain('Thème');
 	});
 });

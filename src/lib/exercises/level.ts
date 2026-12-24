@@ -7,9 +7,7 @@
  * parallèles conviennent (« Tle spé · Tle complémentaires »). « Possible aussi en… » (`extra_grades`) s'y ajoute
  * à la main.
  *
- * Les badges lisent `displayedGrades` : le niveau calculé et l'exception, à défaut
- * les niveaux cochés à la main (`exercises.grades`, jusqu'à la PR 7 qui pose les
- * points des exercices existants).
+ * Les badges lisent `displayedGrades` : le niveau calculé et l'exception.
  */
 import { GRADE_CODES, isGradeCode, type GradeCode } from '#lib/types/grades.ts';
 
@@ -69,18 +67,13 @@ export function levelFromRow(row: ExerciseLevelRow): ExerciseLevel {
 }
 
 /**
- * Les niveaux à afficher sur un badge : le niveau calculé (à défaut, les niveaux
- * cochés à la main) et « possible aussi en… », dans l'ordre des niveaux, sans doublon.
- * L'exception s'AJOUTE au repli : elle ne cache jamais les niveaux cochés. Hors programme : les
- * niveaux de « possible aussi en… », seuls (même règle que `search_exercise_bank`).
+ * Les niveaux à afficher sur un badge : le niveau calculé et « possible aussi en… », dans
+ * l'ordre des niveaux, sans doublon. Hors programme : les niveaux de « possible aussi en… »,
+ * seuls (même règle que `search_exercise_bank`).
  */
-export function displayedGrades(
-	level: ExerciseLevel | null | undefined,
-	fallback: readonly string[] | null | undefined
-): GradeCode[] {
-	if (level?.offProgramme) return inGradeOrder(level.extra);
-	const base = level && level.computed.length > 0 ? level.computed : knownGrades(fallback);
-	return inGradeOrder([...base, ...(level?.extra ?? [])]);
+export function displayedGrades(level: ExerciseLevel | null | undefined): GradeCode[] {
+	if (!level) return [];
+	return inGradeOrder(level.offProgramme ? level.extra : [...level.computed, ...level.extra]);
 }
 
 /** Pourquoi il n'y a pas de niveau calculé ; `null` s'il y en a un, ou hors programme. */

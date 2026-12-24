@@ -284,14 +284,13 @@ describe('exercices hors programme', () => {
 
 		it('recherche : trouvé au niveau choisi, pas à un ancien niveau coché', async () => {
 			const id = await offProgramme({ extra_grades: ['T_SPE'], grades: ['2'] });
-			const old = await exercise({ grades: ['2'] });
+			const other = await exercise({ extra_grades: ['2'] });
 			const search = async (p_level: string) =>
 				(await must(teacher.rpc('search_exercise_bank', { p_level, p_only_mine: true })))
 					.map((row) => row.exercise_id)
 					.sort();
-			expect(await search('T_SPE')).toEqual([id, old].sort());
-			// Décor : sans la case, l'ancien niveau coché compte encore
-			expect(await search('2')).toEqual([old]);
+			expect(await search('T_SPE')).toEqual([id, other].sort());
+			expect(await search('2')).toEqual([other]);
 			expect(await search('none')).toEqual([]);
 		});
 	});

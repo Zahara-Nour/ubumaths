@@ -265,13 +265,6 @@ const exerciseBaseSchema = z.object({
 		.default([])
 		.optional()
 		.nullable(),
-	// Pas de `.default()` (cf. `is_public`) : sous `.partial()`, une mise à jour qui ne
-	// parle pas des niveaux les viderait ; l'éditeur ne les envoie plus (ADR 0058).
-	grades: z
-		.array(z.string().trim().min(1).max(20))
-		.max(7, '7 niveaux au maximum')
-		.optional()
-		.nullable(),
 	// « Possible aussi en… » (ADR 0058) : niveaux ajoutés au niveau calculé, à la main
 	extra_grades: z
 		.array(gradeCodeSchema)
@@ -287,7 +280,6 @@ const exerciseBaseSchema = z.object({
 		.max(OFF_PROGRAMME_NOTE_MAX, 'Note trop longue')
 		.optional()
 		.nullable(),
-	topic: z.string().trim().max(100, 'Notion trop longue').optional().nullable(),
 	source: z.string().trim().max(200, 'Source trop longue').optional().nullable(),
 	// Sujet d'examen (ADR 0058) : avec lui, la base écrit `source` ; les deux vont ensemble
 	exam_paper_id: z.string().uuid('Sujet d’examen invalide').optional().nullable(),
@@ -389,8 +381,7 @@ export const createExerciseSchema = exerciseBaseSchema
 	.transform((data) => ({
 		...data,
 		is_public: data.is_public ?? false,
-		search_indexed: data.search_indexed ?? false,
-		grades: data.grades ?? []
+		search_indexed: data.search_indexed ?? false
 	}));
 
 /**
@@ -653,12 +644,12 @@ export const exerciseResponseSchema = z.object({
 	category: z.string().transform(asExerciseCategory),
 	format: z.string().optional().transform(asExerciseFormat),
 	tags: z.array(z.string()).optional(),
-	grades: z.array(gradeCodeSchema).optional(),
 	extra_grades: z.array(gradeCodeSchema).optional(),
 	off_programme: z.boolean().optional(),
-	// Niveau calculé (ADR 0058) : sans la clé, le schéma le retire et le badge retombe sur `grades`
+	// Niveau calculé (ADR 0058) : sans la clé, le schéma le retire et le badge disparaît
 	level: exerciseLevelResponseSchema.nullable().optional(),
-	topic: z.string().nullable().optional(),
+	// Thèmes choisis : sens de `AB` et PDF ; sans la clé, le schéma les retire
+	themes: z.array(z.object({ name: z.string(), group_key: z.string() })).optional(),
 	source: z.string().nullable().optional(),
 	title: z.string().nullable().optional(),
 	// Titre traduit : sans la clé, le schéma la retire et l'éditeur perd l'anglais

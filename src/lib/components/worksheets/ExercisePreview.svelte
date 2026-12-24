@@ -42,8 +42,8 @@
 	// Get content from variations (single source of truth)
 	let content = $derived(getExerciseContentSafe(exercise));
 
-	// Niveau calculé, à défaut les niveaux cochés (ADR 0058)
-	let shownGrades = $derived(displayedGrades(exercise.level, exercise.grades));
+	// Niveau calculé et « possible aussi en… » (ADR 0058)
+	let shownGrades = $derived(displayedGrades(exercise.level));
 
 	// Local state for solution toggle
 	let showSolution = $state(false);

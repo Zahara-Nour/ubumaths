@@ -61,9 +61,7 @@ export function exerciseToExport(exercise: Exercise): ExerciseExportV1 {
 		category: exercise.category,
 		tags: exercise.tags,
 		statement_md: content.statement_md,
-		solution_md: content.solution_md,
-		grades: exercise.grades,
-		topic: exercise.topic
+		solution_md: content.solution_md
 	};
 }
 
@@ -91,10 +89,8 @@ export function exerciseToExportV2(exercise: Exercise): ExerciseExportV2 {
 		// Legacy fields populated from variations for backward compatibility
 		statement_md: content.statement_md,
 		solution_md: content.solution_md,
-		grades: exercise.grades,
 		extra_grades: exercise.extra_grades,
 		off_programme: exercise.off_programme,
-		topic: exercise.topic,
 		variations: variations,
 		shared: shared,
 		// Réglages relus par l'import ; le slug n'est pas exporté (il doit rester unique).

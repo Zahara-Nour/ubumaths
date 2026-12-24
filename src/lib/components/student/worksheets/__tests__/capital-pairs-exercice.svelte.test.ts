@@ -35,13 +35,13 @@ function exerciseView(capital_pairs?: CapitalPairs): StudentExerciseView {
 	};
 }
 
-function teacherExercise(topic?: string): Exercise {
+function teacherExercise(themes: Exercise['themes']): Exercise {
 	return {
 		id: 'ex-1',
 		title: 'Thalès',
 		category: 'application',
 		tags: [],
-		topic,
+		themes,
 		variations: [{ label: 'default', statement_md: STATEMENT, solution_md: SOLUTION }],
 		created_at: '',
 		updated_at: '',
@@ -103,10 +103,10 @@ describe('Sens de AB d’un exercice — fiche élève', () => {
 	});
 });
 
-describe('Sens de AB d’un exercice — affichage prof (thème de l’exercice)', () => {
-	it('thème Géométrie : longueur', async () => {
+describe('Sens de AB d’un exercice — affichage prof (thèmes de l’exercice)', () => {
+	it('thème de géométrie : longueur', async () => {
 		const screen = await render(TeacherExerciseDisplay, {
-			exercise: teacherExercise('Géométrie'),
+			exercise: teacherExercise([{ name: 'Triangles', group_key: 'geometrie-avec-quoi' }]),
 			showSolution: true
 		});
 		await expect
@@ -116,9 +116,9 @@ describe('Sens de AB d’un exercice — affichage prof (thème de l’exercice)
 		expect(formulas(screen.container)).toContain('ABC');
 	});
 
-	it('thème Graphes et matrices : produit, l’écriture d’avant', async () => {
+	it('thème de matrices : produit, l’écriture d’avant', async () => {
 		const screen = await render(TeacherExerciseDisplay, {
-			exercise: teacherExercise('Graphes et matrices'),
+			exercise: teacherExercise([{ name: 'Calcul matriciel', group_key: 'matrices' }]),
 			showSolution: true
 		});
 		await expect.poll(() => redErrors(screen.container)).toBeGreaterThan(0);

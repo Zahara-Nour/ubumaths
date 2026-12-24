@@ -58,6 +58,8 @@
 	import { getExerciseContentSafe } from '#lib/exercises/types.ts';
 	import ProgrammePointLabel from '#lib/components/programme/ProgrammePointLabel.svelte';
 	import ExerciseNotionsEditor from '#lib/components/exercises/ExerciseNotionsEditor.svelte';
+	import { initialThemeSelection, themeRefsOf } from '#lib/exercises/themes.ts';
+	import { untrack } from 'svelte';
 	import ExerciseThemesEditor from '#lib/components/exercises/ExerciseThemesEditor.svelte';
 	import { provideCapitalPairs } from '#lib/components/markdown/content-capital-pairs.ts';
 	import { exerciseCapitalPairs } from '#lib/questions/capital-pairs.ts';
@@ -193,8 +195,16 @@
 
 	// Fonctions déclarées par l'exercice : même config que la fiche élève et le PDF
 	let genericFunctionsConfig = $derived(toGenericFunctionsConfig(data.exercise.generic_functions));
-	// Sens de `AB` (longueur ou produit) : le thème de l'exercice décide (Q-J)
-	provideCapitalPairs(() => exerciseCapitalPairs(data.exercise.topic));
+	// Thèmes cochés, même pas encore enregistrés : l'aperçu de l'éditeur les suit. Repart des
+	// thèmes enregistrés (à défaut proposés) quand `ExerciseThemesEditor` est recréé.
+	const themesKey = $derived(JSON.stringify([[...data.themeIds].sort(), data.themeProposals]));
+	let tickedThemeIds = $derived.by(() => {
+		void themesKey;
+		return untrack(() => initialThemeSelection(data.themeIds, data.themeProposals).selected);
+	});
+	const tickedThemes = $derived(themeRefsOf(tickedThemeIds, data.themes, data.themeGroups));
+	// Sens de `AB` (longueur ou produit) : les thèmes de l'exercice décident (Q-J)
+	provideCapitalPairs(() => exerciseCapitalPairs(tickedThemes));
 
 	/**
 	 * Copy JSON to clipboard
@@ -640,6 +650,7 @@
 			examPapers={data.examPapers}
 			sourceTypes={data.sourceTypes}
 			notions={data.notions}
+			themes={tickedThemes}
 			offProgrammeNote={data.offProgrammeNote}
 		/>
 	{/key}
@@ -653,7 +664,7 @@
 			</Card.Title>
 			<Card.Description>
 				Range cette {lore.learning.exercise} sur ses notions : leurs points du programme deviennent cochables
-				ci-dessous. L’étoile marque la notion principale.
+				ci-dessous.
 			</Card.Description>
 		</Card.Header>
 		<Card.Content>
@@ -679,13 +690,14 @@
 			</Card.Description>
 		</Card.Header>
 		<Card.Content>
-			{#key JSON.stringify([[...data.themeIds].sort(), data.themeProposals])}
+			{#key themesKey}
 				<ExerciseThemesEditor
 					exerciseId={data.exercise.id}
 					groups={data.themeGroups}
 					themes={data.themes}
 					savedIds={data.themeIds}
 					proposals={data.themeProposals}
+					onselectionchange={(ids) => (tickedThemeIds = ids)}
 				/>
 			{/key}
 		</Card.Content>

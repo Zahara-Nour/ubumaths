@@ -3,7 +3,6 @@
  */
 export interface ExerciseNotionView {
 	node_id: string;
-	is_primary: boolean;
 	/** « Notion » ou « Notion › Sous-notion » */
 	label: string;
 }

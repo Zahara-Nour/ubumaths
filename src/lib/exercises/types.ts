@@ -18,6 +18,7 @@
 // ============================================================================
 
 import type { Variable, ResolvedVariable, DocumentNode } from '#lib/ubumark/index.ts';
+import type { ExerciseThemeRef } from '#lib/exercises/themes.ts';
 import type { GradeCode } from '#lib/types/grades.ts';
 import type { ExerciseLevel } from '#lib/exercises/level.ts';
 import type { ContentLocale, TranslatedLocale } from '#lib/types/locale.ts';
@@ -312,7 +313,7 @@ export interface Exercise {
 	/** Unique identifier (UUID) */
 	id: string;
 
-	/** URL-friendly slug (topic-nanoid format, e.g., "algebre-k8m2n4p7") */
+	/** URL-friendly slug (titre-nanoid, « connexions-stables-k8m2n4p7 ») */
 	slug?: string;
 
 	// Metadata
@@ -374,9 +375,6 @@ export interface Exercise {
 	search_indexed?: boolean;
 
 	// Additional metadata
-	/** Applicable grade levels (e.g., ['3', '2', '1_SPE']) - uses GradeCode from unified system */
-	grades?: GradeCode[];
-
 	/**
 	 * « Possible aussi en… » (ADR 0058) : niveaux ajoutés à la main au niveau calculé.
 	 * @default []
@@ -392,8 +390,8 @@ export interface Exercise {
 	 */
 	level?: ExerciseLevel | null;
 
-	/** Topic category (e.g., 'Algèbre', 'Géométrie') */
-	topic?: string;
+	/** Thèmes choisis (ADR 0058), joints par les lectures serveur ; absent : non lus. */
+	themes?: ExerciseThemeRef[];
 
 	/** Supplementary resources (videos, PDFs, links, etc.) */
 	resources?: ExerciseResource[];
@@ -837,12 +835,6 @@ export interface ExerciseInstance {
 	/** Source reference (copied from template) */
 	source?: string;
 
-	/** Grade levels (copied from template) */
-	grades?: GradeCode[];
-
-	/** Topic (copied from template) */
-	topic?: string;
-
 	// Instance-specific data
 	/**
 	 * Random seed used for variable resolution
@@ -1198,10 +1190,6 @@ export interface ExerciseExportV1 {
 	// Content
 	statement_md: string;
 	solution_md: string;
-
-	// Additional metadata
-	grades?: GradeCode[];
-	topic?: string;
 }
 
 /**
@@ -1225,12 +1213,10 @@ export interface ExerciseExportV2 {
 	solution_md: string;
 
 	// Additional metadata
-	grades?: GradeCode[];
 	/** « Possible aussi en… » (ADR 0058) ; absent des exports antérieurs. */
 	extra_grades?: GradeCode[];
 	/** Hors programme ; absent des exports antérieurs. La note du prof n'est jamais exportée. */
 	off_programme?: boolean;
-	topic?: string;
 
 	// Variations system
 	variations?: ExerciseVariation[];
@@ -1262,8 +1248,6 @@ export interface ExerciseFrontmatterV1 {
 	source?: string;
 	category: ExerciseCategory;
 	tags: string[];
-	grades?: GradeCode[];
-	topic?: string;
 }
 
 /**
@@ -1280,8 +1264,6 @@ export interface ExerciseFrontmatterV2 {
 	/** Forme de l'énoncé (ADR 0058) ; absent = `classic`. */
 	format?: ExerciseFormat;
 	tags: string[];
-	grades?: GradeCode[];
-	topic?: string;
 
 	// Variations system
 	variations?: ExerciseVariation[];
@@ -1800,7 +1782,6 @@ export interface ValidatedAssignmentData extends CreateExerciseAssignment {
  *   exercise_is_public: false,
  *   category: 'application',
  *   tags: ['géométrie', 'pythagore'],
- *   grades: ['3'],
  *
  *   // Creator details
  *   assigned_by_name: 'Marie Dupont',
@@ -1823,9 +1804,6 @@ export interface AssignedExerciseWithDetails extends ExerciseAssignment {
 
 	/** Exercise category */
 	category: ExerciseCategory;
-
-	/** Applicable grade levels */
-	grades: GradeCode[] | null;
 
 	// From profiles (teacher)
 	/** Full name of teacher who assigned */

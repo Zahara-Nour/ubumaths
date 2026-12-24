@@ -98,7 +98,7 @@ describe('import des annales', () => {
 		const { data: e } = await service
 			.from('exercises')
 			.select(
-				'title, source, is_public, format, created_by, exam_exercise_number, exercise_versions(number, variations), exercise_theme_links(theme_id), exercise_curriculum_points(point_id), exercise_classifications(is_primary)'
+				'title, source, is_public, format, created_by, exam_exercise_number, exercise_versions(number, variations), exercise_theme_links(theme_id), exercise_curriculum_points(point_id), exercise_classifications(position)'
 			)
 			.eq('id', ids[0])
 			.single();
@@ -115,7 +115,7 @@ describe('import des annales', () => {
 		]);
 		expect(e?.exercise_theme_links).toHaveLength(2);
 		expect(e?.exercise_curriculum_points).toHaveLength(2);
-		expect(e?.exercise_classifications.filter((c) => c.is_primary)).toHaveLength(1);
+		expect(e?.exercise_classifications.filter((c) => c.position === 0)).toHaveLength(1);
 
 		const { data: tags } = await service
 			.from('resource_tags')

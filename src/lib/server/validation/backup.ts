@@ -96,13 +96,12 @@ export const exerciseBackupRecordSchema = z.object({
 	solution_md: z.string(),
 
 	// Additional metadata
-	grades: z.array(z.string()).nullable(),
+	// Anciens champs `grades`, `topic` et `is_primary` (ADR 0058) : acceptés, ignorés (clés retirées)
 	// « Possible aussi en… » (ADR 0058) : absent des sauvegardes antérieures à la colonne
 	extra_grades: z.array(z.string()).max(18).optional(),
 	// Hors programme et note du prof : absents des sauvegardes antérieures
 	off_programme: z.boolean().optional(),
 	off_programme_note: z.string().max(OFF_PROGRAMME_NOTE_MAX).nullable().optional(),
-	topic: z.string().nullable(),
 	is_public: z.boolean(),
 	// « Afficher sur Google » : absent des sauvegardes antérieures à la colonne.
 	search_indexed: z.boolean().optional(),
@@ -136,16 +135,12 @@ export const exerciseBackupRecordSchema = z.object({
 		.array(
 			z.object({
 				node_id: uuidSchema,
-				is_primary: z.boolean(),
 				position: z.number().int().min(-2147483648).max(2147483647)
 			})
 		)
 		.max(MAX_LINKS_PER_EXERCISE)
 		.refine((rows) => new Set(rows.map((c) => c.node_id)).size === rows.length, {
 			message: 'Notion en double'
-		})
-		.refine((rows) => rows.filter((c) => c.is_primary).length <= 1, {
-			message: 'Plusieurs notions principales'
 		})
 		.optional(),
 	theme_ids: linkedIdsSchema.optional(),
