@@ -1013,7 +1013,7 @@ _Vérifié le 2026-12-08._
 (`heading` : `{{exercises}}` ; `badge` : `{{exercises_badge}}`) ne changent que la présentation. L'aperçu markdown à l'écran de `PdfPreview` passe par le
 même document (`renderMarkdownPreview`) : mêmes ordre, numéros, sections et « correction non
 écrite » que le PDF. Communs aux deux
-PDF : titre d'exercice avec ses formules (`processTableCellContent`), ordre et numérotation
+PDF : titre d'exercice avec ses formules et son code en ligne (`processTableCellContent`), ordre et numérotation
 (chiffres arabes, ADR 0030 ; `exercise_order` côté prof), points en « pt » / « pts » de
 `documentLabels` (aussi en anglais) quand le type les imprime (`display.showPoints`), cadres de
 réponse (ci-dessous), exercice hors section après des sections sous

@@ -1623,8 +1623,11 @@ function parseTextFormattingSegment(text: string): InlineNode[] {
 	// Combined regex to find all formatting markers
 	// Matches: `code`, -/-strikethrough-/-, ==highlight==, ***bold+italic***, ___bold+italic___, **bold**, __bold__, *italic*, _italic_
 	// Order matters: ***bold+italic*** and ___bold+italic___ must come before **bold**, __bold__, *italic*, _italic_
+	// Gras et italique passent par-dessus un code entier : le `_` de `**voir `nb_termes`**` ne les
+	// arrête pas (V368). Les trois branches s'excluent (un accent grave seul n'est lu que par la
+	// dernière) : pas de retour en arrière exponentiel.
 	const formatRegex =
-		/(`[^`]+`)|(-\/-)(.+?)-\/-|(==)(.+?)==|(\*\*\*)(.+?)\*\*\*|(___)(.+?)___|(\*\*|__)([^*_]+)\10|(\*|_)([^*_]+)\12/g;
+		/(`[^`]+`)|(-\/-)(.+?)-\/-|(==)(.+?)==|(\*\*\*)(.+?)\*\*\*|(___)(.+?)___|(\*\*|__)((?:`[^`]+`|[^*_`]|`(?![^`]+`))+)\10|(\*|_)((?:`[^`]+`|[^*_`]|`(?![^`]+`))+)\12/g;
 	let match: RegExpExecArray | null;
 
 	/**
