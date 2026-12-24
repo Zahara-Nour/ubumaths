@@ -2,11 +2,7 @@
 	"title": "Six questions : logarithme et tirages de jetons",
 	"category": "application",
 	"format": "mcq",
-	"themes": [
-		"logarithme",
-		"derivation",
-		"loi-binomiale"
-	],
+	"themes": ["logarithme", "derivation", "loi-binomiale"],
 	"points": [
 		"TSPE-444",
 		"TSPE-446",

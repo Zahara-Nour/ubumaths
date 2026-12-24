@@ -9,15 +9,7 @@
 		"exponentielle",
 		"equations-inequations"
 	],
-	"points": [
-		"TSPE-404",
-		"TSPE-583",
-		"TSPE-468",
-		"TSPE-588",
-		"TSPE-416",
-		"TSPE-580",
-		"TSPE-447"
-	],
+	"points": ["TSPE-404", "TSPE-583", "TSPE-468", "TSPE-588", "TSPE-416", "TSPE-580", "TSPE-447"],
 	"tags": [],
 	"official": "22-MATJ1ME1",
 	"notes": [

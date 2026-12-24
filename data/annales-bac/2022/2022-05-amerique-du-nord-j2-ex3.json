@@ -2,20 +2,8 @@
 	"title": "Deux rayons laser dans une salle d'exposition",
 	"category": "application",
 	"format": "classic",
-	"themes": [
-		"geometrie-espace",
-		"geometrie-avec-coordonnees",
-		"geometrie-mesures"
-	],
-	"points": [
-		"TSPE-355",
-		"TSPE-354",
-		"TSPE-563",
-		"TSPE-367",
-		"TSPE-365",
-		"TSPE-567",
-		"TSPE-352"
-	],
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": ["TSPE-355", "TSPE-354", "TSPE-563", "TSPE-367", "TSPE-365", "TSPE-567", "TSPE-352"],
 	"tags": [],
 	"official": "22-MATJ2AN1",
 	"notes": [

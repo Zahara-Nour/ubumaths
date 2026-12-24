@@ -2,21 +2,8 @@
 	"title": "Six affirmations autour de la fonction exponentielle",
 	"category": "application",
 	"format": "true_false",
-	"themes": [
-		"exponentielle",
-		"derivation",
-		"convexite",
-		"limites-fonctions"
-	],
-	"points": [
-		"TSPE-626",
-		"TSPE-445",
-		"TSPE-413",
-		"TSPE-420",
-		"TSPE-583",
-		"TSPE-580",
-		"1SPE-272"
-	],
+	"themes": ["exponentielle", "derivation", "convexite", "limites-fonctions"],
+	"points": ["TSPE-626", "TSPE-445", "TSPE-413", "TSPE-420", "TSPE-583", "TSPE-580", "1SPE-272"],
 	"tags": [],
 	"official": "22-MATJ1AN1",
 	"notes": []

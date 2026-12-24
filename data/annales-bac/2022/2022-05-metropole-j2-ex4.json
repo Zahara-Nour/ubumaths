@@ -2,22 +2,8 @@
 	"title": "Deux modèles pour la trajectoire d'une balle de golf",
 	"category": "synthese",
 	"format": "classic",
-	"themes": [
-		"derivation",
-		"exponentielle",
-		"limites-fonctions",
-		"continuite-tvi",
-		"second-degre"
-	],
-	"points": [
-		"TSPE-581",
-		"TSPE-413",
-		"TSPE-416",
-		"TSPE-430",
-		"TSPE-431",
-		"1SPE-287",
-		"1SPE-269"
-	],
+	"themes": ["derivation", "exponentielle", "limites-fonctions", "continuite-tvi", "second-degre"],
+	"points": ["TSPE-581", "TSPE-413", "TSPE-416", "TSPE-430", "TSPE-431", "1SPE-287", "1SPE-269"],
 	"tags": ["tableur"],
 	"official": "22-MATJ2ME1",
 	"notes": [

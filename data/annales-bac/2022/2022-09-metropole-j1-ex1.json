@@ -2,16 +2,15 @@
 	"title": "Six questions : asymptote, courbe de f″, suites, primitive",
 	"category": "synthese",
 	"format": "mcq",
-	"themes": ["limites-fonctions", "convexite", "suites", "limites-suites", "primitives", "exponentielle"],
-	"points": [
-		"TSPE-404",
-		"TSPE-590",
-		"TSPE-591",
-		"TSPE-578",
-		"TSPE-413",
-		"1SPE-216",
-		"1SPE-294"
+	"themes": [
+		"limites-fonctions",
+		"convexite",
+		"suites",
+		"limites-suites",
+		"primitives",
+		"exponentielle"
 	],
+	"points": ["TSPE-404", "TSPE-590", "TSPE-591", "TSPE-578", "TSPE-413", "1SPE-216", "1SPE-294"],
 	"tags": [],
 	"official": "22-MATJ1ME3",
 	"notes": [

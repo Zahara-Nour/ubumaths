@@ -16,5 +16,7 @@
 	],
 	"tags": ["python"],
 	"official": "22-MATJ2AS1",
-	"notes": ["6.b : « Dans le programme Python ci-contre » devenu « ci-dessous » ; numéros de ligne du programme retirés, le texte ne les cite pas."]
+	"notes": [
+		"6.b : « Dans le programme Python ci-contre » devenu « ci-dessous » ; numéros de ligne du programme retirés, le texte ne les cite pas."
+	]
 }

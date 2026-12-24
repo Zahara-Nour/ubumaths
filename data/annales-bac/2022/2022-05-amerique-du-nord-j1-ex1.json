@@ -2,11 +2,7 @@
 	"title": "Aller à la gare à vélo ou en voiture",
 	"category": "application",
 	"format": "classic",
-	"themes": [
-		"probabilites-conditionnelles",
-		"loi-binomiale",
-		"variables-aleatoires"
-	],
+	"themes": ["probabilites-conditionnelles", "loi-binomiale", "variables-aleatoires"],
 	"points": [
 		"TSPE-506",
 		"TSPE-616",

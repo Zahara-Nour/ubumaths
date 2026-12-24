@@ -3,15 +3,7 @@
 	"category": "application",
 	"format": "classic",
 	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
-	"points": [
-		"TSPE-563",
-		"TSPE-352",
-		"TSPE-367",
-		"TSPE-365",
-		"TSPE-369",
-		"TSPE-562",
-		"TSPE-625"
-	],
+	"points": ["TSPE-563", "TSPE-352", "TSPE-367", "TSPE-365", "TSPE-369", "TSPE-562", "TSPE-625"],
 	"tags": [],
 	"official": "22-MATJ2ME1",
 	"notes": [

@@ -2,12 +2,7 @@
 	"title": "Le profil d'un toboggan et ses points d'inflexion",
 	"category": "application",
 	"format": "classic",
-	"themes": [
-		"derivation",
-		"continuite-tvi",
-		"convexite",
-		"exponentielle"
-	],
+	"themes": ["derivation", "continuite-tvi", "convexite", "exponentielle"],
 	"points": [
 		"TSPE-416",
 		"TSPE-430",

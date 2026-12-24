@@ -3,15 +3,7 @@
 	"category": "application",
 	"format": "classic",
 	"themes": ["logarithme", "derivation", "limites-fonctions", "convexite"],
-	"points": [
-		"TSPE-413",
-		"TSPE-416",
-		"TSPE-580",
-		"TSPE-581",
-		"TSPE-420",
-		"1SPE-272",
-		"TSPE-417"
-	],
+	"points": ["TSPE-413", "TSPE-416", "TSPE-580", "TSPE-581", "TSPE-420", "1SPE-272", "TSPE-417"],
 	"tags": [],
 	"official": "22-MATJ1PO3",
 	"notes": ["Tableau de variations : le trait pointillé sous 1 n'est pas repris."]

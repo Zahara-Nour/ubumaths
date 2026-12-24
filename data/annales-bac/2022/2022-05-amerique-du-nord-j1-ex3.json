@@ -2,11 +2,7 @@
 	"title": "Volume d'un tétraèdre de base JKL, rectangle en J",
 	"category": "application",
 	"format": "classic",
-	"themes": [
-		"geometrie-espace",
-		"geometrie-avec-coordonnees",
-		"geometrie-mesures"
-	],
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
 	"points": [
 		"TSPE-352",
 		"TSPE-355",
@@ -19,7 +15,5 @@
 	],
 	"tags": [],
 	"official": "22-MATJ1AN1",
-	"notes": [
-		"1.c : l'officiel ne précise pas l'unité de l'angle ; réponse donnée en degrés."
-	]
+	"notes": ["1.c : l'officiel ne précise pas l'unité de l'angle ; réponse donnée en degrés."]
 }
