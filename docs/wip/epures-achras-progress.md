@@ -9,7 +9,8 @@ _Mis à jour le 2026-12-24, lot 2 créé en brouillon, PR de rangement (`feat/ep
   lot 2), créés en prod en **brouillon** (2026-12-24), ajoutés à `MODELES_DU_JOUR`. Épure du jour et classement : en prod (0.175.0).
 - **Prochaine action** : merger la PR de rangement, `db:migrate` ; une fois les modèles relus et publiés par David,
   lot 3 (carré, figures longues).
-- **En attente de David** : relire les 3 brouillons dans `/dev/modeles`, puis les publier.
+- **En attente de David** : relire les 3 brouillons dans `/dev/modeles`, puis les publier après la migration, **les 3 d'un
+  coup, de préférence le soir** (la publication change l'épure du jour en cours).
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; tout point dont la solution se
   sert doit être dans la fenêtre ; centre d'un cercle : `c = cercle_circonscrit(A, B, D)`, jamais un centre
