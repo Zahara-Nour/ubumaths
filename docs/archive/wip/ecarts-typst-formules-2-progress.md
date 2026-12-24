@@ -1,7 +1,7 @@
 ---
 title: Écarts, lot typst-formules-2 (V370, V371)
 date: 2026-12-24
-status: correctif écrit, PR ouverte
+status: fini (#4547, 2026-12-24)
 ---
 
 # Lot `typst-formules-2` : formules fausses au PDF, justes à l'écran
@@ -10,12 +10,8 @@ status: correctif écrit, PR ouverte
 
 _Mis à jour le 2026-12-24._
 
-- **État** : phase 0 validée par David (« je te suis »), correctif, tests, doc et revue faits ; PR ouverte.
-- **Prochaine action** : CI verte → merge, puis clore le lot (barrer V370 et V371 au registre,
-  `ecarts-lots.md`, archiver ce journal).
-- **En attente de David** : rien.
-- **Pièges** : `\neq` devient lui-même `!=` plus loin dans la fonction → traiter le `!=` de l'auteur avant.
-- **Worktree** : `../ubumaths-wt-ecarts-typst-formules-2`, branche `fix/ecarts-typst-formules-2`.
+- **État** : lot fini, V370 et V371 clos (#4547). Rien ne reste à faire. Les PDF du site changent à la prochaine mise en prod.
+- Rouge de CI rencontré, sans lien : test instable `ExerciseSelector-filtres`, inscrit en L250.
 
 ## Phase 0 : comportements attendus (posée le 2026-12-24, validée par David le même jour)
 
