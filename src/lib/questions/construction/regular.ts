@@ -15,7 +15,7 @@
 
 import type { RegularCheck, RegularSides } from '#lib/ubumark/types/construction.ts';
 import type { DrawnLine, DrawnObject } from './answer';
-import { basePointsOf, constructionOf } from './instruments';
+import { basePointsOf, constructionOf, isOnSomeTrait, type Trait } from './instruments';
 import type { ConstructionVerdict, Position } from './judge';
 import {
 	NOT_CLOSED_FEEDBACK,
@@ -38,7 +38,7 @@ export const SIDES_OVERSHOOT_FEEDBACK = 'Tes côtés dépassent : trace-les avec
 export const REGULAR_EYEBALLED_FEEDBACK =
 	'Un de tes sommets est placé à l’œil : construis-le au croisement de deux traits.';
 export const regularSidesFeedback = (sides: RegularSides) =>
-	`Trace les côtés ${REGULAR_NAMES[sides].du}.`;
+	`Trace les côtés ${REGULAR_NAMES[sides].du} avec l’outil Segment.`;
 export const notRegularFeedback = (sides: RegularSides) =>
 	`Ta figure n’est pas ${REGULAR_NAMES[sides].un}, ou n’a pas les points donnés pour sommets.`;
 
@@ -112,10 +112,16 @@ function isOverlaid(side: Segment, lines: readonly DrawnLine[], eps: number): bo
 	});
 }
 
-/** Chaque bout de ces segments en touche-t-il un autre ? */
+/** Les segments font-ils le tour d'une figure ? Ceux à bout libre (un rayon) sont écartés */
 function isClosed(segments: readonly Segment[], eps: number): boolean {
-	const ends = segments.flatMap((s) => [s.a, s.b]);
-	return ends.length >= 6 && ends.every((p) => ends.filter((q) => near(p, q, eps)).length >= 2);
+	let kept = [...segments];
+	for (;;) {
+		const joined = (p: Position) =>
+			kept.filter((s) => near(p, s.a, eps) || near(p, s.b, eps)).length >= 2;
+		const next = kept.filter((s) => joined(s.a) && joined(s.b));
+		if (next.length === kept.length) return kept.length >= 3;
+		kept = next;
+	}
 }
 
 /** Les conditions de l'auteur ; que l'élève puisse la construire se prouve par sa solution */
@@ -130,10 +136,7 @@ export function assertRegular(
 	if (near(p, q, eps)) {
 		throw new RegularAuthorError(`verifier: regulier : ${nameP} et ${nameQ} sont au même endroit`);
 	}
-	// Le centre peut rester caché (à retrouver) ; le sommet ou le côté donnés se voient
-	const hidden = (check.by === 'centre' ? [nameQ] : [nameP, nameQ]).find(
-		(name) => shapes && !shapes.visiblePoints.has(name)
-	);
+	const hidden = check.points.find((name) => shapes && !shapes.visiblePoints.has(name));
 	if (hidden) {
 		throw new RegularAuthorError(`verifier: regulier : le point ${hidden} est caché`);
 	}
@@ -148,16 +151,14 @@ export function judgeRegular(
 	check: RegularCheck,
 	points: ReadonlyMap<string, Position>,
 	shapes: FigureShapes | undefined,
-	objects: readonly DrawnObject[],
-	/** Points de la figure, cachés compris : le centre peut l'être */
-	allPoints: ReadonlyMap<string, Position> = points
+	objects: readonly DrawnObject[]
 ): ConstructionVerdict {
 	const lines = objects.filter((o): o is DrawnLine => o.kind === 'droite' || o.kind === 'segment');
 	// Point, demi-droite… : hors de la palette, réponse forgée
 	if (objects.some((o) => !['droite', 'segment', 'cercle', 'report'].includes(o.kind))) {
 		return { status: 'incorrect' };
 	}
-	const candidates = candidatesOf(check, allPoints);
+	const candidates = candidatesOf(check, points);
 	const segments = lines.filter((l) => l.kind === 'segment').map(segmentOf);
 	const eps = tolerance(...candidates.flat(), ...segments.flatMap((s) => [s.a, s.b]));
 	const figureSegments: readonly Segment[] = shapes?.segments ?? [];
@@ -165,23 +166,32 @@ export function judgeRegular(
 
 	const targets = candidates.flat();
 	const isTarget = (p: Position) => targets.some((t) => near(p, t, tolerance(p, t)));
+	// Compas ouvert au hasard (D4) : la perpendiculaire « de l'école » ; jamais sur un côté cherché
+	const wanted = candidates
+		.flatMap(sidesOf)
+		.filter((s) => !isTraced(s, figureSegments, eps))
+		.map((s): Trait => ({ kind: 'line', ...s }));
 	const { isBuilt } = constructionOf(
 		objects,
 		basePointsOf(points, figureSegments),
 		shapes?.traits ?? [],
-		{ noSquare: true, freeOnCircles: { isTarget, targets } }
+		{
+			noSquare: true,
+			freeOpening: { isTarget: (p) => isOnSomeTrait(p, wanted), targets },
+			freeOnCircles: { isTarget, targets }
+		}
 	);
 
-	const overlaid = candidates.find((vertices) =>
+	const overlaid = candidates.filter((vertices) =>
 		sidesOf(vertices).every((s) => isTraced(s, all, eps) || isOverlaid(s, lines, eps))
 	);
-	if (overlaid) {
-		if (!overlaid.every(isBuilt)) {
-			return { status: 'incorrect', feedback: REGULAR_EYEBALLED_FEEDBACK };
-		}
-		return sidesOf(overlaid).every((s) => isTraced(s, all, eps))
-			? { status: 'correct' }
-			: { status: 'incorrect', feedback: SIDES_OVERSHOOT_FEEDBACK };
+	const built = overlaid.filter((vertices) => vertices.every(isBuilt));
+	if (built.some((vertices) => sidesOf(vertices).every((s) => isTraced(s, all, eps)))) {
+		return { status: 'correct' };
+	}
+	if (overlaid.length > 0) {
+		const feedback = built.length > 0 ? SIDES_OVERSHOOT_FEEDBACK : REGULAR_EYEBALLED_FEEDBACK;
+		return { status: 'incorrect', feedback };
 	}
 	if (segments.length === 0) {
 		return { status: 'incorrect', feedback: regularSidesFeedback(check.sides) };

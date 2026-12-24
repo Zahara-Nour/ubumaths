@@ -115,11 +115,13 @@ export function correctionSteps(
 		}));
 	}
 	const epure = epureSolutionOf(figure);
+	// Polygone régulier (lot 3) : ses côtés se lisent dans la solution, absente de la scène
+	const regular = epure && figure.construction.checks.some((c) => c.kind === 'regulier');
 	return [
 		{
 			checks: figure.construction.checks,
 			points: allPoints,
-			shapes,
+			shapes: regular ? { ...shapes, epure: constructionShapes(figure.source).epure } : shapes,
 			expected: expectedOf(figure.source),
 			...(epure && { epure })
 		}

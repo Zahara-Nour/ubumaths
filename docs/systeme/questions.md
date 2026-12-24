@@ -1513,7 +1513,8 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    2026-12-24) : triangle équilatéral, carré ou hexagone, sur un côté tracé (d'un côté ou de l'autre) ou
    inscrit. Chaque sommet doit être construit et chaque côté couvert par des segments qui ne le dépassent
    pas ; un côté tracé en droite est faux (« Tes côtés dépassent »), les autres traits sont de la
-   construction. Les côtés comptent dans les gestes ; la correction les prend dans la solution de l'auteur
+   construction. Un compas ouvert au hasard y construit une perpendiculaire (`freeOpening`), sauf ouvert jusqu'à un
+   sommet cherché. Les côtés comptent dans les gestes ; la correction les prend dans la solution de l'auteur
    (`regularSolution`). Écartée des jeux
    de classe (`construction.epure` de la case).
    Vérification `point A' = <expression>`

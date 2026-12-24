@@ -29,7 +29,6 @@ import {
 	type DroiteParCheck,
 	type FigureMeasureCheck,
 	type PolygonCheck,
-	type RegularCheck,
 	type TriangleCheck
 } from '#lib/ubumark/types/construction.ts';
 import {
@@ -569,12 +568,7 @@ export function judgeConstruction(
 	if (objects.some((o) => o.kind === 'repere' || o.kind === 'regle'))
 		return { status: 'incorrect' };
 	const starts = startingPoints(points, shapes.visiblePoints);
-	// Polygone régulier (lot 3) : son centre peut être caché, la réponse se calcule sur tous les points
-	const regular = checks.find((c) => c.kind === 'regulier');
-	const verdict =
-		regular && objects.length > 0
-			? judgeRegularFigure(regular, starts, points, shapes, objects)
-			: judgeFigure(checks, starts, answer, shapes, expected, source);
+	const verdict = judgeFigure(checks, starts, answer, shapes, expected, source);
 	if (verdict.status !== 'correct') return verdict;
 	const count = countGestures(objects);
 	return count > epure.budget
@@ -594,20 +588,6 @@ function solutionMarks(
 		const at = check.kind === 'point' ? expected?.positions.get(check.name) : undefined;
 		return at ? [{ kind: 'point', x: at.x, y: at.y }] : [];
 	});
-}
-
-function judgeRegularFigure(
-	check: RegularCheck,
-	starts: ReadonlyMap<string, Position>,
-	points: ReadonlyMap<string, Position>,
-	shapes: FigureShapes,
-	objects: readonly DrawnObject[]
-): ConstructionVerdict {
-	try {
-		return judgeRegular(check, starts, shapes, objects, points);
-	} catch (error) {
-		throw asAuthorError(error);
-	}
 }
 
 /** `judgeConstruction`, sans le compte des gestes d'une épure */
@@ -685,6 +665,15 @@ function judgeFigure(
 	if (losange) {
 		try {
 			return judgeLosange(losange, points, shapes, objects);
+		} catch (error) {
+			throw asAuthorError(error);
+		}
+	}
+	// Polygone régulier (épures, lot 3) : seul dans la figure (garanti par le parseur)
+	const regular = allChecks.find((c) => c.kind === 'regulier');
+	if (regular) {
+		try {
+			return judgeRegular(regular, points, shapes, objects);
 		} catch (error) {
 			throw asAuthorError(error);
 		}

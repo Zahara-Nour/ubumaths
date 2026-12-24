@@ -24,7 +24,7 @@
 					"**Le sommet opposé.** On trace la droite $(OA)$ : elle recoupe le cercle en $D$.",
 					"**Les quatre autres sommets.** Le cercle de centre $A$ qui passe par $O$ coupe le cercle de départ en $B$ et $F$. Le cercle de centre $D$ qui passe par $O$ le coupe en $C$ et $E$.",
 					"**Les côtés.** On trace les six côtés de $ABCDEF$.",
-					"**Pourquoi il est régulier.** $OA = OB = AB$ : le triangle $OAB$ est équilatéral, ses angles mesurent $60°$. De même pour $OAF$, $ODC$ et $ODE$. L’angle $\\widehat{AOD}$ est plat, donc $\\widehat{BOC} = 180° - 60° - 60° = 60°$ : comme $OB = OC$, le triangle $OBC$ est équilatéral lui aussi, et $OEF$ de même. Les six côtés sont égaux au rayon."
+					"**Pourquoi il est régulier.** $OA = OB = AB$ : le triangle $OAB$ est équilatéral, ses angles mesurent $60°$. De même pour $OAF$, $ODC$ et $ODE$. L’angle $\\widehat{AOD}$ est plat, donc $\\widehat{BOC} = 180° - 60° - 60° = 60°$ : comme $OB = OC$, le triangle $OBC$ est équilatéral lui aussi, et $OEF$ de même. Les six côtés sont égaux au rayon, et chaque angle mesure $60° + 60° = 120°$."
 				]
 			},
 			"hint": "Un hexagone régulier se découpe en six triangles équilatéraux autour de son centre : ses côtés sont égaux au rayon du cercle."
@@ -47,7 +47,7 @@
 					"**Le sommet opposé.** On trace la droite $(OA)$ : elle recoupe le cercle en $D$.",
 					"**Les quatre autres sommets.** Le cercle de centre $A$ qui passe par $O$ coupe le cercle de départ en $B$ et $F$. Le cercle de centre $D$ qui passe par $O$ le coupe en $C$ et $E$.",
 					"**Les côtés.** On trace les six côtés de $ABCDEF$.",
-					"**Pourquoi il est régulier.** $OA = OB = AB$ : le triangle $OAB$ est équilatéral, ses angles mesurent $60°$. De même pour $OAF$, $ODC$ et $ODE$. L’angle $\\widehat{AOD}$ est plat, donc $\\widehat{BOC} = 180° - 60° - 60° = 60°$ : comme $OB = OC$, le triangle $OBC$ est équilatéral lui aussi, et $OEF$ de même. Les six côtés sont égaux au rayon."
+					"**Pourquoi il est régulier.** $OA = OB = AB$ : le triangle $OAB$ est équilatéral, ses angles mesurent $60°$. De même pour $OAF$, $ODC$ et $ODE$. L’angle $\\widehat{AOD}$ est plat, donc $\\widehat{BOC} = 180° - 60° - 60° = 60°$ : comme $OB = OC$, le triangle $OBC$ est équilatéral lui aussi, et $OEF$ de même. Les six côtés sont égaux au rayon, et chaque angle mesure $60° + 60° = 120°$."
 				]
 			},
 			"hint": "Un hexagone régulier se découpe en six triangles équilatéraux autour de son centre : ses côtés sont égaux au rayon du cercle."

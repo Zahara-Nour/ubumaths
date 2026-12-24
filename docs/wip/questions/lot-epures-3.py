@@ -191,7 +191,8 @@ for i, (nom, tirages, (ox, oy), eo, ea, val) in enumerate(INSCRITES):
          '**Pourquoi il est régulier.** $OA = OB = AB$ : le triangle $OAB$ est équilatéral, ses '
          'angles mesurent $60°$. De même pour $OAF$, $ODC$ et $ODE$. L’angle $\\widehat{AOD}$ est '
          'plat, donc $\\widehat{BOC} = 180° - 60° - 60° = 60°$ : comme $OB = OC$, le triangle $OBC$ '
-         'est équilatéral lui aussi, et $OEF$ de même. Les six côtés sont égaux au rayon.'],
+         'est équilatéral lui aussi, et $OEF$ de même. Les six côtés sont égaux '
+         'au rayon, et chaque angle mesure $60° + 60° = 120°$.'],
         'Un hexagone régulier se découpe en six triangles équilatéraux autour de son centre : ses '
         'côtés sont égaux au rayon du cercle.'))
     o, f, p = base(i, val)

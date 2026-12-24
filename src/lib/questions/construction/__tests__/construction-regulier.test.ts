@@ -262,6 +262,70 @@ describe('polygone régulier : juste', () => {
 		});
 	});
 
+	/** Médiatrice de [UV], arcs ouverts à `r` : la perpendiculaire de l'école */
+	const perpendiculaire = (U: P, V: P, r: number) => {
+		const arcs = [cercle(U, { x: U.x + r, y: U.y }), cercle(V, { x: V.x + r, y: V.y })];
+		const [S, T] = cross(arcs[0], arcs[1]);
+		return [...arcs, droite(S, T)];
+	};
+
+	it('carré de côté [AB] : perpendiculaires, compas ouvert au hasard', () => {
+		const [a, b] = [
+			{ x: 3.5, y: 3 },
+			{ x: 6, y: 3.4 }
+		];
+		const ab = droite(a, b);
+		const [ca, cb] = [cercle(a, b), cercle(b, a)];
+		const montant = (p: P) => {
+			const arc = cercle(p, { x: p.x + 1.1, y: p.y + 0.3 });
+			const [U, V] = cross(ab, arc);
+			return [arc, ...perpendiculaire(U, V, 1.9)];
+		};
+		const [da, db] = [montant(a), montant(b)];
+		const D = croisement(da[3], ca, { x: 3.1, y: 5.5 });
+		const C = croisement(db[3], cb, { x: 5.6, y: 5.9 });
+		const objets = [ab, ca, cb, ...da, ...db, segment(b, C), segment(C, D), segment(D, a)];
+		expect(judge(CARRE_SUR, objets)).toEqual({
+			status: 'correct',
+			feedback: 'Construite en 14 gestes, on peut en 8.'
+		});
+	});
+
+	it('carré inscrit : arc au hasard centré en O', () => {
+		const d = droite(O, A);
+		const arc = cercle(O, { x: O.x + 1.2, y: O.y });
+		const [U, V] = cross(d, arc);
+		const [r1, r2, m] = perpendiculaire(U, V, 1.7);
+		const s = [
+			A,
+			croisement(m, CC, sommet(4, 1)),
+			croisement(d, CC, sommet(4, 2)),
+			croisement(m, CC, sommet(4, 3))
+		];
+		expect(judge(CARRE, [d, arc, r1, r2, m, ...cotes(s)]).status).toBe('correct');
+	});
+
+	it('un essai à l’œil ou en droites de l’autre côté de [AB] ne gâche pas le bon carré', () => {
+		const [a, b] = [
+			{ x: 3.5, y: 3 },
+			{ x: 6, y: 3.4 }
+		];
+		const autour = (n: { x: number; y: number }) => [
+			{ x: b.x + n.x, y: b.y + n.y },
+			{ x: a.x + n.x, y: a.y + n.y }
+		];
+		for (const n of [
+			{ x: -0.4, y: 2.5 },
+			{ x: 0.4, y: -2.5 }
+		]) {
+			const [c, d] = autour(n);
+			for (const outil of [segment, droite]) {
+				const essai = [outil(b, c), outil(c, d), outil(d, a)];
+				expect(judge(CARRE_SUR, [...solution(CARRE_SUR), ...essai]).status).toBe('correct');
+			}
+		}
+	});
+
 	it('un côté en deux morceaux, un côté repassé', () => {
 		const { traits, sommets } = carreConstruit();
 		const [p, q] = sommets;
@@ -287,10 +351,10 @@ describe('polygone régulier : faux', () => {
 	it('la construction sans les côtés', () => {
 		expect(judge(CARRE, carreConstruit().traits)).toEqual({
 			status: 'incorrect',
-			feedback: 'Trace les côtés du carré.'
+			feedback: 'Trace les côtés du carré avec l’outil Segment.'
 		});
 		expect(judge(CARRE_SUR, solution(CARRE_SUR).slice(0, 5)).feedback).toBe(
-			'Trace les côtés du carré.'
+			'Trace les côtés du carré avec l’outil Segment.'
 		);
 	});
 
@@ -319,6 +383,17 @@ describe('polygone régulier : faux', () => {
 		expect(judge(CARRE, objets).feedback).toContain('à l’œil');
 	});
 
+	it('compas ouvert jusqu’à un sommet deviné : rien n’est construit', () => {
+		// Centre A, ouvert jusqu'à B deviné : ses croisements avec (OA) transmettraient le côté
+		const { sommets } = carreConstruit();
+		const [, B, C, D] = sommets;
+		const d = droite(O, A);
+		const arc = cercle(A, B);
+		const [U] = cross(d, arc);
+		const reprise = cercle(A, U);
+		expect(judge(CARRE, [d, arc, reprise, ...cotes([A, B, C, D])]).feedback).toContain('à l’œil');
+	});
+
 	it('un rectangle inscrit, bien construit', () => {
 		// Les croisements des cercles de centres A et C passant par O : un rectangle, pas un carré
 		const d = droite(O, A);
@@ -326,10 +401,13 @@ describe('polygone régulier : faux', () => {
 		const [c1, c2] = [cercle(A, O), cercle(C, O)];
 		const s = [sommet(6, 1), sommet(6, 5)].map((p) => croisement(c1, CC, p));
 		const t = [sommet(6, 4), sommet(6, 2)].map((p) => croisement(c2, CC, p));
-		expect(judge(CARRE, [d, c1, c2, ...cotes([...s, ...t])])).toEqual({
+		const attendu = {
 			status: 'incorrect',
 			feedback: 'Ta figure n’est pas un carré, ou n’a pas les points donnés pour sommets.'
-		});
+		};
+		expect(judge(CARRE, [d, c1, c2, ...cotes([...s, ...t])])).toEqual(attendu);
+		// Un rayon tracé en segment n'ouvre pas la figure
+		expect(judge(CARRE, [d, c1, c2, segment(O, A), ...cotes([...s, ...t])])).toEqual(attendu);
 	});
 
 	it('un hexagone pour un triangle', () => {
@@ -382,7 +460,10 @@ describe('polygone régulier : refusé à l’écriture', () => {
 		const sansCote = CARRE_SUR.replace('\ns = segment(A, B)', '');
 		expect(garde(sansCote)).toThrow('[AB]');
 		const cache = CARRE.replace('A = point(7.1, 4.6)', 'A = point(7.1, 4.6, visible=faux)');
-		expect(garde(cache)).toThrow('A');
+		expect(garde(cache)).toThrow('A est caché');
+		// Centre caché : il se devinerait par deux cercles de même rayon
+		const centre = CARRE.replace('point(5.13, 4.07)', 'point(5.13, 4.07, visible=faux)');
+		expect(garde(centre)).toThrow('O est caché');
 	});
 });
 
@@ -396,10 +477,13 @@ describe('polygone régulier : la correction', () => {
 			construction: { ...spec },
 			grid: false
 		} as unknown as Parameters<typeof correctionSteps>[0];
-		const lignes = solutionLines(spec.checks, points, [], shapes, constructionExpected(source));
 		const segments = solution(source).filter((o) => o.kind === 'segment');
-		expect(lignes).toEqual(segments);
-		const [etape] = correctionSteps(figure, null, points, shapes);
+		// L'écran et le PDF donnent les traits de leur scène, sans la solution de l'épure
+		const { epure: _solution, ...scene } = shapes;
+		const [etape] = correctionSteps(figure, null, points, scene);
+		expect(solutionLines(etape.checks, etape.points, [], etape.shapes, etape.expected)).toEqual(
+			segments
+		);
 		expect(etape.epure).toEqual(solution(source).filter((o) => o.kind !== 'segment'));
 	});
 
