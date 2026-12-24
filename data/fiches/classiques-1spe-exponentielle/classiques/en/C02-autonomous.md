@@ -1,0 +1,6 @@
+We are looking for a function ~f~, differentiable on $\mathbb{R}$, such that ~f(0)=1~ and, for every real number ~x~, ~f'(x)=f(x)~. We accept that it exists: it is the exponential function. **Euler's method** builds approximate values of it without any formula: we start from the point with coordinates $(0\,;1)$, move forward by small steps ~h~ and, at each step, replace the curve with its tangent.
+
+1. Let ~y_k~ be the approximate value of ~f(kh)~ obtained after ~k~ steps. Using the linear approximation, express ~y_{k+1}~ in terms of ~y_k~, then ~y_k~ in terms of ~k~ and ~h~.
+2. With ~h=0.5~, draw the broken line obtained between ~0~ and ~2~. Where does it lie compared with the curve of the exponential function? Why?
+3. Write a Python function `euler(h, n)` that returns the list of the ~x~-coordinates and the list of the ~y~-coordinates of the points obtained after ~n~ steps ~h~. What approximate value of ~e~ do we get with ~h=1/n~? Study its distance from ~e~ for ~n=10~, ~n=100~ and ~n=1000~.
+4. Adapt the method to approximate ~f(-1)~. What is the product of the approximate values of ~f(1)~ and ~f(-1)~? Which property of the exponential function are we getting close to when ~n~ is large?
