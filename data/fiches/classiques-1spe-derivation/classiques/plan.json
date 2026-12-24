@@ -1,0 +1,153 @@
+{
+  "fiche": "Dérivation · Grands classiques",
+  "fiche_en": "Differentiation · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Approcher un nombre",
+      "position": 1,
+      "en": "Approximating a number"
+    },
+    {
+      "id": "S2",
+      "title": "Tangentes et courbes",
+      "position": 2,
+      "en": "Tangents and curves"
+    },
+    {
+      "id": "S3",
+      "title": "Un problème de maximum",
+      "position": 3,
+      "en": "A maximum problem"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C06",
+      "section": "S1",
+      "title": "Calculer sans machine",
+      "en_title": "Calculating without a calculator",
+      "category": "application",
+      "noeuds": [
+        "approx"
+      ],
+      "themes": [
+        "Dérivation",
+        "Calcul numérique"
+      ],
+      "points": [
+        "1SPE-262",
+        "1SPE-273",
+        "1SPE-393"
+      ]
+    },
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "La méthode de Newton",
+      "en_title": "Newton's method",
+      "category": "application",
+      "noeuds": [
+        "tangente",
+        "position"
+      ],
+      "themes": [
+        "Dérivation",
+        "Équations et inéquations",
+        "Suites"
+      ],
+      "points": [
+        "1SPE-288",
+        "1SPE-272",
+        "1SPE-391",
+        "1SPE-286"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S2",
+      "title": "Le miroir parabolique",
+      "en_title": "The parabolic mirror",
+      "category": "application",
+      "noeuds": [
+        "tangente"
+      ],
+      "themes": [
+        "Dérivation",
+        "Géométrie avec coordonnées",
+        "Géométrie plane"
+      ],
+      "points": [
+        "1SPE-272",
+        "1SPE-264"
+      ]
+    },
+    {
+      "key": "C03",
+      "section": "S2",
+      "title": "Les tangentes à l'hyperbole",
+      "en_title": "Tangents to the hyperbola",
+      "category": "application",
+      "noeuds": [
+        "tangente",
+        "position"
+      ],
+      "themes": [
+        "Dérivation",
+        "Fonctions de référence",
+        "Géométrie avec coordonnées"
+      ],
+      "points": [
+        "1SPE-272",
+        "1SPE-392",
+        "1SPE-286"
+      ]
+    },
+    {
+      "key": "C05",
+      "section": "S2",
+      "title": "Le centre de symétrie d'une cubique",
+      "en_title": "The centre of symmetry of a cubic",
+      "category": "application",
+      "noeuds": [
+        "variations",
+        "tangente",
+        "parite",
+        "position"
+      ],
+      "themes": [
+        "Dérivation",
+        "Géométrie : transformations"
+      ],
+      "points": [
+        "1SPE-283",
+        "1SPE-401",
+        "1SPE-402",
+        "1SPE-399",
+        "1SPE-272",
+        "1SPE-286"
+      ]
+    },
+    {
+      "key": "C04",
+      "section": "S3",
+      "title": "Le plus grand cylindre dans une sphère",
+      "en_title": "The largest cylinder in a sphere",
+      "category": "application",
+      "noeuds": [
+        "variations"
+      ],
+      "themes": [
+        "Dérivation",
+        "Optimisation",
+        "Géométrie dans l'espace",
+        "Géométrie : mesures"
+      ],
+      "points": [
+        "1SPE-284",
+        "1SPE-283",
+        "1SPE-401"
+      ]
+    }
+  ]
+}
