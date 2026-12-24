@@ -10,10 +10,10 @@ _Mis à jour le 2026-12-24, outillage mergé (#4561), liste de 1re spé validée
 - **Prochaine action** : une fois la règle de niveau tranchée, l'écrire dans la skill et le script (refus d'un exercice de
   l'année suivante sans la mention), relire en entier les 4 « Vers la Terminale » du pilote et les 9 exercices des sections
   « Pour aller plus loin (terminale) » ; puis retirer « attend » des 7 lots et `pnpm classiques lancer --essai`, `lancer`.
-- **En attente de David** : (1) **règle de niveau**. Il refuse un exercice marqué Terminale seulement dans une fiche de 1re
+- **En attente de David** : **règle de niveau**. Il refuse un exercice marqué Terminale seulement dans une fiche de 1re
   (corrige le comportement 5 de la phase 0). Proposé : « Terminale, possible aussi en 1re spé » (`extra_grades`) si l'énoncé
-  explique toute la notion nouvelle ; sinon pas dans une fiche de 1re. (2) lancer
-  `! pnpm tsx scripts/classiques/completer-pilote-suites.ts --publier` (thèmes et titres anglais des 17 du pilote).
+  explique toute la notion nouvelle ; sinon pas dans une fiche de 1re.
+  Fait le 2026-12-24 : thèmes et titres anglais des 17 du pilote, écrits en prod.
 - **Pièges** : la base refuse la case « Hors programme » et un point du programme ensemble : retirer les points d'abord.
   Défauts du PDF contournés dans les textes : V372 à V374 (`v_nu_n`, `\phantom`, `\varphi`). Un même titre de fiche
   (« Suites · Grands classiques ») est permis à deux niveaux, pas deux fois au même niveau.
