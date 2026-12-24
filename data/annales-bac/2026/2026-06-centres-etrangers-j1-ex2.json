@@ -1,0 +1,27 @@
+{
+	"title": "Vrai ou faux : équation avec cos(x), sinus et trois suites",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": [
+		"equations-differentielles",
+		"fonctions-trigonometriques",
+		"suites",
+		"recurrence",
+		"limites-suites"
+	],
+	"points": [
+		"TSPE-473",
+		"TSPE-454",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-578",
+		"TSPE-386",
+		"1SPE-227",
+		"TSPE-577"
+	],
+	"tags": [],
+	"official": "26-MATJ1G11",
+	"notes": [
+		"TSPE-473 : l'affirmation 1 demande seulement de vérifier qu'une fonction est solution ; c'est le point le plus proche."
+	]
+}

@@ -1,0 +1,25 @@
+{
+	"title": "La résistance des lames d'escrime",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"probabilites-conditionnelles",
+		"loi-binomiale",
+		"concentration"
+	],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-619",
+		"TSPE-526",
+		"TSPE-527",
+		"TSPE-531",
+		"TSPE-533"
+	],
+	"tags": [],
+	"official": "26-MATJ1G11",
+	"notes": []
+}

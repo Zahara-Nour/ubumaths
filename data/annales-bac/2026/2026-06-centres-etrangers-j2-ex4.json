@@ -1,0 +1,29 @@
+{
+	"title": "Trois courbes, une aire et des tangentes passant par O",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"equations-differentielles",
+		"derivation",
+		"limites-fonctions",
+		"calcul-integral",
+		"continuite-tvi"
+	],
+	"points": [
+		"TSPE-464",
+		"TSPE-470",
+		"1SPE-251",
+		"TSPE-580",
+		"TSPE-581",
+		"TSPE-488",
+		"TSPE-413",
+		"1SPE-272",
+		"TSPE-416",
+		"TSPE-430"
+	],
+	"tags": [],
+	"official": "26-MATJ2G11",
+	"notes": [
+		"Figure : courbes en couleur, noires dans le sujet ; ordonnées multipliées par 4 dans le dessin, graduations écrites aux vraies valeurs ; quadrillage fin non repris."
+	]
+}

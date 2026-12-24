@@ -1,0 +1,32 @@
+{
+	"title": "La fonction ln(x)/x², sa tangente en A et une suite d'aires",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"logarithme",
+		"derivation",
+		"convexite",
+		"limites-fonctions",
+		"calcul-integral",
+		"limites-suites"
+	],
+	"points": [
+		"TSPE-404",
+		"TSPE-580",
+		"TSPE-413",
+		"TSPE-416",
+		"1SPE-272",
+		"TSPE-420",
+		"TSPE-417",
+		"TSPE-491",
+		"TSPE-498",
+		"TSPE-488"
+	],
+	"tags": [
+		"python"
+	],
+	"official": "26-MATJ1G11",
+	"notes": [
+		"Figure : ordonnées multipliées par 30 dans le dessin, graduations écrites aux vraies valeurs ; la graduation 0,25, hors du cadre officiel, est ajoutée."
+	]
+}

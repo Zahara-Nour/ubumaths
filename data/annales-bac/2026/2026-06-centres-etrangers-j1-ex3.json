@@ -1,0 +1,22 @@
+{
+	"title": "L'angle IAJ et la distance de C au plan (AIJ) dans un cube",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-avec-coordonnees",
+		"geometrie-mesures"
+	],
+	"points": [
+		"TSPE-354",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-369",
+		"TSPE-562",
+		"TSPE-365",
+		"TSPE-336"
+	],
+	"tags": [],
+	"official": "26-MATJ1G11",
+	"notes": []
+}

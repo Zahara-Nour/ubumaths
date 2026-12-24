@@ -1,0 +1,23 @@
+{
+	"title": "Un point de l'espace à la distance 6 d'un plan",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-avec-coordonnees",
+		"geometrie-mesures"
+	],
+	"points": [
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-368",
+		"TSPE-354",
+		"TSPE-365",
+		"TSPE-562"
+	],
+	"tags": [],
+	"official": "26-MATJ2G11",
+	"notes": [
+		"Coordonnées du vecteur n écrites en ligne, en colonne dans le sujet."
+	]
+}
