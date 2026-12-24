@@ -533,8 +533,6 @@ _Vérifié le 2026-12-08._
     (`count(*) over ()`) ; bornée même par un appel direct (20 nœuds, 20 thèmes, 20 tags, 200
     caractères ; un nœud ou un thème inconnu est ignoré). Sous la RLS de l'appelant : elle ne rend rien qu'il ne lise déjà. Mesure
     locale : 4 ms sans filtre, ~50 ms avec niveau ou recherche dans l'énoncé (459 exercices).
-    L'ancienne `search_exercises(...)` (sans la classe) reste le temps que la prod l'appelle, à retirer
-    après le `deploy:prod` de la PR 6 d'`annales-bac`.
     Test : `tests/integration/exercices-filtres.test.ts`. _Vérifié le 2026-12-22._
 - `exercise_versions` (ADR 0044, `20261125163605`) : les versions successives d'un exercice
   (`number` ≥ 1, unique par exercice ; `note` facultative, 1 à 500 caractères). Elles portent le
@@ -1036,7 +1034,10 @@ _Vérifié le 2026-12-08._
   compte connecté d'écrire une séance de contrôle (`evaluation_id`, note, points) : c'est le serveur
   qui les écrit.
 - `evaluation_tasks` / `evaluation_task_perimeter` : tâches évaluées par compétences (observables).
-- `parody_evaluations` : les « presques-évaluations », publiques.
+- `parody_evaluations` : les « presques-évaluations », publiques. Leurs PDF sont dans le bucket public
+  `parody-evaluations` : tout le monde lit, le prof dépose, le propriétaire du fichier le remplace et
+  le retire (`20261224181132`, règles de la prod ; preuve :
+  `tests/integration/presques-evaluations-stockage.test.ts`).
 
 Accès : le professeur auteur gère ses évaluations ; l'élève lit une évaluation publiée ou archivée
 qui lui est affectée (`student_can_read_evaluation`, archivée lisible depuis `20261205072436`) ; il lit ses sessions, le professeur celles de tous les

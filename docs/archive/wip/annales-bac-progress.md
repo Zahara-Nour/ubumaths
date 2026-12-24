@@ -1,22 +1,23 @@
+---
+title: Annales du bac et classement des exercices
+date: 2026-12-24
+status: fini (2026-12-24)
+---
+
 # Chantier annales-bac — importer les annales du bac et revoir le classement des exercices
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, PR 9a mergée (#4549), en ligne depuis la 0.176.1 (vérifié) ; reste la 9b._
+_Clos le 2026-12-24._
 
-- **État** : annales 2021 à 2026 en prod (449 exercices). **PR 9a** mergée : code et fonctions SQL ne lisent plus `topic`, `grades`,
-  `is_primary` ; `20261224121005` appliquée en prod. Code en ligne et vérifié (0.176.1).
-- **Prochaine action** : **PR 9b**, destructive (liste en fin de journal, « À retirer en 9b ») :
-  s'arrêter, expliquer ce qui sera perdu, coller le grep, attendre son accord. Puis clôture : versement, archivage.
-- **En attente de David** : son accord pour la 9b, explication donnée le 2026-12-24.
-- **Relevé 9b (prod, 2026-12-24)** : aucun usage dans `src` ; étoile toujours sur la première notion (946/946) ; 33 anciens niveaux
-  absents du niveau calculé. `aller-plus-loin` prépare un script commun : lui dire de ne plus écrire `topic`, `grades`, `is_primary`.
-  À adapter aussi : skill `fiches-exercices`, `docs/pratiques/fiches-exercices.md`, tests qui écrivent `topic` (`grep -w topic tests e2e`).
-- **Pièges** : contenu dans
-  `exercise_versions.variations`. Ne jamais nommer la plateforme d'origine. `data/` est ignoré : `git add -f`. Sujet de commit sans
-  majuscule au début. Serveur : `env -u PUBLIC_SUPABASE_URL pnpm dev`.
-- **Worktree** : aucun pour la 9b. `ubumaths-wt-annales-bac-2021` ne garde que la page de relecture `/apercu-annales/` (non suivie) :
-  à retirer à la clôture, avec l'accord de David.
+- **État** : fini. Découpage de l'ADR 0058 recompté contre les PR mergées : 1 (#4390, #4399) · 2 (#4403, #4406) · 3 (#4414) ·
+  4 (#4425) · 5 (#4429, #4431) · 6 (#4455) · 7 (#4460, #4473, #4482, #4485, #4487, #4488, #4494, #4501) · imports 2025 à 2021
+  et 2026 (#4518, #4524, #4531, #4537, #4540, #4545) · 9a (#4549) · 9b (#4563).
+- **Contrôle en prod (2026-12-24)** : 443 annales écrites, toutes importées ; toutes les annales ont un titre, un thème et un
+  point du programme ; anciennes colonnes absentes ; seul « debug » est sans thème, sur 947 exercices.
+- **Versé dans** : `docs/systeme/exercices.md`, `docs/systeme/base-de-donnees.md`, `data/annales-bac/README.md` (importer une année).
+- **Suites** : `docs/wip/futurs-chantiers.md` (doublons de l'arbre, points mal placés, thèmes du collège, épreuve anticipée, tags).
+- **Worktree** : aucun.
 
 ## But
 
@@ -281,7 +282,7 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
     Primitives) ; épreuves indépendantes successives / schéma de Bernoulli ; récurrence sous Suites.
   - _Primaire et collège, hors chantier_ (`futurs-chantiers.md`) : double et moitié (addition / multiplication),
     Vitesse / Unités composées (vide).
-- **Liste des thèmes : celle de la table** `docs/wip/annales-bac-table-themes.md` (validée le 2026-12-21),
+- **Liste des thèmes : celle de la table** `docs/archive/wip/annales-bac-table-themes.md` (validée le 2026-12-21),
   **59 thèmes en 10 groupes** : Analyse 19 · Calcul et algèbre 6 · Arithmétique 4 · Nombres complexes 4 ·
   Matrices 3 · Graphes 3 · Probabilités et statistiques 13 · géométrie _Où_ 2, _Avec quoi_ 2, _Pour faire
   quoi_ 3.

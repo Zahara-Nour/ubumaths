@@ -409,6 +409,15 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   « Voir l'exercice » vers `/dashboard/student/worksheets/<affectation>#exercice-<id>`, voir
   [fiches-et-pdf.md](fiches-et-pdf.md)).
   Le marché écrit les siennes via `src/lib/server/marketplace/notifications.ts`.
+- **Bilan quotidien** : écrit en base par `run_daily_summaries` (pg_cron, chaque heure), à 18 h
+  dans le fuseau de l'école, le lendemain d'un jour où la classe a cours (`class_schedules`).
+  Seul l'élève actif, hors compte de test, dont les gidouilles, bonus, cartes VIP ou
+  avertissements ont changé la veille le reçoit (un avertissement retiré le jour même ne compte pas) ; une ligne `daily_summaries` par élève, classe et
+  jour, donc pas de doublon si la tâche est relancée. Les chiffres sont dans `metadata`, la page
+  les met en phrases (`formatDailySummaryFromMetadata`, gidouilles à la virgule) ; `message` n'est
+  qu'un titre de repli. Une panne laisse une ligne « failed » dans `background_job_runs`, lue par
+  la page admin des tâches (la fonction ne relève pas l'erreur : `cron.job_run_details` reste
+  « succeeded »). Tests : `tests/integration/bilan-quotidien.test.ts`. _Vérifié le 2026-12-24._
 - API : `src/routes/api/notifications/` — `unread/`, `unread-count/`, `mark-read/`,
   `mark-all-read/`. Store `src/lib/stores/notifications.svelte.ts` (`notificationStore`) ;
   le temps réel passe par `notificationsRealtime` ([realtime.md](realtime.md)).

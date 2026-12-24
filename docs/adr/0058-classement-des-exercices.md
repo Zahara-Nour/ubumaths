@@ -1,6 +1,6 @@
 # 0058 — Classement des exercices : thèmes, catégorie, format, sujet d'examen, niveau calculé
 
-- **Statut** : acceptée (David, 2026-12-21, stockage compris) — phase 0 du chantier `annales-bac` (journal `docs/wip/annales-bac-progress.md`).
+- **Statut** : acceptée (David, 2026-12-21, stockage compris) — phase 0 du chantier `annales-bac` (livré le 2026-12-24, journal `docs/archive/wip/annales-bac-progress.md`).
   Rouvre et amende [0019](0019-classement-branche-notion-sous-notion.md) (case « principale », liste
   des catégories, source) et [0020](0020-arbre-central-programmes-pointeurs.md) point 1 (taxonomie
   « unique »).
@@ -48,7 +48,7 @@ Un champ par question posée (principe de l'ADR 0019, gardé) :
    titre de chapitre, sans niveau (« Suites » sert en 1re et en Terminale). **Plusieurs par
    exercice** ; on coche tous ceux qui disent l'esprit de l'exercice : un thème quand une partie ou
    plusieurs questions en relèvent, jamais pour un outil utilisé une fois.
-   - Liste : **59 thèmes en 10 groupes** (`docs/wip/annales-bac-table-themes.md`, validée le
+   - Liste : **59 thèmes en 10 groupes** (`docs/archive/wip/annales-bac-table-themes.md`, validée le
      2026-12-21) : Analyse · Calcul et algèbre · Arithmétique · Nombres complexes · Matrices · Graphes ·
      Probabilités et statistiques · géométrie en trois groupes (_Où_ : plane, espace ; _Avec quoi_ :
      avec ou sans coordonnées ; _Pour faire quoi_ : configurations, transformations, mesures).

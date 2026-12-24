@@ -29,7 +29,7 @@ import { TestData } from '../helpers/database/test-data-factory';
 import { extractRollback } from '../helpers/database/migration-rollback';
 import { readNodePaths } from '../helpers/database/classification-paths';
 import { insertProdCopies } from '../helpers/database/prod-copies';
-import { undoLaterMigrations } from '../helpers/database/later-migrations';
+import { treeOfItsTime, undoLaterMigrations } from '../helpers/database/later-migrations';
 import { removeSeedDemoTemplate } from '../helpers/database/seed-demo';
 
 // ============================================================================
@@ -248,6 +248,7 @@ describe('Rangements : les branches d’échec de la migration', () => {
 	it('la garde refuse le remplissage si un rangement existe déjà', async () => {
 		await pg.query('begin');
 		try {
+			await treeOfItsTime(pg, MIGRATION);
 			await pg.query(
 				`insert into public.question_templates (id, type, grades, level, variations, status, title, classification_node_id)
 				 values (gen_random_uuid(), 'numerical_exact', array['2'], 1, '[{}]'::jsonb, 'draft', 'déjà rangé',

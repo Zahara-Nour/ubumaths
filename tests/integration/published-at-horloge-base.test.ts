@@ -187,8 +187,6 @@ describe('publier pose l’heure de la base, pas celle de Node', () => {
 		const exercice = await insert('exercises', {
 			title: 'Exercice horloge HB',
 			created_by: enseignantId,
-			grades: ['1_SPE'],
-			topic: 'Horloge HB',
 			category: 'application'
 		});
 		liens.exercise = await insert('chapter_exercises', {

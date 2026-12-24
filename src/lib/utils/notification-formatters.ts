@@ -36,12 +36,19 @@ export function formatDateForDisplay(date: string | Date, locale: string = 'fr-F
 		return dateObj.toLocaleDateString(locale, {
 			day: 'numeric',
 			month: 'long',
-			year: 'numeric'
+			year: 'numeric',
+			// « 2026-12-18 » est lu à minuit UTC : l'afficher en UTC, sinon la veille aux Antilles
+			timeZone: 'UTC'
 		});
 	} catch {
 		// Fallback to ISO string if formatting fails
 		return typeof date === 'string' ? date : date.toISOString().split('T')[0];
 	}
+}
+
+/** Gidouilles à la française : 2 décimales au plus, virgule (`1.5` → « 1,5 »). */
+function formatGidouilles(amount: number): string {
+	return amount.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
 }
 
 /**
@@ -75,10 +82,14 @@ export function formatDailySummaryFromMetadata(metadata: DailySummaryMetadata): 
 		const parts: string[] = [];
 
 		if (metadata.gidouilles_gained > 0) {
-			parts.push(`+${metadata.gidouilles_gained} gagnées`);
+			parts.push(
+				`+${formatGidouilles(metadata.gidouilles_gained)} ${metadata.gidouilles_gained < 2 ? 'gagnée' : 'gagnées'}`
+			);
 		}
 		if (metadata.gidouilles_lost > 0) {
-			parts.push(`-${metadata.gidouilles_lost} perdues`);
+			parts.push(
+				`-${formatGidouilles(metadata.gidouilles_lost)} ${metadata.gidouilles_lost < 2 ? 'perdue' : 'perdues'}`
+			);
 		}
 
 		gidouillesLine += parts.join(', ');
@@ -86,7 +97,7 @@ export function formatDailySummaryFromMetadata(metadata: DailySummaryMetadata): 
 		// Show net change if both gains and losses
 		if (metadata.gidouilles_gained > 0 && metadata.gidouilles_lost > 0) {
 			const sign = netGidouilles >= 0 ? '+' : '';
-			gidouillesLine += ` (Total : ${sign}${netGidouilles})`;
+			gidouillesLine += ` (Total : ${sign}${formatGidouilles(netGidouilles)})`;
 		}
 
 		lines.push(gidouillesLine);

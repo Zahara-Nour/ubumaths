@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, règle de niveau mergée (#4564), lots de 1re spé ouverts._
+_Mis à jour le 2026-12-24, listes de Terminale spé et de 2de validées, leurs lots ouverts._
 
-- **État** : outillage (#4561) et règle de niveau (#4564) sur `main` ; [liste de 1re spé](classiques-liste-1spe.md) validée ;
-  les 7 chapitres de 1re spé sont libres dans [classiques-lots.md](classiques-lots.md), trois sessions à la fois.
-- **Prochaine action** : suivre les lots (`pnpm classiques`) et relancer `pnpm classiques lancer` quand une place se libère ;
-  ensuite, la liste du niveau suivant, en page à cocher pour David (skill `/classiques-chapitre`, § 6).
-- **En attente de David** : rien ici ; chaque lot lui donnera sa commande `--publier`. Les six exercices « possible aussi en
-  1re spé » sont écrits en prod (2026-12-24).
+- **État** : outillage (#4561) et règle de niveau (#4564) sur `main`. Listes de [1re spé](classiques-liste-1spe.md),
+  [Terminale spé](classiques-liste-tspe.md) et [2de](classiques-liste-2de.md) validées, leurs lots ouverts dans
+  [classiques-lots.md](classiques-lots.md).
+- **Prochaine action** : les listes de Terminale comp. (`classiques-liste-tcomp.md`) puis de 1re générale, avec leur page à
+  cocher ; `pnpm classiques lancer` quand une place se libère (trois sessions à la fois, 1re spé d'abord).
+- **En attente de David** : rien ici ; chaque lot lui donnera sa commande `--publier`.
+- **Chercher un doublon** : dans `exercise_versions.variations` ; `exercises.search_text` ne contient que le titre et la source.
 - **Pièges** : la base refuse la case « Hors programme » et un point du programme ensemble : retirer les points d'abord.
   Défauts du PDF contournés dans les textes : V372 à V374 (`v_nu_n`, `\phantom`, `\varphi`). Un même titre de fiche
   (« Suites · Grands classiques ») est permis à deux niveaux, pas deux fois au même niveau.

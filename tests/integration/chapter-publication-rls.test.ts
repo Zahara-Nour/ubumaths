@@ -172,8 +172,6 @@ describe('contenus de chapitre — préparé n’est pas donné', () => {
 			const ex = await insert('exercises', {
 				title: titre,
 				created_by: enseignantId,
-				grades: ['1_SPE'],
-				topic: 'Publication YY',
 				category: 'application'
 			});
 			return insert('chapter_exercises', {

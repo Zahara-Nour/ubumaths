@@ -829,11 +829,6 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 		justification: 'jeton de partage d’exercice actif et non expiré',
 		anon: true
 	},
-	'get_exercise_by_share_token(p_token text)': {
-		categorie: 'jeton',
-		justification: 'jeton de partage d’exercice actif et non expiré',
-		anon: true
-	},
 	'get_worksheet_by_share_token(p_token text, p_worksheet_id uuid)': {
 		categorie: 'jeton',
 		justification: 'jeton du cahier de textes + fiche citée par une séance',

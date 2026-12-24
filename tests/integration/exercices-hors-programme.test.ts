@@ -282,8 +282,8 @@ describe('exercices hors programme', () => {
 			).toMatchObject({ basis: 'points', computed_grades: ['2'], off_programme: false });
 		});
 
-		it('recherche : trouvé au niveau choisi, pas à un ancien niveau coché', async () => {
-			const id = await offProgramme({ extra_grades: ['T_SPE'], grades: ['2'] });
+		it('recherche : trouvé au niveau choisi, pas à un autre', async () => {
+			const id = await offProgramme({ extra_grades: ['T_SPE'] });
 			const other = await exercise({ extra_grades: ['2'] });
 			const search = async (p_level: string) =>
 				(await must(teacher.rpc('search_exercise_bank', { p_level, p_only_mine: true })))

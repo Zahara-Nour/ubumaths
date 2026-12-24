@@ -207,7 +207,7 @@ les siennes.
   disparaître sans message.
 - La page « Nouveau contrôle » écrit le niveau de la série en code (« T_SPE ») au lieu de son nom.
 - La fenêtre de choix de la forme dépasse un écran bas (elle défile).
-- Ni le dépôt des presques évaluations ni le mode test n'ont de test automatique à eux.
+- Ni le formulaire de dépôt des presques évaluations ni le mode test n'ont de test automatique à eux.
 
 ## À quoi ça sert
 
@@ -773,7 +773,9 @@ bucket public `parody-evaluations` et la table `parody_evaluations`. La page pub
 `/presques-evaluations` est lisible **sans compte** ; elle ne joint pas `profiles` (fermée à `anon` :
 la jointure faisait échouer toute la requête) et **échoue en
 500** plutôt que d'afficher une liste vide. Édition et suppression : propriétaire seulement (RLS +
-vérification explicite).
+vérification explicite). Règles du stockage (`20261224181132`, celles de la prod) : tout le monde lit,
+le prof dépose, le propriétaire du fichier le remplace et le retire ; ni l'admin ni un élève
+n'écrivent. Le bucket lui-même est créé par `supabase/seed.sql`.
 
 ## Le mode test du prof
 
@@ -831,11 +833,11 @@ assignés (`src/lib/server/students.ts` et les pages et routes prof qui appellen
 - Intégration (Supabase local) : `tests/integration/evaluation-notee-serveur.test.ts`,
   `evaluation-tentatives.test.ts`, `series-evaluations.test.ts`, `series-evaluations-code.test.ts`,
   `acces-evaluation-eleve-archive.test.ts`, `evaluation-archivee-eleve.test.ts`, `series-de-chapitre.test.ts`,
-  `presques-evaluations-visiteur.test.ts`, `test-sessions-mode-flash.test.ts`,
+  `presques-evaluations-visiteur.test.ts`, `presques-evaluations-stockage.test.ts`, `test-sessions-mode-flash.test.ts`,
   `competence-referentiel.test.ts`, `bilan-controle.test.ts`.
 - La saisie des observations (`save_evaluation_task_grid`) a son test d'intégration
-  (`saisie-observations-reecriture.test.ts`). **Sans test dédié** : le dépôt de presques évaluations
-  (seule la lecture publique est testée) et le basculement du mode test (les tests des pages prof
+  (`saisie-observations-reecriture.test.ts`). **Sans test dédié** : le formulaire de dépôt des
+  presques évaluations (la lecture publique et les règles du stockage sont testées) et le basculement du mode test (les tests des pages prof
   s'en servent comme décor).
 
 ## Décisions (ADR)

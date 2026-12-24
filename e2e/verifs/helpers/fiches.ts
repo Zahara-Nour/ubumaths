@@ -81,8 +81,8 @@ export async function createExercise(
 ): Promise<FicheExercise> {
 	const rows = await sql<{ id: string }>(
 		withFirstVersion(
-			`insert into exercises (title, source, grades, topic, created_by, category)
-			 values ($1, 'verifs', '{}', 'Verifs', $2, 'technique') returning id`,
+			`insert into exercises (title, source, created_by, category)
+			 values ($1, 'verifs', $2, 'technique') returning id`,
 			{ variations: '$3::jsonb' }
 		),
 		[title, TEACHER_ID, JSON.stringify(variation(statement, solution, answers))]

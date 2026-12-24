@@ -1,9 +1,9 @@
 /**
- * Lectures sans `topic`, `grades` ni `is_primary` (ADR 0058, chantier annales-bac, PR 9a) — base locale requise
+ * Lectures sans `topic`, `grades` ni `is_primary` (ADR 0058, chantier annales-bac, PR 9a, 9b) — base locale requise
  * =============================================================================================================
  *
- * Migration `20261224121005_exercices_sans_anciens_champs`. Chaque exercice du décor porte des anciens
- * champs FAUX : s'ils sont encore lus quelque part, le test tombe.
+ * Migration `20261224121005_exercices_sans_anciens_champs`. Le retrait des colonnes a son propre test :
+ * `exercices-retrait-anciens-champs.test.ts`.
  *
  * 1. Recherche globale (`resources`) : sous-titre = thèmes choisis, niveaux = calculé + exception.
  * 2. Lien de partage (`get_shared_exercise`) : niveau et thèmes, au visiteur porteur du jeton seul.
@@ -96,10 +96,7 @@ async function insertExercise(title: string, isPublic: boolean, author: string):
 				is_public: isPublic,
 				created_by: author,
 				category: 'technique',
-				extra_grades: ['1_SPE'],
-				// Anciens champs, faux exprès
-				topic: 'Ancien thème libre',
-				grades: ['6']
+				extra_grades: ['1_SPE']
 			})
 			.select('id')
 			.single()
@@ -156,7 +153,7 @@ afterAll(async () => {
 // ============================================================================
 
 describe('recherche globale', () => {
-	it('sous-titre = thèmes choisis, niveaux = « possible aussi en… » (ni l’ancien thème, ni les cochés)', async () => {
+	it('sous-titre = thèmes choisis, niveaux = « possible aussi en… »', async () => {
 		const row = await must(
 			teacher.from('resources').select('subtitle, grades').eq('id', publicId).single()
 		);
@@ -166,13 +163,12 @@ describe('recherche globale', () => {
 		});
 	});
 
-	it('se trouve par son thème, plus par l’ancien ; le filtre suit le nouveau niveau', async () => {
+	it('se trouve par son thème ; le filtre suit le niveau', async () => {
 		const ids = async (p_query: string, p_grades?: string[]) =>
 			(await must(teacher.rpc('search_resources', { p_query, p_grades, p_limit: 50 }))).map(
 				(r) => r.id
 			);
 		expect(await ids(names.matrices, ['1_SPE'])).toContain(publicId);
-		expect(await ids('Ancien thème libre')).toEqual([]);
 		expect(await ids('Sans champs ZZ', ['6'])).toEqual([]);
 		expect((await ids('Sans champs ZZ', ['1_SPE'])).sort()).toEqual([publicId, privateId].sort());
 	});

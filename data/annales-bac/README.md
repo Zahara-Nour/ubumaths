@@ -173,6 +173,24 @@ ou `<année>-<mois>-sujet-zero-ex<n>` ; en 2021 seulement, `2021-03-j<jour>-ex<n
 - `official` : code du sujet officiel comparé, ou `null` si aucun PDF officiel n'a été trouvé.
 - `notes` : écart au texte officiel, hésitation de classement, figure impossible.
 
+## Importer une nouvelle année
+
+Méthode rodée sur 2021–2026 (443 exercices), une PR par année :
+
+1. **Relevé** : sujets de l'année dans `extern/banque-bac/<année>/`, moins ceux déjà en prod. Centre ou nom de fichier neuf : l'ajouter
+   à `scripts/annales/lecture.ts`, avec son test.
+2. **PDF officiels** : Eduscol et education.gouv.fr, à chercher par code (`<aa>-MATJ<jour><centre>1` : `AN` Amérique du Nord, `G1`
+   Centres étrangers, `JA` Asie, `ME` Métropole, `PO` Polynésie, `NC` Calédonie, `AS` Amérique du Sud, `LR` La Réunion, `AG` Antilles).
+   Ces sites refusent parfois les téléchargements automatiques : une seule passe, sinon `"official": null`. Les PDF des sites de
+   révision reprennent la même transcription que nos sources : ils ne prouvent rien.
+3. **Page d'aperçu** `/apercu-annales/<base>` : temporaire, jamais commitée, donc **à réécrire** (elle affiche énoncé et correction
+   d'un fichier, `?fin=<texte>` montre la correction à partir de ce texte).
+4. **Rédaction** : `brief-redacteurs.md`, un `pedagogy-expert` par paire de sujets.
+5. **Relecture** par des relecteurs qui n'ont rien écrit : ils refont tous les calculs et comparent les énoncés aux sources.
+6. **PDF** : une fiche et un corrigé par sujet, `scripts/fiches/rendu-fiche.ts` puis `scripts/fiches/compile-prod.mjs`
+   (`--polices-corrige`), toutes les pages regardées : des défauts invisibles à l'écran n'apparaissent que là.
+7. **Import** : essai avec `--locale` (relancer doit créer 0 exercice), simulation sur la prod, puis `--publier` par David.
+
 ## Import
 
 `pnpm annales <année>` : simulation (rien d'écrit) ; `--publier` : écrit en prod, David seul ; `--locale` : base locale.
