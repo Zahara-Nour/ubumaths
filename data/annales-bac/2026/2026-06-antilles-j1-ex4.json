@@ -1,0 +1,21 @@
+{
+	"title": "La fonction x ln(2x − 1) et la famille x ln(ax − 1)",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["logarithme", "convexite", "limites-fonctions", "derivation", "calcul-integral"],
+	"points": [
+		"1SPE-270",
+		"TSPE-419",
+		"TSPE-587",
+		"TSPE-581",
+		"TSPE-404",
+		"TSPE-446",
+		"TSPE-413",
+		"TSPE-420",
+		"TSPE-487",
+		"TSPE-488"
+	],
+	"tags": [],
+	"official": "26-MATJ1AG1",
+	"notes": []
+}

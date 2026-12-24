@@ -1,0 +1,32 @@
+{
+	"title": "Une famille avec (1 + ln x)/x et sa valeur moyenne",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"logarithme",
+		"derivation",
+		"convexite",
+		"limites-fonctions",
+		"continuite-tvi",
+		"calcul-integral"
+	],
+	"points": [
+		"TSPE-591",
+		"TSPE-413",
+		"TSPE-580",
+		"TSPE-581",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-468",
+		"TSPE-487",
+		"TSPE-483"
+	],
+	"tags": ["python"],
+	"official": "26-MATJ2AG1",
+	"notes": [
+		"Courbe 3 (sans formule dans le sujet) : tracée avec ln(0,4x), qui suit la courbe officielle.",
+		"B.2.d : le programme utilise ln, qui n'existe pas dans le module math de Python (log) ; laissé tel quel, signalé dans la correction.",
+		"B : virgule ajoutée après « Dans cette partie »."
+	]
+}
