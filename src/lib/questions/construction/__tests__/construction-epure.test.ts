@@ -757,4 +757,79 @@ describe('épure : point pris au hasard sur un cercle déjà tracé (L1 de David
 		const objects = mediatriceDe(p, q);
 		expect(constructionOf(objects, [A], [traitOf(C)!]).built.size).toBe(0);
 	});
+
+	// Revue du 2026-12-24 : la position d'un trait à l'œil ne passe pas par ses croisements
+	const autreQue = (points: P[], from: P) =>
+		points.find((q) => Math.hypot(q.x - from.x, q.y - from.y) > 1e-6)!;
+	const B2 = { x: 6, y: 6 };
+	const I: DrawnObject = { kind: 'point', x: O.x, y: O.y };
+
+	it('centre à l’œil, diamètres refaits sur leurs croisements : faux', () => {
+		const eye = [droite(A, O), droite(B2, O)];
+		const again = [A, B2].map((p, k) => droite(p, autreQue(cross(eye[k], C), p)));
+		expect(judge(centre, [...eye, ...again, I]).status).toBe('incorrect');
+	});
+
+	it('centre à l’œil, rayon reporté du bord : faux', () => {
+		const eye = cercle(A, O);
+		const p = cross(eye, C)[0];
+		expect(judge(centre, [eye, cercle(A, p), cercle(p, A), I]).status).toBe('incorrect');
+	});
+
+	it('centre à l’œil, deux cercles de même rayon passant par lui : faux', () => {
+		expect(judge(centre, [cercle(A, O), cercle(B2, O), I]).status).toBe('incorrect');
+	});
+
+	it.each([0.7, 1.4, 2.6, 4])('tangente par un cercle à l’œil centré dessus (%s) : fausse', (t) => {
+		const k = cercle(A, sur(t));
+		const eye = cercle({ x: 8, y: 3 }, { x: 8.4, y: 5.3 });
+		const points = cross(eye, k);
+		expect(points.length).toBe(2);
+		const objects = [k, eye, ...mediatriceDe(points[0], points[1])];
+		expect(judge(tangente('1'), objects).status).toBe('incorrect');
+	});
+
+	it('perpendiculaire, même détour sans cercle dans la figure : fausse', () => {
+		const a = { x: 3, y: 6 };
+		const figure = epure({
+			...PERPENDICULAIRE,
+			body: ['K = point(1, 4)', 'L = point(8, 4)', 'd = droite(K, L)', 'A = point(3, 6)'],
+			tracer: ['x = cercle(A, passant=K)']
+		});
+		const k = cercle(a, { x: 1, y: 4 });
+		const eye = cercle({ x: 3, y: 2 }, { x: 5, y: 3.9 });
+		const points = cross(eye, k);
+		expect(points.length).toBe(2);
+		const objects = [k, eye, ...mediatriceDe(points[0], points[1])];
+		expect(judge(figure, objects).status).toBe('incorrect');
+	});
+
+	it('deux cordes quelconques, leurs médiatrices : juste, cordes tracées ou non', () => {
+		const [p, q, r] = [sur(0.3), sur(1.9), sur(4)];
+		const [first, second] = [mediatriceDe(p, q), mediatriceDe(q, r)];
+		const objects = [droite(p, q), droite(q, r), ...first, ...second];
+		expect(judge(centre, [...objects, I]).status).toBe('correct');
+	});
+
+	it('arc piqué en A, ouvert au hasard : ses croisements avec le cercle servent', () => {
+		const arc = cercle(A, { x: 8.3, y: 6.1 });
+		const [p, q] = cross(arc, C);
+		const objects = [arc, ...mediatriceDe(A, p), ...mediatriceDe(A, q)];
+		expect(judge(centre, [...objects, I]).status).toBe('correct');
+	});
+
+	it('médiatrice à écartement gardé, un seul des cercles sur un point du cercle : juste', () => {
+		const [a, b] = [
+			{ x: 3, y: 3 },
+			{ x: 7, y: 3 }
+		];
+		const figure = epure({
+			verifier: 'droite m = mediatrice(A, B)',
+			body: ['A = point(3, 3)', 'B = point(7, 3)', 'k = cercle(point(3, 8), rayon=2)'],
+			tracer: ['x = cercle(A, passant=B)']
+		});
+		const circles = [cercle(a, { x: 3, y: 6 }), cercle(b, { x: 7, y: 6 })];
+		const [u, v] = cross(circles[0], circles[1]);
+		expect(judge(figure, [...circles, droite(u, v)]).status).toBe('correct');
+	});
 });

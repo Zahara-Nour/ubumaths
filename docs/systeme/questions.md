@@ -1499,7 +1499,7 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    construit et ouvert au hasard construit ses croisements avec les traits droits construits
    (`freeOpening`, David, 2026-12-22), sauf sur la droite cherchée ; pour une droite ou un point à construire,
    un point pris au hasard sur un cercle de la figure ou construit est un départ (`freeOnCircles`, David,
-   2026-12-24), sauf s'il est sur la réponse. La solution de l'auteur (`tracer:`) est calculée par `resolveEpure`
+   2026-12-24), sauf s'il est sur la réponse ou s'il vient du croisement d'un trait à l'œil (`carriesEyeballed`). La solution de l'auteur (`tracer:`) est calculée par `resolveEpure`
    (`positions-setup.ts`, `FigureShapes.epure`) ; `assertConstructionChecks` la fait juger à chaque
    tirage, points et croisements dans la fenêtre compris (`assertEpure`), et la correction la dessine, écran et PDF
    (`CorrectionStep.epure`). Cette solution prouve que la construction se fait : `droite` et `point` y

@@ -6,9 +6,8 @@ _Mis à jour le 2026-12-24, L1 tranchée et codée (point au hasard sur un cercl
 
 - **État** : étapes 1 à 4 finies, récréation mergée (#4519), le jeu `/games/epures` part au prochain
   `deploy:prod`. Expressions imbriquées et libres admises dans une épure (#4521, mergée).
-- **Prochaine action** : `feat/epures-achras-point-libre` (codée, tests verts, sans PR) : lire la revue Opus lancée
-  le 2026-12-24 (la relancer si son rapport est perdu), corriger, ouvrir la PR, merger. Puis L2 bis et L3, puis les
-  modèles, puis l'épure du jour et le classement de l'école.
+- **Prochaine action** : merger la PR de `feat/epures-achras-point-libre` (revue faite, corrigée) ; puis L2 bis et L3,
+  puis les modèles, puis l'épure du jour et le classement de l'école.
 - **En attente de David** : **L2 bis** (posée) : les deux tangentes en 4e plutôt qu'en 2de ? Puis L3, le carré
   (pas encore posée). Et le `deploy:prod`, quand il veut.
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
@@ -352,3 +351,10 @@ Ces nombres sont ceux des solutions essayées, pas des minimums prouvés.
   énoncé « la droite qui passe par A et qui est perpendiculaire au rayon [OA] », le mot tangente en complément ?
   À vérifier avant d'écrire : les 3 gestes à centre inconnu se justifient-ils avec des notions de 4e ?
 - **L3** (sans réponse) : le carré : étendre l'épure à `carre`, ou le laisser hors du lot ?
+
+**Revue Opus de L1 (2026-12-24)** : un bloquant, corrigé. Le croisement d'un trait à l'œil avec un cercle passait
+pour un point libre et transmettait la position devinée (diamètres refaits sur leurs bouts : centre à l'œil jugé
+juste) ; `carriesEyeballed` le refuse. Corrigé aussi : deux cercles de même rayon ouverts à l'œil jusqu'au point à
+placer. **Limite connue** : le juge ne voit que la figure finale ; un trait à l'œil dont on refait les bouts puis
+qu'on **efface** ne laisse pas de trace. Il faut le vouloir, et viser une réponse aux coordonnées rondes
+(au centième) : dans les modèles, donner au centre des coordonnées non rondes.

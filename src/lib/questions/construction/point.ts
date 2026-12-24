@@ -693,7 +693,8 @@ export function judgePoints(
 			noSquare: shapes.epure !== undefined,
 			...(shapes.epure && {
 				freeOnCircles: {
-					isTarget: (p: Position) => targets.some((t) => near(p, t.at, tolerance(p, t.at)))
+					isTarget: (p: Position) => targets.some((t) => near(p, t.at, tolerance(p, t.at))),
+					targets: targets.map((t) => t.at)
 				}
 			}),
 			...((ruled || homothety) && { rulerLength: rulerLengthOf(shapes.window) })
