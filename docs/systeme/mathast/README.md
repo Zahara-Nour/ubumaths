@@ -865,7 +865,7 @@ _Vérifié le 2026-12-08._
 forme simplifiée (`shownFraction`, `pedagogical-solve/rational-inequality.ts`). `(x − 0,5)/(x + 1) > 0`
 donne P(x) = x − 0,5 (avant : 2x − 1), et `(x − 1)/(x² − 1) ⩾ 0` garde ses deux valeurs interdites
 dans l'ensemble et le tableau (avant : le 1 disparaissait). « Écrite » = tapée, ou obtenue en
-réduisant au même dénominateur. Au-delà du degré 2, la forme simplifiée sert si elle garde toutes
+réduisant au même dénominateur. Au-delà du degré 2, ou avec une fraction imbriquée, la forme simplifiée sert si elle garde toutes
 les valeurs interdites (`1/x² + 1/x`), sinon pas d'étapes (`x²/(x³ + x)` annonçait « D = ℝ »). La
 division par −1 et « on multiplie par 1,5 » restent : David n'a voulu corriger que ce qui trouble
 l'élève. Tests : `pedagogical-solve/__tests__/fraction-tapee.test.ts`.

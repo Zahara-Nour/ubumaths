@@ -29,7 +29,7 @@
 import type { MathNode, RelationNode } from '../types';
 import type { EquationStep, RationalInequalityStepsOptions } from './types';
 import { STRATEGIES_RATIONAL } from './types';
-import { add, implicitMultiply, number, opposite, relation, subtract } from '../factory';
+import { add, divide, implicitMultiply, number, opposite, relation, subtract } from '../factory';
 import { detectVariable, getPolynomialDegree } from '../solve/classify';
 import { getVariables, hasVariable } from '../eval/substitute';
 import { flattenSumShallow } from '../flatten';
@@ -39,6 +39,7 @@ import { extractLinearForm } from '../analysis/coefficient-utils';
 import { solve } from '../solve/solve';
 import { solveInequality } from '../solve/inequality';
 import { computeNumericValue } from '../eval/numeric-value';
+import { computeDomain } from '../domain/compute';
 import {
 	describeDomain,
 	isConstantCoefficient,
@@ -246,7 +247,34 @@ interface ShownFraction {
 function isWithinDegreeTwo({ numerator, denominator }: ShownFraction, variable: string): boolean {
 	return [numerator, denominator].every((poly) => {
 		const degree = getPolynomialDegree(canonicalForm(poly), variable);
-		return degree === null || degree <= 2;
+		return degree !== null && degree <= 2;
+	});
+}
+
+/**
+ * Les valeurs où une expression n'est pas définie, dénominateurs imbriqués
+ * compris (`1/(1 + 1/x)` : −1 et 0).
+ *
+ * @throws InequalityNotSolvable — domaine non établi, ou qui n'est pas ℝ privé de points
+ */
+function forbiddenValues(expression: MathNode, variable: string): number[] {
+	const { domain, unresolved } = computeDomain(expression, variable);
+	if (domain.kind === 'universal') return [];
+	if (domain.kind !== 'interval_set' || (unresolved !== undefined && unresolved.length > 0)) {
+		throw new InequalityNotSolvable('Valeurs interdites non établies.', 'Hors scope V1.');
+	}
+	const points = [
+		...domain.excludedPoints.map((p) => p.value),
+		...domain.intervals
+			.flatMap((interval) => [interval.lower.value, interval.upper.value])
+			.filter((end) => end.type !== 'infinity')
+	];
+	return points.map((point) => {
+		const value = computeNumericValue(point);
+		if (value === null) {
+			throw new InequalityNotSolvable('Valeur interdite non évaluable.', 'Hors scope V1.');
+		}
+		return value;
 	});
 }
 
@@ -256,47 +284,53 @@ function isWithinDegreeTwo({ numerator, denominator }: ShownFraction, variable: 
  * 2026-11-24). Simplifier changeait `x − 0,5` en `2x − 1`, et faisait
  * disparaître des étapes le 1 interdit de `(x − 1)/(x² − 1)`.
  *
- * Écrite avec un degré 3 (`1/x² + 1/x`), la forme simplifiée la remplace, à
- * condition de garder toutes les valeurs interdites ; sinon, pas d'étapes :
- * `x²/(x³ + x)` annonçait « D = ℝ ».
+ * Écrite avec un degré 3 (`1/x² + 1/x`) ou une fraction imbriquée, la forme
+ * simplifiée la remplace, à condition de garder toutes les valeurs interdites ;
+ * sinon, pas d'étapes : `x²/(x³ + x)` annonçait « D = ℝ ».
  *
- * @param denominators - Les dénominateurs écrits, avant réduction
+ * @param typed - La différence des deux membres tapés, d'où se lisent les valeurs interdites
  */
 function shownFraction(
 	written: ShownFraction,
 	simplified: ShownFraction,
-	denominators: readonly MathNode[],
+	typed: MathNode,
 	variable: string
 ): ShownFraction {
 	if (isWithinDegreeTwo(written, variable)) return written;
-	const zerosOf = (poly: MathNode): number[] => {
-		const plain = canonicalForm(poly);
-		const degree = getPolynomialDegree(plain, variable);
-		if (degree === null) {
-			throw new InequalityNotSolvable(
-				`Un dénominateur n’est pas un polynôme en ${variable}.`,
-				'Hors scope V1.'
-			);
-		}
-		return findPolynomialZeros(plain, variable, degree).map((zero) => {
-			const value = computeNumericValue(zero);
-			if (value === null) {
-				throw new InequalityNotSolvable('Valeur interdite non évaluable.', 'Hors scope V1.');
-			}
-			return value;
-		});
-	};
-	const kept = zerosOf(simplified.denominator);
-	const lost = denominators
-		.flatMap(zerosOf)
-		.some((zero) => !kept.some((value) => Math.abs(value - zero) < 1e-9));
-	if (lost) {
+	const kept = forbiddenValues(
+		divide(simplified.numerator, simplified.denominator, 'fraction'),
+		variable
+	);
+	const isLost = (zero: number) => !kept.some((value) => Math.abs(value - zero) < 1e-9);
+	if (forbiddenValues(typed, variable).some(isLost)) {
 		throw new InequalityNotSolvable(
 			'La forme simplifiée perd une valeur interdite de la fraction écrite.',
 			'Hors scope V1 : degré ≤ 2.'
 		);
 	}
 	return simplified;
+}
+
+/**
+ * Les zéros d'un polynôme, lus facteur par facteur quand il est écrit en
+ * produit : ceux de `(x − √2)(x + 1)` sont −1 et √2, pas la formule du second
+ * degré sur la forme développée (`½√(3 + 2√2) − …`, juste mais illisible).
+ */
+function findWrittenZeros(written: MathNode, variable: string): readonly MathNode[] {
+	const poly = unwrap(written);
+	if (poly.type === 'multiplication') {
+		const zeros = [poly.left, poly.right].flatMap((f) => findWrittenZeros(f, variable));
+		const distinct = zeros.filter((zero, index) => {
+			const value = computeNumericValue(zero);
+			return !zeros.slice(0, index).some((other) => {
+				const seen = computeNumericValue(other);
+				return value !== null && seen !== null && Math.abs(seen - value) < 1e-9;
+			});
+		});
+		return sortRootsByValue(distinct);
+	}
+	const plain = canonicalForm(poly);
+	return findPolynomialZeros(plain, variable, getPolynomialDegree(plain, variable) ?? 0);
 }
 
 /** Sort MathNodes by their approximate numeric value (smallest first). */
@@ -680,14 +714,13 @@ export function generateRationalInequalitySteps(
 						denominator: unwrap(leftUnwrapped.denominator)
 					}
 				: rationalForm;
-	const writtenDenominators =
-		combinationData !== null
-			? combinationData.originalTerms.flatMap((t) =>
-					t.denominator === null ? [] : [t.denominator]
-				)
-			: [written.denominator];
 	// P et Q montrés tels qu'ils sont écrits ; les calculs lisent leur forme développée
-	const shown = shownFraction(written, rationalForm, writtenDenominators, variable);
+	const shown = shownFraction(
+		written,
+		rationalForm,
+		subtract(inequality.left, inequality.right),
+		variable
+	);
 	const numerator = canonicalForm(shown.numerator);
 	const denominator = canonicalForm(shown.denominator);
 
@@ -718,8 +751,8 @@ export function generateRationalInequalitySteps(
 	// 6. Find numerator roots + denominator zeros (silent calculation).
 	// Multiplicities are computed from the degree shortfall (V1.1 — supports
 	// double roots in the renderer's sign walk).
-	const numeratorRoots = findPolynomialZeros(numerator, variable, degP);
-	const denominatorZeros = findPolynomialZeros(denominator, variable, degQ);
+	const numeratorRoots = findWrittenZeros(shown.numerator, variable);
+	const denominatorZeros = findWrittenZeros(shown.denominator, variable);
 	const numeratorMultiplicities = computeMultiplicities(numeratorRoots, degP);
 	const denominatorMultiplicities = computeMultiplicities(denominatorZeros, degQ);
 

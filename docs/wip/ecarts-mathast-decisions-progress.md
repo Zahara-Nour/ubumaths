@@ -8,8 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : les quatre écarts vérifiés et cadrés, code en cours (une seule PR)
-- **Prochaine action** : tests rouges puis code D31, D32, D34, D36 ; revue `code-reviewer` en Opus ; PR
+- **État** : code, tests, doc et revue Opus faits ; PR ouverte (une seule pour le lot)
+- **Prochaine action** : merge par `pnpm pr:merger`, puis clore le lot (barrer D31, D32, D34, D36
+  au registre, `ecarts-lots.md`, archiver ce journal)
 - **En attente de David** : rien (tout est tranché depuis le 2026-11-24)
 - **Pièges** : D36 est plus étroit que sa ligne du registre (voir plus bas)
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-decisions`, `fix/ecarts-mathast-decisions`
@@ -31,3 +32,15 @@ status: en cours
   Voulu : P et Q sont ceux de la fraction tapée (ou réduite au même dénominateur). Une forme
   simplifiée ne sert que si la fraction tapée dépasse le degré 2 **et** qu'aucune valeur interdite
   n'est perdue ; sinon pas d'étapes (`x²/(x³+x) > 0` annonce aujourd'hui « D = ℝ »).
+
+## Fait (2026-12-24)
+
+- D31, D32, D36 corrigés ; D34 déjà corrigé dans le code (`classifyWithSign` relit les deux côtés) :
+  un test de non-régression, aucun code.
+- Vu à l'écran et corrigé : la 1re étape d'une inéquation rationnelle parlait du « second degré » et
+  du discriminant ; « la fraction y vaut 0 » était faux en une racine commune à P et Q.
+- Revue `code-reviewer` (Opus), 6 679 inéquations comparées à main : aucun signe ni ensemble faux.
+  Corrigés : étapes perdues sur une fraction imbriquée (`(1/x)/(x+1)`), zéros illisibles de
+  `(x−√2)(x+1)`, `.domaine √(x − 1/cos(π/2))` sans réponse. Voulu : `(x²−1)(x−2)/((x−2)(x+3))` n'a
+  plus d'étapes (elles perdaient le 2 interdit). Laissé, sans cas réel : `.domaine √(x − 1/sin(π/4))`
+  écrit la borne `1/(√2/2)` au lieu de `√2`.

@@ -1022,27 +1022,32 @@ function renderDomain({
 
 	const parsed = parseLatexSafe(resolveForSteps(expression, instance, cleanCoefficients));
 	if (parsed.errors.length > 0 || !parsed.ast) return null;
+	const typed = parsed.ast;
 	const values = withRemarkableValues(
-		parsed.ast,
+		typed,
 		(node): node is MathNode => node !== undefined,
 		renderOptions
 	);
-
-	let result;
-	try {
-		result = generatePedagogicalDomainSteps(values.node, {
-			variable: variable ?? 'x',
-			schoolLevel: domainLevel,
-			verbosity
-		});
-	} catch (err) {
-		// V1 MVP scope refusals → silent fallback to Mode A.
-		if (err instanceof PedagogicalDomainNotImplemented) return null;
-		throw err;
-	}
+	const domainSteps = (node: MathNode) => {
+		try {
+			return generatePedagogicalDomainSteps(node, {
+				variable: variable ?? 'x',
+				schoolLevel: domainLevel,
+				verbosity
+			}).steps;
+		} catch (err) {
+			// V1 MVP scope refusals → silent fallback to Mode A.
+			if (err instanceof PedagogicalDomainNotImplemented) return null;
+			throw err;
+		}
+	};
 
 	const renderer = new PedagogicalDomainRenderer();
-	return values.before(renderer.renderAll(result.steps, renderOptions));
+	const steps = domainSteps(values.node);
+	if (steps !== null) return values.before(renderer.renderAll(steps, renderOptions));
+	// Une valeur nulle au dénominateur (`1/cos(π/2)`) : l'expression telle quelle
+	const typedSteps = values.node === typed ? null : domainSteps(typed);
+	return typedSteps && renderer.renderAll(typedSteps, renderOptions);
 }
 
 // =============================================================================

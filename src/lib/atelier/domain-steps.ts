@@ -106,7 +106,7 @@ export function domainLine(
 	variable: string,
 	engineDomain?: Domain
 ): DomainLine | null {
-	const remarkable = generateRemarkableValueSteps(expression, { schoolLevel: 'lycee' });
+	const remarkable = withRemarkableValues(expression, variable);
 	const domain = engineDomain ?? computedDomain(remarkable.result, variable);
 	if (domain === null) return null;
 
@@ -135,7 +135,7 @@ export function domainLineWithin(
 	variable: string,
 	within: Domain
 ): DomainLine | null {
-	const { result } = generateRemarkableValueSteps(expression, { schoolLevel: 'lycee' });
+	const { result } = withRemarkableValues(expression, variable);
 	const domain = computedDomain(result, variable);
 	return domain === null
 		? null
@@ -145,6 +145,18 @@ export function domainLineWithin(
 // =============================================================================
 // Domaine du moteur et étapes
 // =============================================================================
+
+/**
+ * Les valeurs remarquables calculées, avec leurs étapes ; l'expression telle
+ * quelle quand le moteur ne sait plus en lire le domaine (`1/cos(π/2)` devient `1/0`).
+ */
+function withRemarkableValues(expression: MathNode, variable: string): PedagogicalSimplifyResult {
+	const remarkable = generateRemarkableValueSteps(expression, { schoolLevel: 'lycee' });
+	if (remarkable.steps.length === 0 || computedDomain(remarkable.result, variable) !== null) {
+		return remarkable;
+	}
+	return { result: expression, steps: [] };
+}
 
 /** Le domaine que calcule `.domaine` ; `null` s'il est incomplet ou en erreur. */
 function computedDomain(expression: MathNode, variable: string): Domain | null {

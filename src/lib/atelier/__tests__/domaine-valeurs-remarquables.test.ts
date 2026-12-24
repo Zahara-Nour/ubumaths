@@ -46,6 +46,12 @@ describe('.domaine — valeurs remarquables', () => {
 		expect(steps).toHaveLength(1);
 	});
 
+	it('une valeur nulle au dénominateur garde la réponse d’avant : √(x − 1/cos(π/2))', () => {
+		const { latex, steps } = answer('.domaine sqrt(x-1/cos(π/2))');
+		expect(latex).toBe('D=\\emptyset');
+		expect(steps.length).toBeGreaterThan(0);
+	});
+
 	it('une valeur qui n’existe pas reste refusée ou vide : 1/(x − tan(π/2))', () => {
 		expect(answer('.domaine 1/(x-tan(π/2))').latex).not.toContain('\\mathbb{R}');
 	});

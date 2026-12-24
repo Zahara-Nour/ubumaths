@@ -58,6 +58,11 @@ describe('generateCorrection — valeurs remarquables', () => {
 		expect(last(rendered).expressionLatex).not.toContain('\\cos');
 	});
 
+	it('une valeur nulle au dénominateur ne fait pas perdre la correction', () => {
+		const expression = '\\sqrt{x-\\frac{1}{\\cos(\\pi/2)}}';
+		expect(steps({ kind: 'domain', expression }).length).toBeGreaterThan(0);
+	});
+
 	it('sans valeur remarquable, la première étape reste celle de l’équation', () => {
 		const rendered = steps({ kind: 'linear-equation', equation: '2x=6' }, ['4']);
 		expect(rendered[0].title).toBe('Équation du premier degré');

@@ -7,7 +7,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { generateRationalInequalitySteps } from '../rational-inequality';
-import { rationalSignTableGrid } from '../quadratic-renderer';
+import { QuadraticEquationRenderer, rationalSignTableGrid } from '../quadratic-renderer';
 import { InequalityNotSolvable } from '../../solve/inequality/types';
 import { parseLatex } from '../../parser';
 import { toLatex } from '../../latex-generator';
@@ -112,5 +112,43 @@ describe('une valeur interdite ne disparaît pas des étapes', () => {
 	it('degré 3 tapé sans valeur perdue (1/x² + 1/x) : les étapes restent', () => {
 		const { excluded } = read('\\frac{1}{x^2}+\\frac{1}{x}>0');
 		expect(excluded).toEqual(['0']);
+	});
+});
+
+describe('fractions imbriquées et racines irrationnelles', () => {
+	it('(1/x)/(x + 1) > 0 : la forme simplifiée garde 0 et −1, les étapes restent', () => {
+		expect(read('\\frac{\\frac{1}{x}}{x+1}>0').excluded).toEqual(['-1', '0']);
+	});
+
+	it('1/(1 + 1/x) > 0 : simplifier perdrait 0, pas d’étapes', () => {
+		expect(() => operations('\\frac{1}{1+\\frac{1}{x}}>0')).toThrow(InequalityNotSolvable);
+	});
+
+	it('dénominateur factorisé : ses zéros se lisent facteur par facteur', () => {
+		const { excluded } = read('\\frac{x-\\sqrt{2}}{(x-\\sqrt{2})(x+1)}>0');
+		expect(excluded).toEqual(['-1', '\\sqrt{2}']);
+	});
+
+	it('facteur répété : (x − 1)(x − 1) garde le même signe des deux côtés', () => {
+		expect(read('\\frac{(x-1)(x-1)}{x+2}>0').signs[0]).toBe('+++');
+	});
+});
+
+describe('les phrases disent vrai pour une fraction', () => {
+	const node = parseLatex('\\frac{x-1}{x^2-1}\\geq 0');
+	if (node.type !== 'relation') throw new Error('pas une relation');
+	const rendered = new QuadraticEquationRenderer().renderAll(
+		generateRationalInequalitySteps(node, { level: 'lycee' }),
+		{ schoolLevel: 'lycee', verbosity: 'detailed' }
+	);
+	const texts = rendered.map((s) => s.explanation ?? '');
+
+	it('la première étape ne parle pas du second degré', () => {
+		expect(texts[0]).toContain('dénominateur');
+		expect(texts.join(' ')).not.toMatch(/second degré|discriminant/);
+	});
+
+	it('une racine commune à P et Q n’annule pas la fraction', () => {
+		expect(texts[3]).toContain('sauf si le dénominateur s’y annule aussi');
 	});
 });
