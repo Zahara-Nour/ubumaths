@@ -7,7 +7,7 @@
 	"status": "draft",
 	"variations": [
 		{
-			"statement": "Le cercle a pour centre $O$. À la règle et au compas, construis la droite qui passe par $A$ et qui est perpendiculaire au rayon $[OA]$, avec le moins de traits possible. Cette droite s’appelle la tangente au cercle en $A$.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite t = perpendiculaire(A, droite(O, A))\ngestes: 4\ntracer: c1 = cercle(P, passant=A)\ntracer: r = droite(O, A)\ntracer: M = intersection(r, c1, 1)\ntracer: k = droite(M, P)\ntracer: N = intersection(k, c1, 2)\ntracer: t = droite(A, N)\n---\nO = point({{o}}, 4, etiquette=\"gauche\")\nH = point({{eval:o+2.4;d}}, 4, visible=faux)\nA = rotation(H, angle={{f}}, centre=O, etiquette=\"droite\")\nP = rotation(H, angle={{eval:f+-40}}, centre=O, visible=faux)\nc = cercle(O, passant=A)\n```",
+			"statement": "Le cercle a pour centre $O$. À la règle et au compas, construis la droite qui passe par $A$ et qui est perpendiculaire au rayon $[OA]$, avec le moins de traits possible. Cette droite s’appelle la tangente au cercle en $A$.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite t = perpendiculaire(A, droite(O, A))\ngestes: 4\nnommer: P, M, N\ntracer: c1 = cercle(P, passant=A)\ntracer: r = droite(O, A)\ntracer: M = intersection(r, c1, 1)\ntracer: k = droite(M, P)\ntracer: N = intersection(k, c1, 2)\ntracer: t = droite(A, N)\n---\nO = point({{o}}, 4, etiquette=\"gauche\")\nH = point({{eval:o+2.4;d}}, 4, visible=faux)\nA = rotation(H, angle={{f}}, centre=O, etiquette=\"droite\")\nP = rotation(H, angle={{eval:f+-40}}, centre=O, visible=faux)\nc = cercle(O, passant=A)\n```",
 			"variables": [
 				{
 					"name": "o",
@@ -29,7 +29,7 @@
 			"hint": "Un triangle inscrit dans un cercle, dont un côté est un diamètre, est rectangle. Trace un cercle qui passe par $A$."
 		},
 		{
-			"statement": "Le cercle a pour centre $O$. À la règle et au compas, construis la droite qui passe par $A$ et qui est perpendiculaire au rayon $[OA]$, avec le moins de traits possible. Cette droite s’appelle la tangente au cercle en $A$.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite t = perpendiculaire(A, droite(O, A))\ngestes: 4\ntracer: c1 = cercle(P, passant=A)\ntracer: r = droite(O, A)\ntracer: M = intersection(r, c1, 1)\ntracer: k = droite(M, P)\ntracer: N = intersection(k, c1, 2)\ntracer: t = droite(A, N)\n---\nO = point({{o}}, 5, etiquette=\"haut\")\nH = point({{eval:o+2.4;d}}, 5, visible=faux)\nA = rotation(H, angle={{f}}, centre=O, etiquette=\"bas\")\nP = rotation(H, angle={{eval:f+40}}, centre=O, visible=faux)\nc = cercle(O, passant=A)\n```",
+			"statement": "Le cercle a pour centre $O$. À la règle et au compas, construis la droite qui passe par $A$ et qui est perpendiculaire au rayon $[OA]$, avec le moins de traits possible. Cette droite s’appelle la tangente au cercle en $A$.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite t = perpendiculaire(A, droite(O, A))\ngestes: 4\nnommer: P, M, N\ntracer: c1 = cercle(P, passant=A)\ntracer: r = droite(O, A)\ntracer: M = intersection(r, c1, 1)\ntracer: k = droite(M, P)\ntracer: N = intersection(k, c1, 2)\ntracer: t = droite(A, N)\n---\nO = point({{o}}, 5, etiquette=\"haut\")\nH = point({{eval:o+2.4;d}}, 5, visible=faux)\nA = rotation(H, angle={{f}}, centre=O, etiquette=\"bas\")\nP = rotation(H, angle={{eval:f+40}}, centre=O, visible=faux)\nc = cercle(O, passant=A)\n```",
 			"variables": [
 				{
 					"name": "o",

@@ -52,6 +52,13 @@ export const figureACompleterEntry: BlockCatalogEntry = {
 						'La solution de l’épure, une ligne par trait, dans l’ordre : autant de traits que gestes:. Une ligne P = intersection(…) nomme un croisement (1 ou 2 quand il y en a deux) et ne compte pas ; il doit être dans la fenêtre. La solution est jugée comme celle d’un élève à chaque tirage : une solution fausse ou infaisable refuse le modèle. Elle sert de corrigé.'
 				},
 				{
+					key: 'nommer',
+					values: 'des points séparés par des virgules, comme P, R',
+					defaultValue: 'aucun point nommé',
+					description:
+						'Les points que le texte de la correction cite : un croisement d’une ligne tracer:, ou un point caché de la figure (visible=faux). Ils sont marqués et nommés sur la figure du corrigé seulement, à l’écran et au PDF. Un point déjà visible, le point à construire, ou un croisement qui tombe sur un point visible sont refusés (prendre alors l’autre croisement).'
+				},
+				{
 					key: 'fenetre, taille…',
 					values: 'comme pour le bloc figure',
 					defaultValue: 'comme pour le bloc figure',

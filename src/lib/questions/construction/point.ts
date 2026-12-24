@@ -158,6 +158,8 @@ export class PointAuthorError extends Error {}
 export interface PointSolution {
 	name: string;
 	at: Position;
+	/** Point d'une étape (`nommer:` d'une épure), pas la réponse : un point plein et son nom */
+	step?: true;
 	from?: Position;
 	foot?: Position;
 	/** Symétrie axiale (codage de l'angle droit), sinon centrale */

@@ -1502,7 +1502,9 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    2026-12-24), sauf s'il est sur la réponse ou s'il vient du croisement d'un trait à l'œil (`carriesEyeballed`). La solution de l'auteur (`tracer:`) est calculée par `resolveEpure`
    (`positions-setup.ts`, `FigureShapes.epure`) ; `assertConstructionChecks` la fait juger à chaque
    tirage, points et croisements dans la fenêtre compris (`assertEpure`), et la correction la dessine, écran et PDF
-   (`CorrectionStep.epure`). Cette solution prouve que la construction se fait : `droite` et `point` y
+   (`CorrectionStep.epure`). Les points que le texte de la correction cite (`nommer: P, R`, V366) sont marqués et
+   nommés au corrigé seulement (`correctionPoints`, `PointSolution.step`), le sommet d'un triangle du côté où l'élève
+   a tracé ; un nom qui tombe sur un point visible est refusé (`assertNamedPoints`). Cette solution prouve que la construction se fait : `droite` et `point` y
    admettent toute expression, imbriquée comprise (`droite t = perpendiculaire(A, droite(O, A))`, `proven`
    de `assertLines` et `assertPoints`) ; sans `gestes:`, la liste des constructions sur papier uni reste
    fermée. L'objet attendu est celui que VAUT le nom interne (`expectedElement`, `FigureScene.elementIdOf`),

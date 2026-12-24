@@ -89,8 +89,10 @@ def ev(x):
     return '{{eval:' + x + ';d}}'
 
 
-def figure(verifier, gestes, tracer, corps):
-    lignes = ['fenetre: 0 ; 10 ; 0 ; 8', 'verifier: ' + verifier, 'gestes: {}'.format(gestes)]
+def figure(verifier, gestes, tracer, corps, nommer):
+    lignes = ['fenetre: 0 ; 10 ; 0 ; 8', 'verifier: ' + verifier, 'gestes: {}'.format(gestes),
+              # Les points que le texte de la correction cite, nommés au corrigé (V366)
+              'nommer: ' + nommer]
     lignes += ['tracer: ' + t for t in tracer]
     return '```figure-a-completer\n' + '\n'.join(lignes + ['---'] + corps) + '\n```'
 
@@ -158,7 +160,7 @@ for i, (nom, tirages, corps, val, pts) in enumerate(CENTRES):
     variations.append(variation(
         consigne,
         figure('point I = intersection(mediatrice(A, B), mediatrice(B, C))', 5,
-               CENTRE_TRACER, corps),
+               CENTRE_TRACER, corps, 'A, B, E' if i == 0 else 'E'),
         tirages,
         ['**Une première médiatrice.** ' + debut + ' le cercle de centre $A$ qui passe par $B$, le '
          'cercle de centre $B$ qui passe par $A$, puis la droite qui joint leurs deux croisements : '
@@ -253,7 +255,7 @@ for i, (nom, tirages, ox, oy, delta, val, pts) in enumerate(DONNES):
                 'H = point(' + ev('o+2.4') + ', {}, visible=faux)'.format(oy),
                 'A = rotation(H, angle={{f}}, centre=O, etiquette="%s")' % ('droite' if i == 0 else 'bas'),
                 'P = rotation(H, angle={{eval:f+' + '{}'.format(delta) + '}}, centre=O, visible=faux)',
-                'c = cercle(O, passant=A)']),
+                'c = cercle(O, passant=A)'], 'P, M, N'),
         tirages,
         ['**Un cercle qui passe par $A$.** On choisit un point $P$ sur le cercle, et on trace le cercle '
          'de centre $P$ qui passe par $A$. La droite $(OA)$ le recoupe en un point $M$.',
@@ -309,7 +311,7 @@ for i, (nom, tirages, base, delta, val) in enumerate(INCONNUS):
                 'H = rotation(L, angle={{g}}, centre=G, visible=faux)',
                 'A = rotation(H, angle={{eval:f-g}}, centre=O, etiquette="%s")' % ('droite' if i == 0 else 'bas'),
                 'P = rotation(H, angle={{eval:f-g+' + '{}'.format(delta) + '}}, centre=O, visible=faux)',
-                'c = cercle(O, passant=A)']),
+                'c = cercle(O, passant=A)'], 'P, B, C, O'),
         tirages,
         ['**Un premier cercle.** On choisit un point $P$ sur le cercle, et on trace le cercle de centre '
          '$P$ qui passe par $A$. Il recoupe le cercle de départ en un point $B$.',

@@ -4,9 +4,11 @@
 
 _Mis à jour le 2026-12-24, ouverture du lot._
 
-- **État** : V366 vérifié dans le code, toujours vrai ; rien de codé. Question P0 posée.
-- **Prochaine action** : à la réponse de David, écrire les tests rouges puis coder (écran et PDF).
-- **En attente de David** : P0 (§ Phase 0).
+- **État** : `nommer: P, R` codé (écran, PDF, gardes, masquage), lots 1 et 2 régénérés ; PR à ouvrir.
+- **Prochaine action** : merger la PR ; puis, quand elle est dans `origin/production`, migration de contenu des
+  5 modèles publiés du lot 1 (`migration-contenu.ts --dir scripts/questions/epures-lot1`), PR, `db:migrate` ;
+  barrer V366 seulement après.
+- **En attente de David** : un `deploy:prod` avant la migration (en prod, l'ancien code refuserait la clé `nommer:`).
 - **Pièges** : le nom donné par l'auteur tombe parfois sur un point de départ (§ Relevé) ; `epures-achras`
   travaille en parallèle sur l'épure du jour : ne pas toucher à ses fichiers de jeu.
 - **Worktree** : `ubumaths-wt-ecarts-epures-corrige`, branche `fix/ecarts-epures-corrige`.
@@ -26,4 +28,17 @@ _Mis à jour le 2026-12-24, ouverture du lot._
 ## Phase 0
 
 - **P0** : montrer sur la figure du corrigé les points que le texte cite, ou réécrire les textes sans noms ?
-  Recommandé : les montrer. → en attente
+  Recommandé : les montrer. → **Les montrer (David, 2026-12-24)** : points cités par le texte marqués et nommés
+  au corrigé (écran et PDF), points cachés de la figure compris ; points non cités sans nom ; la lettre tombe sur le
+  point dont parle le texte (7 variations à redresser).
+
+## Ce qui est fait (2026-12-24)
+
+- **Clé `nommer:`** plutôt que lire les lettres dans le texte : le bloc de la figure ne connaît pas le texte de la
+  correction. `EpureSpec.named`, `ResolvedEpure.named`, `assertNamedPoints` (refuse un nom posé sur un point visible),
+  `correctionPoints` (commune à l'écran et au PDF). Le sommet C du triangle suit le côté où l'élève a tracé.
+- **Modèles** : lot 1, triangle (C), bissectrice (P, R), perpendiculaire (P ; M), hauteur (P), parallèle (P) ; lot 2,
+  centre (A, B, E ; E), tangentes (P, M, N ; P, B, C, O). Croisements échangés pour la bissectrice, la hauteur et la
+  perpendiculaire (variation 1).
+- **Preuves** : 1 560 tirages (60 par variation) : tout point cité est montré, dans la fenêtre, deux noms à au moins
+  1,5 cm ; corrigé des 26 variations regardé à 390 px.

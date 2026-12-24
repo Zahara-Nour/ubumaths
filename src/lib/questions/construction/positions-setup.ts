@@ -259,7 +259,10 @@ function expectedLine(scene: FigureScene): SimpleCorrectionLine | null {
  * La solution d'une épure (`tracer: …`), calculée dans une figure à part : chaque trait
  * comme l'élève le tracerait, par les points nommés qui le portent
  */
-export function resolveEpure(figureSource: string, { budget, steps }: EpureSpec): ResolvedEpure {
+export function resolveEpure(
+	figureSource: string,
+	{ budget, steps, named }: EpureSpec
+): ResolvedEpure {
 	// Un nom repris redéfinirait un objet de la figure en silence
 	const taken = new Set(
 		figureSource.split('\n').flatMap((l) => /^\s*([A-Za-z][A-Za-z0-9_]*)\s*=/.exec(l)?.[1] ?? [])
@@ -267,7 +270,7 @@ export function resolveEpure(figureSource: string, { budget, steps }: EpureSpec)
 	for (const { name, line } of steps) {
 		if (taken.has(name)) {
 			const error = `Ligne ${line} : le nom ${name} est déjà pris`;
-			return { budget, solution: [], crossings: [], error };
+			return { budget, solution: [], crossings: [], named: [], error };
 		}
 		taken.add(name);
 	}
@@ -309,7 +312,13 @@ export function resolveEpure(figureSource: string, { budget, steps }: EpureSpec)
 			: missing
 				? `le point ${missing} n’existe pas`
 				: null;
-	return { budget, solution: error ? [] : solution, crossings, error };
+	return {
+		budget,
+		solution: error ? [] : solution,
+		crossings,
+		named: named.map((name) => ({ name, at: positions.get(name) ?? null })),
+		error
+	};
 }
 
 function resolveGeometry(source: string): ConstructionGeometry {

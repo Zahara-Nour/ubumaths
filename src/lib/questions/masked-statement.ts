@@ -585,8 +585,8 @@ function maskFigure(block: FoundBlock): MaskLine {
 	const tools = header.spec.tools.join(', ');
 	let first = true;
 	return (line, rank) => {
-		// Épure : ni le budget, ni la solution de l'auteur
-		if (rank < headerEnd && /^(gestes|tracer)$/.test(keyOf(line) ?? '')) return [];
+		// Épure : ni le budget, ni la solution de l'auteur, ni les noms de ses points
+		if (rank < headerEnd && /^(gestes|tracer|nommer)$/.test(keyOf(line) ?? '')) return [];
 		if (rank >= headerEnd || !/^(verifier|vérifier)$/.test(keyOf(line) ?? '')) return null;
 		if (!first) return [];
 		first = false;
@@ -910,7 +910,7 @@ export function findUnmaskedAnswers(statement: string): string[] {
 		// rotation ou un `angle=` restés dans sa figure, si
 		...leaks('figure-a-completer', findFiguresACompleter(lines), (block) => {
 			// Épure : la solution de l'auteur
-			if (valuesOf(block.body, ['gestes', 'tracer']).length > 0) return false;
+			if (valuesOf(block.body, ['gestes', 'tracer', 'nommer']).length > 0) return false;
 			const values = valuesOf(block.body, ['verifier']);
 			if (values.every(allMasked)) return true;
 			if (

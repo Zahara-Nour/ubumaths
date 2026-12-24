@@ -8,7 +8,7 @@
 	"status": "draft",
 	"variations": [
 		{
-			"statement": "Le côté $[AB]$ est tracé. À la règle et au compas, construis un triangle équilatéral $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: triangle ABC : AC = AB ; BC = AB\ngestes: 4\ntracer: c1 = cercle(A, passant=B)\ntracer: c2 = cercle(B, passant=A)\ntracer: C = intersection(c1, c2, 1)\ntracer: a = segment(A, C)\ntracer: b = segment(B, C)\n---\nA = point({{p}}, 4)\nB = point({{eval:p+l;d}}, 4)\ns = segment(A, B)\n```",
+			"statement": "Le côté $[AB]$ est tracé. À la règle et au compas, construis un triangle équilatéral $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: triangle ABC : AC = AB ; BC = AB\ngestes: 4\nnommer: C\ntracer: c1 = cercle(A, passant=B)\ntracer: c2 = cercle(B, passant=A)\ntracer: C = intersection(c1, c2, 1)\ntracer: a = segment(A, C)\ntracer: b = segment(B, C)\n---\nA = point({{p}}, 4)\nB = point({{eval:p+l;d}}, 4)\ns = segment(A, B)\n```",
 			"variables": [
 				{
 					"name": "p",
@@ -29,7 +29,7 @@
 			"hint": "Le point $C$ est à la distance $AB$ du point $A$, et aussi du point $B$."
 		},
 		{
-			"statement": "Le côté $[AB]$ est tracé. À la règle et au compas, construis un triangle équilatéral $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: triangle ABC : AC = AB ; BC = AB\ngestes: 4\ntracer: c1 = cercle(A, passant=B)\ntracer: c2 = cercle(B, passant=A)\ntracer: C = intersection(c1, c2, 1)\ntracer: a = segment(A, C)\ntracer: b = segment(B, C)\n---\nA = point({{p}}, {{eval:4-h/2;d}}, etiquette=\"gauche\")\nB = point({{eval:p+l;d}}, {{eval:4+h/2;d}}, etiquette=\"droite\")\ns = segment(A, B)\n```",
+			"statement": "Le côté $[AB]$ est tracé. À la règle et au compas, construis un triangle équilatéral $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: triangle ABC : AC = AB ; BC = AB\ngestes: 4\nnommer: C\ntracer: c1 = cercle(A, passant=B)\ntracer: c2 = cercle(B, passant=A)\ntracer: C = intersection(c1, c2, 1)\ntracer: a = segment(A, C)\ntracer: b = segment(B, C)\n---\nA = point({{p}}, {{eval:4-h/2;d}}, etiquette=\"gauche\")\nB = point({{eval:p+l;d}}, {{eval:4+h/2;d}}, etiquette=\"droite\")\ns = segment(A, B)\n```",
 			"variables": [
 				{
 					"name": "p",
@@ -54,7 +54,7 @@
 			"hint": "Le point $C$ est à la distance $AB$ du point $A$, et aussi du point $B$."
 		},
 		{
-			"statement": "Le côté $[AB]$ est tracé. À la règle et au compas, construis un triangle équilatéral $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: triangle ABC : AC = AB ; BC = AB\ngestes: 4\ntracer: c1 = cercle(A, passant=B)\ntracer: c2 = cercle(B, passant=A)\ntracer: C = intersection(c1, c2, 1)\ntracer: a = segment(A, C)\ntracer: b = segment(B, C)\n---\nA = point({{p}}, 2, etiquette=\"bas\")\nB = point({{p}}, {{eval:2+l;d}}, etiquette=\"haut\")\ns = segment(A, B)\n```",
+			"statement": "Le côté $[AB]$ est tracé. À la règle et au compas, construis un triangle équilatéral $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: triangle ABC : AC = AB ; BC = AB\ngestes: 4\nnommer: C\ntracer: c1 = cercle(A, passant=B)\ntracer: c2 = cercle(B, passant=A)\ntracer: C = intersection(c1, c2, 1)\ntracer: a = segment(A, C)\ntracer: b = segment(B, C)\n---\nA = point({{p}}, 2, etiquette=\"bas\")\nB = point({{p}}, {{eval:2+l;d}}, etiquette=\"haut\")\ns = segment(A, B)\n```",
 			"variables": [
 				{
 					"name": "p",

@@ -30,7 +30,8 @@
  *
  * `gestes: 3` : une épure (chantier `epures-achras`), à la règle et au compas, avec la
  * solution de l'auteur, une ligne `tracer: c = cercle(A, passant=B)` par trait (et une par
- * croisement nommé, `tracer: P = intersection(c, d, 1)`, qui ne compte pas).
+ * croisement nommé, `tracer: P = intersection(c, d, 1)`, qui ne compte pas) ; `nommer: P, R`,
+ * les points que le corrigé montre avec leur nom.
  *
  * `case: N` est posée par le générateur de questions, jamais écrite. Ces
  * lignes sont lues ici puis remplacées par des lignes vides : le reste passe
@@ -114,7 +115,7 @@ const CONSTRUCTION_BLOCK_START_REGEX = /^```figure-(?:a-completer|de-travail)\s*
 const WORK_FIGURE_BLOCK_START_REGEX = /^```figure-de-travail\s*$/;
 const SEPARATOR_REGEX = /^\s*---\s*$/;
 const KEY_LINE_REGEX =
-	/^(outils|verifier|vérifier|case|solution|vraie-grandeur|gestes|tracer)\s*:\s*(.*)$/i;
+	/^(outils|verifier|vérifier|case|solution|vraie-grandeur|gestes|tracer|nommer)\s*:\s*(.*)$/i;
 /** `grille:` de l'en-tête de la figure (lue par le parseur de ```figure) : `non` = papier uni */
 const GRID_LINE_REGEX = /^grille\s*:\s*(.*)$/i;
 const POINT_NAME_REGEX = /^[A-Za-z][A-Za-z0-9_']*$/;
@@ -2113,6 +2114,7 @@ function compositeToolErrors(spec: ConstructionSpec): string[] {
 		.map((tool) => `l’outil ${tool} ne sert à aucune étape ; le retirer de outils:`);
 }
 
+const EPURE_POINT_REGEX = /^[A-Za-z][A-Za-z0-9_]*$/;
 const EPURE_STEP_REGEX = /^([A-Za-z][A-Za-z0-9_]*)\s*=\s*(\S.*)$/;
 
 /** `gestes: 3` : le budget d'une épure */
@@ -2134,6 +2136,20 @@ function readEpureStep(value: string, line: number): EpureStep {
 		);
 	}
 	return { name: match[1], expression: match[2].trim(), trace, line };
+}
+
+/** `nommer: P, R` : les points à nommer sur la figure du corrigé */
+function readEpureNames(value: string): string[] {
+	const names = value.split(',').map((name) => name.trim());
+	const wrong = names.find((name) => !EPURE_POINT_REGEX.test(name));
+	if (wrong !== undefined) {
+		throw new LineError(
+			`nommer: attend des noms de points séparés par des virgules (nommer: P, R)${wrong ? ` : « ${wrong} »` : ''}`
+		);
+	}
+	const twice = names.find((name, i) => names.indexOf(name) !== i);
+	if (twice) throw new LineError(`nommer: ${twice} est écrit deux fois`);
+	return names;
 }
 
 /** Ce qui empêche une épure (chantier `epures-achras`, découpage du 2026-12-22, point 15) */
@@ -2194,6 +2210,7 @@ export function readConstructionHeader(
 	let checkErrors = 0;
 	let budget: number | undefined;
 	const steps: EpureStep[] = [];
+	let named: string[] | undefined;
 	let epureLineErrors = 0;
 
 	for (let index = 0; index < headerEnd; index++) {
@@ -2234,11 +2251,14 @@ export function readConstructionHeader(
 					throw new LineError(`vraie-grandeur « ${value} » : seulement « oui »`);
 				}
 				spec.realSize = true;
-			} else if (key === 'gestes' || key === 'tracer') {
+			} else if (key === 'gestes' || key === 'tracer' || key === 'nommer') {
 				if (work) throw new LineError(`une figure de travail n’est pas notée : pas de ${key}:`);
 				try {
 					if (key === 'tracer') steps.push(readEpureStep(value, line));
-					else if (budget !== undefined) throw new LineError('gestes: écrit deux fois');
+					else if (key === 'nommer') {
+						if (named) throw new LineError('nommer: écrit deux fois');
+						named = readEpureNames(value);
+					} else if (budget !== undefined) throw new LineError('gestes: écrit deux fois');
 					else budget = readBudget(value);
 				} catch (error) {
 					epureLineErrors++;
@@ -2321,7 +2341,7 @@ export function readConstructionHeader(
 		spec.tools = plainPaper ? [...plainPaper] : [CHECK_TOOL[kind]];
 	}
 	if (budget !== undefined) {
-		spec.epure = { budget, steps };
+		spec.epure = { budget, steps, named: named ?? [] };
 		// Palette déduite : celle de la vérification, sans l'équerre
 		if (!toolsSeen) spec.tools = spec.tools.filter((t) => EPURE_TOOLS.includes(t));
 		if (epureLineErrors === 0) {
@@ -2329,6 +2349,8 @@ export function readConstructionHeader(
 		}
 	} else if (steps.length > 0 && epureLineErrors === 0) {
 		errors.push({ message: 'tracer: donne la solution d’une épure : ajouter « gestes: »' });
+	} else if (named && epureLineErrors === 0) {
+		errors.push({ message: 'nommer: sert au corrigé d’une épure : ajouter « gestes: »' });
 	}
 	const coherent: ConstructionCheck[] = [];
 	const composite = isCompositeFigure(spec.checks);

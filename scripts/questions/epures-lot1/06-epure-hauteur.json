@@ -8,7 +8,7 @@
 	"status": "draft",
 	"variations": [
 		{
-			"statement": "À la règle et au compas, construis la hauteur issue de $A$ du triangle $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite h = perpendiculaire(A, BC)\ngestes: 3\ntracer: c1 = cercle(B, passant=A)\ntracer: c2 = cercle(C, passant=A)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: h = droite(P, Q)\n---\nA = point({{a}}, 7)\nB = point(1.5, 4, etiquette=\"bas-gauche\")\nC = point({{l}}, 4, etiquette=\"bas-droite\")\nsegment(A, B)\nBC = segment(B, C)\nsegment(C, A)\n```",
+			"statement": "À la règle et au compas, construis la hauteur issue de $A$ du triangle $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite h = perpendiculaire(A, BC)\ngestes: 3\nnommer: P\ntracer: c1 = cercle(B, passant=A)\ntracer: c2 = cercle(C, passant=A)\ntracer: P = intersection(c1, c2, 2)\ntracer: Q = intersection(c1, c2, 1)\ntracer: h = droite(P, Q)\n---\nA = point({{a}}, 7)\nB = point(1.5, 4, etiquette=\"bas-gauche\")\nC = point({{l}}, 4, etiquette=\"bas-droite\")\nsegment(A, B)\nBC = segment(B, C)\nsegment(C, A)\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -29,7 +29,7 @@
 			"hint": "Cherche un point $P$ pour que $(BC)$ soit la médiatrice de $[AP]$."
 		},
 		{
-			"statement": "À la règle et au compas, construis la hauteur issue de $A$ du triangle $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite h = perpendiculaire(A, BC)\ngestes: 3\ntracer: c1 = cercle(B, passant=A)\ntracer: c2 = cercle(C, passant=A)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: h = droite(P, Q)\n---\nA = point({{a}}, 7)\nB = point(1, {{eval:4-h/2;d}}, etiquette=\"bas\")\nC = point(8, {{eval:4+h/2;d}}, etiquette=\"droite\")\nsegment(A, B)\nBC = segment(B, C)\nsegment(C, A)\n```",
+			"statement": "À la règle et au compas, construis la hauteur issue de $A$ du triangle $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite h = perpendiculaire(A, BC)\ngestes: 3\nnommer: P\ntracer: c1 = cercle(B, passant=A)\ntracer: c2 = cercle(C, passant=A)\ntracer: P = intersection(c1, c2, 2)\ntracer: Q = intersection(c1, c2, 1)\ntracer: h = droite(P, Q)\n---\nA = point({{a}}, 7)\nB = point(1, {{eval:4-h/2;d}}, etiquette=\"bas\")\nC = point(8, {{eval:4+h/2;d}}, etiquette=\"droite\")\nsegment(A, B)\nBC = segment(B, C)\nsegment(C, A)\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -50,7 +50,7 @@
 			"hint": "Cherche un point $P$ pour que $(BC)$ soit la médiatrice de $[AP]$."
 		},
 		{
-			"statement": "Le triangle $ABC$ a un angle obtus en $B$. À la règle et au compas, construis la hauteur issue de $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite h = perpendiculaire(A, BC)\ngestes: 3\ntracer: c1 = cercle(B, passant=A)\ntracer: c2 = cercle(C, passant=A)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: h = droite(P, Q)\n---\nA = point({{a}}, 6.5)\nB = point(4, 4, etiquette=\"bas\")\nC = point({{l}}, 4, etiquette=\"bas-droite\")\nsegment(A, B)\nBC = segment(B, C)\nsegment(C, A)\n```",
+			"statement": "Le triangle $ABC$ a un angle obtus en $B$. À la règle et au compas, construis la hauteur issue de $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite h = perpendiculaire(A, BC)\ngestes: 3\nnommer: P\ntracer: c1 = cercle(B, passant=A)\ntracer: c2 = cercle(C, passant=A)\ntracer: P = intersection(c1, c2, 2)\ntracer: Q = intersection(c1, c2, 1)\ntracer: h = droite(P, Q)\n---\nA = point({{a}}, 6.5)\nB = point(4, 4, etiquette=\"bas\")\nC = point({{l}}, 4, etiquette=\"bas-droite\")\nsegment(A, B)\nBC = segment(B, C)\nsegment(C, A)\n```",
 			"variables": [
 				{
 					"name": "a",

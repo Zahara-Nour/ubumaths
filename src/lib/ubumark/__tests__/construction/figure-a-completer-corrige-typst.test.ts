@@ -128,6 +128,27 @@ describe('épure (`gestes:`), corrigé au PDF', () => {
 		expect(typst.split(REPONSE).length - 1).toBe(1);
 	});
 
+	it('`nommer:` : le point du corrigé, nommé ; sans solution: oui, rien', () => {
+		const entete = [
+			'fenetre: 0 ; 10 ; 0 ; 8',
+			'outils: droite, compas, report',
+			'verifier: droite q = parallele(A, d)',
+			'gestes: 3',
+			'nommer: P',
+			'tracer: c = cercle(A, rayon=distance(K, L))',
+			'tracer: k = cercle(L, rayon=distance(K, A))',
+			'tracer: P = intersection(c, k, 1)',
+			'tracer: q = droite(A, P)'
+		];
+		const script = ['K = point(2, 2)', 'L = point(6, 3)', 'd = droite(K, L)', 'A = point(3, 5)'];
+		const typst = typstDe(entete, script);
+		expect(typst).toContain('"P"');
+		expect(typst).toMatch(
+			/circle\(\(7, 6\), radius: [\d.]+, fill: rgb\("#018639"\), stroke: none\)/
+		);
+		expect(typstDe(entete, script, [])).not.toContain('"P"');
+	});
+
 	it('triangle : un seul triangle, même si l’auteur a pris le C du dessous', () => {
 		const typst = typstDe(
 			[

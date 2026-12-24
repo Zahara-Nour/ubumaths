@@ -97,6 +97,7 @@ import {
 import {
 	EpureAuthorError,
 	assertEpure,
+	assertNamedPoints,
 	countGestures,
 	startingPoints,
 	tooManyGesturesFeedback
@@ -309,6 +310,11 @@ export function assertConstructionChecks(
 		assertConstructionChecks(checks, points, plain, expected, source, { proven: true });
 		try {
 			assertEpure(epure, shapes.window);
+			assertNamedPoints(
+				epure,
+				startingPoints(points, shapes.visiblePoints),
+				new Set(checks.flatMap((c) => (c.kind === 'point' ? [c.name] : [])))
+			);
 		} catch (error) {
 			throw asAuthorError(error);
 		}

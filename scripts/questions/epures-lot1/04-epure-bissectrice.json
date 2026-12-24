@@ -8,7 +8,7 @@
 	"status": "draft",
 	"variations": [
 		{
-			"statement": "À la règle et au compas, construis la bissectrice de l’angle $\\widehat{AOB}$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite d = bissectrice(A, O, B)\ngestes: 4\ntracer: c = cercle(O, passant=A)\ntracer: P = intersection(c, v, 2)\ntracer: c1 = cercle(A, passant=O)\ntracer: c2 = cercle(P, passant=O)\ntracer: R = intersection(c1, c2, 1)\ntracer: S = intersection(c1, c2, 2)\ntracer: d = droite(R, S)\n---\nO = point(1.5, 1, etiquette=\"bas\")\nH = point(4.5, 1, visible=faux)\nK = point(6.0, 1, visible=faux)\nA = rotation(H, angle={{f}}, centre=O, etiquette=\"bas\")\nB = rotation(K, angle={{eval:f+a}}, centre=O)\nu = demidroite(O, A)\nv = demidroite(O, B)\n```",
+			"statement": "À la règle et au compas, construis la bissectrice de l’angle $\\widehat{AOB}$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite d = bissectrice(A, O, B)\ngestes: 4\nnommer: P, R\ntracer: c = cercle(O, passant=A)\ntracer: P = intersection(c, v, 2)\ntracer: c1 = cercle(A, passant=O)\ntracer: c2 = cercle(P, passant=O)\ntracer: R = intersection(c1, c2, 2)\ntracer: S = intersection(c1, c2, 1)\ntracer: d = droite(R, S)\n---\nO = point(1.5, 1, etiquette=\"bas\")\nH = point(4.5, 1, visible=faux)\nK = point(6.0, 1, visible=faux)\nA = rotation(H, angle={{f}}, centre=O, etiquette=\"bas\")\nB = rotation(K, angle={{eval:f+a}}, centre=O)\nu = demidroite(O, A)\nv = demidroite(O, B)\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -30,7 +30,7 @@
 			"hint": "Commence par un cercle de centre $O$ : il donne deux points à égale distance de $O$, un sur chaque côté."
 		},
 		{
-			"statement": "À la règle et au compas, construis la bissectrice de l’angle $\\widehat{AOB}$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite d = bissectrice(A, O, B)\ngestes: 4\ntracer: c = cercle(O, passant=A)\ntracer: P = intersection(c, v, 2)\ntracer: c1 = cercle(A, passant=O)\ntracer: c2 = cercle(P, passant=O)\ntracer: R = intersection(c1, c2, 1)\ntracer: S = intersection(c1, c2, 2)\ntracer: d = droite(R, S)\n---\nO = point(5, 1.5, etiquette=\"bas\")\nH = point(8, 1.5, visible=faux)\nK = point(9.5, 1.5, visible=faux)\nA = rotation(H, angle={{f}}, centre=O, etiquette=\"bas\")\nB = rotation(K, angle={{eval:f+a}}, centre=O)\nu = demidroite(O, A)\nv = demidroite(O, B)\n```",
+			"statement": "À la règle et au compas, construis la bissectrice de l’angle $\\widehat{AOB}$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite d = bissectrice(A, O, B)\ngestes: 4\nnommer: P, R\ntracer: c = cercle(O, passant=A)\ntracer: P = intersection(c, v, 2)\ntracer: c1 = cercle(A, passant=O)\ntracer: c2 = cercle(P, passant=O)\ntracer: R = intersection(c1, c2, 2)\ntracer: S = intersection(c1, c2, 1)\ntracer: d = droite(R, S)\n---\nO = point(5, 1.5, etiquette=\"bas\")\nH = point(8, 1.5, visible=faux)\nK = point(9.5, 1.5, visible=faux)\nA = rotation(H, angle={{f}}, centre=O, etiquette=\"bas\")\nB = rotation(K, angle={{eval:f+a}}, centre=O)\nu = demidroite(O, A)\nv = demidroite(O, B)\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -52,7 +52,7 @@
 			"hint": "Commence par un cercle de centre $O$ : il donne deux points à égale distance de $O$, un sur chaque côté."
 		},
 		{
-			"statement": "À la règle et au compas, construis la bissectrice de l’angle $\\widehat{BAC}$ du triangle $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite d = bissectrice(B, A, C)\ngestes: 4\ntracer: c = cercle(A, passant=B)\ntracer: P = intersection(c, v, 2)\ntracer: c1 = cercle(B, passant=A)\ntracer: c2 = cercle(P, passant=A)\ntracer: R = intersection(c1, c2, 1)\ntracer: S = intersection(c1, c2, 2)\ntracer: d = droite(R, S)\n---\nA = point(1.5, 1.5, etiquette=\"bas-gauche\")\nB = point({{eval:5+g/2;d}}, {{eval:1.5+h/2;d}}, etiquette=\"droite\")\nC = point({{eval:3+j/2;d}}, 7)\nsegment(A, B)\nv = segment(A, C)\nsegment(B, C)\n```",
+			"statement": "À la règle et au compas, construis la bissectrice de l’angle $\\widehat{BAC}$ du triangle $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite d = bissectrice(B, A, C)\ngestes: 4\nnommer: P, R\ntracer: c = cercle(A, passant=B)\ntracer: P = intersection(c, v, 2)\ntracer: c1 = cercle(B, passant=A)\ntracer: c2 = cercle(P, passant=A)\ntracer: R = intersection(c1, c2, 2)\ntracer: S = intersection(c1, c2, 1)\ntracer: d = droite(R, S)\n---\nA = point(1.5, 1.5, etiquette=\"bas-gauche\")\nB = point({{eval:5+g/2;d}}, {{eval:1.5+h/2;d}}, etiquette=\"droite\")\nC = point({{eval:3+j/2;d}}, 7)\nsegment(A, B)\nv = segment(A, C)\nsegment(B, C)\n```",
 			"variables": [
 				{
 					"name": "g",

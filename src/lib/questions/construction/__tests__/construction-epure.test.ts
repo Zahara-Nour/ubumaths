@@ -11,7 +11,7 @@ import '../positions-setup';
 import { constructionExpected, constructionPositions, constructionShapes } from '../positions';
 import { assertConstructionChecks, judgeConstruction, ConstructionAuthorError } from '../judge';
 import { countGestures, tooManyGesturesFeedback } from '../epure';
-import { correctionSteps } from '../correction-steps';
+import { correctionPoints, correctionSteps } from '../correction-steps';
 import {
 	constructionOf,
 	intersectTraits,
@@ -831,5 +831,98 @@ describe('épure : point pris au hasard sur un cercle déjà tracé (L1 de David
 		const circles = [cercle(a, { x: 3, y: 6 }), cercle(b, { x: 7, y: 6 })];
 		const [u, v] = cross(circles[0], circles[1]);
 		expect(judge(figure, [...circles, droite(u, v)]).status).toBe('correct');
+	});
+});
+
+// ---------------------------------------------------------------------------
+// `nommer:` : les points que le texte de la correction cite (V366)
+// ---------------------------------------------------------------------------
+describe('épure : les points nommés au corrigé (`nommer:`)', () => {
+	const named = (e: Epure, names: string) =>
+		epure({ ...e, header: [...(e.header ?? []), `nommer: ${names}`] });
+	const shown = (source: string, drawn: DrawnObject[] = []) =>
+		correctionPoints(
+			{ source, construction: readConstructionHeader(source).spec, grid: false },
+			null,
+			drawn
+		);
+
+	it('un croisement de la solution, à sa place ; les autres restent sans nom', () => {
+		const source = named(PARALLELE, 'P');
+		expect(errorsOf(source)).toBe('');
+		expect(() => assertEpure(source)).not.toThrow();
+		const points = shown(source);
+		expect(points.map((p) => p.name)).toEqual(['P']);
+		// ABCP parallélogramme : A + (L - K)
+		expect(points[0].at.x).toBeCloseTo(7, 9);
+		expect(points[0].at.y).toBeCloseTo(6, 9);
+		expect(points[0].step).toBe(true);
+	});
+
+	it('un point caché de la figure, avec un croisement', () => {
+		const source = named(
+			{
+				...MEDIATRICE,
+				body: [...AB, 'G = point(1, 7, visible=faux)']
+			},
+			'G, Q'
+		);
+		expect(() => assertEpure(source)).not.toThrow();
+		expect(shown(source).map((p) => p.name)).toEqual(['G', 'Q']);
+		expect(shown(source)[0].at).toEqual({ x: 1, y: 7 });
+	});
+
+	it('sans nommer: : rien de plus qu’avant', () => {
+		expect(shown(epure(PARALLELE))).toEqual([]);
+		expect(shown(epure(MILIEU)).map((p) => p.name)).toEqual(['M']);
+	});
+
+	it('avec un point à placer : la réponse, et les points nommés', () => {
+		const points = shown(named(MILIEU, 'P'));
+		expect(points.map((p) => [p.name, p.step ?? false])).toEqual([
+			['P', true],
+			['M', false]
+		]);
+	});
+
+	it('sommet d’un triangle : du côté où l’élève a tracé', () => {
+		const source = named(EQUILATERAL, 'C');
+		expect(() => assertEpure(source)).not.toThrow();
+		for (const c of [P1, P2]) {
+			const [point] = shown(source, [c1, c2, segment(A, c), segment(B, c)]);
+			expect(point.name).toBe('C');
+			expect(point.at.x).toBeCloseTo(c.x, 6);
+			expect(point.at.y).toBeCloseTo(c.y, 6);
+		}
+	});
+
+	it('erreurs de l’auteur : inconnu, déjà visible, posé sur un point visible, un trait, la réponse', () => {
+		const refusal = (e: Epure, names: string) => () => assertEpure(named(e, names));
+		expect(refusal(MEDIATRICE, 'Z')).toThrow('nommer: le point Z n’existe pas');
+		expect(refusal(MEDIATRICE, 'c1')).toThrow('nommer: le point c1 n’existe pas');
+		expect(refusal(MEDIATRICE, 'A')).toThrow('nommer: A est déjà nommé sur la figure');
+		expect(refusal(MILIEU, 'M')).toThrow('nommer: M est la réponse');
+		// Les deux cercles passent par A : l'un des croisements EST A
+		const refused = ['P', 'Q'].filter((name) => {
+			try {
+				assertEpure(named(PERPENDICULAIRE, name));
+				return false;
+			} catch (error) {
+				expect(String(error)).toContain(`nommer: ${name} tombe sur A`);
+				return true;
+			}
+		});
+		expect(refused).toHaveLength(1);
+	});
+
+	it('erreurs d’écriture : sans gestes:, deux fois, vide, un nom en double', () => {
+		expect(
+			errorsOf(epure({ ...MEDIATRICE, tracer: [], gestes: null, header: ['nommer: P'] }))
+		).toContain('nommer: sert au corrigé d’une épure');
+		expect(errorsOf(epure({ ...MEDIATRICE, header: ['nommer: P', 'nommer: Q'] }))).toContain(
+			'nommer: écrit deux fois'
+		);
+		expect(errorsOf(named(MEDIATRICE, ''))).toContain('nommer: attend des noms de points');
+		expect(errorsOf(named(MEDIATRICE, 'P, P'))).toContain('P est écrit deux fois');
 	});
 });
