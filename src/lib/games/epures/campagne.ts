@@ -20,6 +20,9 @@ export type VerdictEpure = 'gagnee' | 'trop_longue' | 'fausse';
 
 export const NOMBRE_EPURES = 20;
 
+/** Valeur de l'épure du jour pour le bonus de la semaine, comme le Compte du jour (David, 2026-12-24) */
+export const VALEUR_EPURE_DU_JOUR = 4;
+
 // ============================================================================
 // FONCTIONS
 // ============================================================================

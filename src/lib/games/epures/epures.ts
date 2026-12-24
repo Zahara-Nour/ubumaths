@@ -35,9 +35,8 @@ import type { VerdictEpure } from './campagne.ts';
 // TYPES
 // ============================================================================
 
-/** Une épure prête à jouer */
-export interface Epure {
-	numero: number;
+/** Une épure prête à jouer, de la campagne ou du jour */
+export interface FigureEpure {
 	/** Texte de l'énoncé, sans la figure */
 	enonce: string;
 	/** Texte du bloc ```figure-a-completer, entre les clôtures */
@@ -47,6 +46,14 @@ export interface Epure {
 	/** Sens de `AB` dans l'énoncé (longueur ou produit), celui du modèle */
 	capitalPairs?: CapitalPairs;
 }
+
+/** Une épure de la campagne */
+export interface Epure extends FigureEpure {
+	numero: number;
+}
+
+/** Ce qui désigne l'épure jouée : son numéro dans la campagne, ou la date de l'épure du jour */
+export type PartieEpure = { numero: number } | { date: string };
 
 export interface JugementEpure {
 	verdict: VerdictEpure;
@@ -86,7 +93,7 @@ export function figurePleine(reponse: string): boolean {
 
 /** Juge une construction ; null si elle est vide ou illisible (rien à juger) */
 export function jugerEpure(
-	{ source, budget }: Pick<Epure, 'source' | 'budget'>,
+	{ source, budget }: Pick<FigureEpure, 'source' | 'budget'>,
 	reponse: string
 ): JugementEpure | null {
 	const objets = parseConstructionAnswer(reponse);

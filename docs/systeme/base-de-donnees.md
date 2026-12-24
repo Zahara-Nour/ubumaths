@@ -1312,7 +1312,10 @@ en combat sont des traces au lieu `descente`, que la policy d'insertion de l'él
 prof (source `teacher`) et l'admin peuvent en écrire, comme pour `evaluation` (leurs policies ne
 filtrent pas le lieu). Les deux tables figurent dans l'export RGPD (`src/routes/api/account/export/+server.ts`). Test : `tests/integration/descente-fondations.test.ts`.
 Les Épures d'Achras (migration `20261223215719`, chantier `epures-achras`) : le type de jeu `epures` seul, mêmes liste
-blanche, contraintes et libellés, aucune table. Test : `tests/integration/epures-achras.test.ts`.
+blanche, contraintes et libellés. Épure du jour (migration `20261224015157`) : `epures_daily_wins` garde les épures du
+jour gagnées (élève, `played_on` = date de Paris, une ligne par jour), avec les mêmes accès que `comptes_daily_wins`
+(élève seul en lecture, serveur seul en écriture, `anon` sans droit, export RGPD) ; `epures_school_leaderboard` rend
+le classement de l'école, comme `comptes_school_leaderboard`. Test : `tests/integration/epures-achras.test.ts`.
 
 Les Comptes de Mère Ubu, jeu de récréation (migration `20261219210445`, chantier `comptes-mere-ubu`) :
 type de jeu `comptes` de `record_game_reward` (liste blanche de `credit_daily_game_reward`,
@@ -1351,7 +1354,7 @@ celles de tous les élèves ; les classements passent par `game_leaderboard`, bo
 seuls élèves de l'école qui ont tenté une énigme, migration `20261015090800` ; Comptes du jour :
 `comptes_school_leaderboard` : rang, prénom, nombre de Comptes du jour réussis dans le mois de
 Paris et `is_me`, sans identifiant, des élèves de l'école hors comptes de test, migration
-`20261219210445`).
+`20261219210445` ; épures du jour : `epures_school_leaderboard`, même forme, migration `20261224015157`).
 Une tentative d'énigme ne se crée que par le serveur (`submit_riddle_attempt` via le client
 service ; plus de policy d'insertion pour l'élève ; le prof la valide, l'admin garde tous les droits) et `riddle_progress` est fermée à anon et
 `authenticated` (migration `20261016090200`). Réponse attendue et correction d'une énigme :

@@ -164,6 +164,7 @@ export const DOMAINS: Domain[] = [
 			'bonus_history',
 			'daily_game_rewards',
 			'comptes_daily_wins',
+			'epures_daily_wins',
 			'weekly_',
 			'reward_events',
 			'buddy_skins',

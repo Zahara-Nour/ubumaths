@@ -3453,6 +3453,47 @@ export type Database = {
 					}
 				];
 			};
+			epures_daily_wins: {
+				Row: {
+					created_at: string;
+					played_on: string;
+					student_id: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					created_at?: string;
+					played_on: string;
+					student_id: string;
+				};
+				Update: {
+					created_at?: string;
+					played_on?: string;
+					student_id?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'epures_daily_wins_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'epures_daily_wins_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'epures_daily_wins_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					}
+				];
+			};
 			error_logs: {
 				Row: {
 					browser_name: string | null;
@@ -17740,6 +17781,15 @@ export type Database = {
 				Returns: Json;
 			};
 			ensure_player_stats_exist: { Args: { p_student_id: string }; Returns: undefined };
+			epures_school_leaderboard: {
+				Args: { p_limit?: number };
+				Returns: {
+					firstname: string;
+					is_me: boolean;
+					rank: number;
+					wins: number;
+				}[];
+			};
 			exam_paper_label: {
 				Args: {
 					paper: Omit<

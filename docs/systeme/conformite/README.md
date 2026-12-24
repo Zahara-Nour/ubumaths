@@ -245,6 +245,10 @@ l'export ne plante pas mais renvoie ces catégories **systématiquement vides**.
 > écart T58), sans l'identité de l'admin ni le journal d'erreurs. Une lecture en échec rend 500.
 > `format_version` inchangé (`1.4`).
 >
+> ➕ **2026-12-24.** `gaming.epures_du_jour` exporte les épures du jour gagnées des Épures d'Achras
+> (`epures_daily_wins` : date, moment). Une lecture en échec rend 500. `format_version` inchangé
+> (`1.4`).
+>
 > ➕ **2026-12-19.** `gaming.comptes_du_jour` exporte les Comptes du jour réussis des Comptes de
 > Mère Ubu (`comptes_daily_wins` : date, moment). Une lecture en échec rend 500.
 > `format_version` inchangé (`1.4`).

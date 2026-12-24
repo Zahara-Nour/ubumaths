@@ -113,6 +113,7 @@ export const GET: RequestHandler = async ({ locals }) => {
 			mathouDecorationsResult,
 			avatarsResult,
 			comptesDuJourResult,
+			epuresDuJourResult,
 			beastsResult,
 			combatMovesResult,
 			buddyResult,
@@ -278,6 +279,13 @@ export const GET: RequestHandler = async ({ locals }) => {
 				.eq('student_id', userId)
 				.order('played_on'),
 
+			// Jeux — Les Épures d'Achras : épures du jour gagnées (lisibles par l'élève seul)
+			supabase
+				.from('epures_daily_wins')
+				.select('played_on, created_at')
+				.eq('student_id', userId)
+				.order('played_on'),
+
 			// Jeux — La Descente de la Vistule : Bêtes de l'élève (vivantes, reparties,
 			// vaincues : le carnet), lisibles par lui seul
 			readAllPages((from, to) =>
@@ -358,6 +366,9 @@ export const GET: RequestHandler = async ({ locals }) => {
 
 		if (comptesDuJourResult.error) {
 			throw new Error(`comptes_daily_wins illisible : ${comptesDuJourResult.error.message}`);
+		}
+		if (epuresDuJourResult.error) {
+			throw new Error(`epures_daily_wins illisible : ${epuresDuJourResult.error.message}`);
 		}
 
 		if (beastsResult.error) {
@@ -482,6 +493,7 @@ export const GET: RequestHandler = async ({ locals }) => {
 				mathou_decorations: mathouDecorationsResult.data || [],
 				avatars: avatarsResult.data || [],
 				comptes_du_jour: comptesDuJourResult.data || [],
+				epures_du_jour: epuresDuJourResult.data || [],
 				descente: {
 					beasts: beastsResult.data,
 					combat_moves: combatMovesResult.data

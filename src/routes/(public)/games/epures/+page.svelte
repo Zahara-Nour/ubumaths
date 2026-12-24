@@ -2,10 +2,12 @@
 	Les Épures d'Achras — jeu de récréation (chantier `epures-achras`, étape 4)
 	===========================================================================
 
-	Une campagne de 20 épures, jouable sans compte ; avancement dans le navigateur. Phase 0
-	validée par David le 2026-12-23. L'épure du jour et le classement viendront après le lot 2.
+	Deux entrées : la Campagne (20 épures, jouable sans compte ; avancement dans le navigateur) et
+	l'Épure du jour (élève connecté ; la même figure pour tous, classement de l'école). Phases 0
+	validées par David les 2026-12-23 et 2026-12-24.
 -->
 <script lang="ts">
+	import { invalidateAll } from '$app/navigation';
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 	import EpurePartie from '#lib/components/game/epures/EpurePartie.svelte';
@@ -24,6 +26,12 @@
 	import { hasValidConsent } from '#lib/utils/consent.ts';
 	import type { PageData } from './$types';
 
+	// =========================================================================
+	// Types
+	// =========================================================================
+
+	type Onglet = 'campagne' | 'jour';
+
 	let { data }: { data: PageData } = $props();
 
 	// =========================================================================
@@ -36,12 +44,19 @@
 	// Variables
 	// =========================================================================
 
+	let onglet = $state<Onglet>('campagne');
 	let showRules = $state(false);
 	/** Lu après l'hydratation : le serveur ne connaît pas l'avancement */
 	let avancement = $state.raw<Avancement>(AVANCEMENT_VIDE);
 	let numero = $state(1);
 	/** Change à chaque épure choisie, même la même : recrée la partie ({#key}) */
 	let tour = $state(0);
+	/** Le même, pour l'épure du jour (« Refaire l'épure ») */
+	let tourDuJour = $state(0);
+	/** Date de l'épure du jour gagnée (enregistrée par le serveur) pendant cette visite */
+	let gagneeLe = $state<string | null>(null);
+	/** Date de l'épure rendue après minuit (409) : on annonce celle du jour */
+	let perimeeLe = $state<string | null>(null);
 
 	let epures = $derived(new Map((data.epures ?? []).map((e) => [e.numero, e])));
 	let indisponibles = $derived(new Set(NUMEROS.filter((n) => !epures.has(n))));
@@ -53,6 +68,9 @@
 	let profile = $derived(page.data.profile);
 	let estEleve = $derived(profile?.role === 'student');
 	let peutGagner = $derived(estEleve && profile !== null && hasValidConsent(profile));
+	let jour = $derived(data.jour);
+	let jourGagne = $derived(jour !== null && (jour.gagnee || gagneeLe === jour.date));
+	let perimee = $derived(perimeeLe !== null && perimeeLe !== jour?.date);
 
 	// =========================================================================
 	// Fonctions
@@ -80,6 +98,17 @@
 	function noter(verdict: VerdictEpure) {
 		avancement = avancer(avancement, numero, verdict);
 		garderAvancement(stockage(), avancement);
+	}
+
+	/** Le classement compte la réussite dès maintenant */
+	async function epureDuJourGardee(date: string) {
+		gagneeLe = date;
+		await invalidateAll();
+	}
+
+	async function epureDHier(date: string) {
+		perimeeLe = date;
+		await invalidateAll();
 	}
 
 	function etatDe(n: number): string {
@@ -130,18 +159,108 @@
 		{/if}
 	</header>
 
+	<div class="flex gap-2" role="group" aria-label="Choisir une partie">
+		<button
+			type="button"
+			class="onglet"
+			aria-pressed={onglet === 'campagne'}
+			onclick={() => (onglet = 'campagne')}
+		>
+			Campagne
+		</button>
+		<button
+			type="button"
+			class="onglet"
+			aria-pressed={onglet === 'jour'}
+			onclick={() => (onglet = 'jour')}
+		>
+			Épure du jour
+		</button>
+	</div>
+
 	{#if !profile}
 		<p class="text-sm text-muted-foreground">
 			<a href="/auth/login" class="text-primary underline-offset-4 hover:underline">Connecte-toi</a>
-			pour gagner des gidouilles.
+			pour gagner des gidouilles et jouer l’épure du jour.
 		</p>
 	{:else if estEleve && !peutGagner}
 		<p class="text-sm text-muted-foreground">
-			Consentement parental requis pour gagner des gidouilles.
+			Consentement parental requis pour gagner des gidouilles et jouer l’épure du jour.
 		</p>
 	{/if}
 
-	{#if data.epures === null}
+	{#if onglet === 'jour'}
+		<section class="space-y-4" aria-labelledby="titre-jour">
+			<h2 id="titre-jour" class="text-xl font-semibold">Épure du jour</h2>
+			{#if !estEleve}
+				<p class="text-sm text-muted-foreground">
+					{profile
+						? 'L’épure du jour est réservée aux élèves.'
+						: 'Connecte-toi pour jouer l’épure du jour.'}
+				</p>
+			{:else if jour === null}
+				<p class="text-sm text-muted-foreground">Consentement parental requis pour cette action.</p>
+			{:else}
+				<p class="text-sm text-muted-foreground">
+					La même figure pour toute l’école, une nouvelle chaque jour. Pour qu’elle compte au
+					classement, tiens dans le nombre de gestes.
+				</p>
+				{#if perimee}
+					<p class="font-medium" role="status">
+						Cette épure était celle d’hier : voici celle du jour.
+					</p>
+				{/if}
+				{#if jourGagne}
+					<p class="font-medium">Épure du jour gagnée. Tu peux la refaire.</p>
+				{/if}
+				{#if jour.epure}
+					{@const { date, epure: figure } = jour}
+					{#key `${date}/${tourDuJour}`}
+						<EpurePartie
+							epure={figure}
+							partie={{ date }}
+							envoyer={true}
+							onenregistree={() => epureDuJourGardee(date)}
+							onperimee={() => epureDHier(date)}
+						/>
+					{/key}
+					{#if gagneeLe === date}
+						<div class="flex justify-center">
+							<button type="button" class="numero px-4" onclick={() => tourDuJour++}>
+								Refaire l’épure
+							</button>
+						</div>
+					{/if}
+				{:else}
+					<p
+						class="rounded-md border border-dashed border-border p-3 text-center text-sm text-muted-foreground"
+					>
+						L’épure du jour est indisponible pour le moment. Joue la campagne en attendant.
+					</p>
+				{/if}
+
+				<h3 class="text-lg font-medium">Classement de l’école, ce mois-ci</h3>
+				{#if jour.classement === null}
+					<p class="text-sm text-muted-foreground">Classement indisponible pour le moment.</p>
+				{:else if jour.classement.length === 0}
+					<p class="text-sm text-muted-foreground">
+						Personne n’a encore gagné d’épure du jour ce mois-ci.
+					</p>
+				{:else}
+					<ol class="divide-y divide-border rounded-md border border-border">
+						{#each jour.classement as ligne, i (i)}
+							<li class="flex items-center gap-3 px-3 py-2" class:font-semibold={ligne.is_me}>
+								<span class="w-8 text-muted-foreground">{ligne.rank}</span>
+								<span class="flex-1">{ligne.firstname ?? 'Élève'}{ligne.is_me ? ' (toi)' : ''}</span
+								>
+								<span>{ligne.wins} épure{ligne.wins > 1 ? 's' : ''}</span>
+							</li>
+						{/each}
+					</ol>
+				{/if}
+			{/if}
+		</section>
+	{:else if data.epures === null}
 		<p class="text-destructive" role="alert">
 			Les épures n’ont pas pu être chargées. Recharge la page dans un instant.
 		</p>
@@ -174,7 +293,7 @@
 			<h3 class="text-lg font-medium">Épure {numero}</h3>
 			{#if epure}
 				{#key tour}
-					<EpurePartie {epure} envoyer={peutGagner} onverdict={noter} />
+					<EpurePartie {epure} partie={{ numero }} envoyer={peutGagner} onverdict={noter} />
 				{/key}
 			{:else}
 				<p
@@ -200,6 +319,17 @@
 </div>
 
 <style>
+	.onglet {
+		min-height: 2.75rem;
+		padding: 0 1rem;
+		border-radius: 0.375rem;
+		border: 1px solid var(--color-border);
+	}
+	.onglet[aria-pressed='true'] {
+		background: var(--color-primary);
+		color: var(--color-primary-foreground);
+		border-color: var(--color-primary);
+	}
 	.numero {
 		min-height: 2.75rem;
 		min-width: 2.75rem;

@@ -423,3 +423,13 @@ Même mécanique que le Compte du jour (`comptes_daily_wins`, `comptes_school_le
 
 **Base** : une migration additive, table `epures_daily_wins` (écrite par le serveur seul, ajoutée à l'export RGPD) et
 fonction `epures_school_leaderboard`.
+
+### Écriture (2026-12-24)
+
+- Route inchangée pour la campagne ; `{ date }` au lieu de `{ numero }` pour l'épure du jour. Tirage :
+  `lireEpureDuJour` (`src/lib/server/games/epures-modeles.ts`), page à deux onglets, export RGPD (`epures_du_jour`).
+- Une date plus ancienne qu'hier est dite périmée aussi (page restée ouverte), sans rien enregistrer.
+- **À la création des modèles du lot 2** : ajouter leurs `id` à `MODELES_DU_JOUR` (un test casse sinon).
+- Publier un modèle change l'épure du jour en cours : une page ouverte avant dit « Cette épure a changé ».
+- Preuves : un an d'épures tirées, chacune gagnée par la solution de l'auteur ; intégration rouge sans la migration,
+  verte avec ; test à l'écran `e2e/verifs/epures-achras.spec.ts` (téléphone).
