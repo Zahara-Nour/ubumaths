@@ -2,15 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, les 3 modèles du lot 2 mergés (#4528, fichiers seulement)._
+_Mis à jour le 2026-12-24, phase 0 de l'épure du jour écrite, à valider par David._
 
-- **État** : étapes 1 à 4 finies, récréation mergée (#4519), le jeu `/games/epures` part au prochain
-  `deploy:prod`. Lot 2 : juge prêt (#4521, #4523), 3 modèles dans `scripts/questions/epures-lot2` (§ Les modèles du
+- **État** : étapes 1 à 4 finies, récréation mergée (#4519), le jeu `/games/epures` est en prod
+  (0.174.0). Lot 2 : juge prêt (#4521, #4523), 3 modèles dans `scripts/questions/epures-lot2` (§ Les modèles du
   lot 2), pas encore en base.
 - **Prochaine action** : après le `deploy:prod`, créer les brouillons (`create-questions.ts --publier`), puis la
-  migration de rangement ; en attendant, l'épure du jour et le classement de l'école (phase 0) ; puis lot 3 (carré,
-  figures longues).
-- **En attente de David** : le `deploy:prod`, quand il veut, avant la création des modèles du lot 2.
+  migration de rangement ; en attendant, l'épure du jour et le classement de l'école, dès la phase 0 validée ; puis
+  lot 3 (carré, figures longues).
+- **En attente de David** : questions J1 à J3 de la phase 0 (§ Épure du jour), une par une ; le `deploy:prod`,
+  quand il veut, avant la création des modèles du lot 2.
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; tout point dont la solution se
   sert doit être dans la fenêtre ; centre d'un cercle : `c = cercle_circonscrit(A, B, D)`, jamais un centre
@@ -380,3 +381,45 @@ qu'on **efface** ne laisse pas de trace. Il faut le vouloir, et viser une répon
 - **Preuves** : 34 specs vertes, réponses calculées en Python sans le moteur ; 300 tirages par variation, la solution
   de l'auteur jugée à chacun, croisements dans la fenêtre et séparés d'au moins 0,6 cm ; écran 390 px, énoncé, réponse
   et correction. Vu à l'écran seulement : un `vecteur(...)` passé en argument se dessinait dans la figure (retiré).
+
+## Épure du jour et classement de l'école (2026-12-24)
+
+### Phase 0 (proposée, **à valider par David**)
+
+Même mécanique que le Compte du jour (`comptes_daily_wins`, `comptes_school_leaderboard`), sauf ce qui suit.
+
+**Questions à David**
+
+- **J1** : quelles constructions tombent en épure du jour ? Proposé : toutes, tangentes de 4e comprises. → sans réponse
+- **J2** : juste mais trop longue, compte-t-elle au classement ? Proposé : non, il faut tenir le budget ; l'élève peut
+  recommencer toute la journée. → sans réponse
+- **J3** (accès) : un élève lit le prénom et le nombre d'épures du jour gagnées ce mois-ci des élèves de **son école**,
+  et ses propres réussites ; un prof lit le même classement pour son école, comme pour les Comptes. D'accord ? → sans
+  réponse
+
+**Nominal**
+
+1. Page `/games/epures` : deux boutons, « Campagne » et « Épure du jour » (celle-ci pour les élèves connectés).
+2. La même figure pour tous, une nouvelle chaque jour (date de Paris). Les constructions se suivent dans un ordre
+   fixe : la même revient tous les 7 jours aujourd'hui, tous les 10 avec le lot 2, avec une autre figure.
+3. Gagnée (juste et dans le budget) : une réussite de plus au classement, et la gidouille du jour des Épures si elle
+   n'est pas déjà gagnée en campagne (une seule par jour en tout). Valeur pour le bonus de la semaine : 4, comme le
+   Compte du jour.
+4. Classement de l'école : nombre d'épures du jour gagnées dans le mois ; rang, prénom, nombre, sa ligne repérée.
+5. Chaque construction vérifiée compte comme une réponse au modèle, comme en campagne.
+
+**Limite**
+
+6. Déjà gagnée aujourd'hui : elle se rejoue, la réponse compte, le classement ne bouge pas.
+7. Épure d'hier vérifiée après minuit : refusée avec « Cette épure était celle d'hier », la réponse compte.
+8. Sans compte, prof ou parent : pas d'épure du jour, la campagne reste ouverte. Sans consentement : message habituel.
+9. Élève sans école : la réussite est gardée, ni gidouille ni classement.
+10. Modèle dépublié ou pas encore publié (lot 2) : la construction suivante de l'ordre prend sa place.
+
+**Erreur**
+
+11. Date forgée ou construction illisible : 400, rien d'enregistré. Aucune épure disponible : la page le dit.
+12. Classement illisible : la page le dit, au lieu d'une liste vide.
+
+**Base** : une migration additive, table `epures_daily_wins` (écrite par le serveur seul, ajoutée à l'export RGPD) et
+fonction `epures_school_leaderboard`.
