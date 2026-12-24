@@ -7,7 +7,8 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { convertLatexToTypstMath } from '../typst-generator';
+import { parseMarkdown } from '../../index';
+import { convertLatexToTypstMath, generateTypst } from '../typst-generator';
 
 const convertir = (latex: string) => convertLatexToTypstMath(latex).replace(/\s+/g, ' ');
 
@@ -23,6 +24,11 @@ describe('factorielle suivie d’un égal (V371)', () => {
 
 	it.each(['x\\neq 2', 'x\\ne 2', 'x\\not= 2'])('%s reste « différent de »', (latex) => {
 		expect(convertir(latex)).toBe('x!= 2');
+	});
+
+	it('écriture maison ~x!=2~ : reste « différent de »', () => {
+		const typst = generateTypst(parseMarkdown('Pour tout ~x!=2~.'));
+		expect(typst).toMatch(/x\s*!=\s*2/);
 	});
 
 	it('n!\\neq 2 : la factorielle, puis « différent de »', () => {

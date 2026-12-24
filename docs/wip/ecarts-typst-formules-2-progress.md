@@ -1,7 +1,7 @@
 ---
 title: Écarts, lot typst-formules-2 (V370, V371)
 date: 2026-12-24
-status: phase 0 posée, réponse de David attendue
+status: correctif écrit, PR ouverte
 ---
 
 # Lot `typst-formules-2` : formules fausses au PDF, justes à l'écran
@@ -10,15 +10,14 @@ status: phase 0 posée, réponse de David attendue
 
 _Mis à jour le 2026-12-24._
 
-- **État** : les deux défauts sont reproduits en PDF, causes trouvées, remèdes essayés à la main dans
-  le compilateur. Aucun code écrit.
-- **Prochaine action** : phase 0 validée → tests rouges, puis correctif dans `convertLatexToTypstMath`
-  (`src/lib/ubumark/generators/typst-generator.ts`).
-- **En attente de David** : valider la phase 0 ci-dessous.
+- **État** : phase 0 validée par David (« je te suis »), correctif, tests, doc et revue faits ; PR ouverte.
+- **Prochaine action** : CI verte → merge, puis clore le lot (barrer V370 et V371 au registre,
+  `ecarts-lots.md`, archiver ce journal).
+- **En attente de David** : rien.
 - **Pièges** : `\neq` devient lui-même `!=` plus loin dans la fonction → traiter le `!=` de l'auteur avant.
 - **Worktree** : `../ubumaths-wt-ecarts-typst-formules-2`, branche `fix/ecarts-typst-formules-2`.
 
-## Phase 0 : comportements attendus (posée le 2026-12-24)
+## Phase 0 : comportements attendus (posée le 2026-12-24, validée par David le même jour)
 
 - **Nominal, V371** : `4!=24` s'imprime « 4! = 24 », comme à l'écran, avec ou sans espace.
 - **Nominal, V370** : `\vec{u}\,'` s'imprime avec une petite apostrophe en haut, comme à l'écran.
@@ -31,7 +30,11 @@ _Mis à jour le 2026-12-24._
 - V370 : `\,` devient `thin`, et l'apostrophe qui suit n'a plus rien à quoi s'accrocher : Typst
   l'imprime en grand sur la ligne. Remède : lui donner une base vide (`thin ""'`).
 
-## Après le correctif
+## Mesures (2026-12-24)
 
-- Regarder en PDF les annales de prod citées au registre (V370 : quatre ; V371 : deux).
-- Retirer de `data/annales-bac/README.md` le contournement `4!\;=24`.
+- Empreinte avant/après de 41 966 passages entre `$` du dépôt : seuls changent ceux qui portent
+  `!=` ou `\,'`. Aucune vraie formule LaTeX n'écrivait `!=` pour « ≠ ».
+- Les phrases touchées des sept annales, compilées en PDF par le vrai générateur : justes.
+  `~x!=2~` (écriture maison des fiches) reste « ≠ ».
+- Revue `code-reviewer` : aucun défaut ; aucun appelant ne convertit deux fois la même valeur.
+- Consigne `4!\;=24` retirée de `data/annales-bac/README.md`.
