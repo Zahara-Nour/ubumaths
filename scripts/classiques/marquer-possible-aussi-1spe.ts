@@ -219,7 +219,13 @@ async function main(): Promise<void> {
 	if (en) throw new Error(`Relecture impossible : ${en.message}`);
 	for (const p of plans) {
 		const n = niveaux.find((x) => x.exercise_id === p.id);
-		if (!n?.computed_grades?.includes('T_SPE') || !n.extra_grades?.includes(NIVEAU))
+		// Les points de 1re restent : la vue ne garde que les niveaux les plus tardifs
+		const calcules = n?.computed_grades ?? [];
+		if (
+			!calcules.includes('T_SPE') ||
+			calcules.includes(NIVEAU) ||
+			!n?.extra_grades?.includes(NIVEAU)
+		)
 			throw new Error(`« ${p.titre} » : « ${n?.computed_grades} + ${n?.extra_grades} » lu`);
 	}
 	console.log('\n✅ Terminé : les six sont « Terminale, possible aussi en 1re spé ».');

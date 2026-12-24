@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, règle de niveau adoptée, PR en préparation._
+_Mis à jour le 2026-12-24, règle de niveau adoptée, PR ouverte._
 
 - **État** : outillage sur `main` (#4561) ; [liste de 1re spé](classiques-liste-1spe.md) validée ; thèmes et titres anglais du
   pilote écrits en prod. **Règle de niveau validée par David** (ADR 0058, amendement) : codée, testée, énoncés contrôlés ;
-  commitée sur la branche, revue `code-reviewer` lancée, **pas encore de PR**.
-- **Prochaine action** : relancer la revue si son résultat est perdu, corriger, ouvrir la PR, `pnpm pr:merger`. Au merge, sur
+  revue faite (rien à corriger), PR ouverte.
+- **Prochaine action** : merger la PR (`pnpm pr:merger`). Au merge, sur
   `main` : retirer « attend la règle de niveau » des 7 lots de 1re spé dans [classiques-lots.md](classiques-lots.md), puis
   `pnpm classiques lancer --essai` et `pnpm classiques lancer` (second degré, dérivation, exponentielle).
 - **En attente de David** (après le merge et `git pull`) : lancer
