@@ -298,7 +298,7 @@ describe('save_exercise_with_version', () => {
 
 		const { error } = await teacher.rpc('save_exercise_with_version', {
 			p_exercise_id: id,
-			p_identity: { title: 'Titre neuf', grades: ['6', '5'] },
+			p_identity: { title: 'Titre neuf', extra_grades: ['6', '5'] },
 			p_content: { variations: V1, generic_functions: ['f', 'g'] },
 			p_version_id: v1
 		});
