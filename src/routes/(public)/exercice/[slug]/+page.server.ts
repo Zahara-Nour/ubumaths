@@ -88,7 +88,7 @@ export const load: PageServerLoad = async ({ params, locals, url }) => {
 			// (getExerciseByShareToken returns Exercise type directly)
 			dbExercise = tokenResult.data as unknown as typeof dbExercise;
 			accessViaToken = true;
-			// Access accounting is done inside get_exercise_by_share_token (H8).
+			// Access accounting is done inside get_shared_exercise (H8).
 		}
 	}
 

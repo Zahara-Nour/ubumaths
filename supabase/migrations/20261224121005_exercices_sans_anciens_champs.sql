@@ -12,6 +12,7 @@
 -- Question d'accès : personne ne lit rien de nouveau. `resources` et `search_exercise_bank` lisent
 -- sous la RLS de l'appelant ; thèmes et niveau d'un exercice se lisent déjà dès qu'on lit
 -- l'exercice. Le porteur d'un lien valide recevait le thème et les niveaux, il reçoit les nouveaux.
+-- Seul ajout : il sait aussi si l'exercice est « hors programme » (jamais la note du prof).
 --
 -- Additive. Rollback :
 --   drop function if exists public.get_shared_exercise(text);

@@ -25,7 +25,7 @@
 	const categoryLabel = $derived(
 		data.exercise.category ? exerciseCategoryLabel(data.exercise.category) : 'Non catégorisé'
 	);
-	// Niveau calculé, à défaut les niveaux cochés (ADR 0058)
+	// Niveau calculé et « possible aussi en… » (ADR 0058)
 	const gradeLabels = $derived(
 		displayedGrades(data.exercise.level).map(formatGradeShort).join(', ')
 	);
