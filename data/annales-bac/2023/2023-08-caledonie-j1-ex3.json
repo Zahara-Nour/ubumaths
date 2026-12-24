@@ -1,0 +1,23 @@
+{
+	"title": "Cinq questions : une primitive, puis droites et plans",
+	"category": "application",
+	"format": "mcq",
+	"themes": ["primitives", "geometrie-espace", "geometrie-avec-coordonnees"],
+	"points": [
+		"TSPE-413",
+		"TSPE-462",
+		"TSPE-336",
+		"TSPE-567",
+		"TSPE-551",
+		"TSPE-565",
+		"TSPE-552",
+		"TSPE-353",
+		"TSPE-354"
+	],
+	"tags": [],
+	"official": "23-MATJ1NC1",
+	"notes": [
+		"Question 3 : dans l'officiel, la quatrième réponse porte la lettre « c. » une seconde fois, au lieu de « d. ». Corrigé.",
+		"Question 2 : les deux représentations paramétriques sont placées l'une sous l'autre et reliées par « et »."
+	]
+}

@@ -1,0 +1,23 @@
+{
+	"title": "La fonction x exp(−x) et l'ordonnée de ses tangentes en 0",
+	"category": "application",
+	"format": "classic",
+	"themes": ["exponentielle", "derivation", "limites-fonctions", "continuite-tvi", "convexite"],
+	"points": [
+		"TSPE-580",
+		"TSPE-404",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-420",
+		"1SPE-272",
+		"1SPE-284"
+	],
+	"tags": [],
+	"official": "23-MATJ2NC1",
+	"notes": [
+		"Question 6 : « ci-contre » écrit « ci-dessous », la figure est placée sous le texte.",
+		"Figure : comme dans l'officiel, le repère dessiné n'est pas orthonormé et les graduations ne portent pas de nombres.",
+		"Points TCOMP non ajoutés : la limite en +∞ demande une croissance comparée, absente du programme de Terminale complémentaires."
+	]
+}
