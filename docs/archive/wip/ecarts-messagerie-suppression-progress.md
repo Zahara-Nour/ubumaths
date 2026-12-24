@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, à l'ouverture de la PR._
+_Mis à jour le 2026-12-24 : lot terminé, journal archivé._
 
-- **État** : phase 0 validée par David (2026-12-24), correctif et tests faits, revues sans finding bloquant, rendu vérifié en local (prof, prof avec annuaire en panne, élève).
-- **Prochaine action** : merger la PR une fois la CI verte, puis clore le lot (barrer V283 au registre, `ecarts-lots.md`, archiver ce journal).
+- **État** : V283 corrigé (#4560) et barré ; en ligne au prochain `deploy:prod`.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
-- **Pièges** : `ChatWindow` reçoit `isTeacher` vrai aussi pour l'admin et passe `currentUserRole="teacher"` : distinguer les deux, sinon l'admin perd le bouton.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-messagerie-suppression`, `fix/ecarts-messagerie-suppression`.
+- **Worktree / branche** : aucun.
 
 ## Constat
 
