@@ -8,7 +8,10 @@ _Mis à jour le 2026-12-24, PR 9a mergée (#4549), en ligne depuis la 0.176.1 (v
   `is_primary` ; `20261224121005` appliquée en prod. Code en ligne et vérifié (0.176.1).
 - **Prochaine action** : **PR 9b**, destructive (liste en fin de journal, « À retirer en 9b ») :
   s'arrêter, expliquer ce qui sera perdu, coller le grep, attendre son accord. Puis clôture : versement, archivage.
-- **En attente de David** : son accord pour la 9b, une fois l'explication donnée.
+- **En attente de David** : son accord pour la 9b, explication donnée le 2026-12-24.
+- **Relevé 9b (prod, 2026-12-24)** : aucun usage dans `src` ; étoile toujours sur la première notion (946/946) ; 33 anciens niveaux
+  absents du niveau calculé. `aller-plus-loin` prépare un script commun : lui dire de ne plus écrire `topic`, `grades`, `is_primary`.
+  À adapter aussi : skill `fiches-exercices`, `docs/pratiques/fiches-exercices.md`, tests qui écrivent `topic` (`grep -w topic tests e2e`).
 - **Pièges** : contenu dans
   `exercise_versions.variations`. Ne jamais nommer la plateforme d'origine. `data/` est ignoré : `git add -f`. Sujet de commit sans
   majuscule au début. Serveur : `env -u PUBLIC_SUPABASE_URL pnpm dev`.
