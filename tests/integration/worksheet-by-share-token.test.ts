@@ -126,6 +126,17 @@ describe('fiche accessible par le lien de consultation', () => {
 			position: 2
 		});
 
+		// Le premier exercice est un exercice de matrices : `AB` y est un produit (M82)
+		const { data: theme, error: themeError } = await service
+			.from('exercise_themes')
+			.select('id, group:exercise_theme_groups!inner(key)')
+			.eq('group.key', 'matrices')
+			.is('archived_at', null)
+			.limit(1)
+			.single();
+		if (themeError) throw new Error(`thème : ${themeError.message}`);
+		await insert('exercise_theme_links', { exercise_id: exercise.id, theme_id: theme.id });
+
 		// Une séance publiée, d'aujourd'hui, qui cite la première fiche.
 		await insert('class_journal_entries', {
 			class_id: classId,
@@ -152,6 +163,13 @@ describe('fiche accessible par le lien de consultation', () => {
 		const text = JSON.stringify(await resolveWorksheetByShareToken(lecteur, TOKEN, citee));
 		expect(text).toMatch(/ENONCE \d/);
 		for (const hidden of ['SECRET', 'FORMULE', 'expression']) expect(text).not.toContain(hidden);
+	});
+
+	it('la page reçoit le sens de AB de chaque exercice, pas ses thèmes (M82)', async () => {
+		const fiche = await resolveWorksheetByShareToken(lecteur, TOKEN, citee);
+		const exercices = (fiche?.exercises ?? []) as { exercise: { capital_pairs?: string } }[];
+		expect(exercices.map((e) => e.exercise.capital_pairs)).toEqual(['product', 'length']);
+		expect(JSON.stringify(fiche)).not.toContain('theme');
 	});
 
 	afterAll(async () => {

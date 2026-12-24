@@ -36,6 +36,7 @@ vi.mock('#lib/server/school-year.ts', () => ({
 
 // Le contenu des lignes, que le serveur lit avec le client service
 vi.mock('#lib/server/worksheets/line-contents.ts', () => ({
+	withLineCapitalPairs: vi.fn(async (lines: unknown[]) => lines),
 	fetchLineContents: vi.fn(
 		async (ids: string[]) =>
 			new Map(
