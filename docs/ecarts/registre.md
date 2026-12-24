@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V368 · L248 · M81 · C71 · D62 · T60 · E124
+Derniers numéros : V369 · L249 · M81 · C71 · D62 · T60 · E124
 
 ## Écarts
 
@@ -821,3 +821,5 @@ Derniers numéros : V368 · L248 · M81 · C71 · D62 · T60 · E124
 - V366 · bug visible · figure à compléter · Épure : la correction écrite nomme un point pris au hasard sur le cercle (P, A, B) et des croisements (E, M, N, C) que la figure du corrigé ne montre pas : l'élève ne sait pas quel point est P · preuve : à la main · à faire
 - V367 · bug visible · typst · PDF : du code en ligne dans une cellule de tableau s'imprime avec ses accents graves (`processTableCellContent` ne lit pas le code), alors que l'écran l'affiche bien ; contourné dans une annale par du texte simple · preuve : à la main · à faire
 - V368 · bug visible · ubumark · Du code en ligne dans du gras (« **réponse `x`** ») sort avec ses astérisques, sans alerte de `pnpm check:ubumark` ; vu par un rédacteur d'annales, contourné en sortant le code du gras · preuve : à la main · à faire
+- V369 · bug visible · Atelier (console) · simplifier exp(10000000 ln 2) fige de nouveau l'Atelier, plus d'une heure (estimé) au lieu d'une douzaine de secondes (V86, clos le 2026-12-13) : la réponse est courte, mais son champ texte garde l'entier de 3 010 300 chiffres, et V341 (en prod depuis 0.168.0) le groupe par displayText, dont l'expression régulière (groupIntegerDigits, digit-grouping.ts) est quadratique : 0,2 s à 20 000 chiffres, 3,2 s à 80 000 ; trouvé par la nuit du 2026-12-24 (preuves des écarts), reproduit seul dans vitest · preuve : test tests/ecarts/mathast.test.ts › V86 · à faire
+- L249 · bug latent · outillage · pnpm ecarts rejouer joue toutes les preuves dans un seul vitest : un test qui boucle, même celui d'un écart clos, fait perdre le compte rendu de toutes les autres (dix preuves dites cassées la nuit du 2026-12-24), et au délai de 10 min le processus de test survit, orphelin, et garde un cœur occupé · preuve : à la main · à faire
