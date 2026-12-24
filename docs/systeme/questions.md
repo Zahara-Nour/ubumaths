@@ -1078,6 +1078,11 @@ une graine neuve à chaque révision), le serveur pour les évaluations (graine 
 pour une série figée (`src/lib/worksheets/serie-automatismes.ts`, ADR 0011), pour la descente
 (`src/lib/server/descente/combat.ts`) et par `POST /api/questions/generate/[id]` (graine facultative).
 
+Échec de génération : `errors` donne à l'auteur la raison (condition impossible, case mal écrite).
+Un bug du générateur (`TypeError`, `ReferenceError` au catch global) est mis à part : `internal: true`,
+message fixe, détail au journal. La route de l'aperçu rend 400 pour une erreur du modèle, 404 pour un
+modèle absent, 500 pour une panne (base ou générateur).
+
 Multivue de la forme En classe (`src/lib/questions/series-views.ts`, `drawOtherViews`) : pour une
 question tirée, jusqu'à deux autres versions du même modèle et de la même variation, avec les
 empreintes de doublon du tirage de série (`questionFingerprints`, `isSeen`, `remember` de
