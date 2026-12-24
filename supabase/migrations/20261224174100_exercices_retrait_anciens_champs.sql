@@ -102,8 +102,7 @@
 -- 		limit 1
 -- 	) dv on true
 -- 	where e.id = v_exercise_id;
--- end;
--- $$;
+-- end $$;
 -- revoke all on function public.get_exercise_by_share_token(text) from public;
 -- grant execute on function public.get_exercise_by_share_token(text)
 -- 	to anon, authenticated, service_role;
@@ -121,7 +120,8 @@ where e.topic = 'Suites'
 
 -- 2. Fonctions de la version du site d'avant
 drop function public.get_exercise_by_share_token(text);
-drop function public.search_exercises(
+-- `if exists` : le retour arrière ci-dessus ne la remet pas, la migration doit pouvoir être rejouée
+drop function if exists public.search_exercises(
 	boolean, text, text, text, text[], uuid[], uuid[], text, boolean, text, integer, text, text,
 	boolean, text, boolean, integer, integer
 );
@@ -132,3 +132,5 @@ alter table public.exercises
 	drop column grades;
 alter table public.exercise_classifications
 	drop column is_primary;
+comment on table public.exercise_classifications is
+	'Rangement d''un exercice dans un ou plusieurs nœuds (notion ou sous-notion) de l''arbre, dans l''ordre de `position`.';

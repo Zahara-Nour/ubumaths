@@ -30,6 +30,7 @@ import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import { extractRollback } from '../helpers/database/migration-rollback';
+import { RETRAIT_ANCIENS_CHAMPS } from '../helpers/database/later-migrations';
 
 // ============================================================================
 // TYPES
@@ -345,6 +346,7 @@ describe('reprise : rollback documenté, puis migration rejouée depuis son fich
 			// Les migrations suivantes passent d'abord, de la plus récente à la plus ancienne : la PR 4
 			// remet les anciennes colonnes de contenu, puis les fonctions de l'éditeur (PR 2), qui
 			// dépendent de la table, s'en vont.
+			await pg.query(extractRollback(RETRAIT_ANCIENS_CHAMPS));
 			await pg.query(extractRollback(MIGRATION_RETRAIT));
 			await pg.query(extractRollback(MIGRATION_EDITEUR));
 			await pg.query(rollback);

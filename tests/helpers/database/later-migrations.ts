@@ -131,8 +131,9 @@ export async function undoLaterMigrations(pg: Client, after?: string): Promise<v
 
 /**
  * Migrations qui changent l'arbre APRÈS coup (nœud archivé, point re-rattaché), dans l'ordre
- * chronologique, et celle qui retire les anciens champs que ces migrations écrivent. La pile de test les porte toutes : le test d'une migration plus ANCIENNE ne
- * retrouverait plus le nœud ou le point de son époque. Chacune doit avoir un rollback qui passe sur
+ * chronologique, et celle qui retire les colonnes que les rangements d'exercices écrivaient. La pile
+ * de test les porte toutes : le test d'une migration plus ANCIENNE ne retrouverait plus le nœud, le
+ * point ou la colonne de son époque. Chacune doit avoir un rollback qui passe sur
  * une base sans les contenus (forme de la CI), prouvé par son propre test. Chacune va AUSSI dans
  * `LATER` (plus haut), pour les tests qui défont toutes les migrations postérieures.
  */

@@ -23,6 +23,7 @@ import { cleanupAllTestData } from '../helpers/database/trigger-test-helpers';
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import { extractRollback } from '../helpers/database/migration-rollback';
+import { RETRAIT_ANCIENS_CHAMPS } from '../helpers/database/later-migrations';
 
 // ============================================================================
 // TYPES
@@ -42,9 +43,6 @@ interface LigneDePartage {
 // CONSTANTES
 // ============================================================================
 
-/** Venue après : elle a retiré la fonction du lien de partage que le rollback d'ici remplace. */
-const RETRAIT_ANCIENS_CHAMPS =
-	'supabase/migrations/20261224174100_exercices_retrait_anciens_champs.sql';
 const MIGRATION =
 	'supabase/migrations/20261126221127_versions_exercices_retrait_ancien_contenu.sql';
 
@@ -209,6 +207,7 @@ describe('rollback documenté', () => {
 	it('remet les colonnes, remplies avec la dernière version, et l’ancienne forme du lien', async () => {
 		await pg.query('begin');
 		try {
+			// Venue après : elle a retiré la fonction que ce rollback remplace
 			await pg.query(extractRollback(RETRAIT_ANCIENS_CHAMPS));
 			await pg.query(extractRollback(MIGRATION));
 			expect(await colonnesDeContenu()).toEqual([
