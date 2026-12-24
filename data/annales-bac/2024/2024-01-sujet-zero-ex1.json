@@ -1,0 +1,21 @@
+{
+	"title": "Une équation différentielle et un graphique sans unités",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"equations-differentielles",
+		"exponentielle"
+	],
+	"points": [
+		"TSPE-464",
+		"TSPE-470",
+		"TSPE-413",
+		"1SPE-406"
+	],
+	"tags": [],
+	"notes": [
+		"Aucun PDF officiel trouvé : comparé à la version typ et à l'image.",
+		"Partie 2, question 2 : « placer sur le graphique ci-dessous avec la copie l'unité » corrigé en « ci-dessous, à rendre avec la copie, l'unité »."
+	],
+	"official": null
+}

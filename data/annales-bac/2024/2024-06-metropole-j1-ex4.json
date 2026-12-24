@@ -1,0 +1,29 @@
+{
+	"title": "Deux fonctions avec logarithme et une aire hachurée",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"logarithme",
+		"derivation",
+		"convexite",
+		"continuite-tvi",
+		"calcul-integral"
+	],
+	"points": [
+		"TSPE-581",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-420",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-447",
+		"TSPE-488",
+		"TSPE-490"
+	],
+	"tags": [],
+	"official": "24-MATJ1ME1",
+	"notes": [
+		"Partie C : figure tracée avec le bloc figure (courbes en petits segments, hachures calculées), car le bloc courbe ne sait pas écrire 1/α sur l'axe ni arrêter les tirets aux courbes ; courbes en couleur, en noir dans le sujet.",
+		"Partie B, 2.b : ligne « Signe de f(1/x) » du tableau réduite à « f(1/x) », sinon le tableau défile sur un téléphone."
+	]
+}

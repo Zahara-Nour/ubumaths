@@ -1,0 +1,13 @@
+{
+	"title": "Cinq questions : équation différentielle, aires, groupes",
+	"category": "application",
+	"format": "mcq",
+	"themes": ["equations-differentielles", "calcul-integral", "denombrement"],
+	"points": ["TSPE-469", "TSPE-607", "TSPE-485", "TSPE-608", "TSPE-487", "TSPE-318", "TSPE-319"],
+	"tags": [],
+	"official": "24-MATJ2PO1",
+	"notes": [
+		"Question 2 : le sujet ne donne pas l'expression de f ; la courbe est refaite avec une formule ajustée sur les points lus sur le graphique officiel.",
+		"Les réponses A, B, C, D du sujet sont affichées a), b), c), d)."
+	]
+}

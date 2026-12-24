@@ -1,0 +1,30 @@
+{
+	"title": "Une surface sans limite à droite, mais d'aire finie",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"derivation",
+		"exponentielle",
+		"limites-fonctions",
+		"convexite",
+		"primitives",
+		"calcul-integral"
+	],
+	"points": [
+		"1SPE-270",
+		"TSPE-419",
+		"TSPE-462",
+		"TSPE-413",
+		"TSPE-581",
+		"TSPE-580",
+		"TSPE-416",
+		"TSPE-420",
+		"TSPE-488"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Partie A, question 4 : les trois courbes, côte à côte dans un tableau du sujet, sont l'une sous l'autre.",
+		"Graphique : fenêtre un peu plus haute que celle du sujet (y de -2,2 à 3,8 au lieu de -1,5 à 3,5) pour que le repère reste orthonormé."
+	]
+}

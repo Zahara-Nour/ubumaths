@@ -1,0 +1,25 @@
+{
+	"title": "Deux avions de voltige aux trajectoires sécantes",
+	"category": "recherche",
+	"format": "classic",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-avec-coordonnees",
+		"geometrie-mesures"
+	],
+	"points": [
+		"TSPE-336",
+		"TSPE-355",
+		"TSPE-365",
+		"TSPE-567",
+		"TSPE-372"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé aux deux versions de travail (LaTeX et Typst) et à l'image.",
+		"Point-virgule à la place du point à la fin du troisième élément de la liste.",
+		"Catégorie « recherche » : les questions 2 et 3 ne donnent pas la démarche ; « application » se défendrait aussi (un seul domaine).",
+		"Question 3 : la correction répond dans le modèle (avions ponctuels), puis donne la distance minimale en complément, non demandée."
+	]
+}

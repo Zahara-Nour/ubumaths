@@ -1,0 +1,29 @@
+{
+	"title": "Une racine carrée, une suite et le nombre d'or",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"derivation",
+		"second-degre",
+		"suites",
+		"recurrence",
+		"limites-suites"
+	],
+	"points": [
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432",
+		"TSPE-392",
+		"TSPE-393"
+	],
+	"tags": [
+		"python"
+	],
+	"official": "24-MATJ2G11",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"Python : les numéros de ligne ne sont pas repris (aucune question ne s'en sert)."
+	]
+}

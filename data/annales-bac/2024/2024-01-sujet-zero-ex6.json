@@ -1,0 +1,20 @@
+{
+	"title": "Trois affirmations sur une suite définie par un quotient",
+	"category": "application",
+	"format": "true_false",
+	"themes": [
+		"suites",
+		"recurrence",
+		"limites-suites"
+	],
+	"points": [
+		"1SPE-377",
+		"TSPE-386",
+		"TSPE-577"
+	],
+	"tags": [],
+	"notes": [
+		"Aucun PDF officiel trouvé : comparé à la version typ et à l'image."
+	],
+	"official": null
+}

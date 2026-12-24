@@ -1,0 +1,19 @@
+{
+	"title": "Volume d'un tétraèdre bâti sur deux milieux d'un cube",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-352",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-365",
+		"TSPE-369",
+		"TSPE-562",
+		"TSPE-355",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": "24-MATJ2ME3",
+	"notes": ["Énoncé transcrit du PDF officiel (aucune autre source)."]
+}

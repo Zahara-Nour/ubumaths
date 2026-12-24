@@ -1,0 +1,22 @@
+{
+	"title": "Vrai ou faux : seuil, délégués, équation et intégrale",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": ["suites", "limites-suites", "denombrement", "continuite-tvi", "calcul-integral"],
+	"points": [
+		"TSPE-392",
+		"1SPE-227",
+		"TSPE-577",
+		"TSPE-318",
+		"TSPE-319",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-488"
+	],
+	"tags": ["python"],
+	"official": "24-MATJ2ME3",
+	"notes": [
+		"Énoncé transcrit du PDF officiel (aucune autre source).",
+		"Script : espaces ajoutées autour des signes et « return(n) » écrit « return n »."
+	]
+}

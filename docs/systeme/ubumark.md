@@ -467,6 +467,11 @@ chaque `#` et `\#` de l'auteur en `\#` (`protectAuthorHashes`, antislashs lus pa
 de `\\#` aussi), sauf la couleur hexadécimale de `\textcolor{#FF5722}{…}`. La couleur d'un
 `\textcolor` n'est recopiée que si elle est hexadécimale ou un nom (`red`, `blue.darken`) ;
 sinon le contenu reste noir.
+**Lignes d'une matrice** (`array`, `matrix`, `pmatrix`… ; V365) : séparées par le marqueur `<<<MATROW>>>`
+pendant la conversion, rendu `;` à la fin ; la règle des intervalles français prenait le `;` entre
+deux lignes à crochets pour celui de `[a ; b]`, et tout sortait sur une ligne. Une commande qui
+devient un nom Typst passe par `replaceLatexCmd`, qui l'espace de ses voisins (V364 : `\times\cdots`
+s'imprimait « timesdots.c »).
 
 **Titre d'exercice jamais seul en bas de page** (chantier coupures-pdf, PR 2, 2026-11-09). Le titre
 (`sticky`) ne suit le début de l'énoncé parti sur la page suivante que si le **premier morceau** du

@@ -1,0 +1,19 @@
+{
+	"title": "Une suite de quotients : conjecturer puis démontrer",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites"],
+	"points": [
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432",
+		"TSPE-413",
+		"1SPE-377",
+		"1SPE-236",
+		"1SPE-231",
+		"1SPE-283"
+	],
+	"tags": ["python"],
+	"official": "24-MATJ1PO1",
+	"notes": []
+}

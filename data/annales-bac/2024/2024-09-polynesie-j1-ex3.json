@@ -1,0 +1,27 @@
+{
+	"title": "Des oranges empilées en pyramide à base carrée",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"suites",
+		"recurrence"
+	],
+	"points": [
+		"TSPE-304",
+		"TSPE-386",
+		"TSPE-392",
+		"1SPE-380",
+		"1SPE-222",
+		"1SPE-223"
+	],
+	"tags": [
+		"python"
+	],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé aux deux versions de travail (LaTeX et Typst) et à l'image.",
+		"Figure : l'original est une image de synthèse avec ombres. Redessinée avec nos outils, mêmes six étages et même point de vue, boules grises avec un reflet ; placée au-dessus de la liste (à droite dans l'original).",
+		"2.c : l'égalité est écrite sur deux lignes, trop large pour un téléphone.",
+		"TSPE-392 : le seuil de la question 3 se trouve par calcul, sans algorithme."
+	]
+}

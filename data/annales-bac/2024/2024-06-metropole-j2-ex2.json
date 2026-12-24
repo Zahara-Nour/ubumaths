@@ -1,0 +1,29 @@
+{
+	"title": "Le taux de chlore d'une piscine : deux modèles",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"suites",
+		"recurrence",
+		"limites-suites",
+		"equations-differentielles",
+		"limites-fonctions"
+	],
+	"points": [
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-387",
+		"TSPE-392",
+		"TSPE-469",
+		"TSPE-607",
+		"TSPE-581"
+	],
+	"tags": [
+		"python"
+	],
+	"official": "24-MATJ2ME2",
+	"notes": [
+		"Écriture du programme aérée (n = 0 pour n=0).",
+		"« ci-contre » remplacé par « ci-dessous » (programme)."
+	]
+}

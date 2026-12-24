@@ -1,0 +1,10 @@
+{
+	"title": "Temps passé à la pompe d'une station-service",
+	"category": "application",
+	"format": "classic",
+	"themes": ["loi-binomiale", "variables-aleatoires", "concentration"],
+	"points": ["TSPE-618", "TSPE-619", "TSPE-525", "TSPE-526", "TSPE-527", "TSPE-530"],
+	"tags": [],
+	"official": null,
+	"notes": []
+}

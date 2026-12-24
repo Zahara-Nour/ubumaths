@@ -1,0 +1,10 @@
+{
+	"title": "Cinq affirmations sur des suites, dont deux prix à comparer",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": ["suites", "limites-suites", "calcul-integral"],
+	"points": ["TSPE-385", "TSPE-402", "TSPE-578", "1SPE-378", "1SPE-227", "TSPE-491"],
+	"tags": ["python"],
+	"official": "24-MATJ1JA1",
+	"notes": []
+}
