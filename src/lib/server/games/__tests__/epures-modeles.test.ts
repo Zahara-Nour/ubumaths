@@ -34,8 +34,10 @@ const lireLot = (dossier: string) =>
 			return { ...brut, status: 'published' } as QuestionTemplateRow;
 		});
 const lignes = lireLot(DOSSIER);
-/** Lots 1 et 2 : toutes les constructions de l'épure du jour */
-const lignesDuJour = [...lignes, ...lireLot('scripts/questions/epures-lot2')];
+/** Lot 3 : les figures longues */
+const longues = lireLot('scripts/questions/epures-lot3');
+/** Lots 1 à 3 : toutes les constructions de l'épure du jour */
+const lignesDuJour = [...lignes, ...lireLot('scripts/questions/epures-lot2'), ...longues];
 
 /** Faux client : rend les modèles demandés parmi `publies` */
 function client(publies: QuestionTemplateRow[]) {
@@ -174,16 +176,29 @@ describe('l’épure du jour', () => {
 		expect(demain?.templateId).not.toBe(a?.templateId);
 	});
 
-	it('chaque construction une fois en 10 jours, puis la même avec une autre figure', async () => {
+	it('chaque construction une fois par tour, puis la même avec une autre figure', async () => {
+		const n = MODELES_DU_JOUR.length;
+		expect(n).toBe(14);
 		const tours = await Promise.all(
-			Array.from({ length: 20 }, (_, n) => lireEpureDuJour(tous, jour(n)))
+			Array.from({ length: 2 * n }, (_, k) => lireEpureDuJour(tous, jour(k)))
 		);
 		const ids = tours.map((e) => e!.templateId);
-		expect(new Set(ids.slice(0, 10)).size).toBe(10);
-		expect(ids.slice(10)).toEqual(ids.slice(0, 10));
-		for (let n = 0; n < 10; n++) {
-			expect(tours[n + 10]!.source).not.toBe(tours[n]!.source);
+		expect(new Set(ids.slice(0, n)).size).toBe(n);
+		expect(ids.slice(n)).toEqual(ids.slice(0, n));
+		for (let k = 0; k < n; k++) {
+			expect(tours[k + n]!.source).not.toBe(tours[k]!.source);
 		}
+	});
+
+	it('figures longues : au moins deux jours entre deux, d’un tour à l’autre compris', () => {
+		const n = MODELES_DU_JOUR.length;
+		const rangs = longues.map((l) => MODELES_DU_JOUR.indexOf(l.id)).sort((a, b) => a - b);
+		expect(rangs).toHaveLength(4);
+		expect(rangs[0]).toBeGreaterThanOrEqual(0);
+		rangs.forEach((r, i) => {
+			const suivant = i + 1 < rangs.length ? rangs[i + 1] : rangs[0] + n;
+			expect(suivant - r).toBeGreaterThanOrEqual(3);
+		});
 	});
 
 	it('un an d’épures : chacune se tire, et la solution de l’auteur la gagne', async () => {
@@ -193,10 +208,11 @@ describe('l’épure du jour', () => {
 			expect(epure?.templateId, jour(n)).toBe(attendu);
 			const reponse = serializeConstructionAnswer(solutionDe(epure!.source));
 			expect(jugerEpure(epure!, reponse)?.verdict, jour(n)).toBe('gagnee');
+			expect(figurePleine(reponse), jour(n)).toBe(false);
 		}
 	}, 60_000);
 
-	it('lot 2 encore en brouillon : les 7 constructions du lot 1 se suivent', async () => {
+	it('lots 2 et 3 encore en brouillon : les 7 constructions du lot 1 se suivent', async () => {
 		const ids = await Promise.all(
 			Array.from(
 				{ length: 7 },
