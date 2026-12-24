@@ -171,7 +171,12 @@ export function correctionPoints(
 	composite: readonly CompositeStep[] | null,
 	drawn: readonly DrawnObject[] = []
 ): PointSolution[] {
-	return [...epureNamedPoints(figure, drawn), ...pointsToPlace(figure, composite)];
+	const answers = pointsToPlace(figure, composite);
+	// Brouillon qui nomme sa réponse (refusé à la vérification) : jamais deux fois le même nom
+	const named = epureNamedPoints(figure, drawn).filter(
+		({ name }) => !answers.some((a) => a.name === name)
+	);
+	return [...named, ...answers];
 }
 
 function pointsToPlace(

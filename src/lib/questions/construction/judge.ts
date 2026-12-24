@@ -313,7 +313,8 @@ export function assertConstructionChecks(
 			assertNamedPoints(
 				epure,
 				startingPoints(points, shapes.visiblePoints),
-				new Set(checks.flatMap((c) => (c.kind === 'point' ? [c.name] : [])))
+				new Set(checks.flatMap((c) => (c.kind === 'point' ? [c.name] : []))),
+				shapes.window
 			);
 		} catch (error) {
 			throw asAuthorError(error);

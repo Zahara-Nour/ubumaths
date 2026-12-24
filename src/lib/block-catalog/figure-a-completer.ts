@@ -56,7 +56,7 @@ export const figureACompleterEntry: BlockCatalogEntry = {
 					values: 'des points séparés par des virgules, comme P, R',
 					defaultValue: 'aucun point nommé',
 					description:
-						'Les points que le texte de la correction cite : un croisement d’une ligne tracer:, ou un point caché de la figure (visible=faux). Ils sont marqués et nommés sur la figure du corrigé seulement, à l’écran et au PDF. Un point déjà visible, le point à construire, ou un croisement qui tombe sur un point visible sont refusés (prendre alors l’autre croisement).'
+						'Les points que le texte de la correction cite : un croisement d’une ligne tracer:, ou un point caché de la figure (visible=faux). Ils sont marqués et nommés sur la figure du corrigé seulement, à l’écran et au PDF. Un point déjà visible, le point à construire, un point hors de la fenêtre ou un croisement qui tombe sur un point visible sont refusés (prendre alors l’autre croisement).'
 				},
 				{
 					key: 'fenetre, taille…',

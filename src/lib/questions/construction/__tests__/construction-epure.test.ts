@@ -900,7 +900,7 @@ describe('épure : les points nommés au corrigé (`nommer:`)', () => {
 		const refusal = (e: Epure, names: string) => () => assertEpure(named(e, names));
 		expect(refusal(MEDIATRICE, 'Z')).toThrow('nommer: le point Z n’existe pas');
 		expect(refusal(MEDIATRICE, 'c1')).toThrow('nommer: le point c1 n’existe pas');
-		expect(refusal(MEDIATRICE, 'A')).toThrow('nommer: A est déjà nommé sur la figure');
+		expect(refusal(MEDIATRICE, 'A')).toThrow('nommer: A est déjà visible sur la figure');
 		expect(refusal(MILIEU, 'M')).toThrow('nommer: M est la réponse');
 		// Les deux cercles passent par A : l'un des croisements EST A
 		const refused = ['P', 'Q'].filter((name) => {
@@ -913,6 +913,19 @@ describe('épure : les points nommés au corrigé (`nommer:`)', () => {
 			}
 		});
 		expect(refused).toHaveLength(1);
+	});
+
+	it('point caché hors de la fenêtre, ou deux noms au même endroit : refusés', () => {
+		const hidden = (point: string) => ({ ...MEDIATRICE, body: [...AB, point] });
+		expect(() => assertEpure(named(hidden('G = point(14, 12, visible=faux)'), 'G'))).toThrow(
+			'nommer: G est hors de la fenêtre'
+		);
+		const twins = 'G = intersection(cercle(A, passant=B), cercle(B, passant=A), 1, visible=faux)';
+		expect(() => assertEpure(named(hidden(twins), 'G, P'))).toThrow('nommer: P tombe sur G');
+	});
+
+	it('brouillon qui nomme la réponse : montrée une seule fois', () => {
+		expect(shown(named(MILIEU, 'M')).map((p) => p.name)).toEqual(['M']);
 	});
 
 	it('erreurs d’écriture : sans gestes:, deux fois, vide, un nom en double', () => {

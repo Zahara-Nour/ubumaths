@@ -118,27 +118,36 @@ const SAME_POINT = 1e-6;
 
 /**
  * Les points de `nommer:` se montrent-ils sans tromper ? Ils existent, ne sont pas déjà sur la
- * figure ni la réponse (nommée à part), et ne tombent pas sur un point visible : deux cercles
+ * figure ni la réponse (nommée à part), sont dans la fenêtre et ne tombent pas sur un point
+ * visible ou déjà nommé : deux cercles
  * qui passent par A se recoupent en A et en P, et le nom doit aller à P.
  */
 export function assertNamedPoints(
 	epure: ResolvedEpure,
 	starts: ReadonlyMap<string, Position>,
-	answers: ReadonlySet<string>
+	answers: ReadonlySet<string>,
+	window: FigureWindow | null
 ): void {
+	const taken = new Map(starts);
 	for (const { name, at } of epure.named) {
 		if (answers.has(name)) {
 			throw new EpureAuthorError(`nommer: ${name} est la réponse, le corrigé la nomme déjà`);
 		}
 		if (starts.has(name)) {
-			throw new EpureAuthorError(`nommer: ${name} est déjà nommé sur la figure`);
+			throw new EpureAuthorError(`nommer: ${name} est déjà visible sur la figure`);
 		}
 		if (!at) throw new EpureAuthorError(`nommer: le point ${name} n’existe pas`);
-		const over = [...starts].find(([, p]) => Math.hypot(p.x - at.x, p.y - at.y) < SAME_POINT);
+		if (window && !isInFrame(at, window)) {
+			throw new EpureAuthorError(
+				`nommer: ${name} est hors de la fenêtre : agrandir la fenêtre ou déplacer les points`
+			);
+		}
+		const over = [...taken].find(([, p]) => Math.hypot(p.x - at.x, p.y - at.y) < SAME_POINT);
 		if (over) {
 			throw new EpureAuthorError(
 				`nommer: ${name} tombe sur ${over[0]} : prendre l’autre croisement`
 			);
 		}
+		taken.set(name, at);
 	}
 }
