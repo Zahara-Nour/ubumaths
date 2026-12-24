@@ -101,6 +101,7 @@ import { rationalToNode } from '../common/numeric';
 import { reciprocalByConjugate, rewriteIndeterminateSum } from './sum-reduction';
 import {
 	absorbIntoLogarithm,
+	canonicalOrNull,
 	containsExponentialOf,
 	exponentialArgument,
 	exponentialRates,
@@ -393,6 +394,60 @@ export function evaluateLimit(
 	if (refusal !== null) {
 		throw new LimitError(refusal, 'INVALID_VARIABLE');
 	}
+	const known =
+		pendingEvaluations === 0 ? undefined : memoizedLimit(expr, variable, approach, direction);
+	if (known !== undefined) return known;
+	if (pendingEvaluations === 0) {
+		limitMemo.clear();
+		lateRuleEntries = 0;
+	}
+	pendingEvaluations++;
+	try {
+		const result = evaluateLimitOnce(expr, variable, approach, direction, options);
+		limitMemo.set(memoKey(expr, variable, approach, direction), result);
+		return result;
+	} finally {
+		pendingEvaluations--;
+		if (pendingEvaluations === 0) limitMemo.clear();
+	}
+}
+
+/**
+ * Limites déjà calculées pour la limite demandée : les stratégies reposent la
+ * même question par plusieurs chemins. Vidé à la fin de chaque demande.
+ */
+const limitMemo = new Map<string, LimitResult>();
+/** Appels d'`evaluateLimit` EN COURS ; 0 = une nouvelle demande. */
+let pendingEvaluations = 0;
+
+/** Un refus dépend des garde-fous d'imbrication : ils entrent dans la clé. */
+function memoKey(
+	expr: MathNode,
+	variable: string | undefined,
+	approach: MathNode | undefined,
+	direction: LimitDirection
+): string {
+	const guards = [nestedSums, nestedProducts, nestedRewrites, nestedExpLog, nestedLateRules];
+	return JSON.stringify([guards, variable, direction, approach, expr]);
+}
+
+function memoizedLimit(
+	expr: MathNode,
+	variable: string | undefined,
+	approach: MathNode | undefined,
+	direction: LimitDirection
+): LimitResult | undefined {
+	return limitMemo.get(memoKey(expr, variable, approach, direction));
+}
+
+/** Le calcul d'une limite, sans mémoire. */
+function evaluateLimitOnce(
+	expr: MathNode | LimitNode,
+	variable: string | undefined,
+	approach: MathNode | undefined,
+	direction: LimitDirection,
+	options: LimitOptions
+): LimitResult {
 	const greekResult = evaluateGreekVariableLimit(expr, variable, approach, direction, options);
 	if (greekResult !== null) return greekResult;
 	const piecewiseResult = piecewiseLimit(expr, variable, approach, direction, options);
@@ -1356,37 +1411,6 @@ function evaluateLimitExactForm(
 		);
 	}
 
-	// Stratégies 6.6 (V212) : limites de lycée que rien ci-dessus ne lève. Après
-	// toutes les autres : ce qui aboutissait garde sa valeur et sa technique.
-	const lateRule = tryLateRules(expression, varName, approachPoint, dir, options);
-	if (lateRule !== null) {
-		recorder.recordStepByRule(
-			lateRule.technique,
-			expression,
-			lateRule.value ?? expression,
-			'summarized',
-			approachPoint,
-			lateRule.description
-		);
-		return createResult(
-			lateRule.value,
-			varName,
-			approachPoint,
-			dir,
-			lateRule.value === null
-				? 'does-not-exist'
-				: isInfinity(lateRule.value)
-					? 'infinite'
-					: 'exact',
-			indeterminateForm,
-			lateRule.technique,
-			recorder,
-			opts,
-			lateRule.value === null ? 'Les limites à gauche et à droite sont différentes' : undefined,
-			lateRule.value === null ? 'sides-differ' : undefined
-		);
-	}
-
 	// Stratégie 7 : `e^u` relu comme `exp(u)`. Les règles du moteur — limites
 	// de référence, croissances comparées, composition — ne connaissent que la
 	// fonction `exp` ; la puissance de la base d'Euler (la lettre `e`, lue
@@ -1486,6 +1510,38 @@ function evaluateLimitExactForm(
 		);
 	}
 
+	// Stratégies 7.8 (V212) : limites de lycée que rien ci-dessus ne lève. Après
+	// toutes les autres, relecture de `e^u` comprise : ce qui aboutissait garde
+	// sa valeur et sa technique.
+	const lateRule = tryLateRules(expression, varName, approachPoint, dir, options);
+	if (lateRule !== null) {
+		recorder.recordStepByRule(
+			lateRule.technique,
+			expression,
+			lateRule.value ?? expression,
+			'summarized',
+			approachPoint,
+			lateRule.description
+		);
+		return createResult(
+			lateRule.value,
+			varName,
+			approachPoint,
+			dir,
+			lateRule.value === null
+				? 'does-not-exist'
+				: isInfinity(lateRule.value)
+					? 'infinite'
+					: 'exact',
+			indeterminateForm,
+			lateRule.technique,
+			recorder,
+			opts,
+			lateRule.value === null ? 'Les limites à gauche et à droite sont différentes' : undefined,
+			lateRule.value === null ? 'sides-differ' : undefined
+		);
+	}
+
 	// Seule une valeur approchée a été trouvée : rendue comme telle, jamais 'exact'
 	if (approximateValue !== null) {
 		return createResult(
@@ -1581,6 +1637,12 @@ function quotientFactors(node: MathNode): { above: MathNode[]; below: MathNode[]
 	return { above: [bare], below: [] };
 }
 
+/** Nulle partout ((x − x)·eˣ), ou forme que le module `normal/` n'écrit pas. */
+function isIdenticallyZero(node: MathNode): boolean {
+	const canonical = canonicalOrNull(node);
+	return canonical === null || isExactZero(canonical);
+}
+
 const TRIGONOMETRIC_NAMES = new Set(['sin', 'cos', 'tan', 'cot', 'sec', 'csc']);
 
 /**
@@ -1634,9 +1696,10 @@ function oscillatingFactorWithoutLimit(
 		dir === 'both' && !isInfinity(approach) ? ['left', 'right'] : [dir];
 	return sides.some((side) => {
 		if (!argumentTendsToInfinity(wave.args[0], varName, approach, side, options)) return false;
-		if (polesAccumulate) return true;
 		const limit = toFactorLimit(evaluateLimit(amplitude, varName, approach, side, options));
-		return limit !== null && (limit.kind === 'infinite' || limit.kind === 'nonzero');
+		if (limit === null) return false;
+		if (limit.kind === 'infinite' || limit.kind === 'nonzero') return true;
+		return polesAccumulate && !isIdenticallyZero(amplitude);
 	});
 }
 
@@ -2310,11 +2373,15 @@ interface LateConclusion {
 }
 
 /**
- * Garde-fou : ces règles rappellent `evaluateLimit` sur des expressions qui
- * peuvent y revenir. Pile des règles EN COURS.
+ * Garde-fous : ces règles rappellent `evaluateLimit` sur des expressions qui
+ * peuvent y revenir. La profondeur borne l'imbrication ; le budget, le nombre
+ * d'entrées pour UNE limite demandée — six règles à trois niveaux, sans lui,
+ * occupaient plus de 50 s sur ln(1 + e^{1/x})/e^{1/x}.
  */
 const MAX_NESTED_LATE_RULES = 3;
+const MAX_LATE_RULE_ENTRIES = 16;
 let nestedLateRules = 0;
+let lateRuleEntries = 0;
 
 function tryLateRules(
 	expression: MathNode,
@@ -2323,10 +2390,29 @@ function tryLateRules(
 	dir: LimitDirection,
 	options: LimitOptions
 ): LateConclusion | null {
+	const node = stripDelimiters(expression);
+	if (!concernsLateRules(node, varName)) return null;
+	// Sans côté, en un point fini : les deux côtés, chacun par le moteur entier,
+	// puis comparés. Aucune règle ne conclut à elle seule des deux côtés.
+	if (dir === 'both' && !isInfinity(approach)) {
+		const left = concludedLimit(evaluateLimit(node, varName, approach, 'left', options));
+		if (left === null) return null;
+		const right = concludedLimit(evaluateLimit(node, varName, approach, 'right', options));
+		if (right === null) return null;
+		const same = structurallyEqual(left.value, right.value);
+		return {
+			value: same ? left.value : null,
+			technique: 'one-sided',
+			description: same
+				? 'Limites à gauche et à droite égales'
+				: 'Limites à gauche et à droite différentes'
+		};
+	}
 	if (nestedLateRules >= MAX_NESTED_LATE_RULES) return null;
+	if (lateRuleEntries >= MAX_LATE_RULE_ENTRIES) return null;
 	nestedLateRules++;
+	lateRuleEntries++;
 	try {
-		const node = stripDelimiters(expression);
 		const limitOf = (inner: MathNode): MathNode | null =>
 			concludedLimit(evaluateLimit(inner, varName, approach, dir, options))?.value ?? null;
 		return (
@@ -2340,6 +2426,17 @@ function tryLateRules(
 	} finally {
 		nestedLateRules--;
 	}
+}
+
+/** Une expression que ces règles peuvent lever : exponentielle, arctan, |·| ou quotient. */
+function concernsLateRules(node: MathNode, varName: string): boolean {
+	return (
+		containsExponentialOf(node, varName) ||
+		findNodes(
+			node,
+			(n) => isDivision(n) || (isFunction(n) && (n.name === 'arctan' || n.name === 'abs'))
+		).length > 0
+	);
 }
 
 /** arctan u → ±π/2 et |u| → +∞ quand u → ±∞. */
@@ -2502,13 +2599,6 @@ function tryInverseVariable(
 ): LateConclusion | null {
 	if (isInfinity(approach) || literalNumberValue(approach) !== 0) return null;
 	const description = `Changement de variable : t = 1/${varName}`;
-	if (dir === 'both') {
-		const left = concludedLimit(evaluateLimit(node, varName, approach, 'left', options));
-		const right = concludedLimit(evaluateLimit(node, varName, approach, 'right', options));
-		if (left === null || right === null || invertVariable(node, varName) === null) return null;
-		const same = structurallyEqual(left.value, right.value);
-		return { value: same ? left.value : null, technique: 'one-sided', description };
-	}
 	const inverted = invertVariable(node, varName);
 	if (inverted === null) return null;
 	const point = dir === 'right' ? positiveInfinity() : negativeInfinity();

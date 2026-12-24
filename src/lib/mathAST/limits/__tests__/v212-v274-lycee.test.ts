@@ -17,8 +17,9 @@ function limitOf(latex: string, at: string) {
 	const infinite = at === '+∞' || at === '-∞';
 	const point = infinite
 		? infinity(at === '+∞' ? 'positive' : 'negative')
-		: number(at.slice(0, -1));
-	const direction: LimitDirection = infinite ? 'both' : at.endsWith('+') ? 'right' : 'left';
+		: number(at.replace(/[+-]$/, ''));
+	const direction: LimitDirection =
+		infinite || at === '0' ? 'both' : at.endsWith('+') ? 'right' : 'left';
 	const result = evaluateLimit(parseLatex(latex), 'x', point, direction);
 	return {
 		status: result.status,
@@ -91,5 +92,49 @@ describe('V274 — un dénominateur qui oscille n’a pas de signe', () => {
 
 	it('jamais ±∞ quand l’inverse d’une oscillation amortie est demandé', () => {
 		expect(limitOf('\\frac{1}{\\frac{\\sin(x)}{x}}', '+∞').value).toBeNull();
+	});
+});
+
+describe('V212 — relevés de la revue : ni valeur fausse, ni côté oublié', () => {
+	it.each([
+		['\\frac{1}{e^{-\\frac{1}{x}}(x-1)}', '0+', '-\\infty'],
+		['\\frac{e^{\\frac{1}{x}}-1}{x(x-1)}', '0+', '-\\infty'],
+		['\\frac{\\ln(x)}{e^{-\\frac{1}{x}}(x-1)}', '0+', '+\\infty'],
+		['\\frac{e^{\\frac{1}{x}}}{\\arctan(x)|x-2|}', '0+', '+\\infty'],
+		['\\frac{1}{xe^{-\\frac{1}{x}}-e^{-\\frac{1}{x}}}', '0+', '-\\infty'],
+		['\\frac{1}{e^{-x}(x+200\\sin(x))}', '+∞', '+\\infty'],
+		['\\frac{1}{e^{-x}(x-101+\\sin(x))}', '+∞', '+\\infty']
+	])('%s en %s → %s', (latex, at, expected) => {
+		expect(limitOf(latex, at).value).toBe(expected);
+	});
+
+	it('la borne de L’Hôpital laisse passer un quotient déjà résolu', () => {
+		const { status, value } = limitOf('(\\frac{\\sin(x)}{x^2})(\\frac{\\arctan(x)}{x-1})', '0+');
+		expect({ status, value }).toEqual({ status: 'exact', value: '-1' });
+	});
+
+	// Une valeur juste ou un refus, jamais une autre valeur
+	it.each([
+		['\\frac{e^{\\frac{1}{x}}-1}{x(x-1)}', '0', ['-\\infty']],
+		['\\frac{1}{e^{-x}(1-x)}', '+∞', ['-\\infty']],
+		['\\frac{\\frac{1}{x}}{e^{\\frac{1}{x}}+1}', '0', []],
+		['\\frac{\\ln(1+e^{\\frac{1}{x}})}{e^{\\frac{1}{x}}+1}', '0', ['0']],
+		['\\sqrt{x}e^{\\frac{1}{x}}\\sin(\\frac{1}{x})', '0+', []],
+		['\\sqrt{x}e^{\\frac{1}{x}}\\cos(\\frac{1}{x})', '0+', []],
+		['\\frac{1}{e^{-\\frac{1}{x^4}}(\\sin(\\frac{1}{x})+\\cos(\\frac{1}{x}))}', '0+', []]
+	] as const)('%s en %s : jamais une valeur fausse', (latex, at, allowed) => {
+		expect([null, ...allowed]).toContain(limitOf(latex, at).value);
+	});
+
+	it.each([
+		['\\frac{\\ln(1+e^{\\frac{1}{x}})}{e^{\\frac{1}{x}}}', '0'],
+		['\\frac{\\ln(1+e^x)-\\arctan(x)}{e^{\\frac{1}{x}}\\sqrt{x}}', '0'],
+		['\\ln(1+e^x)-\\sqrt{x^2+1}', '+∞'],
+		['e^{2x}e^{-x}e^{-\\frac{1}{x^2}}', '+∞'],
+		['\\frac{e^{\\frac{1}{2x}}}{e^{\\frac{1}{x^2}}+\\cos(2x)}', '0']
+	])('%s en %s : répond vite', { timeout: 3000 }, (latex, at) => {
+		const start = performance.now();
+		limitOf(latex, at);
+		expect(performance.now() - start).toBeLessThan(1500);
 	});
 });

@@ -2123,8 +2123,11 @@ x(x + 2)/x = x + 2`, `(x² − 1)/(x − 1) = (x − 1)(x + 1)/(x − 1) = x + 1
   `\frac{x^2-6x+9}{e^x}` n'était pas vu ∞/∞. `x^3e^{-x^2+x}` et `x^2e^{-\sqrt{x}}` en +∞
   valent 0 par la **stratégie 7.7** (croissance comparée R·e^u, u → −∞ comme une puissance
   de x, `limitByExponentialDecay`).
-  **Limites de lycée en dernier recours** (V212, 2026-12-24) : `tryLateRules`, après l'oscillation
-  (6.5) et avant la relecture de `e^u` (7), garde la valeur de tout ce qui aboutissait avant.
+  **Limites de lycée en dernier recours** (V212, 2026-12-24) : `tryLateRules`
+  (stratégie 7.8), après toutes les autres, garde la valeur de tout ce qui aboutissait avant. En un
+  point fini sans côté, chaque côté passe par le moteur entier, puis les deux sont comparés. Coût
+  borné : profondeur 3, 16 entrées par limite demandée, et une mémoire des limites déjà calculées
+  pendant la demande (`limitMemo`) ; L'Hôpital s'arrête au-delà de 1 000 nœuds.
   Dans l'ordre : `\arctan u` → ±π/2 et `|u|` → +∞ quand u → ±∞ ; quotient de deux limites, le
   dénominateur de limite non nulle (`\frac{1}{1+e^{-x}}` en +∞ = 1), ou somme divisée terme à terme
   (`\frac{x-\ln x}{x}` = 1) ; puis les réécritures de `limits/exponential-rewrites.ts` : A·eᵛ + R
@@ -2176,7 +2179,9 @@ x(x + 2)/x = x + 2`, `(x² − 1)/(x − 1) = (x − 1)(x + 1)/(x − 1) = x + 1
   zéros de sin u sont des pôles qui s'accumulent) → `does-not-exist` / `'oscillation'`
   (`\frac{1}{e^{-1/x}\sin\frac{1}{x}}` en 0, rendu +∞ avant). Sans exponentielle, le refus de V71
   demeure (`\frac{1}{x\sin\frac{1}{x}}` en 0). Dans `limits/sign-tracking.ts`, un sinus dont le
-  facteur sort des flottants est échantillonné plus loin du point, et son zéro reste sans signe.
+  facteur sort des flottants est échantillonné plus loin du point, et son zéro reste sans signe ;
+  un zéro dû aux seuls flottants (`e^{-1/x}(x-1)` en 0⁺) prend son signe au plus près du point où
+  l'expression est lisible.
   Un facteur qui oscille ne déclenche pas l'analyse
   côté par côté du produit (`tryProductOfLimits`). Tests :
   `limits/__tests__/domaine-oscillation-exactitude.test.ts`.

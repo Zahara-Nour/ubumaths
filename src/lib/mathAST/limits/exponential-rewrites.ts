@@ -63,8 +63,12 @@ export function containsExponentialOf(expr: MathNode, varName: string): boolean 
 	);
 }
 
-/** La forme canonique, ou null si le module `normal/` ne sait pas l'écrire. */
-function canonicalOrNull(expr: MathNode): MathNode | null {
+/** Au-delà, la forme canonique coûte trop (développements en chaîne). */
+const MAX_REWRITTEN_NODES = 60;
+
+/** La forme canonique, ou null si elle est trop chère ou ne s'écrit pas. */
+export function canonicalOrNull(expr: MathNode): MathNode | null {
+	if (findNodes(expr, () => true).length > MAX_REWRITTEN_NODES) return null;
 	try {
 		return canonicalForm(expr);
 	} catch {
@@ -212,6 +216,16 @@ export function invertVariable(expr: MathNode, varName: string): MathNode | null
 			);
 		}).length > 0;
 	if (!hasInverseExponent) return null;
+	// sin(1/x) deviendrait sin t : le signe d'une oscillation ne se lit pas mieux en ±∞
+	const oscillates =
+		findNodes(
+			expr,
+			(n) =>
+				isFunction(n) &&
+				(n.name === 'sin' || n.name === 'cos' || n.name === 'tan') &&
+				n.args.some((argument) => containsVariable(argument, varName))
+		).length > 0;
+	if (oscillates) return null;
 	// Par une lettre intermédiaire : `substitute` relit ce qu'il écrit, et
 	// x → 1/x s'y appliquerait en boucle. c/xⁿ devient c·tⁿ d'emblée : la forme
 	// canonique ne réduit pas 1/(1/t) dans un exposant.
