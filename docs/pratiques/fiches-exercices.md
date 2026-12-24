@@ -2,6 +2,7 @@
 rubrique: claude
 couvre:
   - 'scripts/fiches/**'
+  - 'scripts/classiques/**'
 verifie: 2026-12-08
 ---
 
@@ -94,7 +95,8 @@ aussi vérifier que rien d'autre n'a bougé dans toutes les fiches en base.
 
 - **Chaque fiche a son propre script, copié sur celui du thème le plus proche** : les évaluations
   ont abandonné cette méthode en décembre 2026, parce qu'elle recopiait les défauts d'un script à
-  l'autre. Les fiches n'ont pas encore de script commun.
+  l'autre. Seules les fiches « Grands classiques » et « Pour aller plus loin » ont un script commun
+  (`pnpm classiques:creer`, 2026-12-24).
 - **Les sources des fiches de 1re spécialité et des premières de Seconde sont perdues** : on ne
   peut plus les retoucher que dans l'éditeur.
 - **Thèmes restant à couvrir en 1re spécialité** : les listes en Python dans chaque thème, la
@@ -209,9 +211,11 @@ Première spécialité, thème Suites : **17 « grands classiques »** (2026-12-
 **« Suites · Grands classiques »** `8f3c2580` (catégorie `classics`, 4 sections, 10 ex. : Koch, Hanoï, Fibonacci…),
 à part parce que trop longue (5 pages) pour la fiche Applications `2d043bf5` distribuée sur papier (13 ex.) ; et
 **« Suites · Pour aller plus loin »** `11ba7893` (catégorie `going_further` : « Vers la Terminale », 4 ex. aux
-points de Terminale spécialité ; « Au-delà du programme », 3 ex. à case « Hors programme »). Scripts :
-`create-suites-classiques-1spe.ts` puis `deplacer-classiques-suites-1spe.ts` (`--publier` : David), sources dans
-`data/fiches/suites-classiques-1spe/`. Les thèmes suivants créent la fiche « Grands classiques » directement. ⚠️ Pour ajouter un tag à un exercice déjà en base, insérer le
+points de Terminale spécialité ; « Au-delà du programme », 3 ex. à case « Hors programme »). Sources dans
+`data/fiches/classiques-1spe-suites/`, modèle des autres chapitres : skill `/classiques-chapitre`, lots dans
+[classiques-lots.md](../wip/classiques-lots.md), **script commun `pnpm classiques:creer <dossier>`** (`scripts/classiques/` :
+simulation, `--essai-local`, `--publier` par David), qui pose aussi thèmes (ADR 0058) et titre anglais, oubliés au pilote et
+rattrapés par `completer-pilote-suites.ts`. ⚠️ Pour ajouter un tag à un exercice déjà en base, insérer le
 seul lien : `syncResourceTags` efface d'abord tous les tags. Et `resource_tags` n'a pas de clé
 étrangère vers l'exercice : un script qui défait ses exercices supprime aussi leurs tags.
 

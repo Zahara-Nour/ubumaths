@@ -2,21 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, pilote « Suites » validé par David._
+_Mis à jour le 2026-12-24, outillage de l'industrialisation écrit._
 
-- **État** : pilote « Suites » complet, trois fiches en brouillon, contrôlées en base : Applications `2d043bf5`
-  (13 ex.), « Grands classiques » `8f3c2580` (10 ex., 4 sections), « Pour aller plus loin » `11ba7893` (7 ex.).
-  Code en ligne depuis la v0.176.1 (mention « Facultatif » retirée, case « Hors programme », catégorie `classics`).
-- **Pilote validé par David (2026-12-24)** ; la publication des brouillons lui revient.
-- **Industrialisation validée par David (2026-12-24)**, listes par niveau comprises : section « Industrialisation ».
-- **Prochaine action** : ouvrir un worktree, écrire le script commun et le skill `/classiques-chapitre`, puis le tableau
-  de répartition et le lanceur ; ensuite la page à cocher de la 1re spé (7 chapitres, Suites déjà fait).
-- **En attente de David** : rien.
-- **Tranché (David, 2026-12-24)** : pas de tag « grand classique » sur « Balle qui rebondit » ni sur
-  « Pyramide de gobelets ».
+- **État** : pilote « Suites » validé (fiches `8f3c2580` et `11ba7893`, brouillons). Script commun
+  `pnpm classiques:creer`, lanceur `pnpm classiques`, skill `/classiques-chapitre`, tableau
+  [classiques-lots.md](classiques-lots.md) : 51 chapitres, tous en attente de la liste de leur niveau.
+- **Prochaine action** : la liste de la 1re spé, `docs/wip/classiques-liste-1spe.md` (7 chapitres, Suites déjà fait), en
+  page à cocher pour David ; à sa validation, retirer « attend » des 7 lignes puis `pnpm classiques lancer`.
+- **En attente de David** : lancer, après le merge et `git pull`, `! pnpm tsx scripts/classiques/completer-pilote-suites.ts
+--publier` (thèmes et titres anglais oubliés sur les 17 exercices du pilote ; simulation faite).
 - **Pièges** : la base refuse la case « Hors programme » et un point du programme ensemble : retirer les points d'abord.
-  Défauts du PDF contournés dans les textes : V372 à V374 (`v_nu_n`, `\phantom`, `\varphi`).
-- **Worktree / branche** : aucun (retirés au merge) ; en ouvrir un neuf pour la suite.
+  Défauts du PDF contournés dans les textes : V372 à V374 (`v_nu_n`, `\phantom`, `\varphi`). Un même titre de fiche
+  (« Suites · Grands classiques ») est permis à deux niveaux, pas deux fois au même niveau.
+- **Worktree / branche** : `ubumaths-wt-aller-plus-loin`, `feat/aller-plus-loin-industrialisation`.
 
 ## But
 
@@ -114,7 +112,7 @@ aucun en Tle expertes ni en techno (`/chapitres-niveau` d'abord).
 - [x] **PR 1** — catégorie de fiche, mention à l'écran et au PDF, rangement dans le chapitre (7, 8, 9)
 - [x] **PR 2** (#4539) — case, note, niveau, points, tag « grand classique », avertissement en évaluation (1 à 6, 11)
 - [x] **Pilote** — « Suites » en 1re spé : liste des grands classiques, fiche « Pour aller plus loin » (10) ; relecture de David
-- [ ] **Industrialisation** — script commun, skill, tableau de répartition, lanceur
+- [x] **Industrialisation** — script commun, skill, tableau de répartition, lanceur
 - [ ] Autres chapitres, niveau par niveau, 1re spé d'abord ; sort des sections « Pour aller plus loin » existantes
 
 ## Journal
@@ -142,3 +140,14 @@ aucun en Tle expertes ni en techno (`/chapitres-niveau` d'abord).
   restaurée sur un exercice devenu hors programme, peut être refusée (signalé au compte rendu, rien n'est perdu).
 - CI, premier passage : deux rouges, corrigés. Le déclencheur des points passait avant la garde des règles (ordre
   alphabétique des noms) : renommé. La table des notes n'était pas classée pour la base locale : jamais copiée.
+
+### Industrialisation — outillage (2026-12-24)
+
+- `scripts/classiques/` : `plan.ts` (lecture du dossier, sans base), `creer.ts` (simulation, `--essai-local`, `--publier`),
+  lanceur. Le tableau de lots de `pnpm outils` est devenu commun (`scripts/lots/tableau.ts`) ; ses tests n'ont pas changé.
+- Contrôles neufs : un point qui dépasse le niveau est refusé dans « Grands classiques », et l'inverse dans « Pour aller
+  plus loin » ; doublon de titre cherché dans toute la banque ; titre composé comparé au plan dès la simulation.
+- Données du pilote passées au nouveau format (`data/fiches/classiques-1spe-suites/`) ; ses deux scripts sont retirés.
+  Essai local : 17 exercices écrits, relus, défaits. Simulation sur la prod : refuse les 17, déjà en base.
+- **Trouvé en route** : le pilote n'avait posé ni thème (filtre Thèmes aveugle) ni titre anglais d'exercice.
+  Rattrapage : `completer-pilote-suites.ts`.

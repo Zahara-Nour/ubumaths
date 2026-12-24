@@ -3,7 +3,7 @@
 UNE assertion par résultat écrit dans les corrigés (sol/ et sol-en/, mêmes nombres).
 Les programmes Python sont LUS dans les corrigés et exécutés ; ceux à trous des énoncés
 sont complétés par ceux du corrigé (même squelette, vérifié ligne à ligne).
-Usage : scripts/fiches/.venv/bin/python -I data/fiches/suites-classiques-1spe/applications/verif/assert_all.py
+Usage : scripts/fiches/.venv/bin/python -I data/fiches/classiques-1spe-suites/classiques/verif/assert_all.py
 """
 
 import contextlib

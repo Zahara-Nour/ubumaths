@@ -275,6 +275,13 @@ Elle lit [`outils-lots.md`](../wip/outils-lots.md), réserve le lot s'il ne l'es
 réservation poussée avant tout travail), ouvre le chantier `outil-<lot>` (worktree, branche `feat/outil-<lot>`,
 journal) et mène les outils un par un : phase 0, tests, PR.
 
+## `classiques-chapitre` — les grands classiques d'un chapitre
+
+`/classiques-chapitre <lot>` (ou `pnpm classiques lancer`, trois sessions à la fois) : écrit les fiches « Grands
+classiques » et « Pour aller plus loin » d'un chapitre du lycée. Elle lit [`classiques-lots.md`](../wip/classiques-lots.md),
+réserve le chapitre, part de la liste du niveau **que tu as validée**, fait rédiger et vérifie, puis ouvre la PR ;
+l'écriture en prod (`pnpm classiques:creer <dossier> --publier`) reste à toi. Créée le 2026-12-24.
+
 ## `exporter-session` — la conversation en Markdown
 
 `/exporter-session` (ou « exporte la session ») : relit la transcription de la session en cours

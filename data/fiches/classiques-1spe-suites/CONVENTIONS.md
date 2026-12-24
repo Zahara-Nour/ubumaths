@@ -11,8 +11,8 @@ Les mathématiques sont fixées par `PLAN-EXERCICES.md` : rédiger, ne pas chois
   général, somme, sens de variation) ; 1 + 2 + … + n ; 1 + q + … + qⁿ ; suite auxiliaire GUIDÉE ; seuils par
   calculatrice ou Python ; listes Python ; second degré ; dérivation.
 - Limite : intuitive seulement. Écrire « semble se rapprocher de », « devient aussi grand qu'on veut ».
-  Jamais `\lim`, jamais « converge » dans la fiche Applications.
-- **Interdit dans Applications** : raisonnement par récurrence, logarithme (un seuil se trouve par
+  Jamais `\lim`, jamais « converge » dans la fiche « Grands classiques ».
+- **Interdit dans « Grands classiques »** : raisonnement par récurrence, logarithme (un seuil se trouve par
   essais ou par un programme), limite formelle. Une preuve « de proche en proche » par télescopage est permise.
 - Fiche « Pour aller plus loin » : l'outil neuf est toujours expliqué dans l'énoncé avant de servir. L'élève
   est en 1re : aucune connaissance de Terminale supposée, pas de logarithme.
@@ -41,7 +41,7 @@ Les mathématiques sont fixées par `PLAN-EXERCICES.md` : rédiger, ne pas chois
 
 `md/<CLÉ>-guided.md` pour tous ; `<CLÉ>-autonomous.md` seulement si le plan l'indique (même problème, 2 à 4
 questions ouvertes, corrigé propre). Mêmes noms dans `sol/`, `en/`, `sol-en/`.
-`plan.json` : comme le modèle, avec `subnotion` remplacé par `null` (le script range).
+`plan.json` et `chapitre.json` : format de `scripts/classiques/plan.ts` (nœuds, thèmes, points ou note).
 
 ## Vérifications obligatoires (avant de rendre)
 

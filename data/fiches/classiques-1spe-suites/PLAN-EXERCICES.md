@@ -2,7 +2,7 @@
 
 A = variante autonome demandée en plus de la guidée. Résultats à vérifier par le calcul ; signaler toute erreur.
 
-## Fiche « Suites · Applications » → `applications/` — une section « Grands classiques » (en : « Great classics »)
+## Fiche « Suites · Grands classiques » → `classiques/` — quatre sections (voir `plan.json`)
 
 Catégorie `application`.
 
