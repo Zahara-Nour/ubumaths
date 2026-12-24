@@ -5,13 +5,13 @@
 _Mis à jour le 2026-12-24._
 
 - **État** : les deux fiches sont écrites, relues page par page (FR, EN) et vérifiées ; simulation sur la prod et essai local
-  réussis (10 exercices).
+  réussis (10 exercices). PR #4570 mergée le 2026-12-24 ; rien d'écrit en prod.
 - **Prochaine action** : après l'écriture en prod, contrôler la base, refaire les PDF (`regen-depuis-base.ts`), passer le
   lot à « fait » et archiver ce journal.
 - **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-1spe-second-degre --publier`, depuis le dépôt
-  principal, après le merge et `git pull`.
+  principal (déjà à jour).
 - **Pièges** : `\varphi` et `\phantom` cassent le PDF (V374, V373). Le venv de `scripts/fiches/` est propre au worktree.
-- **Worktree** : `../ubumaths-wt-classiques-1spe-second-degre`, branche `feat/classiques-1spe-second-degre`.
+- **Worktree** : aucun (retiré au merge) ; la suite se fait depuis `main`.
 
 ## Décisions
 
