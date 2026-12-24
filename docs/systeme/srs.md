@@ -419,7 +419,8 @@ jamais `evaluation`, `review`, `descente` — combat de la Descente de la Vistul
 écrits par le serveur ; la policy d'insertion de l'élève les refuse, `review` excepté), la **graine** est facultative ; durée de
 réponse, durée allouée et fin (`validated` / `timeout`) seulement en formes chronométrées
 (`mock_test`, `number_race`) ; réponse case par case (`answer_parts`) et verdict par case
-(`part_verdicts`) seulement là où l'on tape (`typing`, `mock_test`, `number_race`), autant de verdicts
+(`part_verdicts`) seulement là où l'on tape (`typing`, `mock_test`, `number_race` ; et `descente`, par sa
+propre route), autant de verdicts
 que de cases, aucune case → NULL ; « répondu en QCM » (`answered_as_choice`, défaut faux) aux mêmes lieux
 seulement ; « avec indice » (`with_help`, défaut faux) en `typing` et `flash_cards` seulement (⁵). Le Zod (`skillAttemptInputSchema`) reprend les CHECK de la base
 (50 cases, 2 000 caractères par case, 10 000 en tout) : un corps hors règle rend 400, pas 500.
