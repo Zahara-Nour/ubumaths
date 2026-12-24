@@ -201,6 +201,10 @@ Décidé avec David (chantier `aller-plus-loin`) :
   se choisit alors à la main par « possible aussi en… », un au moins. L'exercice ne porte aucun point
   du programme, la base le refuse dans les deux sens. Un exercice de l'année suivante n'est pas hors
   programme : il garde son niveau calculé.
+- **Une fiche ne contient que des exercices qu'un élève de son niveau peut faire seul.** Un exercice
+  d'une fiche de 1re qui fait découvrir une notion de Terminale l'explique entièrement dans son énoncé ;
+  il porte ses points de Terminale **et** « possible aussi en 1re spé ». C'est l'« approfondissement
+  voulu » du point 4. Si l'énoncé suppose la notion connue, l'exercice ne va pas dans la fiche.
 - La **note du prof** a sa propre table, lue par l'auteur et l'admin seulement : l'élève lit toute la
   ligne d'`exercises`.
 - **« Grand classique »** est un tag, montré à l'élève, indépendant de la case et du format
