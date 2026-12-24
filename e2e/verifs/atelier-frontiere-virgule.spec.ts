@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { calc, openAtelier } from './helpers/atelier';
 
 /**
@@ -70,31 +70,36 @@ const CARDS: readonly (readonly [create: string, name: string, keys: string, sho
 	['c : y = x', 'c', 'y=0,5x+1', 'y=0{,}5x+1']
 ];
 
+/**
+ * Remplacer ce que contient le champ d'une carte. ⚠️ Mesuré : le focus arrive
+ * après le clic, et Cmd+A ne sélectionne rien dans MathLive piloté.
+ */
+async function typeInCard(page: Page, name: string, keys: string): Promise<Locator> {
+	const field = page.locator(`math-field[aria-label="Définition de ${name}"]`);
+	await field.click();
+	await expect(field).toBeFocused();
+	await field.evaluate((el) =>
+		(el as unknown as { executeCommand: (c: string) => void }).executeCommand('selectAll')
+	);
+	await page.keyboard.type(keys, { delay: 30 });
+	await page.keyboard.press('Enter');
+	return page.locator('article.objet').filter({ has: field });
+}
+
 test('V360 — un décimal se tape dans la carte d’une valeur et d’une courbe', async ({ page }) => {
 	for (const [create, name, keys, shown] of CARDS) {
 		await calc(page, create);
-		const card = page.locator('article.objet').filter({
-			has: page.locator(`math-field[aria-label="Définition de ${name}"]`)
-		});
-		const field = card.locator('math-field');
-		await field.click();
-		await page.keyboard.press('ControlOrMeta+a');
-		await page.keyboard.type(keys, { delay: 30 });
-		await page.keyboard.press('Enter');
+		const card = await typeInCard(page, name, keys);
+		await expect
+			.poll(() =>
+				card.locator('math-field').evaluate((el) => (el as unknown as { value: string }).value)
+			)
+			.toBe(shown);
 		await expect(card).toHaveAttribute('data-status', 'ok');
 		await expect(card.locator('.refus')).toHaveCount(0);
-		expect(await field.evaluate((el) => (el as unknown as { value: string }).value), keys).toBe(
-			shown
-		);
 	}
 
-	const card = page.locator('article.objet').filter({
-		has: page.locator('math-field[aria-label="Définition de a"]')
-	});
-	await card.locator('math-field').click();
-	await page.keyboard.press('ControlOrMeta+a');
-	await page.keyboard.type('max(1,2)', { delay: 30 });
-	await page.keyboard.press('Enter');
+	const card = await typeInCard(page, 'a', 'max(1,2)');
 	await expect(card.locator('.refus')).toHaveText('Sépare les valeurs avec « ; » : max(1 ; 2)');
 	await page.screenshot({ path: test.info().outputPath('cartes.png'), fullPage: false });
 });

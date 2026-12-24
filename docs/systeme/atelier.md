@@ -2438,7 +2438,8 @@ valeurs, suites et listes ont la leur depuis le lot 4a, points et courbes depuis
   sans regarder le type de l'objet ; `tidyDecimalCommas` (`tidy-decimal.ts`, commun avec
   `NaturalField`) le fait déjà pendant la frappe, sinon `1,5/2` devenait 1,(5/2). Règle de la
   console (ADR 0046) : `max(1,2)` est refusé, « Sépare les valeurs avec « ; » : max(1 ; 2) »
-  (`commaRefusalLatex`, `decimal-comma.ts`), et rien n'est rangé.
+  (`commaRefusalLatex`, `decimal-comma.ts`), et rien n'est rangé. Le refus d'une carte s'écrit sous le
+  champ, sur toute la largeur (style de `DefinitionField`) : à côté, il débordait et se coupait.
 - **Fonction par morceaux au repos** (chantier `carte-morceaux-lignes`, phase 0 validée par David
   le 2026-11-29) : un morceau par ligne derrière l'accolade (`\begin{cases}`, « pour » devant
   chaque condition, « sinon » en dernier) — sur une ligne, `… pour x ≠ 0, 1 pour x = 0` se lisait

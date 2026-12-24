@@ -124,6 +124,11 @@ describe('une virgule qui voudrait séparer est refusée, rien n’est rangé', 
 			expect(alertOf(card)).toBe('Sépare les valeurs avec « ; » : max(1 ; 2)')
 		);
 		expect(atelier.get(name)?.definition).toBe(before);
+		// Lisible en entier : sous le champ, sans déborder de la carte (vu à l'écran, V360)
+		const refusal = card.querySelector('.refus')!.getBoundingClientRect();
+		const field = card.querySelector('math-field')!.getBoundingClientRect();
+		expect(refusal.top).toBeGreaterThanOrEqual(field.bottom);
+		expect(refusal.right).toBeLessThanOrEqual(card.getBoundingClientRect().right);
 	});
 
 	it('valeur : 1,2,3, redit comme tapé', async () => {

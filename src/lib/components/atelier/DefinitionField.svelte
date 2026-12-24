@@ -510,6 +510,17 @@
 		font-size: 0.875rem;
 		color: var(--color-destructive);
 	}
+	/* Dans une carte, le champ et le refus sont côte à côte (`.membre`, flex) : le refus
+	   passe SOUS le champ, sur toute la largeur, sinon il déborde de la carte et se coupe.
+	   `contain` : sa longueur ne compte pas dans la largeur du champ */
+	:global(.membre:has(> .refus)) {
+		flex-wrap: wrap;
+	}
+	:global(.membre) > .refus {
+		flex: 1 0 100%;
+		order: 1;
+		contain: inline-size;
+	}
 	.champ.cache {
 		display: none;
 	}
