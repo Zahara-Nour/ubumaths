@@ -33,6 +33,11 @@ describe('check:ubumark, blocs (L248)', () => {
 		expect(problemes(liste)).toHaveLength(1);
 		expect(problemes('```python\nprint(1)\n```')).toEqual([]);
 	});
+
+	it('un arbre refusé est vu dans une citation et dans un encadré', () => {
+		expect(problemes('> ```probtree\n> A 0.25\n> ```')).toHaveLength(1);
+		expect(problemes('> [!méthode]\n> ```probtree\n> A 0.25\n> ```')).toHaveLength(1);
+	});
 });
 
 describe('check:ubumark, commandes inconnues de MathLive', () => {

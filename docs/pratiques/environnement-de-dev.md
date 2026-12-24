@@ -627,7 +627,8 @@ _Vérifié le 2026-12-08._
   `patches/mathlive-0.111.4.patch`, déclaré dans `patchedDependencies` (`pnpm-workspace.yaml`) et
   réappliqué à chaque installation. Il corrige les trois fichiers que le site charge
   (`mathlive.mjs`, `mathlive.min.mjs`, `mathlive-ssr.min.mjs`) ; 1,1 Mo parce que deux sont minifiés.
-  Le patch vaut pour cette version **exacte**. À une montée de MathLive : si la version contient
+  Le patch vaut pour cette version **exacte** : Dependabot ignore donc `mathlive`
+  (`.github/dependabot.yml`), sa montée se fait à la main. À une montée de MathLive : si la version contient
   arnog/mathlive#3184, supprimer le fichier et la ligne `patchedDependencies` ; sinon, refaire le
   patch (`pnpm patch mathlive@<version>`, même formule dans les trois fichiers, puis la commande qu'elle affiche).
   Dans les deux cas, `src/lib/utils/__tests__/mathlive-chapeau.test.ts` : ses tests de rendu doivent

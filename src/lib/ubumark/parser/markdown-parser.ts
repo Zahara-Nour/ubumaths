@@ -652,7 +652,8 @@ function parseBlocks(
 	const SPECIALS: {
 		ranges: { startIndex: number; endIndex: number }[];
 		parse: SpecialParse;
-		language: string;
+		// Un langage absent de `SPECIAL_BLOCK_LANGUAGES` ne compile pas
+		language: SpecialBlockLanguage;
 	}[] = [
 		{ ranges: variationBlocks, parse: parseVariationTable, language: 'variation' },
 		{ ranges: probTreeBlocks, parse: parseProbabilityTree, language: 'probtree' },
@@ -2103,16 +2104,19 @@ const SPECIAL_BLOCK_KINDS = [
 	}
 ] as const;
 
+/** Blocs lus hors des listes seulement (`SPECIALS`) */
+const HORS_LISTE_LANGUAGES = ['choix', 'associer', 'trous'] as const;
+
+type SpecialBlockLanguage =
+	(typeof SPECIAL_BLOCK_KINDS)[number]['language'] | (typeof HORS_LISTE_LANGUAGES)[number];
+
 /**
  * Langages des blocs dont la source INVALIDE devient un bloc de code (Q64). Un
  * `code-block` de l'un d'eux est donc un bloc refusé : lu par `pnpm check:ubumark`.
  */
 export const SPECIAL_BLOCK_LANGUAGES: readonly string[] = [
 	...SPECIAL_BLOCK_KINDS.map((kind) => kind.language),
-	// Lus hors des listes seulement (`SPECIALS`)
-	'choix',
-	'associer',
-	'trous'
+	...HORS_LISTE_LANGUAGES
 ];
 
 /**

@@ -33,7 +33,8 @@
 -- 		   set variations = jsonb_set(v.variations, r.champ::text[],
 -- 			to_jsonb(replace(v.variations #>> r.champ::text[], '+\cdots+', '+\dots+')))
 -- 		  from public.exercises e
--- 		 where e.id = v.exercise_id and e.slug = r.slug and v.number = 1;
+-- 		 where e.id = v.exercise_id and e.slug = r.slug and v.number = 1
+-- 		   and v.variations #>> r.champ::text[] is not null;
 -- 	end loop;
 -- end
 -- $maj$;
