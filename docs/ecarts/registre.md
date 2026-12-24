@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V379 · L258 · M82 · C71 · D62 · T62 · E124
+Derniers numéros : V380 · L258 · M82 · C71 · D62 · T62 · E124
 
 ## Écarts
 
@@ -845,3 +845,4 @@ Derniers numéros : V379 · L258 · M82 · C71 · D62 · T62 · E124
 - V377 · bug visible · exercices · Page publique d'un exercice à valeurs tirées (/exercice/<slug>, mode on_demand) : le bouton « Nouveau problème » ne change rien, car la page impose sa graine à ExerciseDisplay (seed), que generateInstance garde. « Régénérer », juste au-dessus, marche. Aucun exercice à valeurs tirées en prod au 2026-12-24 · preuve : à la main · à faire
 - V378 · bug visible · typst · Fiches PDF : un mot composé qui commence par une formule (« ~y~-coordinate ») peut être coupé avant le trait d'union, qui passe seul en début de ligne (« y » puis « -coordinate »). Vu dans le corrigé anglais de « Une famille de paraboles », version autonome. · preuve : à la main · à faire
 - V379 · bug visible · typst · Fiches PDF : un nom de point ou une graduation d'un bloc courbe s'imprime sur la courbe quand elle passe dessus, et devient peu lisible (points A et B de « Une équation du troisième degré », graduations −4, 1 et 5 de « Une famille de paraboles », data/fiches/classiques-1spe-second-degre/classiques). L'écran n'a pas été regardé. · preuve : à la main · à faire
+- V380 · bug visible · typst · Fiches PDF, corrigé : le chapeau d'un angle (`\widehat{FMT}`, écrit `hat(F M T)` en Typst) est décalé vers la gauche d'environ une demi-largeur et couvre le mot d'avant ; police des corrigés (Chiphre Math) seulement, l'énoncé est juste ; reproduit avec `compile-prod.mjs --polices-corrige` · preuve : à la main · à faire
