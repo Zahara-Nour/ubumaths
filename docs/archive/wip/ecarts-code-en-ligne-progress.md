@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, avant toute PR._
+_Mis à jour le 2026-12-24, après #4534. **Lot fini.**_
 
-- **État** : phase 0 validée par David ; corrigé, tests, revue `code-reviewer` et rendu écran + PDF faits ; PR ouverte.
-- **Prochaine action** : `pnpm pr:merger`, puis clore le lot (registre, `ecarts-lots.md`, archivage de ce journal).
+- **État** : V367 et V368 corrigés et clos (#4534, mergée le 2026-12-24) ; en prod au prochain `deploy:prod`.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
 - **Pièges en cours** : le cas du registre (gras autour de `x`) marche déjà dans un paragraphe ; il faut un `_` ou un `*` dans le code pour voir V368.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-code-en-ligne`, `fix/ecarts-code-en-ligne`.
+- **Worktree / branche** : retirés.
 
 ## Constats (sondés le 2026-12-24)
 
