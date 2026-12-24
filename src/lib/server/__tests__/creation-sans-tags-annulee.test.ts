@@ -102,7 +102,7 @@ function fakeLocals({ deletedRows = [{ id: ROW_ID }], tagsFail = true }: Options
 				upload: async () => ({ error: null }),
 				remove: async (paths: string[]) => {
 					removedFiles.push(...paths);
-					return { error: null };
+					return { data: paths.map((name) => ({ name })), error: null };
 				}
 			})
 		}

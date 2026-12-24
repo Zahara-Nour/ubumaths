@@ -8,8 +8,8 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : L252 vérifié, encore vrai sur les quatre routes ; correctif en cours sur la branche.
-- **Prochaine action** : tests rouges, correctif, revue, PR, merge, puis barrer L252.
+- **État** : correctif, tests et deux revues faits (rien de bloquant, deux mineurs corrigés) ; PR ouverte.
+- **Prochaine action** : CI verte, merge, barrer L252, archiver ce journal.
 - **En attente de David** : rien.
 - **Pièges** : la RLS refuse une suppression sans erreur : compter les lignes rendues. Presque-évaluation :
   ne retirer le PDF que si la ligne est bien supprimée.

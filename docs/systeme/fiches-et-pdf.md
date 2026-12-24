@@ -1113,7 +1113,7 @@ titre composé se recompose au prochain enregistrement) ; catégorie, `custom_ti
 (`?version=`), sinon la dernière (ADR 0050) ;
 `section_id` est remappé vers la section copiée. Tout est lu avant d'écrire ; chaque insertion
 vérifie son erreur et ses lignes rendues (`.select`) ; au moindre échec la copie créée par la
-requête est supprimée (nettoyage lui-même vérifié, journalisé sinon) et la route répond 500. Tests :
+requête est supprimée (nettoyage lui-même vérifié ; s'il échoue, il est journalisé et le message dit que la copie existe) et la route répond 500. Tests :
 `duplicate/__tests__/echec-partiel.test.ts`, intégration `duplication-fiche-complete` (colonne par
 colonne) et `cadres-lignes-duplication`.
 

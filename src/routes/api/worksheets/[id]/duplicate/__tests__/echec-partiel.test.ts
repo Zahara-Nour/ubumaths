@@ -281,14 +281,17 @@ describe('dupliquer une fiche : une copie incomplète est supprimée', () => {
 		expect(deletes()).toEqual([{ table: 'worksheets', op: 'delete', filters: [['id', COPY_ID]] }]);
 	});
 
-	it('nettoyage qui ne supprime rien → toujours 500, et l’échec du nettoyage est journalisé', async () => {
+	it('nettoyage qui ne supprime rien → 500 qui dit que la copie existe, échec journalisé', async () => {
 		await expect(
 			duplicate({
 				sectionInsert: OK_SECTION,
 				exerciseInsert: { data: null, error: { message: 'boom' } },
 				worksheetDelete: { data: [], error: null }
 			})
-		).rejects.toMatchObject(ABORTED);
+		).rejects.toMatchObject({
+			status: 500,
+			body: { message: expect.stringContaining('existe déjà') }
+		});
 
 		expect(deletes()).toHaveLength(1);
 		expect(loggerError).toHaveBeenCalledWith(

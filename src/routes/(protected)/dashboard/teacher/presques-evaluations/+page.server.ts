@@ -184,7 +184,12 @@ export const actions: Actions = {
 			metadata.tags
 		);
 		if (tagsOutcome === 'undone') {
-			await locals.supabase.storage.from(STORAGE_BUCKET).remove([storagePath]);
+			const { data: removed, error: removeError } = await locals.supabase.storage
+				.from(STORAGE_BUCKET)
+				.remove([storagePath]);
+			if (removeError || removed?.length !== 1) {
+				logger.error('[parody-evaluations:upload] PDF non retiré :', { storagePath, removeError });
+			}
 			return fail(500, {
 				action: 'upload',
 				error: 'Impossible d’enregistrer les tags : la presque évaluation n’a pas été déposée'

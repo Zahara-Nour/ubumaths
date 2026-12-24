@@ -143,6 +143,7 @@ export const POST: RequestHandler = async ({ locals, params, url }) => {
 				copyId: copyId,
 				error: deleteError
 			});
+			throw error(500, 'La copie existe déjà, mais elle est incomplète');
 		}
 		throw error(500, 'Impossible de dupliquer la fiche : la copie incomplète a été annulée');
 	}
