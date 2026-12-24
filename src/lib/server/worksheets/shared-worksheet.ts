@@ -48,7 +48,10 @@ interface SharedLine {
 // CONSTANTES
 // ============================================================================
 
-/** Ce que le visiteur reçoit d'un exercice, en plus de l'énoncé rempli : rien d'autre ne part */
+/**
+ * Ce que le visiteur reçoit d'un exercice, en plus de l'énoncé rempli : rien d'autre ne part.
+ * `capital_pairs` ne vient pas de la base (`without_exercise_content`) : le serveur l'ajoute.
+ */
 const VISIBLE_KEYS = new Set(['id', 'title', 'generic_functions', 'capital_pairs']);
 
 // ============================================================================

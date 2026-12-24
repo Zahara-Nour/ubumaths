@@ -12,6 +12,7 @@ import { resolveCourseWorksheetByShareToken } from '../course-share-tokens';
 import { load } from '../../../routes/(protected)/dashboard/student/cahier-texte/fiche/[id]/+page.server';
 import { buildWorksheetCopy } from '#lib/worksheets/worksheet-copy.ts';
 import { generateWorksheetTypst } from '#lib/typst/generators/worksheet-generator.ts';
+import { withLineCapitalPairs } from '#lib/server/worksheets/line-contents.ts';
 import { tableMock, versionedLine } from '#lib/server/worksheets/__tests__/table-mock.ts';
 import type { WorksheetWithRelations } from '#lib/types/worksheets.ts';
 
@@ -147,4 +148,10 @@ describe.each(OPEN)('sens de AB : %s', (_, correctionVisible, open) => {
 		expect(text).toContain('"capital_pairs":"product"');
 		expect(text).not.toContain('theme');
 	});
+});
+
+it('thèmes illisibles : les lignes repartent telles quelles, la fiche s’ouvre', async () => {
+	tableMock({ worksheet_exercises: { data: null, error: { message: 'panne' } } });
+	const lines = payload(true).exercises;
+	expect(await withLineCapitalPairs(lines)).toEqual(lines);
 });

@@ -1,18 +1,18 @@
 ---
 title: Écarts, lot fiche-pdf-themes (M82)
 date: 2026-12-24
-status: phase 0, question posée à David
+status: option 1 codée, PR ouverte
 ---
 
 # Lot `fiche-pdf-themes` : le sens de AB dans le PDF d'une fiche partagée
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, avant toute PR._
+_Mis à jour le 2026-12-24, PR ouverte._
 
-- **État** : M82 vérifié, vrai dans le code, sans effet en prod aujourd'hui. Rien de codé.
-- **Prochaine action** : selon la réponse de David, corriger côté serveur (option 1) ou clore.
-- **En attente de David** : corriger maintenant sans migration, ou laisser (question du 2026-12-24).
+- **État** : option 1 codée (accord de David, 2026-12-24), revue et audit sans finding bloquant.
+- **Prochaine action** : PR mergée → clore M82 au registre, lot « fait », archiver ce journal.
+- **En attente de David** : rien.
 - **Pièges** : `line-contents.ts` lit avec le client service, ses appelants sont comptés par
   `line-contents-appelants.test.ts` ; `VISIBLE_KEYS` (`shared-worksheet.ts`) retire toute clé non listée.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-fiche-pdf-themes`, `fix/ecarts-fiche-pdf-themes`.
@@ -44,3 +44,11 @@ Graphes. Aucun PDF n'est donc faux aujourd'hui.
 
 Question d'accès (options 1 et 2) : le lecteur d'une fiche, qui lit déjà l'énoncé, apprendrait en
 plus si AB y est un produit. Personne n'ouvre de fiche en plus.
+
+## Fait (2026-12-24)
+
+David choisit l'option 1. `withLineCapitalPairs` (`line-contents.ts`), appelée par `forVisitor` et
+par la route de l'élève. Thèmes illisibles : journalisé, la fiche s'ouvre en « longueur » (remarque
+de l'audit). Preuves : `sens-ab-lien-partage.test.ts` (quatre chemins, jusqu'au Typst),
+`worksheet-by-share-token.test.ts` (vraie base), `e2e/verifs/fiche-sens-ab-lien.spec.ts` (PDF
+téléchargé par le lien du cahier, image relue).

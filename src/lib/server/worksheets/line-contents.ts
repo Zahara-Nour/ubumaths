@@ -19,6 +19,9 @@ import { EXERCISE_THEME_LINKS, toThemeRefs } from '#lib/server/exercise-themes.t
 import type { CapitalPairs } from '#lib/mathAST/parser/types.ts';
 import { exerciseCapitalPairs } from '#lib/questions/capital-pairs.ts';
 import type { ExerciseVersionContent } from '#lib/types/database-helpers.ts';
+import { createServerLogger } from '#lib/utils/logger.ts';
+
+const logger = createServerLogger('server/worksheets/line-contents');
 
 /** Lignes par requête : la liste part dans l'adresse, dont la longueur est bornée */
 const LINES_PER_QUERY = 100;
@@ -56,6 +59,7 @@ export async function fetchLineContents(
  * Les lignes d'une fiche rendue par la base (lien sans compte, sujet d'évaluation passée), chaque
  * exercice avec le sens de `AB` (`capital_pairs`) d'après ses thèmes. Le sens seul est ajouté,
  * jamais les thèmes : sans lui, le PDF lirait `AB` comme une longueur même en matrices (M82).
+ * Thèmes illisibles : journalisé, et la fiche s'ouvre sans le sens (longueur).
  */
 export async function withLineCapitalPairs<L extends { id: string; exercise?: object | null }>(
 	lines: readonly L[]
@@ -70,7 +74,10 @@ export async function withLineCapitalPairs<L extends { id: string; exercise?: ob
 			.from('worksheet_exercises')
 			.select(`id, exercise:exercises(${EXERCISE_THEME_LINKS})`)
 			.in('id', ids.slice(start, start + LINES_PER_QUERY));
-		if (error) throw new Error(`Thèmes des lignes illisibles : ${error.message}`);
+		if (error) {
+			logger.error('Thèmes des lignes illisibles :', error.message);
+			return [...lines];
+		}
 		for (const line of data ?? []) {
 			meanings.set(line.id, exerciseCapitalPairs(toThemeRefs(line.exercise?.theme_links ?? null)));
 		}

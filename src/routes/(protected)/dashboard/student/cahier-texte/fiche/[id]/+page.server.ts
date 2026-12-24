@@ -10,7 +10,7 @@
  *
  * Toute la décision d'accès est prise en base
  * (`get_assessment_worksheet_for_student`, SECURITY DEFINER) : ici, seulement
- * la forme du paramètre. Sujet encore caché, fiche non citée ou inexistante :
+ * la forme du paramètre, et le sens de `AB` ajouté aux lignes rendues. Sujet encore caché, fiche non citée ou inexistante :
  * même 404.
  */
 
