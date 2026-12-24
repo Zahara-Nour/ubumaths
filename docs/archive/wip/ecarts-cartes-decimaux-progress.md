@@ -1,7 +1,7 @@
 ---
 title: Lot d'écarts cartes-decimaux — un décimal dans un calcul, carte d'une valeur
 date: 2026-12-24
-status: en cours
+status: clos
 ---
 
 # Lot `cartes-decimaux` (V360)
@@ -10,13 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-24._
 
-- **État** : code, tests, doc et contrôle à l'écran faits ; revue sans défaut ; types à 0 erreur.
-- **Prochaine action** : suite navigateur Atelier + calculatrice verte (en trois `--shard`), PR,
-  `pnpm pr:merger`, puis clore le lot (registre, `ecarts-lots.md`).
-- **En attente de David** : rien.
-- **Pièges en cours** : machine chargée = délais dépassés (serveur de dev, tests à 17 s), pas de
-  vrais rouges : rejouer seul. Verrou des types : exit 2, attendre ; `| tail` cache ce code.
-- **Worktree / branche** : `ubumaths-wt-ecarts-cartes-decimaux`, `fix/ecarts-cartes-decimaux`.
+- **État** : lot fini, V360 corrigé par #4530 (mergée le 2026-12-24).
+- **Prochaine action** : aucune.
+- **En attente de David** : le prochain `deploy:prod`, puis barrer V360 au registre.
 
 ## Phase 0 (validée le 2026-12-24)
 
