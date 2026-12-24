@@ -127,6 +127,8 @@ describe('boîtes à outils par niveau', () => {
 		for (const type of ['logic_operation', 'logic_negate', 'calcul_repeter_jusqua', 'calcul_si']) {
 			expect(types, type).toContain(type);
 		}
+		expect(types).toContain('calcul_nombre_aleatoire');
+		expect(typesDe(categories('4e'))).not.toContain('calcul_nombre_aleatoire');
 		expect(categories('3e').some((c) => c.custom === 'VARIABLE')).toBe(true);
 	});
 });
@@ -149,6 +151,7 @@ describe('blocs 4e / 3e dans Blockly', () => {
 			'mettre x à nombre × 2 ; si x > 10 alors [ afficher x − 10 ] sinon [ afficher x ]',
 			'mettre n à 0 ; répéter nombre [ ajouter 1 à n ] ; afficher n',
 			'si reste de nombre par 2 = 0 alors [ afficher 1 ]',
+			'afficher nombre aléatoire entre 1 et (nombre + 6)',
 			'mettre x à nombre ; répéter jusqu’à x > 100 [ mettre x à x × 2 ] ; afficher x',
 			'si nombre > 0 et non (nombre > 10) alors [ afficher 1 ] sinon [ afficher 0 ]'
 		]) {
