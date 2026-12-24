@@ -22,7 +22,7 @@ E = point(0, 4, etiquette="haut-gauche")
 F = point(4, 4, etiquette="haut-gauche")
 G = point(6, 5.6, etiquette="haut-droite")
 H = point(2, 5.6, etiquette="haut")
-K = point(0, 2.667, etiquette="haut-gauche")
+K = point(0, 2.667, etiquette="aucune")
 I = point(1, 2.8, etiquette="bas")
 L = point(2, 2.933, etiquette="bas-droite")
 P = point(6, 2.933, etiquette="droite")
@@ -52,6 +52,7 @@ m4 = segment(point(5.88, 3.69, visible=faux), point(6.12, 3.69, visible=faux))
 m5 = segment(point(5.88, 4.89, visible=faux), point(6.12, 4.89, visible=faux))
 m6 = segment(point(5.88, 4.98, visible=faux), point(6.12, 4.98, visible=faux))
 nd = texte(-1.1, 2.1, "(d)")
+nk = texte(-0.4, 3.05, "K")
 ```
 
 1. Donner les coordonnées des points $F$, $I$ et $J$.

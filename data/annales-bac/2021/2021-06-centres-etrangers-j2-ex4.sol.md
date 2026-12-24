@@ -7,6 +7,8 @@
    La variable aléatoire $X_n$ prend donc les valeurs $1$ et $n+1$.
 2. L'évènement $X_n=1$ se réalise lorsque le test du mélange est négatif, c'est-à-dire lorsqu'aucune des $n$ personnes n'est malade.
 
+   *Remarque :* le sujet ne le dit pas, mais on suppose ici que le test ne se trompe jamais. Le mélange est positif dès qu'une personne est malade, et négatif sinon.
+
    Chaque personne est saine avec la probabilité $1-0{,}05=0{,}95$. Le choix des $n$ personnes est assimilé à un tirage avec remise, donc ces $n$ épreuves sont indépendantes et les probabilités se multiplient :
 
    $$P(X_n=1)=0{,}95^n.$$

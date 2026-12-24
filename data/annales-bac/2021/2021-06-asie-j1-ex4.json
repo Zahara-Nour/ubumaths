@@ -1,5 +1,5 @@
 {
-	"title": "La fonction ln(x² + x + 5/2) et ses deux inflexions",
+	"title": "Lire la courbe d'une dérivée, puis étudier ln(x² + x + 5/2)",
 	"category": "application",
 	"format": "classic",
 	"themes": ["logarithme", "convexite", "derivation", "limites-fonctions", "continuite-tvi"],
@@ -24,6 +24,6 @@
 		"Exercice A du sujet, au choix du candidat.",
 		"Graphique : même fenêtre et même quadrillage que l'officiel, mais un nombre sur deux seulement est écrit sur l'axe des abscisses.",
 		"Partie I : le titre « Courbe de la fonction dérivée f ′ » écrit sur le graphique officiel n'est pas repris dans la figure (la phrase qui la précède le dit déjà).",
-		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires couvre tout l'exercice."
 	]
 }

@@ -12,7 +12,7 @@ Dans le plan muni d'un repère d'origine $O$, on a représenté ci-dessous la co
 x: -2.4 ; 3.4
 y: -0.5 ; 6.6
 grille: 1 ; 1
-taille: grande
+taille: moyenne
 f(x) = exp(x)-x+2*exp(-x)   bleu   nom=\mathcal{C}
 t(x) = 3-2*x   rouge   nom=T
 description: La courbe C descend, coupe l'axe des ordonnées en 3, atteint un minimum d'environ 2,3 pour une abscisse proche de 0,7, puis remonte. La droite T, qui descend, touche la courbe au point (0 ; 3) et passe par le point (1 ; 1).

@@ -37,9 +37,9 @@
    On a $\lim\limits_{x\to+\infty}\dfrac{2}{x}=0$ et, par croissances comparées, $\lim\limits_{x\to+\infty}\dfrac{\ln(x)}{x}=0$. Par somme :
 
    $$\lim\limits_{x\to+\infty}f(x)=0.$$
-3. La fonction $f$ est un quotient $\dfrac{u}{v}$, avec $u(x)=2+\ln(x)$ et $v(x)=x$. Ces deux fonctions sont dérivables sur $]0\,;\,+\infty[$ et $v$ ne s'annule pas. Pour tout $x>0$, on a $u'(x)=\dfrac{1}{x}$ et $v'(x)=1$, donc :
+3. La fonction $f$ est un quotient $\dfrac{u}{v}$, avec $u(x)=2+\ln(x)$ et $v(x)=x$. Ces deux fonctions sont dérivables sur $]0\,;\,+\infty[$ et $v$ ne s'annule pas. Pour tout $x>0$, on a $u'(x)=\dfrac{1}{x}$ et $v'(x)=1$, d'où $u'(x)\times v(x)=1$. Donc :
 
-   $$\begin{array}{rcl}f'(x)&=&\dfrac{\tfrac{1}{x}\times x-(2+\ln(x))\times1}{x^2}\\
+   $$\begin{array}{rcl}f'(x)&=&\dfrac{1-(2+\ln(x))\times1}{x^2}\\
    \;\\
    &=&\dfrac{1-2-\ln(x)}{x^2}\\
    \;\\

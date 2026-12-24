@@ -34,6 +34,8 @@
               n = n + 1
           return n
       ```
+
+      *Remarque :* le programme est prévu pour $E>0$. Si $E=0$, la boucle ne s'arrête jamais : la suite est croissante et tend vers $1$, donc $1-u_n\geqslant0$ pour tout $n.$
    2. Pour $E=10^{-4}$, le programme renvoie $7$.
 
       *Vérification à la calculatrice :* $1-u_6\approx0{,}00024$ est plus grand que $10^{-4}$, et $1-u_7\approx0{,}00006$ est plus petit que $10^{-4}$.
@@ -42,7 +44,9 @@
 
       $$1-u_{n+1}=\dfrac{1+3u_n-4u_n}{1+3u_n}=\dfrac{1-u_n}{1+3u_n}$$
 
-      Or $v_{n+1}=\dfrac{u_{n+1}}{1-u_{n+1}}$, donc :
+      Si $1-u_n$ n'est pas nul, alors $1-u_{n+1}$ ne l'est pas non plus. Or $1-u_0=0{,}5$, qui n'est pas nul. Par récurrence, $1-u_n$ n'est donc jamais nul : la suite $(v_n)$ est bien définie.
+
+      On a $v_{n+1}=\dfrac{u_{n+1}}{1-u_{n+1}}$, donc :
 
       $$v_{n+1}=\dfrac{4u_n}{1+3u_n}\times\dfrac{1+3u_n}{1-u_n}=\dfrac{4u_n}{1-u_n}$$
 

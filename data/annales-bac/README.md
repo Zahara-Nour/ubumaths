@@ -116,6 +116,14 @@ ou `<année>-<mois>-sujet-zero-ex<n>` ; en 2021 seulement, `2021-03-j<jour>-ex<n
 - `figure` : le bord d'un triangle grisé recouvre des tirets tracés avant lui ; une étiquette posée où la courbe coupe l'axe est barrée.
 - `\;\text{aire}`, `\times\;\text{hauteur}` : l'espace fine ne suffit pas. Fraction dans une fraction hors ligne : `\tfrac` à l'intérieur.
 - Programme écrit par nous : l'exécuter tel quel (`from math import exp` compris).
+- `{-}` seulement juste après un crochet ouvrant : après `\,;\,`, il ajoute un blanc. Point après un indice ou un prime en bout de ligne
+  (`$A'$.`) : le mettre dans la formule. « : » après une formule : `$n\;:$`.
+- `figure` : une boucle qui trace une courbe compte 3 objets par tour (130 tours au plus) ; courbe raide près de 0 : pas quadratique ;
+  repère orthogonal : diviser les ordonnées dans les formules et écrire les graduations en `texte`. Un nombre posé sur la courbe l'efface.
+- `variation` en réponse de QCM : un court texte dans l'item (« Tableau 1 : »), une ligne vide, puis le bloc ; flèches sans valeurs `0: \;, bottom`.
+- `courbe`, `taille: grande` : graduations minuscules sur iPhone quand la fenêtre est haute ou large, essayer `moyenne` ou `figure`.
+- Liste interrompue par un paragraphe : reprendre à `3.`, le numéro est gardé.
+- **Titre : ni la réponse, ni la méthode** (limite, nombre d'inflexions, coefficients à trouver, « par deux volumes »), sauf si l'énoncé les donne.
 - Loi binomiale en Terminale complémentaires : `TCOMP-297` (`TCOMP-298` est la loi géométrique). Croissances comparées : pas de point `TCOMP`.
 
 ## Contrôles
@@ -123,6 +131,7 @@ ou `<année>-<mois>-sujet-zero-ex<n>` ; en 2021 seulement, `2021-03-j<jour>-ex<n
 1. `pnpm check:ubumark data/annales-bac/<année>` : 0 problème.
 2. Aperçu : `pnpm voir "/apercu-annales/<base>"` (image iPhone ; lire les tranches). Les formules du bas d'une page longue ne sont pas
    dessinées par la capture : `?fin=<texte de la correction>` (encodé ; texte exact, sinon correction vide) montre la suite à partir de ce texte.
+   Question qui s'ouvre sur une sous-question : `4.%0A%20%20%201.%20On%20calcule` (retour à la ligne compris). `.captures/voir/` est commun à tous.
    LaTeX brut ou blancs partout = machine chargée : relancer la capture. `?fin=` : un début de phrase, pas un numéro seul.
 3. Relire la correction en élève : chaque question a sa réponse, rien n'est utilisé avant d'être établi.
 

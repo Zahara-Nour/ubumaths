@@ -24,6 +24,8 @@
    Le plan passe par $C(0\,;\,1\,;\,2)$, donc $0+1-2+d=0$, d'où $d=1$.
 5. **Réponse a) : les trois vecteurs sont coplanaires.**
 
+   *Remarque :* le sujet ne pose pas de question. Il faut comprendre : « Laquelle de ces affirmations est vraie ? »
+
    On part de la relation de l'énoncé et on retire $\overrightarrow{OA}$ aux deux membres :
 
    $$\begin{array}{rcl}\overrightarrow{AD}&=&2\overrightarrow{OA}\,-\,\overrightarrow{OB}\,-\,\overrightarrow{OC}\\
@@ -32,4 +34,4 @@
 
    Le vecteur $\overrightarrow{AD}$ est une combinaison linéaire de $\overrightarrow{AB}$ et $\overrightarrow{AC}$ : les trois vecteurs sont coplanaires.
 
-   *Pour les autres réponses :* les coordonnées de $D$ sont $(3-2-0\,;\,0-1-1\,;\,6-0-2)$, soit $(1\,;\,-2\,;\,4)$, donc c) est fausse. On en tire $\overrightarrow{AD}\,(0\,;\,-2\,;\,2)$, alors que $\overrightarrow{BC}\,(-2\,;\,0\,;\,2)$, donc b) est fausse. Enfin $\overrightarrow{AC}\,(-1\,;\,1\,;\,0)$ n'est pas colinéaire à $\overrightarrow{AB}\,(1\,;\,1\,;\,-2)$ : les points $A$, $B$ et $C$ ne sont pas alignés, donc d) est fausse.
+   *Pour les autres réponses :* les coordonnées de $D$ sont $(3-2-0\,;\,0-1-1\,;\,6-0-2)$, soit $(1\,;\,-2\,;\,4)$, donc c) est fausse. On en tire $\overrightarrow{AD}\,(0\,;\,-2\,;\,2)$, alors que $\overrightarrow{BC}\,(-2\,;\,0\,;\,2),$ donc b) est fausse. Enfin $\overrightarrow{AC}\,(-1\,;\,1\,;\,0)$ n'est pas colinéaire à $\overrightarrow{AB}\,(1\,;\,1\,;\,-2)$ : les points $A$, $B$ et $C$ ne sont pas alignés, donc d) est fausse.

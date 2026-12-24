@@ -64,7 +64,7 @@
 
       et $\dfrac{5}{3}\approx1{,}67$.
 
-      **Interprétation :** en moyenne, une personne de ce groupe s'est présentée environ $1{,}67$ fois à l'examen avant de le réussir.
+      **Interprétation :** en moyenne, une personne de ce groupe s'est présentée environ $1{,}67$ fois à l'examen jusqu'à sa réussite.
 4.
    1. Pour chaque personne choisie, la probabilité de ne pas avoir réussi à la troisième présentation est $1-\dfrac{1}{6}=\dfrac{5}{6}$. Les $n$ choix sont indépendants, donc $\left(\dfrac{5}{6}\right)^n$ est la probabilité qu'aucune des $n$ personnes n'ait réussi à la troisième présentation.
 

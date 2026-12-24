@@ -10,6 +10,6 @@
 		"Aucun PDF officiel : comparé à la version typ et à l'image.",
 		"Réponses A à D présentées en liste a) à d).",
 		"« Une réponse exacte rapporte un point » (barème) retiré de la consigne.",
-		"Question 5 : le sujet ne pose pas de question après la définition du point D ; gardé tel quel."
+		"Question 5 : le sujet ne pose pas de question après la définition du point D (vérifié sur tex, typ et image) ; gardé tel quel, signalé à l'élève par une remarque."
 	]
 }

@@ -1,5 +1,5 @@
 {
-	"title": "Mélanger les prélèvements pour dépister moins cher",
+	"title": "Mélanger les prélèvements avant de dépister une maladie",
 	"category": "synthese",
 	"format": "classic",
 	"themes": [
@@ -26,7 +26,7 @@
 		"Exercice A (au choix du candidat).",
 		"A.1 : « Montrer Xn prend » corrigé en « Montrer que Xn prend ». B.2 : « On rappelle lim » complété en « On rappelle que lim ».",
 		"B.3 : solution notée alpha, comme dans le PDF officiel (« a » dans la source de travail).",
-		"Le sujet suppose sans le dire que le test ne se trompe jamais (positif dès qu'une personne du mélange est malade) ; la correction l'utilise.",
+		"Le sujet suppose sans le dire que le test ne se trompe jamais (positif dès qu'une personne du mélange est malade) ; la correction l'utilise et le signale à l'élève par une remarque.",
 		"Points TCOMP non ajoutés : hésitation, l'espérance d'une variable quelconque et la limite de f sont à la marge du programme."
 	]
 }

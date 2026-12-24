@@ -1,4 +1,4 @@
-Une chaîne de fabrication produit des pièces mécaniques. On estime que 5 % des pièces produites par cette chaîne sont défectueuses.
+Une chaîne de fabrication produit des pièces mécaniques. On estime que $5\,\%$ des pièces produites par cette chaîne sont défectueuses.
 
 Un ingénieur a mis au point un test à appliquer aux pièces. Ce test a deux résultats possibles : « positif » ou bien « négatif ».
 

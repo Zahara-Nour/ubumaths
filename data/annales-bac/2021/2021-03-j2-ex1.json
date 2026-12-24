@@ -8,7 +8,7 @@
 	"official": null,
 	"notes": [
 		"Aucun PDF officiel : texte recoupé entre les trois versions de la source (tex, typ, image).",
-		"Question 3 : la dernière réponse porte deux fois la lettre b dans une des versions, corrigé en d.",
+		"Question 3 : la dernière réponse porte la lettre b (déjà prise) dans la source tex et sur l'image, d dans la version Typst : d gardé.",
 		"Barème de la consigne retiré (« Une réponse exacte rapporte un point »).",
 		"Points TCOMP ajoutés : le programme de Terminale complémentaires couvre tout l'exercice."
 	]

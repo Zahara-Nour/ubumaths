@@ -34,10 +34,10 @@
       $$\lim\limits_{n\to+\infty}u_n=4\,000.$$
 4. **On modélise la situation par la suite $(u_n)$.** Baisser de $5\,\%$, c'est multiplier par $0{,}95.$ On ajoute ensuite $200$ individus à la fin de l'année. Si $u_n$ est le nombre d'individus à la fin de l'année $2020+n$, alors $u_0=10\,000$ et $u_{n+1}=0{,}95u_n+200$ : c'est bien la suite étudiée.
 
-   **L'espèce ne s'éteint pas.** D'après la question 2, $u_n>4\,000$ pour tout entier naturel $n$ : il reste toujours plus de $4\,000$ individus.
+   **L'espèce ne s'éteint pas.** D'après la question 2, $u_n>4\,000$ pour tout entier naturel $n$ : à la fin de chaque année, il reste plus de $4\,000$ individus.
 
    **Plus de la moitié de la population disparaît.** La moitié de la population de départ est $5\,000.$ Or la suite $(u_n)$ est décroissante et sa limite est $4\,000$, qui est plus petit que $5\,000.$ À partir d'un certain rang, on a donc $u_n<5\,000.$
 
-   À la calculatrice, $u_{34}\approx5\,049$ et $u_{35}\approx4\,997$ : la population passe sous la moitié de l'effectif de départ à la fin de l'année 2055.
+   À la calculatrice, $u_{34}\approx5\,049$ et $u_{35}\approx4\,997$ : selon ce modèle, l'année 2055 est la première qui se termine avec moins de la moitié de l'effectif de départ.
 
-   Selon ce modèle, **l'affirmation de la responsable est donc exacte**.
+   **L'affirmation de la responsable est donc exacte**, d'après ce modèle.

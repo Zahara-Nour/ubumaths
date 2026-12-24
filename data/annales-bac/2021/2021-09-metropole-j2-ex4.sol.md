@@ -39,7 +39,7 @@
 
       **Initialisation.** $u_0=16$ et $16\geqslant5$, donc $\mathcal{P}(0)$ est vraie.
 
-      **Hérédité.** Soit $n$ un entier naturel tel que $\mathcal{P}(n)$ est vraie, c'est-à-dire $u_n\geqslant5$. On sait aussi que $v_n\geqslant5.$ On en déduit :
+      **Hérédité.** Soit $n$ un entier naturel tel que $\mathcal{P}(n)$ est vraie, c'est-à-dire $u_n\geqslant5$. D'après le résultat admis à la question b, on a aussi $v_n\geqslant5.$ On en déduit :
 
       $$3u_n+2v_n\geqslant3\times5+2\times5=25$$
 
