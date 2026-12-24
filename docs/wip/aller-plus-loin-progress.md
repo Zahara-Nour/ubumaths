@@ -9,8 +9,9 @@ _Mis à jour le 2026-12-24, pilote « Suites » publié en brouillon._
   locale et simulation sur la prod réussis, rendu vu en PDF et à largeur de téléphone. **Publié en prod par David le
   2026-12-24**, en brouillon : fiche Applications `2d043bf5` complétée, « Pour aller plus loin » `11ba7893`.
 - **Prochaine action** : corriger d'après la relecture de David, puis thème suivant.
-- **En attente de David** : relire les deux fiches ; tag « grand classique » aussi sur « Balle qui rebondit »
-  et « Pyramide de gobelets » ? Un `pnpm deploy:prod` quand il veut.
+- **En attente de David** : relire les deux fiches. Un `pnpm deploy:prod` quand il veut.
+- **Tranché (David, 2026-12-24)** : pas de tag « grand classique » sur « Balle qui rebondit » ni sur
+  « Pyramide de gobelets ».
 - **Pièges** : la case « Hors programme » n'existe à l'écran en prod qu'après le déploiement.
   La base refuse la case et un point du programme ensemble : retirer les points, puis cocher.
   La note du prof reste dans sa table : la ligne `exercises` est lue par les élèves.
