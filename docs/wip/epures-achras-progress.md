@@ -2,19 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, L1 tranchée et codée (point au hasard sur un cercle), L2 validée._
+_Mis à jour le 2026-12-24, phase 0 du lot 2 validée, point au hasard sur un cercle mergé (#4523)._
 
 - **État** : étapes 1 à 4 finies, récréation mergée (#4519), le jeu `/games/epures` part au prochain
-  `deploy:prod`. Expressions imbriquées et libres admises dans une épure (#4521, mergée).
-- **Prochaine action** : merger la PR de `feat/epures-achras-point-libre` (revue faite, corrigée) ; puis L2 bis et L3,
-  puis les modèles, puis l'épure du jour et le classement de l'école.
-- **En attente de David** : **L2 bis** (posée) : les deux tangentes en 4e plutôt qu'en 2de ? Puis L3, le carré
-  (pas encore posée). Et le `deploy:prod`, quand il veut.
+  `deploy:prod`. Juge prêt pour le lot 2 (#4521, #4523). Phase 0 du lot 2 entièrement tranchée (§ Lot 2).
+- **Prochaine action** : écrire les 3 modèles du lot 2 (centre d'un cercle nu, 6e, 5 gestes ; tangente en A, centre
+  donné, 4e, 4 gestes ; tangente en A, centre inconnu, 4e, 3 gestes), comme le lot 1 (§ Étape 2) ; puis l'épure du
+  jour et le classement de l'école ; puis lot 3 (carré, figures longues).
+- **En attente de David** : rien (le `deploy:prod`, quand il veut ; il doit précéder la publication des modèles du
+  lot 2, dont le juge n'est pas encore en prod).
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; tout point dont la solution se
   sert doit être dans la fenêtre ; centre d'un cercle : `c = cercle_circonscrit(A, B, D)`, jamais un centre
   O caché (« déjà dans la figure »).
-- **Worktree** : `ubumaths-wt-epures-achras` jusqu'au merge ; en ouvrir un neuf pour les modèles.
+- **Worktree** : aucun ; en ouvrir un neuf pour les modèles.
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 3 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
@@ -347,10 +348,12 @@ Ces nombres sont ceux des solutions essayées, pas des minimums prouvés.
   d'un cercle nu (5 gestes, 6e) ; tangente en A, centre donné (4 gestes, 2de) ; tangente en A, centre inconnu
   (3 gestes, 2de, plus difficile). Niveaux vérifiés ensuite : centre confirmé en 6e (cercle
   circonscrit) ; « tangente » à un cercle absente du collège et de la 2de (trouvée en 1re technologique seulement).
-- **L2 bis** (posée, sans réponse) : mettre les deux tangentes en **4e** (angle droit inscrit dans un demi-cercle),
-  énoncé « la droite qui passe par A et qui est perpendiculaire au rayon [OA] », le mot tangente en complément ?
-  À vérifier avant d'écrire : les 3 gestes à centre inconnu se justifient-ils avec des notions de 4e ?
-- **L3** (sans réponse) : le carré : étendre l'épure à `carre`, ou le laisser hors du lot ?
+- **L2 bis** : niveau des tangentes ? → **4e (David, 2026-12-24)**, énoncé « Trace la droite qui passe par A et qui est
+  perpendiculaire au rayon [OA] », le mot tangente en complément. Les 3 gestes à centre inconnu (P quelconque sur le
+  cercle ; cercle de centre P passant par A, qui recoupe en B ; cercle de centre A passant par B, qui recoupe le
+  premier en C ; droite (AC)) se démontrent par triangles isocèles et somme des angles : 4e possible.
+- **L3** : le carré ? → **hors du lot 2 (David, 2026-12-24)**, gardé pour un lot 3 de figures longues (hexagone,
+  carré inscrit) ; il faudra étendre l'épure à `carre`.
 
 **Revue Opus de L1 (2026-12-24)** : un bloquant, corrigé. Le croisement d'un trait à l'œil avec un cercle passait
 pour un point libre et transmettait la position devinée (diamètres refaits sur leurs bouts : centre à l'œil jugé
