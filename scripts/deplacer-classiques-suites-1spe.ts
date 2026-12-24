@@ -16,6 +16,7 @@
  *   pnpm tsx scripts/deplacer-classiques-suites-1spe.ts --publier       # écrit en prod (David)
  */
 
+import { execFileSync } from 'node:child_process';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { config } from 'dotenv';
 import {
@@ -118,7 +119,23 @@ async function lireSource(supabase: SB, id: string): Promise<Source> {
 	return { fiche, sectionId, lignes: parTitre };
 }
 
-/** La base accepte-t-elle la catégorie ? Et la fiche cible n'existe pas encore */
+/**
+ * Le site en prod connaît-il la catégorie ? Sinon son schéma de réponse refuse la fiche, et toute la
+ * liste des fiches du prof répond 500.
+ */
+function verifierDeploiement(): void {
+	const git = (...args: string[]) =>
+		execFileSync('git', args, { cwd: import.meta.dirname, encoding: 'utf8' });
+	git('fetch', '--quiet', 'origin', 'production');
+	const code = git('show', 'FETCH_HEAD:src/lib/worksheets/worksheet-title.ts');
+	if (code.includes("'classics'")) return;
+	const message =
+		'Le code en prod ne connaît pas « Grands classiques » : faire `pnpm deploy:prod` avant';
+	if (PUBLIER) throw new Error(message);
+	console.warn(`  ⚠️ ${message}\n`);
+}
+
+/** La fiche cible n'existe pas encore */
 async function verifierCible(supabase: SB): Promise<void> {
 	const { data, error } = await supabase.from('worksheets').select('id').eq('title', TITRE_CIBLE);
 	if (error) throw new Error(`Lecture des fiches impossible : ${error.message}`);
@@ -397,6 +414,7 @@ async function main(): Promise<void> {
 
 	await verifierCible(supabase);
 	if (ESSAI_LOCAL) return essaiLocal(supabase);
+	verifierDeploiement();
 
 	const source = await lireSource(supabase, FICHE_SOURCE);
 	const notions = await lireNotions(supabase, FICHE_SOURCE);
