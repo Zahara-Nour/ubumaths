@@ -1,0 +1,22 @@
+{
+	"title": "Volume d'un tétraèdre logé dans un prisme droit",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-365",
+		"TSPE-369",
+		"TSPE-562",
+		"TSPE-352",
+		"TSPE-355",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": "23-MATJ1G11",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"Figure : le texte source trace un segment [BG] qui n'existe pas sur la figure officielle ; il n'est pas repris. Perspective très légèrement redressée (arêtes parallèles dessinées parallèles)."
+	]
+}

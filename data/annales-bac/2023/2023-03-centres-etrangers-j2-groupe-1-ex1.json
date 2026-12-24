@@ -1,0 +1,24 @@
+{
+	"title": "Cinq questions : primitive, inflexion, urnes et somme",
+	"category": "application",
+	"format": "mcq",
+	"themes": ["primitives", "convexite", "limites-fonctions", "probabilites-conditionnelles"],
+	"points": [
+		"TSPE-413",
+		"TSPE-462",
+		"TSPE-419",
+		"TSPE-587",
+		"TSPE-581",
+		"TSPE-616",
+		"TSPE-617",
+		"1SPE-380"
+	],
+	"tags": ["python"],
+	"official": "23-MATJ2G11",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"Question 1, réponse d : le texte source écrit (2/x)e^(x²), l'officiel (1/2)x e^(x²) ; officiel suivi.",
+		"Question 2 : le sujet ne donne pas l'expression de f ; courbe tracée avec 10(x − 1)e^(−x/2), qui a son maximum en 3 et son point d'inflexion en 5. La courbe est nommée C comme dans le texte (la version agrandie écrit y = f(x) à côté). Sur iPhone, les abscisses ne sont chiffrées que de 2 en 2 (de 1 en 1 sur l'officiel).",
+		"Les réponses A, B, C, D du sujet sont affichées a), b), c), d)."
+	]
+}

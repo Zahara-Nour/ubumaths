@@ -1,0 +1,14 @@
+{
+	"title": "Cinq questions sur une urne de billes et un jeu payant",
+	"category": "application",
+	"format": "mcq",
+	"themes": ["probabilites-simples", "probabilites-conditionnelles", "variables-aleatoires"],
+	"points": ["TSPE-616", "1SPE-353", "1SPE-354", "TCOMP-302"],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Réponses A à D du sujet affichées a) à d).",
+		"Q3 : « P(G = 5) » mis en italique comme dans les questions 4 et 5.",
+		"Peu de points de Terminale : l'exercice relève surtout des probabilités de 1re."
+	]
+}

@@ -1,0 +1,22 @@
+{
+	"title": "Trois affirmations sur une population de bactéries",
+	"category": "application",
+	"format": "true_false",
+	"themes": ["derivation", "exponentielle", "limites-fonctions", "continuite-tvi"],
+	"points": [
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-581",
+		"TSPE-583",
+		"TSPE-430",
+		"TCOMP-229",
+		"TCOMP-230",
+		"TCOMP-233"
+	],
+	"tags": [],
+	"official": "23-MATJ1G11",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"Catégorie : application ou recherche (aucune question intermédiaire) ; application retenue, l'étude d'une seule fonction répond à tout."
+	]
+}

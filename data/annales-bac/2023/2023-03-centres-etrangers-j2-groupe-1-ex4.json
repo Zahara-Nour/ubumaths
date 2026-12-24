@@ -1,0 +1,23 @@
+{
+	"title": "Un jeu télévisé à programmer ou non",
+	"category": "recherche",
+	"format": "classic",
+	"themes": ["loi-binomiale", "variables-aleatoires"],
+	"points": [
+		"TSPE-508",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-620",
+		"TSPE-526",
+		"1SPE-355",
+		"1SPE-358",
+		"TCOMP-367",
+		"TCOMP-297"
+	],
+	"tags": [],
+	"official": "23-MATJ2G11",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"L'indépendance des qualifications n'est pas écrite dans le sujet (« ne dépend que du hasard ») : supposée dans la correction."
+	]
+}

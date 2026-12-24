@@ -1,0 +1,15 @@
+{
+	"title": "Cinq questions : suite, dérivée, primitive, Python, urne",
+	"category": "application",
+	"format": "mcq",
+	"themes": ["limites-suites", "derivation", "primitives", "continuite-tvi", "loi-binomiale"],
+	"points": ["TSPE-579", "TSPE-413", "TSPE-462", "1SPE-283", "TSPE-433", "TSPE-618", "TSPE-510"],
+	"tags": ["python"],
+	"official": "23-MATJ1G11",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"Question 3 : dans la version agrandie, les réponses sont dans l'ordre positive, négative, croissante sur ]−∞ ; 1], croissante sur R, sans doute parce que le tableau à deux colonnes y a été mis en liste ; ordre du texte source gardé (la bonne réponse reste a).",
+		"Question 3 : le tableau de l'officiel a une seule flèche, avec 0 placé dessus ; notre bloc en dessine deux, de −∞ à 0 puis de 0 à +∞.",
+		"TSPE-462 (notion de primitive) est un point « connaissance » : aucun savoir-faire ne couvre la question 3."
+	]
+}
