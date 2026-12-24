@@ -8,7 +8,7 @@ _Mis à jour le 2026-12-24, lot 2 mergé (#4543), rangé et publié en prod._
   (0.174.0). Lot 2 : juge prêt (#4521, #4523), 3 modèles dans `scripts/questions/epures-lot2` (§ Les modèles du
   lot 2), **publiés** en prod (2026-12-24), ajoutés à `MODELES_DU_JOUR`. Épure du jour et classement : en prod (0.175.0).
 - **Prochaine action** : lot 3 (figures longues), phase 0 écrite (§ Lot 3) ; coder après les réponses de David.
-- **En attente de David** : questions F2 à F4 du lot 3, une par message ; et `deploy:prod`, plutôt le soir (liste du jour à dix constructions : il peut changer l'épure
+- **En attente de David** : questions F3 et F4 du lot 3, une par message ; et `deploy:prod`, plutôt le soir (liste du jour à dix constructions : il peut changer l'épure
   du jour en cours). Ne bloque pas le lot 3.
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; tout point dont la solution se
@@ -489,6 +489,8 @@ côtés se tracent en segments entre deux sommets construits, et comptent comme 
 
 - **F1** : quelles figures dans le lot 3 ? → **Les quatre conseillées (David, 2026-12-24)** : triangle
   équilatéral, carré et hexagone inscrits dans un cercle, carré de côté [AB].
-- **F2** : un côté tracé en droite (qui dépasse) est-il accepté, ou faut-il des segments ? →
+- **F2** : un côté tracé en droite (qui dépasse) est-il accepté, ou faut-il des segments ? → **Des segments (David,
+  2026-12-24)** ; quatre droites par les bons sommets : faux, « Tes côtés dépassent : trace-les avec l’outil Segment. »
+  Les droites restent permises pour la construction.
 - **F3** : niveau de chaque modèle ? →
 - **F4** : seulement dans l'épure du jour (comme le lot 2), ou aussi dans la campagne ? →
