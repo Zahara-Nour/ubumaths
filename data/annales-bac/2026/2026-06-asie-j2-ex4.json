@@ -1,0 +1,27 @@
+{
+	"title": "Vrai ou faux : convexité, jetons, arbre et équation",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": [
+		"convexite",
+		"denombrement",
+		"probabilites-conditionnelles",
+		"equations-differentielles"
+	],
+	"points": [
+		"TSPE-413",
+		"TSPE-420",
+		"TSPE-318",
+		"TSPE-319",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-473",
+		"TSPE-470"
+	],
+	"tags": [],
+	"official": "26-MATJ2JA1",
+	"notes": [
+		"Affirmation 4 : aucun point TSPE ne dit « vérifier qu'une fonction est solution d'une équation différentielle » ; TSPE-473 est le plus proche.",
+		"Affirmation 5 : « où C est une constante réelle », à côté de la formule dans le sujet, passe dessous."
+	]
+}

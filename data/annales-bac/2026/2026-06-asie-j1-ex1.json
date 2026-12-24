@@ -1,0 +1,26 @@
+{
+	"title": "Un tireur à l'arc vise le centre de la cible",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "suites", "limites-suites"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-387",
+		"1SPE-225",
+		"TSPE-577",
+		"TSPE-392",
+		"TSPE-596",
+		"TCOMP-302",
+		"TCOMP-209",
+		"TCOMP-239"
+	],
+	"tags": ["python"],
+	"official": "26-MATJ1JA1",
+	"notes": [
+		"« événement » et « évènement », mêlés dans le sujet, écrits « évènement » partout.",
+		"Question 7 : la source de travail écrit « p_n > 0,6 », le PDF officiel « p_n ⩾ 0,6 » ; l'officiel est suivi (mêmes solutions).",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}
