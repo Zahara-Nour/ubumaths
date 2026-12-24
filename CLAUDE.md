@@ -37,6 +37,7 @@ pnpm prevenir <lien | question | geste "…">   # la session ATTEND un geste de 
 pnpm retours [<n> | --liste]        # retours du bouton « Signaler » → pratiques/signaler-depuis-la-page.md
 pnpm ecarts [rejouer | ajouter … | lancer]   # registre des écarts → pratiques/registre-des-ecarts.md
 pnpm outils [lancer | reserver <lot>] [--essai]   # lots des outils manquants → skill /prendre-outil
+pnpm classiques [lancer | reserver <lot>] [--essai]   # chapitres des grands classiques → skill /classiques-chapitre
 pnpm nuit                           # bilan de la tâche de nuit → pratiques/tache-de-nuit.md
 pnpm maintenance:on / :off          # mode maintenance prod
 pnpm pr:merger [<n>] [--essai]      # attend la CI, merge, retire worktree et branche → git-workflow.md § 3

@@ -1,0 +1,76 @@
+{
+  "grade": "1_SPE",
+  "noeuds": {
+    "generalites": {
+      "id": "4c4951c2-b67d-433e-980e-cba64674d5df",
+      "nom": "Généralités sur les suites"
+    },
+    "recurrence": {
+      "id": "449e0fb8-72d2-4db3-a686-341c2282e011",
+      "nom": "explicite ou par récurrence"
+    },
+    "sommes": {
+      "id": "079e789c-e1a3-4431-bd59-90452a11c739",
+      "nom": "sommes de termes"
+    },
+    "arithmetiques": {
+      "id": "7ed1251c-fd0a-4319-8715-aeac8e2dee22",
+      "nom": "Suites arithmétiques"
+    },
+    "ariSomme": {
+      "id": "3890b49e-ea75-49dd-8ecf-8a82671a79f1",
+      "nom": "somme des termes"
+    },
+    "geometriques": {
+      "id": "c90700c5-6111-437b-b66f-fdc76f3b1720",
+      "nom": "Suites géométriques"
+    },
+    "geoTerme": {
+      "id": "c89e6615-e4f2-447e-baba-ac49c14dee5a",
+      "nom": "terme général"
+    },
+    "geoSomme": {
+      "id": "2adca282-538d-4779-81aa-84b368d1765f",
+      "nom": "somme des termes"
+    },
+    "modeles": {
+      "id": "2e8fffa8-99c2-4048-a96a-a3311925645f",
+      "nom": "Modèles d'évolution"
+    },
+    "limite": {
+      "id": "2ba0557b-7f27-484b-b83a-d1a9f5152000",
+      "nom": "définition"
+    },
+    "comparaison": {
+      "id": "ba3205ae-97dc-4c6c-abef-189e283a124a",
+      "nom": "comparaison et encadrement"
+    },
+    "monotone": {
+      "id": "d86c81aa-42e8-40a7-9e89-1de80aff78a9",
+      "nom": "convergence monotone"
+    },
+    "raisonnement": {
+      "id": "008029cb-f064-42a3-b10e-6d3f9f05f000",
+      "nom": "structure d'une récurrence"
+    },
+    "pointFixe": {
+      "id": "ea5971b4-0faa-43ba-9275-762abc484fc8",
+      "nom": "point fixe"
+    },
+    "ordre2": {
+      "id": "10d66144-db57-4b7b-a42b-42bded4cc40f",
+      "nom": "récurrence linéaire d'ordre 2"
+    }
+  },
+  "notions": [
+    "generalites",
+    "arithmetiques",
+    "geometriques"
+  ],
+  "deja_en_base": [
+    {
+      "id": "dceb1b40-0ae1-441a-9088-8b08bf1bad96",
+      "titre": "La légende de l'échiquier"
+    }
+  ]
+}

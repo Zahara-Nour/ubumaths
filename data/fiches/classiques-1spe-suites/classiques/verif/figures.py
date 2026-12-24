@@ -1,6 +1,6 @@
 """Blocs ```figure des énoncés, coordonnées CALCULÉES (jamais à la main).
 
-Usage : scripts/fiches/.venv/bin/python -I data/fiches/suites-classiques-1spe/applications/verif/figures.py
+Usage : scripts/fiches/.venv/bin/python -I data/fiches/classiques-1spe-suites/classiques/verif/figures.py
 Affiche les blocs ; `assert_all.py` vérifie que les énoncés contiennent exactement ces blocs.
 """
 

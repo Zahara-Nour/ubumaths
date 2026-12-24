@@ -3,7 +3,7 @@
 UNE assertion par résultat écrit dans les corrigés (sol/ et sol-en/, mêmes nombres).
 Les programmes sont LUS dans les .md et exécutés ; ceux des énoncés, à trous, doivent
 redonner exactement celui du corrigé une fois les pointillés remplis.
-Usage : scripts/fiches/.venv/bin/python -I data/fiches/suites-classiques-1spe/plus-loin/verif/assert_all.py
+Usage : scripts/fiches/.venv/bin/python -I data/fiches/classiques-1spe-suites/plus-loin/verif/assert_all.py
 """
 
 import json
