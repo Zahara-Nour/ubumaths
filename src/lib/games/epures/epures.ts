@@ -52,8 +52,11 @@ export interface Epure extends FigureEpure {
 	numero: number;
 }
 
-/** Ce qui désigne l'épure jouée : son numéro dans la campagne, ou la date de l'épure du jour */
-export type PartieEpure = { numero: number } | { date: string };
+/**
+ * Ce qui désigne l'épure jouée : son numéro dans la campagne, ou la date de l'épure du jour et
+ * l'empreinte de sa figure (un modèle publié en journée change l'épure du jour)
+ */
+export type PartieEpure = { numero: number } | { date: string; empreinte: string };
 
 export interface JugementEpure {
 	verdict: VerdictEpure;

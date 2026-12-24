@@ -18,6 +18,7 @@
  * @module server/games/epures-modeles
  */
 
+import { createHash } from 'node:crypto';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 import type { Epure, FigureEpure } from '#lib/games/epures/epures.ts';
@@ -39,6 +40,8 @@ export interface EpureDuModele extends Epure {
 
 export interface EpureDuJour extends FigureEpure {
 	templateId: string;
+	/** Change dès que la figure change : l'envoi de l'élève la rappelle */
+	empreinte: string;
 }
 
 interface Place {
@@ -202,7 +205,10 @@ export async function lireEpureDuJour(
 			GRAINE_DU_JOUR + rang,
 			`Épure du ${date}`
 		);
-		if (figure !== null) return { ...figure, templateId: modele.id };
+		if (figure !== null) {
+			const empreinte = createHash('sha256').update(figure.source).digest('hex').slice(0, 16);
+			return { ...figure, templateId: modele.id, empreinte };
+		}
 	}
 	return null;
 }

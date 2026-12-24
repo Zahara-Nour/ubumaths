@@ -235,12 +235,13 @@ describe('Épure : après « Vérifier »', () => {
 	it('épure du jour : la date part, la réussite enregistrée est annoncée', async () => {
 		const f = serveur(json({ verdict: 'gagnee', recompense: 'deja_gagnee' }));
 		const suites = { onenregistree: vi.fn(), onperimee: vi.fn() };
-		await ouvrir(true, { date: '2026-12-24' }, suites);
+		await ouvrir(true, { date: '2026-12-24', empreinte: 'a1' }, suites);
 		await mediatrice();
 		await bouton('Vérifier').click();
 		await vi.waitFor(() => expect(suites.onenregistree).toHaveBeenCalledOnce());
 		expect(corps(f, 0)).toEqual({
 			date: '2026-12-24',
+			empreinte: 'a1',
 			construction: expect.stringContaining('droite(')
 		});
 		expect(suites.onperimee).not.toHaveBeenCalled();
@@ -250,7 +251,7 @@ describe('Épure : après « Vérifier »', () => {
 		for (const tracer of [mediatrice, cercles]) {
 			serveur(new Response('{"error":"epure_perimee"}', { status: 409 }));
 			const suites = { onenregistree: vi.fn(), onperimee: vi.fn() };
-			await ouvrir(true, { date: '2026-12-23' }, suites);
+			await ouvrir(true, { date: '2026-12-23', empreinte: 'a1' }, suites);
 			await tracer();
 			await bouton('Vérifier').click();
 			await vi.waitFor(() => expect(suites.onperimee).toHaveBeenCalledOnce());

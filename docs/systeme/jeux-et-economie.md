@@ -590,7 +590,8 @@ _Vérifié le 2026-12-19._
      date ; publier ou dépublier un modèle change donc l'épure du jour en cours. Un modèle créé s'ajoute à cette liste
      à la main (un test le rappelle dès que son fichier a un `id`). Gagnée, elle s'écrit dans `epures_daily_wins`
      **avant** la réponse et la gidouille : si l'écriture échoue (500), l'élève renvoie tout. Celle d'hier (409
-     `epure_perimee`) compte comme réponse, sans gidouille ni classement ; une date future ou impossible rend 400.
+     `epure_perimee`) compte comme réponse, sans gidouille ni classement ; une date future ou impossible rend 400. La page renvoie l'`empreinte` de la
+     figure : changée entre-temps, 404 et rien n'est compté.
    - **Cache-cache** : `soloRewardValue` / `duelRewardValue` (`src/lib/games/polonais-masque/reward.ts`) :
      solo contre le Galopin 1, contre le Czar 3, duel gagné 4 ; +1 pour les fractions, les figures et
      les courbes (au plus 5). Solo : la partie vit dans le navigateur, qui déclare la victoire

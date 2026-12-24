@@ -4,7 +4,7 @@
  *
  * AUTH : élève connecté, consentement parental (`play_games`).
  *
- * CORPS : `{ numero, construction, renvoi? }` (campagne) ou `{ date, construction, renvoi? }`
+ * CORPS : `{ numero, construction, renvoi? }` (campagne) ou `{ date, empreinte, construction, renvoi? }`
  * (épure du jour) (Zod `epuresConstructionSchema`).
  *
  * Le serveur retire l'épure de son modèle publié et rejuge la construction
@@ -18,7 +18,7 @@
  *
  * ERREURS : 429 (plus de 20 constructions par minute), 400 (corps invalide,
  * `{ error: 'construction_illisible' | 'date_invalide' }`), 401, 403, 404
- * (`{ error: 'epure_indisponible' }` : modèle dépublié), 409 (`{ error: 'epure_perimee' }` :
+ * (`{ error: 'epure_indisponible' }` : modèle dépublié, ou épure du jour changée), 409 (`{ error: 'epure_perimee' }` :
  * l'épure d'hier rendue après minuit), 500.
  */
 

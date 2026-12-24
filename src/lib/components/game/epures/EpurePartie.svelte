@@ -165,7 +165,8 @@
 			await dernierEnvoi;
 			const reponse = await poster(renvoi ? { ...corps, renvoi: true } : corps);
 			if (reponse.status === 409) {
-				envoi = { etat: 'aucun' };
+				// Lu seulement si le parent n'a pas pu charger la nouvelle épure
+				envoi = { etat: 'perimee' };
 				onperimee?.();
 				return;
 			}

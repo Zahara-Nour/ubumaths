@@ -338,7 +338,7 @@ describe('Épure du jour et classement de l’école', () => {
 		try {
 			const maintenant = new Date();
 			const date = dateDuJour(maintenant);
-			const { source } = (await lireEpureDuJour(client(), date))!;
+			const { source, empreinte } = (await lireEpureDuJour(client(), date))!;
 			const construction = serializeConstructionAnswer(constructionShapes(source).epure!.solution);
 			const deps = {
 				service,
@@ -350,7 +350,9 @@ describe('Épure du jour et classement de l’école', () => {
 			};
 			const gains = [];
 			for (let i = 0; i < 2; i++) {
-				gains.push((await rendreEpure(deps, { date, construction, renvoi: false })).recompense);
+				gains.push(
+					(await rendreEpure(deps, { date, empreinte, construction, renvoi: false })).recompense
+				);
 			}
 			expect(gains).toEqual(['versee', 'deja_gagnee']);
 			const { rows } = await pg.query(

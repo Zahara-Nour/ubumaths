@@ -150,10 +150,15 @@ export async function rendreEpure(
 		if (perimee && date !== veilleDe(aujourdhui)) throw new EpuresRefus('epure_perimee');
 	}
 
-	const epure =
-		'date' in envoi
-			? await lireEpureDuJour(deps.modeles, envoi.date)
-			: await lireEpure(deps.modeles, envoi.numero);
+	let epure;
+	if ('date' in envoi) {
+		const duJour = await lireEpureDuJour(deps.modeles, envoi.date);
+		// Figure changée depuis l'ouverture de la page : juger l'ancienne sur la nouvelle
+		// compterait fausse une construction juste
+		epure = duJour?.empreinte === envoi.empreinte ? duJour : null;
+	} else {
+		epure = await lireEpure(deps.modeles, envoi.numero);
+	}
 	if (epure === null) throw new EpuresRefus('epure_indisponible');
 	const jugement = jugerEpure(epure, construction);
 	if (jugement === null) throw new EpuresRefus('construction_illisible');

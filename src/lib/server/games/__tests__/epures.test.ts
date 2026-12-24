@@ -192,11 +192,14 @@ describe('rendreEpure : l’épure du jour', () => {
 		return constructionShapes(source).epure!.solution;
 	}
 
-	const rendreJour = (
+	const empreinteDu = async (date: string) =>
+		(await lireEpureDuJour(MODELES, date))?.empreinte ?? '0'.repeat(16);
+
+	const rendreJour = async (
 		client: SupabaseClient<Database>,
 		date: string,
 		construction: string,
-		plus: { renvoi?: boolean; schoolId?: string | null } = {}
+		plus: { renvoi?: boolean; schoolId?: string | null; empreinte?: string } = {}
 	) =>
 		rendreEpure(
 			{
@@ -207,7 +210,12 @@ describe('rendreEpure : l’épure du jour', () => {
 				schoolId: plus.schoolId === undefined ? ECOLE : plus.schoolId,
 				maintenant: MAINTENANT
 			},
-			{ date, construction, renvoi: plus.renvoi ?? false }
+			{
+				date,
+				empreinte: plus.empreinte ?? (await empreinteDu(date)),
+				construction,
+				renvoi: plus.renvoi ?? false
+			}
 		);
 	const code = (p: Promise<unknown>) =>
 		p.then(
@@ -285,6 +293,17 @@ describe('rendreEpure : l’épure du jour', () => {
 		expect(s.from).not.toHaveBeenCalled();
 	});
 
+	it('figure changée depuis l’ouverture de la page : refusée, rien n’est compté', async () => {
+		const s = service();
+		const gagnante = serializeConstructionAnswer(await traitsDu(AUJOURDHUI));
+		const envoi = rendreJour(s.client, AUJOURDHUI, gagnante, {
+			empreinte: await empreinteDu(HIER)
+		});
+		expect(await code(envoi)).toBe('epure_indisponible');
+		expect(enregistrer).not.toHaveBeenCalled();
+		expect(s.from).not.toHaveBeenCalled();
+	});
+
 	it('le jour est celui de Paris', async () => {
 		const s = service();
 		const gagnante = serializeConstructionAnswer(await traitsDu('2026-12-25'));
@@ -297,16 +316,23 @@ describe('rendreEpure : l’épure du jour', () => {
 				schoolId: ECOLE,
 				maintenant: new Date('2026-12-24T23:30:00Z')
 			},
-			{ date: '2026-12-25', construction: gagnante, renvoi: false }
+			{
+				date: '2026-12-25',
+				empreinte: await empreinteDu('2026-12-25'),
+				construction: gagnante,
+				renvoi: false
+			}
 		);
 		expect(r.verdict).toBe('gagnee');
 	});
 
 	it('schéma : un numéro ou une date, jamais les deux', () => {
 		const lit = (corps: unknown) => epuresConstructionSchema.safeParse(corps).success;
-		expect(lit({ date: AUJOURDHUI, construction: GAGNANTE })).toBe(true);
-		expect(lit({ date: AUJOURDHUI, numero: 1, construction: GAGNANTE })).toBe(false);
+		const jour = { date: AUJOURDHUI, empreinte: '0123456789abcdef', construction: GAGNANTE };
+		expect(lit(jour)).toBe(true);
+		expect(lit({ ...jour, numero: 1 })).toBe(false);
+		expect(lit({ ...jour, empreinte: 'xyz' })).toBe(false);
 		expect(lit({ construction: GAGNANTE })).toBe(false);
-		expect(lit({ date: '24/12/2026', construction: GAGNANTE })).toBe(false);
+		expect(lit({ ...jour, date: '24/12/2026' })).toBe(false);
 	});
 });

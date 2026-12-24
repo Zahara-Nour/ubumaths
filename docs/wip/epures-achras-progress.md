@@ -2,21 +2,21 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, phase 0 de l'épure du jour validée._
+_Mis à jour le 2026-12-24, épure du jour et classement de l'école codés (PR de `feat/epures-achras-jour`)._
 
 - **État** : étapes 1 à 4 finies, récréation mergée (#4519), le jeu `/games/epures` est en prod
   (0.174.0). Lot 2 : juge prêt (#4521, #4523), 3 modèles dans `scripts/questions/epures-lot2` (§ Les modèles du
-  lot 2), pas encore en base.
-- **Prochaine action** : après le `deploy:prod`, créer les brouillons (`create-questions.ts --publier`), puis la
-  migration de rangement ; en attendant, coder l'épure du jour et le classement de l'école (phase 0 validée) ; puis
-  lot 3 (carré, figures longues).
-- **En attente de David** : le `deploy:prod`,
-  quand il veut, avant la création des modèles du lot 2.
+  lot 2), pas encore en base. Épure du jour et classement : codés, relus, migration `20261224015157` à
+  appliquer au merge (accès validé par David).
+- **Prochaine action** : si la migration n'est pas en prod, `db:migrate` depuis `main` ; après le `deploy:prod`, créer
+  les brouillons du lot 2 (`create-questions.ts --publier`), leur migration de rangement, et ajouter leurs `id` à
+  `MODELES_DU_JOUR` ; puis lot 3 (carré, figures longues).
+- **En attente de David** : le `deploy:prod`, quand il veut, avant la création des modèles du lot 2.
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; tout point dont la solution se
   sert doit être dans la fenêtre ; centre d'un cercle : `c = cercle_circonscrit(A, B, D)`, jamais un centre
   O caché (« déjà dans la figure »).
-- **Worktree** : `ubumaths-wt-epures-achras-jour`, branche `feat/epures-achras-jour`.
+- **Worktree** : `ubumaths-wt-epures-achras-jour`, retiré au merge ; en ouvrir un neuf ensuite.
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 3 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
@@ -430,6 +430,10 @@ fonction `epures_school_leaderboard`.
   `lireEpureDuJour` (`src/lib/server/games/epures-modeles.ts`), page à deux onglets, export RGPD (`epures_du_jour`).
 - Une date plus ancienne qu'hier est dite périmée aussi (page restée ouverte), sans rien enregistrer.
 - **À la création des modèles du lot 2** : ajouter leurs `id` à `MODELES_DU_JOUR` (un test casse sinon).
-- Publier un modèle change l'épure du jour en cours : une page ouverte avant dit « Cette épure a changé ».
+- Publier un modèle change l'épure du jour en cours : la page envoie l'`empreinte` de la figure, et le
+  serveur refuse (404, rien de compté) si elle ne correspond plus : « Cette épure a changé ».
 - Preuves : un an d'épures tirées, chacune gagnée par la solution de l'auteur ; intégration rouge sans la migration,
   verte avec ; test à l'écran `e2e/verifs/epures-achras.spec.ts` (téléphone).
+- Revues (code, sécurité) sans finding bloquant. Laissé, comme pour les Comptes : un élève dont le consentement tombe
+  en cours de mois reste au classement jusqu'à la fin du mois (à changer sur les deux classements ensemble, si David
+  le veut).

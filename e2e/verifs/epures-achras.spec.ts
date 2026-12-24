@@ -204,11 +204,12 @@ test('épure du jour : gagnée, elle entre au classement', async ({ page }) => {
 		expect(await lignes()).toHaveLength(1);
 		await page.screenshot({ path: '.captures/verifs/epures-jour-gagnee.png', fullPage: true });
 
-		await page.getByText('Classement de l’école, ce mois-ci').scrollIntoViewIfNeeded();
+		await page.getByRole('listitem').filter({ hasText: '(toi)' }).scrollIntoViewIfNeeded();
 		await page.screenshot({ path: '.captures/verifs/epures-jour-classement.png' });
 
 		await page.getByRole('button', { name: 'Refaire l’épure' }).click();
 		await expect(compteur).toHaveText(/Gestes : 0 sur 3/);
+		await expect(page.getByRole('button', { name: 'Refaire l’épure' })).toBeHidden();
 		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
 			390
 		);

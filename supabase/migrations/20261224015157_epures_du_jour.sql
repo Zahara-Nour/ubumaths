@@ -48,9 +48,7 @@ CREATE POLICY "Students read own epures daily wins" ON public.epures_daily_wins
   FOR SELECT TO authenticated
   USING (student_id = (SELECT auth.uid()));
 
-REVOKE ALL ON TABLE public.epures_daily_wins FROM anon;
-REVOKE INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER ON TABLE public.epures_daily_wins
-  FROM authenticated;
+REVOKE ALL ON TABLE public.epures_daily_wins FROM anon, authenticated;
 GRANT SELECT ON TABLE public.epures_daily_wins TO authenticated;
 GRANT ALL ON TABLE public.epures_daily_wins TO service_role;
 

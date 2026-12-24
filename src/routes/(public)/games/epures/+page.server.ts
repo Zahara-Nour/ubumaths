@@ -32,10 +32,12 @@ export interface LigneClassementEpures {
 	is_me: boolean;
 }
 
+type FigureDuJour = FigureEpure & { empreinte: string };
+
 export interface JourEpures {
 	date: string;
 	/** null : aucune épure disponible aujourd'hui */
-	epure: FigureEpure | null;
+	epure: FigureDuJour | null;
 	gagnee: boolean;
 	/** null : le classement n'a pas pu être lu (la page le dit, au lieu d'une liste vide) */
 	classement: LigneClassementEpures[] | null;
@@ -65,7 +67,7 @@ async function lireCampagne(modeles: SupabaseClient<Database>) {
 async function lireFigureDuJour(
 	modeles: SupabaseClient<Database>,
 	date: string
-): Promise<FigureEpure | null> {
+): Promise<FigureDuJour | null> {
 	try {
 		const epure = await lireEpureDuJour(modeles, date);
 		if (epure === null) return null;

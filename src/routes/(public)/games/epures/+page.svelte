@@ -55,6 +55,8 @@
 	let tourDuJour = $state(0);
 	/** Date de l'épure du jour gagnée (enregistrée par le serveur) pendant cette visite */
 	let gagneeLe = $state<string | null>(null);
+	/** L'épure du jour vient d'être gagnée, figure figée : on propose de la refaire */
+	let aRefaire = $state(false);
 	/** Date de l'épure rendue après minuit (409) : on annonce celle du jour */
 	let perimeeLe = $state<string | null>(null);
 
@@ -106,8 +108,19 @@
 		await invalidateAll();
 	}
 
+	function noterJour(verdict: VerdictEpure) {
+		perimeeLe = null;
+		aRefaire = verdict === 'gagnee';
+	}
+
+	function refaire() {
+		aRefaire = false;
+		tourDuJour++;
+	}
+
 	async function epureDHier(date: string) {
 		perimeeLe = date;
+		aRefaire = false;
 		await invalidateAll();
 	}
 
@@ -218,17 +231,16 @@
 					{#key `${date}/${tourDuJour}`}
 						<EpurePartie
 							epure={figure}
-							partie={{ date }}
+							partie={{ date, empreinte: figure.empreinte }}
 							envoyer={true}
+							onverdict={noterJour}
 							onenregistree={() => epureDuJourGardee(date)}
 							onperimee={() => epureDHier(date)}
 						/>
 					{/key}
-					{#if gagneeLe === date}
+					{#if aRefaire}
 						<div class="flex justify-center">
-							<button type="button" class="numero px-4" onclick={() => tourDuJour++}>
-								Refaire l’épure
-							</button>
+							<button type="button" class="numero px-4" onclick={refaire}> Refaire l’épure </button>
 						</div>
 					{/if}
 				{:else}

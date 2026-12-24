@@ -275,6 +275,8 @@ export const epuresConstructionSchema = z.union([
 	z
 		.object({
 			date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date AAAA-MM-JJ attendue'),
+			/** Empreinte de la figure affichée (`lireEpureDuJour`) */
+			empreinte: z.string().regex(/^[0-9a-f]{16}$/, 'Empreinte attendue'),
 			...epuresEnvoi
 		})
 		.strict()
