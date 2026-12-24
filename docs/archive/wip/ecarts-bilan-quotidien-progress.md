@@ -1,16 +1,15 @@
 ---
 title: Lot bilan-quotidien (V375)
 date: 2026-12-24
-status: en cours, réparation validée par David
+status: fini (#4567, 2026-12-24)
 ---
 
 # Lot `bilan-quotidien` : V375
 
 ## Reprendre ici
 
-- **État** : David a dit « on répare » (2026-12-24). Migration, tests et doc écrits sur la branche.
-- **Prochaine action** : revues faites (rien de bloquant) ; PR, CI verte, merge, puis `pnpm db:migrate` (4 conditions) et
-  clôture du lot.
+- **État** : fini. PR #4567 mergée, migration `20261224181410` appliquée en prod et relue.
+- **Prochaine action** : aucune. Hors lot : T62 (durée de conservation), V376 (page serrée).
 - **En attente de David** : rien.
 - **Pièges** : une deuxième panne se cache derrière la première (voir Constats) ; David avait
   décidé en octobre 2026 de ne pas toucher à cette fonction (Q159,
@@ -43,5 +42,5 @@ status: en cours, réparation validée par David
 PR : avertissement retiré le jour même (jamais annoncé), date décalée d'un jour aux Antilles.
 Laissés, dits à David : carte VIP comptée dans deux bilans si l'élève a deux classes le même jour ;
 lancement manuel qui répond « lancée » même si la tâche échoue (l'historique dit « failed »).
-À inscrire au registre : `daily_summaries` sans durée de conservation ni export ; page
+Inscrits au registre (T62, V376) : `daily_summaries` sans durée de conservation ni export ; page
 Notifications serrée sur téléphone (vue par `pnpm voir`).
