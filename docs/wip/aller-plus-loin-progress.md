@@ -5,10 +5,10 @@
 _Mis à jour le 2026-12-24, fiche « Grands classiques » à part._
 
 - **État** : pilote « Suites » publié en brouillon (#4548) : Applications `2d043bf5`, « Pour aller plus loin »
-  `11ba7893`. Mention « Facultatif » retirée (#4550). PR « Grands classiques » : catégorie `classics`
+  `11ba7893`. Mention « Facultatif » retirée (#4550). PR « Grands classiques » (#4553) mergée,
+  migration appliquée en prod : catégorie `classics`
   (migration `20261224122645`) et `scripts/deplacer-classiques-suites-1spe.ts`, essayé en local, simulé en prod.
-- **Prochaine action** : merger #4550 puis la PR « Grands classiques » (audit et revue traités) ; ensuite
-  `db:migrate`, depuis `main` ; puis corriger d'après la relecture, puis thème suivant.
+- **Prochaine action** : corriger d'après la relecture de David, puis thème suivant.
 - **En attente de David**, dans l'ordre : (1) un `deploy:prod` (retire la mention, montre la case « Hors
   programme », apprend la catégorie au site) ; (2) `pnpm tsx scripts/deplacer-classiques-suites-1spe.ts --publier` ;
   (3) relire les trois fiches.
@@ -17,7 +17,7 @@ _Mis à jour le 2026-12-24, fiche « Grands classiques » à part._
 - **Pièges** : ne pas déplacer avant le déploiement, le site en prod ignore une catégorie inconnue.
   La base refuse la case « Hors programme » et un point du programme ensemble : retirer les points d'abord.
   Défauts du PDF contournés dans les textes : V372 à V374 (`v_nu_n`, `\phantom`, `\varphi`).
-- **Worktree / branche** : `ubumaths-wt-grands-classiques`, `feat/fiche-grands-classiques`.
+- **Worktree / branche** : aucun (retirés au merge) ; en ouvrir un neuf pour la suite.
 
 ## But
 
