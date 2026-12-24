@@ -4,11 +4,11 @@
 
 _Mis à jour le 2026-12-24._
 
-- **État** : T44 corrigé, sans migration (tests rouges avant, verts après) ; revues faites, aucun finding bloquant ; PR à ouvrir.
-- **Prochaine action** : merge, puis barrer T44, inscrire les deux défauts ci-dessous au registre et clore le lot.
+- **État** : lot terminé, journal archivé. T44 clos par #4558 (mergée le 2026-12-24), en ligne au prochain `deploy:prod`.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
 - **Pièges** : au client service, la RLS ne filtre plus rien : `sender_id` = identité de la **session**, et `deleted_at` à traiter explicitement. Le lot `messagerie-suppression` (V283) travaille en parallèle sur `ChatMessageList.svelte` : ne pas y toucher.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-export-messages`, `fix/ecarts-export-messages`.
+- **Worktree / branche** : aucun.
 
 ## Vérification de T44 (2026-12-24)
 
@@ -30,4 +30,4 @@ _Mis à jour le 2026-12-24._
 
 - `code-reviewer` : aucun finding. `security-auditor` : aucun bloquant ; identité de la session, `sender_id` et `content` non réécrivables (triggers lus en prod).
 - Laissé tel quel : pages de 1 000 messages sans borne de volume (prod : 76 messages au plus par auteur).
-- Antérieurs, hors lot, à inscrire au registre : `private_messages` coupé à 500 et panne de lecture rendue en liste vide ; quota d'un export par heure consommé même quand l'export échoue.
+- Antérieurs, hors lot, inscrits au registre : `private_messages` coupé à 500 et panne de lecture rendue en liste vide ; quota d'un export par heure consommé même quand l'export échoue.
