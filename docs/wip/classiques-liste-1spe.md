@@ -1,7 +1,7 @@
 ---
 title: Grands classiques et « Pour aller plus loin » — liste de la 1re spécialité
 date: 2026-12-24
-status: proposée à David, pas encore validée
+status: validée par David le 2026-12-24, sans retrait
 ---
 
 # Liste de la 1re spécialité
@@ -109,9 +109,9 @@ mention « Grand classique ». **Vers la Terminale** et **Au-delà** = les deux 
 - **Tle spé** : le paradoxe des anniversaires, les dérangements (dénombrement).
 - **Tle comp.** : le collectionneur de vignettes (loi géométrique).
 
-## À trancher par David
+## Suites de la validation
 
-- Exercices déjà en base et proposés « à marquer » : ils reçoivent la mention, sans changer de fiche (comme « La légende de
-  l'échiquier »).
-- « Fonctions trigonométriques · Applications » et « Dérivation · Entraînement technique » ont déjà une section « Pour aller
-  plus loin (terminale) » : proposé de les laisser telles quelles, la nouvelle fiche ne reprenant aucun de leurs exercices.
+- Les exercices « à marquer » reçoivent la mention sans changer de fiche (validés avec la liste).
+- Les sections « Pour aller plus loin (terminale) » déjà en base (« Dérivation · Entraînement technique », « Fonctions
+  trigonométriques · Applications » et « · Entraînement technique », 9 exercices) dépendent de la règle de niveau, posée à
+  David : journal [aller-plus-loin-progress.md](aller-plus-loin-progress.md), « Reprendre ici ».
