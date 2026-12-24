@@ -2,14 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, PR 1 ouverte._
+_Mis à jour le 2026-12-24, après #4532 (PR 1 mergée)._
 
-- **État** : PR 1 (catégorie « Pour aller plus loin ») relue et vérifiée à l'écran et au PDF. PR 2 pas commencée.
-- **Prochaine action** : PR 1 mergée → `db:migrate` (`20261224013847`, additive), puis PR 2.
-- **En attente de David** : la question d'accès de la PR 2 (§ Question d'accès), avant son SQL.
-- **Pièges** : la ligne `exercises` est lue par les élèves : la note du prof ne peut pas y être une colonne simple.
-  « Approfondissement » désigne déjà les points facultatifs du BO, « Classique » un format d'exercice.
-- **Worktree / branche** : `ubumaths-wt-aller-plus-loin`, `feat/aller-plus-loin`.
+- **État** : catégorie de fiche « Pour aller plus loin » livrée sur `main`, pas encore déployée. PR 2 pas commencée.
+- **Prochaine action** : PR 2, tests d'abord, selon § Plan de la PR 2.
+- **En attente de David** : rien (accès de la PR 2 tranchés). Au pilote : sa liste des grands classiques de « Suites ».
+- **Pièges** : la ligne `exercises` est lue par les élèves, la note du prof va dans une table à part.
+  `create or replace view exercise_levels` : garder `with (security_invoker = true)`, sinon la vue contourne la RLS.
+  « Approfondissement » = points facultatifs du BO, « Classique » = format d'exercice.
+  `vitest-browser-svelte` : `await render(…)`, sinon le pre-push refuse.
+- **Worktree / branche** : à créer pour la PR 2 (celui de la PR 1 est retiré).
 
 ## But
 
@@ -56,11 +58,23 @@ exercice de Terminale donné en 1re reste un exercice de Terminale.
 
 11. Y ajouter un exercice hors programme affiche un avertissement, sans bloquer.
 
-## Question d'accès (PR 2, à trancher par David)
+## Question d'accès (PR 2, tranchée par David le 2026-12-24)
 
-Qui pourra lire quoi, qu'il ne pouvait pas lire avant ? Proposé : la case « Hors programme » se lit avec
-l'exercice (élève compris) ; la **note**, par l'auteur de l'exercice et l'admin seulement, donc hors de la
-ligne `exercises`.
+Qui pourra lire quoi, qu'il ne pouvait pas lire avant ? La case « Hors programme » se lit avec l'exercice (élève
+compris) ; la **note**, par l'auteur de l'exercice et l'admin seulement, donc hors de la ligne `exercises`.
+
+## Plan de la PR 2 (relevé du code, 2026-12-24)
+
+- **Base** : `exercises.off_programme` (faux par défaut), refusé sans niveau dans `extra_grades` (comportement 3) ;
+  table de la note (une ligne par exercice, RLS auteur et admin) ; refus dans les deux sens entre la case et
+  `exercise_curriculum_points` (4), messages sans accent (PostgREST) ; vue `exercise_levels` : hors programme → aucun
+  niveau calculé ni nœud signalé, les niveaux viennent de `extra_grades` (2).
+- **À relire avant le SQL** : la recherche filtrée (`20261221221812`, `20261222150345`), qui lit le niveau.
+- **Code** : `src/lib/exercises/level.ts`, `src/lib/server/exercise-levels.ts`, `ExerciseForm`, `ExerciseLevelField`,
+  `ExerciseLevelWarning`, Zod (`validation/exercises.ts`, `validation/backup.ts`, `exercises/validation.ts`), sauvegarde
+  (`admin/exercise-backup.ts` et `-placement.ts`), `exercise-import-export.ts`, API `teacher/curriculum/exercise-tags`.
+- **Écran** : mention « Grand classique » pour l'élève d'après le tag (6) ; avertissement à l'ajout dans une évaluation (11).
+- **Revue** : `code-reviewer` + `security-auditor` (RLS). ADR 0058 à amender, `CONTEXT.md` à compléter.
 
 ## Découpage
 
@@ -71,7 +85,7 @@ ligne `exercises`.
 
 ## Journal
 
-### PR 1 — catégorie de fiche (2026-12-24)
+### PR 1 — catégorie de fiche (#4532, 2026-12-24)
 
 - `going_further` dans `worksheets.category`. Mention par `optionalNotice` : page de l'élève, fiche ouverte par un
   lien (cours, cahier de texte), PDF (tous styles, copie du prof comprise). Rien sur Réponses et Corrigé.
