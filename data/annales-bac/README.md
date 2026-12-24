@@ -70,6 +70,10 @@ ou `<année>-<mois>-sujet-zero-ex<n>` :
 - `\dots` sort en code brut sans alerte : `\cdots` ou `\ldots`. Une adresse web longue déborde. Deux intégrales voisines d'un `array` se touchent.
 - `probtree` dans une sous-question a) avec de longues étiquettes (`G_{n+1}`) sort de l'écran : le placer au niveau de la question.
 - `variation` : un libellé de ligne long fait défiler le tableau sur iPhone. Unité composée : `\text{mg}{\cdot}\text{L}^{-1}`.
+- `courbe` : points séparés par des virgules (`points: M(-2 ; 0), N(0 ; 2)`) ; repère orthonormé = largeur de fenêtre égale aux 4/3 de la hauteur.
+- `variation`, limites des deux côtés d'une double barre : `-2: ||, -inf, bottom, -inf, bottom`.
+- `]{-}\infty` (moins espacé sinon) ; `\overline{D}\,\cap\,S` ; exposant en fraction minuscule : `\mathrm{e}^{1/6}`.
+- `?fin=` pris au milieu d'une sous-question cache les suivantes et sort le code en brut : partir du numéro de la question.
 
 ## Contrôles
 

@@ -1,0 +1,19 @@
+{
+	"title": "Un plan orthogonal à la droite (IC) dans un cube",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-365",
+		"TSPE-367",
+		"TSPE-369",
+		"TSPE-374",
+		"TSPE-562",
+		"TSPE-625",
+		"TSPE-352",
+		"TSPE-551"
+	],
+	"tags": [],
+	"official": null,
+	"notes": ["Question 4 : la lettre B désigne à la fois un sommet du cube et l'aire d'une base, comme dans le sujet."]
+}
