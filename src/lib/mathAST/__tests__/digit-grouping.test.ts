@@ -30,7 +30,8 @@ describe('groupement des chiffres (règle du BIPM)', () => {
 	it.each([
 		['-30000', '-30 000'],
 		['-123456', '-123 456'],
-		['12345abc', '12 345abc']
+		['12345abc', '12 345abc'],
+		['a123456', 'a123 456']
 	])('partie entière avec autre chose que des chiffres : %s → %s', (digits, written) => {
 		expect(groupIntegerDigits(digits, ' ')).toBe(written);
 	});
