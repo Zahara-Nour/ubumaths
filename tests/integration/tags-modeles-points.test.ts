@@ -197,7 +197,7 @@ async function insertTemplate(pg: Client, nodeId: string | null): Promise<string
 	return r.rows[0].id;
 }
 
-/** Un exercice rangé dans `nodeIds` (le premier rangement est le principal). */
+/** Un exercice rangé dans `nodeIds` (dans cet ordre). */
 async function insertExercise(pg: Client, authorId: string, nodeIds: string[]): Promise<string> {
 	const r = await pg.query<{ id: string }>(
 		`insert into public.exercises (id, created_by, category, title)
@@ -207,9 +207,9 @@ async function insertExercise(pg: Client, authorId: string, nodeIds: string[]): 
 	const id = r.rows[0].id;
 	for (const [position, nodeId] of nodeIds.entries()) {
 		await pg.query(
-			`insert into public.exercise_classifications (exercise_id, node_id, is_primary, position)
-			 values ($1, $2, $3, $4)`,
-			[id, nodeId, position === 0, position]
+			`insert into public.exercise_classifications (exercise_id, node_id, position)
+			 values ($1, $2, $3)`,
+			[id, nodeId, position]
 		);
 	}
 	return id;
@@ -293,8 +293,8 @@ async function resetSharedDecor(pg: Client, s: SharedDecor): Promise<void> {
 		[s.exercise, s.pointOnSub1]
 	);
 	await pg.query(
-		`insert into public.exercise_classifications (exercise_id, node_id, is_primary, position)
-		 values ($1, $2, false, 1) on conflict do nothing`,
+		`insert into public.exercise_classifications (exercise_id, node_id, position)
+		 values ($1, $2, 1) on conflict do nothing`,
 		[s.exercise, s.sub2]
 	);
 	await pg.query(MOVE_POINT, [s.exercisePoint, s.notion]);

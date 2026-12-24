@@ -362,14 +362,11 @@ describe('exercice lu par une fiche seulement', () => {
 			[publicExercise, givenExercise].sort()
 		);
 
-		// `search_exercises` : l'ancienne, gardée le temps que la prod ne l'appelle plus
-		for (const name of ['search_exercise_bank', 'search_exercises'] as const) {
-			const search = await student.rpc(name, { p_search: 'zzcorr' });
-			expect(search.error).toBeNull();
-			expect(search.data?.map((r) => r.exercise_id).sort()).toEqual(
-				[publicExercise, givenExercise].sort()
-			);
-		}
+		const search = await student.rpc('search_exercise_bank', { p_search: 'zzcorr' });
+		expect(search.error).toBeNull();
+		expect(search.data?.map((r) => r.exercise_id).sort()).toEqual(
+			[publicExercise, givenExercise].sort()
+		);
 	});
 
 	it('B2 : libérée, la correction arrive par la page ; la base ne la donne toujours pas', async () => {

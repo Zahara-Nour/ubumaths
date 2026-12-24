@@ -495,8 +495,8 @@ test('#1581 — exercice rangé : « Points de programme » ne montre que les po
 	const insert = async (title: string) => {
 		const rows = await sql<{ id: string }>(
 			withFirstVersion(
-				`insert into exercises (title, source, grades, topic, created_by, category)
-				 values ($1, 'verifs2', '{5}', 'Verifs2', $2, 'technique') returning id`,
+				`insert into exercises (title, source, created_by, category)
+				 values ($1, 'verifs2', $2, 'technique') returning id`,
 				{ variations: '$3::jsonb' }
 			),
 			[
@@ -511,10 +511,10 @@ test('#1581 — exercice rangé : « Points de programme » ne montre que les po
 	};
 	const ranked = await insert('Verifs2 exercice rangé');
 	const unranked = await insert('Verifs2 exercice non rangé');
-	await sql(
-		`insert into exercise_classifications (exercise_id, node_id, is_primary) values ($1, $2, true)`,
-		[ranked, equationPoint.notion_id]
-	);
+	await sql(`insert into exercise_classifications (exercise_id, node_id) values ($1, $2)`, [
+		ranked,
+		equationPoint.notion_id
+	]);
 
 	await open(page, `/dashboard/teacher/contenu/exercices/${ranked}`);
 	const card = page.locator('[data-slot="card"]', { hasText: 'Points de programme' }).last();
@@ -577,8 +577,8 @@ test('#1583 — point de 5e archivé cité en pastille : « archivé » dans le 
 	const make = async (title: string, nodeId: string, pointId: string) => {
 		const rows = await sql<{ id: string }>(
 			withFirstVersion(
-				`insert into exercises (title, source, grades, topic, created_by, category)
-				 values ($1, 'verifs2', '{5}', 'Verifs2', $2, 'technique') returning id`,
+				`insert into exercises (title, source, created_by, category)
+				 values ($1, 'verifs2', $2, 'technique') returning id`,
 				{ variations: '$3::jsonb' }
 			),
 			[
@@ -589,10 +589,10 @@ test('#1583 — point de 5e archivé cité en pastille : « archivé » dans le 
 				])
 			]
 		);
-		await sql(
-			`insert into exercise_classifications (exercise_id, node_id, is_primary) values ($1, $2, true)`,
-			[rows[0].id, nodeId]
-		);
+		await sql(`insert into exercise_classifications (exercise_id, node_id) values ($1, $2)`, [
+			rows[0].id,
+			nodeId
+		]);
 		await sql(`insert into exercise_curriculum_points (exercise_id, point_id) values ($1, $2)`, [
 			rows[0].id,
 			pointId

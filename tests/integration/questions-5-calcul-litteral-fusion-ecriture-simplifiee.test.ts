@@ -24,6 +24,7 @@ import { getPostgresClient } from '../helpers/database/postgres-client';
 import { cleanupAllTestData } from '../helpers/database/trigger-test-helpers';
 import { TestData } from '../helpers/database/test-data-factory';
 import { extractRollback } from '../helpers/database/migration-rollback';
+import { RETRAIT_ANCIENS_CHAMPS } from '../helpers/database/later-migrations';
 import { readNodePaths } from '../helpers/database/classification-paths';
 import { insertProdCopies } from '../helpers/database/prod-copies';
 
@@ -117,6 +118,8 @@ async function cheminsActifs(pg: Client): Promise<Map<string, string>> {
  * transaction ouverte) pour retrouver l'état d'avant ; sur une base qui ne l'a pas jouée, rien.
  */
 async function revenirAvantLaMigration(pg: Client): Promise<void> {
+	// La migration écrit `is_primary`, retirée depuis
+	await pg.query(extractRollback(RETRAIT_ANCIENS_CHAMPS));
 	const { rows } = await pg.query<{ archived: boolean }>(
 		`select n.archived_at is not null as archived
 		   from public.classification_nodes n

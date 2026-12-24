@@ -319,13 +319,14 @@ type `ExerciseLevel` et `displayedGrades(level)` (niveau calculé plus l'excepti
 dans `src/lib/exercises/level.ts`. Garde :
 `tests/integration/exercices-niveau-calcule.test.ts`. _Vérifié le 2026-12-24._
 
-**Anciens champs** (ADR 0058, PR 9a, migration `20261224121005`) : `exercises.topic` (thème libre),
-`exercises.grades` (niveaux cochés) et `exercise_classifications.is_primary` (notion principale) sont
-encore en base, mais **plus lus ni écrits** par le code et ses fonctions SQL ; leur suppression est une
-migration à part. Un ancien fichier d'import ou de sauvegarde qui les porte est accepté, les champs
-sont ignorés. Restent, pour la version du site d'avant : `get_exercise_by_share_token` et
-`search_exercises`, supprimées avec les colonnes. Garde :
-`tests/integration/exercices-sans-anciens-champs.test.ts`.
+**Anciens champs retirés** (ADR 0058, migrations `20261224121005` puis `20261224174100`) :
+`exercises.topic` (thème libre), `exercises.grades` (niveaux cochés) et
+`exercise_classifications.is_primary` (notion principale) n'existent plus. Thème = thèmes choisis ;
+niveau = niveau calculé ; première notion = `position` la plus basse. Un ancien fichier d'import ou de
+sauvegarde qui les porte est accepté, les champs sont ignorés. Copie des valeurs d'avant le retrait :
+`data/annales-bac/anciens-champs-exercices.json`. Gardes :
+`tests/integration/exercices-sans-anciens-champs.test.ts` et
+`tests/integration/exercices-retrait-anciens-champs.test.ts`.
 
 **Hors programme** ([ADR 0058](../adr/0058-classement-des-exercices.md), migration `20261224070502`) :
 `exercises.off_programme`, pour un exercice qui n'est au programme d'aucune classe actuelle (un

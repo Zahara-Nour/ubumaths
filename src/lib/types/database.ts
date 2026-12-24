@@ -4186,7 +4186,6 @@ export type Database = {
 				Row: {
 					created_at: string;
 					exercise_id: string;
-					is_primary: boolean;
 					node_id: string;
 					position: number;
 				};
@@ -4194,14 +4193,12 @@ export type Database = {
 				Insert: {
 					created_at?: string;
 					exercise_id: string;
-					is_primary?: boolean;
 					node_id: string;
 					position?: number;
 				};
 				Update: {
 					created_at?: string;
 					exercise_id?: string;
-					is_primary?: boolean;
 					node_id?: string;
 					position?: number;
 				};
@@ -4787,7 +4784,6 @@ export type Database = {
 					exam_paper_id: string | null;
 					extra_grades: string[];
 					format: string;
-					grades: string[] | null;
 					id: string;
 					is_public: boolean;
 					off_programme: boolean;
@@ -4798,7 +4794,6 @@ export type Database = {
 					source: string | null;
 					source_type_id: string | null;
 					title: string | null;
-					topic: string | null;
 					translations: Json | null;
 					updated_at: string;
 					variables: NonNullable<Json>;
@@ -4813,7 +4808,6 @@ export type Database = {
 					exam_paper_id?: string | null;
 					extra_grades?: string[];
 					format?: string;
-					grades?: string[] | null;
 					id?: string;
 					is_public?: boolean;
 					off_programme?: boolean;
@@ -4824,7 +4818,6 @@ export type Database = {
 					source?: string | null;
 					source_type_id?: string | null;
 					title?: string | null;
-					topic?: string | null;
 					translations?: Json | null;
 					updated_at?: string;
 					variables?: NonNullable<Json>;
@@ -4838,7 +4831,6 @@ export type Database = {
 					exam_paper_id?: string | null;
 					extra_grades?: string[];
 					format?: string;
-					grades?: string[] | null;
 					id?: string;
 					is_public?: boolean;
 					off_programme?: boolean;
@@ -4849,7 +4841,6 @@ export type Database = {
 					source?: string | null;
 					source_type_id?: string | null;
 					title?: string | null;
-					topic?: string | null;
 					translations?: Json | null;
 					updated_at?: string;
 					variables?: NonNullable<Json>;
@@ -18002,31 +17993,6 @@ export type Database = {
 					unresolved_errors: number;
 				}[];
 			};
-			get_exercise_by_share_token: {
-				Args: { p_token: string };
-				Returns: {
-					category: string;
-					created_at: string;
-					created_by: string;
-					distribution_mode: string;
-					generic_functions: string[];
-					grades: string[];
-					id: string;
-					is_public: boolean;
-					resources: Json;
-					search_indexed: boolean;
-					shared: Json;
-					slug: string;
-					source: string;
-					source_type_id: string;
-					title: string;
-					topic: string;
-					translations: Json;
-					updated_at: string;
-					variables: Json;
-					variations: Json;
-				}[];
-			};
 			get_exercise_completion_stats: {
 				Args: { p_exercise_id: string };
 				Returns: {
@@ -19104,32 +19070,6 @@ export type Database = {
 					p_new_only?: boolean;
 					p_node_ids?: string[];
 					p_not_given_to?: string;
-					p_offset?: number;
-					p_only_mine?: boolean;
-					p_search?: string;
-					p_sort?: string;
-					p_source_type?: string;
-					p_tags?: string[];
-					p_theme_ids?: string[];
-					p_unranked?: boolean;
-					p_year?: number;
-				};
-				Returns: {
-					exercise_id: string;
-					total_count: number;
-				}[];
-			};
-			search_exercises: {
-				Args: {
-					p_ascending?: boolean;
-					p_category?: string;
-					p_centre?: string;
-					p_correction?: string;
-					p_format?: string;
-					p_level?: string;
-					p_limit?: number;
-					p_new_only?: boolean;
-					p_node_ids?: string[];
 					p_offset?: number;
 					p_only_mine?: boolean;
 					p_search?: string;

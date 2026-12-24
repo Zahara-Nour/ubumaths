@@ -65,7 +65,7 @@ function createMockSupabase(overrides: Record<string, unknown> = {}) {
 	});
 
 	// getExerciseByShareToken now resolves via the RPC:
-	// supabase.rpc('get_exercise_by_share_token', { p_token }).maybeSingle()
+	// supabase.rpc('get_shared_exercise', { p_token }).maybeSingle()
 	mockRpc.mockReturnValue({
 		maybeSingle: mockMaybeSingle
 	});

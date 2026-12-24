@@ -737,8 +737,8 @@ const PAIRES = [
 async function exerciseOf(title: string, statement: string, solution: string): Promise<string> {
 	const rows = await sql<{ id: string }>(
 		withFirstVersion(
-			`insert into exercises (title, source, grades, topic, created_by, category)
-			 values ($1, $4, '{}', 'Verifs6', $2, 'technique') returning id`,
+			`insert into exercises (title, source, created_by, category)
+			 values ($1, $4, $2, 'technique') returning id`,
 			{ variations: '$3::jsonb' }
 		),
 		[
@@ -824,8 +824,8 @@ async function copyFiche(sourceId: string, title: string): Promise<string> {
 	for (const row of placed) {
 		const copy = await sql<{ id: string }>(
 			withFirstVersion(
-				`insert into exercises (title, source, grades, topic, created_by, category, variables)
-				 select title, $3, grades, topic, $2, category, variables
+				`insert into exercises (title, source, created_by, category, variables)
+				 select title, $3, $2, category, variables
 				   from exercises where id = $1 returning id`,
 				{
 					variations: '(select variations from exercise_versions where id = $4)',

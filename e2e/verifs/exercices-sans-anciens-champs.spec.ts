@@ -12,7 +12,6 @@ import { gotoSettled, SHOTS_DIR } from './helpers/pages';
  * 2. La recherche globale montre les thèmes choisis en sous-titre.
  * 3. La page ouverte par lien de partage montre le niveau.
  *
- * L'exercice porte des anciens champs faux : ils ne doivent paraître nulle part.
  * Décor à soi, retiré à la fin.
  */
 
@@ -20,7 +19,6 @@ import { gotoSettled, SHOTS_DIR } from './helpers/pages';
 const LOCAL = process.env.VERIFS_URL === undefined;
 const RUN = `Verifs SAC ${Date.now().toString(36)}`;
 const TOKEN = `verifssac${Date.now().toString(36)}abcdefghijklmnop`.slice(0, 32);
-const FORMER_TOPIC = 'Ancien thème libre';
 // `A'B'` ne se lit que comme une longueur : en produit, la formule est en erreur
 const VARIATIONS = JSON.stringify([
 	{ label: 'guided', hints: [], statement_md: "Calculer ~A'B'~.", solution_md: "~A'B'=5~" }
@@ -42,9 +40,9 @@ test.describe('exercice sans anciens champs (base locale)', () => {
 		]);
 		slug = `verifs-sac-${Date.now().toString(36)}`;
 		[{ id: exerciseId }] = await sql<{ id: string }>(
-			`insert into exercises (title, slug, topic, grades, extra_grades, created_by, category)
-			 values ($1, $2, $3, '{6}', '{T_EXP}', $4, 'technique') returning id`,
-			[RUN, slug, FORMER_TOPIC, TEACHER_ID]
+			`insert into exercises (title, slug, extra_grades, created_by, category)
+			 values ($1, $2, '{T_EXP}', $3, 'technique') returning id`,
+			[RUN, slug, TEACHER_ID]
 		);
 		await sql(
 			`insert into exercise_versions (exercise_id, number, variations, created_by)
@@ -73,7 +71,6 @@ test.describe('exercice sans anciens champs (base locale)', () => {
 		await login(page, TEACHER.email, TEACHER.password);
 		await gotoSettled(page, `/dashboard/teacher/contenu/exercices/${exerciseId}`);
 		await expect(page.getByLabel('Thème', { exact: true })).toHaveCount(0);
-		await expect(page.getByText(FORMER_TOPIC)).toHaveCount(0);
 		// Aperçu de l'énoncé : seule la couleur d'erreur distingue les deux lectures
 		await page.getByRole('button', { name: "Afficher l'aperçu" }).first().click();
 		const formula = page.locator('math-span').first();
@@ -91,7 +88,7 @@ test.describe('exercice sans anciens champs (base locale)', () => {
 		await expect(errors).toHaveCount(0);
 	});
 
-	test('PDF : les thèmes choisis, jamais l’ancien thème', async ({ page }) => {
+	test('PDF : se télécharge avec un thème choisi', async ({ page }) => {
 		await sql(
 			`insert into exercise_theme_links (exercise_id, theme_id) values ($1, $2)
 			 on conflict do nothing`,
@@ -115,7 +112,6 @@ test.describe('exercice sans anciens champs (base locale)', () => {
 		await gotoSettled(page, `/dashboard/teacher/recherche?q=${encodeURIComponent(RUN)}`);
 		await expect(page.getByText(RUN).first()).toBeVisible();
 		await expect(page.getByText(matrices.name).first()).toBeVisible();
-		await expect(page.getByText(FORMER_TOPIC)).toHaveCount(0);
 		await page.screenshot({ path: `${SHOTS_DIR}/sans-anciens-champs-recherche.png` });
 
 		await page.context().clearCookies();

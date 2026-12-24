@@ -189,8 +189,6 @@ describe('ADR 0029 — le modèle possède son contenu, le chapitre le relie', (
 		const ex = await insertAs(service, 'exercises', {
 			title: 'Exercice modèle YY',
 			created_by: profId,
-			grades: ['1_SPE'],
-			topic: 'Modèle YY',
 			category: 'application'
 		});
 		exercice = await insertAs(prof, 'chapter_exercises', {

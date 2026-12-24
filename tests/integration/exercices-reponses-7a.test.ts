@@ -15,6 +15,7 @@ import { readFileSync } from 'node:fs';
 import type { Client } from 'pg';
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { extractRollback } from '../helpers/database/migration-rollback';
+import { treeOfItsTime } from '../helpers/database/later-migrations';
 import lot7a from './fixtures/exercices-classement-terminale.json';
 import textes from './fixtures/exercices-reponses-7a.json';
 
@@ -67,6 +68,7 @@ describe('réponses de David sur le lot 7a (migration de données)', () => {
 
 	beforeEach(async () => {
 		await pg.query('begin');
+		await treeOfItsTime(pg, LOT_7A);
 		// Auteur fictif, sans compte de connexion : clés étrangères et triggers coupés le temps du décor.
 		await pg.query(`set local session_replication_role = replica`);
 		const authorId = crypto.randomUUID();

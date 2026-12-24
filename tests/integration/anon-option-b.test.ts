@@ -500,13 +500,13 @@ describe('(c) non-régression anon : ce qui doit rester ouvert', () => {
 		expect(error).toBeNull();
 	});
 
-	it('get_exercise_by_share_token : exécutable et appelable par anon', async () => {
+	it('get_shared_exercise : exécutable et appelable par anon', async () => {
 		expect(
 			await scalar(`select has_function_privilege('anon', $1, 'EXECUTE') as ok`, [
-				'public.get_exercise_by_share_token(text)'
+				'public.get_shared_exercise(text)'
 			])
 		).toBe(true);
-		const { error } = await anonClient().rpc('get_exercise_by_share_token', {
+		const { error } = await anonClient().rpc('get_shared_exercise', {
 			p_token: 'jeton-inexistant'
 		});
 		expect(error).toBeNull();
