@@ -20,6 +20,10 @@
   catégorie (« Facultatif : pas exigible cette année », ajoutée puis retirée le même jour par David). Écarté : une section en fin de fiche au programme
   (toute la classe la reçoit, la fiche n'est plus strictement au programme) ; une déclinaison (jamais
   visible par l'élève) ; le nom « Approfondissement » (déjà les points facultatifs du BO).
+- **Amendée** le 2026-12-24 (David, même chantier) : **sixième catégorie, « Grands classiques »**
+  (`classics`, en anglais « Great classics »), pour des problèmes célèbres au programme mais longs
+  (5 pages pour dix exercices). Écarté : une section de la fiche Applications, trop longue pour être
+  distribuée sur papier à la classe ; le nom « Problèmes » (déjà une des séries d'un chapitre).
 
 ## Contexte
 
