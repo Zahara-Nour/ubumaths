@@ -10,7 +10,6 @@
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import PdfPreview from '#lib/components/worksheets/PdfPreview.svelte';
-	import { optionalNotice } from '#lib/worksheets/worksheet-title.ts';
 	import type { WorksheetWithRelations } from '#lib/types/worksheets.ts';
 	import type { PageData } from './$types';
 
@@ -19,7 +18,6 @@
 	// La fonction SQL renvoie la forme attendue par le composant ; le cast est la
 	// frontière entre du jsonb (validé par Zod côté serveur) et le type de l'application.
 	const worksheet = $derived(data.worksheet as unknown as WorksheetWithRelations);
-	const optional = $derived(optionalNotice(worksheet.category, 'fr'));
 </script>
 
 <svelte:head>
@@ -32,9 +30,6 @@
 		<BackLink href={`/cours/${data.token}`} label="Retour au cours" class="mb-0" />
 		<div>
 			<h1 class="text-2xl font-bold">{worksheet.title}</h1>
-			{#if optional}
-				<p class="text-sm text-muted-foreground">{optional}</p>
-			{/if}
 			{#if worksheet.description}
 				<p class="text-muted-foreground">{worksheet.description}</p>
 			{/if}

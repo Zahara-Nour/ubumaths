@@ -9,7 +9,9 @@ _Mis à jour le 2026-12-24, pilote « Suites » publié en brouillon._
   locale et simulation sur la prod réussis, rendu vu en PDF et à largeur de téléphone. **Publié en prod par David le
   2026-12-24**, en brouillon : fiche Applications `2d043bf5` complétée, « Pour aller plus loin » `11ba7893`.
 - **Prochaine action** : corriger d'après la relecture de David, puis thème suivant.
-- **En attente de David** : relire les deux fiches. Un `pnpm deploy:prod` quand il veut.
+- **En attente de David** : où vont les 10 « Grands classiques » (5 pages en version guidée, trop pour la
+  fiche Applications distribuée sur papier) ? Proposé : une fiche à part, « Suites · Grands classiques ».
+  Relire les deux fiches. Un `pnpm deploy:prod` quand il veut.
 - **Tranché (David, 2026-12-24)** : pas de tag « grand classique » sur « Balle qui rebondit » ni sur
   « Pyramide de gobelets ».
 - **Pièges** : la case « Hors programme » n'existe à l'écran en prod qu'après le déploiement.
@@ -49,7 +51,7 @@ exercice de Terminale donné en 1re reste un exercice de Terminale.
 
 **Fiche « Pour aller plus loin »**
 
-7. Nouvelle catégorie de fiche ; mention « Facultatif : pas exigible cette année » à l'écran et sur le PDF.
+7. Nouvelle catégorie de fiche ; mention « Facultatif » ajoutée, puis retirée à la demande de David (2026-12-24).
 8. Deux sections : « Vers la Terminale » (ou l'année suivante) et « Au-delà du programme ».
 9. Dans le chapitre : rangée après les autres fiches, ouverte à toute la classe ; dans « Mon travail »
    seulement si elle est donnée à des élèves choisis.

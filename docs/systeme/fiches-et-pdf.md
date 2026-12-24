@@ -54,8 +54,7 @@ Automatismes, Révisions, Pour aller plus loin) et des **notions** du programme 
 catégorie en petit dessous, le badge du niveau (« 1ère Spé ») à gauche.
 
 Une fiche **Pour aller plus loin** dépasse le programme de la classe (préparer l'année suivante, aller
-au-delà du programme). Elle porte la mention « Facultatif : pas exigible cette année », sur la page de
-l'élève et en tête des énoncés du PDF : on peut donc l'ouvrir à toute la classe.
+au-delà du programme). On peut l'ouvrir à toute la classe ; seule sa catégorie la distingue.
 
 **Le PDF** est fabriqué dans le navigateur, sans serveur d'impression. Une même fiche donne quatre
 documents :
@@ -852,11 +851,7 @@ français du niveau (David, 2026-11-25) ; aucun niveau →
 rien (`{{level_badges}}`, `levels()` du générateur ; `{{level}}` / `{{level_short}}` restent
 remplis pour les gabarits des profs ; un gabarit sans `{{title_sub}}`, style d'un prof écrit avant, reçoit dans `{{title}}` le titre complet « notions · catégorie » ; un gabarit avec
 `{{title_sub}}` mais sans `{{title_notions}}`, écrit avant le 2026-11-20, garde les notions en
-grand au lieu de la branche, `PrintedTitle.flat` et `notions`). **Mention « Facultatif »** d'une fiche
-`going_further` (`optionalNotice`, ADR 0041 amendé le 2026-12-24) : à l'écran, dans `WorksheetHeader` et
-sur la fiche ouverte par un lien (`cours/[token]/fiche`, `cahier/[token]/fiche`) ; au PDF, posée par le générateur devant les
-énoncés, hors du gabarit, donc dans tous les styles et sous un titre libre, copie du prof comprise ;
-rien sur les Réponses ni le Corrigé (`aller-plus-loin.test.ts`). Ces données arrivent au PDF par chaque chemin : éditeur du
+grand au lieu de la branche, `PrintedTitle.flat` et `notions`). Ces données arrivent au PDF par chaque chemin : éditeur du
 prof (`GET /api/worksheets/[id]`, `classifications`), vue de l'élève et aperçu d'affectation
 (`grades`, `category`, `custom_title`, `classifications` de `StudentWorksheetView`), corrigé de
 classe, liens de partage (fonctions SQL). Les onze autres styles de Chiphre n'ont que leur fiche et prennent les autres formes du
