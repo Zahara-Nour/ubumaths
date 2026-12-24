@@ -103,3 +103,5 @@ compris) ; la **note**, par l'auteur de l'exercice et l'admin seulement, donc ho
 - La note n'est pas dans l'export d'un exercice (fichier qui se partage), seulement dans la sauvegarde admin.
 - Écran vérifié : `e2e/verifs/exercices-hors-programme.spec.ts` (éditeur, évaluation, élève au téléphone).
 - Revue sécurité : aucun bloquant ; trois preuves d'accès ajoutées.
+- Revue de code : rien d'important. Corrigé : refus en français à l'import. Laissé : une sauvegarde antérieure à la case,
+  restaurée sur un exercice devenu hors programme, peut être refusée (signalé au compte rendu, rien n'est perdu).
