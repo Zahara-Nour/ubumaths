@@ -67,7 +67,7 @@
 			const response = await fetch('/api/account/export');
 			if (!response.ok) {
 				if (response.status === 429) {
-					toaster.error('Export limité à 1 fois par heure. Réessayez plus tard.');
+					toaster.error("Trop d'exports demandés. Réessayez dans une heure au plus.");
 				} else {
 					toaster.error("Erreur lors de l'export des données");
 				}

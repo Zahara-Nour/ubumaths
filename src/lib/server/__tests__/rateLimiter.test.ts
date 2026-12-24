@@ -41,6 +41,7 @@ import {
 	SIGNUP_IP_LIMIT,
 	checkLoginRateLimitByEmail,
 	clearLoginRateLimitByEmail,
+	clearEndpointRateLimit,
 	checkSignupRateLimitByIP,
 	checkSignupRateLimitByEmail,
 	checkOAuthRateLimitByIP,
@@ -403,6 +404,17 @@ describe('Rate Limiter (Database-backed)', () => {
 		it('adresse vide : ne fait rien', async () => {
 			await expect(clearLoginRateLimitByEmail('')).resolves.toBeUndefined();
 		});
+	});
+
+	it('L256 — le quota rendu d’un endpoint laisse repasser aussitôt, sans toucher les autres clés', async () => {
+		await checkEndpointRateLimit('account_export:a', 1, 3600);
+		await checkEndpointRateLimit('account_export:b', 1, 3600);
+		expect((await checkEndpointRateLimit('account_export:a', 1, 3600)).allowed).toBe(false);
+
+		await clearEndpointRateLimit('account_export:a');
+
+		expect((await checkEndpointRateLimit('account_export:a', 1, 3600)).allowed).toBe(true);
+		expect((await checkEndpointRateLimit('account_export:b', 1, 3600)).allowed).toBe(false);
 	});
 
 	describe('Signup Rate Limiting by IP', () => {
