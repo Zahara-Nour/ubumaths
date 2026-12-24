@@ -8,7 +8,8 @@
  * ne trouve pas l'exercice) ni le titre anglais. Les valeurs sont celles du dossier
  * `data/fiches/classiques-1spe-suites/`, que `pnpm classiques:creer` pose désormais lui-même.
  *
- * Un exercice qui a déjà un thème ou un titre anglais (saisi à la main depuis) garde le sien.
+ * Un exercice qui n'a aucun thème, ou seulement « Suites » (posé par la migration d'annales-bac),
+ * reçoit ceux du dossier en plus. Tout autre choix de thèmes, ou un titre anglais déjà saisi, reste.
  * Rejouable : un second passage ne trouve plus rien à faire.
  *
  * Usage :
@@ -55,6 +56,9 @@ async function main(): Promise<void> {
 		.is('archived_at', null);
 	if (et) throw new Error(`Lecture des thèmes impossible : ${et.message}`);
 
+	const suites = themes.find((t) => t.name === 'Suites');
+	if (!suites) throw new Error('Thème « Suites » introuvable');
+
 	// Tout retrouver avant la première écriture
 	const prevus = await Promise.all(
 		attendus.map(async (e) => {
@@ -65,6 +69,9 @@ async function main(): Promise<void> {
 				if (!theme) throw new Error(`Thème « ${nom} » introuvable`);
 				return theme.id;
 			});
+			const poses = await listExerciseThemeIds(supabase, trouves[0].id);
+			const aCompleter = poses.every((id) => id === suites.id);
+			const voulus = [...new Set([...poses, ...ids])];
 			const actuelles = estObjet(trouves[0].translations) ? trouves[0].translations : {};
 			const en = estObjet(actuelles.en) ? actuelles.en : {};
 			return {
@@ -72,7 +79,7 @@ async function main(): Promise<void> {
 				titre: e.titre,
 				noms: e.themes.join(', '),
 				titreEn: e.titreEn,
-				themes: (await listExerciseThemeIds(supabase, trouves[0].id)).length ? null : ids,
+				themes: aCompleter && voulus.length > poses.length ? voulus : null,
 				translations: en.title ? null : { ...actuelles, en: { ...en, title: e.titreEn } }
 			};
 		})
