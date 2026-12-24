@@ -1,17 +1,17 @@
 ---
 title: Écarts, lot fiche-pdf-themes (M82)
 date: 2026-12-24
-status: option 1 codée, PR ouverte
+status: clos (#4559, 2026-12-24)
 ---
 
 # Lot `fiche-pdf-themes` : le sens de AB dans le PDF d'une fiche partagée
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, PR ouverte._
+_Clos le 2026-12-24, après #4559._
 
 - **État** : option 1 codée (accord de David, 2026-12-24), revue et audit sans finding bloquant.
-- **Prochaine action** : PR mergée → clore M82 au registre, lot « fait », archiver ce journal.
+- **Prochaine action** : aucune. M82 clos au registre, livré à la prochaine mise en prod.
 - **En attente de David** : rien.
 - **Pièges** : `line-contents.ts` lit avec le client service, ses appelants sont comptés par
   `line-contents-appelants.test.ts` ; `VISIBLE_KEYS` (`shared-worksheet.ts`) retire toute clé non listée.
