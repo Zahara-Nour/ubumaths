@@ -277,7 +277,6 @@ export async function exportBackupJSON(
 			is_public: ex.is_public,
 			search_indexed: ex.search_indexed,
 			distribution_mode: ex.distribution_mode,
-			variables: ex.variables,
 			variations: latest.variations,
 			shared: latest.shared,
 			resources: ex.resources,
@@ -422,7 +421,7 @@ export async function exportBackupSQL(
 			const sourceColumns = sourceColumnsSQL(ex, escapeSQL);
 			lines.push(`INSERT INTO exercises (
   id, slug, title, source, category, format,
-  extra_grades, off_programme, is_public, search_indexed, distribution_mode, variables,
+  extra_grades, off_programme, is_public, search_indexed, distribution_mode,
   resources, translations, exam_paper_id, exam_exercise_number, source_type_id,
   created_at, updated_at, created_by
 ) VALUES (
@@ -437,7 +436,6 @@ export async function exportBackupSQL(
   ${ex.is_public},
   ${consistentSearchIndexed(ex.is_public, ex.search_indexed)},
   ${escapeSQL(ex.distribution_mode)},
-  ${escapeSQL(ex.variables)},
   ${escapeSQL(ex.resources)},
   ${escapeSQL(ex.translations ?? null)},
   ${sourceColumns.exam_paper_id},
@@ -457,7 +455,6 @@ export async function exportBackupSQL(
   is_public = EXCLUDED.is_public,
   search_indexed = EXCLUDED.search_indexed,
   distribution_mode = EXCLUDED.distribution_mode,
-  variables = EXCLUDED.variables,
   resources = EXCLUDED.resources,
   translations = EXCLUDED.translations,
   exam_paper_id = EXCLUDED.exam_paper_id,
@@ -958,7 +955,6 @@ async function restoreExercises(
 						// et une sauvegarde ne coche jamais Google implicitement.
 						search_indexed: consistentSearchIndexed(record.is_public, record.search_indexed),
 						distribution_mode: record.distribution_mode,
-						variables: record.variables as NonNullable<Json>,
 						resources: record.resources as Json | null,
 						// Sauvegarde antérieure à la colonne : le titre anglais en place reste
 						...(record.translations !== undefined && {
@@ -999,7 +995,6 @@ async function restoreExercises(
 					is_public: record.is_public,
 					search_indexed: consistentSearchIndexed(record.is_public, record.search_indexed),
 					distribution_mode: record.distribution_mode,
-					variables: record.variables as Json,
 					resources: record.resources as Json | null,
 					translations: (record.translations ?? null) as Json | null,
 					...(await placement.sourceColumns(record)),

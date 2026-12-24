@@ -224,8 +224,7 @@ export const variantConfigSchema = z
 			.positive('La taille de groupe doit être positive')
 			.max(100, '100 élèves au maximum par groupe')
 			.optional(),
-		seed_base: z.number().int().optional(),
-		parameter_overrides: z.record(z.string(), z.unknown()).optional()
+		seed_base: z.number().int().optional()
 	})
 	.optional()
 	.default({});
@@ -827,7 +826,6 @@ export const worksheetExerciseWithDataResponseSchema = worksheetExerciseResponse
 		.object({
 			id: z.string().uuid(),
 			title: z.string().nullable(),
-			variables: z.unknown().nullable(),
 			shared: z.unknown().nullable(),
 			variations: z.array(z.unknown()).nullable(),
 			// Lettres déclarées comme fonctions : sans cette clé, le schéma la

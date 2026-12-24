@@ -114,7 +114,6 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 			exercise:exercises (
 				id,
 				title,
-				variables,
 				${EXERCISE_THEME_LINKS}
 			),
 			${WORKSHEET_LINE_VERSION}

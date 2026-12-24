@@ -339,7 +339,6 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 					id,
 					title,
 					translations,
-					variables,
 					resources,
 					${EXERCISE_THEME_LINKS}
 				),

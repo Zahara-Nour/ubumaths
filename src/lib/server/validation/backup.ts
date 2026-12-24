@@ -96,7 +96,8 @@ export const exerciseBackupRecordSchema = z.object({
 	solution_md: z.string(),
 
 	// Additional metadata
-	// Anciens champs `grades`, `topic` et `is_primary` (ADR 0058) : acceptés, ignorés (clés retirées)
+	// Anciens champs `grades`, `topic` et `is_primary` (ADR 0058), `variables` (ADR 0044) : acceptés,
+	// ignorés (clés retirées)
 	// « Possible aussi en… » (ADR 0058) : absent des sauvegardes antérieures à la colonne
 	extra_grades: z.array(z.string()).max(18).optional(),
 	// Hors programme et note du prof : absents des sauvegardes antérieures
@@ -108,7 +109,6 @@ export const exerciseBackupRecordSchema = z.object({
 	distribution_mode: z.string(),
 
 	// JSONB fields (stored as Json in DB)
-	variables: z.unknown(), // Can be complex JSONB structure
 	variations: z.unknown().nullable(),
 	shared: z.unknown().nullable(),
 	resources: z.unknown().nullable(),

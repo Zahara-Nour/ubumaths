@@ -563,13 +563,17 @@ describe('Utility Functions', () => {
 		expect(isParameterized(exercise)).toBe(false);
 	});
 
-	// Ligne de la base : `variables` (ancien format) et `shared` peuvent valoir null.
-	it('isParameterized ne plante pas sur une colonne `variables` à null', () => {
-		// Construit à la main : `createExercise` normalise `variables` en tableau.
+	// Ligne de la base : `shared` peut valoir null.
+	it('isParameterized ne plante pas sur `shared` à null', () => {
+		const exercise = { ...createExercise(), shared: null } as unknown as Exercise;
+		expect(isParameterized(exercise)).toBe(false);
+	});
+
+	// Le tirage ne lit pas l'ancienne colonne `variables` (L247) : elle n'annonce rien.
+	it('isParameterized ignore des variables à la racine', () => {
 		const exercise = {
 			...createExercise(),
-			variables: null,
-			shared: null
+			variables: [{ name: 'a', expression: '{{1..10}}' }]
 		} as unknown as Exercise;
 		expect(isParameterized(exercise)).toBe(false);
 	});
@@ -577,7 +581,6 @@ describe('Utility Functions', () => {
 	it('isParameterized voit les variables de `shared` et des niveaux de guidage', () => {
 		const exercise = {
 			...createExercise(),
-			variables: null,
 			shared: { variables: [{ name: 'a', expression: '{{1..10}}' }] }
 		} as unknown as Exercise;
 		expect(isParameterized(exercise)).toBe(true);

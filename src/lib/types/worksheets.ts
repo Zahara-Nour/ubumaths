@@ -285,7 +285,6 @@ export interface VariantConfig {
 	n_versions?: number;
 	group_size?: number;
 	seed_base?: number;
-	parameter_overrides?: Record<string, unknown>;
 }
 
 export interface TemplatePlaceholder {

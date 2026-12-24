@@ -472,17 +472,14 @@ export function generateGroupSeed(exerciseId: string, groupId: string): number {
  * ```
  */
 export function isParameterized(exercise: Exercise): boolean {
-	// Check for variables in multiple locations:
-	// 1. Legacy: exercise.variables (deprecated, kept for compatibility)
-	// 2. New: exercise.shared.variables (shared across variations)
-	// 3. New: exercise.variations[n].variables (per-variation)
+	// Aux deux endroits que lit le tirage : `shared.variables` (communes à tous les niveaux de
+	// guidage) et `variations[n].variables` (propres à un niveau).
 	// Une ligne de la base peut porter null (colonnes jsonb) : chaînage optionnel partout.
-	const hasLegacyVars = (exercise.variables?.length ?? 0) > 0;
 	const hasSharedVars = (exercise.shared?.variables?.length ?? 0) > 0;
 	const hasVariationVars =
 		exercise.variations?.some((v) => (v.variables?.length ?? 0) > 0) ?? false;
 
-	return hasLegacyVars || hasSharedVars || hasVariationVars;
+	return hasSharedVars || hasVariationVars;
 }
 
 // ============================================================================

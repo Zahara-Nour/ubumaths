@@ -123,7 +123,6 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 				id,
 				title,
 				translations,
-				variables,
 				${EXERCISE_THEME_LINKS},
 				off_programme
 			),

@@ -293,11 +293,6 @@ const exerciseBaseSchema = z.object({
 	title: z.string().trim().max(200, 'Titre trop long').optional().nullable(),
 	// Titre traduit, même borne que le titre français ; null efface la traduction
 	translations: exerciseRowTranslationsSchema.optional().nullable(),
-	// Legacy variables format (kept for backward compatibility)
-	variables: z
-		.union([z.array(z.any()), z.record(z.string(), z.any())])
-		.optional()
-		.nullable(),
 	// Visibilité et « Afficher sur Google » (refine plus bas, CHECK en base).
 	// Pas de `.default()` ici : sous `.partial()`, Zod 4 l'appliquerait aussi à
 	// une mise à jour qui ne parle pas de la case, et dépublierait / décocherait
@@ -654,11 +649,6 @@ export const exerciseResponseSchema = z.object({
 	title: z.string().nullable().optional(),
 	// Titre traduit : sans la clé, le schéma la retire et l'éditeur perd l'anglais
 	translations: z.record(z.string(), z.unknown()).nullable().optional(),
-	// Variables can be an array (from DB) or a record - accept both
-	variables: z
-		.union([z.array(z.any()), z.record(z.string(), z.any())])
-		.nullable()
-		.optional(),
 	// Generic function identifiers for math parsing
 	generic_functions: z.array(z.string()).nullable().optional(),
 	// Variations contain statement_md and solution_md

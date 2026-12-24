@@ -40,7 +40,6 @@ function dbRowToExercise(
 		category: asExerciseCategory(dbExercise.category),
 		format: asExerciseFormat(dbExercise.format),
 		tags: (dbExercise.tags as string[]) || [],
-		variables: dbExercise.variables as unknown as Exercise['variables'],
 		distribution_mode: dbExercise.distribution_mode as Exercise['distribution_mode'],
 		is_public: dbExercise.is_public,
 		// Niveau calculé (ADR 0058), lu par `getExerciseBySlug` / `getExercise`

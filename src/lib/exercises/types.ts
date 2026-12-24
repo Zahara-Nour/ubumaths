@@ -340,14 +340,6 @@ export interface Exercise {
 
 	// Parameterization
 	/**
-	 * Variable definitions for parameterized exercises
-	 *
-	 * If undefined or empty, exercise is static (not parameterized)
-	 * Variables are resolved in declaration order
-	 */
-	variables?: Variable[];
-
-	/**
 	 * How exercise instances are distributed to students
 	 *
 	 * - `on_demand`: New instance each time (infinite practice)

@@ -407,7 +407,6 @@ describe('createExercise', () => {
 		expect(mockSupabase.__mockQuery.insert).toHaveBeenCalledWith({
 			category: newExercise.category,
 			distribution_mode: 'on_demand', // Default value
-			variables: undefined, // Empty variables array becomes undefined
 			created_by: 'user-123',
 			search_indexed: false, // « Afficher sur Google » : jamais coché implicitement
 			slug: expect.any(String) // Auto-generated slug
@@ -416,6 +415,8 @@ describe('createExercise', () => {
 		const insertedIdentity = mockSupabase.__mockQuery.insert.mock.calls[0][0];
 		expect(insertedIdentity).not.toHaveProperty('variations');
 		expect(insertedIdentity).not.toHaveProperty('shared');
+		// Ancienne colonne (L247) : plus jamais écrite
+		expect(insertedIdentity).not.toHaveProperty('variables');
 		// Result carries `tags` from the original input (merged in after junction sync).
 		expect(result.data).toMatchObject({ id: createdExercise.id, tags: newExercise.tags });
 		expect(result.error).toBeNull();
