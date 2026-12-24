@@ -29,7 +29,7 @@ const { load } = await import('../+page.server');
 
 function exerciseRow(
 	overrides: Partial<ExerciseRow> = {}
-): ExerciseRow & { tags: string[]; level: null } {
+): ExerciseRow & { tags: string[]; level: null; themes: [] } {
 	return {
 		id: '550e8400-e29b-41d4-a716-446655440003',
 		slug: 'pythagore-zz',
