@@ -303,7 +303,7 @@ Le Markdown → Typst lui-même vit dans ubumark : `src/lib/ubumark/generators/t
 - `src/lib/server/worksheets/assignment-classes.ts` — `fetchAssignmentClasses`, `fetchClassesByAssignment`, `formatClassNames` (jonction `worksheet_assignment_classes`).
 - `src/lib/server/worksheets/correction-release.ts` — Libération de la correction : `canAccessCorrections`, `releaseCorrections` (relit la ligne écrite : zéro ligne = refus de la RLS → échec), `revokeCorrections`, `updateCorrectionSettings`, `getCorrectionReleaseStatus`.
 - `src/lib/server/worksheets/correction-visibility.ts` — `isCorrectionVisible`, `getCorrectionVisibilityMap`, `getCorrectionContext` (cascade, voir plus bas). Ne vérifie **pas** l'autorisation : à l'appelant.
-- `src/lib/server/worksheets/line-contents.ts` — `fetchLineContents`, `withLineContents` : le contenu (énoncé **et** correction) des lignes d'une fiche, lu avec le client service pour un élève ou un visiteur. À n'appeler qu'avec des lignes déjà obtenues sous les droits de la personne ; contenu manquant = erreur, jamais une fiche vide. L'appelant n'envoie la correction que si `correction-visibility.ts` l'autorise.
+- `src/lib/server/worksheets/line-contents.ts` — `fetchLineContents`, `withLineContents` : le contenu (énoncé **et** correction) des lignes d'une fiche, lu avec le client service pour un élève ou un visiteur. À n'appeler qu'avec des lignes déjà obtenues sous les droits de la personne ; contenu manquant = erreur, jamais une fiche vide. L'appelant n'envoie la correction que si `correction-visibility.ts` l'autorise. `withLineCapitalPairs` : ajoute à chaque exercice le sens de `AB` (`capital_pairs`) d'après ses thèmes, pour une fiche rendue par la base sans eux (lien du cahier ou du cours, sujet d'évaluation passée ouvert par un élève) ; le sens seul part, jamais les thèmes.
 - `src/lib/server/worksheets/shared-worksheet.ts` — `forVisitor` : la fiche d'un lien sans compte (cahier, cours) réduite à l'énoncé **rempli** : ni correction, ni formules des valeurs tirées (L237), ni indices, ni autres versions, sauf sujet d'évaluation passée (`correction_visible`), transmis entier. Le serveur calcule la copie du visiteur (niveau guidé, langue de la fiche) ; elle est la même que celle du prof hors affectation. Les cadres de réponse, mesurés sur la correction, sont résolus ici et partent dans `answer_frame_lines`.
 - `src/lib/server/worksheets/display-number.ts` — `fetchCopyNumbering` : le numéro d'un exercice dans la copie de chaque élève (ordre mélangé compris, `copyDisplayNumbers`), pour les signalements ; `resolveExercisesAtDisplayNumbers` (`[[worksheet:…#3]]`).
 - `src/lib/server/worksheets/assignment-target.ts` — **Ce que vise une distribution** (ADR 0054, points 4-5) : une classe **ou** des élèves choisis. `targetError` (validation précoce du PATCH), `isClassOrStudentsViolation` / `isOneClassViolation` (codes de la base `DG001` et index unique `worksheet_assignment_classes_une_classe`) et leurs messages. Lus par le POST et le PATCH des affectations et les deux routes d'ajout d'élèves (`…/students`, 400 sur une distribution à une classe).
@@ -451,7 +451,8 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
   `capital_pairs`) aussi : résolu depuis les thèmes de l'exercice (`exerciseCapitalPairs`,
   groupe Matrices ou Graphes → produit, sinon longueur), à la génération de l'instance
   (`buildWorksheetCopy`) et par les API qui composent la vue élève
-  (`StudentExerciseView.capital_pairs` : le sens, pas le thème). Une instance stockée sans le
+  (`StudentExerciseView.capital_pairs` : le sens, pas le thème). Fiche ouverte par un lien, ou sujet
+  d'évaluation passée ouvert par un élève : le serveur l'ajoute (`withLineCapitalPairs`). Une instance stockée sans le
   champ s'imprime comme avant (produit).
 - **Instance par élève** : à l'ouverture, l'API élève **recalcule** la copie (ADR 0023) ;
   `worksheet_instances` n'est plus lue par aucun code (table vide, suppression prévue : vide, non vérifié le 2026-12-08, la prod ne se lit pas ici).
@@ -1113,7 +1114,7 @@ titre composé se recompose au prochain enregistrement) ; catégorie, `custom_ti
 (`?version=`), sinon la dernière (ADR 0050) ;
 `section_id` est remappé vers la section copiée. Tout est lu avant d'écrire ; chaque insertion
 vérifie son erreur et ses lignes rendues (`.select`) ; au moindre échec la copie créée par la
-requête est supprimée (nettoyage lui-même vérifié, journalisé sinon) et la route répond 500. Tests :
+requête est supprimée (nettoyage lui-même vérifié ; s'il échoue, il est journalisé et le message dit que la copie existe) et la route répond 500. Tests :
 `duplicate/__tests__/echec-partiel.test.ts`, intégration `duplication-fiche-complete` (colonne par
 colonne) et `cadres-lignes-duplication`.
 

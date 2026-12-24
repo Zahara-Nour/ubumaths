@@ -1,20 +1,20 @@
 ---
 title: Écarts — lot mathast-limites-2
 date: 2026-12-24
-status: en cours
+status: clos
 ---
 
 # Chantier `ecarts-mathast-limites-2`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, PR ouverte._
+_Mis à jour le 2026-12-24, après #4555 (lot clos, journal archivé)._
 
-- **État** : V212 et V274 corrigés, revue Opus passée et ses défauts corrigés.
-- **Prochaine action** : après le merge, barrer V212 et V274, clore le lot, archiver ce journal.
+- **État** : lot fini, V212 et V274 corrigés par #4555 et barrés.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
-- **Pièges en cours** : `x sin x` et `1/(x sin(1/x))` restent refusés (décision V71).
-- **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-limites-2`, `fix/ecarts-mathast-limites-2`.
+- **Pièges en cours** : aucun.
+- **Worktree / branche** : retirés par `pnpm pr:merger`.
 
 ## Phase 0 (posée le 2026-12-24)
 

@@ -2,20 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, fiche « Grands classiques » à part._
+_Mis à jour le 2026-12-24, pilote « Suites » validé par David._
 
-- **État** : pilote « Suites » publié en brouillon (#4548) : Applications `2d043bf5`, « Pour aller plus loin »
-  `11ba7893`. Mention « Facultatif » retirée (#4550). PR « Grands classiques » (#4553) mergée,
-  migration appliquée en prod : catégorie `classics`
-  (migration `20261224122645`) et `scripts/deplacer-classiques-suites-1spe.ts`, essayé en local, simulé en prod.
-- **Prochaine action** : corriger d'après la relecture de David, puis thème suivant.
-- **En attente de David**, dans l'ordre : (1) un `deploy:prod` (retire la mention, montre la case « Hors
-  programme », apprend la catégorie au site) ; (2) `pnpm tsx scripts/deplacer-classiques-suites-1spe.ts --publier` ;
-  (3) relire les trois fiches.
+- **État** : pilote « Suites » complet, trois fiches en brouillon, contrôlées en base : Applications `2d043bf5`
+  (13 ex.), « Grands classiques » `8f3c2580` (10 ex., 4 sections), « Pour aller plus loin » `11ba7893` (7 ex.).
+  Code en ligne depuis la v0.176.1 (mention « Facultatif » retirée, case « Hors programme », catégorie `classics`).
+- **Pilote validé par David (2026-12-24)** ; la publication des brouillons lui revient.
+- **Industrialisation validée par David (2026-12-24)**, listes par niveau comprises : section « Industrialisation ».
+- **Prochaine action** : ouvrir un worktree, écrire le script commun et le skill `/classiques-chapitre`, puis le tableau
+  de répartition et le lanceur ; ensuite la page à cocher de la 1re spé (7 chapitres, Suites déjà fait).
+- **En attente de David** : rien.
 - **Tranché (David, 2026-12-24)** : pas de tag « grand classique » sur « Balle qui rebondit » ni sur
   « Pyramide de gobelets ».
-- **Pièges** : ne pas déplacer avant le déploiement, le site en prod ignore une catégorie inconnue.
-  La base refuse la case « Hors programme » et un point du programme ensemble : retirer les points d'abord.
+- **Pièges** : la base refuse la case « Hors programme » et un point du programme ensemble : retirer les points d'abord.
   Défauts du PDF contournés dans les textes : V372 à V374 (`v_nu_n`, `\phantom`, `\varphi`).
 - **Worktree / branche** : aucun (retirés au merge) ; en ouvrir un neuf pour la suite.
 
@@ -95,12 +94,28 @@ Relevé : fiche « Suites · Applications » (13 exercices), énoncés de toute 
 - **Décision de David** : écrire tous ceux de la liste, pas une sélection (remplace « deux ou trois » du comportement 10
   pour ce chapitre). « La légende de l'échiquier » reçoit la mention.
 
+## Industrialisation — phase 0 validée par David le 2026-12-24
+
+Demande de David : un skill, et plusieurs chantiers en parallèle pour tous les chapitres de tous les niveaux du lycée.
+Relevé (prod) : 52 modèles de chapitre au lycée (2de 14, 1re gén. 6, 1re spé 8, Tle spé 14, Tle comp. 10), 51 restants ;
+aucun en Tle expertes ni en techno (`/chapitres-niveau` d'abord).
+
+1. **Listes par niveau, avant de lancer** : une page par niveau, tous les chapitres, classiques et sujets « Pour aller
+   plus loin » ; un classique n'est rangé que dans un chapitre, tous niveaux confondus. David valide la page.
+2. **Tableau de répartition** `docs/wip/classiques-lots.md` : un chapitre par ligne, réservé par un commit poussé.
+3. **Skill `/classiques-chapitre`** : un chapitre = une session, de la liste validée aux fiches en brouillon.
+4. **Script commun** : remplace `create-suites-classiques-1spe.ts` (803 lignes) ; ce qui est propre au chapitre passe
+   dans son dossier `data/fiches/…`. Un chapitre n'ajoute alors que des données.
+5. **Lanceur** sur le modèle de `pnpm outils lancer` (`scripts/lots/effets.ts` réutilisable) ; trois sessions à la fois.
+6. Un chapitre sans matière n'a qu'une fiche, ou aucune. Terminale : « Vers le supérieur » au lieu de « Vers la Terminale ».
+
 ## Découpage
 
 - [x] **PR 1** — catégorie de fiche, mention à l'écran et au PDF, rangement dans le chapitre (7, 8, 9)
 - [x] **PR 2** (#4539) — case, note, niveau, points, tag « grand classique », avertissement en évaluation (1 à 6, 11)
-- [ ] **Pilote** — « Suites » en 1re spé : liste des grands classiques, fiche « Pour aller plus loin » (10) ; relecture de David
-- [ ] Autres chapitres, après la relecture du pilote ; sort des sections « Pour aller plus loin » existantes
+- [x] **Pilote** — « Suites » en 1re spé : liste des grands classiques, fiche « Pour aller plus loin » (10) ; relecture de David
+- [ ] **Industrialisation** — script commun, skill, tableau de répartition, lanceur
+- [ ] Autres chapitres, niveau par niveau, 1re spé d'abord ; sort des sections « Pour aller plus loin » existantes
 
 ## Journal
 

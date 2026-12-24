@@ -19,7 +19,7 @@
 		{
 			"doc": "systeme/mathast/README.md",
 			"verifie": "2026-12-08",
-			"count": 155
+			"count": 163
 		},
 		{
 			"doc": "systeme/cours-et-chapitres.md",
@@ -39,7 +39,7 @@
 		{
 			"doc": "systeme/atelier.md",
 			"verifie": "2026-12-08",
-			"count": 97
+			"count": 98
 		},
 		{
 			"doc": "systeme/geometrie/README.md",
@@ -147,13 +147,13 @@
 			"count": 14
 		},
 		{
-			"doc": "systeme/geometrie/constructions.md",
-			"verifie": "2026-12-10",
-			"count": 13
-		},
-		{
 			"doc": "systeme/grapheur.md",
 			"verifie": "2026-12-08",
+			"count": 14
+		},
+		{
+			"doc": "systeme/geometrie/constructions.md",
+			"verifie": "2026-12-10",
 			"count": 13
 		},
 		{

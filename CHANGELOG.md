@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.176.1](https://github.com/Zahara-Nour/ubumaths/compare/v0.176.0...v0.176.1) (2026-12-24)
+
+### 🐛 Bug Fixes
+
+- **limits:** limites de lycée non conclues et signe d'un dénominateur oscillant (V212, V274) ([56176c4](https://github.com/Zahara-Nour/ubumaths/commit/56176c49fa91080eb81708c3c5742cc8562a7f8c))
+- **limits:** règles de dernier recours après toutes les autres, côtés comparés, coût borné ([72b981e](https://github.com/Zahara-Nour/ubumaths/commit/72b981eb345c5f78c1d505022f2302851947868d))
+
+### 📚 Documentation
+
+- **ecarts:** lot mathast-limites-2 fini, V212 et V274 clos ([#4555](https://github.com/Zahara-Nour/ubumaths/issues/4555)) ([d35d587](https://github.com/Zahara-Nour/ubumaths/commit/d35d58743c50e2f948eb1d68e4ad961d895e9602))
+- **wip:** ecarts-mathast-limites-2, ouverture et phase 0 ([82fee3e](https://github.com/Zahara-Nour/ubumaths/commit/82fee3e031b286682157edf6fb4ad1257a09d213))
+
 ## [0.176.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.175.0...v0.176.0) (2026-12-24)
 
 ### ✨ Features
