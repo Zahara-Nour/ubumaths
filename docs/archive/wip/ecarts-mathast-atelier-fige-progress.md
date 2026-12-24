@@ -1,20 +1,17 @@
 ---
 title: Lot d'écarts mathast-atelier-fige
 date: 2026-12-24
-status: en cours
+status: terminé
 ---
 
 # Lot `mathast-atelier-fige` (V369)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, PR ouverte._
+_Mis à jour le 2026-12-24, après #4546. Lot clos._
 
-- **État** : V369 corrigé (`groupIntegerDigits` en temps linéaire), revue faite, PR ouverte.
-- **Prochaine action** : CI verte → `pnpm pr:merger`, puis clore le lot (registre, `ecarts-lots.md`, archive).
-- **En attente de David** : rien ; le défaut reste en prod jusqu'au prochain `deploy:prod`.
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-atelier-fige`, `fix/ecarts-mathast-atelier-fige`.
+- **État** : V369 corrigé et mergé (#4546) ; journal archivé.
+- **En attente de David** : `deploy:prod` ; ensuite barrer V369 au registre (« Attend David » de `ecarts-lots.md`).
 
 ## Mesures (2026-12-24)
 
