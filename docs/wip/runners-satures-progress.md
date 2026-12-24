@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-24, après le merge de la PR 7 (#4544)._
 
 - **État** : PR 1 à 6 mergées (#4446, #4452, #4463, #4472, #4497, #4499). PR 7 (#4544) mergée le 2026-12-24 : décision 2, `deploy:prod` avance `production` dès le tag, Vercel retient la version pendant sa CI ; base du lint d'une version = dernière version à la CI verte. v0.175.0 en prod (mise en prod de l'essai, faite avec l'ancien script).
-- **Prochaine action** : (1) à la prochaine mise en prod demandée par David, la première avec le script changé : la suivre de près (garde Vercel, `production` avancée avant la CI, ligne `ci-base-version-verte` et nombre de fichiers relus dans le job Lint, bascule seule au vert), et lire la ligne `ignoreCommand : … dernier déploiement …` du journal de construction de Vercel ; (2) décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards) : phase 0 à écrire et à faire valider.
-- **En attente de David** : rien. La prochaine mise en prod, quand il la demandera, sert de vérification réelle de la PR 7.
+- **Prochaine action** : (1) à la prochaine mise en prod demandée par David, la première avec le script changé : la suivre de près (garde Vercel, `production` avancée avant la CI, ligne `ci-base-version-verte` et nombre de fichiers relus dans le job Lint, bascule seule au vert), et lire la ligne `ignoreCommand : … dernier déploiement …` du journal de construction de Vercel ; (2) décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards) : phase 0 écrite le 2026-12-24 (dernière section du journal), **à faire valider par David**, avec la question des tests serveur ; rien à coder avant.
+- **En attente de David** : (a) valider la phase 0 de la décision 3 ; (b) « les tests serveur de la version passent-ils de 4 à 6 shards dans la même PR ? » (sans cela, la décision 3 ne retire qu'environ 40 s d'attente). La prochaine mise en prod, quand il la demandera, sert de vérification réelle de la PR 7.
 - **Pièges en cours** : pas de `maintenance:on|off` pendant qu'une version est retenue par Vercel (non essayé) ; ne jamais relancer la CI d'une version dépassée ; un job de tests rouge « Calcul des tests liés en échec » se relance (si l'échec revient : étiquette `ci-complete` puis « Re-run all jobs », pas « Re-run failed jobs ») ; vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`) ; un rouge de `suite-entiere-main.yml` est rejoué au passage suivant, qui peut venir 2 à 7 heures plus tard (créneaux sautés par GitHub) ; un test qui lit les séries doit écrire `scripts/series/chapitres` en clair ; une autre session tient `ubumaths-wt-faille-parse5` : ne pas y toucher.
 - **Worktree / branche** : aucun.
 
@@ -317,3 +317,36 @@ Phase 0 validée par David le 2026-12-24 (« oui, je valide, garde 2 comprise »
 - **Corrigés** : en reprise, migrations et « prod = dépôt » ne sont plus rejoués (ils pouvaient arrêter le script après avoir relancé la CI, alors que Vercel basculerait quand même) ; messages vrais dès la première boucle (`gh` qui refuse la relance d'une version retenue) ; rappel de `--migration-apres` gardé en reprise et sur « rien à livrer » ; message de CI trop longue complété (`--verifier` si la CI est déjà verte, version suivante si `main` a bougé) ; en reprise, la garde est relue pour prévenir si le contrôle a disparu.
 - **Documenté, non essayé** : `pnpm maintenance:on|off` pendant qu'une version est retenue redéploierait sans doute la version retenue (`scripts/vercel-maintenance.sh` prend le premier déploiement prêt) ; interdit dans `git-workflow.md`. À essayer un jour ou à corriger dans le script de maintenance.
 - **Gardé tel quel** : CI devenue verte entre deux lancements → « rien à livrer » sans vérifier le site (comme avant, phase 0 point 4), le message renvoie à `--verifier`.
+
+## Décision 3 : phase 0, à valider (2026-12-24)
+
+### Ce qui a été lu avant d'écrire
+
+- **Le commit de version ne change pas que le numéro** : il touche trois fichiers, `CHANGELOG.md`, `package.json` (la ligne `version`) et `scripts/docs-index/a-reverifier.json` (v0.174.0 et v0.175.0). Aucun des trois ne peut changer le verdict de `pnpm check`, tant que `package.json` ne bouge que sur sa ligne `version`.
+- **`deploy:prod` n'attend pas la CI allégée de `main`** quand elle tourne encore (étape 1 du script, depuis le 2026-11-23), parce que « la CI complète de la version la couvre ». Sauter le Type Check sans condition retirerait donc la seule vérification des types d'un merge tout frais.
+- **Le parent du commit de version est souvent un commit de doc**, sans CI (filtre `paths`) : le verdict des types est à lire sur le dernier commit de `main` qui a une CI, les commits de doc enjambés.
+- **Durées des jobs de la v0.175.0** (run 51536477951) : tests client 538 et 510 s, tests serveur 341, 497, 495 et 393 s, Type Check 495 s, les autres sous 200 s. v0.174.0 : client 466 et 470 s, serveur jusqu'à 504 s, Type Check 448 s.
+- **Conséquence** : une fois le Type Check sauté et les tests client en 4 shards, l'attente de la version tient aux tests serveur, vers 500 s. Gain d'attente de la décision 3 seule : environ 40 s sur la v0.175.0. Le reste du gain est en minutes de runner (8 min de Type Check par version).
+
+### Comportements
+
+**Type Check du commit de version**
+
+- Nominal : le commit est une version (`chore(release): …`), il ne touche que les trois fichiers ci-dessus, `package.json` ne change que sur sa ligne `version`, et le job Type Check du dernier commit de `main` qui a une CI (commits de doc enjambés) est vert → le Type Check de la version est sauté ; « CI Summary » l'accepte sauté dans ce cas seulement, et la Porte de la CI écrit dans son journal le commit dont elle reprend le verdict.
+- Limite : cette CI de `main` tourne encore (mise en prod lancée juste après un merge) → le Type Check de la version tourne, comme aujourd'hui ; on n'attend rien.
+- Limite : le commit de version touche un quatrième fichier, ou une autre ligne de `package.json` → le Type Check tourne.
+- Limite : relance de la CI d'une version → même calcul, même réponse.
+- Erreur : GitHub ne répond pas, ou aucun run trouvé → le Type Check tourne. Type Check de `main` rouge → `deploy:prod` s'arrête déjà avant ; si la CI de la version tourne quand même, le Type Check tourne.
+- Inchangé : PR, push ordinaire de `main`, `workflow_dispatch`.
+
+**Tests client en 4 shards**
+
+- Nominal : suite entière (version, PR au-delà de 200 tests liés, étiquette `ci-complete`) → 4 jobs « Client Tests (browser, shard n/4) », chaque fichier lancé une fois et une seule.
+- PR ciblée : 50 tests liés au plus → le shard 1 les lance, les trois autres s'arrêtent tout de suite ; de 51 à 200 → partagés en 4.
+- PR de contenu : les 4 jobs sautés, comme aujourd'hui.
+- Erreur : le plantage connu des tests navigateur reste reconnu et relancé par `deploy:prod` sous les nouveaux noms de jobs.
+- À vérifier en codant : tout ce qui lit le nom « shard n/2 » (`deploy-prod.sh`, `pr-merger`, contrôles obligatoires de la branche, docs).
+
+### Question posée à David
+
+Les tests serveur de la version passent-ils de 4 à 6 shards dans la même PR ? Estimation, non mesurée : shard le plus long vers 350 s au lieu de 500 s, donc environ 2 min 30 d'attente en moins par mise en prod, pour 2 runners de plus pendant 6 min. Sans cela, la décision 3 ne retire qu'environ 40 s.
