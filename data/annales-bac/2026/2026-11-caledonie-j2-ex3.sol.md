@@ -4,7 +4,7 @@
 
    $$\dfrac{6\times5}{2}=15$$
 
-   On range ensuite les lettres B, C, D et E dans les 4 places restantes : il y a $4!=4\times3\times2\times1=24$ façons de le faire.
+   On range ensuite les lettres B, C, D et E dans les 4 places restantes : il y a $4!\;=4\times3\times2\times1=24$ façons de le faire.
 
    D'après le principe multiplicatif, $N=15\times24=360$, et non $120$.
 2. **Affirmation 2 : vraie.**
