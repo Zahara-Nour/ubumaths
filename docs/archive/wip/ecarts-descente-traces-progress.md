@@ -1,22 +1,19 @@
 ---
 title: Lot d'écarts « descente-traces » (V361)
 date: 2026-12-24
-status: question d'accès tranchée, correction en PR
+status: fini (#4526)
 ---
 
 # Lot `descente-traces`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, à l'ouverture de la PR._
+_Mis à jour le 2026-12-24, après #4526 : lot fini._
 
-- **État** : migration, lecture par les erreurs d'un point et tests écrits (rouges sans la
-  migration, verts avec).
-- **Prochaine action** : merger la PR, `db:migrate`, clore V361 et le lot.
-- **En attente de David** : rien avant le merge ; ensuite `deploy:prod` pour la page du prof.
-- **Pièges** : la fiche de révision est écrite avant la trace, donc un refus de la base passe
-  inaperçu (`recorded: false`) ; les tests du combat envoient `answerParts: null`, d'où le vert.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-descente-traces`, `fix/ecarts-descente-traces`.
+- **État** : #4526 mergée, migration `20261224004420` appliquée en prod, V361 clos.
+- **Prochaine action** : aucune.
+- **En attente de David** : le prochain `deploy:prod` montre au prof les réponses de combat dans
+  les erreurs d'un point ; l'enregistrement, lui, marche dès la migration.
 
 ## Constat
 
