@@ -434,8 +434,7 @@ describe('exercise validation schemas', () => {
 				format: 'json',
 				content: '{"exercise": "data"}',
 				options: {
-					on_duplicate: 'skip',
-					validate: true
+					on_duplicate: 'skip'
 				}
 			};
 

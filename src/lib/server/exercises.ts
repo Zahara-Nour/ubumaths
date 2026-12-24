@@ -8,12 +8,10 @@ import type { ExerciseFilterState } from '#lib/exercises/filters.ts';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 import type { Exercise, DistributionMode, InstanceGenerationResult } from '#lib/exercises/types.ts';
-import type { Variable } from '#lib/ubumark/index.ts';
 import {
 	generateExerciseInstance,
 	generateStudentSeed,
-	generateGroupSeed,
-	isParameterized
+	generateGroupSeed
 } from '#lib/exercises/generator/instance-generator.ts';
 import { generateExerciseSlug } from '#lib/exercises/slug-generator.ts';
 import {
@@ -76,41 +74,6 @@ export interface PaginationOptions {
  */
 function isValidDistributionMode(mode: unknown): mode is DistributionMode {
 	return mode === 'on_demand' || mode === 'per_student' || mode === 'per_group';
-}
-
-/**
- * Validate and serialize variables for database insert
- *
- * @param variables - Variables to validate
- * @returns Validated variables or error
- */
-function validateVariables(
-	variables: unknown
-): { valid: true; variables: Variable[] } | { valid: false; error: string } {
-	// If undefined or null, return empty array (static exercise)
-	if (variables === undefined || variables === null) {
-		return { valid: true, variables: [] };
-	}
-
-	// Must be an array
-	if (!Array.isArray(variables)) {
-		return { valid: false, error: 'Variables must be an array' };
-	}
-
-	// Validate each variable has required fields
-	for (const variable of variables) {
-		if (!variable || typeof variable !== 'object') {
-			return { valid: false, error: 'Each variable must be an object' };
-		}
-		if (!variable.name || typeof variable.name !== 'string') {
-			return { valid: false, error: 'Each variable must have a name (string)' };
-		}
-		if (!variable.expression || typeof variable.expression !== 'string') {
-			return { valid: false, error: 'Each variable must have an expression (string)' };
-		}
-	}
-
-	return { valid: true, variables: variables as Variable[] };
 }
 
 // ============================================================================
@@ -334,7 +297,7 @@ export async function getExerciseBySlug(supabase: SupabaseClient<Database>, slug
  * Create a new exercise
  * Only teachers can create exercises
  *
- * Supports both legacy format (statement_md, solution_md, variables) and
+ * Supports both legacy format (statement_md, solution_md) and
  * variations format (variations array with optional shared defaults).
  */
 export async function createExercise(
@@ -357,16 +320,6 @@ export async function createExercise(
 	// refusé ici avec un message lisible plutôt qu'à l'écriture.
 	if (exercise.search_indexed === true && exercise.is_public !== true) {
 		return { data: null, error: new SearchIndexedRequiresPublicError() };
-	}
-
-	// Validate legacy variables (if provided) - backward compatibility
-	// Note: The legacy 'variables' field is separate from variations.variables
-	const variablesValidation = validateVariables(exercise.variables);
-	if (!variablesValidation.valid) {
-		return {
-			data: null,
-			error: new Error(`Invalid variables: ${variablesValidation.error}`)
-		};
 	}
 
 	// Generate slug if not provided
@@ -392,10 +345,6 @@ export async function createExercise(
 	const insertData = {
 		...identity,
 		slug,
-		variables:
-			variablesValidation.variables.length > 0
-				? (variablesValidation.variables as unknown as Database['public']['Tables']['exercises']['Row']['variables'])
-				: undefined,
 		distribution_mode: distributionMode,
 		created_by: userId,
 		// Jamais coché implicitement : seule une demande explicite sur un exercice public.
@@ -511,25 +460,6 @@ export async function updateExercise(
 				)
 			};
 		}
-	}
-
-	// Validate legacy variables if provided
-	if (updates.variables !== undefined) {
-		const variablesValidation = validateVariables(updates.variables);
-		if (!variablesValidation.valid) {
-			return {
-				data: null,
-				error: new Error(`Invalid variables: ${variablesValidation.error}`)
-			};
-		}
-		// Replace with validated variables
-		updates = {
-			...updates,
-			variables:
-				variablesValidation.variables.length > 0
-					? (variablesValidation.variables as unknown as Database['public']['Tables']['exercises']['Row']['variables'])
-					: undefined
-		};
 	}
 
 	// Tags are stored in the junction table; strip them from the row update.
@@ -985,38 +915,4 @@ export async function generateExerciseInstanceServer(
 		parseAST: options?.parseAST ?? false,
 		variationIndex: options?.variationIndex
 	});
-}
-
-/**
- * Check if an exercise has variables (is parameterized)
- *
- * Uses the database helper function `is_exercise_parameterized` to check
- * if an exercise has variables defined.
- *
- * @param supabase - Supabase client
- * @param exerciseId - Exercise to check
- * @returns True if exercise has variables
- *
- * @example
- * ```typescript
- * const hasVariables = await isExerciseParameterized(supabase, 'ex-123');
- * if (hasVariables) {
- *   console.log('Exercise is parameterized');
- * }
- * ```
- */
-export async function isExerciseParameterizedServer(
-	supabase: SupabaseClient<Database>,
-	exerciseId: string
-): Promise<boolean> {
-	// Use the client-side utility function with fetched exercise
-	const { data: exercise, error } = await getExercise(supabase, exerciseId);
-
-	if (error || !exercise) {
-		return false;
-	}
-
-	// Cast to Exercise type and use utility
-	const exerciseTemplate = exercise as unknown as Exercise;
-	return isParameterized(exerciseTemplate);
 }

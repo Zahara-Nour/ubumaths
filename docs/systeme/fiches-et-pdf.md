@@ -356,7 +356,7 @@ Le Markdown → Typst lui-même vit dans ubumark : `src/lib/ubumark/generators/t
 (bouton PDF ; en tête, « Quitter » vers la liste des fiches, ou « Retour aux fiches » quand la fiche
 est en consultation seule, `read_only` — [composants-ui.md § BackLink](../pratiques/composants-ui.md#backlink--bouton-retour-obligatoire)).
 
-`ExerciseSelector.svelte` (choisir les exercices d'une fiche, `GET /api/exercises`) et son aperçu
+`ExerciseSelector.svelte` (choisir les exercices d'une fiche, `GET /api/exercises` ; « Paramétrable » sur un exercice à valeurs tirées, `isParameterized`) et son aperçu
 `ExercisePreview.svelte` montrent le **niveau calculé** de chaque exercice et « possible aussi
 en… » (`displayedGrades`, ADR 0058 ; détail dans [exercices.md](exercices.md)). Ses
 filtres sont ceux de la bibliothèque (`ExerciseFiltersPanel`, dont « Pas encore donné à » une classe,

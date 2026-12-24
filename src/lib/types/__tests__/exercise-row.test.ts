@@ -3,7 +3,7 @@ import { asDistributionMode, asExerciseCategory, toExercise } from '../exercise-
 import type { ExerciseRow } from '../exercise-row';
 
 /**
- * `exercises` garde ses variables, ses variations et ses ressources en `jsonb`,
+ * Un exercice garde ses variations et ses ressources en `jsonb`,
  * et sa catégorie comme du texte libre. Les étiquettes, elles, ne sont pas une
  * colonne : elles viennent de la table de jonction `exercise_tags`.
  */
@@ -16,9 +16,8 @@ const row = (overrides: Partial<ExerciseRow> = {}): ExerciseRow => ({
 	distribution_mode: 'per_student',
 	is_public: false,
 	generic_functions: null,
-	variables: [{ name: 'a', expression: '{{1..10}}' }],
 	variations: null,
-	shared: null,
+	shared: { variables: [{ name: 'a', expression: '{{1..10}}' }] },
 	resources: null,
 	created_at: '2026-01-01T00:00:00Z',
 	updated_at: '2026-01-02T00:00:00Z',
@@ -32,7 +31,7 @@ describe('toExercise', () => {
 
 		expect(exercice.category).toBe('application');
 		expect(exercice.distribution_mode).toBe('per_student');
-		expect(exercice.variables).toHaveLength(1);
+		expect(exercice.shared?.variables).toHaveLength(1);
 		expect(exercice.tags).toEqual(['équations']);
 	});
 
@@ -56,9 +55,9 @@ describe('toExercise', () => {
 	it('rend les colonnes jsonb non listées comme absentes', () => {
 		// Un objet là où le code itère sur un tableau ferait échouer l'affichage
 		// au lieu de montrer un exercice sans variation.
-		const exercice = toExercise(row({ variables: { a: 1 }, variations: { x: 1 } }));
+		const exercice = toExercise(row({ resources: { a: 1 }, variations: { x: 1 } }));
 
-		expect(exercice.variables).toBeUndefined();
+		expect(exercice.resources).toBeUndefined();
 		expect(exercice.variations).toBeUndefined();
 	});
 

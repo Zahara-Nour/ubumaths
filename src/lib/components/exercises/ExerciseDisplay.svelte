@@ -191,8 +191,8 @@
 	 */
 	let genericFunctionsConfig = $derived(toGenericFunctionsConfig(exercise.generic_functions));
 
-	// Variables où qu'elles soient : `shared`, niveaux de guidage, ou colonne
-	// `variables` (ancien format). Décide de l'affichage des boutons de tirage.
+	// Variables communes (`shared`) ou d'un niveau de guidage. Décide de l'affichage des
+	// boutons de tirage.
 	let hasVariables = $derived(isParameterized(exercise));
 
 	// Sens de `AB` (longueur ou produit) : les thèmes de l'exercice décident (Q-J)

@@ -257,7 +257,6 @@ describe('Backup Validation', () => {
 							solution_md: '# Solution\n\n$x = 5$',
 							is_public: true,
 							distribution_mode: 'on_demand',
-							variables: [],
 							variations: null,
 							shared: null,
 							resources: null,

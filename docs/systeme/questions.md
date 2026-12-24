@@ -336,8 +336,7 @@ d'examen** (`exam-papers.ts`, sans import : précisions, mois, bornes, `examSour
 seulement, le texte enregistré étant écrit par la base), la traduction
 (`translation-status.ts`, `translation-draft.ts` : énoncé, correction et réponses `answers_md`), les images (`services/`) et l'avertissement
 `bare-greek-warnings.ts` (`~2pi~` lu 2 × p × i). `isParameterized` (générateur) dit si un
-exercice a des variables, où qu'elles soient (`shared`, niveaux de guidage, ancienne colonne
-`variables`), y compris sur une ligne brute aux colonnes `null`. Démarche d'écriture : [fiches-exercices](../pratiques/fiches-exercices.md).
+exercice a des variables (`shared` ou niveaux de guidage, là où le tirage les lit), y compris sur une ligne brute aux colonnes `null`. Démarche d'écriture : [fiches-exercices](../pratiques/fiches-exercices.md).
 
 Visibilité (`Exercise.is_public`, `Exercise.search_indexed`) : un exercice public est lisible par
 son lien (`/exercice/[slug]`) ; il n'est proposé à Google (sitemap, pas de `noindex`) que si le

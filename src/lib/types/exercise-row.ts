@@ -1,7 +1,7 @@
 /**
  * Converter between the raw `exercises` row and the business `Exercise` type.
  *
- * The table keeps `variables`, `variations`, `shared` and `resources` as
+ * `variations`, `shared` and `resources` are
  * `jsonb` — exposed as the `Json` union, which carries no keys — and stores
  * `category` and `distribution_mode` as free-form `text`. Converting here means
  * a schema change surfaces in one place instead of being cast away at each
@@ -20,8 +20,7 @@ import type {
 	ExerciseResource,
 	ExerciseVariation,
 	DistributionMode,
-	SharedExerciseDefaults,
-	Variable
+	SharedExerciseDefaults
 } from '#lib/exercises/types.ts';
 import { EXERCISE_CATEGORIES, EXERCISE_FORMATS } from '#lib/exercises/categories.ts';
 import { isGradeCode } from '#lib/types/grades.ts';
@@ -46,7 +45,6 @@ export interface ExerciseRow {
 	/** Absent des lectures qui ne le demandent pas : lu `false`. */
 	off_programme?: boolean;
 	generic_functions: string[] | null;
-	variables: Json;
 	variations: Json | null;
 	shared: Json | null;
 	resources: Json | null;
@@ -96,7 +94,6 @@ export function toExercise(row: ExerciseRow, tags: string[] = []): Exercise {
 		extra_grades: (row.extra_grades ?? []).filter(isGradeCode),
 		off_programme: row.off_programme ?? false,
 		generic_functions: row.generic_functions ?? undefined,
-		variables: asArray<Variable>(row.variables),
 		variations: asArray<ExerciseVariation>(row.variations),
 		resources: asArray<ExerciseResource>(row.resources),
 		shared:
