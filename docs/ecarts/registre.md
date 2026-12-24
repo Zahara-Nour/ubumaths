@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V377 · L258 · M82 · C71 · D62 · T62 · E124
+Derniers numéros : V379 · L258 · M82 · C71 · D62 · T62 · E124
 
 ## Écarts
 
@@ -843,3 +843,5 @@ Derniers numéros : V377 · L258 · M82 · C71 · D62 · T62 · E124
 - T62 · RGPD · bilans quotidiens · `daily_summaries` (gidouilles, bonus, cartes VIP et avertissements d'un élève, jour par jour) n'a pas de durée de conservation : aucune purge ne la vise, les lignes restent tant que le compte existe ; l'export des données du compte (`api/account/export`) ne la rend pas non plus. Table remplie dès que V375 est en prod · preuve : à la main · à faire (durée à fixer par David)
 - V376 · bug visible · notifications · Page « Notifications » sur téléphone : le texte est serré dans une colonne d'environ 100 px, la moitié droite de la carte reste vide (vu par `pnpm voir /dashboard/notifications --compte eleve` le 2026-12-24) · preuve : à la main · à faire
 - V377 · bug visible · exercices · Page publique d'un exercice à valeurs tirées (/exercice/<slug>, mode on_demand) : le bouton « Nouveau problème » ne change rien, car la page impose sa graine à ExerciseDisplay (seed), que generateInstance garde. « Régénérer », juste au-dessus, marche. Aucun exercice à valeurs tirées en prod au 2026-12-24 · preuve : à la main · à faire
+- V378 · bug visible · typst · Fiches PDF : un mot composé qui commence par une formule (« ~y~-coordinate ») peut être coupé avant le trait d'union, qui passe seul en début de ligne (« y » puis « -coordinate »). Vu dans le corrigé anglais de « Une famille de paraboles », version autonome. · preuve : à la main · à faire
+- V379 · bug visible · typst · Fiches PDF : un nom de point ou une graduation d'un bloc courbe s'imprime sur la courbe quand elle passe dessus, et devient peu lisible (points A et B de « Une équation du troisième degré », graduations −4, 1 et 5 de « Une famille de paraboles », data/fiches/classiques-1spe-second-degre/classiques). L'écran n'a pas été regardé. · preuve : à la main · à faire
