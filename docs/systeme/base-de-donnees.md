@@ -1034,7 +1034,10 @@ _Vérifié le 2026-12-08._
   compte connecté d'écrire une séance de contrôle (`evaluation_id`, note, points) : c'est le serveur
   qui les écrit.
 - `evaluation_tasks` / `evaluation_task_perimeter` : tâches évaluées par compétences (observables).
-- `parody_evaluations` : les « presques-évaluations », publiques.
+- `parody_evaluations` : les « presques-évaluations », publiques. Leurs PDF sont dans le bucket public
+  `parody-evaluations` : tout le monde lit, le prof dépose, le propriétaire du fichier le remplace et
+  le retire (`20261224181132`, règles de la prod ; preuve :
+  `tests/integration/presques-evaluations-stockage.test.ts`).
 
 Accès : le professeur auteur gère ses évaluations ; l'élève lit une évaluation publiée ou archivée
 qui lui est affectée (`student_can_read_evaluation`, archivée lisible depuis `20261205072436`) ; il lit ses sessions, le professeur celles de tous les
