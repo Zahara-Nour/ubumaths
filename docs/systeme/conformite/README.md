@@ -245,6 +245,11 @@ l'export ne plante pas mais renvoie ces catégories **systématiquement vides**.
 > écart T58), sans l'identité de l'admin ni le journal d'erreurs. Une lecture en échec rend 500.
 > `format_version` inchangé (`1.4`).
 >
+> ➕ **2026-12-24.** `communications.messages_sent` contient tous les messages de chat écrits par la
+> personne (écart T44) : ceux d'une conversation quittée et ceux qui sont supprimés mais encore en
+> base (`deleted_at`, sans dire qui a supprimé), sans plafond. Lus au client service, filtrés sur
+> l'identité de la session. Une lecture en échec rend 500. `format_version` inchangé (`1.4`).
+>
 > ➕ **2026-12-24.** `gaming.epures_du_jour` exporte les épures du jour gagnées des Épures d'Achras
 > (`epures_daily_wins` : date, moment). Une lecture en échec rend 500. `format_version` inchangé
 > (`1.4`).

@@ -167,8 +167,6 @@ n'y entre pas, même si le site le laisserait supprimer n'importe quel message d
 - **Une question à trancher** : un message marqué automatiquement dans une conversation à deux
   entre élèves vaut-il un signalement ? Aujourd'hui le prof en lit le texte et le nom de l'auteur
   sans qu'aucun élève ne se soit plaint (T43).
-- **L'export des données d'un élève** oublie ses messages de chat d'une conversation qu'il a
-  quittée (T44).
 - **« Muet », « Temporaire » et « Ban » ont le même effet** : seule la date de fin les distingue.
 - **« Messages marqués »** n'a ni lien vers la conversation ni état « traité » : le prof ne sait pas
   lesquels il a déjà regardés.
