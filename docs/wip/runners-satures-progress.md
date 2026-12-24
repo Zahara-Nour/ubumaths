@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, PR 7 codée (décision 2), à merger._
+_Mis à jour le 2026-12-24, après le merge de la PR 7 (#4544)._
 
-- **État** : PR 1 (#4446), PR 2 (#4452), PR 3 (#4463), PR 4 (#4472), PR 5 (#4497, partage des tests ciblés entre les shards au-delà de 50) et PR 6 (#4499, calcul des tests liés en échec → job rouge au lieu de la suite entière) mergées.
-- **Prochaine action** : (1) PR 7 (`ci/vercel-pendant-ci`) : la merger une fois la CI verte, puis retirer le worktree ; (2) à la mise en prod suivante, la première avec le script changé : la suivre de près, et lire la ligne `ignoreCommand : … dernier déploiement …` du journal de construction de Vercel ; (3) décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards).
-- **En attente de David** : rien.
+- **État** : PR 1 à 6 mergées (#4446, #4452, #4463, #4472, #4497, #4499). PR 7 (#4544) mergée le 2026-12-24 : décision 2, `deploy:prod` avance `production` dès le tag, Vercel retient la version pendant sa CI ; base du lint d'une version = dernière version à la CI verte. v0.175.0 en prod (mise en prod de l'essai, faite avec l'ancien script).
+- **Prochaine action** : (1) à la prochaine mise en prod demandée par David, la première avec le script changé : la suivre de près (garde Vercel, `production` avancée avant la CI, ligne `ci-base-version-verte` et nombre de fichiers relus dans le job Lint, bascule seule au vert), et lire la ligne `ignoreCommand : … dernier déploiement …` du journal de construction de Vercel ; (2) décision 3 (Type Check sauté sur le commit de version, tests client en 4 shards) : phase 0 à écrire et à faire valider.
+- **En attente de David** : rien. La prochaine mise en prod, quand il la demandera, sert de vérification réelle de la PR 7.
 - **Pièges en cours** : pas de `maintenance:on|off` pendant qu'une version est retenue par Vercel (non essayé) ; ne jamais relancer la CI d'une version dépassée ; un job de tests rouge « Calcul des tests liés en échec » se relance (si l'échec revient : étiquette `ci-complete` puis « Re-run all jobs », pas « Re-run failed jobs ») ; vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`) ; un rouge de `suite-entiere-main.yml` est rejoué au passage suivant, qui peut venir 2 à 7 heures plus tard (créneaux sautés par GitHub) ; un test qui lit les séries doit écrire `scripts/series/chapitres` en clair ; une autre session tient `ubumaths-wt-faille-parse5` : ne pas y toucher.
-- **Worktree / branche** : `ubumaths-wt-runners-satures`, `ci/vercel-pendant-ci` (PR 7).
+- **Worktree / branche** : aucun.
 
 ## La demande (David, 2026-12-22)
 
