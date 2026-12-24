@@ -34,7 +34,7 @@ async function main(): Promise<void> {
 	config({ path: '.env', override: true, quiet: true });
 	const url = process.env.PUBLIC_SUPABASE_URL ?? '';
 	const cle = process.env.SUPABASE_SERVICE_ROLE_KEY ?? '';
-	if (!cle || !new URL(url).hostname.startsWith(PROJET_PROD))
+	if (!url || !cle || !new URL(url).hostname.startsWith(PROJET_PROD))
 		throw new Error(`Base inattendue : ${url}`);
 	const supabase = createClient<Database>(url, cle, { auth: { persistSession: false } });
 	console.log(`${PUBLIER ? '✍️  ÉCRITURE' : '🔍 SIMULATION'} — ${url}\n`);

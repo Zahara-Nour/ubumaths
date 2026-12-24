@@ -53,7 +53,12 @@ import {
 type SB = SupabaseClient<Database>;
 type Auteur = { id: string; ecole: string };
 type Cree = { id: string; version: string };
-type Traces = { exercices: string[]; fiches: string[] };
+type Traces = {
+	exercices: string[];
+	fiches: string[];
+	/** Mentions posées sur des exercices qui étaient déjà en base */
+	marques: { exercice: string; tag: string }[];
+};
 
 /** Ce que la base a appris de chaque exercice, avant d'écrire */
 interface Resolu {
@@ -333,10 +338,12 @@ async function lireAuteur(supabase: SB): Promise<Auteur> {
  * Ajoute le tag à un exercice déjà en base, sans toucher aux autres. Pas `syncResourceTags` : il
  * efface tous les liens avant de réécrire, et ne réécrit rien si la résolution des noms échoue.
  */
-async function ajouterTag(supabase: SB, id: string): Promise<void> {
+async function ajouterTag(supabase: SB, id: string, traces: Traces): Promise<void> {
 	if ((await fetchResourceTagNames(supabase, 'exercise', id)).includes(TAG)) return;
 	const tags = lues('du tag', await supabase.rpc('resolve_tag_ids', { p_names: [TAG] }));
 	if (tags.length !== 1) throw new Error(`Tag « ${TAG} » introuvable`);
+	// Noté avant l'insertion : une réponse perdue n'empêche pas de retirer le lien
+	traces.marques.push({ exercice: id, tag: tags[0].id });
 	verifier(
 		`tag de ${id}`,
 		1,
@@ -552,6 +559,18 @@ async function defaire(
 			return la.map((l) => `${nom} ${l.id}`);
 		});
 	await retirer('worksheets', 'fiche', traces.fiches);
+	// Le seul lien ajouté, jamais les autres tags de l'exercice
+	for (const m of traces.marques)
+		await etape('mention « grand classique » de', [m.exercice], async () => {
+			const { error } = await supabase
+				.from('resource_tags')
+				.delete()
+				.eq('resource_kind', 'exercise')
+				.eq('resource_id', m.exercice)
+				.eq('tag_id', m.tag);
+			if (error) throw new Error(error.message);
+			return [];
+		});
 	// Les tags n'ont pas de clé étrangère vers l'exercice : sa suppression les laisserait
 	await etape('tags des exercices', traces.exercices, async () => {
 		const { error } = await supabase
@@ -640,7 +659,23 @@ async function main(): Promise<void> {
 	}
 
 	const auteur = await lireAuteur(supabase);
-	const traces: Traces = { exercices: [], fiches: [] };
+	// Essai local : les exercices de `deja_en_base` n'y sont pas toujours, deux autres les remplacent
+	const temoins = ESSAI_LOCAL
+		? lues(
+				'des exercices témoins',
+				await supabase.from('exercises').select('id').order('id').limit(2)
+			).map((e) => e.id)
+		: [];
+	const tagsDesTemoins = async () =>
+		JSON.stringify(
+			await Promise.all(
+				temoins.map(async (id) =>
+					(await fetchResourceTagNames(supabase, 'exercise', id)).toSorted()
+				)
+			)
+		);
+	const avant = await tagsDesTemoins();
+	const traces: Traces = { exercices: [], fiches: [], marques: [] };
 	const bilanDuRetrait = async () => {
 		const restes = await defaire(supabase, traces, auteur, chapitre);
 		return restes.length
@@ -658,9 +693,10 @@ async function main(): Promise<void> {
 		for (const f of chapitre.fiches)
 			fiches.push(await creerFiche(supabase, auteur, chapitre, f, crees, traces));
 		await relire(supabase, chapitre, resolus, crees, fiches);
+		// En dernier : seul contenu déjà en base que le script touche
+		const aMarquer = PUBLIER ? chapitre.deja_en_base.map((e) => e.id) : temoins;
+		for (const id of aMarquer) await ajouterTag(supabase, id, traces);
 		if (PUBLIER) {
-			// En dernier : seul contenu déjà en base que le script touche
-			for (const e of chapitre.deja_en_base) await ajouterTag(supabase, e.id);
 			for (const [i, f] of chapitre.fiches.entries())
 				console.log(`\n✅ Fiche « ${f.titre} » (brouillon) : ${fiches[i]}`);
 			return;
@@ -672,6 +708,11 @@ async function main(): Promise<void> {
 	}
 	const bilan = await bilanDuRetrait();
 	if (bilan.startsWith('⚠️')) throw new Error(`essai local réussi — ${bilan}`);
+	if ((await tagsDesTemoins()) !== avant)
+		throw new Error(`essai local : tags des témoins changés (${temoins.join(', ')})`);
+	console.log(
+		`  ✓ mention posée puis retirée : ${traces.marques.length}/${temoins.length} témoins`
+	);
 	console.log(`\n✅ essai local réussi — ${bilan}`);
 }
 

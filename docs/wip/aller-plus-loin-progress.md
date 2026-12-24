@@ -7,10 +7,11 @@ _Mis à jour le 2026-12-24, outillage de l'industrialisation écrit._
 - **État** : pilote « Suites » validé (fiches `8f3c2580` et `11ba7893`, brouillons). Script commun
   `pnpm classiques:creer`, lanceur `pnpm classiques`, skill `/classiques-chapitre`, tableau
   [classiques-lots.md](classiques-lots.md) : 51 chapitres, tous en attente de la liste de leur niveau.
-- **Prochaine action** : la liste de la 1re spé, `docs/wip/classiques-liste-1spe.md` (7 chapitres, Suites déjà fait), en
-  page à cocher pour David ; à sa validation, retirer « attend » des 7 lignes puis `pnpm classiques lancer`.
-- **En attente de David** : lancer, après le merge et `git pull`, `! pnpm tsx scripts/classiques/completer-pilote-suites.ts
---publier` (thèmes et titres anglais oubliés sur les 17 exercices du pilote ; simulation faite).
+- **Prochaine action** : reporter la réponse de David dans [classiques-liste-1spe.md](classiques-liste-1spe.md), retirer
+  « attend » des 7 lignes de 1re spé, puis `pnpm classiques lancer --essai` et `pnpm classiques lancer`.
+- **En attente de David** : (1) valider la liste de 1re spé, page à cocher
+  <https://claude.ai/artifact/UXbwpJ4uMPxqimN6Dj2ny1> ; (2) après le merge et `git pull` dans le dépôt principal, lancer
+  `! pnpm tsx scripts/classiques/completer-pilote-suites.ts --publier` (thèmes et titres anglais des 17 du pilote).
 - **Pièges** : la base refuse la case « Hors programme » et un point du programme ensemble : retirer les points d'abord.
   Défauts du PDF contournés dans les textes : V372 à V374 (`v_nu_n`, `\phantom`, `\varphi`). Un même titre de fiche
   (« Suites · Grands classiques ») est permis à deux niveaux, pas deux fois au même niveau.
@@ -151,3 +152,5 @@ aucun en Tle expertes ni en techno (`/chapitres-niveau` d'abord).
   Essai local : 17 exercices écrits, relus, défaits. Simulation sur la prod : refuse les 17, déjà en base.
 - **Trouvé en route** : le pilote n'avait posé ni thème (filtre Thèmes aveugle) ni titre anglais d'exercice.
   Rattrapage : `completer-pilote-suites.ts`.
+- Revue de code : un défaut corrigé (un échec pendant le marquage des exercices déjà en base laissait des mentions sans le
+  dire) ; `--essai-local` passe désormais par ce chemin.
