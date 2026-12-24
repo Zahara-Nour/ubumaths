@@ -909,6 +909,38 @@ describe('GET /api/account/export', () => {
 			expect(rows[1000]).toEqual(row(1000));
 		});
 
+		// Sans dernière clé unique, une ligne à cheval sur deux pages manque ou se répète
+		test.each([
+			['private_messages', 'eq', ['sent_at', 'id']],
+			['notifications', 'contains', ['created_at', 'id']],
+			['reward_events', 'eq', ['created_at', 'id']],
+			['skill_attempts', 'eq', ['created_at', 'id']],
+			['exercise_completions', 'eq', ['created_at', 'id']],
+			['test_sessions', 'eq', ['created_at', 'id']],
+			['tutor_conversations', 'eq', ['created_at', 'id']],
+			['friendships', 'or', ['id']],
+			['srs_decks', 'eq', ['id']],
+			['student_point_state', 'eq', ['point_id']],
+			['student_competence_level', 'eq', ['math_competence_id']],
+			['student_observable_state', 'eq', ['observable_id']],
+			['student_exercise_mastery', 'eq', ['exercise_id']],
+			['class_members', 'eq', ['class_id']],
+			['student_mathoux', 'eq', ['notion_id']],
+			['student_mathou_decorations', 'eq', ['decoration']],
+			['student_avatars', 'eq', ['avatar_key']],
+			['comptes_daily_wins', 'eq', ['played_on']],
+			['epures_daily_wins', 'eq', ['played_on']]
+		])('T61 — %s : pages triées sur une clé unique', async (table, filter, keys) => {
+			await GET(createMockEvent() as never);
+			const index = mockSupabase.from.mock.calls.findIndex((c) => c[0] === table);
+			const filtered =
+				mockSupabase.from.mock.results[index].value.select.mock.results[0].value[filter];
+			// Le filtre porte toujours sur l'identité de la session
+			expect(JSON.stringify(filtered.mock.calls[0])).toContain(TEST_USER.id);
+			const { order } = filtered.mock.results[0].value;
+			expect(order.mock.calls.map((c: unknown[]) => c[0])).toEqual(keys);
+		});
+
 		test('T61 — un message privé dit s’il a été retiré des envoyés', async () => {
 			await GET(createMockEvent() as never);
 			const index = mockSupabase.from.mock.calls.findIndex((c) => c[0] === 'private_messages');
