@@ -2,13 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, L1 tranchée et codée (point au hasard sur un cercle), L2 à poser._
+_Mis à jour le 2026-12-24, L1 tranchée et codée (point au hasard sur un cercle), L2 validée._
 
 - **État** : étapes 1 à 4 finies, récréation mergée (#4519), le jeu `/games/epures` part au prochain
   `deploy:prod`. Expressions imbriquées et libres admises dans une épure (#4521, mergée).
-- **Prochaine action** : merger `feat/epures-achras-point-libre`, puis réponses à L2 et L3, une par une ; puis
+- **Prochaine action** : `feat/epures-achras-point-libre` (codée, tests verts, sans PR) : lire la revue Opus lancée
+  le 2026-12-24 (la relancer si son rapport est perdu), corriger, ouvrir la PR, merger. Puis L2 bis et L3, puis les
   modèles, puis l'épure du jour et le classement de l'école.
-- **En attente de David** : § Lot 2, questions L2 et L3 (et le `deploy:prod`, quand il veut).
+- **En attente de David** : **L2 bis** (posée) : les deux tangentes en 4e plutôt qu'en 2de ? Puis L3, le carré
+  (pas encore posée). Et le `deploy:prod`, quand il veut.
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; tout point dont la solution se
   sert doit être dans la fenêtre ; centre d'un cercle : `c = cercle_circonscrit(A, B, D)`, jamais un centre
@@ -342,5 +344,11 @@ Ces nombres sont ceux des solutions essayées, pas des minimums prouvés.
 - **L1** : l'élève peut-il prendre un point **au hasard sur un cercle** déjà tracé (tangente, centre) ? Le juge
   le comptait « à l'œil ». → **Oui (David, 2026-12-24)**, dans les épures ; codé pour `droite` et `point`
   (`freeOnCircles`), sauf un point posé sur la réponse elle-même.
-- **L2** (sans réponse) : quelles constructions dans le lot 2, et à quel niveau ?
+- **L2** : quelles constructions dans le lot 2, et à quel niveau ? → **Validé par David (2026-12-24)** : centre
+  d'un cercle nu (5 gestes, 6e) ; tangente en A, centre donné (4 gestes, 2de) ; tangente en A, centre inconnu
+  (3 gestes, 2de, plus difficile). Niveaux vérifiés ensuite : centre confirmé en 6e (cercle
+  circonscrit) ; « tangente » à un cercle absente du collège et de la 2de (trouvée en 1re technologique seulement).
+- **L2 bis** (posée, sans réponse) : mettre les deux tangentes en **4e** (angle droit inscrit dans un demi-cercle),
+  énoncé « la droite qui passe par A et qui est perpendiculaire au rayon [OA] », le mot tangente en complément ?
+  À vérifier avant d'écrire : les 3 gestes à centre inconnu se justifient-ils avec des notions de 4e ?
 - **L3** (sans réponse) : le carré : étendre l'épure à `carre`, ou le laisser hors du lot ?
