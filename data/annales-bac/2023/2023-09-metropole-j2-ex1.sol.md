@@ -32,9 +32,9 @@
       $$P_T(I)=\dfrac{P(I\cap T)}{P(T)}=\dfrac{0{,}003\,968}{0{,}019\,904}\approx0{,}199.$$
 
       La valeur prédictive positive du test est environ $0{,}199$ : parmi les vaches dont le test est positif, une sur cinq environ est réellement infectée.
-   4. L'information est erronée dans deux cas incompatibles : $\overline{I}\,\cap\,T$ et $I\cap\overline{T}$. On additionne leurs probabilités :
+   4. L'information est erronée dans deux cas incompatibles : $\overline{I}\,\cap\,T$ et $I\cap\,\overline{T}$. On additionne leurs probabilités :
 
-      $$\begin{array}{l}P\left(\overline{I}\,\cap\,T\right)+P\left(I\cap\overline{T}\right)\\
+      $$\begin{array}{l}P\left(\overline{I}\,\cap\,T\right)+P\left(I\cap\,\overline{T}\right)\\
       =0{,}996\times0{,}016+0{,}004\times0{,}008\\
       =0{,}015\,936+0{,}000\,032\\
       =0{,}015\,968\end{array}$$

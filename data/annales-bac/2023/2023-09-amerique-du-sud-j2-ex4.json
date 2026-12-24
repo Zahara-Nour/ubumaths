@@ -19,7 +19,13 @@
 		"TSPE-420",
 		"TSPE-417",
 		"TSPE-444",
-		"1SPE-272"
+		"1SPE-272",
+		"TCOMP-229",
+		"TCOMP-230",
+		"TCOMP-231",
+		"TCOMP-233",
+		"TCOMP-236",
+		"TCOMP-265"
 	],
 	"tags": [],
 	"official": null,
@@ -27,6 +33,6 @@
 		"Aucun PDF officiel : comparé à la version typ et à l'image.",
 		"Virgule manquante ajoutée après « la courbe 𝒞f » dans la présentation du graphique ; « et que, pour tout réel x » pour « et pour tout réel x ».",
 		"Figure refaite avec le bloc figure : mêmes points, même fenêtre (−6 à 6 ; −1 à 5).",
-		"Points TCOMP non ajoutés : hésitation, car l'exercice s'appuie surtout sur la convexité et sur un parallélogramme démontré par vecteurs."
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice (convexité par les tangentes et les sécantes comprise ; le parallélogramme relève de Seconde)."
 	]
 }

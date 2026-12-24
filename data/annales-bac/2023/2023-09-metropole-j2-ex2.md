@@ -11,7 +11,7 @@ On note $C$ la courbe représentative de la fonction $f$ dans un repère orthogo
 La **courbe** $C'$ est donnée ci-dessous ainsi que son unique tangente horizontale $(T)$.
 
 ```figure
-fenetre: -1.6 ; 17.7 ; -3 ; 15.4
+fenetre: -2.1 ; 17.7 ; -3 ; 15.4
 taille: grande
 axes: oui
 grille: 1 ; 1.4
