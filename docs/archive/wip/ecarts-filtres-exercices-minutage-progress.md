@@ -1,16 +1,16 @@
 ---
 title: Lot d'écarts filtres-exercices-minutage (L250)
 date: 2026-12-24
-status: en cours
+status: clos
 ---
 
 # Lot `filtres-exercices-minutage`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, avant la PR._
+_Mis à jour le 2026-12-24, lot clos (#4552)._
 
-- **État** : L250 corrigé sur la branche, preuves faites · **Prochaine action** : PR, merge, puis clore le lot (registre, `ecarts-lots.md`, archivage de ce journal) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-ecarts-filtres-exercices-minutage`, `fix/ecarts-filtres-exercices-minutage`
+- **État** : lot clos, L250 corrigé et barré au registre (#4552) · **Prochaine action** : aucune · **En attente de David** : rien · **Worktree / branche** : retirés
 
 ## L250 : le test qui dépendait du temps réel
 
