@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, ouverture du chantier._
+_Mis à jour le 2026-12-24, PR 1 ouverte._
 
-- **État** : phase 0 validée par David (onze comportements ci-dessous). Rien de codé.
-- **Prochaine action** : PR 1 (catégorie de fiche « Pour aller plus loin »), puis PR 2 (case « Hors programme », tag).
+- **État** : PR 1 (catégorie « Pour aller plus loin ») relue et vérifiée à l'écran et au PDF. PR 2 pas commencée.
+- **Prochaine action** : PR 1 mergée → `db:migrate` (`20261224013847`, additive), puis PR 2.
 - **En attente de David** : la question d'accès de la PR 2 (§ Question d'accès), avant son SQL.
 - **Pièges** : la ligne `exercises` est lue par les élèves : la note du prof ne peut pas y être une colonne simple.
   « Approfondissement » désigne déjà les points facultatifs du BO, « Classique » un format d'exercice.
@@ -64,7 +64,19 @@ ligne `exercises`.
 
 ## Découpage
 
-- [ ] **PR 1** — catégorie de fiche, mention à l'écran et au PDF, rangement dans le chapitre (7, 8, 9)
+- [x] **PR 1** — catégorie de fiche, mention à l'écran et au PDF, rangement dans le chapitre (7, 8, 9)
 - [ ] **PR 2** — case, note, niveau, points, tag « grand classique », avertissement en évaluation (1 à 6, 11)
 - [ ] **Pilote** — « Suites » en 1re spé : liste des grands classiques, fiche « Pour aller plus loin » (10) ; relecture de David
 - [ ] Autres chapitres, après la relecture du pilote ; sort des sections « Pour aller plus loin » existantes
+
+## Journal
+
+### PR 1 — catégorie de fiche (2026-12-24)
+
+- `going_further` dans `worksheets.category`. Mention par `optionalNotice` : page de l'élève, fiche ouverte par un
+  lien (cours, cahier de texte), PDF (tous styles, copie du prof comprise). Rien sur Réponses et Corrigé.
+- Tests rouges avant le code et la migration (base : 23514), verts après.
+- **Rang dans le chapitre** (comportement 9) : aucun code. Une fiche ajoutée se met déjà en dernier, et l'ordre du plan
+  reste celui du prof ; une fiche ajoutée plus tard passe donc après, à déplacer à la main.
+- **Sections** (comportement 8) : posées à la rédaction de la fiche (pilote), pas créées d'office.
+- Revues : sécurité sans finding bloquant ; code, un oubli corrigé (les deux pages ouvertes par un lien).

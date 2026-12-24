@@ -853,7 +853,8 @@ rien (`{{level_badges}}`, `levels()` du générateur ; `{{level}}` / `{{level_sh
 remplis pour les gabarits des profs ; un gabarit sans `{{title_sub}}`, style d'un prof écrit avant, reçoit dans `{{title}}` le titre complet « notions · catégorie » ; un gabarit avec
 `{{title_sub}}` mais sans `{{title_notions}}`, écrit avant le 2026-11-20, garde les notions en
 grand au lieu de la branche, `PrintedTitle.flat` et `notions`). **Mention « Facultatif »** d'une fiche
-`going_further` (`optionalNotice`, ADR 0041 amendé le 2026-12-24) : posée par le générateur devant les
+`going_further` (`optionalNotice`, ADR 0041 amendé le 2026-12-24) : à l'écran, dans `WorksheetHeader` et
+sur la fiche ouverte par un lien (`cours/[token]/fiche`, `cahier/[token]/fiche`) ; au PDF, posée par le générateur devant les
 énoncés, hors du gabarit, donc dans tous les styles et sous un titre libre, copie du prof comprise ;
 rien sur les Réponses ni le Corrigé (`aller-plus-loin.test.ts`). Ces données arrivent au PDF par chaque chemin : éditeur du
 prof (`GET /api/worksheets/[id]`, `classifications`), vue de l'élève et aperçu d'affectation
