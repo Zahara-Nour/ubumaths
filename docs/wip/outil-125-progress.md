@@ -1,15 +1,16 @@
 ---
 title: Outil 125 — nombre aléatoire dans le programme de calcul à écrire
 date: 2026-12-23
-status: phase 0 validée le 2026-12-24, code en cours
+status: code et revue faits, PR ouverte le 2026-12-24
 ---
 
 # Outil 125 : « nombre aléatoire entre a et b » dans le bloc `calcul`
 
 ## Reprendre ici
 
-- **État** : phase 0 validée par David le 2026-12-24 (jugement C : tous les cas, toujours exact).
-- **Prochaine action** : tests rouges (interpréteur, notation, jugement, éditeur, corrigé), puis code.
+- **État** : codé, revu, vérifié à l'écran ; PR ouverte le 2026-12-24 depuis `feat/outil-125`.
+- **Prochaine action** : après le merge, clore le lot : n° 125 au § 4 « Livré »
+  d'`outils-manquants.md`, « Pris par » d'`outils-lots.md`, archiver ce journal.
 - **En attente de David** : rien.
 - **Pièges** : la tortue de 3e partage le moteur et la notation du calcul (ne pas lui donner le bloc
   sans le dire) ; `nombre` et `et` sont déjà des mots de la notation ; `CalculCorrige` rejoue les
@@ -59,3 +60,15 @@ status: phase 0 validée le 2026-12-24, code en cours
 9. Attendu sans hasard, élève avec hasard (ou l'inverse) : faux, avec un message qui le dit.
 
 **Hors du lot** : le bloc dans la tortue ; les modèles de questions qui s'en serviront.
+
+## Fait (2026-12-24)
+
+- `calcul/bilan.ts` (neuf), `parcourirCas` dans l'interpréteur, `jugerAvecHasard`, bloc
+  `calcul_nombre_aleatoire`, notation, éditeur, corrigé, fiche d'aide.
+- Vérifié à l'écran sur `/programmes-de-calcul` (ordinateur 1200 px, iPhone 13 simulé, Chromium) : bloc
+  glissé dans « afficher », 12 lancers de 1 à 6, « Essayer avec » disparaît ; corrigé à 390 px.
+- Revue (`code-reviewer`, Opus) : rien de bloquant. Corrigés avec tests : dépendance au nombre non
+  mesurable comptée fausse ; variable `aléatoire` interdite ; `CAS_MAX` 5 000 → 20 000 (30 sur 100
+  pour 3 sur 10) ; deux messages trompeurs.
+- Laissés : simulation juste à plus de 20 000 cas (limite écrite dans `blockly.md`) ; au-delà de 10⁹,
+  deux entiers voisins sont égaux à la marge du calcul (déjà vrai sans hasard).

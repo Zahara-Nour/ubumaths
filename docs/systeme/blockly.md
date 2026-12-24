@@ -794,19 +794,21 @@ Outil 125 (phase 0 validée le 2026-12-24, journal `docs/wip/outil-125-progress.
 
 - **Notation** : `nombre aléatoire entre a et b` (a, b : nombre, nom, ou calcul entre parenthèses,
   comme `reste de a par b`) ; le « et » des bornes est lu avec elles, jamais par les conditions.
-  `aléatoire` ne peut pas nommer une variable.
+  Une variable peut s'appeler `aléatoire` (seul « nombre » suivi de ce mot est le bloc).
 - **Lancer** : `executerCalcul` tire vraiment ; son dernier argument `tirer(n)` décide des tirages
   dans les tests.
 - **Tous les cas** (`parcourirCas`) : le programme est rejoué en donnant à chaque tirage chacune de
   ses valeurs ; un cas a la probabilité 1 / produit des nombres de valeurs de ses tirages. Au plus
-  `CAS_MAX` = 5 000 cas par nombre choisi et `LIMITE_PAS_CAS` = 1 000 000 pas pour tous les essais ;
+  `CAS_MAX` = 20 000 cas par nombre choisi et `LIMITE_PAS_CAS` = 1 000 000 pas pour tous les essais ;
   au-delà, ou pour « jusqu'à obtenir un 6 » : trop de cas.
 - **Jugement** (`jugerAvecHasard`, dès qu'un des deux programmes contient le bloc) : bilans égaux sur
   chaque essai — mêmes affichages (à la marge `egauxCalcul`, dans l'ordre), mêmes chances exactes.
-  Messages : `MANQUE_LE_HASARD`, `HASARD_EN_TROP`, `TROP_DE_CAS`, une erreur dans un seul cas suffit
+  Messages : `MANQUE_LE_HASARD`, `TOUJOURS_PAREIL` (il tire sans effet), `HASARD_EN_TROP`, `TROP_DE_CAS`, une erreur dans un seul cas suffit
   (division par zéro). Sans « nombre choisi » dans le programme, un seul bilan sert à tous les
   essais. La règle « dépendre du nombre » compare les bilans des témoins. Un programme sans hasard
   des deux côtés garde l'ancien jugement.
+- **Limite connue** : un élève qui simule juste, mais avec bien plus de cas que l'attendu (six pièces
+  jouées avec un dé : 46 656 cas), reçoit « trop de tirages ». Donner peu de tirages à `attendu:`.
 - **Contrôle du modèle** : trop de cas → refus qui propose `répéter nombre [ … ]` avec
   `essais: 1 ; 2` ; un « si » doit être vrai et faux dans au moins un cas ; un cas sans affichage est
   admis si un autre affiche quelque chose.

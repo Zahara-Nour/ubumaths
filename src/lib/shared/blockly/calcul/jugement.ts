@@ -71,6 +71,10 @@ export { TROP_DE_CAS };
 export const MANQUE_LE_HASARD =
 	'Ton programme affiche toujours la même chose : il doit tirer un nombre au hasard.';
 
+/** Le programme tire, mais cela ne change rien à ce qu'il affiche. */
+export const TOUJOURS_PAREIL =
+	'Ton programme affiche toujours la même chose, quel que soit le nombre tiré.';
+
 export const HASARD_EN_TROP =
 	'Ton programme n’affiche pas toujours la même chose : ici, il ne faut pas de hasard.';
 
@@ -149,17 +153,27 @@ export function bilanMuet(bilan: Bilan): boolean {
 	return bilan.issues.every((issue) => issue.affichages.length === 0);
 }
 
-/** `dependDuNombre` d'un programme qui tire au hasard : ses bilans changent-ils avec le nombre ? */
+/**
+ * `dependDuNombre` d'un programme qui tire au hasard : ses bilans changent-ils avec le nombre ?
+ * null (on ne sait pas) si un témoin a trop de cas et qu'aucune différence n'a été vue.
+ */
 function bilanDependDuNombre(texte: string, niveau: NiveauCalcul): boolean | null {
 	if (!utiliseNombreChoisi(texte)) return false;
 	const budget = { pas: LIMITE_PAS_TEMOINS };
-	const bilans: Bilan[] = [];
+	let premier: Bilan | null = null;
+	let compares = 0;
+	let incomplet = false;
 	for (const temoin of ESSAIS_PAR_DEFAUT) {
 		const lu = bilanDuTexte(texte, temoin, niveau, budget);
-		if (lu.ok) bilans.push(lu.bilan);
+		if (!lu.ok) {
+			incomplet ||= lu.tropDeCas === true;
+			continue;
+		}
+		if (premier !== null && !memesBilans(lu.bilan, premier)) return true;
+		premier ??= lu.bilan;
+		compares++;
 	}
-	if (bilans.length < 2) return null;
-	return bilans.some((bilan) => !memesBilans(bilan, bilans[0]));
+	return incomplet || compares < 2 ? null : false;
 }
 
 /** Jugement dès qu'un des deux programmes tire au hasard : bilans comparés, essai par essai. */
@@ -175,9 +189,12 @@ function jugerAvecHasard(
 	if (!eleve.ok) return { juste: false, message: eleve.message };
 	if (eleve.bilans.every(bilanMuet)) return { juste: false, message: RIEN_AFFICHE };
 	if (!eleve.bilans.every((bilan, i) => memesBilans(bilan, reference.bilans[i]))) {
-		const eleveFixe = eleve.bilans.every(bilanSansHasard);
-		const referenceFixe = reference.bilans.every(bilanSansHasard);
-		if (eleveFixe && !referenceFixe) return { juste: false, message: MANQUE_LE_HASARD };
+		// Un même bilan sert à plusieurs essais : il n'est regardé qu'une fois
+		const eleveFixe = [...new Set(eleve.bilans)].every(bilanSansHasard);
+		const referenceFixe = [...new Set(reference.bilans)].every(bilanSansHasard);
+		if (eleveFixe && !referenceFixe) {
+			return { juste: false, message: tireAuHasard(reponse) ? TOUJOURS_PAREIL : MANQUE_LE_HASARD };
+		}
 		if (referenceFixe && !eleveFixe) return { juste: false, message: HASARD_EN_TROP };
 		return { juste: false };
 	}

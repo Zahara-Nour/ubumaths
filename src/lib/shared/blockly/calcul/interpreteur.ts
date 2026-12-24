@@ -93,8 +93,11 @@ export interface BudgetCas {
 /** Nombre maximal de pas (blocs exécutés, tours de boucle, opérations) avant l'arrêt. */
 export const LIMITE_PAS_CALCUL = 10_000;
 
-/** Cas examinés au plus pour un programme et un nombre choisi (deux lancers de deux dés : 1 296). */
-export const CAS_MAX = 5_000;
+/**
+ * Cas examinés au plus pour un programme et un nombre choisi (deux lancers de deux dés : 1 296 ;
+ * deux tirages entre 1 et 100 : 10 000).
+ */
+export const CAS_MAX = 20_000;
 
 /** Pas au plus pour examiner tous les cas d'un programme (la correction tourne sur le serveur). */
 export const LIMITE_PAS_CAS = 1_000_000;
@@ -121,7 +124,6 @@ const NOM_VALIDE = /^[\p{L}_][\p{L}\p{N}_]*$/u;
 const MOTS_RESERVES: ReadonlySet<string> = new Set([
 	'nombre',
 	'choisi',
-	'aleatoire',
 	'resultat',
 	'afficher',
 	'mettre',
@@ -761,7 +763,9 @@ function parcourirPiles(
 		budget.pas -= resultat.pas;
 		// Arrêté faute de pas : par le budget, ou parce que des tirages n'en finissent pas
 		if (!resultat.ok && resultat.erreur.type === 'trop-long') {
-			if (tirages.length > 0 || limitePas < LIMITE_PAS_CALCUL) return false;
+			if (limitePas < LIMITE_PAS_CALCUL) return false;
+			// Moins d'un tirage pour 100 pas : c'est la boucle qui ne finit pas, pas les tirages
+			if (tirages.length * 100 >= resultat.pas) return false;
 		}
 		const univers = tirages.reduce((n, t) => n * BigInt(t.valeurs), 1n);
 		if (!surCas(resultat, univers)) return true;

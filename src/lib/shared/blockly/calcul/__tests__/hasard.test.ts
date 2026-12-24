@@ -13,6 +13,7 @@ import {
 	MANQUE_LE_HASARD,
 	PROGRAMME_CONSTANT,
 	RIEN_AFFICHE,
+	TOUJOURS_PAREIL,
 	TROP_DE_CAS
 } from '../jugement';
 import { comparerBilans, bilanDuTexte, ecrireChances, type Bilan } from '../bilan';
@@ -108,11 +109,13 @@ describe('notation', () => {
 		expect(lu.ok).toBe(false);
 	});
 
-	it('bloc de 3e ; « aléatoire » ne nomme pas une variable', () => {
+	it('bloc de 3e ; une variable peut toujours s’appeler « aléatoire »', () => {
 		expect(niveauDuBloc('calcul_nombre_aleatoire')).toBe('3e');
 		expect(messageNiveau(SOMME, '4e')).toMatch(/« nombre aléatoire .* » est un bloc de 3e/);
 		expect(messageNiveau(SOMME, '3e')).toBeNull();
-		expect(verifierNomDeVariable('aléatoire')).not.toBeNull();
+		expect(verifierNomDeVariable('aléatoire')).toBeNull();
+		const texte = `mettre aléatoire à ${DE} ; afficher aléatoire + nombre`;
+		expect(allerRetour(texte)).toBe(texte);
 	});
 });
 
@@ -303,5 +306,35 @@ describe('branchesNonParcourues avec du hasard', () => {
 		const si = (n: number) => `si ${DE} = ${n} alors [ afficher 1 ] sinon [ afficher 0 ]`;
 		expect(branchesNonParcourues(etat(si(6)), [0], '3e')).toBeNull();
 		expect(branchesNonParcourues(etat(si(7)), [0], '3e')).toEqual({ index: 0, jamais: 'vrai' });
+	});
+});
+
+describe('revue de la PR', () => {
+	it('dépendance au nombre non mesurable (trop de cas aux témoins) : rien de refusé', () => {
+		const pieces = (corps: string, sortie: string) =>
+			`répéter nombre [ répéter 12 [ ${corps} ] ] ; afficher ${sortie}`;
+		const attendu = pieces('ajouter nombre aléatoire entre 0 et 1 à c', 'c');
+		const eleve = pieces(
+			'mettre x à nombre aléatoire entre 0 et 1 ; si x = 1 alors [ ajouter 1 à pile ] sinon [ ajouter 1 à face ]',
+			'pile'
+		);
+		expect(juger(eleve, attendu, [1])).toEqual({ juste: true });
+	});
+
+	it('simulation plus fine que l’attendu : 30 sur 100 pour 3 sur 10, deux fois', () => {
+		const deux = (n: number, k: number) =>
+			`répéter 2 [ si nombre aléatoire entre 1 et ${n} ≤ ${k} alors [ ajouter 1 à c ] ] ; afficher c`;
+		expect(juger(deux(100, 30), deux(10, 3))).toEqual({ juste: true });
+		expect(juger(deux(100, 31), deux(10, 3))).toEqual({ juste: false });
+	});
+
+	it('tirage présent mais sans effet : on ne dit pas de tirer un nombre', () => {
+		const si = (n: number) => `si ${DE} = ${n} alors [ afficher 1 ] sinon [ afficher 0 ]`;
+		expect(juger(si(7), si(6))).toEqual({ juste: false, message: TOUJOURS_PAREIL });
+	});
+
+	it('boucle sans fin après un tirage : « ne s’arrête pas », pas « trop de tirages »', () => {
+		const sansFin = `mettre x à ${DE} ; répéter jusqu’à x = 7 [ ajouter 0 à x ] ; afficher x`;
+		expect(juger(sansFin, SOMME).message).toContain('ne s’arrête pas');
 	});
 });
