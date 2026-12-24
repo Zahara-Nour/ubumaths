@@ -96,6 +96,10 @@ export function requestQuestion(
 /**
  * Envoie la réponse : verdict, graine, réponse et verdict par case (comme une
  * trace de la forme Saisie : on tape sa réponse).
+ *
+ * Le lieu `typing` ne sert qu'à construire la réponse : le serveur écrit `descente`.
+ * « Répondu en QCM » n'est pas envoyé : le combat ne pose jamais une case en QCM
+ * depuis ses erreurs prévues (seulement les QCM écrits par l'auteur).
  */
 export function sendAnswer(
 	beastId: string,
