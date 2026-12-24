@@ -1,17 +1,22 @@
+---
+title: Annales du bac et classement des exercices
+date: 2026-12-24
+status: fini (2026-12-24)
+---
+
 # Chantier annales-bac — importer les annales du bac et revoir le classement des exercices
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, 9b appliquée et contrôlée en prod ; reste la clôture._
+_Clos le 2026-12-24._
 
-- **État** : tout le découpage de l'ADR 0058 est livré, 9a et 9b comprises. Prod après la 9b (#4563, `20261224174100`) :
-  947 exercices, 3 732 rangements, 2 452 liens de thème, inchangés ; un seul exercice sans niveau ni thème (« debug »).
-- **Prochaine action** : clôture : recompter le découpage validé contre les PR mergées, verser le durable dans `docs/systeme/`,
-  archiver ce journal (renvois à suivre : ADR 0058, `docs/wip/futurs-chantiers.md`).
-- **En attente de David** : rien. Worktree et branche `annales-bac-2021` supprimés avec son accord.
-- **Pièges** : contenu dans `exercise_versions.variations`. Ne jamais nommer la plateforme d'origine. `data/` est ignoré :
-  `git add -f`. Sujet de commit sans majuscule au début. Serveur : `env -u PUBLIC_SUPABASE_URL pnpm dev`. Anciens scripts
-  `scripts/create-*` : déjà joués, ils écrivent les colonnes retirées, ne plus les relancer tels quels.
+- **État** : fini. Découpage de l'ADR 0058 recompté contre les PR mergées : 1 (#4390, #4399) · 2 (#4403, #4406) · 3 (#4414) ·
+  4 (#4425) · 5 (#4429, #4431) · 6 (#4455) · 7 (#4460, #4473, #4482, #4485, #4487, #4488, #4494, #4501) · imports 2025 à 2021
+  et 2026 (#4518, #4524, #4531, #4537, #4540, #4545) · 9a (#4549) · 9b (#4563).
+- **Contrôle en prod (2026-12-24)** : 443 annales écrites, toutes importées ; toutes les annales ont un titre, un thème et un
+  point du programme ; anciennes colonnes absentes ; seul « debug » est sans thème, sur 947 exercices.
+- **Versé dans** : `docs/systeme/exercices.md`, `docs/systeme/base-de-donnees.md`, `data/annales-bac/README.md` (importer une année).
+- **Suites** : `docs/wip/futurs-chantiers.md` (doublons de l'arbre, points mal placés, thèmes du collège, épreuve anticipée, tags).
 - **Worktree** : aucun.
 
 ## But
@@ -277,7 +282,7 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
     Primitives) ; épreuves indépendantes successives / schéma de Bernoulli ; récurrence sous Suites.
   - _Primaire et collège, hors chantier_ (`futurs-chantiers.md`) : double et moitié (addition / multiplication),
     Vitesse / Unités composées (vide).
-- **Liste des thèmes : celle de la table** `docs/wip/annales-bac-table-themes.md` (validée le 2026-12-21),
+- **Liste des thèmes : celle de la table** `docs/archive/wip/annales-bac-table-themes.md` (validée le 2026-12-21),
   **59 thèmes en 10 groupes** : Analyse 19 · Calcul et algèbre 6 · Arithmétique 4 · Nombres complexes 4 ·
   Matrices 3 · Graphes 3 · Probabilités et statistiques 13 · géométrie _Où_ 2, _Avec quoi_ 2, _Pour faire
   quoi_ 3.
