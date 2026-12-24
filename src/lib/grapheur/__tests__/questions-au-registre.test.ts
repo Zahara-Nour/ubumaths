@@ -323,8 +323,8 @@ describe('asymptotes demandées au registre (C10b-4)', () => {
 		]);
 	});
 
-	it('arctan : deux horizontales APPROCHÉES, sans écriture exacte', () => {
-		const analysis = analysisOf('\\arctan(x)');
+	it('x arctan(x) sin(1/x) : deux horizontales APPROCHÉES, sans écriture exacte', () => {
+		const analysis = analysisOf('\\arctan(x) \\times x \\times \\sin(\\frac{1}{x})');
 		const found = analysis.horizontalAsymptotes.map((a) => [a.direction, a.exactLatex]);
 		expect(found).toEqual([
 			['left', undefined],

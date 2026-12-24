@@ -56,9 +56,19 @@ describe('V212 — limites de lycée', () => {
 	});
 });
 
+describe('V212 — en 0, sans côté, x e^{1/x} n’a pas de limite', () => {
+	// `x e^{1/x} − x` en 0 rendait +∞, le côté gauche (0) n'étant pas regardé
+	it.each([['xe^{\\frac{1}{x}}'], ['xe^{\\frac{1}{x}}-x']])('%s', (latex) => {
+		const result = evaluateLimit(parseLatex(latex), 'x', number('0'));
+		expect(result.status).toBe('does-not-exist');
+		expect(result.noLimitReason).toBe('sides-differ');
+	});
+});
+
 describe('V274 — un dénominateur qui oscille n’a pas de signe', () => {
 	it.each([
 		['\\frac{1}{e^{-\\frac{1}{x}}\\sin(\\frac{1}{x})}', '0+'],
+		['\\frac{1}{e^{-\\frac{1}{x}}\\sin(\\frac{1}{x})}', '0-'],
 		['\\frac{1}{e^{-x}\\sin(x)}', '+∞'],
 		['\\frac{1}{e^{-x}\\cos(x)}', '+∞']
 	])('%s en %s : pas de limite, oscillation', (latex, at) => {

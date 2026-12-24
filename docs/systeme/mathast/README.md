@@ -2123,6 +2123,16 @@ x(x + 2)/x = x + 2`, `(x² − 1)/(x − 1) = (x − 1)(x + 1)/(x − 1) = x + 1
   `\frac{x^2-6x+9}{e^x}` n'était pas vu ∞/∞. `x^3e^{-x^2+x}` et `x^2e^{-\sqrt{x}}` en +∞
   valent 0 par la **stratégie 7.7** (croissance comparée R·e^u, u → −∞ comme une puissance
   de x, `limitByExponentialDecay`).
+  **Limites de lycée en dernier recours** (V212, 2026-12-24) : `tryLateRules`, après l'oscillation
+  (6.5) et avant la relecture de `e^u` (7), garde la valeur de tout ce qui aboutissait avant.
+  Dans l'ordre : `\arctan u` → ±π/2 et `|u|` → +∞ quand u → ±∞ ; quotient de deux limites, le
+  dénominateur de limite non nulle (`\frac{1}{1+e^{-x}}` en +∞ = 1), ou somme divisée terme à terme
+  (`\frac{x-\ln x}{x}` = 1) ; puis les réécritures de `limits/exponential-rewrites.ts` : A·eᵛ + R
+  avec v → 0 et A·v de limite finie, par (eᵛ − 1)/v → 1 (`xe^{1/x}-x` en ±∞ = 1) ; ln u + R =
+  ln(u·e^R) (`\ln(1+e^x)-x` en +∞ = 0) ; quotient à exponentielle simplifié ; t = 1/x en 0, côté
+  par côté (`xe^{1/x}` en 0⁺ = +∞, en 0 : pas de limite). `x^2e^{1/x}-x^2-x` (second ordre) et
+  `x(e^{1/x}-1)` (forme factorisée) restent `unsupported`. Tests :
+  `limits/__tests__/v212-v274-lycee.test.ts`.
   Les étapes « limite à gauche /
   à droite » d'une limite bilatérale s'écrivent en `a^-` / `a^+` (côté étudié, pas celui de la
   limite).
@@ -2160,7 +2170,14 @@ x(x + 2)/x = x + 2`, `(x² − 1)/(x − 1) = (x − 1)(x + 1)/(x − 1) = x + 1
   seul terme variable, facteur ou diviseur constant, opposé) avec u → ±∞ du côté demandé — en
   bilatéral en un point fini, des deux côtés (`\sin\frac{1}{x}` en 0). Les limites trouvées
   avant restent (`\frac{\sin x}{x}` en +∞ = 0, `x\sin\frac{1}{x}` en 0 = 0) ; `x\sin x`,
-  `\sin x + \cos x` restent `unsupported`. Un facteur qui oscille ne déclenche pas l'analyse
+  `\sin x + \cos x` restent `unsupported`. **Amplitude exponentielle** (stratégie 2.4,
+  `oscillatingFactorWithoutLimit`, V274, 2026-12-24) : `A\sin u` ou `\frac{A}{\sin u}` (ou cos), A
+  contenant une exponentielle → ±∞ ou une limite non nulle (au dénominateur : toute limite, les
+  zéros de sin u sont des pôles qui s'accumulent) → `does-not-exist` / `'oscillation'`
+  (`\frac{1}{e^{-1/x}\sin\frac{1}{x}}` en 0, rendu +∞ avant). Sans exponentielle, le refus de V71
+  demeure (`\frac{1}{x\sin\frac{1}{x}}` en 0). Dans `limits/sign-tracking.ts`, un sinus dont le
+  facteur sort des flottants est échantillonné plus loin du point, et son zéro reste sans signe.
+  Un facteur qui oscille ne déclenche pas l'analyse
   côté par côté du produit (`tryProductOfLimits`). Tests :
   `limits/__tests__/domaine-oscillation-exactitude.test.ts`.
 - **`integration/integrators/quadratic-denominator.ts` `factorQuadratic`** : trinôme lu par
