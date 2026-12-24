@@ -2,17 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, PR 9b codée, accord de David donné (« oui » à la suppression)._
+_Mis à jour le 2026-12-24, PR 9b mergée (#4563), migration PAS ENCORE appliquée en prod._
 
-- **État** : annales 2021 à 2026 en prod (449 exercices) ; 9a en ligne (0.176.1). **PR 9b** : migration `20261224174100`, qui pose
-  « Suites » aux 17 exercices sans thème, puis retire `topic`, `grades`, `is_primary` et deux fonctions. Copie des anciennes
-  valeurs : `data/annales-bac/anciens-champs-exercices.json`.
-- **Prochaine action** : 9b mergée → `db:migrate`, contrôle en prod, puis clôture : versement, archivage du journal.
-- **En attente de David** : accord pour retirer `ubumaths-wt-annales-bac-2021` (page `/apercu-annales/`, non suivie).
+- **État** : annales 2021 à 2026 en prod (449 exercices) ; 9a en ligne (0.176.1). **PR 9b** mergée ; suppression accordée par David.
+  Copie des anciennes valeurs : `data/annales-bac/anciens-champs-exercices.json`, identique à la prod (empreinte md5 comparée).
+- **Prochaine action** : appliquer `20261224174100` (`db:migrate --dry-run --include-all`, puis `--include-all`), recompter les données
+  juste avant, contrôler après (947 exercices, 3 732 rangements). Puis clôture : versement, archivage du journal.
+- **En attente de David** : `20261224181132` (#4565, autre session) partirait en même temps : accord pour les deux. Ensuite, accord pour
+  retirer `ubumaths-wt-annales-bac-2021` (page `/apercu-annales/`, non suivie).
 - **Pièges** : contenu dans `exercise_versions.variations`. Ne jamais nommer la plateforme d'origine. `data/` est ignoré :
   `git add -f`. Sujet de commit sans majuscule au début. Serveur : `env -u PUBLIC_SUPABASE_URL pnpm dev`. Anciens scripts
   `scripts/create-*` : déjà joués, ils écrivent les colonnes retirées, ne plus les relancer tels quels.
-- **Worktree** : `ubumaths-wt-annales-bac-9b` (branche `feat/annales-bac-9b`), retiré au merge.
+- **Worktree** : aucun (celui de la 9b est retiré au merge).
 
 ## But
 
