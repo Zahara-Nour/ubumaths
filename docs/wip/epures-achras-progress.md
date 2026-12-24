@@ -2,21 +2,21 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, phase 0 de l'épure du jour écrite, à valider par David._
+_Mis à jour le 2026-12-24, phase 0 de l'épure du jour validée._
 
 - **État** : étapes 1 à 4 finies, récréation mergée (#4519), le jeu `/games/epures` est en prod
   (0.174.0). Lot 2 : juge prêt (#4521, #4523), 3 modèles dans `scripts/questions/epures-lot2` (§ Les modèles du
   lot 2), pas encore en base.
 - **Prochaine action** : après le `deploy:prod`, créer les brouillons (`create-questions.ts --publier`), puis la
-  migration de rangement ; en attendant, l'épure du jour et le classement de l'école, dès la phase 0 validée ; puis
+  migration de rangement ; en attendant, coder l'épure du jour et le classement de l'école (phase 0 validée) ; puis
   lot 3 (carré, figures longues).
-- **En attente de David** : question J3 (accès) de la phase 0 (§ Épure du jour), une par une ; le `deploy:prod`,
+- **En attente de David** : le `deploy:prod`,
   quand il veut, avant la création des modèles du lot 2.
 - **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
   (les messages du juge la citent) ; points cachés non comptés comme départ ; tout point dont la solution se
   sert doit être dans la fenêtre ; centre d'un cercle : `c = cercle_circonscrit(A, B, D)`, jamais un centre
   O caché (« déjà dans la figure »).
-- **Worktree** : aucun ; en ouvrir un neuf.
+- **Worktree** : `ubumaths-wt-epures-achras-jour`, branche `feat/epures-achras-jour`.
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 3 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
@@ -384,7 +384,7 @@ qu'on **efface** ne laisse pas de trace. Il faut le vouloir, et viser une répon
 
 ## Épure du jour et classement de l'école (2026-12-24)
 
-### Phase 0 (proposée, **à valider par David**)
+### Phase 0 (validée par David le 2026-12-24, accès compris)
 
 Même mécanique que le Compte du jour (`comptes_daily_wins`, `comptes_school_leaderboard`), sauf ce qui suit.
 
@@ -394,8 +394,8 @@ Même mécanique que le Compte du jour (`comptes_daily_wins`, `comptes_school_le
 - **J2** : juste mais trop longue, compte-t-elle au classement ? → **Non (David, 2026-12-24)** : il faut
   tenir le budget ; l'élève peut recommencer toute la journée.
 - **J3** (accès) : un élève lit le prénom et le nombre d'épures du jour gagnées ce mois-ci des élèves de **son école**,
-  et ses propres réussites ; un prof lit le même classement pour son école, comme pour les Comptes. D'accord ? → sans
-  réponse
+  et ses propres réussites ; un prof lit le même classement pour son école, comme pour les Comptes. → **Oui (David, 2026-12-24)**,
+  et `db:migrate` après le merge aux conditions habituelles.
 
 **Nominal**
 
