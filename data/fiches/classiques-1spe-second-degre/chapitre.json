@@ -1,0 +1,62 @@
+{
+  "grade": "1_SPE",
+  "noeuds": {
+    "secondDegre": {
+      "id": "d5dc9b32-c6e7-4a02-959a-b659ba2cc494",
+      "nom": "Second degré"
+    },
+    "formes": {
+      "id": "41026638-14a2-4b1c-8767-85e1ea185d3f",
+      "nom": "formes"
+    },
+    "parabole": {
+      "id": "0bd9281a-de1a-4990-8386-f01fad5e42c3",
+      "nom": "parabole"
+    },
+    "signe": {
+      "id": "c0113c26-326a-42de-b261-1025cde739e1",
+      "nom": "signe"
+    },
+    "sommeProduit": {
+      "id": "7540aaa9-1c9b-45f0-a990-74bec0a32de5",
+      "nom": "somme et produit des racines"
+    },
+    "discriminant": {
+      "id": "34c8c2c8-8911-4952-bd9a-edbe69e61552",
+      "nom": "discriminant"
+    },
+    "seRamener": {
+      "id": "4bf312a9-14ec-4869-8783-cfa7873bcf8f",
+      "nom": "se ramener au second degré"
+    },
+    "inequations": {
+      "id": "600a88c8-4245-4105-a587-bcccb20d079d",
+      "nom": "Inéquations : second degré"
+    },
+    "degre3": {
+      "id": "e9f8063d-9434-4f94-bc32-207596b1f1aa",
+      "nom": "degré 3 et factorisation"
+    },
+    "racinesPoly": {
+      "id": "e44bd5b7-6f1c-4298-a9e7-941e628d5870",
+      "nom": "racines d'un polynôme"
+    },
+    "complexesDegre2": {
+      "id": "f89f6cd6-416b-44ba-9e86-c2dbd011cdc5",
+      "nom": "second degré"
+    },
+    "complexesCalculs": {
+      "id": "43e77a02-9eee-498f-927d-0f1ed8623672",
+      "nom": "calculs"
+    }
+  },
+  "notions": [
+    "secondDegre"
+  ],
+  "deja_en_base": [
+    {
+      "id": "b8a52aaf-92ad-4128-b15e-8b03b85910aa",
+      "titre": "Le plus grand enclos"
+    }
+  ]
+}
