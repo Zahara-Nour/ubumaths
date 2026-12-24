@@ -24,6 +24,8 @@ import { bareDecimalCommaToPoint, expectsSeparatorComma } from '#lib/mathAST/dec
 import { templateGenericFunctions } from '../generic-functions';
 import { readingOf } from '../formula-reading';
 import type { MathNode, RelationNode } from '#lib/mathAST/types.ts';
+import { isRelation } from '#lib/mathAST/guards.ts';
+import { parseLatexSafe } from '#lib/mathAST/parser/index.ts';
 import { toLatex } from '#lib/mathAST/latex-generator.ts';
 import type {
 	PedagogicalRenderOptions,
@@ -45,7 +47,10 @@ import {
 	PedagogicalIntegrationRenderer
 } from '#lib/mathAST/pedagogical-integration/index.ts';
 import type { IntegrationSchoolLevel } from '#lib/mathAST/pedagogical-integration/index.ts';
-import { rewrite } from '#lib/mathAST/pedagogical-simplify/pipeline.ts';
+import {
+	generateRemarkableValueSteps,
+	rewrite
+} from '#lib/mathAST/pedagogical-simplify/pipeline.ts';
 import { PedagogicalSimplifyRenderer } from '#lib/mathAST/pedagogical-simplify/renderer.ts';
 import {
 	explainExpansion,
@@ -61,7 +66,7 @@ import {
 	PedagogicalLimitRenderer
 } from '#lib/mathAST/pedagogical-limits/index.ts';
 import {
-	dispatchPedagogicalDomain,
+	generatePedagogicalDomainSteps,
 	PedagogicalDomainNotImplemented,
 	PedagogicalDomainRenderer,
 	type PedagogicalDomainSchoolLevel
@@ -369,12 +374,17 @@ function renderLinearEquation({
 	// TypeScript does not narrow MathNode to RelationNode via the .type check
 	// above (MathNode is a structural union without a single discriminator that
 	// the compiler can fold). The cast is safe — the guard guarantees the type.
-	const relationNode = node as RelationNode;
+	const typedRelation = node as RelationNode;
 
 	// `LinearSchoolLevel` excludes 'primaire' (linear algebra not in primary
 	// curriculum). Bump primaire→college so a CM2 question with a misplaced
 	// linear-equation declaration still produces something useful.
 	const linearLevel: LinearSchoolLevel = schoolLevel === 'primaire' ? 'college' : schoolLevel;
+	const values = withRemarkableValues(typedRelation, isRelation, {
+		schoolLevel: linearLevel,
+		verbosity
+	});
+	const relationNode = values.node;
 
 	const steps = generateLinearEquationSteps(relationNode, { level: linearLevel });
 	const renderer = new LinearEquationRenderer();
@@ -383,7 +393,7 @@ function renderLinearEquation({
 		verbosity
 	};
 	// Les étapes écrites comme la réponse : décimaux tapés gardés (lot 5f-4)
-	return renderer.renderAll(stepsAsShown(steps, relationNode), renderOptions);
+	return values.before(renderer.renderAll(stepsAsShown(steps, relationNode), renderOptions));
 }
 
 interface QuadraticEquationDispatch {
@@ -406,7 +416,7 @@ function renderQuadraticEquation({
 	if (node === null) return null;
 
 	if (node.type !== 'relation') return null;
-	const relationNode = node as RelationNode;
+	const typedRelation = node as RelationNode;
 
 	// `QuadraticSchoolLevel` excludes 'primaire' AND 'college' (the second-degree
 	// formula is not in the syllabus before 1ère). Bump those levels to 'lycee'
@@ -414,6 +424,11 @@ function renderQuadraticEquation({
 	// still produces something useful.
 	const quadraticLevel: QuadraticSchoolLevel =
 		schoolLevel === 'primaire' || schoolLevel === 'college' ? 'lycee' : schoolLevel;
+	const values = withRemarkableValues(typedRelation, isRelation, {
+		schoolLevel: quadraticLevel,
+		verbosity
+	});
+	const relationNode = values.node;
 
 	let steps;
 	try {
@@ -432,7 +447,7 @@ function renderQuadraticEquation({
 		verbosity
 	};
 	// Les étapes écrites comme la réponse : `S = {−√2/2 ; √2/2}` (lot 5f-4)
-	return renderer.renderAll(stepsAsShown(steps, relationNode), renderOptions);
+	return values.before(renderer.renderAll(stepsAsShown(steps, relationNode), renderOptions));
 }
 
 interface LinearInequalityDispatch {
@@ -456,11 +471,16 @@ function renderLinearInequality({
 
 	// Linear inequalities require a relation; reject anything else silently.
 	if (node.type !== 'relation') return null;
-	const relationNode = node as RelationNode;
+	const typedRelation = node as RelationNode;
 
 	// `LinearSchoolLevel` excludes 'primaire' (algebra not in primary curriculum).
 	// Bump primaire→college so a misplaced declaration still produces output.
 	const linearLevel: LinearSchoolLevel = schoolLevel === 'primaire' ? 'college' : schoolLevel;
+	const values = withRemarkableValues(typedRelation, isRelation, {
+		schoolLevel: linearLevel,
+		verbosity
+	});
+	const relationNode = values.node;
 
 	let steps;
 	try {
@@ -483,7 +503,7 @@ function renderLinearInequality({
 		schoolLevel: linearLevel,
 		verbosity
 	};
-	return renderer.renderAll(steps, renderOptions);
+	return values.before(renderer.renderAll(steps, renderOptions));
 }
 
 interface QuadraticInequalityDispatch {
@@ -506,12 +526,17 @@ function renderQuadraticInequality({
 	if (node === null) return null;
 
 	if (node.type !== 'relation') return null;
-	const relationNode = node as RelationNode;
+	const typedRelation = node as RelationNode;
 
 	// `QuadraticSchoolLevel` excludes 'primaire' AND 'college'. Bump those levels
 	// to 'lycee' so a misplaced declaration still produces output.
 	const quadraticLevel: QuadraticSchoolLevel =
 		schoolLevel === 'primaire' || schoolLevel === 'college' ? 'lycee' : schoolLevel;
+	const values = withRemarkableValues(typedRelation, isRelation, {
+		schoolLevel: quadraticLevel,
+		verbosity
+	});
+	const relationNode = values.node;
 
 	let steps;
 	try {
@@ -536,7 +561,7 @@ function renderQuadraticInequality({
 		verbosity
 	};
 	// Les étapes écrites comme la conclusion : décimaux tapés gardés (Q50)
-	return renderer.renderAll(stepsAsShown(steps, relationNode), renderOptions);
+	return values.before(renderer.renderAll(stepsAsShown(steps, relationNode), renderOptions));
 }
 
 interface RationalInequalityDispatch {
@@ -559,11 +584,16 @@ function renderRationalInequality({
 	if (node === null) return null;
 
 	if (node.type !== 'relation') return null;
-	const relationNode = node as RelationNode;
+	const typedRelation = node as RelationNode;
 
 	// Rational fractions are taught at lycée + ; bump lower levels.
 	const rationalLevel: QuadraticSchoolLevel =
 		schoolLevel === 'primaire' || schoolLevel === 'college' ? 'lycee' : schoolLevel;
+	const values = withRemarkableValues(typedRelation, isRelation, {
+		schoolLevel: rationalLevel,
+		verbosity
+	});
+	const relationNode = values.node;
 
 	let steps;
 	try {
@@ -588,7 +618,7 @@ function renderRationalInequality({
 		verbosity
 	};
 	// Les étapes écrites comme la conclusion : décimaux tapés gardés (Q50)
-	return renderer.renderAll(stepsAsShown(steps, relationNode), renderOptions);
+	return values.before(renderer.renderAll(stepsAsShown(steps, relationNode), renderOptions));
 }
 
 /** Les étapes d'une dérivée ou d'une primitive, et la réponse sur laquelle elles finissent. */
@@ -988,12 +1018,19 @@ function renderDomain({
 	const domainLevel: PedagogicalDomainSchoolLevel =
 		schoolLevel === 'primaire' || schoolLevel === 'college' ? 'lycee' : schoolLevel;
 
-	const resolvedExpression = resolveForSteps(expression, instance, cleanCoefficients);
+	const renderOptions: PedagogicalRenderOptions = { schoolLevel: domainLevel, verbosity };
+
+	const parsed = parseLatexSafe(resolveForSteps(expression, instance, cleanCoefficients));
+	if (parsed.errors.length > 0 || !parsed.ast) return null;
+	const values = withRemarkableValues(
+		parsed.ast,
+		(node): node is MathNode => node !== undefined,
+		renderOptions
+	);
 
 	let result;
 	try {
-		result = dispatchPedagogicalDomain({
-			expression: resolvedExpression,
+		result = generatePedagogicalDomainSteps(values.node, {
 			variable: variable ?? 'x',
 			schoolLevel: domainLevel,
 			verbosity
@@ -1005,13 +1042,31 @@ function renderDomain({
 	}
 
 	const renderer = new PedagogicalDomainRenderer();
-	const renderOptions: PedagogicalRenderOptions = { schoolLevel: domainLevel, verbosity };
-	return renderer.renderAll(result.steps, renderOptions);
+	return values.before(renderer.renderAll(result.steps, renderOptions));
 }
 
 // =============================================================================
 // Internal — helpers
 // =============================================================================
+
+/**
+ * Les valeurs remarquables calculées d'abord, avec leur étape, comme dans
+ * l'Atelier (D31 et D32, David, 2026-11-24) : `cos(π/3)x = 1` se corrige comme
+ * `½x = 1`. Sans valeur remarquable, ou avant le lycée, rien ne change.
+ */
+function withRemarkableValues<T extends MathNode>(
+	node: T,
+	isExpected: (result: MathNode) => result is T,
+	{ schoolLevel, verbosity }: PedagogicalRenderOptions
+): { readonly node: T; readonly before: (steps: readonly RenderedStep[]) => RenderedStep[] } {
+	const { result, steps } = generateRemarkableValueSteps(node, { schoolLevel });
+	if (steps.length === 0 || !isExpected(result)) return { node, before: (rest) => [...rest] };
+	const values = new PedagogicalSimplifyRenderer().renderAll(steps, { schoolLevel, verbosity });
+	return {
+		node: result,
+		before: (rest) => [...values, ...rest].map((step, index) => ({ ...step, id: index + 1 }))
+	};
+}
 
 /**
  * Resolve `{{vars}}` in a template string against the instance's resolved

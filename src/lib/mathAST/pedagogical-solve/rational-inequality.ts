@@ -8,7 +8,7 @@
  *
  * Pipeline (lycée standard) :
  *   1. identify-equation              (kind = 'rational')
- *   2. identify-rational              (display P, Q)
+ *   2. identify-rational              (display P, Q as written, not simplified)
  *   3. rational-domain-restriction    (D = ℝ \ {z₁, …})
  *   4. rational-locate-roots          (numerator roots + denominator zeros)
  *   5. rational-sign-table            (combined 4-row table)
@@ -234,6 +234,69 @@ function findPolynomialZeros(
 	}
 	const values = result.solutions.map((s) => s.value);
 	return sortRootsByValue(values);
+}
+
+/** La fraction P/Q que les étapes annoncent. */
+interface ShownFraction {
+	readonly numerator: MathNode;
+	readonly denominator: MathNode;
+}
+
+/** Degré au plus 2 en haut et en bas : ce que le tableau de signes sait porter. */
+function isWithinDegreeTwo({ numerator, denominator }: ShownFraction, variable: string): boolean {
+	return [numerator, denominator].every((poly) => {
+		const degree = getPolynomialDegree(canonicalForm(poly), variable);
+		return degree === null || degree <= 2;
+	});
+}
+
+/**
+ * La fraction dont les étapes parlent : celle qui est écrite (tapée, ou obtenue
+ * en réduisant au même dénominateur), pas sa forme simplifiée (D36, David,
+ * 2026-11-24). Simplifier changeait `x − 0,5` en `2x − 1`, et faisait
+ * disparaître des étapes le 1 interdit de `(x − 1)/(x² − 1)`.
+ *
+ * Écrite avec un degré 3 (`1/x² + 1/x`), la forme simplifiée la remplace, à
+ * condition de garder toutes les valeurs interdites ; sinon, pas d'étapes :
+ * `x²/(x³ + x)` annonçait « D = ℝ ».
+ *
+ * @param denominators - Les dénominateurs écrits, avant réduction
+ */
+function shownFraction(
+	written: ShownFraction,
+	simplified: ShownFraction,
+	denominators: readonly MathNode[],
+	variable: string
+): ShownFraction {
+	if (isWithinDegreeTwo(written, variable)) return written;
+	const zerosOf = (poly: MathNode): number[] => {
+		const plain = canonicalForm(poly);
+		const degree = getPolynomialDegree(plain, variable);
+		if (degree === null) {
+			throw new InequalityNotSolvable(
+				`Un dénominateur n’est pas un polynôme en ${variable}.`,
+				'Hors scope V1.'
+			);
+		}
+		return findPolynomialZeros(plain, variable, degree).map((zero) => {
+			const value = computeNumericValue(zero);
+			if (value === null) {
+				throw new InequalityNotSolvable('Valeur interdite non évaluable.', 'Hors scope V1.');
+			}
+			return value;
+		});
+	};
+	const kept = zerosOf(simplified.denominator);
+	const lost = denominators
+		.flatMap(zerosOf)
+		.some((zero) => !kept.some((value) => Math.abs(value - zero) < 1e-9));
+	if (lost) {
+		throw new InequalityNotSolvable(
+			'La forme simplifiée perd une valeur interdite de la fraction écrite.',
+			'Hors scope V1 : degré ≤ 2.'
+		);
+	}
+	return simplified;
 }
 
 /** Sort MathNodes by their approximate numeric value (smallest first). */
@@ -608,7 +671,25 @@ export function generateRationalInequalitySteps(
 			'Cas dégénéré : numérateur et dénominateur se simplifient.'
 		);
 	}
-	const { numerator, denominator } = rationalForm;
+	const written: ShownFraction =
+		combinationData !== null
+			? combinationData.combined
+			: leftUnwrapped.type === 'division'
+				? {
+						numerator: unwrap(leftUnwrapped.numerator),
+						denominator: unwrap(leftUnwrapped.denominator)
+					}
+				: rationalForm;
+	const writtenDenominators =
+		combinationData !== null
+			? combinationData.originalTerms.flatMap((t) =>
+					t.denominator === null ? [] : [t.denominator]
+				)
+			: [written.denominator];
+	// P et Q montrés tels qu'ils sont écrits ; les calculs lisent leur forme développée
+	const shown = shownFraction(written, rationalForm, writtenDenominators, variable);
+	const numerator = canonicalForm(shown.numerator);
+	const denominator = canonicalForm(shown.denominator);
 
 	// 5. Validate degrees + reject parametric coefficients
 	rejectIfParametric(numerator, variable, 'Le numérateur P(x)');
@@ -659,14 +740,14 @@ export function generateRationalInequalitySteps(
 	if (combinationData !== null) {
 		result.push(buildCombineFractionsStep(inequality, combinationData, idGen));
 	}
-	result.push(buildIdentifyRationalStep(inequality, numerator, denominator, idGen));
+	result.push(buildIdentifyRationalStep(inequality, shown.numerator, shown.denominator, idGen));
 	result.push(buildDomainRestrictionStep(inequality, denominatorZeros, variable, idGen));
 	result.push(buildLocateRootsStep(inequality, numeratorRoots, denominatorZeros, idGen));
 	result.push(
 		buildRationalSignTableStep(
 			inequality,
-			numerator,
-			denominator,
+			shown.numerator,
+			shown.denominator,
 			numeratorRoots,
 			denominatorZeros,
 			numeratorMultiplicities,
