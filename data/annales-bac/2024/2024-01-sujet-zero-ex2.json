@@ -1,0 +1,28 @@
+{
+	"title": "Intégrales, liste mystère et six courbes sur [0 ; 1]",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"calcul-integral",
+		"limites-suites"
+	],
+	"points": [
+		"TSPE-475",
+		"TSPE-487",
+		"TSPE-488",
+		"TSPE-489",
+		"TSPE-491",
+		"TSPE-578",
+		"1SPE-367",
+		"1SPE-378"
+	],
+	"tags": [
+		"python"
+	],
+	"notes": [
+		"Aucun PDF officiel trouvé : comparé à la version typ et à l'image.",
+		"Graphique : le quadrillage fin du sujet (sous-graduations) n'est pas repris ; les noms des courbes sont un peu déplacés.",
+		"Programme : le commentaire de la première ligne est passé sur sa propre ligne, pour tenir sur un téléphone."
+	],
+	"official": null
+}

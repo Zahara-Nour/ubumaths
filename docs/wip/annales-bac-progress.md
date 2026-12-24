@@ -2,18 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, annales 2024 en rédaction (PR 9)._
+_Mis à jour le 2026-12-24, annales 2024 toutes rédigées, 16 à relire (PR 9)._
 
-- **État** : les 76 annales de 2025 sont en prod. **2024 en cours** : 79 exercices (19 sujets). Relus et commités : Centres étrangers (7),
-  Polynésie juin (8), Amérique du Nord (8), Asie (8), Métropole juin (8), dévoilés (8) et septembre (8), soit 55. En
-  rédaction : Amérique du Sud J1 J2, Polynésie septembre + Suède, sujet zéro (24).
-- **Prochaine action** : relire les lots rendus (un sujet sans ses fichiers commités = à relancer, § « PR 9 »), puis test de lecture,
-  PDF, revue `code-reviewer` de l'outil, PR ; David importe (`pnpm annales 2024 --publier`). Ensuite 2023, 2022, 2021 et 2026.
-- **En attente de David** : rien.
-- **Pièges** : contenu dans `exercise_versions.variations`. `extern/` : `/Users/david/Coding/js/ubumaths/extern/banque-bac/`.
-  Ne jamais nommer la plateforme d'origine. Corps de commit ≤ 100 caractères. `data/` est ignoré : `git add -f`.
-  Page `/apercu-annales/` non commitée : à supprimer avant la PR.
-- **Worktree** : `ubumaths-wt-annales-bac-2024`, branche `feat/annales-bac-2024`.
+- **État** : 2025 en prod (76). **2024 : les 79 exercices sont écrits et commités** ; 63 relus par la session, **16 pas encore relus** :
+  sujet zéro ex. 1 à 8, Amérique du Sud J1 et J2. `check:ubumark` : 0 problème annoncé par les rédacteurs.
+- **Prochaine action** : (1) relire ces 16 (§ « PR 9 », points à regarder) ; (2) `check:ubumark data/annales-bac/2024`, greps de la
+  relecture, `pnpm test:server scripts/__tests__/annales-lecture.test.ts`, intégration `annales-import`, `pnpm annales 2024`
+  (simulation), PDF ; (3) `code-reviewer` sur `scripts/annales/` ; (4) supprimer `/apercu-annales/`, PR, merge.
+- **En attente de David** : rien ; après le merge, il importe (`pnpm annales 2024 --publier`). Ensuite 2023, 2022, 2021 et 2026.
+- **Pièges** : contenu dans `exercise_versions.variations`. Ne jamais nommer la plateforme d'origine. `data/` est ignoré : `git add -f`.
+  Sujet de commit sans majuscule au début. Page `/apercu-annales/` non commitée ; serveur : `env -u PUBLIC_SUPABASE_URL pnpm dev`.
+- **Worktree** : `ubumaths-wt-annales-bac-2024`, branche `feat/annales-bac-2024` (poussée).
 
 ## But
 
@@ -1020,3 +1019,11 @@ sans classement par une coupure est maintenant signalée à la relance.
 - **Sujet zéro** : `2024-01-sujet-zero-ex1` à `ex8`, un seul sujet sans centre ni jour.
 - **Relecture de chaque lot** : `\dots` (code brut) et `0: ||, right, \,, top` (double barre perdue) à greper, le contrôle ne les voit pas.
   Écart V363 inscrit (`\dots`, 4 exercices en prod).
+- **Points à regarder, Amérique du Sud** : j2-ex1, la 8e barre du diagramme est coupée sur iPhone alors qu'elle sert à la question 3 de la
+  partie 1 (essayer une `figure`) ; j2-ex3, fenêtre élargie et lettre D absente du domaine ; j1-ex1, tableau à 6 colonnes qui défile ;
+  j2-ex2, points TCOMP non mis (récurrence) ; petites retouches non notées dans les `.json`.
+- **Points à regarder, sujet zéro** : ex. 8, « 42 » au lieu de 40 dans l'affirmation 1 (erreur voulue ou coquille ?) ; ex. 7, « réel positif
+  k » gardé avec une remarque ; ex. 4, virgule retirée, à noter ; ex. 3, 5, 6 et 8 non comparés à l'image de la source.
+- **Outils de la session** : PDF officiels et référentiels de classement dans `/private/tmp/claude-501/s/442968264775/scratchpad/` (`pdf/`,
+  `ref/`, `brief.md` = brief des rédacteurs, à reprendre pour 2023) ; ce dossier peut disparaître au redémarrage.
+- **Rédacteurs** : `pedagogy-expert`, un par paire de sujets, environ 10 minutes chacun.

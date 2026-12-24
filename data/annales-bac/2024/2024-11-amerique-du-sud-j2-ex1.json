@@ -1,0 +1,31 @@
+{
+	"title": "Rhésus et groupes sanguins en France",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"probabilites-conditionnelles",
+		"loi-binomiale"
+	],
+	"points": [
+		"TSPE-616",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-619",
+		"TSPE-509",
+		"TCOMP-302",
+		"TCOMP-367",
+		"TCOMP-297",
+		"TCOMP-239"
+	],
+	"tags": [
+		"python"
+	],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : énoncé comparé aux versions tex, typ et à l'image.",
+		"Source du diagramme : adresse longue, abîmée dans le tex (« fr.statista.com!statistiques/6 56036/ … »), réduite à « fr.statista.com » (elle débordait sur téléphone).",
+		"Diagramme : sur téléphone, la huitième barre (AB−, 0,4 %) se voit en faisant défiler le dessin vers la droite.",
+		"Programme : « p = p + binomiale(…) » écrit sans espaces pour tenir sur téléphone.",
+		"Partie 2 : « fonction binomiale d'argument i, n et p » corrigé en « d'arguments » ; Q.2 : point d'interrogation à la place du point final, virgule fautive retirée après « donneur universel »."
+	]
+}

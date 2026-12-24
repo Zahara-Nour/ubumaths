@@ -1,0 +1,23 @@
+{
+	"title": "Cinq questions sur un prisme à base trapèze",
+	"category": "application",
+	"format": "mcq",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-avec-coordonnees",
+		"geometrie-mesures"
+	],
+	"points": [
+		"TSPE-375",
+		"TSPE-339",
+		"TSPE-553",
+		"TSPE-335",
+		"TSPE-352",
+		"TSPE-625"
+	],
+	"tags": [],
+	"notes": [
+		"Aucun PDF officiel trouvé : comparé à la version typ et à l'image."
+	],
+	"official": null
+}

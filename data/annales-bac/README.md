@@ -74,6 +74,14 @@ ou `<année>-<mois>-sujet-zero-ex<n>` :
 - `variation`, limites des deux côtés d'une double barre : `-2: ||, -inf, bottom, -inf, bottom`.
 - `]{-}\infty` (moins espacé sinon) ; `\overline{D}\,\cap\,S` ; exposant en fraction minuscule : `\mathrm{e}^{1/6}`.
 - `?fin=` pris au milieu d'une sous-question cache les suivantes et sort le code en brut : partir du numéro de la question.
+- `figure` : `e` est réservé (pas une variable de boucle) ; 400 objets au plus, points cachés compris ; l'ordre d'écriture est l'ordre de
+  dessin ; une couleur hexadécimale trop sombre est refusée. Empilement, boucles imbriquées : modèle `2024-09-polynesie-j1-ex3`.
+- `array` : pour écarter deux lignes de fractions, une ligne `\;\\` entre elles.
+- `variation` : une borne `ln(k)` sort coupée et les flèches disparaissent, sans alerte : `\ln k`, dans `domain:` comme dans la clé.
+- `figure`, beaucoup de courbes : `polygone` sans remplissage refermé hors de la fenêtre (modèle `2024-01-sujet-zero-ex7`) ; point visible
+  sans nom : `etiquette="aucune"`.
+- `barres` avec `valeurs: oui` : 8 barres dépassent l'écran d'un iPhone. Tableau à compléter : « … » dans les cases (colonnes invisibles sinon).
+- `$A{+}$` (blanc avant le signe sinon).
 
 ## Contrôles
 
