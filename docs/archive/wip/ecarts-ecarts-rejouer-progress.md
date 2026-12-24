@@ -1,7 +1,7 @@
 ---
 title: Lot ecarts-rejouer (L249)
 date: 2026-12-24
-status: en cours
+status: terminé
 ---
 
 # Lot `ecarts-rejouer` : une preuve qui boucle ne gâche plus les autres
@@ -10,11 +10,10 @@ status: en cours
 
 _Mis à jour le 2026-12-24._
 
-- **État** : correctif écrit, relu (`code-reviewer`, rien à corriger), PR ouverte.
-- **Prochaine action** : merge quand la CI est verte, puis clore L249 et le lot.
+- **État** : lot fini, L249 clos (#4533 mergée le 2026-12-24).
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
-- **Pièges en cours** : V369 (`mathast-atelier-fige`) fait toujours boucler la preuve V86 ; elle doit sortir « cassée : délai dépassé », seule.
-- **Worktree / branche** : `ubumaths-wt-ecarts-ecarts-rejouer` · `fix/ecarts-ecarts-rejouer`.
+- **À savoir** : V369 sort « cassée : arrêtée au délai » chaque nuit jusqu'au lot `mathast-atelier-fige`.
 
 ## Choix
 
