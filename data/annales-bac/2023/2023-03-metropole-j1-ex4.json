@@ -1,0 +1,13 @@
+{
+	"title": "Distance de E au plan (GBD) dans un cube d'arête 1",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": ["TSPE-365", "TSPE-563", "TSPE-367", "TSPE-369", "TSPE-562", "TSPE-355", "TSPE-625"],
+	"tags": [],
+	"official": "23-MATJ1ME1",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"Question 6 : l'aire de la base est notée ℬ, comme dans le PDF officiel (B dans la source tex)."
+	]
+}

@@ -1,0 +1,21 @@
+{
+	"title": "La fonction ln(1 + exp(−x)), sa tangente et ses cordes",
+	"category": "application",
+	"format": "classic",
+	"themes": ["logarithme", "exponentielle", "limites-fonctions", "derivation", "convexite"],
+	"points": [
+		"TSPE-581",
+		"TSPE-404",
+		"TSPE-413",
+		"TSPE-416",
+		"1SPE-272",
+		"TSPE-420",
+		"TSPE-417",
+		"TSPE-444"
+	],
+	"tags": [],
+	"official": "23-MATJ2ME1",
+	"notes": [
+		"Figure : bloc figure à la place du bloc courbe, pour garder les noms Mₐ, Nₐ et T₀ et les seules graduations 1 de l'officiel. L'officiel ne donne pas la valeur de a ; les points y sont placés aux abscisses −2 et 2."
+	]
+}

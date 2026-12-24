@@ -2,17 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, annales 2024 importées et vérifiées en prod._
+_Mis à jour le 2026-12-24, annales 2023 en cours de rédaction._
 
-- **État** : en prod, 2025 (76) et **2024 (80 : 79 importées, plus Centres étrangers J2 ex. 2, déjà là)**, 19 sujets de 2024 à 4 exercices
-  (8 pour le sujet zéro). Vérifié : les 79 sont privées, toutes classées, relance = 0 à créer.
-- **Prochaine action** : année 2023, même méthode : nouveau worktree, `data/annales-bac/README.md` (règle du jeu) et
-  `data/annales-bac/brief-redacteurs.md` ; chercher d'abord les PDF officiels. Puis 2022, 2021 et 2026.
-- **En attente de David** : rien.
+- **État** : en prod, 2025 (76) et 2024 (80). 2023 (84 exercices, 21 sujets) en rédaction sur `feat/annales-bac-2023`, détail § PR 10.
+- **Prochaine action** : finir les sujets sans fichiers dans `data/annales-bac/2023/`, relire chaque lot (calculs, énoncés, rendu), compléter
+  le README avec les pièges rapportés, compiler fiches et corrigés en PDF, `pnpm annales 2023` (simulation), PR. Puis 2022, 2021, 2026.
+- **En attente de David** : rien (à la fin : import en prod, `pnpm annales 2023 --publier`, par lui seul).
 - **Pièges** : contenu dans `exercise_versions.variations`. Ne jamais nommer la plateforme d'origine. `data/` est ignoré : `git add -f`.
   Sujet de commit sans majuscule au début. Serveur : `env -u PUBLIC_SUPABASE_URL pnpm dev`. Regarder aussi le PDF, pas que l'écran.
-- **Worktree** : `ubumaths-wt-annales-bac-2024` gardé exprès, il porte la page de relecture `/apercu-annales/` (non suivie, à copier
-  dans le worktree de 2023 ; ne jamais la commiter).
+- **Worktree** : `ubumaths-wt-annales-bac-2023`, port 5176 ; page de relecture `/apercu-annales/` non suivie, ne jamais la commiter.
 
 ## But
 
