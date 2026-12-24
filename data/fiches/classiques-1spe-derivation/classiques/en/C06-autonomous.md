@@ -1,0 +1,6 @@
+How can we work out $\sqrt{1.02}$ in our heads, and how accurately? Near a point, a curve is very close to its tangent: for ~h~ close to ~0~, we therefore replace ~f(a+h)~ with ~f(a)+f'(a)h~.
+
+1. Using $f(x)=\sqrt{x}$, establish that, for ~h~ close to ~0~, $\sqrt{1+h}\approx1+\dfrac{h}{2}$. Deduce, without a calculator, an approximate value of $\sqrt{1.02}$, of $\sqrt{0.98}$, then of $\sqrt{50}$ and of $\sqrt{26}$, by noticing that ~50=49(1+1/49)~ and ~26=25*1.04~.
+2. Suppose that ~h>=0~. Prove that $0\leqslant1+\dfrac{h}{2}-\sqrt{1+h}\leqslant\dfrac{h^2}{8}$. You may multiply and divide by the conjugate expression. Give an upper bound for the error made in question 1) on $\sqrt{1.02}$, $\sqrt{50}$ and $\sqrt{26}$. Can the formula be used for ~h=3~?
+3. In the same way, find an approximate formula for ~(1+h)^3~ and another for $\dfrac{1}{1+h}$. In each case, calculate the exact difference between the two sides. Deduce, without a calculator, an approximate value of $\dfrac{1}{1.02}$ and of the total increase after three increases of ~1~%.
+4. A rent goes up by the same rate two years in a row, and the total increase is ~4~%. Give an approximate value of this rate without a calculator, then its exact value and its value rounded to the nearest ~0.01~%.

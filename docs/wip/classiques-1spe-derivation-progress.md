@@ -2,11 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, plan écrit._
+_Mis à jour le 2026-12-24, deux fiches écrites et relues._
 
-- **État** : conventions, plan et rangement écrits (`data/fiches/classiques-1spe-derivation/`), calculs contrôlés par sympy.
-- **Prochaine action** : « Grands classiques » en rédaction (agent) ; relire ses pages, puis simulation (skill
-  `/classiques-chapitre`, § 3 et 4).
+- **État** : les deux fiches sont écrites et relues page par page, FR et EN (`data/fiches/classiques-1spe-derivation/`).
+- **Prochaine action** : simulation, essai local, puis PR (skill `/classiques-chapitre`, § 4 et 5).
 - **En attente de David** : rien.
 - **Pièges** : ni composée, ni exponentielle dans « Grands classiques » (l'exponentielle vient après ce chapitre).
 - **Worktree / branche** : `ubumaths-wt-classiques-1spe-derivation`, `feat/classiques-1spe-derivation`.
@@ -19,7 +18,7 @@ _Mis à jour le 2026-12-24, plan écrit._
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction « Grands classiques » (6 exercices, 6 variantes autonomes)
+- [x] Rédaction « Grands classiques », pages relues (6 exercices, 6 variantes autonomes)
 - [x] Rédaction « Pour aller plus loin », pages relues (4 exercices, 1 variante autonome)
-- [ ] Pages relues, simulation, essai local
+- [ ] Simulation, essai local
 - [ ] PR, puis `--publier` par David, contrôle en base et PDF
