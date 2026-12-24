@@ -8,7 +8,7 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 _Mis à jour le 2026-12-24, tri de la nuit du 2026-12-24 (doc seulement, pas de PR)._
 
-- **État** : nuit du 2026-12-24 triée : dix preuves « cassées » par une seule cause, un vrai défaut en prod (V369, l'Atelier figé par `exp(10000000 ln 2)`). Vérifications à l'écran pas jouées, ni le 23 ni le 24.
+- **État** : nuit du 2026-12-24 triée : dix preuves « cassées » par une seule cause, un vrai défaut en prod (V369, l'Atelier figé par `exp(10000000 ln 2)`). Vérifications à l'écran pas jouées, ni le 23 ni le 24 ; relancées le 24, arrêtées à 410 tests sur 4 193 (mémoire), dix rouges à rejouer seuls.
 - **Prochaine action** : corriger V369 ; tant qu'il est là, chaque nuit perd les preuves des tests vitest et laisse un vitest orphelin (L249). À la prochaine nuit complète : les huit tests recalés le 22 verts sur les cinq navigateurs, #2550 sur iPhone surtout (corrigé sans WebKit, prouvé sous Chrome à la même taille).
 - **En attente de David** : rien (vitest orphelin de la nuit du 24 arrêté avec son accord). E122 est pris par le lot `palotins-3` (journal `ecarts-palotins-3`).
 - **Rouges à ne pas retrier** : #1748 (E113), E107, E120, #2720 sur iPhone (E122), `chapitres` #1394 sur iPhone.
@@ -49,7 +49,13 @@ jouées. La nuit a ouvert le tri. Rejoué sur 8775f0c4c3. Aucun test touché, pa
 - **Vérifications à l'écran pas jouées** : Vite a abandonné au démarrage (« transport invoke timed
   out after 60000ms »). **Charge**, probablement : pression mémoire critique à 2 h 09, charge de 25 et
   swap plein à 97 % à 2 h 16, d'autres sessions au travail. Le même serveur démarre en 19 s sur
-  8775f0c4c3, une fois la charge retombée. La suite n'a pas été rejouée.
+  8775f0c4c3, une fois la charge retombée.
+- **Suite relancée à 2 h 43** avec l'accord de David (Chrome, Firefox, Android, sur 2f200c7d26),
+  **arrêtée à 2 h 58, machine à court de mémoire** : 410 tests joués sur 4 193, tous sur Chrome, 400
+  verts, 10 rouges **non classés** (pas de second essai, charge de 28) : `atelier-calcul` #1625,
+  #1658/#1660 (deux), #1656, #1302, #1253, #1655 ; `affectations-declinaison` (menu Déclinaison) ;
+  `automaths-series` #2376 ; `blockly-paquet7` PDF de la fiche (PR 4b, PR 5b). Arrêt brutal : des
+  `afterAll` ont pu sauter, la base locale peut garder le décor des tests en cours.
 - **Nuit du 2026-12-23, au passage** (tri pas ouvert : deux pannes, aucun rouge) : les preuves ont
   échoué sur une ligne mal formée du registre (ligne 793, cinq champs au lieu de six à
   f83cb798bd), réparée depuis ; les vérifications à l'écran ont dépassé leur délai, cause non

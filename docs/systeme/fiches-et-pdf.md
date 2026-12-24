@@ -49,9 +49,13 @@ sous quatre types, qui décident de ce que porte l'en-tête de la feuille :
 | **Examen blanc**      | Nom, classe, date, la durée, les points et le total ; au choix la calculatrice et la place pour répondre.      |
 
 Une fiche d'exercices a en plus une **catégorie** (Entraînement technique, Applications,
-Automatismes, Révisions) et des **notions** du programme (« Suites », « Dérivation »…). Sans titre
+Automatismes, Révisions, Pour aller plus loin) et des **notions** du programme (« Suites », « Dérivation »…). Sans titre
 écrit à la main, c'est elles qui font le titre imprimé : « Suites · Dérivation » en grand, la
 catégorie en petit dessous, le badge du niveau (« 1ère Spé ») à gauche.
+
+Une fiche **Pour aller plus loin** dépasse le programme de la classe (préparer l'année suivante, aller
+au-delà du programme). Elle porte la mention « Facultatif : pas exigible cette année », sur la page de
+l'élève et en tête des énoncés du PDF : on peut donc l'ouvrir à toute la classe.
 
 **Le PDF** est fabriqué dans le navigateur, sans serveur d'impression. Une même fiche donne quatre
 documents :
@@ -394,7 +398,7 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
   `src/lib/utils/__tests__/type-de-fiche-controle.test.ts`).
 - **Catégorie, notions, titre** ([ADR 0041](../adr/0041-categorie-et-notions-d-une-fiche.md)) :
   `category` (fiche d'exercices seulement : Entraînement technique, Applications, Automatismes,
-  Révisions), notions de l'arbre (`worksheet_classifications`, notion ou sous-notion, autant qu'on
+  Révisions, Pour aller plus loin), notions de l'arbre (`worksheet_classifications`, notion ou sous-notion, autant qu'on
   veut pour toute fiche depuis le 2026-11-19), `custom_title`. L'éditeur
   (`MetadataCards`) les règle et envoie `category`, `custom_title`, `notions` (identifiants, dans
   l'ordre) à `PUT /api/worksheets/[id]`, qui passe par `worksheet-classification.ts` : sans titre
@@ -833,7 +837,7 @@ par `loadBranches` / `withBranches` de `worksheet-classification.ts`, liens de p
 page et titre en base « Suites · Entraînement technique » (amendement du 2026-11-20) ; sans
 notion → la catégorie seule ; ni l'une ni l'autre → `title`. Titre libre, ou
 autres types → le titre seul, ni notions ni catégorie dessous. Chaque notion commence
-par une majuscule (`notionLabel`). En anglais : catégorie traduite (Technical practice, Applications, Fluency, Review ; « Fluency » pour Automatismes, David, 2026-11-19), notions et branche sous leur
+par une majuscule (`notionLabel`). En anglais : catégorie traduite (Technical practice, Applications, Fluency, Review, Going further ; « Fluency » pour Automatismes, David, 2026-11-19), notions et branche sous leur
 nom anglais (`translations.en.name` du nœud, ADR 0043 ; `englishName`, lu par `loadBranches`,
 `loadWorksheetClassifications` et `withBranches` dans `name_en` / `branch_en`) : « Sequences » en
 grand, « Arithmetic sequences · Geometric sequences » dessous. Il suffit qu'**un** nom à imprimer
@@ -848,7 +852,11 @@ français du niveau (David, 2026-11-25) ; aucun niveau →
 rien (`{{level_badges}}`, `levels()` du générateur ; `{{level}}` / `{{level_short}}` restent
 remplis pour les gabarits des profs ; un gabarit sans `{{title_sub}}`, style d'un prof écrit avant, reçoit dans `{{title}}` le titre complet « notions · catégorie » ; un gabarit avec
 `{{title_sub}}` mais sans `{{title_notions}}`, écrit avant le 2026-11-20, garde les notions en
-grand au lieu de la branche, `PrintedTitle.flat` et `notions`). Ces données arrivent au PDF par chaque chemin : éditeur du
+grand au lieu de la branche, `PrintedTitle.flat` et `notions`). **Mention « Facultatif »** d'une fiche
+`going_further` (`optionalNotice`, ADR 0041 amendé le 2026-12-24) : à l'écran, dans `WorksheetHeader` et
+sur la fiche ouverte par un lien (`cours/[token]/fiche`, `cahier/[token]/fiche`) ; au PDF, posée par le générateur devant les
+énoncés, hors du gabarit, donc dans tous les styles et sous un titre libre, copie du prof comprise ;
+rien sur les Réponses ni le Corrigé (`aller-plus-loin.test.ts`). Ces données arrivent au PDF par chaque chemin : éditeur du
 prof (`GET /api/worksheets/[id]`, `classifications`), vue de l'élève et aperçu d'affectation
 (`grades`, `category`, `custom_title`, `classifications` de `StudentWorksheetView`), corrigé de
 classe, liens de partage (fonctions SQL). Les onze autres styles de Chiphre n'ont que leur fiche et prennent les autres formes du
