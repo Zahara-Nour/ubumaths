@@ -16,7 +16,8 @@
 		"python"
 	],
 	"notes": [
-		"Aucun PDF officiel trouvé : comparé à la version typ et à l'image."
+		"Aucun PDF officiel trouvé : comparé à la version typ et à l'image.",
+		"Affirmation 1 : « 42 » (au lieu de 40) est bien dans la source ; gardé, c'est ce qui rend l'affirmation fausse."
 	],
 	"official": null
 }

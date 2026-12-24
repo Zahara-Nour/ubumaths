@@ -1,16 +1,53 @@
 Voici la répartition des principaux groupes sanguins des habitants de France :
 
-```barres
-A+ = 38,2 %
-O+ = 36,5 %
-B+ = 7,7 %
-A− = 6,8 %
-O− = 6,5 %
-AB+ = 2,5 %
-B− = 1,4 %
-AB− = 0,4 %
-valeurs: oui
-axe: 0 à 40, de 5 en 5
+```figure
+fenetre: -1.1 ; 8.7 ; -0.7 ; 8.7
+taille: grande
+description: Diagramme en barres des groupes sanguins, en pourcentage des habitants de France. A+ : 38,2 %. O+ : 36,5 %. B+ : 7,7 %. A− : 6,8 %. O− : 6,5 %. AB+ : 2,5 %. B− : 1,4 %. AB− : 0,4 %.
+---
+q1 = segment(point(0, 1, visible=faux), point(8.6, 1, visible=faux), couleur="gris", epaisseur=0.5)
+q2 = segment(point(0, 2, visible=faux), point(8.6, 2, visible=faux), couleur="gris", epaisseur=0.5)
+q3 = segment(point(0, 3, visible=faux), point(8.6, 3, visible=faux), couleur="gris", epaisseur=0.5)
+q4 = segment(point(0, 4, visible=faux), point(8.6, 4, visible=faux), couleur="gris", epaisseur=0.5)
+q5 = segment(point(0, 5, visible=faux), point(8.6, 5, visible=faux), couleur="gris", epaisseur=0.5)
+q6 = segment(point(0, 6, visible=faux), point(8.6, 6, visible=faux), couleur="gris", epaisseur=0.5)
+q7 = segment(point(0, 7, visible=faux), point(8.6, 7, visible=faux), couleur="gris", epaisseur=0.5)
+q8 = segment(point(0, 8, visible=faux), point(8.6, 8, visible=faux), couleur="gris", epaisseur=0.5)
+texte(-0.55, 0, "0 %")
+texte(-0.55, 1, "5 %")
+texte(-0.55, 2, "10 %")
+texte(-0.55, 3, "15 %")
+texte(-0.55, 4, "20 %")
+texte(-0.55, 5, "25 %")
+texte(-0.55, 6, "30 %")
+texte(-0.55, 7, "35 %")
+texte(-0.55, 8, "40 %")
+b1 = polygone(point(0.7, 0, visible=faux), point(1.3, 0, visible=faux), point(1.3, 7.64, visible=faux), point(0.7, 7.64, visible=faux), couleur="noir", remplissage="gris", opacite_fond=0.5, epaisseur=1)
+texte(1, 7.91, "38,2")
+texte(1, -0.35, "A+")
+b2 = polygone(point(1.7, 0, visible=faux), point(2.3, 0, visible=faux), point(2.3, 7.3, visible=faux), point(1.7, 7.3, visible=faux), couleur="noir", remplissage="gris", opacite_fond=0.5, epaisseur=1)
+texte(2, 7.57, "36,5")
+texte(2, -0.35, "O+")
+b3 = polygone(point(2.7, 0, visible=faux), point(3.3, 0, visible=faux), point(3.3, 1.54, visible=faux), point(2.7, 1.54, visible=faux), couleur="noir", remplissage="gris", opacite_fond=0.5, epaisseur=1)
+texte(3, 1.81, "7,7")
+texte(3, -0.35, "B+")
+b4 = polygone(point(3.7, 0, visible=faux), point(4.3, 0, visible=faux), point(4.3, 1.36, visible=faux), point(3.7, 1.36, visible=faux), couleur="noir", remplissage="gris", opacite_fond=0.5, epaisseur=1)
+texte(4, 1.63, "6,8")
+texte(4, -0.35, "A−")
+b5 = polygone(point(4.7, 0, visible=faux), point(5.3, 0, visible=faux), point(5.3, 1.3, visible=faux), point(4.7, 1.3, visible=faux), couleur="noir", remplissage="gris", opacite_fond=0.5, epaisseur=1)
+texte(5, 1.57, "6,5")
+texte(5, -0.35, "O−")
+b6 = polygone(point(5.7, 0, visible=faux), point(6.3, 0, visible=faux), point(6.3, 0.5, visible=faux), point(5.7, 0.5, visible=faux), couleur="noir", remplissage="gris", opacite_fond=0.5, epaisseur=1)
+texte(6, 0.77, "2,5")
+texte(6, -0.35, "AB+")
+b7 = polygone(point(6.7, 0, visible=faux), point(7.3, 0, visible=faux), point(7.3, 0.28, visible=faux), point(6.7, 0.28, visible=faux), couleur="noir", remplissage="gris", opacite_fond=0.5, epaisseur=1)
+texte(7, 0.55, "1,4")
+texte(7, -0.35, "B−")
+b8 = polygone(point(7.7, 0, visible=faux), point(8.3, 0, visible=faux), point(8.3, 0.08, visible=faux), point(7.7, 0.08, visible=faux), couleur="noir", remplissage="gris", opacite_fond=0.5, epaisseur=1)
+texte(8, 0.35, "0,4")
+texte(8, -0.35, "AB−")
+ax = segment(point(0, 0, visible=faux), point(8.6, 0, visible=faux), couleur="noir", epaisseur=1.2)
+ay = segment(point(0, 0, visible=faux), point(0, 8.4, visible=faux), couleur="noir", epaisseur=1.2)
 ```
 
 *Source : fr.statista.com*
