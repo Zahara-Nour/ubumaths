@@ -1,0 +1,22 @@
+{
+	"title": "L'aire d'un triangle et celle de son projeté sur un plan",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-368",
+		"TSPE-369",
+		"TSPE-365",
+		"TSPE-370",
+		"TSPE-355",
+		"TSPE-354",
+		"TSPE-357",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": "24-MATJ2JA1",
+	"notes": [
+		"Figure placée avant la partie A (le sujet la met à côté de la question A.4) ; le point H n'y est pas, comme dans le sujet.",
+		"Partie B : coordonnées de HC écrites en ligne et non en colonne."
+	]
+}

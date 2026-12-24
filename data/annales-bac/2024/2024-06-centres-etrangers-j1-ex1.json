@@ -1,0 +1,26 @@
+{
+	"title": "Fiabilité d'un contrôle antidopage",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"derivation",
+		"probabilites-conditionnelles"
+	],
+	"points": [
+		"1SPE-274",
+		"1SPE-283",
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TCOMP-229",
+		"TCOMP-302"
+	],
+	"tags": [],
+	"official": "24-MATJ1G11",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"« événement » écrit « évènement », comme dans les autres annales.",
+		"Partie B : les points à la fin des définitions de D et T remplacés par la ponctuation d'une liste.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}

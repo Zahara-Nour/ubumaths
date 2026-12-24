@@ -1,0 +1,26 @@
+{
+	"title": "Cinq questions : sinus, convexité, boules et lancers",
+	"category": "synthese",
+	"format": "mcq",
+	"themes": [
+		"fonctions-trigonometriques",
+		"convexite",
+		"denombrement",
+		"loi-binomiale"
+	],
+	"points": [
+		"TSPE-455",
+		"TSPE-420",
+		"TSPE-318",
+		"TSPE-319",
+		"TSPE-307",
+		"TSPE-313",
+		"TSPE-618",
+		"TSPE-619"
+	],
+	"tags": [],
+	"notes": [
+		"Aucun PDF officiel trouvé : comparé à la version typ et à l'image."
+	],
+	"official": null
+}

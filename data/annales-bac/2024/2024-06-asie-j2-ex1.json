@@ -1,0 +1,17 @@
+{
+	"title": "Une fonction x² − x ln(x) et la suite qu'elle engendre",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"logarithme",
+		"derivation",
+		"limites-fonctions",
+		"suites",
+		"recurrence",
+		"limites-suites"
+	],
+	"points": ["TSPE-580", "TSPE-413", "TSPE-416", "TSPE-303", "TSPE-386", "TSPE-385", "TSPE-432"],
+	"tags": [],
+	"official": "24-MATJ2JA1",
+	"notes": ["B.1 : « Pour tout réel strictement positif » complété en « Pour tout réel x strictement positif »."]
+}

@@ -1,0 +1,23 @@
+{
+	"title": "Les minimums d'une famille de courbes",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"derivation",
+		"exponentielle",
+		"logarithme"
+	],
+	"points": [
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-595",
+		"TSPE-447"
+	],
+	"tags": [],
+	"notes": [
+		"Aucun PDF officiel trouvé : comparé à la version typ et à l'image.",
+		"Question 2 : « pour tout réel positif k » gardé ; il faut k strictement positif, signalé par une remarque dans la correction.",
+		"Figure : les noms A1 et A1,5 sont placés à droite de leur point. Le point A1,5 est placé à son abscisse exacte ln(1,5) ; dans la source, il est un peu trop à gauche."
+	],
+	"official": null
+}

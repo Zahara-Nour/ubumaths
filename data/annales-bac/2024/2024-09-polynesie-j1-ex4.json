@@ -1,0 +1,26 @@
+{
+	"title": "Un parallélogramme de forme variable dans un cube",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-avec-coordonnees",
+		"geometrie-configurations",
+		"geometrie-mesures"
+	],
+	"points": [
+		"TSPE-352",
+		"TSPE-354",
+		"TSPE-355",
+		"TSPE-367",
+		"TSPE-563",
+		"TSPE-567"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé aux deux versions de travail (LaTeX et Typst) et à l'image.",
+		"Renvoi « 3. b. » écrit « 3. b) », comme les sous-questions affichées.",
+		"Noms des points tous en italique (police irrégulière dans la source)."
+	]
+}

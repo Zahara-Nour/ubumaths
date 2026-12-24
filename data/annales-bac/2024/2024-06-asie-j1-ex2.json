@@ -1,0 +1,19 @@
+{
+	"title": "Volume d'une pyramide à base trapézoïdale",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-567",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-365",
+		"TSPE-369",
+		"TSPE-370",
+		"TSPE-355",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": "24-MATJ1JA1",
+	"notes": ["Liste des points mise en puces. Virgule ajoutée après « Dans cet exercice »."]
+}

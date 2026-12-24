@@ -2,18 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, PR 8 (#4518) en prod, import 2025 fait._
+_Mis à jour le 2026-12-24, annales 2024 relues, PR 9 mergée._
 
-- **État** : **les 76 annales du bac 2025 sont en prod**, dont 73 importées le 2026-12-24 par David (v0.174.0). Vérifié en base :
-  73 privées, avec énoncé, correction, points, thèmes et nœud principal ; 73 de Tle spé, dont 7 aussi de Tle complémentaires.
-- **En attente de David** : rien. S'il fournit un jour les PDF des 8 sujets introuvables (liste § « PR 8 »), comparer les énoncés.
-- **Prochaine action** : annales suivantes sur le même modèle (guide : `data/annales-bac/README.md` ; un rédacteur par paire de
-  sujets, relu avant commit ; import par `pnpm annales <année>`). Commencer par 2024, puis 2023, 2022, 2021 et 2026.
-- **Avec correction** : l'ADR 0058 (point 10) amende la décision E. « Sans correction », écrit ici avant, était une erreur.
-- **Non bloquant** : hésitations de classement des lots 7c et 7d ; `deploy:prod`, à la demande de David.
-- **Pièges** : contenu dans `exercise_versions.variations`. `extern/` : `/Users/david/Coding/js/ubumaths/extern/banque-bac/`.
-  Ne jamais nommer la plateforme d'origine. Corps de commit ≤ 100 caractères. `data/` est ignoré : `git add -f`.
-- **Worktree** : aucun (retiré au merge de la PR 8).
+- **État** : 2025 en prod (76). **2024 : 79 exercices relus, PR 9 mergée, pas encore importés en prod.**
+- **Prochaine action** : (1) après l'import de David, vérifier en prod (79 exercices privés, 18 sujets créés, relance = 0) ;
+  (2) année 2023, même méthode : `data/annales-bac/README.md` (règle du jeu) et `data/annales-bac/brief-redacteurs.md`.
+- **En attente de David** : importer, depuis le dépôt principal à jour : `! pnpm annales 2024 --publier`.
+  Ensuite 2023, 2022, 2021 et 2026.
+- **Pièges** : contenu dans `exercise_versions.variations`. Ne jamais nommer la plateforme d'origine. `data/` est ignoré : `git add -f`.
+  Sujet de commit sans majuscule au début. Serveur : `env -u PUBLIC_SUPABASE_URL pnpm dev`. Regarder aussi le PDF, pas que l'écran.
+- **Worktree** : `ubumaths-wt-annales-bac-2024` gardé exprès, il porte la page de relecture `/apercu-annales/` (non suivie, à copier
+  dans le worktree de 2023 ; ne jamais la commiter).
 
 ## But
 
@@ -1007,3 +1006,24 @@ les `notes` des `.json`.
 **Import** (`scripts/annales/`) : essayé sur la base locale (73 créées, relance = 0), simulé sur la prod (73 à créer). PDF :
 19 fiches et 19 corrigés compilés par le compilateur de la prod. Revue `code-reviewer` : aucun bloquant ; une annale laissée
 sans classement par une coupure est maintenant signalée à la relance.
+
+## PR 9 — annales 2024
+
+- **Périmètre** : 18 sujets, 76 exercices, moins Centres étrangers J2 ex. 2 (déjà en prod). Suède J1 ex. 2 : l'original est importé à
+  côté de la version modifiée (décision de la PR 7, Q3).
+- **PDF officiels trouvés** (11 sujets, codes `24-MATJ…`) : Amérique du Nord J1 `1AN1` et J2 `2AN1` ; Asie `1JA1`, `2JA1` ; Centres
+  étrangers `1G11`, `2G11` (versions agrandies) ; Métropole juin `1ME1`, `2ME2` ; Polynésie `1PO1`, `2PO1` ; Métropole septembre `1ME3`.
+- **Sans PDF officiel** : sujet zéro, Suède, Métropole dévoilés J1 et J2, Polynésie septembre, Amérique du Sud J1 et J2.
+- **Ajouté par David (2026-12-24)** : Métropole septembre J2 (`24-MATJ2ME3`), absent de nos sources, 4 exercices transcrits du PDF
+  officiel. Total : 79 exercices.
+- **Sujet zéro** : `2024-01-sujet-zero-ex1` à `ex8`, un seul sujet sans centre ni jour.
+- **Relecture de chaque lot** : `\dots` (code brut) et `0: ||, right, \,, top` (double barre perdue) à greper, le contrôle ne les voit pas.
+  Écart V363 inscrit (`\dots`, 4 exercices en prod).
+- **Relecture des 16 derniers (2026-12-24)** : calculs refaits, énoncés comparés aux sources, rendu iPhone regardé. Corrigé : diagramme
+  des groupes sanguins en `figure` (8e barre invisible). « 42 » du sujet zéro ex. 8 : dans la source, gardé.
+- **PDF** : 19 fiches et 19 corrigés compilés par le compilateur de la prod ; deux défauts du générateur contournés dans le contenu
+  (`\times\cdots` collé ; crochets dans un `array`), inscrits au registre des écarts.
+- **Revue** `code-reviewer` sur `scripts/annales/` : aucun bloquant ; clé de sujet partagée entre fichiers et base.
+- **Outils de la session** : PDF officiels et référentiels de classement dans `/private/tmp/claude-501/s/442968264775/scratchpad/` (`pdf/`,
+  `ref/`, `brief.md` = brief des rédacteurs, à reprendre pour 2023) ; ce dossier peut disparaître au redémarrage.
+- **Rédacteurs** : `pedagogy-expert`, un par paire de sujets, environ 10 minutes chacun.

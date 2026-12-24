@@ -1,0 +1,13 @@
+{
+	"title": "Quatre questions sur trois droites et un plan de l'espace",
+	"category": "application",
+	"format": "mcq",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees"],
+	"points": ["TSPE-365", "TSPE-366", "TSPE-336", "TSPE-567", "TSPE-367"],
+	"tags": [],
+	"official": "24-MATJ1AN1",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"« Les cinq questions sont indépendantes » corrigé en « Les quatre questions » : il y en a quatre."
+	]
+}
