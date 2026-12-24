@@ -45,7 +45,6 @@ const cleSchema = z.string().regex(/^[A-Za-z0-9_-]{1,40}$/, 'lettres, chiffres, 
 const chapitreSchema = z
 	.object({
 		grade: z.enum(GRADE_CODES),
-		topic: z.string().trim().min(1).max(200),
 		noeuds: z.record(cleSchema, z.object({ id: z.uuid(), nom: z.string().min(1) }).strict()),
 		notions: z.array(cleSchema).min(1).max(10),
 		deja_en_base: z.array(z.object({ id: z.uuid(), titre: titreSchema }).strict()).max(20)
@@ -308,15 +307,13 @@ export function refusDeNiveau(
 	return null;
 }
 
-/** Ce que `createExercise` reçoit ; `niveaux` : ceux que la base calculera (points). */
-export function donneesExercice(chapitre: Chapitre, e: Exercice, niveaux: string[]) {
+/** Ce que `createExercise` reçoit ; le niveau n'y est pas : la base le calcule d'après les points */
+export function donneesExercice(chapitre: Chapitre, e: Exercice) {
 	const note = 'note' in e.placement ? e.placement.note : null;
 	return {
 		title: e.titre,
 		translations: { en: { title: e.titreEn } },
-		topic: chapitre.topic,
 		category: e.categorie,
-		grades: note === null ? niveaux : [chapitre.grade],
 		extra_grades: note === null ? [] : [chapitre.grade],
 		off_programme: note !== null,
 		off_programme_note: note,

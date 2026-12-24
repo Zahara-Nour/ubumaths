@@ -63,7 +63,6 @@ function creer(fiches: Record<string, Objet>, chapitre: Objet = {}, generic = ''
 		join(racine, 'chapitre.json'),
 		JSON.stringify({
 			grade: '1_SPE',
-			topic: 'Suites',
 			noeuds: { suites: { id: NOEUD, nom: 'Suites géométriques' } },
 			notions: ['suites'],
 			deja_en_base: [],
@@ -219,11 +218,9 @@ describe('donneesExercice', () => {
 
 	it('au programme : niveau calculé, pas de note', () => {
 		const c = lire({});
-		expect(donneesExercice(c, c.fiches[0].exercices[0], ['T_SPE'])).toMatchObject({
+		expect(donneesExercice(c, c.fiches[0].exercices[0])).toMatchObject({
 			title: 'Exercice P01',
 			translations: { en: { title: 'Exercise P01' } },
-			topic: 'Suites',
-			grades: ['T_SPE'],
 			extra_grades: [],
 			off_programme: false,
 			off_programme_note: null,
@@ -234,8 +231,7 @@ describe('donneesExercice', () => {
 
 	it('hors programme : niveau du chapitre choisi à la main, avec la note', () => {
 		const c = lire({ points: undefined, note: 'Ancien programme' });
-		expect(donneesExercice(c, c.fiches[0].exercices[0], [])).toMatchObject({
-			grades: ['1_SPE'],
+		expect(donneesExercice(c, c.fiches[0].exercices[0])).toMatchObject({
 			extra_grades: ['1_SPE'],
 			off_programme: true,
 			off_programme_note: 'Ancien programme'

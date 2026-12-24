@@ -44,7 +44,6 @@ async function main(): Promise<void> {
 	const { data: exercices, error } = await supabase
 		.from('exercises')
 		.select('id, title, translations')
-		.eq('topic', chapitre.topic)
 		.in(
 			'title',
 			attendus.map((e) => e.titre)

@@ -212,11 +212,9 @@ async function resoudre(supabase: SB, chapitre: Chapitre): Promise<Map<string, R
 }
 
 /** Les schémas de l'application, comme si l'éditeur envoyait ces exercices et ces fiches */
-function validerSchemas(chapitre: Chapitre, resolus: Map<string, Resolu>): void {
+function validerSchemas(chapitre: Chapitre): void {
 	for (const e of exercicesDe(chapitre)) {
-		const v = createExerciseSchema.safeParse(
-			donneesExercice(chapitre, e, resolus.get(e.cle)?.niveaux ?? [])
-		);
+		const v = createExerciseSchema.safeParse(donneesExercice(chapitre, e));
 		if (!v.success) {
 			const i = v.error.issues[0];
 			throw new Error(`${e.cle} « ${e.titre} » : Zod refuse — ${i.path.join('.')} ${i.message}`);
@@ -274,14 +272,16 @@ async function refuserDoublons(supabase: SB, chapitre: Chapitre): Promise<void> 
 		'des exercices',
 		await supabase
 			.from('exercises')
-			.select('title, topic')
+			.select('id, title')
 			.in(
 				'title',
 				exercicesDe(chapitre).map((e) => e.titre)
 			)
 	);
 	if (deja.length)
-		throw new Error(`Déjà en base : ${deja.map((e) => `${e.title} (${e.topic})`).join(', ')}`);
+		throw new Error(
+			`Déjà en base : ${deja.map((e) => `${e.title} (${e.id.slice(0, 8)})`).join(', ')}`
+		);
 	// « Suites · Grands classiques » peut exister en 1re et en Terminale : même titre, autre niveau
 	const fiches = lues(
 		'des fiches',
@@ -364,7 +364,7 @@ async function creerExercice(
 ): Promise<Cree> {
 	const { data, error } = await createExercise(
 		supabase,
-		donneesExercice(chapitre, e, resolu.niveaux) as never,
+		donneesExercice(chapitre, e) as never,
 		auteur.id
 	);
 	if (error || !data)
@@ -381,7 +381,6 @@ async function creerExercice(
 				e.noeuds.map((cle, i) => ({
 					exercise_id: data.id,
 					node_id: chapitre.noeuds[cle].id,
-					is_primary: i === 0,
 					position: i
 				}))
 			)
@@ -587,12 +586,7 @@ async function defaire(
 	await etape('exercices à rechercher', titres, async () =>
 		lues(
 			'des exercices restés',
-			await supabase
-				.from('exercises')
-				.select('id')
-				.eq('topic', chapitre.topic)
-				.eq('created_by', auteur.id)
-				.in('title', titres)
+			await supabase.from('exercises').select('id').eq('created_by', auteur.id).in('title', titres)
 		)
 			.filter((e) => !traces.exercices.includes(e.id))
 			.map((e) => `exercice resté en base ${e.id}`)
@@ -644,7 +638,7 @@ async function main(): Promise<void> {
 	const supabase = connecter();
 
 	const resolus = await resoudre(supabase, chapitre);
-	validerSchemas(chapitre, resolus);
+	validerSchemas(chapitre);
 	await verifierTitres(supabase, chapitre);
 	afficher(chapitre, resolus);
 	await refuserDoublons(supabase, chapitre);
