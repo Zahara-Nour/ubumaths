@@ -40,11 +40,11 @@
  *   (`copyExerciseOrder`) et `shuffled: true`.
  */
 
+import { EXERCISE_THEME_LINKS } from '#lib/server/exercise-themes.ts';
 import { fetchStudentAssignmentView } from '#lib/server/worksheets/student-assignment-view.ts';
 import { fetchStudentTrackLabels, keepTrackLines } from '#lib/server/worksheets/track-labels.ts';
 import { withLineContents } from '#lib/server/worksheets/line-contents.ts';
 import { worksheetVersionTotalPoints } from '#lib/server/worksheets/worksheet-version.ts';
-import { exerciseCapitalPairs } from '#lib/questions/capital-pairs.ts';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireRole } from '#lib/server/middleware/auth.ts';
@@ -224,7 +224,7 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 					title,
 					translations,
 					resources,
-					topic
+					${EXERCISE_THEME_LINKS}
 				)
 			`
 			)
@@ -376,9 +376,9 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 				exerciseView.generic_functions = exerciseData.generic_functions;
 			}
 
-			// Sens de `AB` (longueur ou produit) résolu ici depuis le thème (Q-J) :
+			// Sens de `AB` (longueur ou produit) déjà résolu depuis les thèmes (Q-J) :
 			// la vue reçoit le sens, pas le thème.
-			exerciseView.capital_pairs = exerciseCapitalPairs(exerciseData.topic);
+			exerciseView.capital_pairs = exerciseData.capital_pairs;
 
 			if (isGreatClassic(tagsByExercise.get(exerciseData.id))) exerciseView.great_classic = true;
 

@@ -23,6 +23,7 @@
 	import type { Database } from '#lib/types/database.ts';
 	import type { SupabaseClient } from '@supabase/supabase-js';
 	import type { TranspileWarning } from '#lib/ubumark/importers/latex/index.ts';
+	import type { ExerciseThemeRef } from '#lib/exercises/themes.ts';
 	import type { GradeCode } from '#lib/types/grades.ts';
 	import type {
 		ExerciseResource,
@@ -58,6 +59,8 @@
 		sourceTypes?: { id: string; name: string }[];
 		/** Notions de l'exercice : nomment celles qui n'ont aucun point (niveau calculé) */
 		notions?: { node_id: string; label: string }[];
+		/** Thèmes cochés sur la page (ADR 0058) : sens de `AB` dans les aperçus ; absents : longueur */
+		themes?: ExerciseThemeRef[];
 		/** Note du prof sur un exercice hors programme, lue à part de l'exercice */
 		offProgrammeNote?: string | null;
 	}
@@ -73,6 +76,7 @@
 		examPapers = undefined,
 		sourceTypes = [],
 		notions = [],
+		themes = [],
 		offProgrammeNote = null
 	}: Props = $props();
 
@@ -98,11 +102,9 @@
 	);
 	let format = $state<ExerciseFormat>(asExerciseFormat(initialExercise?.format));
 	let tags = $state<string[]>(initialExercise?.tags || []);
-	let topic = $state(initialExercise?.topic || '');
-	// Aperçus des versions : sens de `AB` selon le thème saisi (Q-J), comme à l'affichage
-	provideCapitalPairs(() => exerciseCapitalPairs(topic));
+	// Aperçus des versions : sens de `AB` selon les thèmes cochés (Q-J), comme à l'affichage
+	provideCapitalPairs(() => exerciseCapitalPairs(themes));
 	// Niveau calculé (ADR 0058) : lu, jamais saisi ; « Possible aussi en… » à la main.
-	// Les niveaux cochés (`grades`) ne sont plus envoyés : la base les garde tels quels.
 	let extraGrades = $state<GradeCode[]>(initialExercise?.extra_grades ?? []);
 	let level = $derived(exercise?.level ?? null);
 	let offProgramme = $state(initialExercise?.off_programme ?? false);
@@ -231,7 +233,7 @@
 			const response = await fetch('/api/exercises/generate-slug', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ topic: topic || undefined })
+				body: JSON.stringify({ title: title.trim().slice(0, 200) || undefined })
 			});
 
 			if (!response.ok) {
@@ -490,7 +492,6 @@
 			category: category as ExerciseCategory,
 			format,
 			tags,
-			topic: topic.trim() || null,
 			extra_grades: extraGrades,
 			off_programme: offProgramme,
 			off_programme_note: offProgramme ? offNote.trim() || null : null,
@@ -710,7 +711,7 @@
 							<Input
 								id="slug"
 								type="text"
-								placeholder="Ex: algebre-equations-k8m2n4"
+								placeholder="Ex. : connexions-stables-k8m2n4p7"
 								bind:value={slug}
 								disabled={!!slug}
 								class="font-mono text-sm {slug ? 'bg-muted' : ''}"
@@ -718,11 +719,6 @@
 							{#if errors.slug}
 								<p class="text-sm text-destructive">{errors.slug}</p>
 							{/if}
-						</div>
-
-						<div class="space-y-2">
-							<Label for="topic">Thème</Label>
-							<Input id="topic" type="text" placeholder="Ex. : Algèbre" bind:value={topic} />
 						</div>
 					</div>
 

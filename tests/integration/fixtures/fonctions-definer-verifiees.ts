@@ -824,6 +824,11 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 		justification: 'jeton de consentement parental, expiration vérifiée',
 		anon: true
 	},
+	'get_shared_exercise(p_token text)': {
+		categorie: 'jeton',
+		justification: 'jeton de partage d’exercice actif et non expiré',
+		anon: true
+	},
 	'get_exercise_by_share_token(p_token text)': {
 		categorie: 'jeton',
 		justification: 'jeton de partage d’exercice actif et non expiré',

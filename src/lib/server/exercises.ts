@@ -27,6 +27,7 @@ import {
 } from '#lib/server/resource-tags.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import { fetchExerciseLevel, fetchExerciseLevels } from '#lib/server/exercise-levels.ts';
+import { fetchExerciseThemeRefs } from '#lib/server/exercise-themes.ts';
 import { saveOffProgrammeNote } from '#lib/server/exercise-off-programme.ts';
 import {
 	createFirstVersion,
@@ -229,10 +230,11 @@ export async function getExercises(
 	}
 
 	// Lecture groupée : une requête pour toute la page, pas une par ligne.
-	const [tagsByExercise, levels] = await Promise.all([
+	const [tagsByExercise, levels, themes] = await Promise.all([
 		fetchTagNamesForResources(supabase, 'exercise', ids),
-		// Niveau calculé (ADR 0058) : les badges le lisent, à défaut `grades`.
-		fetchExerciseLevels(supabase, ids)
+		// Niveau calculé (ADR 0058) : les badges le lisent.
+		fetchExerciseLevels(supabase, ids),
+		fetchExerciseThemeRefs(supabase, ids)
 	]);
 
 	// Contenu : la DERNIÈRE version de chaque exercice (hors fiche, ADR 0044).
@@ -240,7 +242,8 @@ export async function getExercises(
 	const enriched = withContent.map((row) => ({
 		...row,
 		tags: tagsByExercise.get(row.id) ?? [],
-		level: levels.get(row.id) ?? null
+		level: levels.get(row.id) ?? null,
+		themes: themes.get(row.id) ?? []
 	}));
 
 	return {
@@ -267,14 +270,15 @@ export async function getExercise(supabase: SupabaseClient<Database>, id: string
 		return { data: null, error };
 	}
 
-	const [tags, level] = await Promise.all([
+	const [tags, level, themes] = await Promise.all([
 		fetchResourceTagNames(supabase, 'exercise', id).catch(() => []),
-		// Niveau calculé (ADR 0058) : les badges le lisent, à défaut `grades`.
-		fetchExerciseLevel(supabase, id)
+		// Niveau calculé (ADR 0058) : les badges le lisent.
+		fetchExerciseLevel(supabase, id),
+		fetchExerciseThemeRefs(supabase, [id])
 	]);
 	// Contenu : la DERNIÈRE version (hors fiche, ADR 0044).
 	const withContent = await withLatestVersion(supabase, data);
-	return { data: { ...withContent, tags, level }, error: null };
+	return { data: { ...withContent, tags, level, themes: themes.get(id) ?? [] }, error: null };
 }
 
 /**
@@ -312,14 +316,18 @@ export async function getExerciseBySlug(supabase: SupabaseClient<Database>, slug
 		return { data: null, error };
 	}
 
-	const [tags, level] = await Promise.all([
+	const [tags, level, themes] = await Promise.all([
 		fetchResourceTagNames(supabase, 'exercise', data.id).catch(() => []),
-		// Niveau calculé (ADR 0058) : les badges le lisent, à défaut `grades`.
-		fetchExerciseLevel(supabase, data.id)
+		// Niveau calculé (ADR 0058) : les badges le lisent.
+		fetchExerciseLevel(supabase, data.id),
+		fetchExerciseThemeRefs(supabase, [data.id])
 	]);
 	// Contenu : la DERNIÈRE version (hors fiche, ADR 0044).
 	const withContent = await withLatestVersion(supabase, data);
-	return { data: { ...withContent, tags, level }, error: null };
+	return {
+		data: { ...withContent, tags, level, themes: themes.get(data.id) ?? [] },
+		error: null
+	};
 }
 
 /**
@@ -362,9 +370,7 @@ export async function createExercise(
 	}
 
 	// Generate slug if not provided
-	const slug =
-		(exercise as { slug?: string }).slug ||
-		generateExerciseSlug((exercise as { topic?: string }).topic);
+	const slug = (exercise as { slug?: string }).slug || generateExerciseSlug(exercise.title);
 
 	// Tags are stored in `resource_tags`, not on the row.
 	// Strip them from the row insert; we'll attach them via the junction below.
@@ -557,7 +563,12 @@ export async function updateExercise(
 		if (rowError) throw rowError;
 		// « Possible aussi en… » peut avoir changé : niveau relu (ADR 0058)
 		const level = await fetchExerciseLevel(supabase, id);
-		data = { ...withVersionContent(row, version), tags: existing.tags ?? [], level };
+		data = {
+			...withVersionContent(row, version),
+			tags: existing.tags ?? [],
+			level,
+			themes: existing.themes
+		};
 	} catch (e) {
 		logger.error('Error updating exercise:', e);
 		// Erreur PostgREST : un objet, pas une `Error` ; son `code` est gardé (23514, P0002…)
@@ -810,10 +821,11 @@ export async function getTeacherExercises(
 	}
 
 	// Lecture groupée : une requête pour toute la page, pas une par ligne.
-	const [tagsByExercise, levels] = await Promise.all([
+	const [tagsByExercise, levels, themes] = await Promise.all([
 		fetchTagNamesForResources(supabase, 'exercise', ids),
-		// Niveau calculé (ADR 0058) : les badges le lisent, à défaut `grades`.
-		fetchExerciseLevels(supabase, ids)
+		// Niveau calculé (ADR 0058) : les badges le lisent.
+		fetchExerciseLevels(supabase, ids),
+		fetchExerciseThemeRefs(supabase, ids)
 	]);
 
 	// `ranked` remplace la liste des rangements, que l'écran n'a pas à recevoir.
@@ -826,7 +838,8 @@ export async function getTeacherExercises(
 	const enriched = withContent.map((row) => ({
 		...row,
 		tags: tagsByExercise.get(row.id) ?? [],
-		level: levels.get(row.id) ?? null
+		level: levels.get(row.id) ?? null,
+		themes: themes.get(row.id) ?? []
 	}));
 
 	return {

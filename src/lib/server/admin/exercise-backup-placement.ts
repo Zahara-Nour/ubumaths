@@ -10,7 +10,7 @@
  * l'exercice revient sans lui.
  *
  * Ordre d'écriture imposé par la base : un point ne se pose que sur une notion de l'exercice, une
- * notion ne se retire pas tant qu'un point en dépend, une seule notion principale à la fois.
+ * notion ne se retire pas tant qu'un point en dépend.
  *
  * @module server/admin/exercise-backup-placement
  */
@@ -69,7 +69,7 @@ export async function fetchAllPlacements(supabase: Client): Promise<Map<string, 
 	const classifications = await fetchAllPages('Impossible de charger les notions', (from, to) =>
 		supabase
 			.from('exercise_classifications')
-			.select('exercise_id, node_id, is_primary, position')
+			.select('exercise_id, node_id, position')
 			.order('exercise_id')
 			.order('position')
 			.order('node_id')
@@ -165,7 +165,7 @@ export function createPlacementRestorer(supabase: Client, result: RestoreResult)
 			const { data: current, error } = await supabase
 				.from('exercises')
 				.select(
-					'id, exercise_classifications(node_id, is_primary, position), exercise_theme_links(theme_id), exercise_curriculum_points(point_id)'
+					'id, exercise_classifications(node_id, position), exercise_theme_links(theme_id), exercise_curriculum_points(point_id)'
 				)
 				.eq('id', record.id)
 				.single();
@@ -354,40 +354,23 @@ async function replaceClassifications(
 	fail: Fail
 ): Promise<void> {
 	const currentByNode = new Map(current.map((c) => [c.node_id, c]));
-	const possible = saved.filter(({ node_id }) => {
+	const wanted = saved.filter(({ node_id }) => {
 		if (currentByNode.has(node_id)) return true;
 		const node = known.get(node_id);
 		if (!node) fail(`La notion ${node_id} n’existe plus, ou ne peut pas ranger un exercice`);
 		else if (node.archived) fail(`La notion « ${node.name} » est archivée : elle ne se pose plus`);
 		return node !== undefined && !node.archived;
 	});
-	const wanted = withPrimary(
-		possible,
-		saved.some((c) => c.is_primary)
-	);
 	const added = wanted.filter((c) => !currentByNode.has(c.node_id));
 	const moved = wanted.filter((c) => {
 		const now = currentByNode.get(c.node_id);
-		return now && (now.is_primary !== c.is_primary || now.position !== c.position);
+		return now && now.position !== c.position;
 	});
 	const removed = without(
 		current.map((c) => c.node_id),
 		wanted.map((c) => c.node_id)
 	);
 
-	// L'ancienne principale d'abord : l'index n'en admet qu'une
-	const oldPrimary = current.find((c) => c.is_primary)?.node_id;
-	if (oldPrimary && oldPrimary !== wanted.find((c) => c.is_primary)?.node_id) {
-		await mustWrite(
-			1,
-			supabase
-				.from('exercise_classifications')
-				.update({ is_primary: false })
-				.eq('exercise_id', exerciseId)
-				.eq('node_id', oldPrimary)
-				.select('node_id')
-		);
-	}
 	// Ajouts avant retraits : un point gardé peut passer d'une notion retirée à une notion ajoutée
 	if (added.length > 0) {
 		await mustWrite(
@@ -395,10 +378,9 @@ async function replaceClassifications(
 			supabase
 				.from('exercise_classifications')
 				.insert(
-					added.map(({ node_id, is_primary, position }) => ({
+					added.map(({ node_id, position }) => ({
 						exercise_id: exerciseId,
 						node_id,
-						is_primary,
 						position
 					}))
 				)
@@ -407,12 +389,12 @@ async function replaceClassifications(
 	}
 	// Une notion déjà posée se MODIFIE : un upsert la reposerait, et la base le refuse si elle est
 	// archivée depuis
-	for (const { node_id, is_primary, position } of moved) {
+	for (const { node_id, position } of moved) {
 		await mustWrite(
 			1,
 			supabase
 				.from('exercise_classifications')
-				.update({ is_primary, position })
+				.update({ position })
 				.eq('exercise_id', exerciseId)
 				.eq('node_id', node_id)
 				.select('node_id')
@@ -429,13 +411,6 @@ async function replaceClassifications(
 				.select('node_id')
 		);
 	}
-}
-
-/** Principale disparue : la première notion restante le devient (comme dans `exercise-notions.ts`). */
-function withPrimary(rows: Classification[], expected: boolean): Classification[] {
-	if (!expected || rows.length === 0 || rows.some((c) => c.is_primary)) return rows;
-	const first = rows.reduce((a, b) => (b.position < a.position ? b : a));
-	return rows.map((c) => (c === first ? { ...c, is_primary: true } : c));
 }
 
 async function replaceThemes(
@@ -513,29 +488,22 @@ export function linksSQL(record: ExerciseBackupRecord, escapeSQL: EscapeSQL): st
 	const lines = [
 		`DELETE FROM exercise_curriculum_points WHERE exercise_id = ${id};`,
 		`DELETE FROM exercise_classifications WHERE exercise_id = ${id} AND node_id <> ALL (${uuidArray(classifications.map((c) => c.node_id))});`,
-		`UPDATE exercise_classifications SET is_primary = FALSE WHERE exercise_id = ${id} AND is_primary;`,
 		`DELETE FROM exercise_theme_links WHERE exercise_id = ${id} AND theme_id <> ALL (${uuidArray(themeIds)});`
 	];
 	if (classifications.length > 0) {
 		const rows = classifications.map(
-			(c) => `(${escapeSQL(c.node_id)}::uuid, ${escapeSQL(c.is_primary)}, ${escapeSQL(c.position)})`
+			(c) => `(${escapeSQL(c.node_id)}::uuid, ${escapeSQL(c.position)})`
 		);
-		const values = `(VALUES ${rows.join(', ')}) AS v (node_id, is_primary, position)`;
+		const values = `(VALUES ${rows.join(', ')}) AS v (node_id, position)`;
 		// Déjà posée : modifiée, même archivée depuis. Sinon posée, si elle n'est pas archivée.
-		lines.push(`UPDATE exercise_classifications c SET is_primary = v.is_primary, position = v.position
+		lines.push(`UPDATE exercise_classifications c SET position = v.position
 FROM ${values}
 WHERE c.exercise_id = ${id} AND c.node_id = v.node_id;`);
-		lines.push(`INSERT INTO exercise_classifications (exercise_id, node_id, is_primary, position)
-SELECT ${id}, v.node_id, v.is_primary, v.position
+		lines.push(`INSERT INTO exercise_classifications (exercise_id, node_id, position)
+SELECT ${id}, v.node_id, v.position
 FROM ${values}
 JOIN classification_nodes n ON n.id = v.node_id AND n.kind IN ('notion', 'subnotion') AND n.archived_at IS NULL
 WHERE NOT EXISTS (SELECT 1 FROM exercise_classifications c WHERE c.exercise_id = ${id} AND c.node_id = v.node_id);`);
-		if (classifications.some((c) => c.is_primary)) {
-			lines.push(`UPDATE exercise_classifications SET is_primary = TRUE
-WHERE exercise_id = ${id}
-  AND NOT EXISTS (SELECT 1 FROM exercise_classifications c WHERE c.exercise_id = ${id} AND c.is_primary)
-  AND node_id = (SELECT c.node_id FROM exercise_classifications c WHERE c.exercise_id = ${id} ORDER BY c.position LIMIT 1);`);
-		}
 	}
 	if (pointIds.length > 0) {
 		// Même règle que `exercise_curriculum_points_check_rules`

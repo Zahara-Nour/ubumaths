@@ -7,6 +7,7 @@
  * PUT - Review an error report (mark as fixed/rejected with optional response)
  */
 
+import { EXERCISE_THEME_LINKS } from '#lib/server/exercise-themes.ts';
 import { error } from '@sveltejs/kit';
 import {
 	WORKSHEET_LINE_VERSION,
@@ -127,7 +128,7 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 					exercise:exercises!worksheet_exercises_exercise_id_fkey (
 						id,
 						slug,
-						topic
+						${EXERCISE_THEME_LINKS}
 					),
 					${WORKSHEET_LINE_VERSION}
 				)
@@ -246,8 +247,8 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 				}>) ?? [],
 			shared: exercise.shared ?? null,
 			generic_functions: (exercise.generic_functions as string[]) ?? null,
-			// Thème : décide du sens de `AB` dans l'aperçu (Q-J). Page du prof seulement.
-			topic: (exercise.topic as string | null) ?? null
+			// Sens de `AB` dans l'aperçu, d'après les thèmes (Q-J)
+			capital_pairs: exercise.capital_pairs
 		};
 
 		const responseData = {

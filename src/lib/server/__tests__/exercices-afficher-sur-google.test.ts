@@ -33,6 +33,12 @@ vi.mock('#lib/server/resource-tags.ts', () => ({
 	fetchResourceIdsByAnyTag: vi.fn().mockResolvedValue([])
 }));
 
+// Thèmes de l'exercice : couverts par `exercices-sans-anciens-champs.test.ts` (intégration).
+vi.mock('#lib/server/exercise-themes.ts', async (original) => ({
+	...(await original<typeof import('#lib/server/exercise-themes.ts')>()),
+	fetchExerciseThemeRefs: vi.fn().mockResolvedValue(new Map())
+}));
+
 // Niveau calculé (vue `exercise_levels`) : couvert par son test d'intégration.
 vi.mock('#lib/server/exercise-levels.ts', () => ({
 	fetchExerciseLevels: vi.fn().mockResolvedValue(new Map()),

@@ -124,8 +124,9 @@ Detailed solution
 		const result = parseMarkdownWithFrontmatter(markdown);
 
 		expect(result.success).toBe(true);
-		expect(result.data?.grades).toEqual(['2', '1_GEN']);
-		expect(result.data?.topic).toBe('Algèbre avancée');
+		// Anciens champs (ADR 0058) : acceptés, ignorés
+		expect(result.data).not.toHaveProperty('grades');
+		expect(result.data).not.toHaveProperty('topic');
 	});
 
 	it('should reject markdown without frontmatter delimiter', () => {
@@ -302,9 +303,7 @@ describe('serializeToMarkdown', () => {
 			statement_md: 'Résoudre $x^2 = 4$',
 			solution_md: '$x = \\pm 2$',
 			title: 'Équation du second degré',
-			source: 'Livre de maths',
-			grades: ['3', '2'],
-			topic: 'Algèbre'
+			source: 'Livre de maths'
 		};
 
 		const markdown = serializeToMarkdown(exercise);
@@ -314,8 +313,7 @@ describe('serializeToMarkdown', () => {
 		expect(markdown).toContain('Équation du second degré');
 		expect(markdown).toContain('source:');
 		expect(markdown).toContain('Livre de maths');
-		expect(markdown).toContain('topic:');
-		expect(markdown).toContain('Algèbre');
+		expect(markdown).not.toMatch(/^(topic|grades):/m);
 		expect(markdown).toContain('- algèbre');
 		expect(markdown).toContain('- équations');
 	});
@@ -360,9 +358,7 @@ describe('round-trip serialization', () => {
 			statement_md: 'Test question with $x^2$',
 			solution_md: 'Test answer',
 			title: 'Round Trip Test',
-			source: 'Test Source',
-			grades: ['3'],
-			topic: 'Testing'
+			source: 'Test Source'
 		};
 
 		// Serialize to markdown
@@ -380,8 +376,6 @@ describe('round-trip serialization', () => {
 		expect(result.data?.solution_md).toBe(original.solution_md);
 		expect(result.data?.title).toBe(original.title);
 		expect(result.data?.source).toBe(original.source);
-		expect(result.data?.grades).toEqual(original.grades);
-		expect(result.data?.topic).toBe(original.topic);
 	});
 
 	it('should handle round-trip with minimal data', () => {

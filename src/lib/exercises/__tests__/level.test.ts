@@ -49,31 +49,25 @@ describe('levelFromRow', () => {
 
 describe('displayedGrades', () => {
 	it('le niveau calculé, puis « possible aussi en… », dans l’ordre des niveaux, sans doublon', () => {
-		expect(
-			displayedGrades(level({ computed: ['T_SPE', '1_SPE'], extra: ['2', '1_SPE'] }), ['3'])
-		).toEqual(['2', '1_SPE', 'T_SPE']);
+		expect(displayedGrades(level({ computed: ['T_SPE', '1_SPE'], extra: ['2', '1_SPE'] }))).toEqual(
+			['2', '1_SPE', 'T_SPE']
+		);
 	});
 
-	it('sans niveau calculé ni exception : les niveaux cochés à la main', () => {
-		expect(displayedGrades(level({}), ['1_SPE', 'xx'])).toEqual(['1_SPE']);
+	it('sans niveau calculé ni exception, ou niveau non lu : aucun badge', () => {
+		expect(displayedGrades(level({}))).toEqual([]);
+		expect(displayedGrades(undefined)).toEqual([]);
+		expect(displayedGrades(null)).toEqual([]);
 	});
 
-	it('sans niveau lu (ancienne lecture) : les niveaux cochés', () => {
-		expect(displayedGrades(undefined, ['2'])).toEqual(['2']);
-		expect(displayedGrades(null, null)).toEqual([]);
-	});
-
-	it('« possible aussi en… » s’ajoute aux niveaux cochés quand il n’y a pas de niveau calculé', () => {
-		expect(displayedGrades(level({ extra: ['T_EXP'] }), ['2'])).toEqual(['2', 'T_EXP']);
-		expect(displayedGrades(level({ extra: ['T_EXP'] }), [])).toEqual(['T_EXP']);
+	it('sans niveau calculé : « possible aussi en… » seul', () => {
+		expect(displayedGrades(level({ extra: ['T_EXP'] }))).toEqual(['T_EXP']);
 	});
 });
 
 describe('hors programme', () => {
-	it('les niveaux choisis à la main seulement, jamais ceux cochés autrefois', () => {
-		expect(displayedGrades(level({ offProgramme: true, extra: ['T_SPE'] }), ['2'])).toEqual([
-			'T_SPE'
-		]);
+	it('les niveaux choisis à la main seulement', () => {
+		expect(displayedGrades(level({ offProgramme: true, extra: ['T_SPE'] }))).toEqual(['T_SPE']);
 	});
 
 	it('rien à signaler, même sans niveau calculé', () => {

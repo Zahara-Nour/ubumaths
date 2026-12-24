@@ -59,6 +59,7 @@ function exerciseRow(
 		variations: [{ label: 'default', statement_md: 'Q ?', solution_md: 'R' }],
 		tags: [],
 		level: null,
+		themes: [],
 		...overrides
 	};
 }
@@ -121,7 +122,7 @@ describe('/exercice/[slug] — noindex', () => {
 	});
 
 	it('un exercice privé ouvert par jeton porte noindex', async () => {
-		// Forme rendue par la RPC get_exercise_by_share_token
+		// Forme rendue par la RPC get_shared_exercise
 		vi.mocked(getExerciseByShareToken).mockResolvedValue({
 			data: exerciseRow({ is_public: false, search_indexed: false }) as never,
 			error: null

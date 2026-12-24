@@ -43,7 +43,7 @@
 	let content = $derived(getExerciseContentSafe(exercise));
 
 	// Niveau calculé, à défaut les niveaux cochés (ADR 0058)
-	let shownGrades = $derived(displayedGrades(exercise.level, exercise.grades));
+	let shownGrades = $derived(displayedGrades(exercise.level));
 
 	// Local state for solution toggle
 	let showSolution = $state(false);

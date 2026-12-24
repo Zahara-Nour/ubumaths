@@ -2,8 +2,8 @@
  * Sens de deux majuscules collées dans les EXERCICES rédigés (lot 6, décision Q-J)
  * ================================================================================
  *
- * Le contexte seul décide : le thème de l'exercice (`exercises.topic`). `Graphes et
- * matrices` ou un thème de physique → produit ; sinon longueur. Le PDF (`generateTypst`)
+ * Les thèmes de l'exercice décident (ADR 0058) : un thème du groupe Matrices ou Graphes
+ * → produit ; sinon longueur. Le PDF (`generateTypst`)
  * reçoit le sens par l'option `capitalPairs` ; sans elle, l'écriture d'avant (produit).
  *
  * Témoin visible : `~A'B'=5~` est une ERREUR en produit (« Unexpected token: ' »),
@@ -17,22 +17,23 @@ import { generateTypst, processTableCellContent } from '#lib/ubumark/generators/
 
 const PRIMED = "Montrer que ~A'B'=5~.";
 
-describe('exerciseCapitalPairs : le thème de l’exercice décide', () => {
+describe('exerciseCapitalPairs : les thèmes de l’exercice décident', () => {
+	const themes = (...keys: string[]) => keys.map((group_key) => ({ group_key }));
+
 	it.each([
-		['Géométrie', 'length'],
-		['Géométrie repérée', 'length'],
-		['Probabilités', 'length'],
-		['Graphes et matrices', 'product'],
-		['Physique-chimie', 'product'],
-		['  Graphes et matrices  ', 'product']
-	] as const)('%s → %s', (topic, expected) => {
-		expect(exerciseCapitalPairs(topic)).toBe(expected);
+		[['geometrie-ou'], 'length'],
+		[['probabilites-statistiques', 'analyse'], 'length'],
+		[['matrices'], 'product'],
+		[['graphes'], 'product'],
+		[['analyse', 'matrices'], 'product']
+	] as const)('groupes %j → %s', (keys, expected) => {
+		expect(exerciseCapitalPairs(themes(...keys))).toBe(expected);
 	});
 
-	it('sans thème (null, absent, vide) : longueur', () => {
+	it('sans thème (null, absent, aucun) : longueur', () => {
 		expect(exerciseCapitalPairs(null)).toBe('length');
 		expect(exerciseCapitalPairs(undefined)).toBe('length');
-		expect(exerciseCapitalPairs('')).toBe('length');
+		expect(exerciseCapitalPairs([])).toBe('length');
 	});
 });
 

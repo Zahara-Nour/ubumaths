@@ -35,7 +35,7 @@ describe("Affectations d'exercices — la jointure résout", () => {
 				id, exercise_id, assigned_by, assigned_to_type, student_id, class_id,
 				assigned_at, optional_deadline, notes, is_active,
 				exercise:exercises!exercise_assignments_exercise_id_fkey (
-					title, distribution_mode, is_public, category, grades
+					title, distribution_mode, is_public, category
 				),
 				assigner:profiles!exercise_assignments_assigned_by_fkey ( full_name ),
 				student:profiles!exercise_assignments_student_id_fkey ( full_name ),
