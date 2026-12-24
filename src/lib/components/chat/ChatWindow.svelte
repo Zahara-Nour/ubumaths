@@ -8,7 +8,8 @@
 
 	Props:
 		- userId: string
-		- isTeacher: boolean
+		- isTeacher: boolean (vrai aussi pour l'admin)
+		- isAdmin: boolean
 
 	Features:
 		- Auto-loads conversations on mount
@@ -36,11 +37,13 @@
 	// Component Props
 	interface Props {
 		userId: string;
+		/** Vrai aussi pour l'admin. */
 		isTeacher: boolean;
+		isAdmin?: boolean;
 		supabase: SupabaseClient;
 	}
 
-	let { userId, isTeacher, supabase }: Props = $props();
+	let { userId, isTeacher, isAdmin = false, supabase }: Props = $props();
 
 	// Component State
 	let isMobileView = $state(false);
@@ -60,6 +63,7 @@
 	onMount(() => {
 		chatStore.init(supabase, userId);
 		chatStore.loadConversations();
+		loadStaffForTeacher();
 
 		// Check window width for mobile detection
 		checkMobileView();
@@ -138,10 +142,20 @@
 	}
 
 	/**
+	 * Le prof ne supprime pas les messages du personnel : il faut savoir qui en est.
+	 * Rappelé à chaque conversation ouverte, pour rattraper une lecture manquée (le
+	 * store ne relit pas un annuaire déjà lu). Inutile à l'élève et à l'admin.
+	 */
+	function loadStaffForTeacher(): void {
+		if (isTeacher && !isAdmin) void chatStore.loadStaffDirectory();
+	}
+
+	/**
 	 * Handle conversation selection
 	 */
 	function handleSelectConversation(conversationId: string): void {
 		chatStore.setActiveConversation(conversationId);
+		loadStaffForTeacher();
 
 		// On mobile, switch to chat view
 		if (isMobileView) {
@@ -418,7 +432,8 @@
 					<ChatMessageList
 						messages={chatStore.activeMessages}
 						currentUserId={userId}
-						currentUserRole={isTeacher ? 'teacher' : 'student'}
+						currentUserRole={isAdmin ? 'admin' : isTeacher ? 'teacher' : 'student'}
+						staffIds={chatStore.staffIds}
 						hasMore={true}
 						isLoading={chatStore.isLoadingMessages}
 						onLoadMore={handleLoadMore}
