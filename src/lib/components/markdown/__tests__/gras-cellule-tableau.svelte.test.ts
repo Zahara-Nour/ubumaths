@@ -93,6 +93,38 @@ describe('TableNode — markdown en ligne dans une cellule sans trou', () => {
 	});
 });
 
+describe('TableNode — code en ligne dans une cellule (écarts V367, V368)', () => {
+	it.each(['x', 'nb_termes', 'x**2', 'a*b*c'])('`%s` seul : en code', async (code) => {
+		const el = await tableau(`| a |\n| --- |\n| \`${code}\` |`);
+		const td = el.querySelector('td');
+		expect(td?.querySelector('code')?.textContent).toBe(code);
+		expect(td?.textContent?.trim()).toBe(code);
+	});
+
+	it.each(['x', 'nb_termes'])(
+		'gras autour de `%s` : ni astérisque ni accent grave',
+		async (code) => {
+			const el = await tableau(`| a |\n| --- |\n| **réponse \`${code}\` ici** |`);
+			const td = el.querySelector('td');
+			expect(td?.textContent?.trim()).toBe(`réponse ${code} ici`);
+			expect(td?.querySelector('code strong')?.textContent).toBe(code);
+			expect(td?.querySelector('strong')?.textContent).toBe('réponse ');
+		}
+	);
+
+	it('code à côté d’un `x_1` écrit hors code : `x_1` inchangé', async () => {
+		const el = await tableau('| a |\n| --- |\n| `n` et x_1 |');
+		const td = el.querySelector('td');
+		expect(td?.textContent?.trim()).toBe('n et x_1');
+		expect(td?.querySelector('code')?.textContent).toBe('n');
+	});
+
+	it('accent grave jamais refermé : affiché tel quel', async () => {
+		const el = await tableau('| a |\n| --- |\n| un ` seul |');
+		expect(el.querySelector('td')?.textContent?.trim()).toBe('un ` seul');
+	});
+});
+
 describe('TableNode — cellule du chat (rendu restreint)', () => {
 	it('gras rendu comme dans un paragraphe du chat', async () => {
 		const el = await tableau('| a |\n| --- |\n| **Brumeval** |', true);

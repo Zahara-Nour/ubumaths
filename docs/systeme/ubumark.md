@@ -509,6 +509,15 @@ _Vérifié le 2026-12-08._
 
 Le marqueur `<<expr:…>>` est posé par le générateur de questions, pas par l'auteur.
 
+**Code en ligne** (V367, V368) : un `_` ou un `*` à l'intérieur du code n'arrête pas le gras ou
+l'italique qui l'entoure (``**réponse `nb_termes`**``), dans un paragraphe comme dans une cellule
+de tableau. Cellule à l'écran : `tableCellMarkedInline` ignore le code quand il cherche une marque
+douteuse (`x_1`, `3 * 4 * 5`, affichés tels quels). Cellule et titre d'exercice au PDF :
+`processTableCellContent` met les codes de côté avant de lire formules, gras et marquages. Un accent
+grave jamais refermé s'affiche tel quel. Tests : `src/lib/ubumark/__tests__/parser/code-dans-gras.test.ts`,
+`src/lib/ubumark/generators/__tests__/code-tableau-typst.test.ts`,
+`src/lib/components/markdown/__tests__/gras-cellule-tableau.svelte.test.ts`.
+
 **Pastille de point du programme** `[[point:<uuid>|<repère>]]` (cahier de texte, chantier
 `cahier-de-texte`, PR 3) : même grammaire qu'une référence, mais ce n'est pas une ressource (hors
 de `RESOURCE_KINDS`). **Lue seulement avec l'option `curriculumPoints`** du parser (le cahier :

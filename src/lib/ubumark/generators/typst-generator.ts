@@ -3866,12 +3866,44 @@ function customInlineMathToTypst(
  * est lu d'abord, de gauche à droite : le `~` d'espace insécable à l'intérieur
  * d'un `$…$` (`1~\unit{h}`) n'ouvre pas de formule. `\~` reste du texte.
  *
+ * Code `` `…` `` (V367, V368) : mis de côté avant tout le reste, donc jamais lu comme
+ * une formule, un gras ou un marquage, puis reposé en texte brut Typst.
+ *
  * @param language - Langue du document (`en` : point décimal ; sinon virgule)
  * @param genericFunctions - Fonctions déclarées de l'exercice (formules `~…~`)
  * @param capitalPairs - Sens de `AB` de l'exercice (formules `~…~`) ; absent : produit
  * @returns Processed content safe for Typst tables
  */
 export function processTableCellContent(
+	content: string,
+	language?: string,
+	genericFunctions?: ResolvedTypstTranspilerOptions['genericFunctions'],
+	capitalPairs?: ResolvedTypstTranspilerOptions['capitalPairs']
+): string {
+	const codes: string[] = [];
+	const withoutCode = content.replace(CELL_CODE_OR_MATH, (span: string, code?: string) => {
+		if (code === undefined || codes.length >= CELL_CODE_MARKS) return span;
+		// `\~` : tilde littéral, ré-échappé par `restoreCellContent` du parseur
+		codes.push(`\`${unescapeMarkdown(code.replace(/\\~/g, '~'))}\``);
+		return String.fromCodePoint(CELL_CODE_BASE + codes.length - 1);
+	});
+	const typst = cellContentWithoutCode(withoutCode, language, genericFunctions, capitalPairs);
+	if (codes.length === 0) return typst;
+	return typst.replace(
+		/[\u{f0000}-\u{f0fff}]/gu,
+		(mark) => codes[(mark.codePointAt(0) ?? 0) - CELL_CODE_BASE] ?? mark
+	);
+}
+
+/** Une formule (laissée en place) ou un code (capturé), le premier ouvert l'emporte */
+const CELL_CODE_OR_MATH = /\$[^$\n]+\$|(?<![\\~])~(?!~)[^~\n]+~(?!~)|`([^`\n]+)`/g;
+
+/** Repères des codes mis de côté : un caractère à usage privé par code (4096 au plus) */
+const CELL_CODE_BASE = 0xf0000;
+const CELL_CODE_MARKS = 0x1000;
+
+/** Contenu d'une cellule dont les codes sont remplacés par leurs repères. */
+function cellContentWithoutCode(
 	content: string,
 	language?: string,
 	genericFunctions?: ResolvedTypstTranspilerOptions['genericFunctions'],
@@ -3893,7 +3925,7 @@ export function processTableCellContent(
 		);
 		const inner = content.slice(open + 2, close);
 		parts.push(
-			`#strong[${processTableCellContent(inner, language, genericFunctions, capitalPairs)}]`
+			`#strong[${cellContentWithoutCode(inner, language, genericFunctions, capitalPairs)}]`
 		);
 		lastIndex = close + 2;
 	}
@@ -3943,7 +3975,7 @@ function cellMarkedContent(
 		parts.push(
 			cellPlainContent(content.slice(lastIndex, start), language, genericFunctions, capitalPairs)
 		);
-		const rendered = processTableCellContent(inner, language, genericFunctions, capitalPairs);
+		const rendered = cellContentWithoutCode(inner, language, genericFunctions, capitalPairs);
 		// Classe inconnue : texte normal (le message au prof n'est qu'à l'écran)
 		parts.push(wrapInlineDetail(wrapInlineColor(rendered, classes.color), classes.detail));
 		lastIndex = start + match[0].length;
