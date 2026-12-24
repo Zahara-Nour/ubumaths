@@ -29,12 +29,12 @@ function worksheet(category: string | null): StudentWorksheetView {
 
 describe('WorksheetHeader : mention « Facultatif »', () => {
 	it('fiche « Pour aller plus loin » : la mention est affichée', async () => {
-		render(WorksheetHeader, { worksheet: worksheet('going_further') });
+		await render(WorksheetHeader, { worksheet: worksheet('going_further') });
 		await expect.element(page.getByText('Facultatif : pas exigible cette année')).toBeVisible();
 	});
 
 	it.each(['applications', null])('catégorie %s : aucune mention', async (category) => {
-		render(WorksheetHeader, { worksheet: worksheet(category) });
+		await render(WorksheetHeader, { worksheet: worksheet(category) });
 		await expect.element(page.getByText('Suites')).toBeVisible();
 		expect(page.getByText('Facultatif').elements()).toHaveLength(0);
 	});

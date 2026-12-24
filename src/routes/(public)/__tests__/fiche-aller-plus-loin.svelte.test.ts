@@ -28,12 +28,12 @@ describe.each([
 	['cahier de texte', LogbookSheet]
 ])('fiche ouverte par le lien du %s', (_nom, Page) => {
 	it('« Pour aller plus loin » : la mention est affichée', async () => {
-		render(Page, { data: data('going_further') } as never);
+		await render(Page, { data: data('going_further') } as never);
 		await expect.element(page.getByText(MENTION)).toBeVisible();
 	});
 
 	it('autre catégorie : aucune mention', async () => {
-		render(Page, { data: data('applications') } as never);
+		await render(Page, { data: data('applications') } as never);
 		await expect.element(page.getByRole('heading', { name: 'Suites' })).toBeVisible();
 		expect(page.getByText(MENTION).elements()).toHaveLength(0);
 	});
