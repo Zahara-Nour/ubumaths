@@ -1,21 +1,16 @@
 ---
 title: Écarts, lot typst-formules (V364, V365)
 date: 2026-12-24
-status: correctif prêt, PR ouverte
+status: fini (#4525, 2026-12-24)
 ---
 
 # Lot `typst-formules` : formules cassées au PDF
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, avant toute PR._
+_Mis à jour le 2026-12-24, après #4525._
 
-- **État** : phase 0 validée par David le 2026-12-24 ; correctif, 13 tests, doc et revue faits, PR ouverte.
-- **Prochaine action** : merger la PR, barrer V364 et V365 au registre, clore le lot.
-- **En attente de David** : rien.
-- **Pièges** : témoin = `scripts/fiches/compile-prod.mjs`, pas le Typst local ; mesurer l'effet sur
-  les exercices réels par `scripts/fiches/empreinte-typst.ts` avant et après.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-typst-formules`, `fix/ecarts-typst-formules`.
+- **État** : lot fini, V364 et V365 clos (#4525). Rien ne reste à faire.
 
 ## Phase 0 : comportements attendus (posée le 2026-12-24)
 
