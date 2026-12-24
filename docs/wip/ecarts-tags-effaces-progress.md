@@ -20,5 +20,7 @@ _Mis à jour le 2026-12-24, à l'ouverture._
 
 - **2026-12-24** : quand `resolve_tag_ids` échoue, `resolveUnifiedTagIds` rendait `[]` ; `syncResourceTags`
   supprimait alors tous les liens puis s'arrêtait sans erreur. Correctif : l'erreur est levée, avant
-  toute suppression. Les appelants traitent déjà une levée (retour arrière à la création d'un exercice,
-  erreur 500 ailleurs). Une liste vide voulue efface toujours les tags.
+  toute suppression. Une liste vide voulue efface toujours les tags. Revue `code-reviewer` : rien de
+  bloquant. Quatre créations (fiche, copie de fiche, construction, presque-évaluation) ne protègent
+  pas l'appel : erreur 500 alors que la ligne existe, donc doublon au nouvel essai. Déjà vrai avant
+  pour un échec de suppression ou d'écriture ; inscrit au registre, hors de ce lot.
