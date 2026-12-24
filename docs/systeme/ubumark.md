@@ -473,6 +473,10 @@ deux lignes à crochets pour celui de `[a ; b]`, et tout sortait sur une ligne. 
 devient un nom Typst passe par `replaceLatexCmd`, qui l'espace de ses voisins (V364 : `\times\cdots`
 s'imprimait « timesdots.c »).
 
+**Factorielle et apostrophe** : Typst lit `!=` comme « ≠ » ; `convertLatexToTypstMath` écrit donc `! =`
+pour `4!=24` (V371), avant de convertir `\neq`, qui reste « ≠ ». Une apostrophe après une espace
+(`\vec{u}\,'`) reçoit une base vide, `thin ""'` : sans elle, Typst l'imprime en grand sur la ligne (V370).
+
 **Titre d'exercice jamais seul en bas de page** (chantier coupures-pdf, PR 2, 2026-11-09). Le titre
 (`sticky`) ne suit le début de l'énoncé parti sur la page suivante que si le **premier morceau** du
 bloc de l'énoncé est vide (Typst 0.13, mesuré au compilateur de prod). Deux choses y laissaient une
