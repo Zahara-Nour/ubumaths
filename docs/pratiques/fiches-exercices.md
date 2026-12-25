@@ -266,6 +266,10 @@ Multiples et diviseurs, Seconde (2026-12-25, brouillons) : **« Arithmétique ·
 7 ex.) et **« Arithmétique · Pour aller plus loin »** `a20326b1` (1 section, 3 ex., hors programme) — sources dans
 `data/fiches/classiques-2de-multiples-diviseurs/`.
 
+Notion de fonction, Seconde (2026-12-25, brouillons) : **« Généralités sur les fonctions · Grands classiques »** `98c76de5`
+(2 sections, 3 ex.) et **« Généralités sur les fonctions · Pour aller plus loin »** `b0704024` (1 section, 1 ex., hors
+programme) — sources dans `data/fiches/classiques-2de-notion-fonction/`.
+
 Calcul algébrique, Seconde (2026-12-25, brouillon) : **« Calcul littéral · Grands classiques »** `08acbfdb` (2 sections,
 8 ex. ; pas de « Pour aller plus loin » dans la liste) — sources dans `data/fiches/classiques-2de-calcul-algebrique/`.
 

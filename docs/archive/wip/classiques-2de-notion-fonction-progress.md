@@ -1,24 +1,24 @@
 ---
 title: Chantier classiques-2de-notion-fonction — grands classiques de « Décrire une dépendance » (2de)
 date: 2026-12-25
-status: en cours
+status: clos le 2026-12-25
 ---
 
 # Chantier classiques-2de-notion-fonction — grands classiques de « Décrire une dépendance : la notion de fonction » (2de)
 
 ## Reprendre ici
 
-- **État** : PR #4631 mergée (2026-12-25) ; fiches pas encore en base.
-- **Prochaine action** : après `--publier`, contrôler la base (4 exercices en 2 variantes, brouillons) et les PDF (`regen-depuis-base.ts`), puis clore le lot (ids dans `fiches-exercices.md` § 1).
-- **En attente de David** : `pnpm classiques:creer data/fiches/classiques-2de-notion-fonction --publier`, depuis le dépôt principal.
+- **État** : clos. #4631 mergée, fiches écrites en prod en brouillon le 2026-12-25 : « Grands classiques » `98c76de5` (2 sections, 3 exercices), « Pour aller plus loin » `b0704024` (1 section, 1 exercice). 12 PDF régénérés depuis la base, sans débord.
+- **Prochaine action** : aucune.
+- **En attente de David** : relire et publier les brouillons.
 - **Pièges** : le chapitre vient avant « variations » (ni « croissante » ni « maximum »), avant la formule de la distance, avant le sinus d'un angle obtus ;
   un seul script commun, ne pas le modifier ; `fiche:verifier` depuis le worktree : `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais
   `git add -f` un dossier entier (PDF et PNG).
-- **Worktree** : aucun (retiré après le merge) ; la suite se fait depuis le dépôt principal.
+- **Worktree** : retiré.
 
 ## Décisions
 
-- Contenu : [liste de 2de](classiques-liste-2de.md), en entier, sans ajout : trois classiques, un sujet « Au-delà ».
+- Contenu : [liste de 2de](../../wip/classiques-liste-2de.md), en entier, sans ajout : trois classiques, un sujet « Au-delà ».
 - La cycloïde : note hors programme, sans point ; une seule section « Au-delà du programme ».
 - Notion Généralités sur les fonctions → titre composé attendu « Généralités sur les fonctions · … » (la simulation le confirme).
 
@@ -34,7 +34,7 @@ status: en cours
 - [x] Rédaction « Pour aller plus loin » (1 exercice, 1 variante autonome), pages relues
 - [x] Simulation, essai local
 - [x] PR mergée (#4631)
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] `--publier` par David, contrôle en base et PDF
 
 ## Vérifications
 
