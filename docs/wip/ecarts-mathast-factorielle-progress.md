@@ -10,8 +10,11 @@ status: en cours — PR (V392)
 
 _Mis à jour le 2026-12-25._
 
-- **État** : règle tranchée par David le 2026-12-25, codée et testée ; contrôles, revue et PR en cours.
-- **Prochaine action** : ouvrir la PR, merger au vert, clore le lot (registre, `ecarts-lots.md`, archivage).
+- **État** : PR #4635 ouverte, code relu, rendu vérifié à l'écran. CI rouge deux fois sur un test de
+  `CorrectionCard` (question à figure, L272) : l'énoncé attend un chargement à la demande, délai du test
+  porté de 1 s à 15 s dans cette PR.
+- **Prochaine action** : merger au vert, puis clore le lot (V392 et L272 au registre, `ecarts-lots.md`,
+  archivage du journal).
 - **En attente de David** : rien.
 - **Pièges** : `x!=2` est « x ≠ 2 » par convention écrite et testée (`convention-equivalence.md`, § Notation
   combinatoire), très employé dans les fiches ; les conditions des modèles (`{{if:c!=2|…}}`, `conditions`)
