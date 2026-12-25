@@ -3,8 +3,8 @@
  * ================================================================================
  *
  * Quatre écarts ouverts de `docs/ecarts/registre.md` (L79, L82, L83, L84) ne se
- * prouvent que sur une vraie base (L83 a été retourné par D37 le 2026-12-05 : tout
- * élève, hors-classe compris, peut recevoir une notification à son nom). Chacun a ici :
+ * prouvent que sur une vraie base (L83 est sans objet depuis L268 : le prof n'écrit
+ * plus de notification ; voir `notifications-systeme-serveur.test.ts`). Chacun a ici :
  *
  *  - un **témoin**, test ordinaire : le même geste, sur un cas permis, marche ;
  *  - sa **preuve**, en `it.fails` : elle affirme le comportement ATTENDU, donc
@@ -256,43 +256,23 @@ describe('preuves des écarts — messagerie, avertissements, carnet (base local
 	});
 
 	describe('notification nominative à un élève hors-classe (D37)', () => {
-		// Identifiant de la ligne écrite, null si la base l'a refusée.
-		let actif: string | null;
-		let horsClasse: string | null;
-		let parti: string | null;
-		let unAdminVise: string | null;
-		let sansCible: string | null;
 		let luParLeHorsClasse: number;
 
 		beforeAll(async () => {
-			// Aucune page n'écrit plus de notification à la main : seule la policy du prof reste.
-			const viser = async (cible: string | null) => {
-				const { data, error } = await teacher
-					.from('notifications')
-					.insert({
-						title: 'Preuve directe',
-						message: '<p>Un mot.</p>',
-						type: 'info',
-						priority: 'normal',
-						target_type: 'users',
-						target_user_ids: cible === null ? [] : [cible],
-						created_by: teacherId
-					})
-					.select('id');
-				for (const ligne of data ?? []) notifications.push(ligne.id);
-				return error ? null : (data?.[0]?.id ?? null);
-			};
-
-			const unAdmin = (await TestData.profile().withRole('admin').create()).id;
 			const eleveHorsClasse = await TestData.profile().withRole('student').create();
+			// Écrite par le serveur : aucun compte n'écrit plus de notification (L268).
+			const id = await insertId('notifications', {
+				title: 'Preuve directe',
+				message: '<p>Un mot.</p>',
+				type: 'info',
+				priority: 'normal',
+				target_type: 'users',
+				target_user_ids: [eleveHorsClasse.id],
+				is_system: true,
+				system_event_type: 'maintenance_scheduled'
+			});
+			notifications.push(id);
 
-			actif = await viser(await nouvelEleve(classeA));
-			horsClasse = await viser(eleveHorsClasse.id);
-			parti = await viser(await nouvelEleve(classeA, 'archived'));
-			unAdminVise = await viser(unAdmin);
-			sansCible = await viser(null);
-
-			// L'élève hors-classe lit la notification reçue, avec sa propre session.
 			const eleve = createClient<Database>(SUPABASE_URL, ANON_KEY, {
 				auth: { persistSession: false, autoRefreshToken: false }
 			});
@@ -304,33 +284,13 @@ describe('preuves des écarts — messagerie, avertissements, carnet (base local
 			const { data: lues, error: lectureError } = await eleve
 				.from('notifications')
 				.select('id')
-				.eq('id', horsClasse ?? '00000000-0000-0000-0000-000000000000');
+				.eq('id', id);
 			if (lectureError) throw new Error(lectureError.message);
 			luParLeHorsClasse = (lues ?? []).length;
 		});
 
-		it('témoin : un élève actif de la classe est visé', () => {
-			expect(actif).not.toBeNull();
-		});
-
-		it('un élève sans aucune classe est visé', () => {
-			expect(horsClasse).not.toBeNull();
-		});
-
-		it('un élève dont la seule adhésion est archivée est visé', () => {
-			expect(parti).not.toBeNull();
-		});
-
 		it('l’élève hors-classe lit la notification qui lui est adressée', () => {
 			expect(luParLeHorsClasse).toBe(1);
-		});
-
-		it('un compte qui n’est pas un élève est refusé', () => {
-			expect(unAdminVise).toBeNull();
-		});
-
-		it('une notification nominative sans aucun destinataire est refusée', () => {
-			expect(sansCible).toBeNull();
 		});
 	});
 

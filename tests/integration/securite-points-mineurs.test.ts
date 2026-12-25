@@ -9,8 +9,8 @@
  *        lui-même (ROUGE avant) ; il crée toujours une demande, change l'e-mail du
  *        parent ; le lien du parent accorde toujours le consentement ;
  *   Q77. le professeur ne peut plus créer une notification « système » ou au nom d'un
- *        autre, ni élargir ses destinataires après l'envoi (ROUGE avant) ; il crée et
- *        masque toujours les siennes ; l'admin n'est pas concerné ;
+ *        autre, ni élargir ses destinataires après l'envoi (ROUGE avant). Depuis L268,
+ *        ni lui ni l'admin n'écrivent plus rien dans la table ;
  *   Q78. l'élève ne peut plus modifier ses classes ni l'historique de statut de son
  *        profil (ROUGE avant) ; le professeur le peut toujours.
  *
@@ -23,6 +23,7 @@ import {
 	cleanupAllTestData
 } from '../helpers/database/trigger-test-helpers';
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
+import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import type { Database } from '#lib/types/database.ts';
 import { newConsentLink } from '#lib/server/parental-consent-requests.ts';
@@ -264,49 +265,68 @@ describe('sécurité : points mineurs Q76 / Q77 / Q78', () => {
 			expect(error?.code).toBe('42501');
 		});
 
-		it("le professeur ne peut pas élargir ses destinataires après l'envoi, mais peut masquer", async () => {
-			const { data: cree, error: errCree } = await enseignant
+		it.each([
+			['le professeur', () => enseignant, () => profId],
+			["l'admin", () => admin, () => adminId]
+		])("%s ne peut pas élargir les destinataires après l'envoi", async (_qui, client, auteur) => {
+			const id = await insert('notifications', {
+				...pourLaClasse('envoyee'),
+				created_by: auteur()
+			});
+			const { error } = await client()
 				.from('notifications')
-				.insert({ ...pourLaClasse('prof-ok'), created_by: profId })
-				.select('id');
-			expect(errCree).toBeNull();
-			expect(cree).toHaveLength(1);
-			const id = cree![0].id;
-
-			const { error } = await enseignant
-				.from('notifications')
-				.update({ target_type: 'all' })
+				.update({ target_type: 'all', target_class_ids: null })
 				.eq('id', id);
 			expect(error?.code).toBe('42501');
-
-			// Seul le client service peut masquer (aucune page ne le fait plus) : la
-			// policy SELECT (deleted_at is null) refuse au compte la ligne masquée.
-			const { error: errMasque } = await service
-				.from('notifications')
-				.update({ deleted_at: new Date().toISOString() })
-				.eq('id', id);
-			expect(errMasque).toBeNull();
 			const { data: apres } = await service
 				.from('notifications')
-				.select('deleted_at, target_type')
+				.select('target_type')
 				.eq('id', id)
 				.single();
-			expect(apres?.deleted_at).not.toBeNull();
 			expect(apres?.target_type).toBe('classes');
 		});
 
-		it("l'admin modifie toujours les destinataires d'une notification", async () => {
+		// Les droits d'écriture étant retirés (L268), les refus ci-dessus viennent du GRANT.
+		// Ici, droits et policy rouverts dans une transaction annulée : le trigger seul refuse.
+		it('seconde barrière : le trigger refuse encore si les droits sont rouverts', async () => {
+			const pg = await getPostgresClient();
 			const id = await insert('notifications', {
-				...pourLaClasse('admin-cible'),
-				created_by: adminId
+				...pourLaClasse('trigger'),
+				created_by: profId
 			});
-			const { data, error } = await admin
-				.from('notifications')
-				.update({ target_type: 'all', target_class_ids: null })
-				.eq('id', id)
-				.select('id');
-			expect(error).toBeNull();
-			expect(data).toHaveLength(1);
+			const refus = async (sql: string, valeurs: unknown[]): Promise<string> => {
+				await pg.query('savepoint essai');
+				try {
+					await pg.query(sql, valeurs);
+					return 'accepté';
+				} catch (e) {
+					return (e as Error).message;
+				} finally {
+					await pg.query('rollback to savepoint essai');
+				}
+			};
+			const creer = `insert into public.notifications
+				(title, message, type, target_type, target_class_ids, created_by)
+				values ('t', 'm', 'info', 'classes', array[$1::uuid], $2::uuid)`;
+			await pg.query('begin');
+			try {
+				await pg.query('grant insert, update on public.notifications to authenticated');
+				await pg.query(
+					'create policy zz_ouverte on public.notifications for all to authenticated using (true) with check (true)'
+				);
+				await pg.query(`select set_config('request.jwt.claims', $1, true)`, [
+					JSON.stringify({ sub: profId, role: 'authenticated' })
+				]);
+				await pg.query('set local role authenticated');
+				// Témoin : à son nom, l'écriture passe ; les refus viennent donc du trigger.
+				expect(await refus(creer, [classe, profId])).toBe('accepté');
+				expect(await refus(creer, [classe, adminId])).toContain('est à son nom');
+				expect(
+					await refus(`update public.notifications set target_type = 'all' where id = $1`, [id])
+				).toContain("ne peut plus qu'être masquée");
+			} finally {
+				await pg.query('rollback');
+			}
 		});
 	});
 

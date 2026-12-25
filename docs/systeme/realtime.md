@@ -28,7 +28,7 @@ quelqu'un d'autre agit. Il sert à sept endroits :
 
 | Où                           | Ce qui arrive sans recharger                                                                            |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------- |
-| **Notifications**            | une notification envoyée par le prof (ou par Chiphre) apparaît dans la cloche                           |
+| **Notifications**            | une notification écrite par Chiphre apparaît dans la cloche                                             |
 | **Succès** (élève)           | le bandeau « Succès débloqué » s'affiche dès que l'élève gagne un succès                                |
 | **Chat**                     | les messages et les réactions des autres apparaissent dans la conversation ouverte                      |
 | **Échange de cartes** (troc) | l'offre de l'autre élève, sa validation, l'annulation ; un petit chat de l'échange ; s'il est là ou non |

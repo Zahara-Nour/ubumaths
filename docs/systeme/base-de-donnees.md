@@ -1184,9 +1184,8 @@ Deux systèmes distincts, à ne pas confondre :
   aux participants (policies sur `realtime.messages`, [realtime.md](realtime.md)).
 - **Messagerie** (style courriel) : `private_messages` → `message_inbox` (un destinataire, un dossier
   `user_folders`), `message_drafts`, `message_attachments_v2`.
-- `notifications` (+ `notification_reads`), `moderation_logs`, `user_restrictions`. Le professeur
-  insère une notification pour ses classes ou pour tout compte élève, hors-classe compris
-  (`20261205144955`, D37).
+- `notifications` (+ `notification_reads`), `moderation_logs`, `user_restrictions`. Le serveur
+  seul écrit une notification ; prof et admin ne font que lire (`20261225141639`, L268).
 
 Accès : on lit les messages des conversations dont on est participant, et ceux qu'on a envoyés ou
 reçus ; le professeur lit la messagerie pour la modérer et supprime (logiquement) les messages des
