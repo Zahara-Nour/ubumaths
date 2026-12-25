@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V399 · L269 · M82 · C71 · D62 · T62 · E125
+Derniers numéros : V401 · L269 · M82 · C71 · D62 · T62 · E125
 
 ## Écarts
 
@@ -877,3 +877,5 @@ Derniers numéros : V399 · L269 · M82 · C71 · D62 · T62 · E125
 - V398 · bug visible · mathAST · « .domain 1/(|x^2-1|-1) » répond ℝ sauf -√2 et √2, il manque 0 (|0-1|-1 = 0), alors que « .solve |x^2-1|=1 » trouve bien 0 ; .variations corrige de son côté (revue de #4616, 2026-12-25) · preuve : à la main · à faire
 - V399 · bug visible · mathAST · « .variations (x^2)^x » écrit f'(x) = 2(x^2)^x(ln(x)+1) sur ℝ privé de 0 : ln(x) n'existe pas pour x < 0, attendu (x^2)^x(ln(x^2)+2) ; le reste de l'étude est juste (revue de #4616, 2026-12-25) · preuve : à la main · à faire
 - L269 · bug latent · jeux · award_weekly_best_bonuses : la garde « v_caller_role != 'admin' » laisse passer un compte connecté sans profil (rôle NULL) ; il pourrait déclencher les bonus de la semaine par RPC. Aucun compte sans profil en prod le 2026-12-25. Écrire « is distinct from 'admin' ». Relevé par security-auditor, 2026-12-25 · preuve : à la main · à faire
+- V400 · bug visible · typst · PDF des fiches : un calcul sur plusieurs lignes (align*) peut être coupé entre deux colonnes ou deux pages, la suite « = … » se lit seule en haut de la colonne suivante. Vu dans les corrigés de data/fiches/classiques-tspe-espace-vecteurs/classiques (corrige-1.png, exercice 1, question 2 b ; exercice 2, question 2, entre les pages 2 et 3) · preuve : à la main · à faire
+- V401 · bug visible · typst · PDF des corrigés (police Shantell) : une formule placée dans du gras (« **le volume est divisé par $27$** ») reste maigre, si bien que le résultat mis en valeur est ce qui ressort le moins ; une conclusion faite d’une seule formule n’est pas mise en valeur du tout. Vu dans data/fiches/classiques-tspe-espace-vecteurs/classiques (corrige-2.png, exercice 1, question 4 b ; corrige-1.png, question 1 a) · preuve : à la main · à faire
