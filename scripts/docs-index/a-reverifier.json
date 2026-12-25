@@ -4,27 +4,27 @@
 		{
 			"doc": "systeme/questions.md",
 			"verifie": "2026-12-13",
-			"count": 243
+			"count": 247
 		},
 		{
 			"doc": "systeme/base-de-donnees.md",
 			"verifie": "2026-12-10",
-			"count": 240
+			"count": 243
 		},
 		{
 			"doc": "systeme/ubumark.md",
 			"verifie": "2026-12-08",
-			"count": 198
+			"count": 212
 		},
 		{
 			"doc": "systeme/mathast/README.md",
 			"verifie": "2026-12-08",
-			"count": 163
+			"count": 174
 		},
 		{
 			"doc": "systeme/fiches-et-pdf.md",
 			"verifie": "2026-12-08",
-			"count": 133
+			"count": 136
 		},
 		{
 			"doc": "systeme/cours-et-chapitres.md",
@@ -39,12 +39,12 @@
 		{
 			"doc": "systeme/atelier.md",
 			"verifie": "2026-12-08",
-			"count": 98
+			"count": 102
 		},
 		{
 			"doc": "systeme/geometrie/README.md",
 			"verifie": "2026-12-08",
-			"count": 88
+			"count": 89
 		},
 		{
 			"doc": "systeme/surveillance-des-erreurs.md",
@@ -69,7 +69,7 @@
 		{
 			"doc": "systeme/utilitaires-et-demos.md",
 			"verifie": "2026-12-08",
-			"count": 53
+			"count": 56
 		},
 		{
 			"doc": "systeme/python/README.md",
@@ -87,9 +87,24 @@
 			"count": 37
 		},
 		{
+			"doc": "systeme/evaluations.md",
+			"verifie": "2026-12-13",
+			"count": 33
+		},
+		{
 			"doc": "systeme/statistiques.md",
 			"verifie": "2026-12-08",
 			"count": 33
+		},
+		{
+			"doc": "systeme/messagerie-et-moderation.md",
+			"verifie": "2026-12-08",
+			"count": 27
+		},
+		{
+			"doc": "systeme/univers-chiphre.md",
+			"verifie": "2026-12-08",
+			"count": 26
 		},
 		{
 			"doc": "systeme/outils-prof.md",
@@ -97,24 +112,9 @@
 			"count": 25
 		},
 		{
-			"doc": "systeme/messagerie-et-moderation.md",
-			"verifie": "2026-12-08",
-			"count": 24
-		},
-		{
-			"doc": "systeme/univers-chiphre.md",
-			"verifie": "2026-12-08",
-			"count": 23
-		},
-		{
 			"doc": "pratiques/environnement-de-dev.md",
 			"verifie": "2026-12-08",
-			"count": 22
-		},
-		{
-			"doc": "systeme/evaluations.md",
-			"verifie": "2026-12-13",
-			"count": 22
+			"count": 23
 		},
 		{
 			"doc": "systeme/buddy-palotins.md",
@@ -124,7 +124,7 @@
 		{
 			"doc": "systeme/serveur.md",
 			"verifie": "2026-12-09",
-			"count": 19
+			"count": 20
 		},
 		{
 			"doc": "systeme/calculatrice.md",
@@ -207,6 +207,11 @@
 			"count": 8
 		},
 		{
+			"doc": "pratiques/fiches-exercices.md",
+			"verifie": "2026-12-08",
+			"count": 7
+		},
+		{
 			"doc": "pratiques/registre-des-ecarts.md",
 			"verifie": "2026-12-08",
 			"count": 7
@@ -222,11 +227,6 @@
 			"count": 6
 		},
 		{
-			"doc": "pratiques/fiches-exercices.md",
-			"verifie": "2026-12-08",
-			"count": 6
-		},
-		{
 			"doc": "systeme/page-erreur.md",
 			"verifie": "2026-12-08",
 			"count": 6
@@ -234,7 +234,7 @@
 		{
 			"doc": "systeme/python/architecture.md",
 			"verifie": "2026-12-08",
-			"count": 5
+			"count": 6
 		},
 		{
 			"doc": "systeme/python/worker.md",
