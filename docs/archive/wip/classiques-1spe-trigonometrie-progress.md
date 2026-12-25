@@ -7,9 +7,10 @@ _Clos le 2026-12-25._
 - **État** : terminé. PR #4579 mergée et fiches écrites en prod le 2026-12-25, en brouillon : « Fonctions trigonométriques ·
   Grands classiques » `0e6c5db7` (4 exercices, 2 sections) et « Fonctions trigonométriques · Pour aller plus loin »
   `354947db` (3 exercices, 2 sections). Base contrôlée, PDF refaits depuis la base (débords : 0).
-- **En attente de David** : relecture et publication des brouillons ; garder ou non la question d'Al-Biruni (Ératosthène) ;
-  recopier dans l'éditeur la phrase sur l'école du Kerala
-  (« Approcher le sinus par un polynôme », FR et EN), précisée dans les sources après la création en prod. Vérifiée :
+- **En attente de David** : relecture et publication des brouillons.
+- **Tranché** (2026-12-25) : la question d'Al-Biruni (Ératosthène) reste.
+- **Phrase sur l'école du Kerala** (« Approcher le sinus par un polynôme ») : précisée après la création en prod, dans les
+  sources (#4586), puis en base par la migration `20261225102441_exercices_phrase_kerala.sql`. Vérifiée :
   [MacTutor](https://mathshistory.st-andrews.ac.uk/Biographies/Madhava/),
   [Wikipédia](https://en.wikipedia.org/wiki/Madhava_series) ; aucun texte conservé de Madhava ne contient ces sommes,
   d'où « attribuées à ».
