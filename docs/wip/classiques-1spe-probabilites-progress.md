@@ -1,0 +1,27 @@
+# Chantier classiques-1spe-probabilites — grands classiques des probabilités (1re spé)
+
+## Reprendre ici
+
+_Mis à jour le 2026-12-25._
+
+- **État** : mathématiques fixées et vérifiées (`CONVENTIONS.md`, `PLAN-EXERCICES.md`, `chapitre.json`, deux `plan.json`).
+- **Prochaine action** : rédaction des deux fiches, relecture des pages, simulation, essai local, PR.
+- **En attente de David** : rien.
+- **Pièges** : ni coefficient binomial ni loi binomiale dans « Grands classiques » ; Monty Hall, les deux enfants, les
+  anniversaires et le collectionneur sont réservés à d'autres niveaux.
+- **Worktree** : `../ubumaths-wt-classiques-1spe-probabilites`, branche `feat/classiques-1spe-probabilites`.
+
+## Relevé en base (prod, 2026-12-25)
+
+- Aucun des neuf sujets n'existe (recherche dans les énoncés). À marquer : « Monte-Carlo : aire sous la parabole et π »
+  `521d5f07`, « Une marche aléatoire » `eb567e6b`.
+- Notions des fiches : « Probabilités conditionnelles » et « Variables aléatoires », les deux du chapitre.
+
+## Découpage
+
+- [x] Conventions, plan, rangement
+- [ ] Rédaction « Grands classiques » (6 exercices, 6 variantes autonomes), pages relues
+- [ ] Rédaction « Pour aller plus loin » (3 exercices, 2 variantes autonomes), pages relues
+- [ ] Simulation, essai local
+- [ ] PR mergée
+- [ ] `--publier` par David, contrôle en base et PDF
