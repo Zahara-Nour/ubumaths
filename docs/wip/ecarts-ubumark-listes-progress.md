@@ -1,0 +1,46 @@
+---
+title: Lot d'écarts ubumark-listes (V388)
+date: 2026-12-25
+status: en cours
+---
+
+# Lot d'écarts `ubumark-listes`
+
+## Reprendre ici
+
+- **État** : V388 reproduit, effet mesuré sur les contenus, rien codé dans `src/`.
+- **Prochaine action** : après le oui de David à la phase 0, tests rouges dans `src/lib/ubumark/__tests__/parser/list-parser.test.ts`, puis les deux corrections ci-dessous dans `list-parser.ts`.
+- **En attente de David** : la validation de la phase 0.
+- **Pièges** : corriger seulement le rattachement casserait les tableaux (voir « Second défaut ») ; les lignes vides d'un bloc de code doivent rester.
+- **Worktree** : `../ubumaths-wt-ecarts-ubumark-listes`, branche `fix/ecarts-ubumark-listes`.
+
+## Phase 0 (proposée le 2026-12-25)
+
+- **Nominal** : dans une sous-question, un paragraphe écrit après des puces et aligné sur leur tiret (ou moins en retrait) appartient à la sous-question, pas à la dernière puce. À l'écran comme au PDF.
+- **Limite** : un paragraphe plus en retrait que le tiret reste dans la puce. Un tableau, un graphique ou un bloc de code placé là reste entier.
+- **Erreur** : aucun message neuf ; un texte mal aligné reste affiché.
+
+## Cause
+
+`parseList` calcule la marge d'un item en supposant tous ses parents du même type : une puce de
+niveau 2 attend son texte à 6 espaces, or 6 est la marge de la sous-question numérotée (3 + 3).
+Correction essayée hors du dépôt : retenir la colonne du marqueur ; une ligne à cette colonne ou
+avant, hors bloc de code, va au parent.
+
+## Second défaut, à corriger avec
+
+Les paragraphes écrits après une sous-liste (`lateContinations`) sont rangés ligne par ligne : un
+tableau devient un paragraphe par ligne, et un bloc de code perd ses lignes vides. C'est déjà vrai
+au premier niveau (sonde `parseMarkdown`, 2026-12-25). Sans cette correction, V388 corrigé
+casserait le tableau de `data/fiches/dm-vacances-eam-1spe/sol/E1-guided.md`.
+Correction essayée : garder ensemble les lignes consécutives, et les lignes vides d'un bloc ouvert.
+
+## Mesures (2026-12-25, prototype contre code actuel)
+
+- Dépôt hors `docs/` : 67 475 listes lues. V388 seul en change 21 (3 annales, 18 fichiers de
+  corrigés guidés, fr et en). Les 13 fichiers français lus un à un : chaque paragraphe déplacé conclut la
+  sous-question, aucun ne visait la puce. Les 8 fichiers `sol-en` n'ont pas été relus.
+- Second défaut : 11 listes de plus, dont 2 annales (formule sur plusieurs lignes, tableau de
+  variations), une fixture de test, et des fichiers de travail (plans, skills).
+- Prod (comptage par motif, approché) : 16 exercices ont la forme de V388 ; aucun modèle de
+  question, aucune énigme ; aucun exercice trouvé avec un tableau après des puces au premier niveau.
