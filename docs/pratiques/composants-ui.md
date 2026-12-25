@@ -123,6 +123,11 @@ l'annonce pas. Dans un test : `page.getByRole('combobox', { name: … })`, jamai
 s'ouvre sous la couche du dialog et ne se clique pas (page d'organisation d'une école, lot
 `selects-natifs`).
 
+**Hauteur de la liste** : 24rem au plus, et jamais plus que la place restante à l'écran
+(`--bits-select-content-available-height`, donnée par Bits UI). Une classe passée par
+`contentProps.class` remplace celle du composant : y garder ce même `max-h-[min(…)]`, sinon les
+derniers choix sortent d'un écran de téléphone (E125).
+
 **Garde** : `pnpm lint` (règle `no-restricted-syntax` d'`eslint.config.js`) refuse `<select>` et
 `<input type="checkbox">` natifs dans les `.svelte`, hors `ui/` (Shadcn) et pages `/dev/`.
 
