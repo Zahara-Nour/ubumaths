@@ -425,6 +425,8 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   le temps réel passe par `notificationsRealtime` ([realtime.md](realtime.md)).
 - Affichage : `src/lib/components/notifications/NotificationBanner.svelte` et
   `NotificationDropdown.svelte` (montés par `src/routes/(protected)/dashboard/+layout.svelte`) ;
+  au téléphone, le bandeau passe les flèches et le lien sous le texte et ne montre que la croix
+  (« Fermer », qui marque comme lue ; « Marquer comme lue » paraît dès 768 px) ;
   page `src/routes/(protected)/dashboard/notifications/+page.svelte` (message rendu par
   `{@html}` après `sanitizeNotificationHtml` de `src/lib/utils/sanitize-notification.ts`,
   résumé quotidien par `src/lib/utils/notification-formatters.ts`). Le clic sur une

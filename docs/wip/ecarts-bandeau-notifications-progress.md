@@ -1,7 +1,7 @@
 ---
 title: Lot d'écarts bandeau-notifications (V384)
 date: 2026-12-25
-status: phase 0, question posée à David
+status: V384 corrigé, PR à merger
 ---
 
 # Lot `bandeau-notifications` : V384
@@ -10,9 +10,9 @@ status: phase 0, question posée à David
 
 _Mis à jour le 2026-12-25, avant toute PR._
 
-- **État** : V384 vérifié à l'écran, toujours vrai. Aucun code écrit.
-- **Prochaine action** : après la réponse de David, test de vérif rouge dans `e2e/verifs/pages-paquet8.spec.ts` (à côté de V376), puis `NotificationBanner.svelte`.
-- **En attente de David** : disposition au téléphone, A (la croix seule) ou B (tous les boutons).
+- **État** : V384 corrigé (choix A de David, 2026-12-25), tests V384 verts, rendu vu à 390 px et sur ordinateur.
+- **Prochaine action** : PR verte → merger, puis clore le lot (registre, `ecarts-lots.md`, archiver ce journal).
+- **En attente de David** : rien.
 - **Pièges en cours** : `[data-hors-capture]` existe ailleurs dans la page, viser `main [data-hors-capture].sticky.border-b` ; décor sans écrire en base : intercepter `**/api/notifications/unread?**`.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-bandeau-notifications`, `fix/ecarts-bandeau-notifications`.
 
@@ -32,3 +32,7 @@ _Mis à jour le 2026-12-25, avant toute PR._
 - **B** : comme A, avec « Marquer comme lue » gardé ; une ligne de plus. Hauteur 177 px.
 
 Dans les deux cas, l'ordinateur ne change pas.
+
+## Décision et correction (2026-12-25)
+
+David suit la recommandation : **A**. Sous 768 px (`md`), la rangée se replie : texte et croix, puis flèches et lien ; « Marquer comme lue » masqué. À 768 px, positions identiques à avant. Tests « V384 » dans `e2e/verifs/pages-paquet8.spec.ts` (390 et 320 px rouges avant, ordinateur en témoin). Pas de revue : correctif d'UI court, sans logique.
