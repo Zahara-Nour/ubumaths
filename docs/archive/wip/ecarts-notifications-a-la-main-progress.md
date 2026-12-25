@@ -1,7 +1,7 @@
 ---
 title: Écarts, lot notifications-a-la-main
 date: 2026-12-25
-status: pages supprimées, vérifications et revues en cours
+status: clos, #4614 mergée le 2026-12-25
 ---
 
 # Chantier `ecarts-notifications-a-la-main`
@@ -10,13 +10,12 @@ status: pages supprimées, vérifications et revues en cours
 
 _Mis à jour le 2026-12-25._
 
-- **État** : les deux pages d'envoi et le code qui ne servait qu'à elles sont supprimés sur la branche
-- **Prochaine action** : vérifications, revues, PR, merge ; puis barrer L267 et D37, inscrire la policy
-  d'insertion du prof devenue inutile (migration à présenter à part)
-- **En attente de David** : rien
-- **Pièges** : la policy « Teachers can create notifications for their classes » reste en base ; ses
-  preuves restent dans `tests/integration/ecarts-messagerie.test.ts`
-- **Worktree / branche** : `../ubumaths-wt-ecarts-notifications-a-la-main`, `fix/ecarts-notifications-a-la-main`
+- **État** : lot fini. Pages d'envoi à la main (prof, admin) supprimées par #4614 ; L267 reste ouvert
+  au registre jusqu'à la mise en prod, D37 clos (sans objet)
+- **Prochaine action** : aucune. Suite inscrite : L268, lot `notifications-droits-base`
+- **En attente de David** : `pnpm deploy:prod`, puis barrer L267
+- **Pièges** : les policies d'écriture du prof et de l'admin sur `notifications` sont encore en base
+- **Worktree / branche** : retirés au merge
 
 ## Constats
 
