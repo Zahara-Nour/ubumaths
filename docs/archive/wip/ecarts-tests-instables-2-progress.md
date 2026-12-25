@@ -1,18 +1,18 @@
 ---
 title: Lot d'écarts tests-instables-2 (L266)
 date: 2026-12-25
-status: en cours
+status: clos (#4607)
 ---
 
 # Lot tests-instables-2
 
 ## Reprendre ici
 
-- **État** : L266 corrigé (test seulement), PR à merger.
-- **Prochaine action** : après le merge, barrer L266 au registre, clore le lot, archiver ce journal.
+- **État** : lot clos, L266 corrigé (#4607 mergée le 2026-12-25) et barré au registre.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
 - **Pièges** : MathLive répond `hasFocus() = true` 60 ms avant d'avoir le vrai focus.
-- **Worktree** : `../ubumaths-wt-ecarts-tests-instables-2`, branche `fix/ecarts-tests-instables-2`.
+- **Worktree** : retiré.
 
 ## Journal
 
