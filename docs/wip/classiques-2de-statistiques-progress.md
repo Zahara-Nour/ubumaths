@@ -1,19 +1,19 @@
 ---
 title: Chantier classiques-2de-statistiques — grands classiques de « Comparer deux séries » (2de)
 date: 2026-12-25
-status: PR ouverte
+status: mergée, publication en attente
 ---
 
 # Chantier classiques-2de-statistiques — grands classiques de « Comparer deux séries : moyenne, médiane, dispersion » (2de)
 
 ## Reprendre ici
 
-- **État** : fiche « Indicateurs · Grands classiques » rédigée et vérifiée (2 sections, 5 exercices, 5 variantes autonomes) ; PR ouverte.
-- **Prochaine action** : merger, puis `--publier` par David, puis contrôle en base et PDF, puis clore le lot.
-- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-2de-statistiques --publier` depuis le dépôt principal à jour.
+- **État** : #4644 mergée le 2026-12-25 ; fiche « Indicateurs · Grands classiques » (2 sections, 5 exercices) pas encore écrite en prod.
+- **Prochaine action** : après `--publier`, contrôle en base (5 exercices, 2 sections, brouillon), PDF par `regen-depuis-base.ts`, ligne dans `fiches-exercices.md` § 1, lot « fait », journal archivé.
+- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-2de-statistiques --publier`, depuis le dépôt principal.
 - **Pièges** : un seul script commun, ne pas le modifier ; `fiche:verifier` depuis le worktree : `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ;
   ne jamais `git add -f` un dossier entier (PDF et PNG) ; `--publier` : David seul.
-- **Worktree** : `../ubumaths-wt-classiques-2de-statistiques`, branche `feat/classiques-2de-statistiques`.
+- **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
@@ -30,7 +30,7 @@ status: PR ouverte
 - [x] Conventions, plan, rangement
 - [x] Rédaction (5 exercices, 5 variantes autonomes), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
+- [x] PR mergée (#4644)
 - [ ] `--publier` par David, contrôle en base et PDF
 
 ## Vérifications (2026-12-25)
