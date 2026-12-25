@@ -43,7 +43,7 @@ Catégorie `application`. Sections : S1 « Bien compter les issues », S2 « Une
 - **C05 « L'erreur du procureur »** (S2, A) — Histoire : en 1904, les mathématiciens Appell, Darboux et Poincaré ont dénoncé dans un rapport un mauvais usage des probabilités dans l'affaire
   Dreyfus. Affaire imaginaire : une trace est relevée ; elle correspond au coupable à coup sûr, et à une personne innocente prise au hasard avec la probabilité 1/10 000. La ville compte
   200 001 personnes : le coupable (un seul, il en fait partie) et 200 000 innocents. Un fichier donne une personne dont la trace correspond ; on n'a aucun autre indice : on suppose
-  qu'elle est choisie au hasard parmi celles qui correspondent. Procureur : « une personne innocente n'avait qu'une chance sur 10 000 de correspondre ; la probabilité que l'accusé soit innocent est
+  qu'elle est un habitant pris au hasard, dont on sait seulement que la trace correspond. Procureur : « une personne innocente n'avait qu'une chance sur 10 000 de correspondre ; la probabilité que l'accusé soit innocent est
   donc 1/10 000 ». T « la trace correspond », I « la personne est innocente ». (1) Traduire : P_I(T) = 1/10 000 ; le procureur parle de P_T(I). (2) Tableau d'effectifs attendus (en moyenne) : innocents
   20 correspondent, 199 980 non ; coupable 1, 0 ; total 21, 199 980. P_T(I) = 20/21 ≈ 0.952. (3) L'erreur de la défense : « 21 personnes correspondent, donc la trace ne
   sert à rien » : avant 1/200 001, après 1/21 : multipliée par 200 001/21 = 66 667/7 ≈ 9 524. (4) D'autres indices réduisent les suspects au coupable et N innocents : N/10 000 innocents attendus,
