@@ -8,12 +8,12 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : les deux fiches sont rédigées et relues (72 pages), simulation et essai local réussis, PR ouverte.
-- **Prochaine action** : après le merge, `--publier` (David seul), puis contrôle en base, PDF, clôture.
-- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-2de-droites --publier`.
+- **État** : les deux fiches sont rédigées et relues (72 pages), simulation et essai local réussis, PR #4638 mergée. Rien encore en prod.
+- **Prochaine action** : `--publier` (David seul), puis contrôle en base, PDF, clôture.
+- **En attente de David** : depuis le dépôt principal, `! pnpm classiques:creer data/fiches/classiques-2de-droites --publier`.
 - **Pièges** : notion « équations de droites » seule (titre composé) ; un seul script commun, ne pas le modifier ; `fiche:verifier` depuis le worktree :
   `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais `git add -f` un dossier entier (PDF et PNG).
-- **Worktree** : `../ubumaths-wt-classiques-2de-droites`, branche `feat/classiques-2de-droites`.
+- **Worktree** : retiré après le merge ; la clôture est de la doc, sur `main`.
 
 ## Décisions
 
@@ -33,5 +33,5 @@ status: en cours
 - [x] Rédaction « Grands classiques » (4 exercices, 4 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (2 exercices, 2 variantes autonomes), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
+- [x] PR mergée (#4638, 2026-12-25)
 - [ ] `--publier` par David, contrôle en base et PDF
