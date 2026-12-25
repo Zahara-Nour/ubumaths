@@ -36,6 +36,7 @@ import type { ContentLocale } from '#lib/types/locale.ts';
 import { createSafeEvaluator } from '#lib/mathAST/eval/compile.ts';
 import { sampleFunction } from '#lib/geometry-core/viewport/sampler.ts';
 import { computeGridStep } from '#lib/geometry-core/viewport/grid.ts';
+import { placePointNames, type PointNamePlace } from './courbe-point-names';
 import { computeCobwebPath, createRecurrenceFunctionEvaluator } from '#lib/grapheur/sequence.ts';
 
 // ============================================================================
@@ -119,7 +120,8 @@ export interface CourbeScene {
 	curves: SceneCurve[];
 	endpoints: SceneEndpoint[];
 	sequences: SceneSequence[];
-	points: { name: string; x: number; y: number }[];
+	/** Points nommés, avec la place de leur nom (coin libre, ou contour) */
+	points: ({ name: string; x: number; y: number } & PointNamePlace)[];
 	/** Vecteurs donnés (`vecteurs:`) : flèches entre points de la fenêtre, nom '' sans nom */
 	vectors: { name: string; from: ScenePoint; to: ScenePoint }[];
 	asymptotes: { from: ScenePoint; to: ScenePoint }[];
@@ -821,7 +823,7 @@ export function buildCourbeScene(input: CourbeSpec, options: CourbeSceneOptions 
 		y >= w.yMin - EPSILON &&
 		y <= w.yMax + EPSILON;
 
-	const points: CourbeScene['points'] = [];
+	const points: { name: string; x: number; y: number }[] = [];
 	for (const p of spec.points) {
 		if (inside(p.x, p.y)) {
 			points.push({ name: p.name, x: clean(p.x), y: clean(p.y) });
@@ -1048,20 +1050,82 @@ export function buildCourbeScene(input: CourbeSpec, options: CourbeSceneOptions 
 		};
 	}
 
+	const ticks: CourbeScene['ticks'] = {
+		x: ticksFor(xs, xStep, yAxisX, xLabelsY === xAxisY),
+		y: ticksFor(ys, yStep, xAxisY)
+	};
+
+	// Noms des points : le premier coin que rien ne traverse
+	const staircases = sequences.flatMap((s) => s.staircase ?? []);
+	const names = placePointNames(
+		points,
+		{
+			lines: [
+				[
+					{ x: w.xMin, y: xAxisY },
+					{ x: w.xMax, y: xAxisY }
+				],
+				[
+					{ x: yAxisX, y: w.yMin },
+					{ x: yAxisX, y: w.yMax }
+				],
+				...curves.flatMap((c) => c.polylines),
+				...tangents.flatMap((t) => t.line),
+				...asymptotes.map((a) => [a.from, a.to]),
+				...vectors.map((v) => [v.from, v.to]),
+				...data.polylines,
+				...(rightAxis?.polylines ?? []),
+				...staircases.flatMap((s) => [
+					...s.curve,
+					...s.diagonal,
+					...s.steps,
+					...s.guides.map((g) => [g.from, g.to])
+				])
+			],
+			discs: [
+				...points,
+				...endpoints,
+				...tangents.map((t) => t.point),
+				...data.marks,
+				...(rightAxis?.marks ?? []),
+				...sequences.flatMap((s) => s.terms),
+				...staircases.flatMap((s) => s.start ?? [])
+			],
+			numbers: [
+				...ticks.x.map((t) => ({
+					x: t.value,
+					y: xLabelsY,
+					text: t.label,
+					side: 'below' as const
+				})),
+				...ticks.y.map((t) => ({ x: yAxisX, y: t.value, text: t.label, side: 'left' as const })),
+				...(originVisible ? [{ x: 0, y: 0, text: 'O', side: 'corner' as const }] : []),
+				...staircases.flatMap((s) =>
+					s.termLabels.map((l) => ({ x: l.x, y: xAxisY, text: `u${l.n}`, side: 'rank' as const }))
+				)
+			],
+			curveNames: curveLabels.map((l) => ({
+				x: l.x,
+				y: l.y,
+				text: `${l.label.base}${l.label.sub ?? ''}`,
+				below: l.below
+			}))
+		},
+		w,
+		input.size
+	);
+
 	return {
 		window: { ...w },
 		pixelSize: { width, height },
 		grid: { xStep, yStep, xs, ys },
 		axes: { xAxisY, yAxisX, xLabelsY },
 		originVisible,
-		ticks: {
-			x: ticksFor(xs, xStep, yAxisX, xLabelsY === xAxisY),
-			y: ticksFor(ys, yStep, xAxisY)
-		},
+		ticks,
 		curves,
 		endpoints,
 		sequences,
-		points,
+		points: points.map((p, i) => ({ ...p, ...names[i] })),
 		vectors,
 		asymptotes,
 		areas,

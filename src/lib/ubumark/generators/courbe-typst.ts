@@ -16,9 +16,11 @@
  * @module ubumark/generators/courbe-typst
  */
 
-import { COURBE_COLORS, type CourbeLabel, type CourbeNode, type CourbeSize } from '../types/courbe';
+import { COURBE_COLORS, type CourbeLabel, type CourbeNode } from '../types/courbe';
 import { namedColorTable, namedColorTypst } from '#lib/theme/named-colors.ts';
 import { buildCourbeScene, type ScenePoint } from '../utils/courbe-scene';
+import { COURBE_WIDTH_CM, POINT_NAME_GAP_CM } from '../utils/courbe-point-names';
+import { cetzAnchor, labelDirection } from '#lib/geometry-core/rendering/label-placement.ts';
 import { solvedOverlay } from '../utils/courbe-solution';
 
 // ============================================================================
@@ -31,16 +33,15 @@ export interface CourbeTypstOptions {
 }
 
 /** Largeur du cadre en cm ; une colonne de fiche fait ~8,7 cm. Partagée avec les diagrammes statistiques. */
-export const WIDTH_CM: Record<CourbeSize, number> = {
-	petite: 4.5,
-	moyenne: 6.5,
-	grande: 7.6
-};
+export const WIDTH_CM = COURBE_WIDTH_CM;
 
 const ASPECT_RATIO = 3 / 4;
 
 /** Variante claire de la palette commune des figures : celle de l'écran en mode clair */
 const TYPST_COLORS = namedColorTable(COURBE_COLORS, namedColorTypst);
+
+/** Contour qui interrompt les tracés autour d'un texte : le même texte, dessiné dessous */
+const HALO = ', stroke: 2.2pt + white';
 
 const UNAVAILABLE =
 	'#block(stroke: 0.5pt + luma(160), inset: 6pt, radius: 3pt)[Figure indisponible]';
@@ -183,28 +184,36 @@ export function generateCourbeTypst(node: CourbeNode, options: CourbeTypstOption
 	lines.push('  // graduations');
 	// Courbe de données sous 0 : les nombres sous le cadre, les traits sur l'axe (outil 116)
 	const xLabels = Y(scene.axes.xLabelsY);
+	// Les nombres s'écrivent plus bas, par-dessus les tracés
+	const numbers: string[] = [];
+	const pushNumber = (at: string, anchor: string, label: string, style = '') => {
+		for (const halo of [HALO, '']) {
+			numbers.push(
+				`  content(${at}, anchor: "${anchor}", text(size: 6.5pt${style}${halo})[${label}])`
+			);
+		}
+	};
 	for (const t of scene.ticks.x) {
 		const x = X(t.value);
 		lines.push(
 			`  line((${x}, ${fmt(Number(ax) - 0.06)}), (${x}, ${fmt(Number(ax) + 0.06)}), stroke: 0.5pt)`
 		);
-		lines.push(
-			`  content((${x}, ${fmt(Number(xLabels) - 0.1)}), anchor: "north", text(size: 6.5pt)[${t.label}])`
-		);
+		pushNumber(`(${x}, ${fmt(Number(xLabels) - 0.1)})`, 'north', t.label);
 	}
 	for (const t of scene.ticks.y) {
 		const y = Y(t.value);
 		lines.push(
 			`  line((${fmt(Number(ay) - 0.06)}, ${y}), (${fmt(Number(ay) + 0.06)}, ${y}), stroke: 0.5pt${leftStroke})`
 		);
-		lines.push(
-			`  content((${fmt(Number(ay) - 0.1)}, ${y}), anchor: "east", text(size: 6.5pt${leftPaint ? `, fill: ${leftPaint}` : ''})[${t.label}])`
+		pushNumber(
+			`(${fmt(Number(ay) - 0.1)}, ${y})`,
+			'east',
+			t.label,
+			leftPaint ? `, fill: ${leftPaint}` : ''
 		);
 	}
 	if (scene.originVisible) {
-		lines.push(
-			`  content((${fmt(Number(ay) - 0.1)}, ${fmt(Number(ax) - 0.1)}), anchor: "north-east", text(size: 6.5pt)[O])`
-		);
+		pushNumber(`(${fmt(Number(ay) - 0.1)}, ${fmt(Number(ax) - 0.1)})`, 'north-east', 'O');
 	}
 
 	// Asymptotes
@@ -226,6 +235,9 @@ export function generateCourbeTypst(node: CourbeNode, options: CourbeTypstOption
 		}
 	}
 
+	/** Disques des tracés : écrits après les nombres des axes, qui les couvriraient */
+	const discs: string[] = [];
+
 	// Courbe de données : ligne brisée, un disque par point visible
 	for (const poly of scene.data.polylines) {
 		lines.push('  // données');
@@ -234,8 +246,8 @@ export function generateCourbeTypst(node: CourbeNode, options: CourbeTypstOption
 		);
 	}
 	for (const p of scene.data.marks) {
-		lines.push('  // point de données');
-		lines.push(
+		discs.push('  // point de données');
+		discs.push(
 			`  circle(${P(p)}, radius: 0.06, fill: ${TYPST_COLORS[scene.dataColor]}, stroke: none)`
 		);
 	}
@@ -249,8 +261,8 @@ export function generateCourbeTypst(node: CourbeNode, options: CourbeTypstOption
 			);
 		}
 		for (const p of right.marks) {
-			lines.push('  // point de données de droite');
-			lines.push(`  circle(${P(p)}, radius: 0.06, fill: ${paint}, stroke: none)`);
+			discs.push('  // point de données de droite');
+			discs.push(`  circle(${P(p)}, radius: 0.06, fill: ${paint}, stroke: none)`);
 		}
 	}
 
@@ -263,15 +275,15 @@ export function generateCourbeTypst(node: CourbeNode, options: CourbeTypstOption
 				`  line(${path(poly)}, stroke: (paint: ${color}, thickness: 0.8pt, dash: "dashed"))`
 			);
 		}
-		lines.push(`  // contact ${t.functionName}`);
-		lines.push(`  circle(${P(t.point)}, radius: 0.05, fill: ${color}, stroke: none)`);
+		discs.push(`  // contact ${t.functionName}`);
+		discs.push(`  circle(${P(t.point)}, radius: 0.05, fill: ${color}, stroke: none)`);
 	}
 
 	// Bornes du domaine
 	for (const e of scene.endpoints) {
 		const color = TYPST_COLORS[e.color];
-		lines.push('  // borne');
-		lines.push(
+		discs.push('  // borne');
+		discs.push(
 			`  circle(${P(e)}, radius: 0.065, fill: ${e.open ? 'white' : color}, stroke: 0.7pt + ${color})`
 		);
 	}
@@ -307,8 +319,8 @@ export function generateCourbeTypst(node: CourbeNode, options: CourbeTypstOption
 		}
 		// Escalier à construire : u₀ marqué sur l'axe, l'élève trace la suite à la main
 		if (st.start) {
-			lines.push(`  // départ ${seq.name}`);
-			lines.push(`  circle(${P(st.start)}, radius: 0.06, fill: ${color}, stroke: none)`);
+			discs.push(`  // départ ${seq.name}`);
+			discs.push(`  circle(${P(st.start)}, radius: 0.06, fill: ${color}, stroke: none)`);
 		}
 		// Sous les graduations de l'axe des abscisses
 		for (const l of st.termLabels) {
@@ -318,6 +330,9 @@ export function generateCourbeTypst(node: CourbeNode, options: CourbeTypstOption
 			);
 		}
 	}
+
+	// Nombres des axes, par-dessus les tracés : le contour blanc les garde lisibles
+	lines.push('  // nombres', ...numbers, ...discs);
 
 	// Termes des suites : un disque par terme, non reliés
 	for (const seq of scene.sequences) {
@@ -332,9 +347,14 @@ export function generateCourbeTypst(node: CourbeNode, options: CourbeTypstOption
 	for (const p of scene.points) {
 		lines.push(`  // point ${p.name}`);
 		lines.push(`  circle(${P(p)}, radius: 0.05, fill: black, stroke: none)`);
-		lines.push(
-			`  content((${fmt(Number(X(p.x)) + 0.08)}, ${fmt(Number(Y(p.y)) + 0.08)}), anchor: "south-west", text(size: 8pt, style: "italic")[${p.name}])`
-		);
+		const dir = labelDirection(p.corner);
+		const nameX = fmt(Number(X(p.x)) + dir.ux * POINT_NAME_GAP_CM);
+		const nameY = fmt(Number(Y(p.y)) + dir.uy * POINT_NAME_GAP_CM);
+		for (const halo of p.halo ? [HALO, ''] : ['']) {
+			lines.push(
+				`  content((${nameX}, ${nameY}), anchor: "${cetzAnchor(dir)}", text(size: 8pt, style: "italic"${halo})[${p.name}])`
+			);
+		}
 	}
 
 	// Vecteurs donnés : flèche noire, nom en italique près du milieu, à gauche du sens

@@ -1,19 +1,20 @@
 ---
 title: Lot typst-courbes — noms et graduations imprimés sur la courbe
 date: 2026-12-25
-status: phase 0, forme à trancher par David
+status: codé et relu, PR ouverte
 ---
 
 # Lot `typst-courbes` (V379)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-25, avant toute PR._
+_Mis à jour le 2026-12-25, à l'ouverture de la PR._
 
-- **État** : V379 vérifié, vrai au PDF **et à l'écran** ; rien codé.
-- **Prochaine action** : après la réponse de David, tests rouges, puis code.
-- **En attente de David** : la forme (question ci-dessous).
-- **Pièges** : l'écran a un thème sombre, le contour doit prendre la couleur du fond, pas du blanc.
+- **État** : V379 corrigé à l'écran et au PDF, relu, vérifié à l'écran (clair, sombre, iPhone) et au PDF.
+- **Prochaine action** : CI verte → `pnpm pr:merger`, puis barrer V379 et clore le lot.
+- **En attente de David** : rien.
+- **Pièges** : les nombres des axes se dessinent après les tracés mais avant les disques (sinon ils
+  effacent une borne de domaine).
 - **Worktree / branche** : `../ubumaths-wt-ecarts-typst-courbes`, `fix/ecarts-typst-courbes`.
 
 ## Constat (2026-12-25)
@@ -38,4 +39,9 @@ Proposition, à l'écran et au PDF :
 2. graduation : elle ne bouge pas (elle doit rester en face de son trait), passe au-dessus de la
    courbe, avec un contour couleur du fond qui interrompt la courbe autour du nombre.
 
-Réponse : _en attente_.
+Réponse : **oui** (David, 2026-12-25).
+
+## Revue (2026-12-25)
+
+Trois remarques, corrigées : disques sous les nombres ; « O », noms de courbes, rangs u_k et u₀ absents
+des obstacles. Les 120 blocs `courbe` distincts de `data/` compilent avec le compilateur de la production.
