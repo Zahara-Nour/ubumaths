@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V395 · L267 · M82 · C71 · D62 · T62 · E125
+Derniers numéros : V396 · L267 · M82 · C71 · D62 · T62 · E125
 
 ## Écarts
 
@@ -871,3 +871,4 @@ Derniers numéros : V395 · L267 · M82 · C71 · D62 · T62 · E125
 - V393 · bug visible · figures PDF · Bloc figure, PDF : `cercle(…, remplissage="bleu", opacite_fond=1)` s'imprime vide (`fill: none` écrit en dur pour les cercles dans `export-typst.ts`), alors que `polygone` garde son fond. Relevé en dessinant le collier de perles des classiques de dénombrement (figure redessinée sans fond) · preuve : commande `! grep -q "radius: .*stroke}, fill: none" src/lib/geometry-core/rendering/export-typst.ts` · à faire
 - V394 · bug visible · typst · PDF des fiches : une intégrale écrite \displaystyle\int au fil du texte, ou dans un align*, s’imprime en petit, bornes sur le côté ; seule celle d’une formule centrée $$…$$ est grande. Cause : le générateur efface \displaystyle (typst-generator.ts, replace(/\\displaystyle/g)) et n’enveloppe pas la cellule de l’align* dans display(…). Même famille que V391. Vu sur data/fiches/classiques-tspe-integration, reproduit sur une mini-fiche · preuve : à la main · à faire
 - V395 · bug visible · typst · PDF des fiches : dans une question, un tableau markdown placé juste après une liste à puces sort en texte brut (« | a | b | »), sans alerte de fiche:verifier. Sans la liste avant, le tableau est juste. Sans doute lié à V388 (paragraphe après des puces). Reproduit sur une mini-fiche · preuve : à la main · à faire
+- V396 · bug visible · typst · PDF des fiches : une lettre collée à un coefficient binomial (« n\dbinom{n}{n} », LaTeX valide, bien rendu à l’écran) s’imprime « nbinom(n,n) » : le remplacement de \binom dans src/lib/ubumark/generators/typst-generator.ts (~l. 3408) ne met pas d’espace devant « binom » ; contourné par \times dans classiques-tspe-denombrement (2026-12-25) · preuve : à la main · à faire
