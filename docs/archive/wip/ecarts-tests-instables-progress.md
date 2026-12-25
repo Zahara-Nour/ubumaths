@@ -1,18 +1,18 @@
 ---
 title: Lot d'écarts tests-instables (L262, L263)
 date: 2026-12-25
-status: en cours
+status: clos (#4589)
 ---
 
 # Lot d'écarts `tests-instables`
 
 ## Reprendre ici
 
-- **État** : L262 et L263 corrigés sur la branche, vérifiés ; PR à ouvrir puis à merger.
-- **Prochaine action** : après le merge, barrer L262 et L263 au registre, clore le lot dans `ecarts-lots.md`, archiver ce journal.
+- **État** : lot clos, L262 et L263 corrigés (#4589 mergée le 2026-12-25) et barrés au registre.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien (lot sans décision).
 - **Pièges** : le nom du navigateur (`test.info().project.name`) ne se lit que dans un test ou un hook, pas au chargement du fichier.
-- **Worktree** : `../ubumaths-wt-ecarts-tests-instables`, branche `fix/ecarts-tests-instables`.
+- **Worktree** : retiré.
 
 ## L262
 
