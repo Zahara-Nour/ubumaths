@@ -6,8 +6,7 @@ _Mis à jour le 2026-12-25 : PR 2 prête._
 
 - **État** : #4569 en prod (0.177.0). PR 2 écrite : migration `20261225070839_exercices_retrait_colonne_variables`,
   revues sans finding bloquant restant.
-- **Prochaine action** : suite d'intégration complète, `types:cliquet` et `check:incremental` à voir verts (lancés, pas
-  encore finis au moment de ce commit), puis pousser et ouvrir la PR. CI verte et go de David sur le retrait : merge, `db:migrate` depuis `main` (lister avant),
+- **Prochaine action** : PR ouverte, NE PAS merger sans le go de David. CI verte et go reçu : merge, `db:migrate` depuis `main` (lister avant),
   contrôle en prod, clore L247 et le lot.
 - **En attente de David** : le go final, la migration étant destructive.
 - **Pièges** : `supabase db push` refuse un `lock table` nu (25P01) : il est dans un bloc `do`. Avant de revenir à une
@@ -76,3 +75,5 @@ Revue des deux PR : `code-reviewer` + `security-auditor`.
 - Fonctions recréées à partir des définitions de la prod (empreintes comparées), mêmes appelants.
 - Décor `e2e/verifs/blocs-paquet6.spec.ts` : recopiait la colonne en SQL, corrigé.
 - `security-auditor` et `code-reviewer` : aucun finding bloquant restant.
+- Intégration complète : 11 478 verts, 1 rouge (compteur de fonctions d'`anon-option-b`), corrigé et rejoué vert avec les
+  fichiers touchés (622 verts). Types : 0 erreur, cliquet tenu.
