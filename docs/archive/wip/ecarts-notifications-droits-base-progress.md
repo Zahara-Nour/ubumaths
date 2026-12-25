@@ -1,7 +1,7 @@
 ---
 title: Écarts, lot notifications-droits-base
 date: 2026-12-25
-status: migration et tests écrits, PR à ouvrir, merge en attente de David
+status: clos, #4621 mergée et migration appliquée le 2026-12-25
 ---
 
 # Chantier `ecarts-notifications-droits-base`
@@ -10,15 +10,12 @@ status: migration et tests écrits, PR à ouvrir, merge en attente de David
 
 _Mis à jour le 2026-12-25._
 
-- **État** : question d'accès tranchée (oui). Tests, migration `20261225141639` et doc écrits
-- **Prochaine action** : PR ouverte, CI verte, puis attendre David ; après son go : merge,
-  `db:migrate`, barrer L268
-- **En attente de David** : (1) `pnpm deploy:prod` de #4614, **avant** la migration ; (2) son go pour
-  merger et appliquer
-- **Pièges** : migration de type `DROP POLICY` : ne pas merger sans le go de David (`db:migrate`
-  pousse toutes les migrations en attente)
-- **Worktree / branche** : `../ubumaths-wt-ecarts-notifications-droits-base`,
-  `fix/ecarts-notifications-droits-base`
+- **État** : lot fini. #4621 mergée, migration `20261225141639` appliquée en prod après la v0.180.0 ;
+  droits relus en prod : `anon` et `authenticated` n'ont plus que SELECT, 44 notifications intactes
+- **Prochaine action** : aucune. L267 et L268 clos ; relevé en passant : L269 (garde du bonus
+  hebdomadaire), à ranger dans un lot
+- **En attente de David** : rien
+- **Worktree / branche** : retirés au merge
 
 ## Constats (2026-12-25)
 
