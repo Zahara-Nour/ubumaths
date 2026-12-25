@@ -31,7 +31,6 @@ import {
 } from '../helpers/database/trigger-test-helpers';
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { TestData } from '../helpers/database/test-data-factory';
-import { createNotification } from '#lib/server/notifications.ts';
 import type { Database } from '#lib/types/database.ts';
 
 // Types
@@ -257,34 +256,17 @@ describe('preuves des écarts — messagerie, avertissements, carnet (base local
 	});
 
 	describe('notification nominative à un élève hors-classe (D37)', () => {
-		let actif: { success: boolean; error?: string };
-		let horsClasse: { success: boolean; id?: string; error?: string };
-		let parti: { success: boolean; error?: string };
-		let unProf: { success: boolean; error?: string };
-		let directHorsClasseEcrite: boolean;
-		let directProfEcrite: boolean;
-		let directSansCibleEcrite: boolean;
+		// Identifiant de la ligne écrite, null si la base l'a refusée.
+		let actif: string | null;
+		let horsClasse: string | null;
+		let parti: string | null;
+		let unAdminVise: string | null;
+		let sansCible: string | null;
 		let luParLeHorsClasse: number;
 
 		beforeAll(async () => {
-			const viser = async (cible: string) => {
-				const resultat = await createNotification(
-					teacher,
-					{
-						title: 'Preuve',
-						message: '<p>Un mot pour toi.</p>',
-						type: 'info',
-						priority: 'normal',
-						target_type: 'users',
-						target_user_ids: [cible]
-					},
-					teacherId
-				);
-				if (resultat.id) notifications.push(resultat.id);
-				return resultat;
-			};
-			// Insertion directe : la policy du prof, sans `createNotification`.
-			const insererDirect = async (cible: string | null) => {
+			// Aucune page n'écrit plus de notification à la main : seule la policy du prof reste.
+			const viser = async (cible: string | null) => {
 				const { data, error } = await teacher
 					.from('notifications')
 					.insert({
@@ -298,7 +280,7 @@ describe('preuves des écarts — messagerie, avertissements, carnet (base local
 					})
 					.select('id');
 				for (const ligne of data ?? []) notifications.push(ligne.id);
-				return !error && (data ?? []).length > 0;
+				return error ? null : (data?.[0]?.id ?? null);
 			};
 
 			const unAdmin = (await TestData.profile().withRole('admin').create()).id;
@@ -307,10 +289,8 @@ describe('preuves des écarts — messagerie, avertissements, carnet (base local
 			actif = await viser(await nouvelEleve(classeA));
 			horsClasse = await viser(eleveHorsClasse.id);
 			parti = await viser(await nouvelEleve(classeA, 'archived'));
-			unProf = await viser(unAdmin);
-			directHorsClasseEcrite = await insererDirect(await nouvelEleve(null));
-			directProfEcrite = await insererDirect(unAdmin);
-			directSansCibleEcrite = await insererDirect(null);
+			unAdminVise = await viser(unAdmin);
+			sansCible = await viser(null);
 
 			// L'élève hors-classe lit la notification reçue, avec sa propre session.
 			const eleve = createClient<Database>(SUPABASE_URL, ANON_KEY, {
@@ -324,41 +304,33 @@ describe('preuves des écarts — messagerie, avertissements, carnet (base local
 			const { data: lues, error: lectureError } = await eleve
 				.from('notifications')
 				.select('id')
-				.eq('id', horsClasse.id ?? '00000000-0000-0000-0000-000000000000');
+				.eq('id', horsClasse ?? '00000000-0000-0000-0000-000000000000');
 			if (lectureError) throw new Error(lectureError.message);
 			luParLeHorsClasse = (lues ?? []).length;
 		});
 
 		it('témoin : un élève actif de la classe est visé', () => {
-			expect(actif).toMatchObject({ success: true });
+			expect(actif).not.toBeNull();
 		});
 
 		it('un élève sans aucune classe est visé', () => {
-			expect(horsClasse).toMatchObject({ success: true });
+			expect(horsClasse).not.toBeNull();
 		});
 
 		it('un élève dont la seule adhésion est archivée est visé', () => {
-			expect(parti).toMatchObject({ success: true });
+			expect(parti).not.toBeNull();
 		});
 
 		it('l’élève hors-classe lit la notification qui lui est adressée', () => {
 			expect(luParLeHorsClasse).toBe(1);
 		});
 
-		it('l’insertion directe vers un élève hors-classe est acceptée', () => {
-			expect(directHorsClasseEcrite).toBe(true);
-		});
-
 		it('un compte qui n’est pas un élève est refusé', () => {
-			expect(unProf.success).toBe(false);
+			expect(unAdminVise).toBeNull();
 		});
 
-		it('l’insertion directe vers un compte qui n’est pas un élève est refusée', () => {
-			expect(directProfEcrite).toBe(false);
-		});
-
-		it('l’insertion directe nominative sans aucun destinataire est refusée', () => {
-			expect(directSansCibleEcrite).toBe(false);
+		it('une notification nominative sans aucun destinataire est refusée', () => {
+			expect(sansCible).toBeNull();
 		});
 	});
 

@@ -1,7 +1,7 @@
 ---
 title: Écarts, lot notifications-a-la-main
 date: 2026-12-25
-status: phase 0, question posée à David
+status: pages supprimées, vérifications et revues en cours
 ---
 
 # Chantier `ecarts-notifications-a-la-main`
@@ -10,11 +10,12 @@ status: phase 0, question posée à David
 
 _Mis à jour le 2026-12-25._
 
-- **État** : phase 0. L267 vérifié dans le code, rien de codé
-- **Prochaine action** : attendre la réponse de David, puis coder
-- **En attente de David** : garder les deux pages d'envoi (et réparer leur formulaire) ou les supprimer ?
-- **Pièges** : le destinataire lit toute la ligne de sa notification (`target_user_ids` compris) ;
-  si on garde les pages, reste à trancher la liste des envois (une carte par envoi ou par élève)
+- **État** : les deux pages d'envoi et le code qui ne servait qu'à elles sont supprimés sur la branche
+- **Prochaine action** : vérifications, revues, PR, merge ; puis barrer L267 et D37, inscrire la policy
+  d'insertion du prof devenue inutile (migration à présenter à part)
+- **En attente de David** : rien
+- **Pièges** : la policy « Teachers can create notifications for their classes » reste en base ; ses
+  preuves restent dans `tests/integration/ecarts-messagerie.test.ts`
 - **Worktree / branche** : `../ubumaths-wt-ecarts-notifications-a-la-main`, `fix/ecarts-notifications-a-la-main`
 
 ## Constats
@@ -30,3 +31,8 @@ _Mis à jour le 2026-12-25._
 - Aucun lien de l'interface ne mène à ces pages.
 - D37 (envoi à un élève hors-classe, #3680) attend une vérification de David en prod : à revoir selon
   la réponse, le formulaire ne permettant pas l'envoi.
+
+## Décision
+
+David, 2026-12-25 : supprimer les deux pages d'envoi (prof et admin). La messagerie permet déjà
+d'écrire à tout élève, hors-classe compris. D37 devient sans objet.

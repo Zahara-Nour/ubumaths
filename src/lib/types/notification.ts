@@ -1,8 +1,8 @@
 /**
  * Notification Types
  *
- * Types for the notification system including notification creation,
- * enriched notification data, and statistics.
+ * Types for the notification system: system notification creation and
+ * enriched notification data.
  */
 
 import type { Tables } from './database';
@@ -63,23 +63,6 @@ export type SystemEventType =
 	| 'error_report_rejected';
 
 /**
- * Data required to create a new notification
- */
-export interface CreateNotificationData {
-	title: string;
-	message: string; // Rich text HTML
-	type: NotificationType;
-	priority: NotificationPriority;
-	action_label?: string;
-	action_url?: string;
-	target_type: NotificationTargetType;
-	target_roles?: string[];
-	target_class_ids?: string[];
-	target_user_ids?: string[];
-	expires_at?: string; // ISO date string, defaults to +30 days
-}
-
-/**
  * Data for creating a system notification
  */
 export interface CreateSystemNotificationData {
@@ -125,22 +108,6 @@ export interface NotificationWithDetails {
 	};
 	is_read: boolean;
 	read_at?: string;
-}
-
-/**
- * Statistics for a notification (for management pages)
- */
-export interface NotificationStats {
-	id: string;
-	title: string;
-	created_at: string;
-	type: NotificationType;
-	priority: NotificationPriority;
-	target_type: NotificationTargetType;
-	target_summary: string; // e.g., "Classe 5A (24 élèves)" or "3 élèves"
-	total_recipients: number; // Total number of potential recipients
-	read_count: number; // Number of users who read it
-	read_percentage: number; // Calculated: (read_count / total_recipients) * 100
 }
 
 /**
