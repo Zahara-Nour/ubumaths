@@ -42,7 +42,10 @@ function screenAt(root: Element, x: number, y: number) {
 	const svg = zone(root).querySelector('svg')!;
 	const rect = svg.getBoundingClientRect();
 	const scale = rect.width / svg.viewBox.baseVal.width;
-	const { width, height } = courbeFrame('moyenne');
+	const { width, height } = courbeFrame({
+		size: 'moyenne',
+		window: { xMin: 0, xMax: 1, yMin: 0, yMax: 1 }
+	});
 	return {
 		clientX: rect.left + (COURBE_PAD + ((x + 5) / 10) * width) * scale,
 		clientY: rect.top + (COURBE_PAD + ((4 - y) / 8) * height) * scale

@@ -47,7 +47,10 @@ function screenAt(root: Element, x: number, y: number) {
 	const svg = zone(root).querySelector('svg')!;
 	const rect = svg.getBoundingClientRect();
 	const scale = rect.width / svg.viewBox.baseVal.width;
-	const { width, height } = courbeFrame('moyenne');
+	const { width, height } = courbeFrame({
+		size: 'moyenne',
+		window: { xMin: 0, xMax: 1, yMin: 0, yMax: 1 }
+	});
 	return {
 		clientX: rect.left + (COURBE_PAD + ((x + 5) / 10) * width) * scale,
 		clientY: rect.top + (COURBE_PAD + ((4 - y) / 8) * height) * scale
@@ -94,6 +97,45 @@ describe('Repère à placer — le geste', () => {
 		await expect.poll(() => posed(root)).toBe(1);
 		await expect.poll(() => zone(root).getAttribute('aria-valuetext')).toBe('point A en (2 ; 3)');
 	});
+
+	it.each([
+		['haute', ['x: -1 ; 3', 'y: -5 ; 5'], { left: 0.75, top: 0.2 }],
+		['carrée', ['x: 0 ; 4', 'y: 0 ; 4'], { left: 0.5, top: 0.25 }]
+	])(
+		'repère orthonormé, fenêtre %s : le point se pose sous le doigt (D63)',
+		async (_name, window, at) => {
+			const { probe, answer } = answerProbe();
+			const parsed = node(...window, 'grille: 1', 'repere: orthonormé', 'placer: A=(2 ; 3)');
+			const screen = await render(Courbe, {
+				target: mainElement(),
+				props: { node: parsed, answers: [answer()] }
+			});
+			const slider = zone(screen.container);
+			const svg = slider.querySelector('svg')!;
+			const rect = svg.getBoundingClientRect();
+			// Cadre lu sur le dessin lui-même, pas recalculé : viewBox moins les marges
+			const box = svg.viewBox.baseVal;
+			const scale = rect.width / box.width;
+			const w = parsed.spec!.window;
+			const width = box.width - 2 * COURBE_PAD;
+			const height = box.height - 2 * COURBE_PAD;
+			expect(width / (w.xMax - w.xMin)).toBeCloseTo(height / (w.yMax - w.yMin), 6);
+			const init = {
+				bubbles: true,
+				pointerId: 1,
+				clientX: rect.left + (COURBE_PAD + at.left * width) * scale,
+				clientY: rect.top + (COURBE_PAD + at.top * height) * scale
+			};
+			slider.dispatchEvent(new PointerEvent('pointerdown', init));
+			slider.dispatchEvent(new PointerEvent('pointerup', init));
+			await expect.poll(() => probe.value).toBe('2;3');
+			// Le disque dessiné est sous le doigt
+			await expect.poll(() => posed(screen.container)).toBe(1);
+			const disc = slider.querySelector('circle.courbe-pose')!.getBoundingClientRect();
+			expect(disc.left + disc.width / 2).toBeCloseTo(init.clientX, 0);
+			expect(disc.top + disc.height / 2).toBeCloseTo(init.clientY, 0);
+		}
+	);
 
 	it('aimant : le doigt entre deux nœuds, le point va au plus proche', async () => {
 		const { probe, answer } = answerProbe();

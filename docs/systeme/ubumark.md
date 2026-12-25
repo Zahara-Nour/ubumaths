@@ -1076,6 +1076,15 @@ f(x) = x^2 - 2
 Bornes à virgule décimale permises (`x: -2,5 ; 3`, écart D40) : le point-virgule sépare les deux
 bornes, la virgule y est décimale ; de même pour `y:` et `droite:`.
 
+**Forme de la figure** (`courbe-frame.ts`, `fitCourbeFrame`) : par défaut, la fenêtre de l'auteur remplit un cadre
+4:3, donc les deux unités sont rarement égales. **Repère orthonormé** (D63, David, 2026-12-25 ;
+`courbe-orthonorme.test.ts`) : la ligne `repere: orthonormé` (nœud : `spec.orthonormal`) garde la fenêtre écrite et
+donne au cadre la forme de la fenêtre, à l'écran, au PDF et dans les repères à compléter (`placer:`, `tracer:`,
+`construire`). La figure tient dans un carré de la largeur de sa taille : fenêtre plus haute que large → figure moins
+large, jamais plus haute. Refusé : une étendue de plus de 4 fois l'autre (`COURBE_MAX_ASPECT`), une autre valeur
+qu'`orthonormé`. Le pas de grille automatique dépend du cadre : tout contrôle de nœud reçoit `orthonormal`
+(`CourbeGridSpec`). Écarté : garder le cadre 4:3 et élargir la fenêtre (l'axe montrerait plus que ce qui est écrit).
+
 **Nom d'une courbe** (`nom=\mathcal{C}_f`) : placé seul vers la droite du plus long morceau visible (`labelAnchor`,
 `courbe-scene.ts`), à l'écart des points nommés et des autres noms et, quand une des six positions essayées le
 permet, des deux axes et des autres courbes. Sous l'ancre quand la courbe monte (`below`), au-dessus sinon : il ne

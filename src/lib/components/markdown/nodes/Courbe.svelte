@@ -5,7 +5,8 @@
 	Figure d'analyse STATIQUE : SVG sans store ni interaction, dessiné depuis la
 	scène pure `buildCourbeScene` (la même que le PDF Typst).
 
-	- Repère anisotrope : la fenêtre x et y de l'auteur remplit un cadre 4:3.
+	- Repère anisotrope : la fenêtre x et y de l'auteur remplit un cadre 4:3 ; avec
+	  `repere: orthonormé`, le cadre prend la forme de la fenêtre.
 	- Suites : un disque par terme (n ; u_n), non reliés ; ou, avec `escalier`,
 	  courbe de la relation, droite y = x et escalier dans le repère (u_n ; u_{n+1}) ;
 	  avec `construire N` (question), u₀ seul : l'élève construit l'escalier

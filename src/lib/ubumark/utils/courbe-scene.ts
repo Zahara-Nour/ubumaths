@@ -36,6 +36,7 @@ import type { ContentLocale } from '#lib/types/locale.ts';
 import { createSafeEvaluator } from '#lib/mathAST/eval/compile.ts';
 import { sampleFunction } from '#lib/geometry-core/viewport/sampler.ts';
 import { computeGridStep } from '#lib/geometry-core/viewport/grid.ts';
+import { fitCourbeFrame, type CourbeFrameSpec } from './courbe-frame';
 import { placePointNames, type PointNamePlace } from './courbe-point-names';
 import { computeCobwebPath, createRecurrenceFunctionEvaluator } from '#lib/grapheur/sequence.ts';
 
@@ -105,7 +106,7 @@ export interface SceneTick {
 
 export interface CourbeScene {
 	window: CourbeWindow;
-	/** Dimensions nominales du dessin à l'écran, en px (rapport 4:3) */
+	/** Dimensions nominales du dessin à l'écran, en px (rapport 4:3, ou celui de la fenêtre si orthonormé) */
 	pixelSize: { width: number; height: number };
 	grid: { xStep: number; yStep: number; xs: number[]; ys: number[] };
 	/**
@@ -156,22 +157,25 @@ export interface CourbeSceneOptions {
 // CONSTANTES
 // ============================================================================
 
-/** Largeur à l'écran par taille, en px ; la hauteur suit en 4:3. */
+/** Largeur à l'écran par taille, en px ; la hauteur suit (`fitCourbeFrame`). */
 export const COURBE_PIXEL_WIDTH: Record<CourbeSize, number> = {
 	petite: 280,
 	moyenne: 400,
 	grande: 560
 };
 
-const ASPECT_RATIO = 3 / 4;
-
 /** Marge autour du cadre à l'écran, en px, pour les graduations et les titres d'axes */
 export const COURBE_PAD = 26;
 
+/** Ce qui décide des nœuds de la grille */
+export type CourbeGridSpec = Pick<CourbeSpec, 'window' | 'grid' | 'size' | 'orthonormal'>;
+
 /** Cadre de la figure à l'écran, en px (la fenêtre de l'auteur le remplit) */
-export function courbeFrame(size: CourbeSize): { width: number; height: number } {
-	const width = COURBE_PIXEL_WIDTH[size] ?? COURBE_PIXEL_WIDTH.moyenne;
-	return { width, height: width * ASPECT_RATIO };
+export function courbeFrame(spec: CourbeFrameSpec & Pick<CourbeSpec, 'size'>): {
+	width: number;
+	height: number;
+} {
+	return fitCourbeFrame(COURBE_PIXEL_WIDTH[spec.size] ?? COURBE_PIXEL_WIDTH.moyenne, spec);
 }
 
 /** Écart visé entre deux lignes de grille automatiques, en px */
@@ -256,12 +260,11 @@ function piTickLabel(k: number, ratio: { p: number; q: number }): string {
  * calculé sur la taille FIXE de la figure (jamais sur sa largeur à l'écran) :
  * les nœuds où l'élève pose ses points (`placer:`) sont les mêmes partout.
  */
-export function courbeGridSteps(spec: Pick<CourbeSpec, 'window' | 'grid' | 'size'>): {
+export function courbeGridSteps(spec: CourbeGridSpec): {
 	x: number;
 	y: number;
 } {
-	const width = COURBE_PIXEL_WIDTH[spec.size] ?? COURBE_PIXEL_WIDTH.moyenne;
-	const height = width * ASPECT_RATIO;
+	const { width, height } = courbeFrame(spec);
 	const w = spec.window;
 	return {
 		x:
@@ -313,7 +316,7 @@ function leftValueOf(spec: Pick<CourbeSpec, 'window' | 'droite'>, v: number): nu
 }
 
 /** Lignes de la grille de gauche qui portent une graduation (une sur `stride` au-delà de 12) */
-function labelledYs(spec: Pick<CourbeSpec, 'window' | 'grid' | 'size'>): number[] {
+function labelledYs(spec: CourbeGridSpec): number[] {
 	const step = courbeGridSteps(spec).y;
 	const ys = multiples(step, spec.window.yMin, spec.window.yMax);
 	const stride = Math.max(1, Math.ceil(ys.length / MAX_LABELS_PER_AXIS));
@@ -325,7 +328,7 @@ function labelledYs(spec: Pick<CourbeSpec, 'window' | 'grid' | 'size'>): number[
  * l'outil 115), `value` = ordonnée de gauche, `label` = valeur de droite.
  */
 export function rightAxisTicks(
-	spec: Pick<CourbeSpec, 'window' | 'grid' | 'size' | 'droite'>,
+	spec: CourbeGridSpec & Pick<CourbeSpec, 'droite'>,
 	locale: ContentLocale = 'fr'
 ): SceneTick[] {
 	if (!spec.droite) return [];
@@ -339,9 +342,7 @@ export function rightAxisTicks(
  * Graduation de droite qui ne tombe pas sur un nombre simple (plus de deux
  * décimales) : message d'erreur, sinon null.
  */
-export function rightAxisProblem(
-	spec: Pick<CourbeSpec, 'window' | 'grid' | 'size' | 'droite'>
-): string | null {
+export function rightAxisProblem(spec: CourbeGridSpec & Pick<CourbeSpec, 'droite'>): string | null {
 	if (!spec.droite) return null;
 	for (const y of labelledYs(spec)) {
 		const value = rightValueAt(spec, y);
@@ -754,11 +755,14 @@ function emptyScene(spec: CourbeSpec, width: number, height: number, message: st
  */
 export function buildCourbeScene(input: CourbeSpec, options: CourbeSceneOptions = {}): CourbeScene {
 	const locale = options.locale ?? 'fr';
-	const width = COURBE_PIXEL_WIDTH[input.size] ?? COURBE_PIXEL_WIDTH.moyenne;
-	const height = width * ASPECT_RATIO;
 	const w = input.window;
 	const problem = courbeRangeProblem(w.xMin, w.xMax) ?? courbeRangeProblem(w.yMin, w.yMax);
-	if (problem) return emptyScene(input, width, height, `Fenêtre inutilisable : ${problem}`);
+	if (problem) {
+		// Fenêtre inutilisable : sa forme ne veut rien dire, cadre par défaut
+		const frame = courbeFrame({ window: w, size: input.size });
+		return emptyScene(input, frame.width, frame.height, `Fenêtre inutilisable : ${problem}`);
+	}
+	const { width, height } = courbeFrame(input);
 
 	const spec: CourbeSpec = {
 		...input,
@@ -769,7 +773,7 @@ export function buildCourbeScene(input: CourbeSpec, options: CourbeSceneOptions 
 	};
 	const warnings: CourbeIssue[] = [];
 
-	// Grille : donnée par l'auteur, sinon calculée par axe (repère anisotrope).
+	// Grille : donnée par l'auteur, sinon calculée par axe (même pas si orthonormé).
 	const { x: xStep, y: yStep } = courbeGridSteps(spec);
 	const xs = multiples(xStep, w.xMin, w.xMax);
 	const ys = multiples(yStep, w.yMin, w.yMax);
@@ -1111,8 +1115,7 @@ export function buildCourbeScene(input: CourbeSpec, options: CourbeSceneOptions 
 				below: l.below
 			}))
 		},
-		w,
-		input.size
+		input
 	);
 
 	return {
