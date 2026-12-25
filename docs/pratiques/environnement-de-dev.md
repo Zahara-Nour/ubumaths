@@ -572,6 +572,7 @@ _Vérifié le 2026-12-08._
     `scripts/docs-index/a-reverifier.json`, rien que `pnpm check` lise. Si le job Type Check du
     dernier commit de `main` qui a une CI est **vert** (les commits de doc, sans CI, sont
     enjambés ; jamais un commit de code), celui de la version est sauté et « CI Summary » l'accepte.
+    Le verdict est lu dans le run que le push de `main` a lancé, jamais dans celui d'une PR.
     En cours (`deploy:prod` n'attend pas la CI allégée de `main`), rouge, absent, GitHub illisible,
     ou un autre fichier touché par le commit de version : il tourne. La raison est écrite dans le
     journal de la porte de la CI.

@@ -15,7 +15,9 @@
  * - jamais plus loin qu'un commit de code : sur main, un run en attente peut
  *   être remplacé par le suivant, son commit n'a alors aucun verdict ;
  * - un quatrième fichier, ou une autre ligne de `package.json` : il tourne ;
- * - hors commit de version poussé sur main : il tourne.
+ * - hors commit de version poussé sur main : il tourne ;
+ * - le verdict est lu dans le run que le PUSH de main a lancé, jamais dans
+ *   celui d'une PR qui porterait le même sha (avance rapide).
  *
  * Dépôt jetable ; `gh` est un bouchon qui lit l'état de chaque commit dans un
  * fichier. git ne tourne jamais hors du dossier jetable.
@@ -113,16 +115,42 @@ beforeEach(() => {
 	writeFileSync(etats, '');
 	mkdirSync(depot);
 	mkdirSync(join(racine, 'bin'));
-	// Bouchon de `gh api …/commits/<sha>/check-runs…` : l'état du commit dans $ETATS_CI
-	// (« absent » sans ligne) ; $GH_EN_PANNE le fait échouer. Chaque appel est noté.
+	// Bouchon de `gh api` : l'état du commit dans $ETATS_CI (aucun run sans ligne) ;
+	// $GH_EN_PANNE le fait échouer. Chaque appel est noté. Deux adresses seulement :
+	// - …/actions/workflows/quality.yml/runs?head_sha=<sha>… → l'identifiant du run.
+	//   Le run d'un push de main n'est rendu que si l'appel demande `event=push` ET
+	//   `branch=main` ; l'état `pr:<état>` est un run de PR, rendu seulement à qui
+	//   ne filtre pas ;
+	// - …/actions/runs/run-<sha>/jobs… → l'état du job Type Check.
 	writeFileSync(
 		join(racine, 'bin/gh'),
 		`#!/bin/bash
 echo "$*" >> "\${ETATS_CI}.appels"
 [ -n "\${GH_EN_PANNE:-}" ] && { echo "HTTP 403" >&2; exit 1; }
-sha=$(printf '%s\\n' "$@" | grep -oE 'commits/[0-9a-f]+' | head -1 | cut -d/ -f2)
-etat=$(grep "^$sha " "$ETATS_CI" | tail -1 | cut -d' ' -f2)
-echo "\${etat:-absent}"
+etat_de() { grep "^$1 " "$ETATS_CI" | tail -1 | cut -d' ' -f2; }
+case "$*" in
+*actions/workflows/quality.yml/runs*)
+	sha=$(printf '%s\\n' "$*" | grep -oE 'head_sha=[0-9a-f]+' | cut -d= -f2)
+	etat=$(etat_de "$sha")
+	filtre=non
+	case "$*" in *event=push*) case "$*" in *branch=main*) filtre=oui ;; esac ;; esac
+	case "$etat" in
+	'') ;;
+	pr:*) [ "$filtre" = non ] && echo "run-$sha" ;;
+	*) [ "$filtre" = oui ] && echo "run-$sha" ;;
+	esac
+	exit 0
+	;;
+*actions/runs/run-*/jobs*)
+	sha=$(printf '%s\\n' "$*" | grep -oE 'runs/run-[0-9a-f]+' | cut -d- -f2)
+	etat=$(etat_de "$sha")
+	echo "\${etat#pr:}"
+	;;
+*)
+	echo "appel inattendu : $*" >&2
+	exit 1
+	;;
+esac
 `
 	);
 	chmodSync(join(racine, 'bin/gh'), 0o755);
@@ -230,6 +258,72 @@ describe('ci-typecheck-repris.sh — le Type Check d’une version repris de mai
 		git('checkout', '-q', '--orphan', 'seul');
 		version();
 		expect(repris({ GITHUB_REF: 'refs/heads/main' }).sortie).toBe('typecheck_repris=false');
+	});
+
+	it('Type Check vert sur le run d’une PR seulement (avance rapide) : pas prêté, il tourne', () => {
+		code('pr:success');
+		version();
+		const r = repris();
+		expect(r.sortie).toBe('typecheck_repris=false');
+		expect(r.raison).toContain('aucun run de push sur main');
+	});
+
+	it('merge d’une PR de code au Type Check vert : repris du commit de merge', () => {
+		git('checkout', '-q', '-b', 'pr');
+		code();
+		git('checkout', '-q', 'main');
+		git('merge', '-q', '--no-ff', '-m', 'Merge pull request #12', 'pr');
+		const merge = git('rev-parse', 'HEAD');
+		appendFileSync(etats, `${merge} success\n`);
+		version();
+		const r = repris();
+		expect(r.sortie).toBe('typecheck_repris=true');
+		expect(r.raison).toContain(merge.slice(0, 10));
+	});
+
+	it('merge d’une PR de doc, main inchangé entre-temps : enjambé, repris du code d’avant', () => {
+		const c = code('success');
+		git('checkout', '-q', '-b', 'pr');
+		doc();
+		git('checkout', '-q', 'main');
+		git('merge', '-q', '--no-ff', '-m', 'Merge pull request #12', 'pr');
+		version();
+		const r = repris();
+		expect(r.sortie).toBe('typecheck_repris=true');
+		expect(r.raison).toContain(c.slice(0, 10));
+	});
+
+	it('merge d’une PR de doc pendant laquelle main a reçu du code : pas enjambé, il tourne', () => {
+		git('checkout', '-q', '-b', 'pr');
+		doc();
+		git('checkout', '-q', 'main');
+		code('success');
+		git('merge', '-q', '--no-ff', '-m', 'Merge pull request #12', 'pr');
+		const merge = git('rev-parse', 'HEAD');
+		version();
+		const r = repris();
+		expect(r.sortie).toBe('typecheck_repris=false');
+		expect(r.raison).toContain(merge.slice(0, 10));
+	});
+
+	it('un .md sous data/ a une CI (data/corrections) : ce n’est pas un commit de doc', () => {
+		code('success');
+		commit('docs(data): corrections', ['data/x.md']);
+		version();
+		expect(repris().sortie).toBe('typecheck_repris=false');
+	});
+
+	it('29 commits de doc enjambés : repris ; 30 : plafond atteint, il tourne', () => {
+		code('success');
+		for (let i = 0; i < 29; i++) doc();
+		version();
+		expect(repris().sortie).toBe('typecheck_repris=true');
+		git('reset', '-q', '--hard', 'HEAD^');
+		doc();
+		version();
+		const r = repris();
+		expect(r.sortie).toBe('typecheck_repris=false');
+		expect(r.raison).toContain('aucun commit de main avec une CI');
 	});
 
 	it('la version précédente, au Type Check sauté, ne prête pas son verdict', () => {

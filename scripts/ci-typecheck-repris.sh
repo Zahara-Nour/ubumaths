@@ -15,7 +15,10 @@
 #    sur sa ligne `version` ;
 #  - le dernier commit de main qui a une CI, en n'enjambant que des commits de
 #    doc (ceux que le filtre `paths` de quality.yml ignore), a son job
-#    « Type Check » VERT chez GitHub.
+#    « Type Check » VERT chez GitHub, dans le run de quality.yml lancé par le
+#    PUSH de main. Pas dans celui d'une PR : un commit arrivé sur main par
+#    avance rapide porte le sha de la tête de sa PR, dont le vert a été obtenu
+#    sur une autre base.
 # En cours (`pnpm deploy:prod` n'attend pas la CI allégée de main), rouge, sauté,
 # annulé, absent, GitHub illisible : le Type Check tourne, comme avant. On ne
 # remonte jamais au-delà d'un commit de code sans verdict : sur main, un run en
@@ -29,7 +32,7 @@
 # Tests : scripts/__tests__/ci-typecheck-repris.test.ts.
 set -uo pipefail
 
-CHECK="Type%20Check"
+JOB="Type Check"
 # Au plus 30 commits de doc enjambés : au-delà, autant refaire le Type Check.
 PROFONDEUR=30
 
@@ -42,6 +45,10 @@ non() {
 # Vrai si la CI de push ignore ce commit : même filtre que `paths` de
 # quality.yml et que `sans_ci` de scripts/deploy-prod.sh. Un commit sans aucun
 # fichier lisible (historique coupé) n'est pas enjambé.
+# Sur un commit de merge, `-m` liste les fichiers qui diffèrent de CHACUN des
+# deux parents (`--first-parent` n'y change rien, diff-tree l'ignore) : le merge
+# d'une PR de doc pendant laquelle main a reçu du code n'est donc pas enjambé.
+# C'est le sens prudent : jamais « doc seule » à tort.
 sans_ci() {
 	local fichiers f
 	fichiers="$(git diff-tree --no-commit-id --name-only -r -m --first-parent "$1" 2>/dev/null)" || return 1
@@ -87,8 +94,14 @@ for sha in $commits; do
 		echo "ci-typecheck-repris : ${sha:0:10} enjambé (doc, sans CI)" >&2
 		continue
 	fi
-	etat="$(gh api "repos/$depot/commits/$sha/check-runs?check_name=$CHECK" \
-		--jq '.check_runs[0] | if . == null then "absent" elif .status != "completed" then "pending" else .conclusion end' 2>/dev/null)" ||
+	# Le run de quality.yml que le push de main a lancé sur ce commit, puis son
+	# job Type Check (dernière tentative, par défaut).
+	run="$(gh api "repos/$depot/actions/workflows/quality.yml/runs?head_sha=$sha&event=push&branch=main" \
+		--jq '.workflow_runs[0].id // empty' 2>/dev/null)" ||
+		non "CI de ${sha:0:10} : illisible"
+	[ -n "$run" ] || non "CI de ${sha:0:10} : aucun run de push sur main"
+	etat="$(gh api "repos/$depot/actions/runs/$run/jobs?per_page=100" \
+		--jq "[.jobs[] | select(.name == \"$JOB\")][0] | if . == null then \"absent\" elif .status != \"completed\" then \"pending\" else .conclusion end" 2>/dev/null)" ||
 		etat="illisible"
 	[ "$etat" = success ] || non "Type Check de ${sha:0:10} : ${etat:-illisible}"
 	echo "ci-typecheck-repris : verdict repris de ${sha:0:10} (Type Check vert), le Type Check de la version est sauté" >&2

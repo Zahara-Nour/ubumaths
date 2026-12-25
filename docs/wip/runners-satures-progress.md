@@ -363,15 +363,23 @@ Branche `ci/runners-satures-decision-3`, worktree `ubumaths-wt-runners-satures`.
 - **Non changé** : `suite-entiere-main.yml` (4 shards serveur, 2 client : personne ne l'attend) ; `scripts/durees/reference.json` (changée par David seul) : les jobs « Server Tests (shard n/6) » et « Client Tests (browser, shard n/4) » n'y ont pas de référence, donc plus d'alerte de durée sur eux tant qu'elle n'est pas relevée.
 - **Vérifiable seulement à la prochaine mise en prod** : la ligne `ci-typecheck-repris : …` dans le journal de la Porte de la CI, le Type Check sauté (ou lancé, si la CI de `main` tournait encore), les 6 jobs serveur, la durée du plus long.
 
-### Revue de la PR 8 (`code-reviewer`, 2026-12-24) : rien de bloquant, à traiter avant d'ouvrir la PR
+### Revue de la PR 8 (`code-reviewer`, 2026-12-24) : rien de bloquant, points 2, 3 et 5 traités le 2026-12-25
 
-Aucun cas trouvé où le Type Check serait sauté à tort. Expressions de `quality.yml` relues sans défaut (lecture seule, rien n'a tourné chez GitHub). Points relevés, **pas encore traités** :
+Aucun cas trouvé où le Type Check serait sauté à tort. Expressions de `quality.yml` relues sans défaut (lecture seule, rien n'a tourné chez GitHub). Points relevés :
 
 1. `scripts/durees/reference.json` n'a pas de ligne pour « Client Tests (browser, shard n/4) » ni « Server Tests (shard n/6) » : plus d'alerte de durée sur ces jobs. Référence changée par David seul : le lui dire, ne pas y toucher.
 2. `ci-typecheck-repris.sh` lit `check_runs[0]` sans savoir de quel run il vient : un commit arrivé sur `main` par avance rapide avec le sha d'une tête de PR prêterait le vert de la PR. Impossible avec `gh pr merge --merge` (sha neuf). À faire : lire le run de push de `main` (`actions/runs?head_sha=…&event=push&branch=main`) ou, à défaut, l'écrire dans l'en-tête du script.
 3. `git diff-tree -m --first-parent` ignore `--first-parent` : sur un merge, la liste est l'union des deux parents. Plus prudent qu'annoncé (jamais « doc seule » à tort). À faire : corriger le commentaire, garder la commande. Même forme dans `sans_ci` de `deploy-prod.sh`.
 4. La regex de la ligne `version` accepte un `"version"` imbriqué dans `package.json` : sans effet sur les types, laissé.
 5. Tests à ajouter : un commit de merge dans la chaîne, `data/x.md` (a une CI, n'est pas enjambé), le plafond de 30 commits de doc.
+
+Traité le 2026-12-25, avant l'ouverture de la PR :
+
+- **Point 2** : le script lit le run de `quality.yml` lancé par le push de `main` (`actions/workflows/quality.yml/runs?head_sha=…&event=push&branch=main`), puis le job « Type Check » de ce run (`actions/runs/<id>/jobs`). Aucun run de push → le Type Check tourne. Les deux lectures essayées en vrai, en lecture seule, sur les runs de `61999a3e4c` et de la v0.177.0 : `success` les deux fois.
+- **Point 3** : commentaire de `sans_ci` corrigé (sur un merge, fichiers différents de chacun des deux parents), commande gardée.
+- **Point 5** : 6 tests ajoutés (25 au lieu de 19) : vert de PR seulement, merge d'une PR de code, merge d'une PR de doc avec et sans code arrivé entre-temps sur `main`, `data/x.md`, plafond (29 commits de doc enjambés, 30 non). Preuve inverse : sans `event=push&branch=main`, 6 tests rouges.
+- **Points 1 et 4** : laissés (1 : à dire à David ; 4 : sans effet).
+- **Non vérifiable avant la prochaine mise en prod** : que le jeton de la Porte de la CI lit bien ces deux adresses (permissions par défaut du dépôt : `read`). S'il ne les lit pas, le Type Check tourne, comme avant : lire la ligne `ci-typecheck-repris : …`.
 
 ## Mise en prod de la v0.177.0 : la PR 7 vue en vrai (2026-12-25)
 
