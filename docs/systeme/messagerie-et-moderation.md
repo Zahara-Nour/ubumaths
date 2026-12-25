@@ -19,7 +19,7 @@ couvre:
   - 'src/lib/types/{notification,warnings,student-inbox}.ts'
   - 'src/lib/utils/{notification-formatters,sanitize-notification}.ts'
   - src/lib/navigation/goto-notification.ts
-  - 'src/routes/(protected)/dashboard/{teacher,admin}/{moderation,notifications,friendships}/**'
+  - 'src/routes/(protected)/dashboard/{teacher,admin}/{moderation,friendships}/**'
   - 'src/routes/(protected)/dashboard/notifications/**'
 verifie: 2026-12-08
 ---
@@ -127,8 +127,7 @@ une.
 - page « Notifications » : toucher une notification la marque comme lue et ouvre son lien ; « Marquer
   comme lue » la range sans l'ouvrir (sous le texte au téléphone, à droite au survol sur ordinateur).
 
-**L'admin** : écrire à n'importe qui ; envoyer une notification à tous ou à un rôle (sa page des
-notifications, sans lien elle aussi). Les pages « Modération » sont **au prof seul** : l'admin
+**L'admin** : écrire à n'importe qui. Les pages « Modération » sont **au prof seul** : l'admin
 n'y entre pas, même si le site le laisserait supprimer n'importe quel message du chat.
 
 ### Les décisions et pourquoi
@@ -189,8 +188,7 @@ Cette zone couvre cinq choses :
   ([realtime.md](realtime.md)).
 - **Modération** : le prof traite les signalements du chat, restreint un élève, supprime un
   message du chat.
-- **Notifications** : messages descendants (prof ou admin vers des élèves), et notifications
-  « système » écrites par le serveur.
+- **Notifications** : toutes « système », écrites par le serveur ; aucune à la main.
 - **Avertissements** : quatre types (C Comportement, M Matériel, R Retard, T Travail), comptés
   par période scolaire ; note = 20 − total.
 - **Amitiés** : demandes entre élèves de la même école ; une amitié acceptée ouvre le profil de
@@ -794,7 +792,7 @@ _Vérifié le 2026-12-13._
 
 Toutes les entrées passent par un schéma : `sendMessageSchema`, `updateMessageSchema`,
 `restrictUserSchema`, `unrestrictUserSchema`, `deleteMessageSchema`, `addWarningsBulkSchema`,
-`removeWarningsBulkSchema`, `createNotificationSchema`, `markNotificationReadSchema`. `reports/[id]/` porte son schéma en local (`reviewReportSchema`) et valide l'identifiant par une
+`removeWarningsBulkSchema`, `markNotificationReadSchema`. `reports/[id]/` porte son schéma en local (`reviewReportSchema`) et valide l'identifiant par une
 expression régulière ;
 `messages/[id]/context/` borne `count` à la main (1 à 50) ;
 `messages/[id]/attachments/[attachmentId]/` valide ses deux UUID par `validateUuidParam`.
@@ -824,8 +822,7 @@ expression régulière ;
   `src/routes/api/messages/[id]/__tests__/write-verdict.test.ts`,
   `src/routes/api/moderation/unrestrict-user/__tests__/write-verdict.test.ts`,
   `src/routes/api/moderation/reports/[id]/__tests__/write-verdict.test.ts` (signalement inconnu → 404).
-- Serveur : `src/lib/server/__tests__/delete-notification.test.ts`,
-  `notifications-pagination.test.ts`, `notifications-pagination-logic.test.ts`,
+- Serveur : `src/lib/server/__tests__/notifications-pagination.test.ts`, `notifications-pagination-logic.test.ts`,
   `system-notifications.test.ts`, `student-inbox.test.ts` (même dossier).
 - Routes : `src/routes/api/messages/inbox/__tests__/inbox.test.ts`,
   `sent/__tests__/sent.test.ts`, `thread/__tests__/thread.test.ts` (le `GET` appelé avec l'adresse
