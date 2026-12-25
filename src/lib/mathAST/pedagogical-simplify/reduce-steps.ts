@@ -49,6 +49,7 @@ import { toCustom } from '../custom-generator';
 import { toLatex } from '../latex-generator';
 import { isMonomial, magnitudeOfNegative, orderExpanded, sumOf } from './expand-order';
 import { writeExpandSteps } from './expand-steps';
+import { fractionRewriteLimit } from './rewrite-limit';
 import { writesDuration } from '../tidy/duration';
 import {
 	decimalFraction,
@@ -97,13 +98,6 @@ export interface FactoredProduct {
 	readonly numbers: readonly MathNode[];
 	readonly factors: readonly Factor[];
 }
-
-// =============================================================================
-// Constantes
-// =============================================================================
-
-/** Au plus autant de fractions simplifiées dans une même expression. */
-const MAX_FRACTIONS = 8;
 
 // =============================================================================
 // Fonctions — `tidy` raconté
@@ -522,7 +516,8 @@ export function simplifyPolynomialFractions(
 ): Stage {
 	let current = node;
 	const steps: PedagogicalSimplifyStep[] = [];
-	for (let i = 0; i < MAX_FRACTIONS; i++) {
+	const limit = fractionRewriteLimit(node);
+	for (let i = 0; i < limit; i++) {
 		const next = simplifyOneFraction(current, factorise, develop, makeStep);
 		if (next === null) break;
 		steps.push(...next.steps);

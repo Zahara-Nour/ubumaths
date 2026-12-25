@@ -361,8 +361,9 @@ function applyOuterFirst(
  * is a single bottom-up pass that fires the highest-priority matching rule
  * at every node it visits.
  *
- * Stops on : structural fixpoint (no rule fired), `maxIterations` exceeded,
- * or abort signal.
+ * Stops on : structural fixpoint (no rule fired), `maxIterations` exceeded
+ * (dit en console : une règle qui tourne en rond est un défaut, L15), or abort
+ * signal.
  */
 function runPatternLoop(
 	node: MathNode,
@@ -404,10 +405,15 @@ function runPatternLoop(
 		// du 2026-11-29) : `globalBefore` / `globalAfter` ne sont plus partagés.
 		steps.push(...withValuesTogether(ruleSteps, before, after, makeStep, snapshot, imageWhere));
 
-		if (nodesEqual(after, before)) break;
+		if (nodesEqual(after, before)) return { result: current, steps, aborted: false };
 		current = after;
 	}
 
+	// Les noms de règles seulement : l'expression est la saisie d'un élève
+	const lastRules = steps.slice(-6).map((step) => step.rule);
+	console.warn(
+		`[mathAST] rewrite : arrêt après ${maxIterations} passages sans point fixe ; dernières règles : ${lastRules.join(', ')}`
+	);
 	return { result: current, steps, aborted: false };
 }
 

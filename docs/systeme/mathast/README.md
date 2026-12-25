@@ -2368,9 +2368,9 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le bouton « Simplifie
     2xy > 0 ») et conditions redondantes (« xy > 0 et x > 0 et y > 0 », non reproduit le
     2026-12-08 ; `ln(x/y) − ln(x/y)` → « x/y > 0 et y ≠ 0 ») ; condition écrite sur le facteur
     (`ln(ln(x) y)` → « pour ln(x) > 0 et y > 0 », sans `avec` proposé) ; `ln(xy) − ln y` sans
-    bouton (corrigé le 2026-11-29, L65 : « pour x > 0 et y > 0 » → `ln x`) ; les étapes du
-    bouton ne sont pas contrôlées sur l'ensemble annoncé quand le domaine rétrécit (`stepsHold`,
-    `pedagogical-simplify/under-condition.ts`, rend vrai d'office dans ce cas) ;
+    bouton (corrigé le 2026-11-29, L65 : « pour x > 0 et y > 0 » → `ln x`) ; ~~les étapes du
+    bouton ne sont pas contrôlées sur l'ensemble annoncé quand le domaine rétrécit~~ : corrigé le
+    2026-12-25 (L66, `stepsHold`, `pedagogical-simplify/under-condition.ts`) ;
   - différences de ln (corrigées le 2026-11-29, V80, V81, V82) : `.factoriser ln(xy) − ln(xy)`
     (bouton « pour xy > 0 » → `0`, une étape) ; `.simplifier ln x + ln y − ln(xy)` (bouton
     « pour x > 0 et y > 0 » → `0`) ; `.simplifier ln(2x) − ln(2x)` (la ligne garde l'écriture) ;
@@ -2412,11 +2412,10 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le bouton « Simplifie
   - ~~`factored` sur `(a+b)(a−b)/((a−b)(a+b))` rend `(a+b)·1/(a+b)`~~ : l'intention rend `1`,
     et `.factoriser` répond « n'est pas une somme » avec le bouton `1` « pour a−b ≠ 0 et
     a+b ≠ 0 » ; facteurs opposés non reconnus (`(x²−1)/(1−x)` → `(x−1)(x+1)/(1−x)`) ;
-    `MAX_FRACTIONS = 8` (`pedagogical-simplify/reduce-steps.ts`) coupe en silence ;
+    ~~`MAX_FRACTIONS = 8` coupe en silence~~ : autant de tours que de fractions, 20 au plus
+    (L72, 2026-12-25, `pedagogical-simplify/rewrite-limit.ts`) ;
   - ~~`tidy` : `reduceFractionOfSums` ignore `domain`~~ : corrigé, avec un domaine acquis
     (`domain: [1/(x−1)]`) `(2x−2)/(x−1)` → `2` ; sans, il reste `2(x−1)/(x−1)` (S3, voulu) ;
-  - `detectSymmetry` conclut « aucune, prouvé » pour `∛x`, `x^{1/3}`, `x^{2/3}`,
-    `ln(x+√(x²+1))` (sans appelant en production) ;
   - `toCustom` écrit `(1/2)^xe^x`, illisible en syntaxe maison.
 - Solveur du second degré à paramètre (relevé le 2026-10-26, revue de #1797, visible aussi au
   degré 3 par `x(ax² + bx + c) = 0`) : `x² − ab = 0` rendait `±√a·√b` si `4ab ≥ 0` (faux pour
@@ -2457,8 +2456,9 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le bouton « Simplifie
   `factored` ne touchent plus un nombre seul (`factoriserIdentityRules`, mesuré le 2026-12-08 :
   `x(1-1)` → `0` en une étape « On réduit chaque facteur »). Les règles d'origine
   (`algebraicFactoringRules`) ne servent plus qu'à travers elles : les autres intentions ne
-  les chargent pas. La boucle s'arrête toujours sans le signaler
-  (`DEFAULT_MAX_ITERATIONS = 20`, `aborted: false`).
+  les chargent pas. À sa limite
+  (`DEFAULT_MAX_ITERATIONS = 20`), la boucle s'arrête et le dit en console, avec les dernières
+  règles et sans l'expression (L15, 2026-12-25).
 - Cubique à trois racines réelles irrationnelles (`handleCubicThreeReal`, `x^3-3x+1=0`) et
   quartique résolue en flottants (`numericToSymbolic`, `quartic.ts`, `x^4-x-3=0`) : les
   racines sont des flottants arrondis à 10 décimales, marqués `exact: false` depuis L27
