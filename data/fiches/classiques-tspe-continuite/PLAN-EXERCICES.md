@@ -14,7 +14,7 @@ Catégorie `application`. S1 « Prouver qu'un instant ou un lieu existe » (C01,
   Modèle : m(t) = 0.45t² − 0.03t³ sur [0 ; 10] ; d(t) = 15 − 2.5t sur [0 ; 6], 0 sur [6 ; 10]. m(10) = 15 ; m'(t) = 0.09t(10 − t), m
   strictement croissante. Sur [0 ; 6], h strictement croissante, h(6) = 9.72 : solution unique α ; sur ]6 ; 10], h = m > 0, aucune.
   3.93 < α < 3.94 (h(3.93) ≈ −0.046, h(3.94) ≈ 0.0007), α ≈ 3.94, soit environ 11 h 56, à environ 5.2 km du bas (≈ 5.15).
-  Le lieu n'est pas toujours unique : contre-exemple par une phrase (deux pauses au même endroit qui se chevauchent).
+  L'instant n'est pas toujours unique (deux pauses au même endroit qui se chevauchent), le lieu non plus (demi-tour le samedi).
   L'hypothèse des horaires : départ dimanche à 19 h, les deux trajets n'ont aucune heure commune, le raisonnement ne
   s'applique plus. Départ dimanche à 10 h, arrivée à 16 h, toujours vrai : h < 0 à 10 h (il n'est pas encore au refuge le
   samedi : préciser qu'il n'arrive au refuge qu'à 18 h), h > 0 à 16 h (il a quitté le bas : préciser qu'il n'y revient pas).

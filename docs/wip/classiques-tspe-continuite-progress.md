@@ -4,9 +4,10 @@
 
 _2026-12-25._
 
-- **État** : conventions, plan et rangement écrits ; rédaction en cours (un agent par fiche).
-- **Prochaine action** : relire les écarts au plan, `pnpm fiche:verifier` sur les deux fiches, relire les pages.
-- **En attente de David** : rien.
+- **État** : les deux fiches sont rédigées et relues (80 pages de PDF, deux langues) ; simulation et essai local réussis ; PR
+  ouverte.
+- **Prochaine action** : après le merge, David lance `--publier` ; puis contrôle en base et PDF depuis la base.
+- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-tspe-continuite --publier`, après le merge.
 - **Pièges** : `\varepsilon` et `\varphi` font échouer tout le PDF ; `scripts/fiches/.venv` n'a pas sympy.
 - **Worktree** : `../ubumaths-wt-classiques-tspe-continuite`, branche `feat/classiques-tspe-continuite`.
 
@@ -26,8 +27,13 @@ _2026-12-25._
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
-- [ ] Rédaction « Pour aller plus loin » (3 exercices, 2 variantes autonomes), pages relues
-- [ ] Simulation, essai local
+- [x] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
+- [x] Rédaction « Pour aller plus loin » (3 exercices, 2 variantes autonomes), pages relues
+- [x] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
+
+## Rendu PDF
+
+- `\lfloor` et `\rfloor` s'impriment en toutes lettres (V386) : contourné par les caractères ⌊ et ⌋.
+- Déclarer une lettre dans `generic.txt` annule la liste par défaut : `P03: D,f,g`, sinon `g'(0)` ne se lit plus.
