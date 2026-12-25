@@ -10,11 +10,11 @@ On peut trouver de tête le jour de la semaine d'une date, sans calendrier. L'id
    a. Expliquer pourquoi le décalage de février et celui de mars sont égaux.
    b. Compléter les deux tableaux, en ajoutant à chaque fois la durée du mois précédent. On rappelle qu'avril, juin, septembre et novembre ont ~30~ jours.
 
-      | Mois | janv. | fév. | mars | avril | mai | juin |
+      | | janv. | fév. | mars | avril | mai | juin |
       | --- | --- | --- | --- | --- | --- | --- |
       | $m$ | $0$ | $\ldots$ | $\ldots$ | $\ldots$ | $\ldots$ | $\ldots$ |
 
-      | Mois | juil. | août | sept. | oct. | nov. | déc. |
+      | | juil. | août | sept. | oct. | nov. | déc. |
       | --- | --- | --- | --- | --- | --- | --- |
       | $m$ | $\ldots$ | $\ldots$ | $\ldots$ | $\ldots$ | $\ldots$ | $\ldots$ |
 

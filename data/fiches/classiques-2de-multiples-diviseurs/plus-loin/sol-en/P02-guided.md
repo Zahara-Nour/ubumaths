@@ -22,11 +22,11 @@ Moving forward ~7~ days does not change the day of the week, so we count the day
 
    b. We start from ~0~ in January. We add ~3~ after a month of ~31~ days, ~2~ after a month of ~30~ days and ~0~ after February. We subtract ~7~ as soon as we reach ~7~ or more.
 
-      | Month | Jan. | Feb. | Mar. | Apr. | May | June |
+      | | Jan. | Feb. | Mar. | Apr. | May | June |
       | --- | --- | --- | --- | --- | --- | --- |
       | $m$ | $0$ | $3$ | $3$ | $6$ | $1$ | $4$ |
 
-      | Month | July | Aug. | Sept. | Oct. | Nov. | Dec. |
+      | | July | Aug. | Sept. | Oct. | Nov. | Dec. |
       | --- | --- | --- | --- | --- | --- | --- |
       | $m$ | $6$ | $2$ | $5$ | $0$ | $3$ | $5$ |
 

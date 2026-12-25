@@ -2,10 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : conventions, plan et rangement écrits ; rédaction des deux fiches en cours (deux agents `pedagogy-expert`).
+- **État** : conventions, plan et rangement écrits ; « Pour aller plus loin » rédigée, 32 pages relues ; « Grands classiques » en rédaction (agent `pedagogy-expert`).
 - **Prochaine action** : relire les écarts des agents, `pnpm fiche:verifier`, relire chaque page, simulation, essai local, PR.
 - **En attente de David** : rien.
-- **Pièges** : ni PGCD, ni congruence, ni liste Python dans « Grands classiques » ; un seul script commun, ne pas le modifier.
+- **Pièges** : ni PGCD, ni congruence, ni liste Python dans « Grands classiques » ; un seul script commun, ne pas le modifier ;
+  `fiche:verifier` depuis le worktree : `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais `git add -f` un dossier entier (PDF et PNG).
 - **Worktree** : `../ubumaths-wt-classiques-2de-multiples-diviseurs`, branche `feat/classiques-2de-multiples-diviseurs`.
 
 ## Décisions
@@ -22,7 +23,7 @@
 
 - [x] Conventions, plan, rangement
 - [ ] Rédaction « Grands classiques » (7 exercices, 7 variantes autonomes), pages relues
-- [ ] Rédaction « Pour aller plus loin » (3 exercices, 3 variantes autonomes), pages relues
+- [x] Rédaction « Pour aller plus loin » (3 exercices, 3 variantes autonomes), pages relues
 - [ ] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF

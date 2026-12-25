@@ -10,11 +10,11 @@ We can find the day of the week of a date in our head, without a calendar. The i
    a. Explain why the shifts of February and March are equal.
    b. Complete the two tables, adding the length of the previous month each time. Remember that April, June, September and November have ~30~ days.
 
-      | Month | Jan. | Feb. | Mar. | Apr. | May | June |
+      | | Jan. | Feb. | Mar. | Apr. | May | June |
       | --- | --- | --- | --- | --- | --- | --- |
       | $m$ | $0$ | $\ldots$ | $\ldots$ | $\ldots$ | $\ldots$ | $\ldots$ |
 
-      | Month | July | Aug. | Sept. | Oct. | Nov. | Dec. |
+      | | July | Aug. | Sept. | Oct. | Nov. | Dec. |
       | --- | --- | --- | --- | --- | --- | --- |
       | $m$ | $\ldots$ | $\ldots$ | $\ldots$ | $\ldots$ | $\ldots$ | $\ldots$ |
 

@@ -8,11 +8,11 @@ Avancer de ~7~ jours ne change pas le jour de la semaine : on compte donc les jo
 
    **Les décalages.** On a $31\equiv3\ [7]$, $30\equiv2\ [7]$ et $28\equiv0\ [7]$. On part de ~0~ en janvier. On ajoute ~3~ après un mois de ~31~ jours, ~2~ après un mois de ~30~ jours et ~0~ après février. On retire ~7~ dès qu'on atteint ~7~ ou plus.
 
-   | Mois | janv. | fév. | mars | avril | mai | juin |
+   | | janv. | fév. | mars | avril | mai | juin |
    | --- | --- | --- | --- | --- | --- | --- |
    | $m$ | $0$ | $3$ | $3$ | $6$ | $1$ | $4$ |
 
-   | Mois | juil. | août | sept. | oct. | nov. | déc. |
+   | | juil. | août | sept. | oct. | nov. | déc. |
    | --- | --- | --- | --- | --- | --- | --- |
    | $m$ | $6$ | $2$ | $5$ | $0$ | $3$ | $5$ |
 
