@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-25, avant la PR._
+_Mis à jour le 2026-12-25, après #4606 : lot fini, journal archivé._
 
-- **État** : L265 corrigé et testé (unitaire, intégration rouge puis verte), revues faites
-- **Prochaine action** : PR, merge, puis clore le lot (registre, `ecarts-lots.md`, archiver ce journal)
-- **En attente de David** : rien
+- **État** : lot fini. L265 corrigé par #4606 ; ouvert au registre jusqu'à la mise en prod
+- **Prochaine action** : aucune. Défaut voisin inscrit : L267 (notifications écrites à la main), lot `notifications-a-la-main`
+- **En attente de David** : `pnpm deploy:prod`, puis barrer L265
 - **Pièges** : le destinataire lit toute la ligne de sa notification (`target_user_ids` compris)
-- **Worktree / branche** : `../ubumaths-wt-ecarts-notifications-controles`, `fix/ecarts-notifications-controles`
+- **Worktree / branche** : retirés au merge
 
 ## Constats
 
