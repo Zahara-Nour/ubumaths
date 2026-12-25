@@ -1,19 +1,19 @@
 ---
 title: Chantier classiques-2de-information-chiffree — grands classiques de « Mesurer une hausse ou une baisse » (2de)
 date: 2026-12-25
-status: rédigé, PR à merger, publication par David
+status: PR mergée, publication par David
 ---
 
 # Chantier classiques-2de-information-chiffree — grands classiques de « Mesurer une hausse ou une baisse : l'information chiffrée » (2de)
 
 ## Reprendre ici
 
-- **État** : fiche rédigée, relue, simulée et essayée en local ; PR à ouvrir puis à merger.
-- **Prochaine action** : après le merge et `git pull`, David lance `--publier` ; ensuite contrôle en base, PDF par `regen-depuis-base.ts`, lot clos.
-- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-2de-information-chiffree --publier`, depuis le dépôt principal, une fois la PR mergée.
+- **État** : #4637 mergée le 2026-12-25 ; fiche pas encore écrite en prod.
+- **Prochaine action** : après `--publier`, contrôle en base (3 exercices, 2 sections, brouillon), PDF par `regen-depuis-base.ts`, lot clos, journal archivé.
+- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-2de-information-chiffree --publier`, depuis le dépôt principal.
 - **Pièges** : un seul script commun, ne pas le modifier ; `fiche:verifier` depuis le worktree : `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ;
   ne jamais `git add -f` un dossier entier (PDF et PNG) ; `--publier` : David seul.
-- **Worktree** : `../ubumaths-wt-classiques-2de-information-chiffree`, branche `feat/classiques-2de-information-chiffree`.
+- **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
@@ -30,7 +30,7 @@ status: rédigé, PR à merger, publication par David
 - [x] Conventions, plan, rangement
 - [x] Rédaction (3 exercices, 3 variantes autonomes), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
+- [x] PR mergée (#4637)
 - [ ] `--publier` par David, contrôle en base et PDF
 
 ## Vérifications (2026-12-25)
