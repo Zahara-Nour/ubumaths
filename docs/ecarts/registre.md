@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V409 · L271 · M82 · C72 · D63 · T62 · E125
+Derniers numéros : V409 · L272 · M82 · C72 · D63 · T62 · E125
 
 ## Écarts
 
@@ -891,3 +891,4 @@ Derniers numéros : V409 · L271 · M82 · C72 · D63 · T62 · E125
 - V408 · bug visible · typst · PDF des fiches : une unité composée peut être coupée après la barre en fin de ligne (« 29,8 km/ » puis « s » à la ligne suivante). Vu dans l'énoncé (p. 5) et le corrigé (p. 9) de classiques-2de-fonctions-reference, C04 autonome (fiche:verifier, 2026-12-25), sans alerte de la vérification ; contourné en reformulant les phrases · preuve : à la main · à faire
 - D63 · décision produit · courbe · Bloc courbe : aucun réglage ne donne un repère orthonormé (réglages du repère : x, y, grille, taille, description) ; il faut élargir la fenêtre à la main pour que les deux unités soient égales. Gêne pour une symétrie par rapport à la droite y = x (C06 de classiques-2de-fonctions-reference : x prolongé jusqu'à 5,5). Relevé à la rédaction, 2026-12-25 · preuve : à la main · à faire
 - V409 · bug visible · typst · PDF des fiches, tableau de signes ou de variations : l'étiquette d'une ligne qui est une fraction (\dfrac{(2x-1)(x-2)}{2x}) s'imprime très petite, \dfrac compris. Cause probable : generateLabels (variation-table-typst.ts) convertit l'étiquette sans markDisplayFractions. Vu le 2026-12-25 sur le corrigé C01, question 4) c), de classiques-2de-tableaux-signes (fiche:verifier) · preuve : à la main · à faire
+- L272 · bug latent · tests · CorrectionCard.svelte.test.ts, « case figure et case texte » : la figure chargée en différé est attendue par expect.poll avec le délai par défaut (1 s), dépassé une fois en CI (PR #4635, shard client 4/4, 2026-12-25) alors que le test passe 3 fois sur 3 en local ; donner un délai plus long à cette attente · preuve : à la main · à faire
