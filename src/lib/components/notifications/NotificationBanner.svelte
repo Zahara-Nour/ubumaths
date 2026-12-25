@@ -82,16 +82,19 @@
 		class="sticky top-0 z-50 border-b {getPriorityColors(currentNotification)
 			.border} {getPriorityColors(currentNotification).bg} shadow-sm"
 	>
-		<div class="container mx-auto flex items-center justify-between gap-4 px-4 py-3">
-			<!-- Left: Icon + Content -->
-			<div class="flex flex-1 items-center gap-3">
+		<!-- Téléphone : texte et croix en haut, flèches et lien dessous. Dès md : tout sur une ligne. -->
+		<div
+			class="container mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 md:flex-nowrap"
+		>
+			<!-- Left: Icon + Content (au téléphone, laisse la place de la croix : 2rem + 1rem d'écart) -->
+			<div class="flex min-w-0 flex-1 basis-[calc(100%-3rem)] items-center gap-3 md:basis-0">
 				<!-- Type Icon -->
 				<span class="text-2xl" aria-hidden="true">
 					{getTypeIcon(currentNotification)}
 				</span>
 
 				<!-- Content -->
-				<div class="flex-1">
+				<div class="min-w-0 flex-1 wrap-anywhere">
 					<div class="flex items-baseline gap-2">
 						<!-- Creator name -->
 						<span class="text-sm font-medium {getPriorityColors(currentNotification).text}">
@@ -113,7 +116,7 @@
 
 			<!-- Center: Carousel Navigation (if multiple notifications) -->
 			{#if showCarousel}
-				<div class="flex items-center gap-2">
+				<div class="order-2 flex items-center gap-2 md:order-none">
 					<Button
 						variant="ghost"
 						size="icon"
@@ -140,23 +143,30 @@
 				</div>
 			{/if}
 
-			<!-- Right: Action Buttons -->
-			<div class="flex items-center gap-2">
+			<!-- Right: Action Buttons (au téléphone, chaque bouton se place seul dans la rangée) -->
+			<div class="contents md:flex md:items-center md:gap-2">
 				<!-- Action button (if available) -->
 				{#if currentNotification.action_label && currentNotification.action_url}
-					<Button variant="outline" size="sm" onclick={handleAction}>
+					<Button
+						variant="outline"
+						size="sm"
+						class="order-3 ml-auto md:order-none md:ml-0"
+						onclick={handleAction}
+					>
 						{currentNotification.action_label}
 					</Button>
 				{/if}
 
-				<!-- Mark as read button -->
-				<Button variant="ghost" size="sm" onclick={handleDismiss}>Marquer comme lue</Button>
+				<!-- Mark as read button : pas au téléphone, la croix fait la même chose (V384) -->
+				<Button variant="ghost" size="sm" class="hidden md:inline-flex" onclick={handleDismiss}>
+					Marquer comme lue
+				</Button>
 
 				<!-- Close button -->
 				<Button
 					variant="ghost"
 					size="icon"
-					class="h-8 w-8"
+					class="order-1 h-8 w-8 md:order-none"
 					onclick={handleDismiss}
 					aria-label="Fermer"
 				>
