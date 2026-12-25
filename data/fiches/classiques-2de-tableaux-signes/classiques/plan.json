@@ -1,0 +1,50 @@
+{
+	"fiche": "Inéquations : produit et quotient · Grands classiques",
+	"fiche_en": "Inequalities: product and quotient · Great classics",
+	"sections": [
+		{
+			"id": "S1",
+			"title": "Étudier un signe pour comparer",
+			"position": 1,
+			"en": "Studying a sign to compare"
+		}
+	],
+	"exercises": [
+		{
+			"key": "C02",
+			"section": "S1",
+			"title": "L'erreur classique : multiplier une inéquation par x",
+			"en_title": "The classic mistake: multiplying an inequality by x",
+			"category": "application",
+			"noeuds": [
+				"inequationQuotient",
+				"tableauSignes",
+				"inequationProduit",
+				"reglesInegalites",
+				"contreExemple",
+				"disjonction",
+				"equivalence",
+				"boucleFor"
+			],
+			"themes": ["Équations et inéquations", "Logique et raisonnement"],
+			"points": ["2-451", "2-446", "2-450", "2-424", "2-212", "2-216", "2-410", "2-226"]
+		},
+		{
+			"key": "C01",
+			"section": "S1",
+			"title": "Un nombre plus son inverse vaut toujours au moins 2",
+			"en_title": "A number plus its reciprocal is always at least 2",
+			"category": "application",
+			"noeuds": [
+				"inequationQuotient",
+				"tableauSignes",
+				"comparaison",
+				"identites",
+				"fractionnaires",
+				"fonctionInverse"
+			],
+			"themes": ["Équations et inéquations", "Calcul littéral", "Optimisation"],
+			"points": ["2-451", "2-446", "2-426", "2-276", "2-272"]
+		}
+	]
+}
