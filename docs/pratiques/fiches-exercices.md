@@ -289,6 +289,9 @@ Vecteurs, Seconde (2026-12-25, brouillons) : **« Vecteurs · Grands classiques 
 (2 sections, 4 ex.) et **« Équations de droites · Pour aller plus loin »** `5aa0b5b9` (1 section, 2 ex., hors programme) —
 sources dans `data/fiches/classiques-2de-droites/`.
 
+Statistiques, Seconde (2026-12-25, brouillon) : **« Indicateurs · Grands classiques »** `4a203330` (2 sections, 5 ex. ; pas de
+« Pour aller plus loin » dans la liste) — sources dans `data/fiches/classiques-2de-statistiques/`.
+
 Terminale spécialité : **« Continuité »** (2026-12-02, notion Continuité de la branche Fonctions) —
 technique `cfc5339b` (6 sections, 12 ex.) et applications `bdd6939a` (5 sections, 6 ex., dont 3
 avec une variante `autonomous` ; courbes et tableaux en blocs natifs, sans image), brouillons —
@@ -432,7 +435,7 @@ antérieurs ne rangent rien : les fiches restaient à ranger à la main.
 
 ```bash
 pnpm tsx scripts/fiches/regen-depuis-base.ts <sortie> <préfixe fiche 1> <préfixe fiche 2>
-node scripts/fiches/compile-prod.mjs <sortie>/*.typ
+node scripts/fiches/compile-prod.mjs --polices-corrige <sortie>/*.typ
 scripts/fiches/.venv/bin/python scripts/fiches/debord.py <sortie>
 ```
 
