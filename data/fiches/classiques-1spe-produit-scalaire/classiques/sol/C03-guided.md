@@ -35,7 +35,7 @@ On fait apparaître le point ~G~ dans chaque vecteur avec la relation de Chasles
       $$\begin{align*} BC^2 &= GB^2+GC^2-2\,\overrightarrow{GB}\cdot\overrightarrow{GC} \\ CA^2 &= GC^2+GA^2-2\,\overrightarrow{GC}\cdot\overrightarrow{GA} \end{align*}$$
 
    b. En développant, on obtient $\|\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}\|^2=GA^2+GB^2+GC^2+2s$. Or ce vecteur est nul, donc son carré vaut ~0~. Ainsi **~2s=-(GA^2+GB^2+GC^2)~**.
-   c. On ajoute les trois égalités de la question a) :
+   c. On ajoute les trois égalités de la question 4) a) :
 
       $$\begin{align*} &AB^2+BC^2+CA^2 \\ &= 2(GA^2+GB^2+GC^2)-2s \\ &= 3(GA^2+GB^2+GC^2) \end{align*}$$
 

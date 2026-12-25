@@ -2,9 +2,12 @@
 
 ## Reprendre ici
 
-- **État** : conventions, plan et rangement écrits ; rédaction des deux fiches en cours (agents).
-- **Prochaine action** : relire les écarts au plan, puis chaque page (`pnpm fiche:verifier`), simulation, essai local, PR.
-- **En attente de David** : rien.
+- **État** : les deux fiches sont rédigées et relues page par page (FR, EN), simulation sur la prod et essai local
+  réussis ; PR de contenu ouverte.
+- **Prochaine action** : après le merge, `--publier` par David, puis contrôle en base, PDF depuis la base, clôture du lot
+  (`classiques-lots.md`, inventaire de `fiches-exercices.md`, journal archivé).
+- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-1spe-produit-scalaire --publier`, depuis le dépôt
+  principal, après le merge et `git pull`.
 - **Pièges** : `scripts/fiches/.venv` propre au worktree (pymupdf **et** sympy).
 - **Worktree** : `../ubumaths-wt-classiques-1spe-produit-scalaire`, branche `feat/classiques-1spe-produit-scalaire`.
 
@@ -23,8 +26,13 @@
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction « Grands classiques », pages relues (4 exercices, 4 variantes autonomes)
-- [ ] Rédaction « Pour aller plus loin », pages relues (4 exercices, 1 variante autonome)
-- [ ] Simulation, essai local
+- [x] Rédaction « Grands classiques », pages relues (4 exercices, 4 variantes autonomes)
+- [x] Rédaction « Pour aller plus loin », pages relues (4 exercices, 1 variante autonome)
+- [x] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
+
+## Rendu PDF
+
+- V380 (chapeau d'angle décalé dans les corrigés) : évité dans « Grands classiques » (angles α, β, γ), laissé dans « Pour
+  aller plus loin ». Les flèches de vecteurs y sont courtes pour la même raison (police Chiphre Math), lisibles.

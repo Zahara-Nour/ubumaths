@@ -35,7 +35,7 @@ We make the point ~G~ appear in each vector with the triangle law: the sum $\ove
       $$\begin{align*} BC^2 &= GB^2+GC^2-2\,\overrightarrow{GB}\cdot\overrightarrow{GC} \\ CA^2 &= GC^2+GA^2-2\,\overrightarrow{GC}\cdot\overrightarrow{GA} \end{align*}$$
 
    b. Expanding gives $\|\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}\|^2=GA^2+GB^2+GC^2+2s$. But this vector is zero, so its square is ~0~. Hence **~2s=-(GA^2+GB^2+GC^2)~**.
-   c. We add the three equalities of question a):
+   c. We add the three equalities of question 4) a):
 
       $$\begin{align*} &AB^2+BC^2+CA^2 \\ &= 2(GA^2+GB^2+GC^2)-2s \\ &= 3(GA^2+GB^2+GC^2) \end{align*}$$
 
