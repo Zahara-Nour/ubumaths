@@ -4,12 +4,14 @@
 
 _Mis à jour le 2026-12-25._
 
-- **État** : les deux fiches sont écrites, vérifiées et relues (PDF, deux langues) ; simulation sur la prod et essai local passés.
-- **Prochaine action** : merger la PR, puis David lance `--publier` ; ensuite contrôle en base, PDF, clôture du lot.
-- **En attente de David** : la commande `--publier`, après le merge ; puis la relecture des brouillons.
+- **État** : PR #4588 mergée le 2026-12-25 ; rien n'est encore écrit en prod.
+- **Prochaine action** : après `--publier`, contrôle en base (9 exercices, 2 sections par fiche, brouillon), PDF par
+  `scripts/fiches/regen-depuis-base.ts`, puis clôture du lot (`classiques-lots.md`, journal archivé).
+- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-tspe-recurrence-limites --publier`, depuis le
+  dépôt principal ; puis la relecture des brouillons.
 - **Pièges** : premier chapitre de l'année, donc ni continuité, ni logarithme, ni duplication du sinus. L'irrationalité de e
   est déjà écrite en 1re spé : les suites adjacentes s'appliquent aux sommes alternées.
-- **Worktree / branche** : `../ubumaths-wt-classiques-tspe-recurrence-limites`, `feat/classiques-tspe-recurrence-limites`.
+- **Worktree / branche** : retirés après le merge.
 
 ## Décisions
 
@@ -35,5 +37,5 @@ _Mis à jour le 2026-12-25._
 ## Rendu PDF
 
 - `\varepsilon` fait échouer tout le PDF sans que `check:ubumark` le signale (même famille que V374) : contourné par
-  `\epsilon`, à inscrire au registre.
+  `\epsilon`, inscrit au registre (V374).
 - `scripts/fiches/.venv` n'a pas sympy : les deux `assert_all.py` utilisent `Fraction` et `Decimal`.
