@@ -6,6 +6,9 @@
  * their conversations" (path prefix = conversation_id → participant check).
  * A participant can mint a signed URL; a non-participant cannot.
  *
+ * Le bucket privé vient de `supabase/seed.sql`, la règle de la migration des règles de
+ * stockage (écart L259) : le test n'en pose aucune lui-même.
+ *
  * @vitest-environment node
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
@@ -15,10 +18,8 @@ import {
 } from '../helpers/database/trigger-test-helpers';
 import { createAuthenticatedClient } from '../helpers/database/supabase-client';
 import { TestData } from '../helpers/database/test-data-factory';
-import { getPostgresClient } from '../helpers/database/postgres-client';
 
 const BUCKET = 'chat-attachments';
-const TEST_POLICY = 'test_chat_attach_select_m1';
 
 describe('Security — chat attachment signing (M1)', () => {
 	let studentAEmail: string;
@@ -29,19 +30,6 @@ describe('Security — chat attachment signing (M1)', () => {
 	beforeAll(async () => {
 		await cleanupAllTestData();
 		const svc = createServiceRoleClient();
-		// Buckets AND their storage.objects policies are dashboard state (not in the
-		// schema dump), so we recreate both locally to mirror prod: a private bucket +
-		// the "participants can read" SELECT policy that gates the signed URL.
-		await svc.storage.createBucket(BUCKET, { public: false }).catch(() => {});
-		const pg = await getPostgresClient();
-		await pg.query(`DROP POLICY IF EXISTS "${TEST_POLICY}" ON storage.objects`);
-		await pg.query(
-			`CREATE POLICY "${TEST_POLICY}" ON storage.objects FOR SELECT TO authenticated
-			 USING (bucket_id = '${BUCKET}' AND EXISTS (
-			   SELECT 1 FROM public.conversation_participants cp
-			   WHERE cp.user_id = auth.uid()
-			     AND cp.conversation_id = ((string_to_array(name, '/'))[1])::uuid))`
-		);
 		const studentA = await TestData.profile().withRole('student').create();
 		const studentB = await TestData.profile().withRole('student').create();
 		studentAEmail = studentA.email;
@@ -76,8 +64,6 @@ describe('Security — chat attachment signing (M1)', () => {
 		await svc.storage.from(BUCKET).remove([objectPath]);
 		await svc.from('conversation_participants').delete().eq('conversation_id', convId);
 		await svc.from('conversations').delete().eq('id', convId);
-		const pg = await getPostgresClient();
-		await pg.query(`DROP POLICY IF EXISTS "${TEST_POLICY}" ON storage.objects`);
 		await cleanupAllTestData();
 	});
 

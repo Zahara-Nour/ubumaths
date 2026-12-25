@@ -4,9 +4,9 @@
 
 _Mis à jour le 2026-12-25._
 
-- **État** : phase 0. Prod relue en lecture seule (`pg_policies`), rien codé.
-- **Prochaine action** : après la réponse de David sur L258, tests d'intégration rouges, puis une migration (12 règles), puis `security-auditor` et `code-reviewer`.
-- **En attente de David** : L258, la question d'accès ci-dessous.
+- **État** : migration `20261225075851` et tests écrits, verts ; onze règles sur douze identiques à la prod (texte comparé), L258 corrigée.
+- **Prochaine action** : revues, PR, merge, puis `pnpm db:migrate` depuis la branche mergée et relecture des règles en prod ; clore le lot.
+- **En attente de David** : rien.
 - **Pièges** : ne pas créer les buckets dans la migration (`supabase/seed.sql` le fait) ; modèle suivi : `20261224181132` (L255) ; `tests/integration/security-chat-attachment-signing.test.ts` pose sa propre règle de lecture, à retirer pour qu'il prouve la vraie.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-regles-stockage`, `fix/ecarts-regles-stockage`.
 
@@ -23,8 +23,11 @@ Qui pourra retirer quoi, qu'il ne pouvait pas retirer avant ? Seuls le prof et l
 - (a) corriger la règle : le créateur d'un groupe (prof ou admin) y retire aussi les fichiers déposés par l'autre ;
 - (b) supprimer la règle : chacun ne retire que les siens.
 
+**Réponse de David (2026-12-25) : (a), réparer la règle.**
+
 Mesuré en prod : aucune pièce jointe dans le chat, 10 groupes, tous créés par le prof ; aucun écran ne retire de fichier.
 
 ## Journal
 
 - 2026-12-25 : lot pris par `pnpm ecarts lancer`. Comparaison prod / dépôt faite.
+- 2026-12-25 : tests rouges sans la migration (21 sur 23), verts avec. L'ancienne règle fausse, reposée exprès, fait échouer les deux tests de L258.

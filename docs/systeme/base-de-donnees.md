@@ -459,6 +459,8 @@ _Vérifié le 2026-12-08._
 - `exercises` (+ `exercise_curriculum_points`, `exercise_classifications`, `exercise_theme_links`) ; `exercise_assignments`
   (à un élève ou une classe), `exercise_completions`, `student_exercise_mastery` (auto-évaluation
   maîtrisé / à revoir).
+  - Images : bucket public `exercise-images` : tout le monde lit, seul le prof dépose, remplace et
+    retire les siennes (`20261225075851`, règles de la prod).
   - `exercise_completions` : une ligne par (exercice, élève). `get_assignment_completion_stats`
     (page « Donner ») compte les élèves ciblés par exercice, et non par `assignment_id` : un
     « terminé » posé avant l'affectation compte (V285, `20261219063914`) ; affectation `public` :
@@ -1197,6 +1199,12 @@ par son trigger (`20261128161241`). Chat : même règle, un compte connecté ne 
 `deleted_at`, `is_reported` (dans un seul sens), `is_flagged` et `flag_reason` (trigger
 `guard_message_reecriture`, `20261125145621`). Détail : [messagerie-et-moderation.md](messagerie-et-moderation.md).
 
+Pièces jointes du chat (`20261225075851`) : bucket **privé** `chat-attachments`, chemin
+`<conversation>/<message>/<fichier>`. Le prof et l'admin déposent, les participants de la
+conversation lisent, chacun retire ses propres fichiers, et le créateur d'un groupe en retire aussi ceux
+déposés par l'autre (L258). Aucun écran ne retire de fichier aujourd'hui. Preuve :
+`tests/integration/regles-de-stockage.test.ts`.
+
 Pièces jointes de la messagerie (`20261016101300`) : bucket **privé** `message-attachments`
 (10 Mo, comme la contrainte `file_size` de la table ; JPEG, PNG, WebP, HEIC/HEIF, PDF), **sans policy sur `storage.objects`** : seul le client
 service y dépose et en signe les liens, après avoir vérifié l'accès avec la RLS de
@@ -1359,6 +1367,9 @@ par le serveur (client service) ; le jour du passage ne s'écrit que par
 enregistre le jour et rend le jour du passage précédent (NULL au premier) ; atomique (deux
 chargements simultanés ne rendent l'ancien jour qu'une fois), le jour ne recule jamais. Cascade
 depuis `profiles`. Test : `tests/integration/palotin-dernier-passage.test.ts`.
+Images des cartes VIP : bucket public `vip-card-images` : tout le monde lit, seul l'admin dépose,
+remplace et retire (`20261225075851`, règles de la prod).
+
 Le solde vit dans `profiles.gidouilles` / `vip_cards`. L'élève lit ses propres traces, le professeur
 celles de tous les élèves ; les classements passent par `game_leaderboard`, borné à l'école
 (énigmes : `riddle_school_leaderboard` : rang, identifiant, prénom, gidouilles et nombre d'énigmes réussies, des
