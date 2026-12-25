@@ -1,0 +1,61 @@
+{
+  "grade": "T_SPE",
+  "noeuds": {
+    "sommes": {
+      "id": "4b942a44-3384-4c6b-aad5-b4824b0b8df1",
+      "nom": "Sommes et concentration"
+    },
+    "esperance_somme": {
+      "id": "8e93b86a-5aff-4b3b-bebc-e3a2beb97e5f",
+      "nom": "espérance et variance d'une somme"
+    },
+    "echantillons": {
+      "id": "b1201df6-de70-431c-9caa-2c2f7d7b3a18",
+      "nom": "échantillons"
+    },
+    "bienayme": {
+      "id": "3dfa48d4-de94-494c-8611-17fa789dc731",
+      "nom": "Bienaymé-Tchebychev"
+    },
+    "concentration": {
+      "id": "b1884eb8-deea-4bc9-9e46-c262eb647734",
+      "nom": "inégalité de concentration"
+    },
+    "grands_nombres": {
+      "id": "33ccee06-0f34-47f6-91a7-a1c47a88eb3b",
+      "nom": "loi des grands nombres"
+    },
+    "loi": {
+      "id": "4e871e12-4abf-4dd3-bea7-933b1d08877b",
+      "nom": "loi d'une variable aléatoire"
+    },
+    "variance": {
+      "id": "4fc7371b-52a9-4289-8dfd-593c64fd26a6",
+      "nom": "variance et écart-type"
+    },
+    "estimation": {
+      "id": "61acfd7a-5d80-462c-941b-45fc9c313a3c",
+      "nom": "estimation d'une proportion"
+    },
+    "epreuves": {
+      "id": "7f3ef718-852b-456a-bd02-ae574e6a69dc",
+      "nom": "épreuves indépendantes successives"
+    },
+    "binomiale_ev": {
+      "id": "aa1217ed-f9a7-4794-8329-f32797215ba8",
+      "nom": "espérance et variance"
+    },
+    "extremums": {
+      "id": "2e77d4d9-646d-495e-b379-b662f7947a4f",
+      "nom": "variations et extremums"
+    },
+    "expression": {
+      "id": "45aaf8a1-2b9d-4d36-9024-632b682b2cdd",
+      "nom": "expression de la loi"
+    }
+  },
+  "notions": [
+    "sommes"
+  ],
+  "deja_en_base": []
+}
