@@ -200,9 +200,17 @@ const INTERNAL_ERROR_MESSAGE = 'Erreur interne du générateur de questions';
  * Bug du générateur, ou raison destinée à l'auteur du modèle ? Aucun code de `src/lib` ne
  * lance exprès une `TypeError` ni une `ReferenceError`. `RangeError` et `SyntaxError` n'en
  * sont pas : elles portent aussi des raisons utiles (« échantillon vide », `BigInt('1.5')`).
+ * Un catch qui situe l'erreur (« Case 1, erreur prévue 2 : … ») garde l'originale dans
+ * `cause` : la chaîne est remontée, sinon le bug passerait pour une raison d'auteur (L257).
  */
 function isGeneratorBug(error: unknown): boolean {
-	return error instanceof TypeError || error instanceof ReferenceError;
+	if (error instanceof TypeError || error instanceof ReferenceError) return true;
+	return error instanceof Error && error.cause !== undefined && isGeneratorBug(error.cause);
+}
+
+/** Message d'une erreur attrapée, quelle que soit sa forme */
+function errorMessage(error: unknown): string {
+	return error instanceof Error ? error.message : String(error);
 }
 
 /** Le nom d'un message « Fonction inconnue » du parseur */
@@ -284,7 +292,7 @@ function topLevelEvalMarkers(text: string): string[] {
 
 /**
  * Premier `{{eval:…}}` de premier niveau de l'énoncé ou d'une réponse attendue qui ne se
- * calcule pas avec ce tirage (`factorial(n)`, n négatif) : son message, sinon `undefined`.
+ * calcule pas avec ce tirage (`factorial(n)`, n négatif) : son erreur, sinon `undefined`.
  * Condition implicite, comme une variable incalculable : le tirage est refait (écart L182).
  * Essai à blanc sur une source jetable, comme `rangerLabelsCollide` : la source de l'instance
  * n'avance pas, une graine qui réussissait garde son instance. Une faute d'écriture
@@ -293,14 +301,14 @@ function topLevelEvalMarkers(text: string): string[] {
 function drawBreaksEval(
 	texts: readonly string[],
 	variables: ResolvedVariable[]
-): string | undefined {
+): { error: unknown } | undefined {
 	for (const text of texts) {
 		for (const marker of topLevelEvalMarkers(text)) {
 			try {
 				resolveExpression(marker, variables, createRandomSource(0));
 			} catch (error) {
 				if (error instanceof AuthorExpressionError) continue;
-				return error instanceof Error ? error.message : String(error);
+				return { error };
 			}
 		}
 	}
@@ -897,6 +905,12 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 		const conditions = resolvedVariation.conditions ?? [];
 		let resolvedVariables: ResolvedVariable[] | undefined;
 		let lastVariableError: string | undefined;
+		/** Premier bug du générateur rencontré : rendu si aucun tirage n'aboutit */
+		let drawBug: { error: unknown } | undefined;
+		const rejectDraw = (error: unknown): void => {
+			lastVariableError = errorMessage(error);
+			if (drawBug === undefined && isGeneratorBug(error)) drawBug = { error };
+		};
 		let conditionFailures = 0;
 		let rangerCollisions = 0;
 		let associerCollisions = 0;
@@ -924,18 +938,17 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 				candidateWarnings = collected.warnings;
 			} catch (error) {
 				// Faute d'écriture du modèle : la même à chaque tirage, inutile de relancer
-				if (error instanceof AuthorExpressionError) {
-					return { success: false, errors: [error.message] };
-				}
-				lastVariableError = error instanceof Error ? error.message : String(error);
+				// (le catch global distingue la raison d'auteur du bug)
+				if (error instanceof AuthorExpressionError) throw error;
+				rejectDraw(error);
 				continue;
 			}
 			conditionFailures++;
 			// Étiquettes à ranger : deux étiquettes au même texte après tirage, condition implicite
 			if (!evaluateConditions(conditions, candidate)) continue;
-			const evalError = drawBreaksEval(evalTexts, candidate);
-			if (evalError !== undefined) {
-				lastVariableError = evalError;
+			const evalFailure = drawBreaksEval(evalTexts, candidate);
+			if (evalFailure !== undefined) {
+				rejectDraw(evalFailure.error);
 				continue;
 			}
 			if (
@@ -1030,6 +1043,7 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 		}
 
 		if (resolvedVariables === undefined) {
+			if (drawBug !== undefined) throw drawBug.error;
 			return {
 				success: false,
 				errors: [
@@ -1742,8 +1756,8 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 							computedAnswer: (templateBlank.expectedAnswer ?? '').includes('{{')
 						});
 					} catch (cause) {
-						const reason = cause instanceof Error ? cause.message : String(cause);
-						throw new Error(`Case ${i + 1} (bloc choix), ${reason}`);
+						const reason = errorMessage(cause);
+						throw new Error(`Case ${i + 1} (bloc choix), ${reason}`, { cause });
 					}
 					return {
 						expectedAnswer: formatChoiceAnswer(expected.indexes),
@@ -1825,8 +1839,8 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 									...(error.label !== undefined && { label: error.label })
 								};
 							} catch (cause) {
-								const reason = cause instanceof Error ? cause.message : String(cause);
-								throw new Error(`Case ${i + 1}, erreur prévue ${k + 1} : ${reason}`);
+								const reason = errorMessage(cause);
+								throw new Error(`Case ${i + 1}, erreur prévue ${k + 1} : ${reason}`, { cause });
 							}
 						});
 					}
@@ -2099,8 +2113,8 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 								...(error.label !== undefined && { label: error.label })
 							};
 						} catch (cause) {
-							const reason = cause instanceof Error ? cause.message : String(cause);
-							throw new Error(`Case ${i + 1}, erreur prévue ${k + 1} : ${reason}`);
+							const reason = errorMessage(cause);
+							throw new Error(`Case ${i + 1}, erreur prévue ${k + 1} : ${reason}`, { cause });
 						}
 					});
 				}
@@ -2134,8 +2148,8 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 								raw.includes('{{') ? resolveExpression(raw, resolvedVariables, errorRandom) : raw
 							).trim();
 						} catch (cause) {
-							const reason = cause instanceof Error ? cause.message : String(cause);
-							throw new Error(`Case ${i + 1}, erreur prévue ${k + 1} : ${reason}`);
+							const reason = errorMessage(cause);
+							throw new Error(`Case ${i + 1}, erreur prévue ${k + 1} : ${reason}`, { cause });
 						}
 						// Vide après tirage : retirée, comme une autre réponse juste vide
 						if (answer === '') return [];

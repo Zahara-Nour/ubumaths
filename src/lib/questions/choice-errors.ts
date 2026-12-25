@@ -65,7 +65,9 @@ export function resolveChoiceErrors(context: ChoiceErrorsContext): InstanceExpec
 		try {
 			answer = resolve(error.answer).trim();
 		} catch (cause) {
-			throw new Error(`${where} : ${cause instanceof Error ? cause.message : String(cause)}`);
+			throw new Error(`${where} : ${cause instanceof Error ? cause.message : String(cause)}`, {
+				cause
+			});
 		}
 		// Calculée et vide après tirage : retirée, comme sur une case texte
 		if (computed && answer === '') return;
