@@ -190,7 +190,11 @@ export function variationTableNode(
 		if (critical !== undefined) {
 			const expression = valueAt(critical);
 			if (expression === null) return null;
-			signValues.set(point, { type: 'marker', marker: 'zero' });
+			// f' non définie (|x − 2| en 2, ∛(x²) en 0) : double barre pour f', pas 0
+			signValues.set(point, {
+				type: 'marker',
+				marker: critical.nature === 'derivative_undefined' ? 'asymptote' : 'zero'
+			});
 			variationValues.set(point, { expression, position: positionAt(before, after) });
 			continue;
 		}

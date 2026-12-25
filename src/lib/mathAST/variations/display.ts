@@ -86,6 +86,16 @@ export interface DisplayedDerivatives {
  * @param f - La fonction dérivée : son domaine est acquis pour f′ (S3)
  */
 export function displayedDerivatives(derivative: MathNode, f: MathNode): DisplayedDerivatives {
+	// f' par morceaux (|u|, V194) : chaque morceau est déjà sous sa forme finale
+	if (derivative.type === 'piecewise') {
+		return {
+			final: derivative,
+			factored: {
+				...derivative,
+				pieces: derivative.pieces.map((p) => ({ ...p, value: factoredForm(p.value) }))
+			}
+		};
+	}
 	const final = finalDerivative(derivative, f);
 	try {
 		return { final, factored: factoredForSign(final) };
@@ -460,6 +470,17 @@ function unwrap(node: MathNode): MathNode {
  * parenthèses (`1/(2x)`, jamais `1/2x`, qui se lirait (1/2)x).
  */
 export function readableText(node: MathNode): string {
+	// Par morceaux : `-1 si x < 2 ; 1 si x > 2`
+	if (node.type === 'piecewise') {
+		return node.pieces
+			.map(({ value, condition }) => {
+				const when = readableText(condition)
+					.replace(/<=/g, '≤')
+					.replace(/\s*([<>≤])\s*/g, ' $1 ');
+				return `${readableText(value)} si ${when}`;
+			})
+			.join(' ; ');
+	}
 	const inline = mapNode(node, (current) => {
 		if (!isDivision(current)) return current;
 		const { denominator } = current;

@@ -2510,7 +2510,7 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le bouton « Simplifie
   (`extremaOnInterval` de `variations/extrema-on-interval.ts`) : 2 000 échantillons, paliers
   sous le bruit de calcul ignorés, changement de sens affiné par la section dorée, gardé seulement
   si f est continue au point (ni pôle, ni saut de `floor`). Il lit f, pas f', donc il voit le
-  minimum anguleux de |x − 2|. Un extremum du balayage sans extremum de même sens de l'étude dans
+  minimum anguleux de √|x − 2|. Un extremum du balayage sans extremum de même sens de l'étude dans
   son encadrement fait passer la réponse en **extremums approchés** (`approached: true`,
   `answer` en LaTeX, « Extremums approchés : … »). Chaque extremum vient alors du balayage, et
   garde l'écriture exacte de l'étude (ou d'un point critique exact) quand il y en a une au même
@@ -2520,7 +2520,7 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le bouton « Simplifie
   résoudre f'(x) = 0 ; … »), et un refus `VARIATIONS_UNSUPPORTED` s'il n'en trouve aucun. Sans
   intervalle : un refus qui en demande un pour la dérivée non calculable
   (`studyWithoutIntervalMessage`) ; pour f'(x) = 0 non résolue, la réponse d'avant (dérivée,
-  limites : `x^x`) plus une phrase qui en demande un (`intervalHintMessage`). **Garde de coût** :
+  limites : `(x+1)^x`) plus une phrase qui en demande un (`intervalHintMessage`). **Garde de coût** :
   au-delà de 40 extremums trouvés par le balayage, l'étude exacte n'est pas lancée
   (`crowdedExtrema`, « Trop d’extremums pour une étude exacte ; … ») : elle coûte ~16 ms par
   extremum, et la vue Graphe pose la question à chaque fenêtre. `extremaBetween` est la même
@@ -2528,13 +2528,35 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le bouton « Simplifie
   comparées (une exponentielle ou un pôle ailleurs n'aveugle pas le balayage) ; une pointe raide
   (|x|^0,2) passe le contrôle de continuité, son saut diminuant avec le pas. Une **borne fermée**
   est un extremum local quand f y est continue et la première valeur différente plus grande ou
-  plus petite (`abs(x-2) dans [0 ; 5]` : maximums f(0) et f(5)) ; l'étude la juge elle-même
+  plus petite (`sqrt(abs(x-1)) dans [0 ; 5]` : maximums f(0) et f(5)) ; l'étude la juge elle-même
   quand elle fait foi. Une abscisse à un bruit de 0 est ramenée à 0 si f(0) est au moins aussi
   extrême, une ordonnée sous 10⁻¹⁰ vaut 0 (jamais `f(-7,45 × 10⁻⁹)`). **Repliement** : le balayage
   est refait avec un pas divisé par 1,618 puis 2,414 (facteurs irrationnels) ; s'il ne trouve
   jamais deux fois de suite autant d'extremums, refus « Trop d’extremums pour les lister dans cet
   intervalle » (`status: 'dense'`, sin(100x) sur ]0 ; 1000[), et aucun point. Limite : un
   extremum plus étroit qu'un pas (1/2 000 de l'intervalle) peut échapper au balayage.
+- **Valeur absolue (V194, 2026-12-25)** — `variations/absolute-value.ts` : quand la dérivée échoue
+  et que f contient |u|, `computeVariations` coupe le domaine là où chaque u s'annule et aux
+  valeurs interdites, écrit |u| = ±u sur chaque morceau (`formulaUnderSigns`), étudie chaque
+  morceau comme une fonction ordinaire, puis recolle. Images et bornes se lisent sur la formule du
+  morceau (sans |u|, donc exactes) ; une valeur interdite oubliée par `computeDomain` (0 pour
+  `1/(|x² − 1| − 1)`) est retirée du domaine. À la coupure, les pentes des deux morceaux, puis
+  `derivativeAt`, disent si f est dérivable (`x|x|` : f'(0) = 0) ou non (`|x − 2|` : point critique `derivative_undefined`, double
+  barre dans la ligne de f' du tableau, valeur 0 dans celle de f). `derivative` est alors un nœud
+  `piecewise` (« −1 si x < 2 ; 1 si x > 2 »), `derivativePieces` garde f' morceau par morceau ; une
+  même formule partout s'écrit une fois (ln|x| : 1/x). Un palier est cité à ses deux bouts
+  (`|x − 1| + |x + 1|` : minimum global f(−1) = f(1) = 2), sans tableau. Refus d'avant quand une
+  étape ne se sait pas : u = 0 ou f' = 0 non résolue, infinité de coupures (|sin x| sur ℝ), plus
+  de 12 coupures, pente infinie à la coupure (√|x|), ⌊u⌋.
+- **Extremum global sur une borne fermée (V200, 2026-12-25)** — `classifyGlobalExtrema` cite toute
+  borne fermée où la valeur globale est atteinte, même si un extremum intérieur l'atteint aussi
+  (`x³ − 3x` sur [−2 ; 3] : f(−2) = f(1) = −2) ; extremums rangés de gauche à droite. Deux
+  images proches se comparent par leur différence exacte (`sameImage` : 1600/e⁴⁰ n'est pas 0).
+- **u^v, x dans u et dans v (V201, 2026-12-25)** — `isVariablePower` (`common/variable-base-and-exponent.ts`) :
+  définie pour u > 0 seulement, donc strictement positive ; `solve` conclut « pas de solution » pour
+  `u^v = 0`, et f' de `x^x` se résout. L'image s'écrit `e^{−1/e}` (`(1/e)^u → e^{−u}` dans
+  `exactValueToShow`), suivie de « ≈ 0,6922 » : `needsApproximation`, seulement pour une puissance
+  de e dont l'exposant contient e.
 - **Ordonnée réduite (PR C10b-2)** — `normalize.ts` découpe `b^{p/q}` (b rationnel > 0, q ≥ 3,
   |p| > q) en `b^k · ᵠ√(b^r)` (`splitRationalBaseRoot`, le cas `√5³ = 5√5` étendu), rationalise
   `ⁿ√(u/v) = ⁿ√(u·vⁿ⁻¹)/v` (`rationalizeNthRootOfFraction`, comme `√(1/5) = √5/5`), et réduit
