@@ -8,12 +8,12 @@ status: rédigé, à écrire en prod
 
 ## Reprendre ici
 
-- **État** : les deux fiches rédigées et relues, simulation sur la prod et essai local réussis, PR ouverte.
-- **Prochaine action** : merge, puis écriture en prod par David, contrôle en base, PDF, clôture.
-- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-2de-tableaux-croises --publier` depuis le dépôt principal.
+- **État** : les deux fiches rédigées et relues, #4643 mergée le 2026-12-25. Rien n'est encore écrit en prod.
+- **Prochaine action** : après l'écriture par David, contrôle en base, PDF (`regen-depuis-base.ts`), clôture (table des lots, journal archivé).
+- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-2de-tableaux-croises --publier` depuis le dépôt principal.
 - **Pièges** : un seul script commun, ne pas le modifier ; `fiche:verifier` depuis le worktree :
   `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais `git add -f` un dossier entier (PDF et PNG) ; `--publier` : David seul.
-- **Worktree** : `../ubumaths-wt-classiques-2de-tableaux-croises`, branche `feat/classiques-2de-tableaux-croises`.
+- **Worktree** : retiré après le merge ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
@@ -30,7 +30,7 @@ status: rédigé, à écrire en prod
 - [x] Rédaction « Grands classiques » (3 exercices, 3 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (1 exercice, 1 variante autonome), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
+- [x] PR mergée (#4643)
 - [ ] `--publier` par David, contrôle en base et PDF
 
 ## Vérifications (2026-12-25)
