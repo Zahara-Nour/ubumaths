@@ -1,0 +1,144 @@
+{
+  "fiche": "Équations : premier degré · Grands classiques",
+  "fiche_en": "Equations: linear · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Chercher un nombre inconnu dans l'Antiquité",
+      "position": 1,
+      "en": "Finding an unknown number in ancient times"
+    },
+    {
+      "id": "S2",
+      "title": "Vitesses et débits",
+      "position": 2,
+      "en": "Speeds and flow rates"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C02",
+      "section": "S1",
+      "title": "La fausse position du papyrus Rhind",
+      "en_title": "False position in the Rhind papyrus",
+      "category": "application",
+      "noeuds": [
+        "premierDegre",
+        "axbc",
+        "fractionnaires",
+        "contreExemple",
+        "fonctionsPython"
+      ],
+      "themes": [
+        "Équations et inéquations",
+        "Calcul numérique"
+      ],
+      "points": [
+        "2-429",
+        "2-265",
+        "2-272",
+        "2-212",
+        "2-232"
+      ]
+    },
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "L'épitaphe de Diophante",
+      "en_title": "Diophantus's epitaph",
+      "category": "application",
+      "noeuds": [
+        "premierDegre",
+        "axbc",
+        "axbcxd",
+        "fractionnaires",
+        "inequations"
+      ],
+      "themes": [
+        "Équations et inéquations"
+      ],
+      "points": [
+        "2-265",
+        "2-279",
+        "2-272",
+        "2-278"
+      ]
+    },
+    {
+      "key": "C03",
+      "section": "S2",
+      "title": "Les deux trains et la mouche",
+      "en_title": "The two trains and the fly",
+      "category": "application",
+      "noeuds": [
+        "premierDegre",
+        "axbc",
+        "vitesse",
+        "isoler",
+        "inequations",
+        "boucleWhile"
+      ],
+      "themes": [
+        "Équations et inéquations"
+      ],
+      "points": [
+        "2-265",
+        "2-273",
+        "2-278",
+        "2-227"
+      ]
+    },
+    {
+      "key": "C04",
+      "section": "S2",
+      "title": "Aller à 60 km/h, revenir à 40 km/h",
+      "en_title": "There at 60 km/h, back at 40 km/h",
+      "category": "application",
+      "noeuds": [
+        "quotient",
+        "premierDegre",
+        "vitesse",
+        "isoler",
+        "inequations",
+        "comparaison"
+      ],
+      "themes": [
+        "Équations et inéquations",
+        "Calcul littéral"
+      ],
+      "points": [
+        "2-269",
+        "2-273",
+        "2-279",
+        "2-280",
+        "2-276"
+      ]
+    },
+    {
+      "key": "C05",
+      "section": "S2",
+      "title": "Deux robinets remplissent un bassin",
+      "en_title": "Two taps fill a pool",
+      "category": "application",
+      "noeuds": [
+        "quotient",
+        "axbc",
+        "fractionnaires",
+        "isoler",
+        "inequations",
+        "durees"
+      ],
+      "themes": [
+        "Équations et inéquations",
+        "Calcul littéral"
+      ],
+      "points": [
+        "2-269",
+        "2-265",
+        "2-272",
+        "2-273",
+        "2-278"
+      ]
+    }
+  ]
+}
