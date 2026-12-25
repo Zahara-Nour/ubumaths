@@ -524,8 +524,8 @@ refuse si non publiée) → archiver, et désarchiver au besoin.
 du prof **propriétaire** du contrôle, même quand un admin assigne (`getAssignableClasses`). Un élève hors de ces classes est refusé (400 : l'action relit la liste, la
 page n'est pas une garde). Un élève qui a déjà le contrôle (classe déjà destinataire, classe cochée en
 même temps, ou déjà nommé) est marqué « L'a déjà » et n'est pas nommé une seconde fois
-(`planStudentAssignments`) : l'écran dit combien ont été écartés. Deux notifications : une pour les
-classes, une pour les élèves nommés. Les élèves sans classe ne sont pas proposés (la policy
+(`planStudentAssignments`) : l'écran dit combien ont été écartés. Notifications : une pour les
+classes, une par élève nommé (aucun ne lit qui d'autre a le contrôle). Les élèves sans classe ne sont pas proposés (la policy
 d'insertion exige une inscription). Un élève **nommé** qui quitte ensuite sa classe garde le contrôle
 (l'assignation le nomme, elle ne passe pas par la classe), publié comme archivé ; le prof retire
 l'assignation s'il ne doit plus l'avoir.
