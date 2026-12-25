@@ -610,6 +610,8 @@ _Vérifié le 2026-12-19._
    dans `gidouilles_activity`). `run_weekly_best_bonuses` le déclenche école par école le
    6ᵉ jour de la semaine scolaire, après 12 h (fuseau de l'école), pour les élèves en accès complet
    (`has_full_access`).
+   Appel direct : admin ou tâche planifiée (aucun utilisateur) seulement ; tout autre compte connecté
+   est refusé, y compris un compte sans profil.
 4. **Bonus hebdomadaire « sans avertissement »** : `run_weekly_rewards` verse **1** gidouille
    (`weekly_no_warning`, ligne dans `weekly_rewards`) à chaque membre actif d'une classe sans
    avertissement, retrait de gidouilles ou retrait de carte pour avertissement dans la semaine
