@@ -8,13 +8,13 @@ status: rédigé, à écrire en prod
 
 ## Reprendre ici
 
-- **État** : les deux fiches sont rédigées et relues (énoncés, corrigés, deux langues), simulation et essai local réussis.
-- **Prochaine action** : après le merge et l'écriture en prod, contrôle en base et PDF
+- **État** : #4595 mergée le 2026-12-25 ; les deux fiches sont à écrire en prod.
+- **Prochaine action** : après l'écriture en prod, contrôle en base et PDF
   (`scripts/fiches/regen-depuis-base.ts`), « fait » dans `classiques-lots.md`, journal archivé.
-- **En attente de David** : après le merge, depuis le dépôt principal à jour,
+- **En attente de David** : depuis le dépôt principal (à jour),
   `! pnpm classiques:creer data/fiches/classiques-tspe-convexite --publier`.
 - **Pièges** : `\varepsilon` et `\varphi` font échouer le PDF ; pas de logarithme (chapitre suivant).
-- **Worktree** : `../ubumaths-wt-classiques-tspe-convexite`, branche `feat/classiques-tspe-convexite`.
+- **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
@@ -33,5 +33,5 @@ status: rédigé, à écrire en prod
 - [x] Rédaction « Grands classiques » (3 exercices, 3 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (2 exercices, 1 variante autonome), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
+- [x] PR mergée (#4595)
 - [ ] `--publier` par David, contrôle en base et PDF
