@@ -21,7 +21,7 @@ import { resolve } from 'node:path';
 import { createTypstCompiler } from '@myriaddreamin/typst.ts/compiler';
 import { loadFonts } from '@myriaddreamin/typst.ts/options.init';
 import { parseMarkdown } from '#lib/ubumark/index.ts';
-import { generateTypst } from '#lib/ubumark/generators/typst-generator.ts';
+import { TYPST_BREAK_MARKER, generateTypst } from '#lib/ubumark/generators/typst-generator.ts';
 
 type Compilateur = ReturnType<typeof createTypstCompiler>;
 
@@ -151,6 +151,46 @@ describe('question : numéro et première phrase, puis une formule', () => {
 		expect(p.PHRASE).toEqual({ page: 2, colonne: 1 });
 		expect(p.FORM).toEqual({ page: 2, colonne: 1 });
 	}, 120_000);
+});
+
+describe('question qui commence par une sous-question, « 1) a) … » (V385)', () => {
+	// Le numéro « 1) » est collé à « a) » : un marqueur de coupure posé entre les deux
+	// partait avec la chaîne, la décision s'inversait à chaque passage de Typst et la
+	// mise en page ne convergeait pas (dernières pages mal numérotées)
+	const SOUS_QUESTION = [
+		'1.',
+		'   1. PHRASE de la question :',
+		'',
+		'      $$FORM$$',
+		'',
+		'   2. Autre',
+		'2. Fin'
+	].join('\n');
+
+	it('fin de page : numéros, phrase et formule ensemble sur la page suivante', async () => {
+		const p = await placer(SOUS_QUESTION, { colonnes: 2, remplissage: 22, colonneDeDepart: 2 });
+		expect(p.PHRASE).toEqual({ page: 2, colonne: 1 });
+		expect(p.FORM).toEqual({ page: 2, colonne: 1 });
+	}, 120_000);
+
+	it('fin de colonne 1 : numéros et phrase en bas, formule en haut de la colonne 2', async () => {
+		const p = await placer(SOUS_QUESTION, { colonnes: 2, remplissage: 22 });
+		expect(p.PHRASE).toEqual({ page: 1, colonne: 1 });
+		expect(p.FORM).toEqual({ page: 1, colonne: 2 });
+	}, 120_000);
+
+	it('le marqueur est devant « 1) », jamais entre « 1) » et « a) »', () => {
+		const source = generateTypst(parseMarkdown(SOUS_QUESTION));
+		const corps = source.slice(source.indexOf(FIN_EN_TETE) + FIN_EN_TETE.length).trimStart();
+		expect(corps.startsWith(`${TYPST_BREAK_MARKER}\n#ubu-item-bloc(`)).toBe(true);
+		expect(corps.split(TYPST_BREAK_MARKER)).toHaveLength(2);
+	});
+
+	it('liste qui suit son introduction : seul le marqueur de l’introduction reste', () => {
+		const source = generateTypst(parseMarkdown(`INTRO :\n\n${SOUS_QUESTION}`));
+		expect(source.split(TYPST_BREAK_MARKER)).toHaveLength(2);
+		expect(source.indexOf(TYPST_BREAK_MARKER)).toBeLessThan(source.indexOf('INTRO'));
+	});
 });
 
 describe('titre de partie dans un énoncé (relecture de #2518)', () => {

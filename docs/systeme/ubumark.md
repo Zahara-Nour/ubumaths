@@ -449,7 +449,12 @@ dernière colonne si x + 2 × largeur dépasse la largeur de la page ; une colon
 pas de marqueur (premier passage de Typst) → collé. Le marqueur est posé **avant** la chaîne collée
 et jamais entre deux de ses blocs (`isChained` : après un titre, un paragraphe collé, ou en tête
 d'un document qui suit un titre d'exercice, option `chainedStart`). Un titre markdown (`## …`),
-collé par Typst à ce qui le suit, ouvre une chaîne : marqueur avant lui. Liste `:colonnes` : aucun
+collé par Typst à ce qui le suit, ouvre une chaîne : marqueur avant lui. Un élément qui commence
+par une chaîne (question « 1) a) … », titre dans une question) : le marqueur remonte devant l'élément,
+puisque « 1) » est collé à « a) » ; resté entre les deux, il partait avec la chaîne, la décision
+s'inversait à chaque passage et Typst s'arrêtait après 5 passages sans mise en page stable (dernières
+pages mal numérotées, V385 ; 10 PDF sur 320 en base le 2026-12-25). Le compilateur le signale par
+« layout did not converge », que les tests refusent. Liste `:colonnes` : aucun
 marqueur dans les cellules (la largeur lue serait celle de la cellule), un seul avant la grille : il reste où finit le contenu
 précédent, quoi que devienne la chaîne, donc la mise en page converge. `place` et non un bloc de
 hauteur nulle : premier bloc d'une colonne, celui-ci empêchait Typst d'y supprimer l'espace
