@@ -1,7 +1,7 @@
 ---
 title: Écarts, lot bonus-semaine-garde
 date: 2026-12-25
-status: en cours, migration écrite, PR à ouvrir
+status: clos, #4624 mergée et migration appliquée le 2026-12-25
 ---
 
 # Chantier `ecarts-bonus-semaine-garde`
@@ -10,13 +10,11 @@ status: en cours, migration écrite, PR à ouvrir
 
 _Mis à jour le 2026-12-25._
 
-- **État** : test, migration `20261225153130` et doc faits sur la branche ; revue de code passée
-- **Prochaine action** : PR, merge, `pnpm db:migrate`, relire la garde en prod, clore L269 et le lot
+- **État** : lot fini. #4624 mergée, migration `20261225153130` appliquée en prod ; garde et droits
+  relus en prod
+- **Prochaine action** : aucune. L269 clos
 - **En attente de David** : rien
-- **Pièges** : la tâche planifiée appelle la fonction sans utilisateur (`auth.uid()` NULL) : elle
-  doit continuer à passer. Partir de la version de `20261223215719_epures_achras_gidouilles.sql`,
-  la dernière
-- **Worktree / branche** : `ubumaths-wt-ecarts-bonus-semaine-garde`, `fix/ecarts-bonus-semaine-garde`
+- **Worktree / branche** : retirés au merge
 
 ## Constats (2026-12-25)
 
