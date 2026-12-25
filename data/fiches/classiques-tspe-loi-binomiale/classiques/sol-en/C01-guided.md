@@ -38,7 +38,7 @@
       $$1-\left(\dfrac{5}{6}\right)^n-\dfrac{n}{6}\left(\dfrac{5}{6}\right)^{n-1}$$
 
    b. If the first ~n~ dice already give at least two sixes, one more die changes nothing: we still win. So adding a die keeps all the winning cases: **the probability of winning cannot go down**.
-   c. We need a probability of at least $P(X\geqslant 1)\approx 0.6651$. With a calculator, we find about ~0.6635~ with ~13~ dice: this is not enough, and fewer dice cannot do better, by question b). With ~14~ dice, we find about ~0.7040~. **We need ~14~ dice.**
+   c. We need a probability of at least $P(X\geqslant 1)\approx 0.6651$. With a calculator, we find about ~0.6635~ with ~13~ dice: this is not enough, and fewer dice cannot do better, by question 4) b). With ~14~ dice, we find about ~0.7040~. **We need ~14~ dice.**
 
 5.
    a. In `s`, we add up the probabilities of getting ~0~ sixes, ~1~ six, and so on up to `k - 1` sixes, then we subtract this sum from ~1~:
@@ -49,7 +49,7 @@
       def proba(n, k):
           s = 0
           for j in range(k):
-              s = s + comb(n, j) * 5**(n-j) / 6**n
+              s = s + comb(n, j)*5**(n-j)/6**n
           return 1 - s
       ```
 

@@ -115,7 +115,8 @@
       "noeuds": [
         "fluctuation",
         "expression",
-        "combinaisons"
+        "combinaisons",
+        "problemes"
       ],
       "themes": [
         "Loi binomiale",
@@ -137,7 +138,8 @@
       "category": "application",
       "noeuds": [
         "expression",
-        "bernoulli"
+        "bernoulli",
+        "epreuves"
       ],
       "themes": [
         "Loi binomiale"

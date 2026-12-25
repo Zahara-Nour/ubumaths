@@ -48,6 +48,10 @@
     "extremums": {
       "id": "2e77d4d9-646d-495e-b379-b662f7947a4f",
       "nom": "variations et extremums"
+    },
+    "problemes": {
+      "id": "b6b9da4f-d0f5-495e-828a-286c76dc8192",
+      "nom": "Problèmes de dénombrement"
     }
   },
   "notions": [

@@ -38,7 +38,7 @@
       $$1-\left(\dfrac{5}{6}\right)^n-\dfrac{n}{6}\left(\dfrac{5}{6}\right)^{n-1}$$
 
    b. Si les ~n~ premiers dés donnent déjà au moins deux six, un dé de plus n'y change rien : on gagne encore. Ajouter un dé garde donc tous les cas gagnants : **la probabilité de gagner ne peut pas baisser**.
-   c. Il faut une probabilité d'au moins $P(X\geqslant 1)\approx 0.6651$. À la calculatrice, on trouve environ ~0.6635~ avec ~13~ dés : ce n'est pas assez, et c'est encore moins avec moins de dés, d'après la question b). Avec ~14~ dés, on trouve environ ~0.7040~. **Il faut ~14~ dés.**
+   c. Il faut une probabilité d'au moins $P(X\geqslant 1)\approx 0.6651$. À la calculatrice, on trouve environ ~0.6635~ avec ~13~ dés : ce n'est pas assez, et c'est encore moins avec moins de dés, d'après la question 4) b). Avec ~14~ dés, on trouve environ ~0.7040~. **Il faut ~14~ dés.**
 
 5.
    a. On additionne dans `s` les probabilités d'obtenir ~0~ six, ~1~ six, et ainsi de suite jusqu'à `k - 1` six, puis on enlève cette somme à ~1~ :
@@ -49,7 +49,7 @@
       def proba(n, k):
           s = 0
           for j in range(k):
-              s = s + comb(n, j) * 5**(n-j) / 6**n
+              s = s + comb(n, j)*5**(n-j)/6**n
           return 1 - s
       ```
 
