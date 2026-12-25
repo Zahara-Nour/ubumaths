@@ -13,7 +13,8 @@
  * @module ubumark/utils/courbe-point-names
  */
 
-import type { CourbeSize, CourbeWindow } from '../types/courbe';
+import type { CourbeSize, CourbeSpec } from '../types/courbe';
+import { fitCourbeFrame, type CourbeFrameSpec } from './courbe-frame';
 import type { LabelPosition } from '#lib/geometry-core/types/elements.ts';
 import { CAP_HEIGHT_EM, labelDirection } from '#lib/geometry-core/rendering/label-placement.ts';
 
@@ -69,8 +70,6 @@ export const COURBE_WIDTH_CM: Record<CourbeSize, number> = {
 	moyenne: 6.5,
 	grande: 7.6
 };
-
-const ASPECT_RATIO = 3 / 4;
 
 /** Écart entre le point et son nom dans le PDF, en cm */
 export const POINT_NAME_GAP_CM = 0.08;
@@ -135,12 +134,14 @@ function crosses(p: Point, q: Point, box: Box): boolean {
 export function placePointNames(
 	points: { name: string; x: number; y: number }[],
 	obstacles: PointNameObstacles,
-	w: CourbeWindow,
-	size: CourbeSize
+	spec: CourbeFrameSpec & Pick<CourbeSpec, 'size'>
 ): PointNamePlace[] {
 	if (points.length === 0) return [];
-	const width = COURBE_WIDTH_CM[size] ?? COURBE_WIDTH_CM.moyenne;
-	const height = width * ASPECT_RATIO;
+	const w = spec.window;
+	const { width, height } = fitCourbeFrame(
+		COURBE_WIDTH_CM[spec.size] ?? COURBE_WIDTH_CM.moyenne,
+		spec
+	);
 	const toCm = (p: Point): Point => ({
 		x: ((p.x - w.xMin) / (w.xMax - w.xMin)) * width,
 		y: ((p.y - w.yMin) / (w.yMax - w.yMin)) * height

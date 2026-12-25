@@ -19,6 +19,7 @@
 import { COURBE_COLORS, type CourbeLabel, type CourbeNode } from '../types/courbe';
 import { namedColorTable, namedColorTypst } from '#lib/theme/named-colors.ts';
 import { buildCourbeScene, type ScenePoint } from '../utils/courbe-scene';
+import { fitCourbeFrame } from '../utils/courbe-frame';
 import { COURBE_WIDTH_CM, POINT_NAME_GAP_CM } from '../utils/courbe-point-names';
 import { cetzAnchor, labelDirection } from '#lib/geometry-core/rendering/label-placement.ts';
 import { solvedOverlay } from '../utils/courbe-solution';
@@ -34,8 +35,6 @@ export interface CourbeTypstOptions {
 
 /** Largeur du cadre en cm ; une colonne de fiche fait ~8,7 cm. Partagée avec les diagrammes statistiques. */
 export const WIDTH_CM = COURBE_WIDTH_CM;
-
-const ASPECT_RATIO = 3 / 4;
 
 /** Variante claire de la palette commune des figures : celle de l'écran en mode clair */
 const TYPST_COLORS = namedColorTable(COURBE_COLORS, namedColorTypst);
@@ -82,8 +81,7 @@ export function generateCourbeTypst(node: CourbeNode, options: CourbeTypstOption
 		locale: options.language === 'en' ? 'en' : 'fr'
 	});
 	const w = scene.window;
-	const W = WIDTH_CM[node.spec.size];
-	const H = W * ASPECT_RATIO;
+	const { width: W, height: H } = fitCourbeFrame(WIDTH_CM[node.spec.size], node.spec);
 	const X = (x: number) => fmt(((x - w.xMin) / (w.xMax - w.xMin)) * W);
 	const Y = (y: number) => fmt(((y - w.yMin) / (w.yMax - w.yMin)) * H);
 	const P = (p: ScenePoint) => `(${X(p.x)}, ${Y(p.y)})`;

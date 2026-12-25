@@ -250,7 +250,7 @@ export function combinationMistake(drawn: CourbePlacedPoint, terms: CourbeVector
  * le second à son bout. Un trait dont un bout sort de la fenêtre est laissé.
  */
 export function constructionTraces(
-	spec: Pick<CourbeSpec, 'window' | 'grid' | 'size' | 'vecteurs'>,
+	spec: Pick<CourbeSpec, 'window' | 'grid' | 'size' | 'orthonormal' | 'vecteurs'>,
 	terms: CourbeVectorTerm[],
 	from: CourbePlacedPoint
 ): ConstructionTrace[] {

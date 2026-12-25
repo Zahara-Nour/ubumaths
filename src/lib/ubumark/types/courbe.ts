@@ -336,6 +336,8 @@ export interface CourbeSpec {
 	/** Absent dans une spécification antérieure aux tangentes */
 	tangents?: CourbeTangent[];
 	size: CourbeSize;
+	/** `repere: orthonormé` : le cadre prend la forme de la fenêtre ; absent = cadre 4:3 */
+	orthonormal?: true;
 	description: string | null;
 	/**
 	 * Points à placer (`placer:`, 1 à 6), dans l'ordre écrit : les RÉPONSES

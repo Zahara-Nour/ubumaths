@@ -1,18 +1,18 @@
 ---
 title: Lot d'écarts courbe-repere (D63)
 date: 2026-12-25
-status: phase 0, question posée à David
+status: codé, revue puis PR
 ---
 
 # Lot `courbe-repere` : un repère orthonormé dans le bloc courbe
 
 ## Reprendre ici
 
-- **État** : D63 vérifié dans le code, toujours vrai. Rien n'est codé.
-- **Prochaine action** : lire la réponse de David à la question de phase 0, puis écrire les tests.
-- **En attente de David** : quel réglage pour le repère orthonormé (A, B ou C ci-dessous).
-- **Pièges** : le rapport 4:3 est écrit à trois endroits (`courbe-scene.ts`, `courbe-point-names.ts`,
-  `courbe-typst.ts`) ; `courbeFrame(size)` sert aussi aux gestes (placer, tracer, construire).
+- **État** : David a choisi A (2026-12-25). Codé, tests verts, rendu vu à l'écran et en PDF compilé.
+- **Prochaine action** : revue `code-reviewer`, PR, `pnpm pr:merger`, puis clore D63 et le lot.
+- **En attente de David** : rien.
+- **Pièges** : la forme du cadre se décide dans `courbe-frame.ts` seulement ; elle change le pas de
+  grille automatique, donc les nœuds où l'élève répond.
 - **Worktree** : `../ubumaths-wt-ecarts-courbe-repere`, branche `fix/ecarts-courbe-repere`.
 
 ## Constat (2026-12-25)
@@ -31,3 +31,5 @@ Exemple : `x: 0 ; 4` et `y: 0 ; 4`. Aujourd'hui, une unité est plus longue en l
 - **C. Rien** : on garde l'élargissement à la main et on l'écrit dans la doc du bloc.
 
 Dans tous les cas, les blocs existants ne changent pas.
+
+**Réponse de David (2026-12-25) : A.**
