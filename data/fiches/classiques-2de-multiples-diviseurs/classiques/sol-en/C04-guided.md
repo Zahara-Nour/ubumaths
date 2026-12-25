@@ -1,7 +1,7 @@
 A number that is not prime always has a small prime divisor. This is why it is enough to cross out the multiples of a few numbers.
 
 1.
-   a. The prime numbers are in bold; all the others are crossed out.
+   a. The prime numbers are in bold. All the others should be crossed out.
 
       | Col. 1 | Col. 2 | Col. 3 | Col. 4 | Col. 5 | Col. 6 |
       | --- | --- | --- | --- | --- | --- |
@@ -100,4 +100,4 @@ A number that is not prime always has a small prime divisor. This is why it is e
       ```
 
    b. If `n` is not prime, it has a divisor ~d~ such that ~d^2<=n~, as in question 2) b). So if no divisor has been found when `d * d` is greater than `n`, there is none other than ~1~ and `n`.
-   c. By question 1) b), `compte(120)` returns `30`. The computer gives **`168` for `compte(1000)`** and **`1229` for `compte(10000)`**. From ~1~ to ~1000~, ~16.8~% of the numbers are prime. From ~1~ to $10\,000$, only ~12.29~% are. Yes, they become rarer.
+   c. By question 1) b), `compte(120)` returns `30`. The computer gives **`168` for `compte(1000)`** and **`1229` for `compte(10000)`**. From ~1~ to ~1000~, ~16.8~% of the numbers are prime. From ~1~ to $10\,000$, ~12.29~% are. Yes, they become rarer.

@@ -1,7 +1,7 @@
 Un nombre qui n'est pas premier a toujours un petit diviseur premier. C'est l'idée qui sert à la fois pour le crible et pour tester un seul nombre.
 
 1.
-   a. Les nombres premiers sont en gras, tous les autres sont barrés.
+   a. Les nombres premiers sont en gras. Tous les autres sont à barrer.
 
       | Col. 1 | Col. 2 | Col. 3 | Col. 4 | Col. 5 | Col. 6 |
       | --- | --- | --- | --- | --- | --- |

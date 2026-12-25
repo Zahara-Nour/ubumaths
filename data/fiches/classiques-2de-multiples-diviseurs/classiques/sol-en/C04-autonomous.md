@@ -1,7 +1,7 @@
 A number that is not prime always has a small prime divisor. This idea is used both for the sieve and for testing a single number.
 
 1.
-   a. The prime numbers are in bold; all the others are crossed out.
+   a. The prime numbers are in bold. All the others should be crossed out.
 
       | Col. 1 | Col. 2 | Col. 3 | Col. 4 | Col. 5 | Col. 6 |
       | --- | --- | --- | --- | --- | --- |

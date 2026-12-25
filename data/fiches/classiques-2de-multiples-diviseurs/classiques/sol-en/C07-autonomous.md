@@ -32,4 +32,4 @@ Two populations come out together when the number of years that have passed is a
 
    ~13~-year cycle: 2024, 2037, 2050, 2063, 2076, 2089.
 
-   They will first come out together in 2089. Then we must wait ~221~ years, by question 1). Since ~2089+221=2310~, **the first two times will be in 2089 and in 2310**.
+   They will first come out together in 2089. Then we must wait ~221~ years, by question 1). Since ~2089+221=2310~, **the first two years are 2089 and 2310**.

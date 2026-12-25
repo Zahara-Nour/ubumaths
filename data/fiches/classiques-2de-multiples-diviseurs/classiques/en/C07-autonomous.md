@@ -6,4 +6,4 @@ In North America, some cicadas spend almost all their lives underground. In a gi
 2. Let ~n~ be a prime number and ~p~ an integer such that ~1<p<n~. Let ~M~ be the smallest non-zero common multiple of ~n~ and ~p~.
    a. By using the Euclidean division of ~n*p~ by ~M~, show that ~n*p~ is a multiple of ~M~.
    b. Let ~q~ be the integer such that ~n*p=q*M~. Show that ~q~ divides ~n~ and ~p~. Deduce that ~M=n*p~.
-3. Another population with a ~17~-year cycle came out in 2021. When will be the first two times that it comes out together with the population with a ~13~-year cycle that came out in 2024?
+3. Another population with a ~17~-year cycle came out in 2021. In which two years will it first come out together with the population with a ~13~-year cycle that came out in 2024?
