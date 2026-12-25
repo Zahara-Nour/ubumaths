@@ -84,8 +84,7 @@ l'**Atelier** suffit.
 
 ### Ce qu'on pourrait améliorer
 
-- **35 écarts du registre** concernent le moteur, dont 15 visibles. Exemples : `x + iy`
-  s'affiche `iy + x` ; `√x³·√x` s'affiche `(√x)⁴` au lieu de `x²` ; des limites de Terminale
+- **35 écarts du registre** concernent le moteur, dont 15 visibles. Exemples : `√x³·√x` s'affiche `(√x)⁴` au lieu de `x²` ; des limites de Terminale
   (arctan en +∞, `x e^{1/x} − x`) restent sans réponse ; `∛(1/2)` et `1/∛2` ne sont pas jugés
   égaux, alors qu'un élève pourrait écrire l'une pour l'autre.
 - **Des questions laissées à David** : un `(eˣ)²` tapé doit-il rester tel quel, alors que

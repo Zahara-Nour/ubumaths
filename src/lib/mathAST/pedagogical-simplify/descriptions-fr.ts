@@ -581,6 +581,8 @@ const LYCEE_EXPLANATIONS: RuleFnMap<ExplainFn> = {
 	),
 	'tidy-sort-terms': () => 'On range les termes par puissances décroissantes de x.',
 	'tidy-number-first': () => 'Dans un produit, le nombre s’écrit devant les lettres : x × 3 = 3x.',
+	'tidy-without-i-first': () =>
+		'Dans une somme avec i, on écrit d’abord les termes sans i, puis ceux où i est en facteur : x + iy.',
 	'fraction-factorise': () =>
 		'Pour simplifier une fraction, on factorise son numérateur et son dénominateur : un facteur commun aux deux peut alors disparaître.',
 	'fraction-cancel': () =>

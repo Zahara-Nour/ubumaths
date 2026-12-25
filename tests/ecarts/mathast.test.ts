@@ -65,15 +65,6 @@ function stepsOf(result: CalcResult) {
 	return 'steps' in result && result.steps ? result.steps : [];
 }
 
-describe('V34 — tidy garde x + iy dans l’ordre', () => {
-	it('écrit x avant iy', () => {
-		const latex = toLatex(tidy(parseLatex('x+iy')));
-
-		expect(latex.startsWith('x + ')).toBe(true);
-		expect(latex).toContain('\\imaginaryI');
-	});
-});
-
 describe('V40 — valeur absolue hors périmètre : pas de « aucune solution » faux', () => {
 	// Aujourd'hui `solve` refuse par `no-solution` + `error`, pour des équations qui
 	// ont des solutions (−1/2 ; ±2). Aucune erreur n'est avalée : un test qui lève reste rouge.

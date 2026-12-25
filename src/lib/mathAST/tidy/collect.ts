@@ -94,7 +94,8 @@ import {
 	orderUnderMinus,
 	isAlgebraicComplex,
 	sortFactors,
-	sortTerms
+	sortTerms,
+	withoutImaginaryUnitFirst
 } from './order';
 
 // =============================================================================
@@ -2337,6 +2338,8 @@ function narrateSum(
 	// L'ordre écrit (S2) : rien ne se range, donc rien à raconter
 	if (settings.order === 'kept') return step('tidy-terms', buildSum(unitedCollected));
 	step('tidy-number-first', buildSum(numberFirst(unitedCollected)));
+	// `iy + x` → `x + iy` : sa propre phrase aussi (V34)
+	step('tidy-without-i-first', buildSum(withoutImaginaryUnitFirst(numberFirst(unitedCollected))));
 	return step('tidy-sort-terms', buildSum(sortKeepingCancelled(unitedCollected)));
 }
 

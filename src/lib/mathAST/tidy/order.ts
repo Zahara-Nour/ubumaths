@@ -30,6 +30,9 @@
  *   a + ib, la partie réelle (les termes sans `i`) en tête, même négative ou
  *   irrationnelle — `−2 + 3i`, `−1 + i√3`, `−√2 + i`, `π + i`. La partie réelle
  *   se range comme un réel (`√2 − 1 + i`).
+ * - **Somme avec `i` et des lettres** (V34, décision de David, 2026-12-25) : les
+ *   termes sans `i` d'abord, puis les autres, chaque groupe dans l'ordre ci-dessus —
+ *   `x + iy`, `x + 3 + iy`, `x² + ix`, `z + i`.
  *
  * L'écriture d'un terme est calculée **une fois par terme** avant le tri, pas
  * à chaque comparaison.
@@ -414,16 +417,28 @@ function isRealTerm(term: TidyTerm): boolean {
  * Les parties réelle et imaginaire d'une somme écrite a + ib, ou `null`.
  *
  * Il en faut une de chaque, chaque terme dans l'une ou l'autre, et aucune
- * inconnue, unité ni terme opaque : `x + iy` et `e^{iπ/3} − 1` ne sont pas des
- * formes algébriques au sens de cette règle. L'ordre des termes est gardé.
+ * inconnue, unité ni terme opaque : `x + iy` (voir `splitByImaginaryUnit`) et
+ * `e^{iπ/3} − 1` ne sont pas des formes algébriques au sens de cette règle.
+ * L'ordre des termes est gardé.
  */
 function algebraicParts(
 	terms: readonly TidyTerm[]
 ): { real: TidyTerm[]; imaginary: TidyTerm[] } | null {
-	const plain = terms.every(
-		(term) => isPlainTerm(term) && term.factors.every((factor) => !containsUnknown(factor.base))
+	const known = terms.every((term) =>
+		term.factors.every((factor) => !containsUnknown(factor.base))
 	);
-	if (!plain) return null;
+	return known ? splitByImaginaryUnit(terms) : null;
+}
+
+/**
+ * Les termes sans `i` et les termes où `i` est un facteur, ou `null` s'il manque
+ * l'un des deux, ou si un terme n'est ni l'un ni l'autre (`e^{ix} + x`), opaque ou
+ * avec unité. Des lettres sont permises (`x + iy`). L'ordre des termes est gardé.
+ */
+function splitByImaginaryUnit(
+	terms: readonly TidyTerm[]
+): { real: TidyTerm[]; imaginary: TidyTerm[] } | null {
+	if (!terms.every(isPlainTerm)) return null;
 	const real = terms.filter(isRealTerm);
 	const imaginary = terms.filter((term) => !isRealTerm(term));
 	if (real.length === 0 || imaginary.length === 0 || !imaginary.every(isImaginaryTerm)) {
@@ -441,6 +456,15 @@ export function numberFirst(terms: readonly TidyTerm[]): TidyTerm[] {
 	const parts = algebraicParts(terms);
 	if (parts === null) return rationalFirst(terms);
 	return [...rationalFirst(parts.real), ...parts.imaginary];
+}
+
+/**
+ * Le geste « les termes sans i d'abord » d'une somme avec des lettres, l'ordre gardé
+ * dans chaque groupe (`iy + x` → `x + iy`, V34). Sans lettre, c'est `numberFirst`.
+ */
+export function withoutImaginaryUnitFirst(terms: readonly TidyTerm[]): TidyTerm[] {
+	const parts = algebraicParts(terms) === null ? splitByImaginaryUnit(terms) : null;
+	return parts === null ? [...terms] : [...parts.real, ...parts.imaginary];
 }
 
 /**
@@ -508,7 +532,7 @@ export function sortTerms(terms: readonly TidyTerm[], realPartFirst = true): Tid
 	// Complexe : la partie réelle, rangée comme un réel, puis la partie
 	// imaginaire dans l'ordre ci-dessus. Le résultat ne dépend que de
 	// l'ensemble des termes : idempotent.
-	const parts = realPartFirst ? algebraicParts(ordered) : null;
+	const parts = realPartFirst ? splitByImaginaryUnit(ordered) : null;
 	if (parts !== null) return [...sortTerms(parts.real), ...parts.imaginary];
 	return rationalFirst(ordered);
 }

@@ -44,6 +44,7 @@ export type TidyRule =
 	| 'tidy-collect-like-terms'
 	| 'tidy-sort-terms'
 	| 'tidy-number-first'
+	| 'tidy-without-i-first'
 	| 'tidy-choose-unit'
 	| 'tidy-write-duration';
 
@@ -66,6 +67,7 @@ export const TIDY_RULE_DESCRIPTIONS: Readonly<Record<TidyRule, string>> = {
 	'tidy-collect-like-terms': 'On regroupe les termes semblables',
 	'tidy-sort-terms': 'On range par degré décroissant',
 	'tidy-number-first': 'On écrit le nombre en tête',
+	'tidy-without-i-first': 'On écrit d’abord les termes sans i',
 	'tidy-choose-unit': "On choisit l'unité adaptée",
 	'tidy-write-duration': 'On décompose la durée en heures, minutes, secondes'
 };

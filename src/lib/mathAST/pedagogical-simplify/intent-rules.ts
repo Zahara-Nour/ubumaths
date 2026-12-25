@@ -410,6 +410,7 @@ const RULE_CATEGORY_MAP: ReadonlyMap<string, PedagogicalSimplifyCategory> = new 
 	['tidy-simplify-signs', 'combinaison-termes-semblables'],
 	['tidy-sort-terms', 'combinaison-termes-semblables'],
 	['tidy-number-first', 'combinaison-termes-semblables'],
+	['tidy-without-i-first', 'combinaison-termes-semblables'],
 	['tidy-merge-factors', 'puissances'],
 	['tidy-extract-radicals', 'radicaux'],
 	['tidy-power-to-root', 'radicaux'],
