@@ -97,7 +97,8 @@
         "concentration",
         "estimation",
         "grands_nombres",
-        "echantillons"
+        "echantillons",
+        "expression"
       ],
       "themes": [
         "Concentration et loi des grands nombres",
@@ -122,7 +123,9 @@
         "grands_nombres",
         "concentration",
         "epreuves",
-        "binomiale_ev"
+        "binomiale_ev",
+        "bienayme",
+        "esperance_somme"
       ],
       "themes": [
         "Concentration et loi des grands nombres",

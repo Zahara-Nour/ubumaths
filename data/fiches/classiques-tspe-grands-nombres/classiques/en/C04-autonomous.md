@@ -1,0 +1,8 @@
+Before an election, we want to estimate the proportion ~p~ of voters who support a candidate, in a very large population. We ask ~n~ people chosen at random. The population is so large that we treat this poll as ~n~ independent trials. Let $F_n$ be the proportion of supporters among the ~n~ people asked.
+
+We say that the poll has **precision** $\delta$ and **risk** $\alpha$ if $P(|F_n-p|\geqslant\delta)\leqslant\alpha$.
+
+1. Using the Bienaymé-Chebyshev inequality, find a number of people that is sufficient to have precision ~0.03~ and risk ~0.05~, whatever the value of ~p~.
+2. By how much is this number multiplied if we want a precision twice as good? a risk half as large? Does it depend on the size of the population?
+3. Polling companies often ask about $1\,000$ people. We take ~p=0.5~: we accept without proof that this is the worst case. Using a Python program, calculate $P(|F_n-0.5|\geqslant 0.03)$ for $n=1\,000$, then for $n=1\,100$. Comment. After `from math import comb`, the instruction `comb(n, k)` gives the binomial coefficient $\binom{n}{k}$; write the condition with integers, to avoid rounding errors.
+4. In 1936, in the United States, the magazine *Literary Digest* received more than two million answers to its poll and announced the defeat of Roosevelt, who was elected with about ~61~ % of the votes. The people asked were better off than average, and only volunteers answered. We assume that, among the people likely to answer, the proportion supporting Roosevelt is ~0.43~, and that $2\,000\,000$ independent answers are received. Show that this poll had very little chance of giving a result outside the interval $]0.42\,;0.44[$. Would asking even more people have helped?

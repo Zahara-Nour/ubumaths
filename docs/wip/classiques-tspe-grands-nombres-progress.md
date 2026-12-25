@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : conventions, plan et rangement écrits ; rédaction en cours (un agent par fiche).
-- **Prochaine action** : relire les écarts au plan, `pnpm fiche:verifier` sur les deux fiches, relire chaque page.
-- **En attente de David** : rien.
+- **État** : sept exercices écrits (guidé et autonome, deux langues), pages relues, simulation prod et essai local réussis ; PR ouverte.
+- **Prochaine action** : merger la PR, puis après le geste de David : contrôle en base, PDF, ligne du lot, archivage.
+- **En attente de David** : après le merge, depuis le dépôt principal à jour, `! pnpm classiques:creer data/fiches/classiques-tspe-grands-nombres --publier`.
 - **Pièges** : la notion de l'arbre est « Sommes et concentration » : les fiches s'appellent « Sommes et concentration · … ».
 - **Worktree** : `../ubumaths-wt-classiques-tspe-grands-nombres`, branche `feat/classiques-tspe-grands-nombres`.
 
@@ -20,6 +20,12 @@ status: en cours
   (théorème central limite ; aiguille de Buffon). Sources et plan : `data/fiches/classiques-tspe-grands-nombres/`.
 - Théorème central limite et aiguille de Buffon : hors programme, donc note, sans point.
 
+## Pour la relecture de David
+
+- Exercices longs. À couper d'abord : théorème central limite guidé, 4) d) ou 6) f) ; Sicherman guidé, question 5 ; roulette guidée, question 2.
+- Faits historiques non vérifiés dans une source : Sicherman 1978, Buffon 1777, Barbier 1860, Lazzarini 1901, Literary Digest 1936.
+- Sondage : « p = 0,5 est le cas le plus défavorable » est admis dans l'énoncé ; contrôlé par le calcul pour n = 1 000 et 1 100.
+
 ## Relevé en base (prod, 2026-12-25)
 
 - Aucun des sept sujets n'existe, rien à marquer. Voisins à ne pas refaire : « L'inégalité de Bienaymé-Tchebychev » `df69748b` (1re), « Les dérangements »
@@ -28,8 +34,8 @@ status: en cours
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
-- [ ] Rédaction « Pour aller plus loin » (2 exercices, 2 variantes autonomes), pages relues
-- [ ] Simulation, essai local
+- [x] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
+- [x] Rédaction « Pour aller plus loin » (2 exercices, 2 variantes autonomes), pages relues
+- [x] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
