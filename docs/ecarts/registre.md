@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V405 · L270 · M82 · C71 · D62 · T62 · E125
+Derniers numéros : V406 · L270 · M82 · C71 · D62 · T62 · E125
 
 ## Écarts
 
@@ -884,3 +884,4 @@ Derniers numéros : V405 · L270 · M82 · C71 · D62 · T62 · E125
 - ~~L270 · bug latent · outillage · scripts/durees/chrono.mjs lance la commande avant d'installer ses écoutes SIGTERM et SIGHUP : un signal reçu entre les deux tue l'enveloppe seule, sans emporter la commande (vitest orphelin possible). Vu en CI sur la PR #4618 le 2026-12-25 : durees-noter.test.ts:162 « expected null to be 143 », vert trois fois de suite en local. Remède : installer les écoutes avant le spawn · preuve : commande `awk '/^for .const signal of/{s=NR} /^const enfant = spawn/{e=NR} END{exit !(s&&e&&s<e)}' scripts/durees/chrono.mjs` · à faire~~ · clos le 2026-12-25 (#4622, preuve verte)
 - V404 · bug visible · typst · PDF des fiches : \cfrac n’est pas reconnu et s’imprime en toutes lettres, ses arguments collés (« 2+\cfrac{1}{3+\cfrac{1}{4}} » donne « 2 + cfrac13 + cfrac14 »), sans alerte de check:ubumark ni de fiche:verifier. Avec \dfrac, l’étage du dessous rétrécit à chaque fois : le troisième est illisible. Écran non regardé ; contourné en écrivant étage par étage ; reproduit sur une mini-fiche (fiche:verifier), 2026-12-25 · preuve : à la main · à faire
 - V405 · bug visible · typst · PDF des fiches : dans un align* dont aucune ligne ne contient « &= » (par exemple toutes en « &\approx »), les fractions s’impriment en petit, alors qu’elles sont grandes dès qu’une ligne a « &= ». Cause : generateSimpleAlignGrid (typst-generator.ts) n’appelle pas markDisplayFractions, contrairement à generateAlignedGrid. Reproduit sur une mini-fiche (fiche:verifier), 2026-12-25 · preuve : à la main · à faire
+- V406 · bug visible · typst · PDF des fiches : dans une matrice ou un vecteur colonne, une ligne qui commence par \frac (ou \dfrac) collé au \\ précédent (« \frac{1}{2}\\\frac{1}{6} », LaTeX valide) sort cassée : les deux lignes se collent et la fraction est démontée (Typst produit : frac(1, 2)frac((, (), 1), 6)), sans alerte de check:ubumark ni de fiche:verifier. Contourné par une espace (« \\ \frac »). Écran non regardé ; reproduit sur une mini-fiche (fiche:verifier), 2026-12-25 · preuve : à la main · à faire
