@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-25, après la mise en prod de la v0.178.0._
+_Mis à jour le 2026-12-25, à la clôture._
 
-- **État** : PR 1 à 8 mergées (#4446, #4452, #4463, #4472, #4497, #4499, #4544, #4576), toutes vues en vrai. PR 7 vérifiée par la v0.177.0, PR 8 par la v0.178.0 (2026-12-25) : Type Check repris de `main` et sauté, « CI Summary » vert, 6 shards serveur (237 à 379 s), 4 shards client (308 à 384 s), CI de la version 503 s contre 664 s le matin. Axes recomptés (dernière section) : 1, 2, 3, 5, 6, 7 faits ; 4 mesuré puis abandonné par David ; **8 mesuré, pas tranché**.
-- **Prochaine action** : selon la réponse de David sur l'axe 8 : soit le faire (worktree neuf, une ligne dans `scripts/deploy-prod.sh`), soit clore : versement de la doc dans `docs/systeme/` et `docs/pratiques/`, archivage du journal.
-- **En attente de David** : axe 4 abandonné par David le 2026-12-25. Axe 8, mesuré le 2026-12-25 (section « Axe 8 examiné ») : relire toutes les 10 s au lieu de 30 gagnerait 10 s en moyenne par mise en prod ; le faire, ou l'abandonner (ma recommandation : abandonner) ? Dit le 2026-12-25 : la référence des durées (`pnpm durees`) n'a pas de ligne pour « Server Tests (shard n/6) » ni « Client Tests (browser, shard n/4) » ; elle n'est changée que par lui.
-- **Pièges en cours** : pas de `maintenance:on|off` pendant qu'une version est retenue par Vercel (non essayé) ; ne jamais relancer la CI d'une version dépassée ; un job de tests rouge « Calcul des tests liés en échec » se relance (si l'échec revient : étiquette `ci-complete` puis « Re-run all jobs », pas « Re-run failed jobs ») ; vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`) ; un rouge de `suite-entiere-main.yml` est rejoué au passage suivant, qui peut venir 2 à 7 heures plus tard (créneaux sautés par GitHub) ; un test qui lit les séries doit écrire `scripts/series/chapitres` en clair ; une autre session tient `ubumaths-wt-faille-parse5` : ne pas y toucher.
-- **Worktree / branche** : aucun (retirés par `pnpm pr:merger 4576`). Une suite se fait dans un worktree neuf.
+- **État** : **chantier clos le 2026-12-25.** PR 1 à 8 mergées (#4446, #4452, #4463, #4472, #4497, #4499, #4544, #4576), toutes vues en vrai (PR 7 sur la v0.177.0, PR 8 sur la v0.178.0). Axes 1, 2, 3, 5, 6, 7 faits ; axes 4 et 8 mesurés puis abandonnés par David le 2026-12-25.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien. La référence des durées (`pnpm durees`) n'a pas de ligne pour « Server Tests (shard n/6) » ni « Client Tests (browser, shard n/4) » ; elle n'est changée que par lui.
+- **Pièges** : versés dans `docs/pratiques/environnement-de-dev.md` (§ GitHub, § Ce qu'on pourrait améliorer) et `docs/pratiques/git-workflow.md`.
+- **Worktree / branche** : aucun.
 
 ## La demande (David, 2026-12-22)
 
@@ -444,3 +444,9 @@ Mesure seule, rien de changé.
 - **Les ~45 s du 2026-12-22 venaient de trois boucles** de 30 s (CI, construction Vercel, bascule). Depuis la PR 7, Vercel et la bascule durent 0 à 1 s (`mises-en-prod.csv`, v0.176.0 à v0.178.0) : il reste une seule boucle.
 - **Attente mesurée entre la fin de la CI chez GitHub et la suite du script** : 28 s sur la v0.177.0 (07:01:49 → 07:02:17), 5 s sur la v0.178.0 (10:29:50 → 10:29:55). Attendu avec 30 s : 15 s en moyenne ; avec 10 s : 5 s. Gain : 10 s en moyenne, 20 s au plus, sur une mise en prod de 8 à 11 minutes.
 - **Coût** : une ligne (`PAUSE`, `scripts/deploy-prod.sh`), trois fois plus de lectures chez GitHub (sans effet sur les quotas), mais du code : branche, PR, CI.
+
+**Décision de David (2026-12-25) : axe 8 abandonné** (« on abandonne 8 »).
+
+## Clôture (2026-12-25)
+
+Versement : la doc durable avait suivi chaque PR (`docs/pratiques/environnement-de-dev.md`, `docs/pratiques/git-workflow.md`, ADR 0021). Ajoutés à la clôture, dans `environnement-de-dev.md` : les pièges des shards et de la suite entière, la mesure de la v0.178.0, les deux axes écartés avec leurs chiffres, et ce qui n'a pas encore été vu (`VERCEL_GIT_PREVIOUS_SHA` après une version retenue). Journal archivé sous `docs/archive/wip/`.
