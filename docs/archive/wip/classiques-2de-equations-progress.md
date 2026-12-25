@@ -1,23 +1,23 @@
 ---
 title: Chantier classiques-2de-equations — grands classiques des équations (2de)
 date: 2026-12-25
-status: en cours
+status: clos le 2026-12-25
 ---
 
 # Chantier classiques-2de-equations — grands classiques des équations (2de)
 
 ## Reprendre ici
 
-- **État** : deux fiches rédigées et relues page par page (6 exercices, 12 variantes, FR et EN) ; simulation sur la prod et essai local réussis ; PR ouverte.
-- **Prochaine action** : après le merge et l'écriture par David, contrôler en base, régénérer les PDF, clore le lot.
-- **En attente de David** : `pnpm classiques:creer data/fiches/classiques-2de-equations --publier`, depuis le dépôt principal, après le merge.
+- **État** : clos. #4630 mergée, fiches écrites en prod en brouillon le 2026-12-25 : « Grands classiques » `0336a62d` (2 sections, 5 exercices), « Pour aller plus loin » `065780ff` (1 section, 1 exercice). 12 PDF régénérés depuis la base, sans débord.
+- **Prochaine action** : aucune.
+- **En attente de David** : relire et publier les brouillons (papyrus Rhind, question 5 : preuve de la méthode des deux essais, le passage le plus abstrait).
 - **Pièges** : une seule notion (« Équations : premier degré »), sinon le titre devient « Algèbre · … » ; ni f(x), ni système, ni liste Python ;
   `fiche:verifier` : `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais `git add -f` un dossier entier.
-- **Worktree** : `../ubumaths-wt-classiques-2de-equations`, branche `feat/classiques-2de-equations`.
+- **Worktree** : retiré.
 
 ## Décisions
 
-- Contenu : [liste de 2de](classiques-liste-2de.md), en entier, sans ajout : cinq classiques, un sujet « Au-delà ».
+- Contenu : [liste de 2de](../../wip/classiques-liste-2de.md), en entier, sans ajout : cinq classiques, un sujet « Au-delà ».
 - « Les cent volailles » : équations diophantiennes, au programme de maths expertes → note, sans point.
 
 ## Relevé en base (prod, 2026-12-25)
@@ -30,5 +30,5 @@ status: en cours
 - [x] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (1 exercice, 1 variante autonome), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] PR mergée
+- [x] `--publier` par David, contrôle en base et PDF

@@ -266,6 +266,10 @@ Multiples et diviseurs, Seconde (2026-12-25, brouillons) : **« Arithmétique ·
 7 ex.) et **« Arithmétique · Pour aller plus loin »** `a20326b1` (1 section, 3 ex., hors programme) — sources dans
 `data/fiches/classiques-2de-multiples-diviseurs/`.
 
+Équations et inéquations, Seconde (2026-12-25, brouillons) : **« Équations : premier degré · Grands classiques »** `0336a62d`
+(2 sections, 5 ex.) et **« Équations : premier degré · Pour aller plus loin »** `065780ff` (1 section, 1 ex., hors programme) —
+sources dans `data/fiches/classiques-2de-equations/`.
+
 Terminale spécialité : **« Continuité »** (2026-12-02, notion Continuité de la branche Fonctions) —
 technique `cfc5339b` (6 sections, 12 ex.) et applications `bdd6939a` (5 sections, 6 ex., dont 3
 avec une variante `autonomous` ; courbes et tableaux en blocs natifs, sans image), brouillons —
