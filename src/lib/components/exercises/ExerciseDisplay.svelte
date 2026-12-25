@@ -53,7 +53,7 @@
 		showSolution?: boolean;
 		/** Explicit variation index (for exercises with variations) */
 		variationIndex?: number;
-		/** Explicit seed for parameterized exercises */
+		/** Explicit seed for parameterized exercises (the page then owns the redraw button) */
 		seed?: number;
 	}
 
@@ -249,7 +249,8 @@
 <!-- ============================================================================ -->
 <!-- ON-DEMAND REGENERATION BUTTON (Student Practice) -->
 <!-- ============================================================================ -->
-{#if exercise.distribution_mode === 'on_demand' && mode === 'instance' && hasVariables}
+<!-- Graine imposée par la page (page publique) : c'est elle qui tire, par « Régénérer » -->
+{#if exercise.distribution_mode === 'on_demand' && mode === 'instance' && hasVariables && seed === undefined}
 	<div class="mb-4 flex justify-end">
 		<Button onclick={generateInstance} variant="outline" size="sm">🎲 Nouveau problème</Button>
 	</div>

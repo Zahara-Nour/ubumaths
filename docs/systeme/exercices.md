@@ -509,7 +509,7 @@ réglages d'image (`ImageAttributePanel`, `ImageSizeSelector`, `ImageAlignmentSe
 - `template` (aperçus du prof) : graine aléatoire ;
 - `instance` (élève) : graine fixée par `distribution_mode` — `per_student` →
   `generateStudentSeed(exercise.id, userId)`, `per_group` → `generateGroupSeed(exercise.id,
-groupId)`, `on_demand` → nouvelle instance à chaque tirage (bouton « Nouveau problème »). Une
+groupId)`, `on_demand` → nouvelle instance à chaque tirage (bouton « Nouveau problème », absent quand la page impose sa graine `seed` : la page publique a « Régénérer »). Une
   prop `seed` explicite l'emporte. Les boutons de tirage (« Autres valeurs », « Nouveau
   problème ») s'affichent dès que l'exercice a des variables (`isParameterized` :
   `shared.variables` ou `variations[].variables`). « Régénérer » sur la page publique et « Paramétrable »

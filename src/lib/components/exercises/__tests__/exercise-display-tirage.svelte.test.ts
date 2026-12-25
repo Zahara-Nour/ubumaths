@@ -44,6 +44,17 @@ describe('ExerciseDisplay — boutons de tirage', () => {
 		expect(hasButton(container, 'Nouveau problème')).toBe(true);
 	});
 
+	it('graine imposée par la page : pas de « Nouveau problème », il serait sans effet (V377)', async () => {
+		const { container } = await render(ExerciseDisplay, {
+			exercise: exercise({ shared: { variables: VARIABLES } }),
+			mode: 'instance',
+			// 0 est une graine comme une autre
+			seed: 0
+		});
+		expect(container.textContent).toContain('Calcule');
+		expect(hasButton(container, 'Nouveau problème')).toBe(false);
+	});
+
 	it('variables dans un niveau de guidage : « Autres valeurs » pour le professeur', async () => {
 		const { container } = await render(ExerciseDisplay, {
 			exercise: exercise({

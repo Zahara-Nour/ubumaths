@@ -58,6 +58,8 @@ test.describe('exercice à valeurs tirées (base locale)', () => {
 		await gotoSettled(page, `/exercice/${SLUGS.drawn}`);
 		const statement = page.getByText(/Nombre tiré : \d+/).first();
 		await expect(statement).toBeVisible();
+		// Un seul bouton de tirage : la page impose sa graine (V377)
+		await expect(page.getByRole('button', { name: 'Nouveau problème' })).toHaveCount(0);
 		const before = await statement.innerText();
 		await page.screenshot({ path: `${SHOTS_DIR}/valeurs-tirees.png` });
 		await page.getByRole('button', { name: 'Régénérer' }).click();
