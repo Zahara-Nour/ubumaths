@@ -8,13 +8,13 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : deux fiches rédigées, pages relues ; simulation prod et essai local verts ; PR ouverte.
-- **Prochaine action** : merger la PR, puis contrôler la base et les PDF après `--publier`, clore le lot (ids dans `fiches-exercices.md` § 1).
-- **En attente de David** : après le merge, `pnpm classiques:creer data/fiches/classiques-2de-notion-fonction --publier`.
+- **État** : PR #4631 mergée (2026-12-25) ; fiches pas encore en base.
+- **Prochaine action** : après `--publier`, contrôler la base (4 exercices en 2 variantes, brouillons) et les PDF (`regen-depuis-base.ts`), puis clore le lot (ids dans `fiches-exercices.md` § 1).
+- **En attente de David** : `pnpm classiques:creer data/fiches/classiques-2de-notion-fonction --publier`, depuis le dépôt principal.
 - **Pièges** : le chapitre vient avant « variations » (ni « croissante » ni « maximum »), avant la formule de la distance, avant le sinus d'un angle obtus ;
   un seul script commun, ne pas le modifier ; `fiche:verifier` depuis le worktree : `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais
   `git add -f` un dossier entier (PDF et PNG).
-- **Worktree** : `ubumaths-wt-classiques-2de-notion-fonction`, branche `feat/classiques-2de-notion-fonction`.
+- **Worktree** : aucun (retiré après le merge) ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
@@ -33,7 +33,7 @@ status: en cours
 - [x] Rédaction « Grands classiques » (3 exercices, 3 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (1 exercice, 1 variante autonome), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
+- [x] PR mergée (#4631)
 - [ ] `--publier` par David, contrôle en base et PDF
 
 ## Vérifications
