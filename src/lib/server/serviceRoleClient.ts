@@ -107,6 +107,8 @@ const ALLOWED_SERVICE_ROLE_PATHS = [
 	'lib/server/skill-attempts/record-attempt.ts',
 	// Fin de série : nature « carte » lue même en brouillon (pas d'XP pour une carte)
 	'/api/tests/save',
+	// Série donnée : un passage terminé est écrit par le serveur seul, pour l'élève de la session
+	'/api/series/dons/[donId]/passages',
 	// Évaluation notée (ADR 0015) : séance, graines, réponses et note écrites par le serveur
 	'/api/evaluations/',
 	// Grand Prix (ADR 0052) : tables écrites par le serveur seul, fonctions

@@ -30,6 +30,7 @@
 		Code,
 		FileCode,
 		GraduationCap,
+		Layers,
 		Clock,
 		NotebookPen,
 		Puzzle
@@ -103,6 +104,12 @@
 			cta: 'Programmer',
 			icon: Puzzle
 		},
+		series: {
+			label: 'Série',
+			badgeVariant: 'default',
+			cta: 'Commencer',
+			icon: Layers
+		},
 		// Rendu par HomeworkItemCard (case « Fait », pas de lien) ; gardé ici
 		// pour que la table couvre toutes les sources.
 		homework: {
@@ -116,7 +123,10 @@
 	const meta = $derived(SOURCE_META[item.source]);
 	const SourceIcon = $derived(meta.icon);
 
-	const ctaLabel = $derived(meta.cta);
+	// Une série faite se refait, avec de nouveaux nombres
+	const ctaLabel = $derived(
+		item.source === 'series' && item.status === 'done' ? 'Refaire' : meta.cta
+	);
 
 	// `viewed` is currently only ever true for exercises (the other 3 sources
 	// don't expose a tracking column to the aggregator).
@@ -165,6 +175,11 @@
 							{formatGrade(item.bestGrade)}
 						</Badge>
 					{/if}
+					{#if item.seriesResult && item.seriesResult.total > 0}
+						<Badge variant="secondary" data-testid="work-item-series-result">
+							{item.seriesResult.correct} sur {item.seriesResult.total}
+						</Badge>
+					{/if}
 					{#if item.resumable}
 						<!-- La carte entière mène à la reprise (lien de la carte) -->
 						<Badge variant="outline" data-testid="work-item-resume">
@@ -185,6 +200,12 @@
 				<h3 class="truncate text-base leading-tight font-semibold">
 					{item.title}
 				</h3>
+
+				{#if item.note}
+					<p class="mt-1 text-sm break-words whitespace-pre-line" data-testid="work-item-note">
+						{item.note}
+					</p>
+				{/if}
 
 				{#if item.className}
 					<p class="mt-1 flex items-center gap-1 text-xs text-muted-foreground">

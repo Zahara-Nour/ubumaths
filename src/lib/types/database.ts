@@ -12148,6 +12148,147 @@ export type Database = {
 					}
 				];
 			};
+			series_assignment_runs: {
+				Row: {
+					assignment_id: string;
+					correct_answers: number;
+					created_at: string;
+					id: string;
+					missed_template_ids: string[];
+					student_id: string;
+					total_questions: number;
+				};
+				ComputedFields: never;
+				Insert: {
+					assignment_id: string;
+					correct_answers: number;
+					created_at?: string;
+					id?: string;
+					missed_template_ids?: string[];
+					student_id: string;
+					total_questions: number;
+				};
+				Update: {
+					assignment_id?: string;
+					correct_answers?: number;
+					created_at?: string;
+					id?: string;
+					missed_template_ids?: string[];
+					student_id?: string;
+					total_questions?: number;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'series_assignment_runs_assignment_id_fkey';
+						columns: ['assignment_id'];
+						isOneToOne: false;
+						referencedRelation: 'series_assignments';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'series_assignment_runs_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'series_assignment_runs_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'series_assignment_runs_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					}
+				];
+			};
+			series_assignments: {
+				Row: {
+					assigned_by: string;
+					created_at: string;
+					due_date: string | null;
+					id: string;
+					note: string | null;
+					series_id: string;
+					student_id: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					assigned_by: string;
+					created_at?: string;
+					due_date?: string | null;
+					id?: string;
+					note?: string | null;
+					series_id: string;
+					student_id: string;
+				};
+				Update: {
+					assigned_by?: string;
+					created_at?: string;
+					due_date?: string | null;
+					id?: string;
+					note?: string | null;
+					series_id?: string;
+					student_id?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'series_assignments_assigned_by_fkey';
+						columns: ['assigned_by'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'series_assignments_assigned_by_fkey';
+						columns: ['assigned_by'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'series_assignments_assigned_by_fkey';
+						columns: ['assigned_by'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'series_assignments_series_id_fkey';
+						columns: ['series_id'];
+						isOneToOne: false;
+						referencedRelation: 'series';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'series_assignments_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'series_assignments_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'series_assignments_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					}
+				];
+			};
 			server_cache: {
 				Row: {
 					created_at: string | null;
@@ -18186,6 +18327,17 @@ export type Database = {
 					exercise_ids: string[];
 					homework_id: string;
 					worksheet_id: string;
+				}[];
+			};
+			get_my_series_assignments: {
+				Args: Record<PropertyKey, never>;
+				Returns: {
+					created_at: string;
+					due_date: string;
+					id: string;
+					note: string;
+					series_id: string;
+					title: string;
 				}[];
 			};
 			get_next_export_counter: {

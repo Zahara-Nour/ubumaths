@@ -32,6 +32,8 @@ export const SERIES_LOCKED_DELETE_MESSAGE =
 	'Cette série a déjà été commencée par un élève : elle ne peut plus être supprimée';
 export const SERIES_IN_USE_MESSAGE =
 	'Cette série est utilisée par un contrôle : elle ne peut pas être supprimée. Duplique-la pour en faire une autre.';
+export const SERIES_GIVEN_MESSAGE =
+	'Cette série est donnée à un élève : retire-la d’abord dans « Donner » pour la supprimer.';
 export const SERIES_NOT_FOUND_MESSAGE = 'Série introuvable';
 export const SERIES_UNKNOWN_NOTION_MESSAGE = 'Notion inconnue';
 
@@ -64,7 +66,10 @@ export function mapSeriesWriteError(
 		);
 	}
 	if (error.code === FOREIGN_KEY_VIOLATION && operation === 'delete') {
-		return new SeriesError(409, SERIES_IN_USE_MESSAGE);
+		return new SeriesError(
+			409,
+			error.message?.includes('series_assignments') ? SERIES_GIVEN_MESSAGE : SERIES_IN_USE_MESSAGE
+		);
 	}
 	// À l'écriture, la seule clé étrangère que le prof choisit est la notion
 	// (`notion_node_id`) : un identifiant qui ne désigne aucun nœud est une

@@ -104,14 +104,14 @@ export function parisDate(instant: Date): string {
 }
 
 /**
- * Jour d'échéance d'un travail. Un travail du cahier porte une date de cours,
+ * Jour d'échéance d'un travail. Un travail du cahier ou une série donnée porte une date,
  * stockée en fin de journée UTC (`homeworkDueAt`) : on garde cette date telle
  * quelle, l'heure de Paris la ferait glisser au lendemain. Une affectation
  * porte un vrai instant : on le lit à Paris.
  */
 export function dueDateOf(item: WorkItem): string | null {
 	if (item.dueAt === null) return null;
-	if (item.source === 'homework') return item.dueAt.slice(0, 10);
+	if (item.source === 'homework' || item.source === 'series') return item.dueAt.slice(0, 10);
 	const instant = new Date(item.dueAt);
 	return Number.isNaN(instant.getTime()) ? null : parisDate(instant);
 }
