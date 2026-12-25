@@ -266,6 +266,9 @@ Multiples et diviseurs, Seconde (2026-12-25, brouillons) : **« Arithmétique ·
 7 ex.) et **« Arithmétique · Pour aller plus loin »** `a20326b1` (1 section, 3 ex., hors programme) — sources dans
 `data/fiches/classiques-2de-multiples-diviseurs/`.
 
+Calcul algébrique, Seconde (2026-12-25, brouillon) : **« Calcul littéral · Grands classiques »** `08acbfdb` (2 sections,
+8 ex. ; pas de « Pour aller plus loin » dans la liste) — sources dans `data/fiches/classiques-2de-calcul-algebrique/`.
+
 Équations et inéquations, Seconde (2026-12-25, brouillons) : **« Équations : premier degré · Grands classiques »** `0336a62d`
 (2 sections, 5 ex.) et **« Équations : premier degré · Pour aller plus loin »** `065780ff` (1 section, 1 ex., hors programme) —
 sources dans `data/fiches/classiques-2de-equations/`.

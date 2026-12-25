@@ -1,23 +1,23 @@
 ---
 title: Chantier classiques-2de-calcul-algebrique — grands classiques de « Choisir la bonne écriture » (2de)
 date: 2026-12-25
-status: en cours
+status: clos le 2026-12-25
 ---
 
 # Chantier classiques-2de-calcul-algebrique — grands classiques de « Choisir la bonne écriture : le calcul algébrique » (2de)
 
 ## Reprendre ici
 
-- **État** : « Calcul littéral · Grands classiques » rédigée, vérifiée et relue (8 exercices, 8 variantes autonomes, deux langues) ; simulation et essai local réussis ; PR #4632 mergée.
-- **Prochaine action** : `--publier` par David, puis contrôle en base, PDF, tableau des lots, archive.
-- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-2de-calcul-algebrique --publier`, depuis le dépôt principal.
+- **État** : clos. #4632 mergée, fiche « Calcul littéral · Grands classiques » `08acbfdb` écrite en prod en brouillon le 2026-12-25 (2 sections, 8 exercices). 6 PDF régénérés depuis la base, sans débord.
+- **Prochaine action** : aucune.
+- **En attente de David** : relire et publier le brouillon (questions longues ou difficiles : section « Pour la relecture de David »).
 - **Pièges** : un seul script commun, ne pas le modifier ; `fiche:verifier` depuis le worktree : `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ;
   ne jamais `git add -f` un dossier entier (PDF et PNG) ; `--publier` : David seul.
-- **Worktree** : retiré au merge ; la suite se fait depuis le dépôt principal.
+- **Worktree** : retiré. Défaut d'outillage au registre : V407.
 
 ## Décisions
 
-- Contenu : [liste de 2de](classiques-liste-2de.md), en entier, sans ajout : huit classiques. La liste n'a aucun sujet « Pour aller plus loin » : pas de seconde fiche.
+- Contenu : [liste de 2de](../../wip/classiques-liste-2de.md), en entier, sans ajout : huit classiques. La liste n'a aucun sujet « Pour aller plus loin » : pas de seconde fiche.
 - Notion « Calcul littéral » seule → titre composé « Calcul littéral · Grands classiques » (confirmé par la simulation).
 
 ## Relevé en base (prod, 2026-12-25)
@@ -30,7 +30,7 @@ status: en cours
 - [x] Rédaction, 64 pages relues (énoncé et corrigé, deux langues)
 - [x] Simulation, essai local
 - [x] PR mergée (#4632)
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] `--publier` par David, contrôle en base et PDF
 
 ## Pour la relecture de David
 
