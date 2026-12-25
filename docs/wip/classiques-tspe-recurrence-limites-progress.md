@@ -4,9 +4,9 @@
 
 _Mis à jour le 2026-12-25._
 
-- **État** : conventions, plan et rangement écrits ; rédaction des deux fiches en cours (un agent par fiche).
-- **Prochaine action** : relire les écarts au plan et chaque page, puis simulation, essai local, PR.
-- **En attente de David** : rien.
+- **État** : les deux fiches sont écrites, vérifiées et relues (PDF, deux langues) ; simulation sur la prod et essai local passés.
+- **Prochaine action** : merger la PR, puis David lance `--publier` ; ensuite contrôle en base, PDF, clôture du lot.
+- **En attente de David** : la commande `--publier`, après le merge ; puis la relecture des brouillons.
 - **Pièges** : premier chapitre de l'année, donc ni continuité, ni logarithme, ni duplication du sinus. L'irrationalité de e
   est déjà écrite en 1re spé : les suites adjacentes s'appliquent aux sommes alternées.
 - **Worktree / branche** : `../ubumaths-wt-classiques-tspe-recurrence-limites`, `feat/classiques-tspe-recurrence-limites`.
@@ -26,8 +26,14 @@ _Mis à jour le 2026-12-25._
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
-- [ ] Rédaction « Pour aller plus loin » (4 exercices, 1 variante autonome), pages relues
-- [ ] Simulation, essai local
+- [x] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
+- [x] Rédaction « Pour aller plus loin » (4 exercices, 1 variante autonome), pages relues
+- [x] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
+
+## Rendu PDF
+
+- `\varepsilon` fait échouer tout le PDF sans que `check:ubumark` le signale (même famille que V374) : contourné par
+  `\epsilon`, à inscrire au registre.
+- `scripts/fiches/.venv` n'a pas sympy : les deux `assert_all.py` utilisent `Fraction` et `Decimal`.

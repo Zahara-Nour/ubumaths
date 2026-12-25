@@ -25,7 +25,7 @@ Catégorie `application`. S1 « Raisonner par récurrence » (C01, C02), S2 « D
   2 − 1/n + 1/(n + 1)² ≤ 2 − 1/(n + 1)). Donc converge vers ℓ ≤ 2. Encadrer ℓ : pour p > n,
   1/(n + 1) − 1/(p + 1) ≤ S_p − S_n ≤ 1/n − 1/p (télescopages), donc S_n + 1/(n + 1) ≤ ℓ ≤ S_n + 1/n. n = 10 : S_10 ≈ 1.549768,
   donc 1.640 < ℓ < 1.650, amplitude 1/110. Euler a démontré ℓ = π²/6 ≈ 1.6449 (admis). Comparer avec S_1000 ≈ 1.64393 : seule,
-  la somme s'approche lentement ; l'encadrement à n = 10 fait mieux que S_100 ≈ 1.63498 (milieu de l'encadrement :
+  la somme s'approche lentement ; l'encadrement à n = 10 fait mieux que S_100 ≈ 1.63498, et même que S_1000 (milieu de l'encadrement :
   ≈ 1.64522, à moins de 0.0003 de ℓ).
 - **C03 « La moyenne arithmético-géométrique de Gauss »** (A) — a_0 = 2, b_0 = 1, a_{n+1} = (a_n + b_n)/2, b_{n+1} = √(a_n b_n).
   a_1 = 3/2, b_1 = √2. Par récurrence, termes strictement positifs ; a_{n+1} − b_{n+1} = (√a_n − √b_n)²/2 ≥ 0, donc a_n ≥ b_n pour tout
@@ -38,7 +38,7 @@ Catégorie `application`. S1 « Raisonner par récurrence » (C01, C02), S2 « D
   Premiers quotients 1, 2, 3/2, 5/3, 8/5. F_n > 0 et (F_n) croissante, donc q_n ≥ 1. q_{n+1} = 1 + 1/q_n. Si (q_n) converge, sa limite
   vérifie x² = x + 1 : c'est le nombre d'or φ = (1 + √5)/2 — mais cela ne prouve pas la convergence. φ = 1 + 1/φ, donc
   q_{n+1} − φ = (φ − q_n)/(φ q_n) ; |q_{n+1} − φ| ≤ |q_n − φ|/φ ; |q_1 − φ| = φ − 1 = 1/φ ; par récurrence |q_n − φ| ≤ (1/φ)ⁿ ; limite φ.
-  Le signe de q_n − φ alterne : φ est toujours entre deux quotients consécutifs, 13/8 < … : l'encadrer par q_9 = 55/34 et
+  Le signe de q_n − φ alterne : φ est toujours entre deux quotients consécutifs : l'encadrer par q_9 = 55/34 et
   q_10 = 89/55 (89/55 = 1.6181818… et 55/34 = 1.6176470…, donc 55/34 < φ < 89/55). Précision 10⁻⁶ : la majoration garantit n = 29,
   le programme trouve n = 16.
 
