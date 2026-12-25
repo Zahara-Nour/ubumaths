@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : « Pour aller plus loin » rédigée et relue (36 pages) ; « Grands classiques » en cours de rédaction.
-- **Prochaine action** : relire « Grands classiques », puis simulation, essai local, PR.
-- **En attente de David** : rien.
+- **État** : les deux fiches sont rédigées et relues (72 pages), simulation et essai local réussis, PR ouverte.
+- **Prochaine action** : après le merge, `--publier` (David seul), puis contrôle en base, PDF, clôture.
+- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-2de-droites --publier`.
 - **Pièges** : notion « équations de droites » seule (titre composé) ; un seul script commun, ne pas le modifier ; `fiche:verifier` depuis le worktree :
   `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais `git add -f` un dossier entier (PDF et PNG).
 - **Worktree** : `../ubumaths-wt-classiques-2de-droites`, branche `feat/classiques-2de-droites`.
@@ -20,6 +20,9 @@ status: en cours
 - Contenu : [liste de 2de](classiques-liste-2de.md), en entier, sans ajout : quatre classiques, deux sujets « Au-delà ».
 - Programmation linéaire et théorème de Pick : note hors programme, sans point.
 
+- Trains de Marey : tout dépassement est interdit, même en gare ; sinon le départ au plus tôt (9 h 40) n'était pas
+  déterminé (un départ à 8 h 50 rattrape le train 1 en gare C).
+
 ## Relevé en base (prod, 2026-12-25)
 
 - Aucun des six sujets n'existe (titres et énoncés). Rien à marquer.
@@ -27,8 +30,8 @@ status: en cours
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction « Grands classiques » (4 exercices, 4 variantes autonomes), pages relues
+- [x] Rédaction « Grands classiques » (4 exercices, 4 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (2 exercices, 2 variantes autonomes), pages relues
-- [ ] Simulation, essai local
+- [x] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
