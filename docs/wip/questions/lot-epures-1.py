@@ -2,7 +2,7 @@
 
 Usage : python3 docs/wip/questions/lot-epures-1.py scripts/questions/epures-lot1
 
-Validé par David le 2026-12-23 (journal docs/wip/epures-achras-progress.md § Étape 2) : médiatrice,
+Validé par David le 2026-12-23 (journal docs/archive/wip/epures-achras-progress.md § Étape 2) : médiatrice,
 milieu, triangle équilatéral, bissectrice, perpendiculaire en 6e ; hauteur et parallèle en 5e.
 Une épure = une figure à compléter avec `gestes:` et la solution de l'auteur (`tracer:`), jugée à
 chaque tirage. Le nombre de gestes n'est jamais écrit dans l'énoncé ni dans le coup de pouce (D1).

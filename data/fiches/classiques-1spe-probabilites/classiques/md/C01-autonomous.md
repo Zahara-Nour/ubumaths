@@ -1,4 +1,4 @@
-Au dix-septième siècle, le chevalier de Méré, grand joueur, interroge Blaise Pascal sur des problèmes de jeu. On étudie ici deux paris restés célèbres.
+Au dix-septième siècle, le chevalier de Méré, homme de lettres, interroge Blaise Pascal sur des problèmes de jeu. On étudie ici deux paris restés célèbres.
 
 - **Pari 1** : obtenir au moins un ~6~ en lançant ~4~ fois un dé.
 - **Pari 2** : obtenir au moins un double ~6~ en lançant ~24~ fois deux dés.

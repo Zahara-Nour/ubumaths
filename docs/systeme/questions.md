@@ -1522,7 +1522,9 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    construction. Un compas ouvert au hasard y construit une perpendiculaire (`freeOpening`), sauf ouvert jusqu'à un
    sommet cherché. Les côtés comptent dans les gestes ; la correction les prend dans la solution de l'auteur
    (`regularSolution`). Écartée des jeux
-   de classe (`construction.epure` de la case).
+   de classe (`construction.epure` de la case). **Limite connue** : le juge ne voit que la figure finale ; un trait à
+   l'œil dont on refait les bouts puis qu'on efface ne laisse pas de trace. Parade d'auteur : une réponse aux
+   coordonnées non rondes.
    Vérification `point A' = <expression>`
    (outil point, réponse `point(x;y)`, `construction/point.ts`, lot 2a du chantier) : l'élève place des
    points, non nommés, jugés comme un ensemble (chaque point attendu touché, aucun de trop ; traits de
