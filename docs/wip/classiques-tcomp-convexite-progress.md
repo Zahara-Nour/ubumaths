@@ -8,11 +8,13 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : fiche rédigée et relue (2 exercices, guidés et autonomes, FR et EN), simulation et essai local réussis ; PR ouverte.
-- **Prochaine action** : merger la PR une fois la CI verte, puis demander `--publier` à David ; après l'écriture, contrôle en base et PDF.
-- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-tcomp-convexite --publier`.
+- **État** : #4647 mergée le 2026-12-25 ; fiche pas encore écrite en prod.
+- **Prochaine action** : après `--publier`, contrôle en base (2 exercices, 1 section, brouillon), PDF par
+  `scripts/fiches/regen-depuis-base.ts`, `fait (#4647, …)` et id de la fiche dans `classiques-lots.md`, ligne dans
+  `docs/pratiques/fiches-exercices.md`, journal archivé.
+- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-tcomp-convexite --publier`, depuis le dépôt principal.
 - **Pièges** : pas de logarithme (chapitre suivant), pas d'indice de Gini ni d'aire (chapitre d'intégration).
-- **Worktree** : `ubumaths-wt-classiques-tcomp-convexite`, branche `feat/classiques-tcomp-convexite`.
+- **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
@@ -31,5 +33,5 @@ status: en cours
 - [x] Conventions, plan, rangement
 - [x] Rédaction (2 exercices, 2 variantes autonomes), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
+- [x] PR mergée (#4647)
 - [ ] `--publier` par David, contrôle en base et PDF
