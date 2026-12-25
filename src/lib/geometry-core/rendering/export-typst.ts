@@ -105,16 +105,34 @@ function typstString(text: string): string {
 }
 
 /**
- * Texte d'auteur en Typst : chaîne littérale (`typstString`), sauf une lettre
- * surmontée d'un accent combinant (`n⃗`, carrés vides au PDF : la police du
- * texte n'a pas la flèche), écrite en mode math (`[#"vecteur "$arrow(u)$]`).
- * La lettre entre en mode math en CHAÎNE si ce n'est pas une lettre seule
+ * Minuscule grecque d'une étiquette. Le mu d'une unité (`μm`, `μg`) n'en est pas
+ * une : collé à une lettre latine, il reste dans le texte.
+ */
+const GREEK_LETTER = /(μ(?![A-Za-z])|[α-λν-ω])/u;
+
+/** Morceau de texte simple : ses minuscules grecques en mode math, le reste en chaîne */
+function textRunToTypst(text: string): string {
+	return text
+		.split(GREEK_LETTER)
+		.filter((part) => part !== '')
+		.map((part) => (/^[α-ω]$/u.test(part) ? `$${part}$` : `#${typstString(part)}`))
+		.join('');
+}
+
+/**
+ * Texte d'auteur en Typst : chaîne littérale (`typstString`), sauf ce que la police
+ * du texte dessine mal, écrit en mode math :
+ * - une lettre surmontée d'un accent combinant (`n⃗`, carrés vides au PDF : pas de
+ *   flèche dans la police) : `[#"vecteur "$arrow(u)$]` ;
+ * - une minuscule grecque (`θ` s'imprimait ϑ alors que les formules impriment θ,
+ *   V390) : `[#"a + "$δ$]`.
+ * La lettre accentuée entre en mode math en CHAÎNE si ce n'est pas une lettre seule
  * latine ou grecque (jamais de variable inconnue).
  */
 function typstText(text: string): string {
-	if (!hasCombiningAccent(text)) return typstString(text);
+	if (!hasCombiningAccent(text) && !GREEK_LETTER.test(text)) return typstString(text);
 	const parts = splitCombiningAccents(text).map((run) => {
-		if (run.kind === 'text') return `#${typstString(run.text)}`;
+		if (run.kind === 'text') return textRunToTypst(run.text);
 		const base = /^[A-Za-z\u0391-\u03A9\u03B1-\u03C9]$/u.test(run.base)
 			? run.base
 			: typstString(run.base);

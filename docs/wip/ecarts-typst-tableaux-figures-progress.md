@@ -1,7 +1,7 @@
 ---
 title: Écarts, lot typst-tableaux-figures
 date: 2026-12-25
-status: en cours, phase 0 de V390 à valider
+status: en cours, V390 corrigé, PR à merger
 ---
 
 # Écarts, lot typst-tableaux-figures
@@ -10,9 +10,9 @@ status: en cours, phase 0 de V390 à valider
 
 _Mis à jour le 2026-12-25._
 
-- **État** : V389 sorti du lot (limite déjà tranchée, voir plus bas). V390 reproduit, rien de codé.
-- **Prochaine action** : dès la réponse de David à la phase 0, tests rouges, puis correctif dans `typstText` (`src/lib/geometry-core/rendering/export-typst.ts`).
-- **En attente de David** : le choix de la phase 0 de V390.
+- **État** : V389 sorti du lot (limite déjà tranchée, voir plus bas). V390 corrigé et vérifié sur la vraie fiche.
+- **Prochaine action** : merger la PR, puis clore le lot (registre, `ecarts-lots.md`, journal aux archives).
+- **En attente de David** : rien.
 - **Pièges** : le corrigé (Shantell Sans, Chiphre Math) est juste et doit le rester ; New Computer Modern dessine ϑ même en italique, seul le mode formule donne θ.
 - **Worktree** : `../ubumaths-wt-ecarts-typst-tableaux-figures`, branche `fix/ecarts-typst-tableaux-figures`.
 
@@ -32,4 +32,7 @@ penchées ; κ change aussi un peu de dessin.
 - **Nominal** : `texte(…, "θ")` s'imprime comme le θ des formules du texte.
 - **Limite** : étiquette mêlée (`"a + δ"`) : seule la lettre grecque passe en formule, le reste ne bouge pas.
 - **Inchangé** : majuscules grecques (Ω), noms de points, étiquettes sans lettre grecque, écran, descriptions.
-- **Choix à faire** : (A) toutes les minuscules grecques des étiquettes, (B) θ seul.
+- **Choix de David (2026-12-25)** : (A) toutes les minuscules grecques des étiquettes.
+
+Corrigé dans `typstText`. Le `μ` collé à une lettre latine (`μm`) reste dans le texte : c'est une
+unité. Vérifié sur la fiche « classiques » de tspe-sinus-cosinus (C01, C02, C03 : θ dans les figures).

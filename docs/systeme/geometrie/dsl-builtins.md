@@ -396,7 +396,7 @@ mtexte(2, 1.5, "\\int_{a}^{b} |\\sin(x)|\\, dx = {A:.3f}")
 
 _Vérifié le 2026-12-08._
 
-## 6. Textes : `ancre=`, flèche combinante
+## 6. Textes : `ancre=`, flèche combinante, lettres grecques
 
 - `texte(x, y, "5 cm", ancre="bas-gauche")` : point de la boîte du texte posé sur la position
   (`centre` défaut, `haut`, `bas`, `gauche`, `droite`, et les 4 coins). Boîte = de la ligne de base
@@ -405,6 +405,10 @@ _Vérifié le 2026-12-08._
 - Flèche combinante dans `texte` : `"n⃗"` (n + U+20D7 ; aussi U+20D6, U+20E1, U+20D1) = lettre en
   italique surmontée de la flèche, à l'écran comme au PDF (`rendering/combining-accents.ts`).
   `texte` n'accepte pas de LaTeX : c'est le rôle de `mtexte`.
+- Minuscule grecque dans une étiquette (`"θ"`, `"a + δ"`, mesure d'angle) : au PDF, elle est écrite en
+  mode math (`typstText`, `rendering/export-typst.ts`), penchée comme dans les formules ; la police du
+  texte y dessinait ϑ. Restent dans le texte : les majuscules, les noms de points et le `μ` d'une unité
+  (`μm`). L'écran ne change pas.
 
 _Vérifié le 2026-12-08._
 
