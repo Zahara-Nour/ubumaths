@@ -1,23 +1,23 @@
 ---
 title: Chantier classiques-2de-information-chiffree — grands classiques de « Mesurer une hausse ou une baisse » (2de)
 date: 2026-12-25
-status: PR mergée, publication par David
+status: clos le 2026-12-25
 ---
 
 # Chantier classiques-2de-information-chiffree — grands classiques de « Mesurer une hausse ou une baisse : l'information chiffrée » (2de)
 
 ## Reprendre ici
 
-- **État** : #4637 mergée le 2026-12-25 ; fiche pas encore écrite en prod.
-- **Prochaine action** : après `--publier`, contrôle en base (3 exercices, 2 sections, brouillon), PDF par `regen-depuis-base.ts`, lot clos, journal archivé.
-- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-2de-information-chiffree --publier`, depuis le dépôt principal.
+- **État** : clos. #4637 mergée, fiche écrite en prod en brouillon le 2026-12-25 : « Proportionnalité · Grands classiques » `9d2c74cf` (2 sections, 3 exercices). 6 PDF régénérés depuis la base, sans débord.
+- **Prochaine action** : aucune.
+- **En attente de David** : relire et publier le brouillon.
 - **Pièges** : un seul script commun, ne pas le modifier ; `fiche:verifier` depuis le worktree : `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ;
   ne jamais `git add -f` un dossier entier (PDF et PNG) ; `--publier` : David seul.
 - **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
-- Contenu : [liste de 2de](classiques-liste-2de.md), en entier, sans ajout : trois classiques, **aucun « Pour aller plus loin »**, donc une seule fiche.
+- Contenu : [liste de 2de](../../wip/classiques-liste-2de.md), en entier, sans ajout : trois classiques, **aucun « Pour aller plus loin »**, donc une seule fiche.
 - Deux notions (pourcentages, évolutions) → titre composé « Proportionnalité · Grands classiques » (confirmé par la simulation).
 
 ## Relevé en base (prod, 2026-12-25)
@@ -31,7 +31,7 @@ status: PR mergée, publication par David
 - [x] Rédaction (3 exercices, 3 variantes autonomes), pages relues
 - [x] Simulation, essai local
 - [x] PR mergée (#4637)
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] `--publier` par David, contrôle en base et PDF
 
 ## Vérifications (2026-12-25)
 
