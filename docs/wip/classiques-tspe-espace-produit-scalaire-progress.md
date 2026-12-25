@@ -26,7 +26,7 @@ status: en cours
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction « Grands classiques » (4 exercices, 4 variantes autonomes) : rédigée, pages à relire
+- [x] Rédaction « Grands classiques » (4 exercices, 4 variantes autonomes), pages relues
 - [ ] Rédaction « Pour aller plus loin » (2 exercices, 2 variantes autonomes), pages relues
 - [ ] Simulation, essai local
 - [ ] PR mergée

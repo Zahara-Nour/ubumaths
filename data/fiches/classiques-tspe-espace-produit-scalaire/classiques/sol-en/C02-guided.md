@@ -38,7 +38,7 @@ We calculate the scalar product $\overrightarrow{OA}\cdot\overrightarrow{OB}$ in
       $$\dfrac{1}{4}\times2\pi\times\dfrac{R\sqrt{2}}{2}=\dfrac{\pi R\sqrt{2}}{4}\approx7\,076$$
 
       **Along the parallel, the path is about $7\,076$ km long.**
-   b. By question 1) b), with $\cos90°=0$, we have $\cos\theta=(\sin45°)^2=\dfrac{1}{2}$. So $\theta=\dfrac{\pi}{3}$ and the length is $\dfrac{\pi R}{3}\approx6\,672$. **The shortest path is about $6\,672$ km long: about ~405~ km less.**
+   b. By question 1) b), with $\cos90°=0$, we have $\cos\theta=(\sin45°)^2=\dfrac{1}{2}$. So $\theta=\dfrac{\pi}{3}$ and the length is $\dfrac{\pi R}{3}\approx6\,672$. **The shortest path is about $6\,672$ km long. Before rounding, the difference is ~404.7~ km: about ~405~ km less.**
 
 5.
    a. The coordinates of ~A~ and ~B~ are:

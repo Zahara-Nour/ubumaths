@@ -38,7 +38,7 @@ On calcule de deux façons le produit scalaire $\overrightarrow{OA}\cdot\overrig
       $$\dfrac{1}{4}\times2\pi\times\dfrac{R\sqrt{2}}{2}=\dfrac{\pi R\sqrt{2}}{4}\approx7\,076$$
 
       **Le long du parallèle, le trajet mesure environ $7\,076$ km.**
-   b. D'après la question 1) b), avec $\cos90°=0$, on a $\cos\theta=(\sin45°)^2=\dfrac{1}{2}$. Donc $\theta=\dfrac{\pi}{3}$ et la longueur est $\dfrac{\pi R}{3}\approx6\,672$. **Le plus court chemin mesure environ $6\,672$ km : environ ~405~ km de moins.**
+   b. D'après la question 1) b), avec $\cos90°=0$, on a $\cos\theta=(\sin45°)^2=\dfrac{1}{2}$. Donc $\theta=\dfrac{\pi}{3}$ et la longueur est $\dfrac{\pi R}{3}\approx6\,672$. **Le plus court chemin mesure environ $6\,672$ km. Avant arrondi, la différence est ~404.7~ km : environ ~405~ km de moins.**
 
 5.
    a. Les coordonnées de ~A~ et ~B~ sont :
