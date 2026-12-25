@@ -234,6 +234,10 @@ Trigonométrie (2026-12-25, brouillons) : **« Fonctions trigonométriques · Gr
 (2 sections, 4 ex.) et **« Fonctions trigonométriques · Pour aller plus loin »** `354947db` (2 sections, 3 ex.) — sources
 dans `data/fiches/classiques-1spe-trigonometrie/`.
 
+Produit scalaire (2026-12-25, brouillons) : **« Produit scalaire · Grands classiques »** `3bcbdb27` (2 sections, 4 ex.) et
+**« Produit scalaire · Pour aller plus loin »** `133e7a08` (2 sections, 4 ex.) — sources dans
+`data/fiches/classiques-1spe-produit-scalaire/`.
+
 Terminale spécialité : **« Continuité »** (2026-12-02, notion Continuité de la branche Fonctions) —
 technique `cfc5339b` (6 sections, 12 ex.) et applications `bdd6939a` (5 sections, 6 ex., dont 3
 avec une variante `autonomous` ; courbes et tableaux en blocs natifs, sans image), brouillons —

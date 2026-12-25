@@ -2,18 +2,18 @@
 
 ## Reprendre ici
 
-- **État** : les deux fiches sont rédigées et relues page par page (FR, EN), simulation sur la prod et essai local
-  réussis ; PR de contenu ouverte.
-- **Prochaine action** : après le merge, `--publier` par David, puis contrôle en base, PDF depuis la base, clôture du lot
-  (`classiques-lots.md`, inventaire de `fiches-exercices.md`, journal archivé).
-- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-1spe-produit-scalaire --publier`, depuis le dépôt
-  principal, après le merge et `git pull`.
-- **Pièges** : `scripts/fiches/.venv` propre au worktree (pymupdf **et** sympy).
-- **Worktree** : `../ubumaths-wt-classiques-1spe-produit-scalaire`, branche `feat/classiques-1spe-produit-scalaire`.
+_Clos le 2026-12-25._
+
+- **État** : fini. Contenu mergé par #4581, écrit en prod par David le 2026-12-25 : « Grands classiques »
+  `3bcbdb27-540d-4b2b-bd41-556c6ed749bc` et « Pour aller plus loin » `133e7a08-521a-40b3-a88b-28f601e0fe61`, en brouillon.
+- **Contrôle en prod** : 8 exercices, 4 sections, niveaux, thèmes et tags conformes (relecture du script) ; 8 PDF depuis la
+  base sans débord.
+- **Reste à David** : relire et publier les deux brouillons ; confirmer le rangement du « Barycentre » (voir Décisions).
+- **Écarts inscrits en route** : V381 (`align*` à deux colonnes), V382 (longue ligne de Python) ; V380 complété (flèches).
 
 ## Décisions
 
-- Contenu : [liste de 1re spé](classiques-liste-1spe.md), en entier, sans ajout. Sources et plan :
+- Contenu : [liste de 1re spé](../../wip/classiques-liste-1spe.md), en entier, sans ajout. Sources et plan :
   `data/fiches/classiques-1spe-produit-scalaire/`.
 - « Le barycentre » reste dans « Au-delà du programme » (liste validée) mais porte ses points de Terminale spécialité
   (TSPE-340, 341, 554, approfondissements), comme Cardan au second degré. À confirmer par David à la relecture.
