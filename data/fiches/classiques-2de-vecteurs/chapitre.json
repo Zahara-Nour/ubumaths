@@ -1,69 +1,71 @@
 {
-  "grade": "2",
-  "noeuds": {
-    "vecteurs": {
-      "id": "c3205350-1c8b-404c-bf3c-a0b59bf69318",
-      "nom": "Vecteurs"
-    },
-    "chasles": {
-      "id": "145027b5-b412-43a2-9e90-a2b86d82438d",
-      "nom": "somme et relation de Chasles"
-    },
-    "colinearite": {
-      "id": "5fed3dde-0161-484e-9f71-97a74d00bf8d",
-      "nom": "colinéarité"
-    },
-    "combinaison": {
-      "id": "d101bb12-4dfd-4e7a-9b95-72795c37a430",
-      "nom": "combinaison linéaire"
-    },
-    "coordonnees": {
-      "id": "2ad3ea7d-8da3-4604-9e81-494df29935b8",
-      "nom": "coordonnées"
-    },
-    "egalite": {
-      "id": "5cc5fd1c-d2c0-4cb9-9c5d-7caaebb65142",
-      "nom": "égalité de vecteurs"
-    },
-    "norme": {
-      "id": "d726173f-bba1-4497-86f1-76ac73306903",
-      "nom": "norme"
-    },
-    "produitReel": {
-      "id": "7ce298e8-2844-4f80-b964-9c384e805a7b",
-      "nom": "produit par un réel"
-    },
-    "milieu": {
-      "id": "afb47328-0a7c-44c8-9428-80111f5caee4",
-      "nom": "milieu et distance"
-    },
-    "parallelogrammes": {
-      "id": "8e601d16-b887-4181-8ba4-0d2a171f17af",
-      "nom": "parallélogrammes"
-    },
-    "triangles": {
-      "id": "892e4d01-7dce-4e31-9242-046c28a418e9",
-      "nom": "triangles"
-    },
-    "thales": {
-      "id": "cef797b1-4c6f-4796-8a20-8273fc381e9a",
-      "nom": "Théorème de Thalès"
-    },
-    "thalesReciproque": {
-      "id": "216be680-7c1e-49a3-81da-b35407dab3d0",
-      "nom": "réciproque"
-    },
-    "vitesse": {
-      "id": "f294eccf-0283-4e82-afc8-8a9947ea57e9",
-      "nom": "Vitesse"
-    },
-    "aireTriangle": {
-      "id": "c686ea35-288c-46b1-b08c-cb8e7a5d2224",
-      "nom": "triangle quelconque"
-    }
-  },
-  "notions": [
-    "vecteurs"
-  ],
-  "deja_en_base": []
+	"grade": "2",
+	"noeuds": {
+		"vecteurs": {
+			"id": "c3205350-1c8b-404c-bf3c-a0b59bf69318",
+			"nom": "Vecteurs"
+		},
+		"chasles": {
+			"id": "145027b5-b412-43a2-9e90-a2b86d82438d",
+			"nom": "somme et relation de Chasles"
+		},
+		"colinearite": {
+			"id": "5fed3dde-0161-484e-9f71-97a74d00bf8d",
+			"nom": "colinéarité"
+		},
+		"combinaison": {
+			"id": "d101bb12-4dfd-4e7a-9b95-72795c37a430",
+			"nom": "combinaison linéaire"
+		},
+		"coordonnees": {
+			"id": "2ad3ea7d-8da3-4604-9e81-494df29935b8",
+			"nom": "coordonnées"
+		},
+		"egalite": {
+			"id": "5cc5fd1c-d2c0-4cb9-9c5d-7caaebb65142",
+			"nom": "égalité de vecteurs"
+		},
+		"norme": {
+			"id": "d726173f-bba1-4497-86f1-76ac73306903",
+			"nom": "norme"
+		},
+		"produitReel": {
+			"id": "7ce298e8-2844-4f80-b964-9c384e805a7b",
+			"nom": "produit par un réel"
+		},
+		"milieu": {
+			"id": "afb47328-0a7c-44c8-9428-80111f5caee4",
+			"nom": "milieu et distance"
+		},
+		"parallelogrammes": {
+			"id": "8e601d16-b887-4181-8ba4-0d2a171f17af",
+			"nom": "parallélogrammes"
+		},
+		"triangles": {
+			"id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"nom": "triangles"
+		},
+		"thales": {
+			"id": "cef797b1-4c6f-4796-8a20-8273fc381e9a",
+			"nom": "Théorème de Thalès"
+		},
+		"thalesReciproque": {
+			"id": "216be680-7c1e-49a3-81da-b35407dab3d0",
+			"nom": "réciproque"
+		},
+		"vitesse": {
+			"id": "f294eccf-0283-4e82-afc8-8a9947ea57e9",
+			"nom": "Vitesse"
+		},
+		"aireTriangle": {
+			"id": "c686ea35-288c-46b1-b08c-cb8e7a5d2224",
+			"nom": "triangle quelconque"
+		},
+		"implication": {
+			"id": "68973ff5-f847-491c-b602-375673d5d080",
+			"nom": "Implication et équivalence"
+		}
+	},
+	"notions": ["vecteurs"],
+	"deja_en_base": []
 }
