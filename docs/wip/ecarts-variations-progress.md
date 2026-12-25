@@ -9,8 +9,8 @@ status: phase 0
 ## Reprendre ici
 
 - **État** : les trois écarts rejoués le 2026-12-25, toujours là. Phase 0 en cours, rien de codé.
-- **Prochaine action** : réponse de David sur V194, puis phase 0 de V200, puis de V201 (une question par message).
-- **En attente de David** : V194, question 1 ci-dessous.
+- **Prochaine action** : réponse de David sur V200, puis phase 0 de V201 (une question par message). V194 tranché : (a).
+- **En attente de David** : V200, question 2 ci-dessous.
 - **Pièges** : `variations-extremums-registre.test.ts` fige des réponses de C10b-2 (`|x − 2|` approché avec un intervalle, refus sans) : à changer si David choisit (a). Le même moteur sert à la vue Graphe, au bouton « Variations » et au DSL `extrema(f)`.
 - **Worktree** : `../ubumaths-wt-ecarts-variations`, branche `fix/ecarts-variations`.
 
@@ -22,4 +22,5 @@ status: phase 0
 
 ## Questions de phase 0
 
-1. **V194**, `.variations |x-2|` sans intervalle : (a) étude complète et exacte, avec tableau ; (b) le minimum seulement. Recommandation : (a). Réponse : en attente.
+1. **V194**, `.variations |x-2|` sans intervalle : (a) étude complète et exacte, avec tableau ; (b) le minimum seulement. **Tranché par David le 2026-12-25 : (a)**, ne pas reposer. f'(x) = −1 si x < 2, 1 si x > 2, non dérivable en 2, tableau, minimum global f(2) = 0. Même étude quand on sait trouver où l'intérieur de la valeur absolue s'annule (`|x|`, `|x²-1|`, `|x-1|+|x+1|`), sinon le message actuel reste. Avec un intervalle : réponse exacte aussi (f(2) = 0, plus « ≈ 0 »).
+2. **V200**, `x^3-3x dans [-2;3]` : dire « Minimum global » en f(-2) ET f(1), et de même pour un maximum atteint en une borne fermée. Réponse : en attente.
