@@ -10,9 +10,11 @@ status: en cours
 
 _Mis à jour le 2026-12-25._
 
-- **État** : conventions, plan mathématique et rangement écrits ; « Pour aller plus loin » rédigée et relue (FR, EN) ; « Grands classiques » en rédaction.
-- **Prochaine action** : relire les pages de « Grands classiques », puis simulation et `--essai-local` (skill `/classiques-chapitre`, § 4).
-- **En attente de David** : rien.
+- **État** : les deux fiches sont écrites et relues page par page (FR, EN) ; simulation sur la prod et `--essai-local` réussis.
+- **Prochaine action** : après le merge et l'écriture par David, contrôle en base et PDF (`regen-depuis-base.ts`), puis clôture (skill
+  `/classiques-chapitre`, § 5).
+- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-tspe-espace-vecteurs --publier`, depuis le dépôt principal, après
+  le merge et `git pull`.
 - **Pièges** : ni produit scalaire ni équation de plan (chapitres suivants) ; titre composé sur la sous-notion « vecteurs de l'espace »,
   pour laisser « Espace » au lot `tspe-espace-equations`.
 - **Worktree** : `../ubumaths-wt-classiques-tspe-espace-vecteurs`, branche `feat/classiques-tspe-espace-vecteurs`.
@@ -31,8 +33,14 @@ _Mis à jour le 2026-12-25._
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
+- [x] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (3 exercices, 3 variantes autonomes), pages relues
-- [ ] Simulation, essai local
+- [x] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
+
+## À signaler à David pour sa relecture
+
+- C03, C04 et C05 guidées sont longues ; en C04 (volumes), le découpage du cube en trois morceaux se lit sur la figure, sans démonstration.
+- P02, question 3 (cas général de Desargues) est la plus abstraite ; le dessin de P03 s'appuie sur quatre couleurs.
+- Corrigés PDF : flèches de vecteurs trop courtes, défaut connu du générateur (V383), pas du contenu.
