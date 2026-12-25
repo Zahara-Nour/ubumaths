@@ -9,6 +9,9 @@
  * VOULUS et seulement eux : `shape` des points à l'écran (forme du point), et
  * au PDF les objets dans une boîte découpée à la fenêtre (noms et textes
  * au-dessus) — voir `figure-pdf-defauts.test.ts`.
+ *
+ * Typst du triangle ré-enregistré le 2026-12-25 (écart V393) : cercles, arcs et
+ * polygones suivent l'ordre du script, comme à l'écran ; seul l'ordre change.
  */
 import { describe, it, expect } from 'vitest';
 import { parseFigureContent } from '../../parser/figure-parser';

@@ -55,8 +55,49 @@ describe('remplissage — PDF', () => {
 		);
 	});
 
-	it('un cercle rempli est rempli', () => {
-		const lines = filledLines('c = cercle(A, rayon=2, remplissage="bleu")');
-		expect(lines.some((l) => l.includes('circle('))).toBe(true);
+	/** La ligne du cercle de rayon 2 (pas les ronds des points, remplis eux aussi) */
+	const circleLine = (body: string) =>
+		generateFigureTypst(content(body))
+			.split('\n')
+			.find((l) => l.includes('circle(') && l.includes('radius: 2,'));
+
+	it('cercle sans opacite_fond : 25 %, comme à l’écran', () => {
+		expect(circleLine('c = cercle(A, rayon=2, remplissage="bleu")')).toMatch(
+			/fill: rgb\("[^"]+"\)\.transparentize\(75%\)/
+		);
+	});
+
+	it('cercle avec opacite_fond=1 : plein', () => {
+		const line = circleLine('c = cercle(A, rayon=2, remplissage="bleu", opacite_fond=1)');
+		expect(line).toMatch(/fill: rgb\("[^"]+"\)\)/);
+	});
+
+	it('cercle sans remplissage : vide', () => {
+		expect(circleLine('c = cercle(A, rayon=2)')).toContain('fill: none');
+	});
+
+	it.each([
+		['disque sur polygone', 'polygon', 'circle'],
+		['polygone sur disque', 'circle', 'polygon']
+	])('%s : l’ordre du script, à l’écran et au PDF', (_nom, first, second) => {
+		const script: Record<string, string> = {
+			circle: 'c = cercle(A, rayon=2, remplissage="bleu", opacite_fond=1)',
+			polygon: 'p = polygone(A, B, C, remplissage="vert", opacite_fond=1)'
+		};
+		const body = `${script[first]}\n${script[second]}`;
+
+		const kinds = figureToSvg(buildFigureScene(content(body)).scene!, 'moyenne')
+			.shapes.map((s) => s.kind as string)
+			.filter((k) => k === 'circle' || k === 'polygon');
+		expect(kinds).toEqual([first, second]);
+
+		const typst = generateFigureTypst(content(body));
+		const at: Record<string, number> = {
+			circle: typst.indexOf('radius: 2,'),
+			polygon: typst.indexOf('close: true')
+		};
+		expect(at.circle).toBeGreaterThan(-1);
+		expect(at.polygon).toBeGreaterThan(-1);
+		expect(at[first]).toBeLessThan(at[second]);
 	});
 });

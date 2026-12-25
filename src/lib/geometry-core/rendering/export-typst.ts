@@ -343,7 +343,9 @@ export function exportToTypst(
 		}
 	}
 
-	// Pass 2: circles
+	// Pass 2: circles, arcs, polygons — une seule passe, dans l'ordre du script
+	// comme à l'écran (`figure-svg.ts`) : un disque posé sur un polygone rempli
+	// reste visible.
 	for (const el of elements) {
 		if (!el.visible) continue;
 		const sty = resolvePrintStyle(el, figure.defaults);
@@ -359,7 +361,7 @@ export function exportToTypst(
 			const r = figure.resolveParam(el.radius);
 			tag(el.id);
 			lines.push(
-				`  circle(${c(geoToNumber(center.x), geoToNumber(center.y))}, radius: ${Math.round(r * 1000) / 1000}, stroke: ${stroke}, fill: none)`
+				`  circle(${c(geoToNumber(center.x), geoToNumber(center.y))}, radius: ${Math.round(r * 1000) / 1000}, stroke: ${stroke}, fill: ${fillExpr(sty)})`
 			);
 		} else if (el.type === 'circleByPoint') {
 			const center = figure.getPosition(el.centerId);
@@ -370,7 +372,7 @@ export function exportToTypst(
 			const r = Math.sqrt((geoToNumber(edge.x) - cx) ** 2 + (geoToNumber(edge.y) - cy) ** 2);
 			tag(el.id);
 			lines.push(
-				`  circle(${c(cx, cy)}, radius: ${Math.round(r * 1000) / 1000}, stroke: ${stroke}, fill: none)`
+				`  circle(${c(cx, cy)}, radius: ${Math.round(r * 1000) / 1000}, stroke: ${stroke}, fill: ${fillExpr(sty)})`
 			);
 		} else if (el.type === 'circleBy3Points') {
 			const p1 = figure.getPosition(el.point1Id);
@@ -388,80 +390,60 @@ export function exportToTypst(
 			if (!cc) continue;
 			tag(el.id);
 			lines.push(
-				`  circle(${c(cc.ux, cc.uy)}, radius: ${Math.round(cc.r * 1000) / 1000}, stroke: ${stroke}, fill: none)`
+				`  circle(${c(cc.ux, cc.uy)}, radius: ${Math.round(cc.r * 1000) / 1000}, stroke: ${stroke}, fill: ${fillExpr(sty)})`
 			);
 		} else if (el.type === 'osculatingCircle') {
 			const centre = figure.getPosition(el.id);
 			const radius = figure.getOsculatingCircleRadius(el.id);
 			if (!centre || radius === null || !Number.isFinite(radius)) continue;
 			lines.push(
-				`  circle(${c(geoToNumber(centre.x), geoToNumber(centre.y))}, radius: ${Math.round(radius * 1000) / 1000}, stroke: ${stroke}, fill: none)`
+				`  circle(${c(geoToNumber(centre.x), geoToNumber(centre.y))}, radius: ${Math.round(radius * 1000) / 1000}, stroke: ${stroke}, fill: ${fillExpr(sty)})`
+			);
+		} else if (el.type === 'arcByAngles' || el.type === 'arcByPoints') {
+			let cx: number, cy: number, r: number, startDeg: number, endDeg: number;
+
+			if (el.type === 'arcByAngles') {
+				const center = figure.getPosition(el.centerId);
+				if (!center) continue;
+				cx = geoToNumber(center.x);
+				cy = geoToNumber(center.y);
+				r = figure.resolveParam(el.radius);
+				startDeg = (figure.resolveParam(el.startAngle) * 180) / Math.PI;
+				endDeg = (figure.resolveParam(el.endAngle) * 180) / Math.PI;
+			} else {
+				const startPos = figure.getPosition(el.startId);
+				const centerPos = figure.getPosition(el.centerId);
+				const endPos = figure.getPosition(el.endId);
+				if (!startPos || !centerPos || !endPos) continue;
+				cx = geoToNumber(centerPos.x);
+				cy = geoToNumber(centerPos.y);
+				const sx = geoToNumber(startPos.x);
+				const sy = geoToNumber(startPos.y);
+				r = Math.sqrt((sx - cx) ** 2 + (sy - cy) ** 2);
+				startDeg = (Math.atan2(sy - cy, sx - cx) * 180) / Math.PI;
+				endDeg =
+					(Math.atan2(geoToNumber(endPos.y) - cy, geoToNumber(endPos.x) - cx) * 180) / Math.PI;
+			}
+
+			let sweep = endDeg - startDeg;
+			while (sweep < 0) sweep += 360;
+			while (sweep >= 360) sweep -= 360;
+			const start = Math.round(startDeg * 100) / 100;
+			const stop = Math.round((startDeg + sweep) * 100) / 100;
+
+			tag(el.id);
+			lines.push(
+				`  arc(${c(cx, cy)}, start: ${start}deg, stop: ${stop}deg, radius: ${Math.round(r * 1000) / 1000}, anchor: "origin", stroke: ${stroke})`
+			);
+		} else if (el.type === 'polygon') {
+			const verts = el.dependsOn.map((id) => figure.getPosition(id));
+			if (verts.some((p) => !p)) continue;
+			const pts = verts.map((p) => c(geoToNumber(p!.x), geoToNumber(p!.y)));
+			tag(el.id);
+			lines.push(
+				`  line(${pts.join(', ')}, close: true, stroke: ${stroke}, fill: ${fillExpr(sty)})`
 			);
 		}
-	}
-
-	// Pass 2a: arcs
-	for (const el of elements) {
-		if (!el.visible) continue;
-		if (el.type !== 'arcByAngles' && el.type !== 'arcByPoints') continue;
-		const sty = resolvePrintStyle(el, figure.defaults);
-		const stroke = strokeExpr(
-			sty.color,
-			sty.strokeWidth,
-			sty.dash !== 'solid' ? sty.dash : undefined
-		);
-
-		let cx: number, cy: number, r: number, startDeg: number, endDeg: number;
-
-		if (el.type === 'arcByAngles') {
-			const center = figure.getPosition(el.centerId);
-			if (!center) continue;
-			cx = geoToNumber(center.x);
-			cy = geoToNumber(center.y);
-			r = figure.resolveParam(el.radius);
-			startDeg = (figure.resolveParam(el.startAngle) * 180) / Math.PI;
-			endDeg = (figure.resolveParam(el.endAngle) * 180) / Math.PI;
-		} else {
-			const startPos = figure.getPosition(el.startId);
-			const centerPos = figure.getPosition(el.centerId);
-			const endPos = figure.getPosition(el.endId);
-			if (!startPos || !centerPos || !endPos) continue;
-			cx = geoToNumber(centerPos.x);
-			cy = geoToNumber(centerPos.y);
-			const sx = geoToNumber(startPos.x);
-			const sy = geoToNumber(startPos.y);
-			r = Math.sqrt((sx - cx) ** 2 + (sy - cy) ** 2);
-			startDeg = (Math.atan2(sy - cy, sx - cx) * 180) / Math.PI;
-			endDeg = (Math.atan2(geoToNumber(endPos.y) - cy, geoToNumber(endPos.x) - cx) * 180) / Math.PI;
-		}
-
-		let sweep = endDeg - startDeg;
-		while (sweep < 0) sweep += 360;
-		while (sweep >= 360) sweep -= 360;
-		const start = Math.round(startDeg * 100) / 100;
-		const stop = Math.round((startDeg + sweep) * 100) / 100;
-
-		tag(el.id);
-		lines.push(
-			`  arc(${c(cx, cy)}, start: ${start}deg, stop: ${stop}deg, radius: ${Math.round(r * 1000) / 1000}, anchor: "origin", stroke: ${stroke})`
-		);
-	}
-
-	// Pass 2b: polygons
-	for (const el of elements) {
-		if (!el.visible || el.type !== 'polygon') continue;
-		const sty = resolvePrintStyle(el, figure.defaults);
-		const stroke = strokeExpr(
-			sty.color,
-			sty.strokeWidth,
-			sty.dash !== 'solid' ? sty.dash : undefined
-		);
-		const verts = el.dependsOn.map((id) => figure.getPosition(id));
-		if (verts.some((p) => !p)) continue;
-		const pts = verts.map((p) => c(geoToNumber(p!.x), geoToNumber(p!.y)));
-		const fillPart = `, fill: ${fillExpr(sty)}`;
-		tag(el.id);
-		lines.push(`  line(${pts.join(', ')}, close: true, stroke: ${stroke}${fillPart})`);
 	}
 
 	// Pass 2c: quadratic curves (conics)
