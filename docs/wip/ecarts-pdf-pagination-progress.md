@@ -19,3 +19,5 @@ _Mis à jour le 2026-12-25._
 - **Correctif** : `generateList` (`typst-generator.ts`) remonte ce marqueur devant l'élément ; supprimé si l'élément continue déjà une chaîne.
 - **Tests** : quatre cas dans `coupures-colonnes.test.ts`, rouges avant (dont « layout did not converge within 5 attempts »).
 - **Mesure** (toutes les fiches en base, fiche et corrigé en français, variantes guidée et autonome : 320 PDF) : 38 changent ; non convergents 10 → 0 ; 269 pages avant comme après.
+- **Autres fiches** : les 184 autres PDF distincts qui portent le marqueur convergent tous après le correctif.
+- **Relecture** (`code-reviewer`) : aucun défaut. Cas voisin vu, sans cas réel, donc non inscrit : une introduction devant une citation qui contient une liste (`> 1. PHRASE :` puis formule) peut rester seule en bas de page ; déjà vrai avant.
