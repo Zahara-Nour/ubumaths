@@ -2,15 +2,17 @@
 
 ## Reprendre ici
 
-- **État** : contenu fini, relu page à page (français et anglais), simulation et essai local réussis ; #4605 mergée le 2026-12-25.
-- **Prochaine action** : après l'écriture par David, contrôle en base (10 exercices, 4 sections, brouillon) et PDF, clôture du lot.
-- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-tspe-logarithme --publier`, depuis le dépôt principal.
-- **Pièges** : `\varepsilon`, `\varphi` font échouer le PDF ; `\lfloor` en toutes lettres (V386) ; log décimal et a^b à définir dans l'énoncé.
-- **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
+_Clos le 2026-12-25._
+
+- **État** : fini. Contenu mergé par #4605, écrit en prod par David le 2026-12-25 : « Grands classiques »
+  `ddc38f71-4867-478b-be58-625622b409b4` et « Pour aller plus loin » `1939c164-719a-4940-84e2-01a43780de6e`, en brouillon.
+- **Contrôle en prod** : 10 exercices, 4 sections, mention « grand classique » posée sur `a5c517f8` ; 12 PDF (énoncés, réponses
+  et corrigés, français et anglais) depuis la base, sans débord.
+- **Reste à David** : relire et publier les deux brouillons.
 
 ## Décisions
 
-- Contenu : [liste de Tle spé](classiques-liste-tspe.md), en entier, sans ajout : six classiques, quatre sujets « Pour aller plus
+- Contenu : [liste de Tle spé](../../wip/classiques-liste-tspe.md), en entier, sans ajout : six classiques, quatre sujets « Pour aller plus
   loin ». Sources et plan : `data/fiches/classiques-tspe-logarithme/`.
 - La limite de (1 + x/n)ⁿ est un approfondissement du programme (TSPE-452) : note, sans point, comme dans les chapitres précédents.
 - Stirling sans intégrale : la convergence se démontre, la valeur √(2π) de la constante est admise.
@@ -28,4 +30,4 @@
 - [x] Rédaction « Pour aller plus loin » (4 exercices, 3 variantes autonomes), pages relues
 - [x] Simulation, essai local
 - [x] PR mergée (#4605)
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] `--publier` par David, contrôle en base et PDF
