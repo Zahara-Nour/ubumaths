@@ -25,6 +25,7 @@ import type { ListNode, ListItemNode, ParagraphNode } from '../types';
 interface RawListItem {
 	content: string; // Text content (without marker)
 	indent: number; // Indentation level (0, 1, 2, ...)
+	column: number; // Espaces écrits avant le marqueur
 	ordered: boolean; // true for numbered lists
 	startNumber?: number; // Starting number for ordered lists
 	marker: string; // Original marker (e.g., '1.', '-', 'a)')
@@ -65,6 +66,15 @@ const LIST_ITEM_REGEX = /^(\s*)(?:(\d+|[a-z])[.)]|([-*+]))(?:\s+(.*))?$/;
  * Un ```x``` en ligne ou un `~~~ texte` n'en sont pas : rien qu'un nom de langue après.
  */
 const FENCE_OPENING_REGEX = /^(`{3,}|~{3,})[\w-]*\s*$/;
+
+/** Ouverture ou fermeture d'un bloc de code ; un ```x``` en ligne n'en est pas une */
+const FENCE_MARKER_REGEX = /^ {0,3}(`{3,}(?!.*`)|~{3,})/;
+
+/** Ligne finie par un saut de ligne dur : `\` ou deux espaces */
+const HARD_BREAK_REGEX = /(?:\\| {2})$/;
+
+/** Texte dont la dernière ligne est une ligne de tableau (`| … |`) */
+const TABLE_LINE_REGEX = /(?:^|\n) {0,3}\|[^\n]*\|\s*$/;
 
 /**
  * Marqueur `:colonnes N` (N de 1 à 4) sur sa propre ligne, avant une liste.
@@ -155,6 +165,7 @@ function parseListItemLine(line: string): RawListItem | null {
 			// Only trim leading whitespace - trailing spaces may be significant for hardbreaks
 			content: content?.trimStart() ?? '',
 			indent,
+			column: spaces.length,
 			ordered: true,
 			startNumber,
 			marker: `${marker}.`,
@@ -176,6 +187,7 @@ function parseListItemLine(line: string): RawListItem | null {
 			// Only trim leading whitespace - trailing spaces may be significant for hardbreaks
 			content: content?.trimStart() ?? '',
 			indent,
+			column: spaces.length,
 			ordered: false,
 			marker,
 			continuations: [],
@@ -241,6 +253,8 @@ export function parseList(lines: string[]): ListNode[] {
 
 	// Track if we're in "late continuation mode" (content after nested items at parent level)
 	let inLateContination = false;
+	// Aucune ligne vide depuis le dernier paragraphe de ce mode : il peut encore s'allonger
+	let lateParagraphOpen = false;
 
 	// `:colonnes N` en retrait consommé : index de l'item qui ouvre sa sous-liste
 	let columnsForItemAt: { index: number; columns: number } | null = null;
@@ -320,7 +334,18 @@ export function parseList(lines: string[]): ListNode[] {
 
 			// If the line's indent is LESS than expected, it might belong to a parent level
 			// In that case, find the appropriate parent item to attach to
-			if (actualIndent < continuationIndentSize && currentItem.indent > 0 && !inLateContination) {
+			// `continuationIndentSize` suppose tous les parents du même type : une puce sous
+			// « 1. / a. » y attend 6 espaces, la marge de la sous-question. Une ligne qui ne
+			// dépasse pas le marqueur n'est donc jamais dans l'item (écart V388)
+			// — sauf après un saut de ligne dur, qui promet la suite du même paragraphe
+			const previousLine: string = pendingContinuation.at(-1) ?? currentItem.content;
+			const notPastMarker: boolean =
+				!inCodeFence && actualIndent <= currentItem.column && !HARD_BREAK_REGEX.test(previousLine);
+			if (
+				(actualIndent < continuationIndentSize || notPastMarker) &&
+				currentItem.indent > 0 &&
+				!inLateContination
+			) {
 				// Find the parent-level item in rawItems (last item at a lower indent)
 				let parentItem: RawListItem | null = null;
 				for (let idx = rawItems.length - 1; idx >= 0; idx--) {
@@ -338,6 +363,7 @@ export function parseList(lines: string[]): ListNode[] {
 						}
 						currentItem = parentItem;
 						inLateContination = true; // Enter late continuation mode
+						lateParagraphOpen = false;
 						break;
 					}
 				}
@@ -360,7 +386,7 @@ export function parseList(lines: string[]): ListNode[] {
 					? pendingContinuation[pendingContinuation.length - 1]
 					: currentItem.content;
 
-			if (lastContent.endsWith('\\') || / {2}$/.test(lastContent)) {
+			if (HARD_BREAK_REGEX.test(lastContent)) {
 				// Hardbreak continuation - append to the same paragraph
 				if (inLateContination) {
 					if (currentItem.lateContinations.length > 0) {
@@ -376,11 +402,14 @@ export function parseList(lines: string[]): ListNode[] {
 			} else {
 				// Normal continuation - add to pending or late
 				if (inLateContination) {
-					// When in a code fence, append to the last entry to keep the block together
-					if (inCodeFence && currentItem.lateContinations.length > 0) {
+					// Bloc de code et lignes d'un même tableau restent ensemble ; tout autre voisin
+					// (image, formule, texte) garde son propre paragraphe
+					const sameTable = TABLE_LINE_REGEX.test(trimmed) && TABLE_LINE_REGEX.test(lastContent);
+					if (lateParagraphOpen && (inCodeFence || sameTable)) {
 						currentItem.lateContinations[currentItem.lateContinations.length - 1] += '\n' + trimmed;
 					} else {
 						pushLate(currentItem, trimmed, rawItems);
+						lateParagraphOpen = true;
 					}
 				} else {
 					pendingContinuation.push(trimmed);
@@ -388,7 +417,8 @@ export function parseList(lines: string[]): ListNode[] {
 			}
 
 			// Check for code fence markers (``` or ~~~)
-			const fenceMatch = trimmed.match(/^(`{3,}|~{3,})/);
+			// Retrait toléré : sous « 1. / a. », le contenu d'une puce garde 2 espaces ici
+			const fenceMatch = trimmed.match(FENCE_MARKER_REGEX);
 			if (fenceMatch) {
 				const fenceType = fenceMatch[1][0]; // Get the fence character (` or ~)
 				if (!inCodeFence) {
@@ -418,7 +448,11 @@ export function parseList(lines: string[]): ListNode[] {
 					pendingContinuation = [];
 				}
 			}
+		} else if (isBlank && currentItem && inCodeFence && lateParagraphOpen) {
+			// Ligne vide d'un bloc de code écrit après des sous-items : elle en fait partie
+			currentItem.lateContinations[currentItem.lateContinations.length - 1] += '\n';
 		} else if (isBlank && currentItem && pendingContinuation.length === 0) {
+			lateParagraphOpen = false;
 			// Blank line with no pending continuation - this indicates a loose list
 			// Mark the current item as having a blank line before its next nested/sibling content
 			currentItem.hasBlankBeforeNested = true;
