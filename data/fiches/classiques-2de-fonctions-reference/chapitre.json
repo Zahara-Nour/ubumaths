@@ -1,0 +1,108 @@
+{
+  "grade": "2",
+  "noeuds": {
+    "carre": {
+      "id": "fef2a93e-22b4-48b3-9dd4-2bd1b043e9dc",
+      "nom": "Fonction carré"
+    },
+    "inverse": {
+      "id": "c787b75d-e412-4b0b-a7dd-4987f18c2499",
+      "nom": "Fonction inverse"
+    },
+    "racine": {
+      "id": "d248afdc-5843-4f0c-aad4-d6f775511ea8",
+      "nom": "Fonction racine carrée"
+    },
+    "cube": {
+      "id": "a469c6fa-06e2-4581-a972-7ccfa7143c6e",
+      "nom": "Fonction cube"
+    },
+    "carreCourbe": {
+      "id": "9f59bc2b-0a83-479d-b925-f17908e0cd79",
+      "nom": "définition et courbe"
+    },
+    "carreVariations": {
+      "id": "031111fc-29ad-4a04-a01c-556f51fc08b7",
+      "nom": "variations"
+    },
+    "carreEquations": {
+      "id": "b43e40ab-8f4c-448e-a92a-89144d6d8577",
+      "nom": "x² = k, x² < k"
+    },
+    "inverseCourbe": {
+      "id": "96c8b0bd-2b1b-4dcd-be85-08f385fa55e0",
+      "nom": "définition et courbe"
+    },
+    "inverseVariations": {
+      "id": "82defed1-2781-4e09-9013-49ce6fda08bc",
+      "nom": "variations"
+    },
+    "inverseEquations": {
+      "id": "608b4ed1-64b8-4376-aa57-f0dba8010d07",
+      "nom": "1/x = k, 1/x < k"
+    },
+    "racineCourbe": {
+      "id": "8a0faff5-7ada-420d-aafa-bf49278f60a6",
+      "nom": "définition et courbe"
+    },
+    "racineEquations": {
+      "id": "ffaf9751-e5f7-4961-b273-69fcdbea0631",
+      "nom": "√x = k, √x < k"
+    },
+    "cubeEquations": {
+      "id": "00e93253-361f-49ee-8e41-50894700822b",
+      "nom": "x³ = k, x³ < k"
+    },
+    "generalites": {
+      "id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+      "nom": "Généralités sur les fonctions"
+    },
+    "comparaison": {
+      "id": "2472a2e3-5807-4054-848d-8030f45ce821",
+      "nom": "comparaison et encadrement"
+    },
+    "puissances": {
+      "id": "0440f40d-9150-4dc7-915d-a473affcbcae",
+      "nom": "Puissances : calculs"
+    },
+    "racines": {
+      "id": "256f3dec-faad-4447-889f-553fd4096453",
+      "nom": "Racines carrées : calculs"
+    },
+    "pythagore": {
+      "id": "8e87ba03-9ea5-4fba-b274-bb4a23d2db8d",
+      "nom": "calcul de longueurs"
+    },
+    "isoler": {
+      "id": "25b5d574-e6e9-4faf-bb44-330281429eea",
+      "nom": "isoler une variable"
+    },
+    "absurde": {
+      "id": "bae1ecd2-3289-476a-bb3b-2f583022f773",
+      "nom": "par l'absurde"
+    },
+    "contreExemple": {
+      "id": "b30f8ceb-58d1-4d97-a319-45bb6dd9fc55",
+      "nom": "contre-exemple"
+    },
+    "disjonction": {
+      "id": "58f09eb0-1e34-4241-b10b-77d6b07a065f",
+      "nom": "disjonction de cas"
+    },
+    "logique": {
+      "id": "68973ff5-f847-491c-b602-375673d5d080",
+      "nom": "Implication et équivalence"
+    },
+    "symetrie": {
+      "id": "4ca0318e-b40f-496c-8ce4-003b3bfb7be0",
+      "nom": "Symétrie axiale"
+    }
+  },
+  "notions": [
+    "carre",
+    "inverse",
+    "racine",
+    "cube"
+  ],
+  "deja_en_base": []
+}
