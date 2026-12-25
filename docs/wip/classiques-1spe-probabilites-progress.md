@@ -4,9 +4,12 @@
 
 _Mis à jour le 2026-12-25._
 
-- **État** : mathématiques fixées et vérifiées (`CONVENTIONS.md`, `PLAN-EXERCICES.md`, `chapitre.json`, deux `plan.json`).
-- **Prochaine action** : rédaction des deux fiches, relecture des pages, simulation, essai local, PR.
-- **En attente de David** : rien.
+- **État** : les deux fiches sont rédigées, pages relues (FR et EN), simulation prod et essai local réussis.
+- **Prochaine action** : PR à merger, puis après l'écriture en prod : contrôle en base, PDF, clôture du lot.
+- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-1spe-probabilites --publier`
+  depuis le dépôt principal à jour.
+- **À regarder sur le PDF final** : pied de la dernière page du corrigé français « Grands classiques » (« 1 / 13 » au lieu
+  de « 14 / 14 » dans la compilation de vérification ; l'anglais est juste).
 - **Pièges** : ni coefficient binomial ni loi binomiale dans « Grands classiques » ; Monty Hall, les deux enfants, les
   anniversaires et le collectionneur sont réservés à d'autres niveaux.
 - **Worktree** : `../ubumaths-wt-classiques-1spe-probabilites`, branche `feat/classiques-1spe-probabilites`.
@@ -20,8 +23,8 @@ _Mis à jour le 2026-12-25._
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction « Grands classiques » (6 exercices, 6 variantes autonomes), pages relues
+- [x] Rédaction « Grands classiques » (6 exercices, 6 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (3 exercices, 2 variantes autonomes), pages relues
-- [ ] Simulation, essai local
+- [x] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
