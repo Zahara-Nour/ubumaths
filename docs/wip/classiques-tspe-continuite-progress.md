@@ -4,12 +4,12 @@
 
 _2026-12-25._
 
-- **État** : les deux fiches sont rédigées et relues (80 pages de PDF, deux langues) ; simulation et essai local réussis ; PR
-  ouverte.
-- **Prochaine action** : après le merge, David lance `--publier` ; puis contrôle en base et PDF depuis la base.
-- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-tspe-continuite --publier`, après le merge.
+- **État** : contenu mergé par #4597 ; rien en prod.
+- **Prochaine action** : après `--publier`, contrôle en base (8 exercices, 4 sections, brouillons, 2 mentions), PDF par
+  `scripts/fiches/regen-depuis-base.ts`, puis clore le lot (`classiques-lots.md`, journal archivé).
+- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-tspe-continuite --publier`, depuis le dépôt principal.
 - **Pièges** : `\varepsilon` et `\varphi` font échouer tout le PDF ; `scripts/fiches/.venv` n'a pas sympy.
-- **Worktree** : `../ubumaths-wt-classiques-tspe-continuite`, branche `feat/classiques-tspe-continuite`.
+- **Worktree** : retiré après le merge.
 
 ## Décisions
 
@@ -30,7 +30,7 @@ _2026-12-25._
 - [x] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (3 exercices, 2 variantes autonomes), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
+- [x] PR mergée (#4597)
 - [ ] `--publier` par David, contrôle en base et PDF
 
 ## Rendu PDF
