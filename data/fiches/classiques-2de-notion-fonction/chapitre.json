@@ -1,0 +1,73 @@
+{
+  "grade": "2",
+  "noeuds": {
+    "generalites": {
+      "id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+      "nom": "Généralités sur les fonctions"
+    },
+    "images": {
+      "id": "233d6b1b-cfd9-4fd6-9655-209506598322",
+      "nom": "images et antécédents"
+    },
+    "definition": {
+      "id": "f097a63d-e748-4282-99b0-a06239c4b97d",
+      "nom": "ensemble de définition"
+    },
+    "appartenance": {
+      "id": "21894096-a555-414a-b94f-9a77cf5bdfa8",
+      "nom": "appartenance à une courbe"
+    },
+    "equations": {
+      "id": "f3e4bee0-dc79-4d45-9ad2-540640df7c3b",
+      "nom": "équations et inéquations f(x) = k"
+    },
+    "affines": {
+      "id": "01303d39-dbe9-4183-b3bf-ed703598aec1",
+      "nom": "Fonctions affines"
+    },
+    "cylindre": {
+      "id": "9cad2e9a-b1e9-4fb5-b3ad-f95ebf718f53",
+      "nom": "prisme et cylindre"
+    },
+    "cone": {
+      "id": "9d1e864d-b530-4d3e-9677-2d71c566d46c",
+      "nom": "pyramide et cône"
+    },
+    "intervalles": {
+      "id": "26ec6c98-5274-44e1-8b6c-14349d0217f9",
+      "nom": "intervalles"
+    },
+    "contreExemple": {
+      "id": "b30f8ceb-58d1-4d97-a319-45bb6dd9fc55",
+      "nom": "contre-exemple"
+    },
+    "fonctionsPython": {
+      "id": "6b00cf7d-3928-4080-a857-e5a3fff307c0",
+      "nom": "Fonctions Python"
+    },
+    "boucleFor": {
+      "id": "62ad4a4b-d704-423e-99fc-54c6f2e701a8",
+      "nom": "boucle bornée"
+    },
+    "boucleWhile": {
+      "id": "04da83a6-8fb2-4896-b4ae-834eade061c1",
+      "nom": "boucle non bornée"
+    },
+    "pythagore": {
+      "id": "8e87ba03-9ea5-4fba-b274-bb4a23d2db8d",
+      "nom": "calcul de longueurs"
+    },
+    "trigo": {
+      "id": "8809d4ee-ab67-4036-b312-868a4e848110",
+      "nom": "Trigonométrie du triangle rectangle"
+    },
+    "cercle": {
+      "id": "2c566c85-ae7f-42cb-90cc-9dcdcee9219e",
+      "nom": "cercle"
+    }
+  },
+  "notions": [
+    "generalites"
+  ],
+  "deja_en_base": []
+}
