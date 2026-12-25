@@ -1,19 +1,19 @@
 ---
 title: Lot d'écarts courbe-repere (D63)
 date: 2026-12-25
-status: codé, revue puis PR
+status: fini (#4641, 2026-12-25)
 ---
 
 # Lot `courbe-repere` : un repère orthonormé dans le bloc courbe
 
 ## Reprendre ici
 
-- **État** : David a choisi A (2026-12-25). Codé, tests verts, rendu vu à l'écran et en PDF compilé.
-- **Prochaine action** : PR à merger (`pnpm pr:merger`), puis clore D63 et le lot. Revue faite : aucun défaut.
+- **État** : lot clos. D63 corrigé par #4641 (choix A de David).
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
 - **Pièges** : la forme du cadre se décide dans `courbe-frame.ts` seulement ; elle change le pas de
   grille automatique, donc les nœuds où l'élève répond.
-- **Worktree** : `../ubumaths-wt-ecarts-courbe-repere`, branche `fix/ecarts-courbe-repere`.
+- **Worktree** : aucun.
 
 ## Constat (2026-12-25)
 
