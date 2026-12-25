@@ -1,18 +1,18 @@
 ---
 title: Lot d'écarts fiches-verifier (L271, C72)
 date: 2026-12-25
-status: en cours
+status: fini (#4629, 2026-12-25)
 ---
 
 # Lot `fiches-verifier`
 
 ## Reprendre ici
 
-- **État** : L271 et C72 corrigés sur `fix/ecarts-fiches-verifier`, une seule PR.
-- **Prochaine action** : merger la PR, puis clore le lot (registre, `ecarts-lots.md`, archivage).
+- **État** : lot fini, L271 et C72 clos (#4629, mergée le 2026-12-25).
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
 - **Pièges** : aucun.
-- **Worktree** : `../ubumaths-wt-ecarts-fiches-verifier`.
+- **Worktree** : retiré.
 
 ## Fait
 
