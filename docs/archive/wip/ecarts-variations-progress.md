@@ -1,18 +1,18 @@
 ---
 title: Lot d'écarts « variations » (V194, V200, V201)
 date: 2026-12-25
-status: en cours
+status: terminé
 ---
 
 # Lot `variations` : V194, V200, V201
 
 ## Reprendre ici
 
-- **État** : les trois écarts corrigés, revue (Opus) passée et ses défauts corrigés, PR ouverte.
-- **Prochaine action** : merger quand la CI est verte, puis clore le lot (registre, `ecarts-lots.md`, archivage).
+- **État** : terminé, #4616 mergée le 2026-12-25, lot clos au registre.
+- **Prochaine action** : aucune.
 - **Fait** : V194 `variations/absolute-value.ts` ; V200 `classifyGlobalExtrema` ; V201 `common/variable-base-and-exponent.ts` ; tests `variations-lot-registre.test.ts`. 9 000 études au hasard comparées à un calcul flottant, aucun écart.
 - **Limites gardées** : pas de tableau dessiné quand un morceau est constant (`|x-1|+|x+1|`, sens en texte) ; `√|x|` et `|sin x|` sans intervalle refusent.
-- **Hors lot, à inscrire au registre** : `.eval e^(-|1/e-3|)` rend une fraction de flottant dite exacte ; `.domain 1/(|x^2-1|-1)` oublie 0 ; f' de `(x^2)^x` écrite avec ln(x) pour x < 0.
+- **Hors lot, inscrits au registre (V397, V398, V399)** : `.eval e^(-|1/e-3|)` rend une fraction de flottant dite exacte ; `.domain 1/(|x^2-1|-1)` oublie 0 ; f' de `(x^2)^x` écrite avec ln(x) pour x < 0.
 - **En attente de David** : rien.
 - **Pièges** : `variations-extremums-registre.test.ts` fige des réponses de C10b-2 (`|x − 2|` approché avec un intervalle, refus sans) : à changer si David choisit (a). Le même moteur sert à la vue Graphe, au bouton « Variations » et au DSL `extrema(f)`.
 - **Worktree** : `../ubumaths-wt-ecarts-variations`, branche `fix/ecarts-variations`.
