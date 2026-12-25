@@ -109,7 +109,8 @@
         "cercle",
         "triangles",
         "normal",
-        "milieu"
+        "milieu",
+        "lieux"
       ],
       "themes": [
         "Géométrie avec coordonnées",

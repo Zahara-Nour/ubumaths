@@ -52,6 +52,10 @@
     "espace": {
       "id": "091bc001-bf79-42b3-8ac0-33046883d0e5",
       "nom": "coordonnées"
+    },
+    "scalaireEspace": {
+      "id": "5d0029cf-79b8-4628-978c-789df16aa964",
+      "nom": "produit scalaire dans l'espace"
     }
   },
   "notions": [

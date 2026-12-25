@@ -25,7 +25,8 @@
       "noeuds": [
         "sphere",
         "plan",
-        "espace"
+        "espace",
+        "scalaireEspace"
       ],
       "themes": [
         "Géométrie dans l'espace"
