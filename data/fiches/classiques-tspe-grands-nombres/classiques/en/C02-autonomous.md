@@ -1,4 +1,4 @@
-In 1978, George Sicherman invented two strange dice. They are fair and have six faces:
+In 1977, George Sicherman invented two strange dice. They are fair and have six faces:
 
 | die | faces |
 | --- | --- |

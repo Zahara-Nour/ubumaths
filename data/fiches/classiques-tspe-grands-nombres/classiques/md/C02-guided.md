@@ -1,4 +1,4 @@
-En 1978, George Sicherman invente deux dés curieux. Ils sont équilibrés et ont six faces :
+En 1977, George Sicherman invente deux dés curieux. Ils sont équilibrés et ont six faces :
 
 | dé | faces |
 | --- | --- |

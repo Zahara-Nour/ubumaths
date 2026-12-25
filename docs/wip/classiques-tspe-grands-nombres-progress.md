@@ -23,7 +23,10 @@ status: en cours
 ## Pour la relecture de David
 
 - Exercices longs. À couper d'abord : théorème central limite guidé, 4) d) ou 6) f) ; Sicherman guidé, question 5 ; roulette guidée, question 2.
-- Faits historiques non vérifiés dans une source : Sicherman 1978, Buffon 1777, Barbier 1860, Lazzarini 1901, Literary Digest 1936.
+- Faits historiques vérifiés dans une source le 2026-12-25 :
+  - Sicherman : lettre du 27 janvier 1977 à Gardner, publiée en février 1978 (sicherman.net/sdice.html) ; énoncé corrigé, 1978 → 1977.
+  - Barbier : article de 1860 (numdam JMPA_1860_2_5__273_0) ; il attribue à Bertrand le passage par l'espérance, d'où « publie » et non « due à ».
+  - Buffon 1777 (traduction de Hey et al.), Lazzarini 1901 (source secondaire), Literary Digest 1936 (Lohr et Brick 2017) : énoncés exacts.
 - Sondage : « p = 0,5 est le cas le plus défavorable » est admis dans l'énoncé ; contrôlé par le calcul pour n = 1 000 et 1 100.
 
 ## Relevé en base (prod, 2026-12-25)

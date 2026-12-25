@@ -17,7 +17,7 @@ Catégorie `application`. S1 « Additionner des variables aléatoires » (C01, C
   pour voir la formule). Bienaymé-Tchebychev : {X ≥ 5} = {|X − 1| ≥ 4} (X ≥ 0, donc X − 1 ≥ −1) ; P(X ≥ 5) ≤ 1/16, quel que soit n : même avec 1 000 lettres, il est
   rare d'en bien placer 5 (valeur exacte pour n = 30 : ≈ 0.0037, donnée). Python : `shuffle` de `random`, moyenne de X sur 10 000 rangements, n = 10 et n = 100 : proche de 1 (test avec graine).
   Autonome : E(X) = 1, l'indépendance est fausse, V(X) = 1 (indication sur X_iX_j), majoration de P(X ≥ 5).
-- **C02 « Les dés de Sicherman »** (A) — George Sicherman, 1978. Deux dés équilibrés : R (rouge) faces 1, 2, 2, 3, 3, 4 ; B (bleu) faces 1, 3, 4, 5, 6, 8. Lancés ensemble,
+- **C02 « Les dés de Sicherman »** (A) — George Sicherman, 1977. Deux dés équilibrés : R (rouge) faces 1, 2, 2, 3, 3, 4 ; B (bleu) faces 1, 3, 4, 5, 6, 8. Lancés ensemble,
   indépendants. Tableau à double entrée de R + B ; loi : 2 à 12 avec 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1 sur 36 : la même que deux dés ordinaires. Contrôle : E(R) = 5/2, E(B) = 9/2, somme 7 ;
   V(R) = 11/12, V(B) = 59/12, somme 35/6 = 2 × 35/12 ; ce contrôle ne prouve pas l'égalité des lois (deux lois différentes peuvent avoir même espérance et même
   variance). Les doubles les distinguent : même numéro sur les deux dés : 4/36 = 1/9 (1 : 1, 3 : 2, 4 : 1) contre 1/6. Un joueur caché derrière un écran qui n'annonce que la
