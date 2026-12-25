@@ -10,8 +10,8 @@ status: en cours
 
 _Mis à jour le 2026-12-25._
 
-- **État** : conventions, plan mathématique et rangement écrits ; rédaction en cours (un agent par fiche).
-- **Prochaine action** : relire les pages des deux fiches, puis simulation et `--essai-local` (skill `/classiques-chapitre`, § 4).
+- **État** : conventions, plan mathématique et rangement écrits ; « Pour aller plus loin » rédigée et relue (FR, EN) ; « Grands classiques » en rédaction.
+- **Prochaine action** : relire les pages de « Grands classiques », puis simulation et `--essai-local` (skill `/classiques-chapitre`, § 4).
 - **En attente de David** : rien.
 - **Pièges** : ni produit scalaire ni équation de plan (chapitres suivants) ; titre composé sur la sous-notion « vecteurs de l'espace »,
   pour laisser « Espace » au lot `tspe-espace-equations`.
@@ -32,7 +32,7 @@ _Mis à jour le 2026-12-25._
 
 - [x] Conventions, plan, rangement
 - [ ] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
-- [ ] Rédaction « Pour aller plus loin » (3 exercices, 3 variantes autonomes), pages relues
+- [x] Rédaction « Pour aller plus loin » (3 exercices, 3 variantes autonomes), pages relues
 - [ ] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
