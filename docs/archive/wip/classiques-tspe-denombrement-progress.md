@@ -2,15 +2,17 @@
 
 ## Reprendre ici
 
-- **État** : les deux fiches sont écrites, relues page par page (FR et EN) ; simulation prod et essai local réussis ; PR ouverte.
-- **Prochaine action** : merge, `--publier` par David, puis contrôle en base, PDF (`regen-depuis-base.ts`), clôture du lot.
-- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-tspe-denombrement --publier` (dépôt principal, après `git pull`).
-- **Pièges** : `data/` est ignoré par git (`git add -f`).
-- **Worktree** : `../ubumaths-wt-classiques-tspe-denombrement`, branche `feat/classiques-tspe-denombrement`.
+_Clos le 2026-12-25._
+
+- **État** : fini. Contenu mergé par #4615, écrit en prod par David le 2026-12-25 : « Grands classiques »
+  `6c4c78f8-474b-4d8c-9021-db621973dc1a` et « Pour aller plus loin » `d7834385-0025-4300-ac82-1fc40ed1f94d`, en brouillon.
+- **Contrôle en prod** : 13 exercices, 5 sections, mention « grand classique » posée sur `2555870e` ; 8 PDF (énoncés et corrigés,
+  français et anglais) depuis la base, sans débord.
+- **Reste à David** : relire et publier les deux brouillons.
 
 ## Décisions
 
-- Contenu : [liste de Tle spé](classiques-liste-tspe.md), en entier, sans ajout : huit classiques, cinq sujets « Pour aller plus loin ».
+- Contenu : [liste de Tle spé](../../wip/classiques-liste-tspe.md), en entier, sans ajout : huit classiques, cinq sujets « Pour aller plus loin ».
 - Combinaisons avec répétition : approfondissement du programme (TSPE-322) → note, sans point, comme dans les chapitres précédents.
 - Petit théorème de Fermat : au programme de maths expertes, pas de spécialité → note ; preuve par la seule division euclidienne.
 - Titre composé des quatre notions de la branche : « Dénombrement · … ».
@@ -25,8 +27,8 @@
 - [x] Rédaction « Grands classiques » (8 exercices, 8 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (5 exercices, 5 variantes autonomes), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] PR mergée (#4615)
+- [x] `--publier` par David, contrôle en base et PDF
 
 ## Défauts du générateur PDF relevés (registre)
 
