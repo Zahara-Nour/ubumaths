@@ -125,7 +125,9 @@ une.
 - « Messages » pour écrire au prof, joindre une photo de son cahier, lire les réponses ;
 - dans le chat, « Signaler » sur un message qui le gêne ;
 - sa note de conduite dans la tuile des récompenses de son tableau de bord ;
-- « Conjurés » pour demander un ami, accepter ou refuser une demande.
+- « Conjurés » pour demander un ami, accepter ou refuser une demande ;
+- page « Notifications » : toucher une notification la marque comme lue et ouvre son lien ; « Marquer
+  comme lue » la range sans l'ouvrir (sous le texte au téléphone, à droite au survol sur ordinateur).
 
 **L'admin** : écrire à n'importe qui ; envoyer une notification à tous ou à un rôle (sa page des
 notifications, sans lien elle aussi). Les pages « Modération » sont **au prof seul** : l'admin
