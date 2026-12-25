@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V403 · L270 · M82 · C71 · D62 · T62 · E125
+Derniers numéros : V405 · L270 · M82 · C71 · D62 · T62 · E125
 
 ## Écarts
 
@@ -882,3 +882,5 @@ Derniers numéros : V403 · L270 · M82 · C71 · D62 · T62 · E125
 - V402 · bug visible · typst · PDF des fiches : \vec{\imath} et \vec{\jmath} s’impriment « imath » et « jmath » en toutes lettres sous la flèche (Typst produit : arrow("imath")) ; check:ubumark ne dit rien ; écran non regardé ; contourné par \vec{i} ; reproduit sur une mini-fiche (fiche:verifier), 2026-12-25 · preuve : à la main · à faire
 - V403 · bug visible · typst · PDF des fiches : un exposant d’un chiffre sans accolades, suivi d’un nombre (« \sin^245° », « x^23 », LaTeX valide : exposant 2 seul), s’imprime avec tout le nombre en exposant (Typst produit : sin^245°) ; check:ubumark ne dit rien ; écran non regardé ; contourné par des accolades ou des parenthèses ; reproduit sur une mini-fiche (fiche:verifier), 2026-12-25 · preuve : à la main · à faire
 - L270 · bug latent · outillage · scripts/durees/chrono.mjs lance la commande avant d'installer ses écoutes SIGTERM et SIGHUP : un signal reçu entre les deux tue l'enveloppe seule, sans emporter la commande (vitest orphelin possible). Vu en CI sur la PR #4618 le 2026-12-25 : durees-noter.test.ts:162 « expected null to be 143 », vert trois fois de suite en local. Remède : installer les écoutes avant le spawn · preuve : commande `awk '/^for .const signal of/{s=NR} /^const enfant = spawn/{e=NR} END{exit !(s&&e&&s<e)}' scripts/durees/chrono.mjs` · à faire
+- V404 · bug visible · typst · PDF des fiches : \cfrac n’est pas reconnu et s’imprime en toutes lettres, ses arguments collés (« 2+\cfrac{1}{3+\cfrac{1}{4}} » donne « 2 + cfrac13 + cfrac14 »), sans alerte de check:ubumark ni de fiche:verifier. Avec \dfrac, l’étage du dessous rétrécit à chaque fois : le troisième est illisible. Écran non regardé ; contourné en écrivant étage par étage ; reproduit sur une mini-fiche (fiche:verifier), 2026-12-25 · preuve : à la main · à faire
+- V405 · bug visible · typst · PDF des fiches : dans un align* dont aucune ligne ne contient « &= » (par exemple toutes en « &\approx »), les fractions s’impriment en petit, alors qu’elles sont grandes dès qu’une ligne a « &= ». Cause : generateSimpleAlignGrid (typst-generator.ts) n’appelle pas markDisplayFractions, contrairement à generateAlignedGrid. Reproduit sur une mini-fiche (fiche:verifier), 2026-12-25 · preuve : à la main · à faire
