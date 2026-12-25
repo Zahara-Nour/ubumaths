@@ -1,7 +1,7 @@
 ---
 title: Écarts, lot typst-mise-en-page (V400, V401)
 date: 2026-12-25
-status: phase 0 posée, attend David
+status: phase 0 validée, reste le choix des signes en gras
 ---
 
 # Lot `typst-mise-en-page` : calculs coupés et résultats maigres au PDF
@@ -12,11 +12,13 @@ _Mis à jour le 2026-12-25._
 
 - **État** : V400 et V401 reproduits et vrais ; causes trouvées ; aucun code écrit.
 - **Prochaine action** : après la réponse de David, tests rouges puis correction des deux.
-- **En attente de David** : la phase 0 ci-dessous (question : gras au PDF seul, ou à l'écran aussi).
-- **Pièges** : Typst (version du site) ignore `stroke` sur une formule ; seul `bold()` marche.
+- **En attente de David** : les signes (=, +, flèches…) en gras aussi, par une police
+  Chiphre Math grasse ? (recommandé ; question posée le 2026-12-25)
+- **Pièges** : Typst (version du site) ignore `stroke` sur une formule ; `bold()` ne touche que lettres et
+  chiffres ; `set text(weight: "bold")` prend la police mathématique grasse, s'il y en a une.
 - **Worktree** : `../ubumaths-wt-ecarts-typst-mise-en-page`, branche `fix/ecarts-typst-mise-en-page`.
 
-## Phase 0 : comportements proposés (posée le 2026-12-25, pas encore validée)
+## Phase 0 : comportements proposés (posée et validée par David le 2026-12-25)
 
 - **V400, nominal** : un calcul sur plusieurs lignes n'est jamais coupé ; s'il ne tient pas en bas
   de colonne, il passe entier dans la suivante, avec la phrase qui l'annonce (« Donc : »).
@@ -24,6 +26,7 @@ _Mis à jour le 2026-12-25._
 - **V401, nominal** : dans `**…**`, les lettres et les chiffres d'une formule sont en gras, formule
   seule comprise.
 - **V401, limite** : les signes (=, +, flèches, parenthèses, barres de fraction) restent fins.
+- **V401, écran** : même gras à l'écran qu'au PDF (David, 2026-12-25).
 - **Inchangé** : une formule hors du gras.
 
 ## Causes (lues dans le code, 2026-12-25)
@@ -39,3 +42,6 @@ _Mis à jour le 2026-12-25._
   entre les deux colonnes de la page 1, et entre les pages 2 et 3.
 - Essai dans les polices du corrigé : `bold()` met en gras lettres, chiffres et lettres grecques ;
   `stroke` ne change rien.
+- Essai d'une police Chiphre Math grasse (tracés de `ChiphreMath.ttf` épaissis de 46 unités par
+  `skia-pathops`, 365 Ko) : signes, parenthèses, flèches, racines et barres de fraction en gras.
+  New Computer Modern (police de la fiche) a déjà sa version grasse dans le compilateur du site.
