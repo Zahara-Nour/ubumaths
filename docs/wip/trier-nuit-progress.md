@@ -8,8 +8,8 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 _Mis à jour le 2026-12-25, tri de la nuit du 2026-12-25 (PR `test/verifs-nuit-2026-12-25`)._
 
-- **État** : nuit du 2026-12-25 triée, première suite complète depuis le 22 : 17 rouges nouveaux, sept tests. Six recalés, un vrai défaut en prod (E125, liste déroulante plus haute que l'écran au téléphone). Les dix rouges de la suite arrêtée le 24 sont verts sur les cinq navigateurs : charge.
-- **Prochaine action** : corriger E125 (`/prendre-lot`), puis V369 s'il est encore ouvert. À la prochaine nuit : les six tests recalés verts sur les cinq navigateurs (WebKit pas rejoué de jour), #2550 sur iPhone (sauté cette nuit).
+- **État** : nuit du 2026-12-25 triée, première suite complète depuis le 22 : 17 rouges nouveaux, six tests. Cinq recalés, un vrai défaut en prod (E125, liste déroulante plus haute que l'écran au téléphone). Les dix rouges de la suite arrêtée le 24 sont verts sur les cinq navigateurs : charge.
+- **Prochaine action** : corriger E125 (`/prendre-lot`), puis V369 s'il est encore ouvert. À la prochaine nuit : les cinq tests recalés verts sur les cinq navigateurs (WebKit pas rejoué de jour), #2550 sur iPhone (sauté cette nuit).
 - **En attente de David** : merger la PR du tri (`pnpm pr:merger <n>`).
 - **Rouges à ne pas retrier** : E107, E120, `chapitres` #1394 sur iPhone, `selecteur-exercices-filtres` « Pas encore donné à » sur iPhone (E125).
 - **Pièges en cours** : une nuit arrêtée (« délai dépassé ») saute les `afterAll` : la base locale garde le décor du test interrompu ; regarder les dates en base (`purchased_at`, `age_declared_at`) avant de classer ; un test écrit entre-temps peut dépendre de ce décor sali (#1747). Le décor bouge aussi par les captures de la doc : compter en base, jamais en dur. WebKit interdit de jour : rejouer un rouge iPhone sous Chrome avec `test.use({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true })`. Un décor de test nommé « Verifs … » (avec l'espace) est effacé par `wipeFiches` (`fiches.spec`) : préfixe collé et propre au navigateur.
@@ -32,7 +32,7 @@ Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `edit
 
 ## Nuit du 2026-12-25
 
-_Main joué : 8691881954. 17 rouges nouveaux (sept tests), 0 preuve cassée ; 6174 verts, 34 rouges,
+_Main joué : 8691881954. 17 rouges nouveaux (six tests), 0 preuve cassée ; 6174 verts, 34 rouges,
 14 instables, 867 sautés. La nuit a ouvert le tri. Rejoué sur 8691881954 (Chrome, Firefox, Android ;
 WebKit jamais de jour), PR `test/verifs-nuit-2026-12-25`._
 
