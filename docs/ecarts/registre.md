@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V385 · L264 · M82 · C71 · D62 · T62 · E125
+Derniers numéros : V385 · L265 · M82 · C71 · D62 · T62 · E125
 
 ## Écarts
 
@@ -858,3 +858,4 @@ Derniers numéros : V385 · L264 · M82 · C71 · D62 · T62 · E125
 - V383 · bug visible · fiches PDF · dans un corrigé PDF (police Shantell), la flèche d'un vecteur à deux lettres (`\overrightarrow{AB}`, `arrow(A B)` en Typst) ne couvre que la première lettre ; dans les énoncés (police par défaut) elle couvre les deux ; vu le 2026-12-25 par `pnpm fiche:verifier` sur data/fiches/classiques-1spe-geometrie-reperee/classiques (corrige-4.png, exercice 3, question 3 a) ; vaut pour tous les corrigés à vecteurs · preuve : à la main · à faire
 - V384 · bug visible · notifications · Bandeau de notification au téléphone (NotificationBanner.svelte), avec un lien et plusieurs notifications : la rangée ne se replie pas et déborde à droite ; « Marquer comme lue » et la croix « Fermer » sont hors de l'écran (vu à 390 px le 2026-12-25, pendant V376) · preuve : à la main · à faire
 - V385 · bug visible · PDF des fiches · Corrigé long : dernière page mal numérotée (« 1 / 13 » au lieu de « 14 / 14 », et « 13 / 13 » sur l'avant-dernière). Vu sur le corrigé français de la fiche 5e79aafd rendu avec TOUTES les variantes (14 pages) ; juste en anglais, et juste en rendu par variante, comme dans l'application (guidée 8 pages, autonome 6). Cause non établie ; piste : mise en page Typst qui ne converge pas. Refaire : regen-depuis-base.ts 5e79aafd --modes correction --langues fr, puis compile-prod.mjs --polices-corrige, lire le pied de la page 14 · preuve : à la main · à faire
+- L265 · bug latent · notifications · un contrôle donné à plusieurs élèves choisis écrit une seule notification pour tous au lieu d'une par élève (notifyNewAssessment) ; faire comme notifySeriesGiven · preuve : à la main · à faire
