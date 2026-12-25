@@ -1,0 +1,73 @@
+{
+	"grade": "2",
+	"noeuds": {
+		"moyenne": {
+			"id": "7855ef87-35da-4b40-b1dc-6df8bdf88589",
+			"nom": "moyenne"
+		},
+		"mediane": {
+			"id": "97ed51ec-1f15-4458-b21a-03862c032ec5",
+			"nom": "médiane"
+		},
+		"ecartType": {
+			"id": "984cf553-c2e1-4a7e-b948-c5525c26c69d",
+			"nom": "écart-type"
+		},
+		"quartiles": {
+			"id": "afbcd648-55c3-41ed-9ecf-64da22229487",
+			"nom": "quartiles"
+		},
+		"indicateurs": {
+			"id": "54b0242b-0477-4443-a9d4-f7b09a9ddbae",
+			"nom": "Indicateurs"
+		},
+		"effectifs": {
+			"id": "e1dc7fcc-c4bf-4ad1-af8a-1e8277f264cf",
+			"nom": "effectifs et fréquences"
+		},
+		"courbesReperes": {
+			"id": "01588967-fa80-404b-94e0-163fabfdea35",
+			"nom": "courbes et repères"
+		},
+		"affinesEquations": {
+			"id": "4add3625-1672-4354-8e0c-8037eab0a4aa",
+			"nom": "équations"
+		},
+		"affinesVariations": {
+			"id": "8e239f0a-1c56-4f29-a3cd-870cb2787f0c",
+			"nom": "variations et signe"
+		},
+		"distance": {
+			"id": "57c3b791-3675-4303-9513-d2a7c4b89a33",
+			"nom": "définition et distance"
+		},
+		"extremums": {
+			"id": "7b98a5c5-2d80-4889-bcc5-ca81bac3575e",
+			"nom": "extremums"
+		},
+		"identites": {
+			"id": "ad32128c-7476-443e-89e3-1a9b301e9e2f",
+			"nom": "identités remarquables"
+		},
+		"fractionnaires": {
+			"id": "93f2261e-b00d-40a2-84f6-8f5663a87795",
+			"nom": "expressions fractionnaires"
+		},
+		"comparaison": {
+			"id": "2472a2e3-5807-4054-848d-8030f45ce821",
+			"nom": "comparaison et encadrement"
+		},
+		"premierDegre": {
+			"id": "3dc5bb7e-6b09-41e0-97a4-98a440ac81c3",
+			"nom": "ax + b = cx + d"
+		},
+		"python": {
+			"id": "6b00cf7d-3928-4080-a857-e5a3fff307c0",
+			"nom": "Fonctions Python"
+		}
+	},
+	"notions": [
+		"indicateurs"
+	],
+	"deja_en_base": []
+}

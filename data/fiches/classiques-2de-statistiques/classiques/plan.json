@@ -1,0 +1,155 @@
+{
+	"fiche": "Indicateurs · Grands classiques",
+	"fiche_en": "Summary statistics · Great classics",
+	"sections": [
+		{
+			"id": "S1",
+			"title": "Résumer une série par quelques nombres",
+			"position": 1,
+			"en": "Summarising a data set with a few numbers"
+		},
+		{
+			"id": "S2",
+			"title": "Des moyennes qui surprennent",
+			"position": 2,
+			"en": "Surprising means"
+		}
+	],
+	"exercises": [
+		{
+			"key": "C01",
+			"section": "S1",
+			"title": "Un milliardaire entre dans un café",
+			"en_title": "A billionaire walks into a café",
+			"category": "application",
+			"noeuds": [
+				"moyenne",
+				"mediane",
+				"ecartType",
+				"quartiles",
+				"affinesEquations"
+			],
+			"themes": [
+				"Statistiques",
+				"Fonctions affines"
+			],
+			"points": [
+				"2-371",
+				"2-479",
+				"2-369",
+				"2-370",
+				"2-402",
+				"2-382",
+				"2-483",
+				"2-455"
+			]
+		},
+		{
+			"key": "C02",
+			"section": "S1",
+			"title": "Où construire l'arrêt de bus ?",
+			"en_title": "Where should the bus stop go?",
+			"category": "application",
+			"noeuds": [
+				"mediane",
+				"moyenne",
+				"ecartType",
+				"distance",
+				"affinesVariations",
+				"extremums",
+				"identites"
+			],
+			"themes": [
+				"Statistiques",
+				"Fonctions affines",
+				"Optimisation"
+			],
+			"points": [
+				"2-479",
+				"2-371",
+				"2-370",
+				"2-420",
+				"2-357",
+				"2-346",
+				"2-353"
+			]
+		},
+		{
+			"key": "C03",
+			"section": "S1",
+			"title": "Le quartet d'Anscombe",
+			"en_title": "Anscombe's quartet",
+			"category": "application",
+			"noeuds": [
+				"ecartType",
+				"moyenne",
+				"mediane",
+				"courbesReperes",
+				"python"
+			],
+			"themes": [
+				"Statistiques"
+			],
+			"points": [
+				"2-370",
+				"2-382",
+				"2-484",
+				"2-369",
+				"2-371",
+				"2-479",
+				"2-233",
+				"2-417"
+			]
+		},
+		{
+			"key": "C04",
+			"section": "S2",
+			"title": "L'effet Will Rogers",
+			"en_title": "The Will Rogers phenomenon",
+			"category": "application",
+			"noeuds": [
+				"moyenne",
+				"mediane",
+				"comparaison",
+				"premierDegre"
+			],
+			"themes": [
+				"Statistiques",
+				"Équations et inéquations"
+			],
+			"points": [
+				"2-371",
+				"2-479",
+				"2-380",
+				"2-276",
+				"2-279"
+			]
+		},
+		{
+			"key": "C05",
+			"section": "S2",
+			"title": "Pourquoi vos amis ont plus d'amis que vous",
+			"en_title": "Why your friends have more friends than you",
+			"category": "application",
+			"noeuds": [
+				"moyenne",
+				"ecartType",
+				"effectifs",
+				"fractionnaires",
+				"comparaison",
+				"identites"
+			],
+			"themes": [
+				"Statistiques",
+				"Calcul littéral"
+			],
+			"points": [
+				"2-369",
+				"2-370",
+				"2-375",
+				"2-272",
+				"2-276"
+			]
+		}
+	]
+}
