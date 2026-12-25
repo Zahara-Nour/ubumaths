@@ -1,0 +1,106 @@
+{
+  "fiche": "Fonctions trigonométriques · Grands classiques",
+  "fiche_en": "Trigonometric functions · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Mesurer avec des arcs",
+      "position": 1,
+      "en": "Measuring with arcs"
+    },
+    {
+      "id": "S2",
+      "title": "Des valeurs exactes",
+      "position": 2,
+      "en": "Exact values"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "Ératosthène mesure la Terre",
+      "en_title": "Eratosthenes measures the Earth",
+      "category": "application",
+      "noeuds": [
+        "radians",
+        "longueurs"
+      ],
+      "themes": [
+        "Cercle trigonométrique",
+        "Géométrie : mesures"
+      ],
+      "points": [
+        "1SPE-408",
+        "1SPE-409"
+      ]
+    },
+    {
+      "key": "C03",
+      "section": "S1",
+      "title": "La courroie entre deux poulies",
+      "en_title": "The belt around two pulleys",
+      "category": "application",
+      "noeuds": [
+        "radians",
+        "cosinus",
+        "longueurs"
+      ],
+      "themes": [
+        "Cercle trigonométrique",
+        "Géométrie : mesures",
+        "Géométrie plane"
+      ],
+      "points": [
+        "1SPE-408",
+        "1SPE-409",
+        "1SPE-305",
+        "1SPE-410"
+      ]
+    },
+    {
+      "key": "C04",
+      "section": "S2",
+      "title": "Le cosinus de 15° par une figure",
+      "en_title": "The cosine of 15° from a figure",
+      "category": "application",
+      "noeuds": [
+        "cosinus",
+        "associes"
+      ],
+      "themes": [
+        "Cercle trigonométrique",
+        "Géométrie plane"
+      ],
+      "points": [
+        "1SPE-305",
+        "1SPE-410",
+        "1SPE-307"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S2",
+      "title": "Le pentagone régulier et cos 36°",
+      "en_title": "The regular pentagon and cos 36°",
+      "category": "application",
+      "noeuds": [
+        "cosinus",
+        "radians",
+        "associes",
+        "semblables",
+        "polygones"
+      ],
+      "themes": [
+        "Cercle trigonométrique",
+        "Géométrie plane",
+        "Second degré"
+      ],
+      "points": [
+        "1SPE-305",
+        "1SPE-306",
+        "1SPE-307"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "grade": "1_SPE",
+  "noeuds": {
+    "trigo": {
+      "id": "26ca7245-f68b-423b-a1e3-ba8f10edb5f4",
+      "nom": "Fonctions trigonométriques"
+    },
+    "radians": {
+      "id": "97e09917-2931-435f-9224-ce18d43e0fd0",
+      "nom": "cercle et radians"
+    },
+    "cosinus": {
+      "id": "f7e20059-daa8-400c-bab1-42c02f37f252",
+      "nom": "cosinus et sinus d'un réel"
+    },
+    "associes": {
+      "id": "65d5e095-2294-414e-b869-6574028badc2",
+      "nom": "angles associés"
+    },
+    "derivees": {
+      "id": "e11a0649-391b-4a93-8f27-f352f071f6cd",
+      "nom": "dérivées et variations"
+    },
+    "addition": {
+      "id": "a9591f17-6267-46c8-bcad-9b6e1e644e6b",
+      "nom": "formules d'addition et de duplication"
+    },
+    "longueurs": {
+      "id": "cb12c9a6-fd51-42ef-92ac-12c5e41d8e94",
+      "nom": "calcul de longueurs"
+    },
+    "semblables": {
+      "id": "3106a8c5-e074-465f-8860-a83f55541b7e",
+      "nom": "Triangles semblables"
+    },
+    "polygones": {
+      "id": "4663e194-454c-4264-9bc3-e9c027a992e7",
+      "nom": "polygones réguliers"
+    }
+  },
+  "notions": [
+    "trigo"
+  ],
+  "deja_en_base": [
+    {
+      "id": "273b0e95-4b75-469b-9db3-03c9f828aff8",
+      "titre": "Approcher π comme Archimède"
+    },
+    {
+      "id": "a3d18c8c-0d85-42ed-9eff-983b80f7ef7e",
+      "titre": "Du méridien au mètre"
+    }
+  ]
+}
