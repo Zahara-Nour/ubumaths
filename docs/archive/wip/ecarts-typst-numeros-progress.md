@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-25._
+_Mis à jour le 2026-12-25, lot clos._
 
-- **État** : V387 corrigé, vérifié et relu ; PR ouverte, à merger dès la CI verte.
-- **Prochaine action** : après le merge, clore le lot (registre, `ecarts-lots.md`, journal archivé).
-- **En attente de David** : son accord pour retoucher au dépôt principal (deux `git pull --rebase` refusés le 2026-12-25, `fetch` simultanés).
+- **État** : clos. V387 corrigé par #4610 (mergée le 2026-12-25), barré au registre. Durable versé dans `docs/systeme/ubumark.md`.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
 - **Pièges** : ne pas déplacer le marqueur `<ubu-coupure>` (V385) ; espacement des items identique au point près (test « espacement des items » de `coupures-colonnes.test.ts`).
-- **Worktree** : `../ubumaths-wt-ecarts-typst-numeros`, branche `fix/ecarts-typst-numeros`.
+- **Worktree** : retiré.
 
 ## Phase 0 (comportements, validée par David le 2026-12-25)
 
