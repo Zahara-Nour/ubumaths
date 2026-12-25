@@ -6,7 +6,7 @@
 > (`srs.md`, `base-de-donnees.md`, `evaluations.md`, `jeux-et-economie.md`, `mathoux.md`) et
 > [nouveau-defi.md](../../pratiques/nouveau-defi.md). À la clôture, #4502 à #4504 attendaient le `deploy:prod`.
 
-Né du chantier [epures-achras](../../wip/epures-achras-progress.md) (§ État des lieux des réponses), dont la
+Né du chantier [epures-achras](epures-achras-progress.md) (§ État des lieux des réponses), dont la
 récréation attendait celui-ci.
 
 ## Phase 0 (validée par David le 2026-12-23)

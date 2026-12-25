@@ -2,7 +2,7 @@
 
 Usage : python3 docs/wip/questions/lot-epures-3.py scripts/questions/epures-lot3
 
-Validé par David le 2026-12-24 (journal docs/wip/epures-achras-progress.md § Lot 3) : hexagone
+Validé par David le 2026-12-24 (journal docs/archive/wip/epures-achras-progress.md § Lot 3) : hexagone
 inscrit en 6e (9 gestes) ; triangle équilatéral inscrit (5), carré inscrit (8) et carré de côté
 [AB] (8) en 5e. Les côtés comptent dans les gestes et se tracent en segments. Le nombre de gestes
 n'est jamais écrit dans l'énoncé ni dans le coup de pouce.
