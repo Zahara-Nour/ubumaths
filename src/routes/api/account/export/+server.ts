@@ -131,6 +131,8 @@ export const GET: RequestHandler = async ({ locals }) => {
 			rewardEvents,
 			classMemberships,
 			testSessions,
+			givenSeries,
+			seriesRuns,
 			tutorConversations,
 			mathoux,
 			mathouDecorations,
@@ -312,6 +314,28 @@ export const GET: RequestHandler = async ({ locals }) => {
 						'id, mode, items, score, grade, points_earned, total_questions, time_spent, completed_at, evaluation_id, created_at, test_answers(template_id, question_instance, user_answer, is_correct, points, status, time_spent, attempts, created_at)'
 					)
 					.eq('user_id', userId)
+					.order('created_at')
+					.order('id')
+					.range(from, to)
+			),
+
+			// Activité — séries données par le prof, et leurs passages terminés (donner-serie)
+			readAllPages('series_assignments', (from, to) =>
+				supabase
+					.from('series_assignments')
+					.select('id, series_id, due_date, note, created_at')
+					.eq('student_id', userId)
+					.order('created_at')
+					.order('id')
+					.range(from, to)
+			),
+			readAllPages('series_assignment_runs', (from, to) =>
+				supabase
+					.from('series_assignment_runs')
+					.select(
+						'assignment_id, total_questions, correct_answers, missed_template_ids, created_at'
+					)
+					.eq('student_id', userId)
 					.order('created_at')
 					.order('id')
 					.range(from, to)
@@ -525,7 +549,9 @@ export const GET: RequestHandler = async ({ locals }) => {
 				completions: completions,
 				mastery: mastery,
 				flashcard_decks: flashcardDecks,
-				automaths_sessions: testSessions
+				automaths_sessions: testSessions,
+				series_donnees: givenSeries,
+				series_passages: seriesRuns
 			},
 
 			// Communications

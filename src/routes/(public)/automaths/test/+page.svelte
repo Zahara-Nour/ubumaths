@@ -1,6 +1,11 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { practiceReturn } from '#lib/navigation/return-links.ts';
+	import { practiceReturn, seriesAssignmentOf } from '#lib/navigation/return-links.ts';
+	import {
+		buildSeriesRun,
+		sendSeriesRun,
+		type SeriesRunPayload
+	} from '#lib/questions/series-run.ts';
 	import { goto, replaceState } from '$app/navigation';
 	import { onDestroy, onMount, tick } from 'svelte';
 	import { enterBrowserFullscreen, exitBrowserFullscreen } from '#lib/utils/browser-fullscreen.ts';
@@ -65,6 +70,12 @@
 	let isLoading = $state(true);
 	// Origine de l'entraînement : panier, ou travail libre (`?depuis=travail-libre`)
 	let practice = $derived(practiceReturn(page.url.searchParams));
+	/** Série donnée à cet élève (`?don=`, chantier `donner-serie`) */
+	let givenSeriesId = $derived(seriesAssignmentOf(page.url.searchParams));
+	/** Passage terminé pas encore enregistré */
+	let pendingRun: SeriesRunPayload | null = null;
+	let isSavingRun = $state(false);
+	let runNotSaved = $state(false);
 	let error = $state<string | null>(null);
 	let assignmentId = $state<string | null>(null);
 	let assessmentTitle = $state<string | null>(null);
@@ -529,6 +540,18 @@
 	 * Fin de série : contrôle → envoi de la copie ; série libre → dernières
 	 * traces, puis gain du Palotin
 	 */
+	/** Envoie le passage ; en échec, il attend « Réessayer » (même identifiant : jamais compté deux fois) */
+	async function saveSeriesRun() {
+		const run = pendingRun;
+		if (!givenSeriesId || !run || isSavingRun) return;
+		isSavingRun = true;
+		runNotSaved = false;
+		const saved = await sendSeriesRun(givenSeriesId, run);
+		isSavingRun = false;
+		if (saved) pendingRun = null;
+		else runNotSaved = true;
+	}
+
 	async function handleTestComplete(result: TestResult) {
 		// Nouvelle fin de séance : le gain précédent ne vaut plus
 		buddyGain = null;
@@ -544,6 +567,12 @@
 		// Visiteur non connecté : rien à enregistrer (l'API répondrait 401) ; les formes
 		// le disent à l'écran. Aperçu d'un contrôle par le prof : rien non plus.
 		if (!data.user || assignmentId) return;
+
+		// Série donnée par le prof : ce passage terminé la fait, quel que soit le résultat
+		if (givenSeriesId && result.mode === 'typing') {
+			pendingRun = buildSeriesRun(result, crypto.randomUUID());
+			void saveSeriesRun();
+		}
 
 		// Traces envoyées question par question : attendre les dernières (E1),
 		// le gain et les nouvelles de la Chatterie lisent l'acquisition à jour
@@ -790,6 +819,15 @@
 					/>
 				{/key}
 			{:else if testSession.mode === 'typing' && !assignmentId}
+				{#if runNotSaved}
+					<div
+						class="mx-auto mb-4 flex max-w-4xl flex-wrap items-center gap-3 rounded-lg border border-destructive p-4 text-sm"
+						role="alert"
+					>
+						<p class="flex-1">Ta série est finie, mais ton professeur ne le voit pas encore.</p>
+						<Button size="sm" onclick={saveSeriesRun} disabled={isSavingRun}>Réessayer</Button>
+					</div>
+				{/if}
 				<!-- Forme « Saisie » : nouvelles questions = nouveau composant -->
 				{#key testSession.instances}
 					<TypingSeries

@@ -890,6 +890,8 @@ describe('GET /api/account/export', () => {
 			['student_exercise_mastery', (d) => d.activite.mastery],
 			['srs_decks', (d) => d.activite.flashcard_decks],
 			['test_sessions', (d) => d.activite.automaths_sessions],
+			['series_assignments', (d) => d.activite.series_donnees],
+			['series_assignment_runs', (d) => d.activite.series_passages],
 			['friendships', (d) => d.social.friendships],
 			['tutor_conversations', (d) => d.tuteur.conversations],
 			['class_members', (d) => d.classes.memberships],
@@ -917,6 +919,8 @@ describe('GET /api/account/export', () => {
 			['skill_attempts', 'eq', ['created_at', 'id']],
 			['exercise_completions', 'eq', ['created_at', 'id']],
 			['test_sessions', 'eq', ['created_at', 'id']],
+			['series_assignments', 'eq', ['created_at', 'id']],
+			['series_assignment_runs', 'eq', ['created_at', 'id']],
 			['tutor_conversations', 'eq', ['created_at', 'id']],
 			['friendships', 'or', ['id']],
 			['srs_decks', 'eq', ['id']],
@@ -995,6 +999,8 @@ describe('GET /api/account/export', () => {
 			'reward_events',
 			'class_members',
 			'test_sessions',
+			'series_assignments',
+			'series_assignment_runs',
 			'tutor_conversations'
 		])('%s illisible → 500', async (table) => {
 			failingTables.add(table);
