@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-25, après la mise en prod de la v0.178.0._
 
 - **État** : PR 1 à 8 mergées (#4446, #4452, #4463, #4472, #4497, #4499, #4544, #4576), toutes vues en vrai. PR 7 vérifiée par la v0.177.0, PR 8 par la v0.178.0 (2026-12-25) : Type Check repris de `main` et sauté, « CI Summary » vert, 6 shards serveur (237 à 379 s), 4 shards client (308 à 384 s), CI de la version 503 s contre 664 s le matin. Axes recomptés (dernière section) : 1, 2, 3, 5, 6, 7 faits ; **4 et 8 ni faits ni tranchés**.
-- **Prochaine action** : selon la réponse de David sur les axes 4 et 8 : soit les faire (worktree neuf, phase 0 d'abord), soit clore : versement de la doc dans `docs/systeme/` et `docs/pratiques/`, archivage du journal.
-- **En attente de David** : (1) axe 4, filtre `paths` des tests d'intégration sur PR (12 % des minutes de runner, 71 PR sur 97 les déclenchaient le 2026-12-22) : l'examiner, ou l'abandonner ? (2) ensuite axe 8, `deploy:prod` qui relit toutes les 10 s au lieu de 30 : le faire, ou l'abandonner ? Une question à la fois. Dit le 2026-12-25 : la référence des durées (`pnpm durees`) n'a pas de ligne pour « Server Tests (shard n/6) » ni « Client Tests (browser, shard n/4) » ; elle n'est changée que par lui.
+- **Prochaine action** : selon la réponse de David sur l'axe 4 (section « Axe 4 examiné ») puis sur l'axe 8 : soit les faire (worktree neuf, phase 0 d'abord), soit clore : versement de la doc dans `docs/systeme/` et `docs/pratiques/`, archivage du journal.
+- **En attente de David** : (1) axe 4, mesuré le 2026-12-25 : resserrer `paths` ne rapporte rien ; le gain (environ 13 % des minutes d'intégration) serait de tenir pour neutres, dans la règle de portée, les fichiers que la suite n'atteint pas (`e2e/`, `.claude/`, scripts non importés) : le faire, ou abandonner l'axe ? (2) ensuite axe 8, `deploy:prod` qui relit toutes les 10 s au lieu de 30 : le faire, ou l'abandonner ? Une question à la fois. Dit le 2026-12-25 : la référence des durées (`pnpm durees`) n'a pas de ligne pour « Server Tests (shard n/6) » ni « Client Tests (browser, shard n/4) » ; elle n'est changée que par lui.
 - **Pièges en cours** : pas de `maintenance:on|off` pendant qu'une version est retenue par Vercel (non essayé) ; ne jamais relancer la CI d'une version dépassée ; un job de tests rouge « Calcul des tests liés en échec » se relance (si l'échec revient : étiquette `ci-complete` puis « Re-run all jobs », pas « Re-run failed jobs ») ; vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`) ; un rouge de `suite-entiere-main.yml` est rejoué au passage suivant, qui peut venir 2 à 7 heures plus tard (créneaux sautés par GitHub) ; un test qui lit les séries doit écrire `scripts/series/chapitres` en clair ; une autre session tient `ubumaths-wt-faille-parse5` : ne pas y toucher.
 - **Worktree / branche** : aucun (retirés par `pnpm pr:merger 4576`). Une suite se fait dans un worktree neuf.
 
@@ -418,3 +418,18 @@ Demandée par David. Run de la CI : 51769708561, vert, sans relance. 35 commits 
 | 8. `deploy:prod` : relire toutes les 10 s, ne plus attendre « CI Summary » | **pas fait** : `PAUSE` vaut toujours 30 s dans `scripts/deploy-prod.sh`, et « CI Summary » est le contrôle que Vercel attend depuis la PR 7 |
 
 Les axes 4 et 8 n'ont ni PR ni décision de David dans ce journal : question posée le 2026-12-25 avant toute clôture.
+
+## Axe 4 examiné : tests d'intégration sur les PR (2026-12-25)
+
+Demandé par David. Mesure seule, rien de changé. Période : du 2026-12-20 au 2026-12-25 matin, 237 PR mergées.
+
+- **Passages** : 191 passages de `nightly-integration.yml` lancés par des PR (155 branches), 4 540 minutes de runner.
+- **Le filtre `paths` n'est pas le coût.** Un passage lancé pour rien coûte deux jobs de 50 s (« Integration paths filter », « Integration scope »), soit 308 min sur la période (7 %). Le coût est décidé après, par le job de portée (`scripts/ci-integration-ciblee.sh` puis `scripts/ci-integration-touches.ts`, en place depuis le 2026-11-21) : suite complète en 4 shards, ou seulement les tests atteints.
+- **Suite complète : 147 passages sur 191, 4 137 min (91 %)**, 28 min de runner par passage ; shard 4/4 le plus long (médiane 558 s, 49 fois plus de 10 min). Tests ciblés : 39 passages, 86 min.
+- **Pourquoi la suite complète** (raison écrite par le job de portée) : 127 fois un fichier « ni code, ni doc, ni test d'intégration » ; 20 fois des tests réellement atteints, trop nombreux pour un seul shard ; 2 fois un fichier supprimé ou renommé.
+- **Les 127, par fichiers hors `src/` de la PR** (124 rattachés à leur PR, fichiers de la PR dans son état final) :
+  - 76 avec une migration (`supabase/migrations/`), dont 23 où c'est le seul fichier hors `src/` ;
+  - 9 avec `package.json` ou le lockfile seuls ;
+  - **21 où il n'y a que des fichiers que la suite ne lit pas a priori** : `e2e/` seul (13), `scripts/` seul (3), `data/` et `scripts/` (4), `.claude/` et `scripts/` (1). Environ 590 min, 13 % des minutes d'intégration. À vérifier fichier par fichier contre la fermeture des imports (certains `scripts/` et `data/` sont lus par la suite) ;
+  - le reste : mélanges avec migration, `tests/helpers/`, fixtures, `nightly-integration.yml` lui-même.
+- **Lecture** : l'axe tel qu'écrit le 2026-12-22 (resserrer `paths`) ne rapporte presque rien. Le gain possible est dans la règle de portée : tenir pour neutres les fichiers hors `src/` que la suite n'atteint pas (`e2e/`, `.claude/`, scripts non importés par la suite), au lieu de partir en suite complète au premier d'entre eux. Les PR à migration restent en suite complète (règles d'accès, schéma) : pas proposé.
