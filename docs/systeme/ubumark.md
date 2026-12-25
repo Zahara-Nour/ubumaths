@@ -513,7 +513,7 @@ définition). Effet de bord accepté par David : le texte des questions est dés
 le reste de la fiche (l'ancienne définition le laissait souvent en drapeau). Tests :
 `coupures-colonnes.test.ts`, le dessin `cetz` y est imité par un `layout` centré (hors réseau).
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-25._
 
 ### Marques en ligne propres à ubumark
 
