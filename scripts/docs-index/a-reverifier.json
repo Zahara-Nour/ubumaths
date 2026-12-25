@@ -1,15 +1,15 @@
 {
-	"calculeLe": "2026-12-24",
+	"calculeLe": "2026-12-25",
 	"docs": [
 		{
 			"doc": "systeme/questions.md",
 			"verifie": "2026-12-13",
-			"count": 237
+			"count": 240
 		},
 		{
 			"doc": "systeme/base-de-donnees.md",
 			"verifie": "2026-12-10",
-			"count": 234
+			"count": 238
 		},
 		{
 			"doc": "systeme/ubumark.md",
@@ -22,14 +22,14 @@
 			"count": 163
 		},
 		{
+			"doc": "systeme/fiches-et-pdf.md",
+			"verifie": "2026-12-08",
+			"count": 132
+		},
+		{
 			"doc": "systeme/cours-et-chapitres.md",
 			"verifie": "2026-12-08",
 			"count": 131
-		},
-		{
-			"doc": "systeme/fiches-et-pdf.md",
-			"verifie": "2026-12-08",
-			"count": 128
 		},
 		{
 			"doc": "systeme/jeux-et-economie.md",
@@ -54,7 +54,7 @@
 		{
 			"doc": "systeme/exercices.md",
 			"verifie": "2026-12-08",
-			"count": 70
+			"count": 71
 		},
 		{
 			"doc": "systeme/srs.md",
@@ -79,12 +79,12 @@
 		{
 			"doc": "systeme/auth.md",
 			"verifie": "2026-12-09",
-			"count": 38
+			"count": 40
 		},
 		{
 			"doc": "systeme/comptes-classes-ecoles.md",
 			"verifie": "2026-12-11",
-			"count": 36
+			"count": 37
 		},
 		{
 			"doc": "systeme/statistiques.md",
@@ -97,6 +97,11 @@
 			"count": 25
 		},
 		{
+			"doc": "systeme/messagerie-et-moderation.md",
+			"verifie": "2026-12-08",
+			"count": 23
+		},
+		{
 			"doc": "systeme/univers-chiphre.md",
 			"verifie": "2026-12-08",
 			"count": 23
@@ -107,19 +112,19 @@
 			"count": 22
 		},
 		{
-			"doc": "systeme/messagerie-et-moderation.md",
-			"verifie": "2026-12-08",
-			"count": 22
-		},
-		{
 			"doc": "systeme/evaluations.md",
 			"verifie": "2026-12-13",
-			"count": 21
+			"count": 22
 		},
 		{
 			"doc": "systeme/buddy-palotins.md",
 			"verifie": "2026-12-15",
 			"count": 20
+		},
+		{
+			"doc": "systeme/serveur.md",
+			"verifie": "2026-12-09",
+			"count": 19
 		},
 		{
 			"doc": "systeme/calculatrice.md",
@@ -132,14 +137,14 @@
 			"count": 17
 		},
 		{
-			"doc": "systeme/serveur.md",
-			"verifie": "2026-12-09",
-			"count": 17
-		},
-		{
 			"doc": "systeme/blockly.md",
 			"verifie": "2026-12-13",
 			"count": 15
+		},
+		{
+			"doc": "pratiques/skills-claude.md",
+			"verifie": "2026-12-08",
+			"count": 14
 		},
 		{
 			"doc": "systeme/conformite/rgpd.md",
@@ -157,9 +162,9 @@
 			"count": 13
 		},
 		{
-			"doc": "pratiques/skills-claude.md",
-			"verifie": "2026-12-08",
-			"count": 12
+			"doc": "systeme/realtime.md",
+			"verifie": "2026-12-10",
+			"count": 13
 		},
 		{
 			"doc": "systeme/carnet-de-liaison.md",
@@ -174,11 +179,6 @@
 		{
 			"doc": "systeme/conformite/consentement-parental.md",
 			"verifie": "2026-12-08",
-			"count": 10
-		},
-		{
-			"doc": "systeme/realtime.md",
-			"verifie": "2026-12-10",
 			"count": 10
 		},
 		{
@@ -207,6 +207,11 @@
 			"count": 8
 		},
 		{
+			"doc": "pratiques/registre-des-ecarts.md",
+			"verifie": "2026-12-08",
+			"count": 7
+		},
+		{
 			"doc": "systeme/coquille-et-caches.md",
 			"verifie": "2026-12-08",
 			"count": 7
@@ -217,7 +222,7 @@
 			"count": 6
 		},
 		{
-			"doc": "pratiques/registre-des-ecarts.md",
+			"doc": "pratiques/fiches-exercices.md",
 			"verifie": "2026-12-08",
 			"count": 6
 		},
