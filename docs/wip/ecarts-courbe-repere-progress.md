@@ -9,7 +9,7 @@ status: codé, revue puis PR
 ## Reprendre ici
 
 - **État** : David a choisi A (2026-12-25). Codé, tests verts, rendu vu à l'écran et en PDF compilé.
-- **Prochaine action** : revue `code-reviewer`, PR, `pnpm pr:merger`, puis clore D63 et le lot.
+- **Prochaine action** : PR à merger (`pnpm pr:merger`), puis clore D63 et le lot. Revue faite : aucun défaut.
 - **En attente de David** : rien.
 - **Pièges** : la forme du cadre se décide dans `courbe-frame.ts` seulement ; elle change le pas de
   grille automatique, donc les nœuds où l'élève répond.
