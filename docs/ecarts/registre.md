@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V401 · L269 · M82 · C71 · D62 · T62 · E125
+Derniers numéros : V403 · L269 · M82 · C71 · D62 · T62 · E125
 
 ## Écarts
 
@@ -879,3 +879,5 @@ Derniers numéros : V401 · L269 · M82 · C71 · D62 · T62 · E125
 - L269 · bug latent · jeux · award_weekly_best_bonuses : la garde « v_caller_role != 'admin' » laisse passer un compte connecté sans profil (rôle NULL) ; il pourrait déclencher les bonus de la semaine par RPC. Aucun compte sans profil en prod le 2026-12-25. Écrire « is distinct from 'admin' ». Relevé par security-auditor, 2026-12-25 · preuve : à la main · à faire
 - V400 · bug visible · typst · PDF des fiches : un calcul sur plusieurs lignes (align*) peut être coupé entre deux colonnes ou deux pages, la suite « = … » se lit seule en haut de la colonne suivante. Vu dans les corrigés de data/fiches/classiques-tspe-espace-vecteurs/classiques (corrige-1.png, exercice 1, question 2 b ; exercice 2, question 2, entre les pages 2 et 3) · preuve : à la main · à faire
 - V401 · bug visible · typst · PDF des corrigés (police Shantell) : une formule placée dans du gras (« **le volume est divisé par $27$** ») reste maigre, si bien que le résultat mis en valeur est ce qui ressort le moins ; une conclusion faite d’une seule formule n’est pas mise en valeur du tout. Vu dans data/fiches/classiques-tspe-espace-vecteurs/classiques (corrige-2.png, exercice 1, question 4 b ; corrige-1.png, question 1 a) · preuve : à la main · à faire
+- V402 · bug visible · typst · PDF des fiches : \vec{\imath} et \vec{\jmath} s’impriment « imath » et « jmath » en toutes lettres sous la flèche (Typst produit : arrow("imath")) ; check:ubumark ne dit rien ; écran non regardé ; contourné par \vec{i} ; reproduit sur une mini-fiche (fiche:verifier), 2026-12-25 · preuve : à la main · à faire
+- V403 · bug visible · typst · PDF des fiches : un exposant d’un chiffre sans accolades, suivi d’un nombre (« \sin^245° », « x^23 », LaTeX valide : exposant 2 seul), s’imprime avec tout le nombre en exposant (Typst produit : sin^245°) ; check:ubumark ne dit rien ; écran non regardé ; contourné par des accolades ou des parenthèses ; reproduit sur une mini-fiche (fiche:verifier), 2026-12-25 · preuve : à la main · à faire
