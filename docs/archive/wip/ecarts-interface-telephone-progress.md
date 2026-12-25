@@ -1,20 +1,20 @@
 ---
 title: Lot d'écarts « interface-telephone »
 date: 2026-12-25
-status: en cours
+status: clos
 ---
 
 # Lot `interface-telephone` (E125, V376)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-25, PR de V376 à ouvrir._
+_Clos le 2026-12-25, après #4582._
 
-- **État** : E125 mergé (#4577). V376 corrigé, PR à ouvrir. Les deux restent ouverts au registre jusqu’au `deploy:prod`.
-- **Prochaine action** : après le merge, V376 dans « Attend David », lot `fait`, journal archivé.
+- **État** : lot fini. E125 (#4577) et V376 (#4582) mergés, à barrer au registre après le `deploy:prod`.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien (V376 : option A choisie le 2026-12-25).
 - **Pièges en cours** : WebKit interdit de jour ; rejouer un rouge iPhone sous Chrome avec `test.use({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true })`.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-interface-telephone`, `fix/ecarts-interface-telephone-notifications`.
+- **Worktree / branche** : aucun (retirés au merge).
 
 ## Journal
 
