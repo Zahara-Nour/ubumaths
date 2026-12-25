@@ -51,7 +51,8 @@ import {
 	type IntervalExtremum,
 	type MissingStudy
 } from '../../variations/extrema-on-interval';
-import { approachedAnswer, extremaPoints } from './variations-points';
+import { needsApproximation } from '../../variations/latex';
+import { approachedAnswer, approximateTrimmed, extremaPoints } from './variations-points';
 import { studyDomain } from '../../domain/study';
 import { formatInterval } from '../../domain/format';
 import { endpointToNumber } from '#lib/math/intervals/endpoint.ts';
@@ -601,7 +602,13 @@ export class VariationsCommand extends BaseCommand {
 			const typeColored = isGlobal ? colors.bold(typeStr) : typeStr;
 			const valueColored = isMin ? colors.blue(yStr) : colors.magenta(yStr);
 
-			lines.push(`  ${typeColored} : f(${colors.yellow(xStr)}) = ${valueColored}`);
+			const approximate =
+				needsApproximation(ext.y) && ext.yApproximate !== undefined
+					? approximateTrimmed(ext.yApproximate)
+					: null;
+			const about = approximate === null ? '' : ` ≈ ${approximate.text}`;
+
+			lines.push(`  ${typeColored} : f(${colors.yellow(xStr)}) = ${valueColored}${about}`);
 		}
 
 		return lines.join('\n');

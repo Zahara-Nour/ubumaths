@@ -52,8 +52,8 @@ function simpson(fn: (x: number) => number, a: number, b: number, n = 200_000): 
 // =============================================================================
 
 describe('R2 — DerivativeFailureError', () => {
-	it('|x − 2| : computeVariations lève une DerivativeFailureError, même message', () => {
-		const node = parse('abs(x-2)').ast;
+	it('√|x| : computeVariations lève une DerivativeFailureError, même message', () => {
+		const node = parse('sqrt(abs(x))').ast;
 		expect(node).toBeDefined();
 		if (node === undefined) return;
 		let caught: unknown = null;
@@ -67,11 +67,11 @@ describe('R2 — DerivativeFailureError', () => {
 		expect(caught instanceof Error && caught.message).toBe('Cannot compute derivative');
 	});
 
-	it('.variations abs(x-2) dans ]-10 ; 10[ : toujours le repli approché', () => {
-		const result = run('.variations abs(x-2) dans ]-10 ; 10[');
+	it('.variations sqrt(abs(x)) dans ]-10 ; 10[ : toujours le repli approché', () => {
+		const result = run('.variations sqrt(abs(x)) dans ]-10 ; 10[');
 		expect(result.success).toBe(true);
 		expect(result.approached).toBe(true);
-		expect(result.points?.map((p) => p.x.value)).toEqual([2]);
+		expect(result.points?.map((p) => p.x.value)).toEqual([0]);
 	});
 });
 

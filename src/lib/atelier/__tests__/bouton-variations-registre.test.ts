@@ -4,7 +4,7 @@
  *
  * ⚠️ Le bouton dessinait le tableau de `variationsRendering` sans regarder la
  * réponse du registre : quand l'étude exacte manque des extremums (sin(x²)) ou
- * que la dérivée ne se calcule pas (|x − 2|), la commande répond en extremums
+ * que la dérivée ne se calcule pas (√|x − 2|), la commande répond en extremums
  * APPROCHÉS, et le bouton montrait un tableau faux ou rien.
  */
 
@@ -34,9 +34,25 @@ describe('le bouton « Variations » répond comme la commande', () => {
 		expect(clicked.table).toBeUndefined();
 	});
 
-	it('|x − 2| sur [0 ; 5] : le repli approché, minimum f(2) ≈ 0', () => {
+	it('|x − 2| sur [0 ; 5] : l’étude exacte et son tableau (V194)', () => {
 		const s = session();
 		runInput(s, 'f(x) = |x - 2| sur [0 ; 5]');
+		const typed = runInput(s, '.variations f');
+		const clicked = runAction(s, 'variations', 'f');
+
+		expect(typed.kind).toBe('commande');
+		if (typed.kind !== 'commande') return;
+		expect(clicked.ok).toBe(true);
+		if (!clicked.ok) return;
+		expect(clicked.latex).toBe(typed.latex);
+		expect(clicked.latex).not.toContain('approch');
+		expect(clicked.table).toEqual(typed.table);
+		expect(clicked.table).toBeDefined();
+	});
+
+	it('√|x − 2| sur [0 ; 5] : le repli approché, sans tableau', () => {
+		const s = session();
+		runInput(s, 'f(x) = sqrt(abs(x - 2)) sur [0 ; 5]');
 		const typed = runInput(s, '.variations f');
 		const clicked = runAction(s, 'variations', 'f');
 

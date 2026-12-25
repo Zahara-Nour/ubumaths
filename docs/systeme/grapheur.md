@@ -444,7 +444,7 @@ a ses deux zéros, sin(x²) ses 63 zéros sur [−10 ; 10].
 registre range chaque extremum en point avec sa nature (`extremum` : minimum ou maximum, local ou
 global), abscisse et ordonnée exactes quand l'étude les a (`exactX`, `exactY`, ordonnée réduite :
 `1 + 4∜125/25`, `2√6/5`). L'étude exacte y est contrôlée par un balayage de f, repliée quand la
-dérivée ne se calcule pas (|x − 2| a son minimum en 2) ou que f'(x) = 0 n'est pas résolue
+dérivée ne se calcule pas (√|x − 2| a son minimum en 2 ; |x − 2| s'étudie exactement, V194) ou que f'(x) = 0 n'est pas résolue
 (détail dans [mathast/README.md](mathast/README.md)) : sin(x²) a ses 65 extremums sur
 ]−10 ; 10[ (l'ancien chemin en marquait 63). Au-delà de 40 extremums dans la fenêtre, l'étude
 exacte n'est pas lancée (`1/cos(x)` dézoomé : 6 s auparavant). Fenêtre si dézoomée que le balayage

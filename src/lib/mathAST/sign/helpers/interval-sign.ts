@@ -57,6 +57,7 @@ import { signOfProduct, signOfQuotient, signOfPower, signOfFunction, negateSign 
 import { toPolynomial, polyDegree, type Poly } from '../../factor/polynomial';
 import { mulRational, subRational, rationalToNumber } from '../../normal/rational';
 import { computeNumericValue } from '../../eval/numeric-value';
+import { isVariablePower } from '../../common/variable-power';
 
 // =============================================================================
 // Expression Structure Analysis
@@ -243,7 +244,9 @@ export function determineSignOnInterval(
 			return determineQuotientSign(structure.components ?? [], variable, interval);
 
 		case 'power':
-			return determinePowerSign(structure.components?.[0], structure.exponent, variable, interval);
+			return isVariablePower(expr, variable)
+				? 'positive'
+				: determinePowerSign(structure.components?.[0], structure.exponent, variable, interval);
 
 		case 'function':
 			return determineFunctionSign(

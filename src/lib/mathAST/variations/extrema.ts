@@ -322,10 +322,13 @@ export function classifyGlobalExtrema(
 		});
 	}
 
-	// Add boundary points as global extrema if they are the global min/max
-	// and no local extremum matches
-	const hasGlobalMinInLocal = result.some((e) => e.type === 'global_minimum');
-	const hasGlobalMaxInLocal = result.some((e) => e.type === 'global_maximum');
+	// Une borne fermée où la valeur globale est atteinte est un extremum global,
+	// même si un extremum intérieur l'atteint aussi : x³ − 3x sur [−2 ; 3] vaut −2
+	// en −2 et en 1 (V200, David, 2026-12-25). Déjà citée : une seule fois.
+	const citedAt = (x: number, type: ExtremumType) =>
+		result.some(
+			(e) => e.type === type && e.xApproximate !== undefined && Math.abs(e.xApproximate - x) < 1e-10
+		);
 
 	// ⚠️ Seules les bornes FERMÉES sont des valeurs atteintes. Une limite finie
 	// en une borne ouverte ou infinie compte pour la comparaison (un maximum
@@ -333,7 +336,8 @@ export function classifyGlobalExtrema(
 	// extremum : mesuré avant, `x ln(x)` annonçait « Maximum global :
 	// f(0) = 0 », 0 hors du domaine, et `ln(x)/x` « Minimum global : f(+∞) ».
 	for (const bv of boundaryValues.filter((value) => value.attained !== false)) {
-		if (!hasGlobalMinInLocal && Math.abs(bv.y - globalMinValue) < 1e-10) {
+		const at = endpointToNumber(bv.x);
+		if (!citedAt(at, 'global_minimum') && Math.abs(bv.y - globalMinValue) < 1e-10) {
 			const yNode = computeYValue(expr, variable, bv.x);
 			result.push({
 				x: bv.x,
@@ -345,7 +349,7 @@ export function classifyGlobalExtrema(
 			});
 		}
 
-		if (!hasGlobalMaxInLocal && Math.abs(bv.y - globalMaxValue) < 1e-10) {
+		if (!citedAt(at, 'global_maximum') && Math.abs(bv.y - globalMaxValue) < 1e-10) {
 			const yNode = computeYValue(expr, variable, bv.x);
 			result.push({
 				x: bv.x,
@@ -358,7 +362,9 @@ export function classifyGlobalExtrema(
 		}
 	}
 
-	return result;
+	// De gauche à droite, comme le tableau (tri stable : minimum avant maximum)
+	const abscissa = (e: ExtremumInfo) => e.xApproximate ?? Number.POSITIVE_INFINITY;
+	return result.sort((a, b) => (abscissa(a) === abscissa(b) ? 0 : abscissa(a) - abscissa(b)));
 }
 
 /**
