@@ -8,8 +8,8 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : conventions, plan et rangement écrits ; rédaction en cours.
-- **Prochaine action** : rédiger les deux fiches (un agent `pedagogy-expert` par fiche), relire les pages, simuler.
+- **État** : « Pour aller plus loin » rédigée et relue ; « Grands classiques » en cours de rédaction.
+- **Prochaine action** : relire « Grands classiques » (`classiques/`, énoncés, corrigés, pages), puis simuler.
 - **En attente de David** : rien.
 - **Pièges** : `\varepsilon`, `\varphi` et `\lfloor` cassent le PDF ; pas d'intégrale (chapitre suivant) ; le venv du
   worktree (`scripts/fiches/.venv`, pymupdf et sympy) n'est pas versionné.
@@ -27,12 +27,15 @@ status: en cours
 
 - Aucun des neuf sujets n'existe. À marquer : `0499f5f9` (équation logistique, bac).
 - Voisins, non refaits : « Un bassin de truites pollué » (y′ = −0.005y + 6), « Le freinage d'un chariot de manège ».
+- Pêche (P03) : prises proportionnelles à chaque population, même coefficient p ; « une part égale » était faux pour p = 1.
+- Résultats admis et annoncés dans l'énoncé : retour des populations à leur départ (P03) ; route du chien dérivable, et son
+  abscisse prend toutes les valeurs de ]0 ; 1] (P04).
 
 ## Découpage
 
 - [x] Conventions, plan, rangement
 - [ ] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
-- [ ] Rédaction « Pour aller plus loin » (4 exercices, 2 variantes autonomes), pages relues
+- [x] Rédaction « Pour aller plus loin » (4 exercices, 2 variantes autonomes), pages relues
 - [ ] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF

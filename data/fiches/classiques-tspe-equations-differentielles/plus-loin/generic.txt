@@ -1,0 +1,4 @@
+P01: E,f,g,h,u,y
+P02: C,f,g,q,u,y
+P03: D,F,H,X,Y,f,g,h,x,y
+P04: f,g,p,q,x,y
