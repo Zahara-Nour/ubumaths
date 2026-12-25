@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V392 · L267 · M82 · C71 · D62 · T62 · E125
+Derniers numéros : V393 · L267 · M82 · C71 · D62 · T62 · E125
 
 ## Écarts
 
@@ -868,3 +868,4 @@ Derniers numéros : V392 · L267 · M82 · C71 · D62 · T62 · E125
 - V390 · bug visible · typst · PDF des énoncés : dans une figure, l'étiquette θ s'imprime ϑ alors que les formules du texte impriment θ ; l'étiquette est du texte simple en New Computer Modern (text("θ")), dont le thêta droit a ce dessin. Vu sur data/fiches/classiques-tspe-sinus-cosinus/classiques (C01, C02, C03) ; les corrigés, en Shantell, sont justes · preuve : à la main · à faire
 - V391 · bug visible · typst · PDF des fiches : les combinaisons (\binom) s’impriment en petit dans une formule centrée dès qu’elles sont dans une fraction ou un align* (le générateur écrit binom(…) sans display(…), alors que les fractions du même calcul sont agrandies) ; \dbinom donne la même taille. Vu sur data/fiches/classiques-tspe-loi-binomiale/plus-loin (P02, énoncé et corrigé) · preuve : à la main · à faire
 - V392 · bug visible · mathAST · Écriture maison ~…~ : une factorielle suivie d’un égal sans espace (~0!=1~, ~4!=24~) est lue « différent de » et s’affiche « 4 ≠ 24 », sans alerte de check:ubumark ; ~4! = 24~ avec des espaces est juste. V371 n’a corrigé que le LaTeX au PDF. Vu à la rédaction de data/fiches/classiques-tspe-loi-binomiale (contourné par $0!=1$) · preuve : à la main · à faire
+- V393 · bug visible · figures PDF · Bloc figure, PDF : `cercle(…, remplissage="bleu", opacite_fond=1)` s'imprime vide (`fill: none` écrit en dur pour les cercles dans `export-typst.ts`), alors que `polygone` garde son fond. Relevé en dessinant le collier de perles des classiques de dénombrement (figure redessinée sans fond) · preuve : commande `! grep -q "radius: .*stroke}, fill: none" src/lib/geometry-core/rendering/export-typst.ts` · à faire
