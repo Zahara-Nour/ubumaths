@@ -1,0 +1,143 @@
+{
+  "fiche": "Intégration · Grands classiques",
+  "fiche_en": "Integration · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Des aires et des volumes",
+      "position": 1,
+      "en": "Areas and volumes"
+    },
+    {
+      "id": "S2",
+      "title": "Des suites et des sommes",
+      "position": 2,
+      "en": "Sequences and sums"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "Archimède et l'aire sous la parabole",
+      "en_title": "Archimedes and the area under the parabola",
+      "category": "application",
+      "noeuds": [
+        "entre",
+        "primitive",
+        "limGeo"
+      ],
+      "themes": [
+        "Calcul intégral",
+        "Second degré",
+        "Limites de suites"
+      ],
+      "points": [
+        "TSPE-480",
+        "TSPE-487",
+        "TSPE-490",
+        "TSPE-383"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S1",
+      "title": "Le volume de la boule, tranche par tranche",
+      "en_title": "The volume of a ball, slice by slice",
+      "category": "application",
+      "noeuds": [
+        "boule",
+        "primitive",
+        "tvi"
+      ],
+      "themes": [
+        "Calcul intégral",
+        "Géométrie : mesures"
+      ],
+      "points": [
+        "TSPE-477",
+        "TSPE-480",
+        "TSPE-487",
+        "TSPE-430",
+        "TSPE-431"
+      ]
+    },
+    {
+      "key": "C03",
+      "section": "S1",
+      "title": "La trompette de Gabriel",
+      "en_title": "Gabriel's horn",
+      "category": "application",
+      "noeuds": [
+        "volumes",
+        "primitive",
+        "inegalites",
+        "aire"
+      ],
+      "themes": [
+        "Calcul intégral",
+        "Limites de fonctions",
+        "Géométrie : mesures"
+      ],
+      "points": [
+        "TSPE-481",
+        "TSPE-487",
+        "TSPE-489",
+        "TSPE-492",
+        "TSPE-403"
+      ]
+    },
+    {
+      "key": "C04",
+      "section": "S2",
+      "title": "Les intégrales de Wallis",
+      "en_title": "Wallis integrals",
+      "category": "application",
+      "noeuds": [
+        "suitesInt",
+        "parties",
+        "inegalites",
+        "encadrement"
+      ],
+      "themes": [
+        "Calcul intégral",
+        "Limites de suites",
+        "Fonctions trigonométriques"
+      ],
+      "points": [
+        "TSPE-481",
+        "TSPE-484",
+        "TSPE-488",
+        "TSPE-491",
+        "TSPE-386",
+        "TSPE-578"
+      ]
+    },
+    {
+      "key": "C05",
+      "section": "S2",
+      "title": "La série harmonique encadrée par le logarithme",
+      "en_title": "The harmonic series squeezed by the logarithm",
+      "category": "application",
+      "noeuds": [
+        "inegalites",
+        "chasles",
+        "logarithmes",
+        "encadrement"
+      ],
+      "themes": [
+        "Calcul intégral",
+        "Logarithme",
+        "Limites de suites"
+      ],
+      "points": [
+        "TSPE-481",
+        "TSPE-482",
+        "TSPE-487",
+        "TSPE-489",
+        "TSPE-385",
+        "TSPE-578"
+      ]
+    }
+  ]
+}

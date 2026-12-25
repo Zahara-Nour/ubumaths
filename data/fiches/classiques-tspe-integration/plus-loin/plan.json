@@ -1,0 +1,114 @@
+{
+  "fiche": "Intégration · Pour aller plus loin",
+  "fiche_en": "Integration · Going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Vers le supérieur",
+      "position": 1,
+      "en": "Towards higher education"
+    },
+    {
+      "id": "S2",
+      "title": "Au-delà du programme",
+      "position": 2,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "Les sommes de Riemann",
+      "en_title": "Riemann sums",
+      "category": "recherche",
+      "noeuds": [
+        "rectangles",
+        "inegalites",
+        "moyenne",
+        "encadrement"
+      ],
+      "themes": [
+        "Calcul intégral",
+        "Limites de suites"
+      ],
+      "note": "Sommes de Riemann : hors programme du lycée ; l'énoncé les définit et démontre la convergence pour une fonction monotone. Seule la méthode des rectangles est au programme de Terminale spécialité."
+    },
+    {
+      "key": "P02",
+      "section": "S1",
+      "title": "La factorielle comme intégrale",
+      "en_title": "The factorial as an integral",
+      "category": "recherche",
+      "noeuds": [
+        "parties",
+        "suitesInt",
+        "croissances",
+        "structure"
+      ],
+      "themes": [
+        "Calcul intégral",
+        "Récurrence",
+        "Limites de fonctions"
+      ],
+      "note": "Fonction Gamma et intégrale jusqu'à +∞ : hors programme du lycée ; l'énoncé définit cette intégrale par une limite, rappelle la factorielle et admet la valeur en 1/2."
+    },
+    {
+      "key": "P03",
+      "section": "S1",
+      "title": "Pourquoi 22/7 dépasse π",
+      "en_title": "Why 22/7 exceeds π",
+      "category": "recherche",
+      "noeuds": [
+        "primitive",
+        "inegalites",
+        "trigo",
+        "encadrement"
+      ],
+      "themes": [
+        "Calcul intégral",
+        "Primitives",
+        "Fonctions trigonométriques"
+      ],
+      "note": "Fonction arctan : hors programme de la spécialité ; l'énoncé la construit comme une primitive et n'utilise que la dérivée d'une composée."
+    },
+    {
+      "key": "P04",
+      "section": "S2",
+      "title": "Le nombre π est irrationnel",
+      "en_title": "The number π is irrational",
+      "category": "recherche",
+      "noeuds": [
+        "parties",
+        "suitesInt",
+        "inegalites",
+        "structure"
+      ],
+      "themes": [
+        "Calcul intégral",
+        "Récurrence",
+        "Logique et raisonnement"
+      ],
+      "note": "Irrationalité de π : hors programme du lycée ; la démonstration n'utilise que l'intégration par parties, une récurrence et une limite de suite."
+    },
+    {
+      "key": "P05",
+      "section": "S2",
+      "title": "L'intégrale de Gauss",
+      "en_title": "The Gaussian integral",
+      "category": "recherche",
+      "noeuds": [
+        "aire",
+        "volumes",
+        "parties",
+        "inegalites"
+      ],
+      "themes": [
+        "Calcul intégral",
+        "Limites de fonctions",
+        "Exponentielle"
+      ],
+      "note": "Intégrale de Gauss et volume par tranches : hors programme du lycée ; l'énoncé définit l'intégrale jusqu'à +∞ et explique le calcul d'un volume par tranches."
+    }
+  ]
+}
