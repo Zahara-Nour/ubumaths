@@ -1,0 +1,207 @@
+{
+  "fiche": "Calcul littéral · Grands classiques",
+  "fiche_en": "Algebra · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Des formules qui se voient",
+      "position": 1,
+      "en": "Formulas you can see"
+    },
+    {
+      "id": "S2",
+      "title": "Changer d'écriture pour comprendre",
+      "position": 2,
+      "en": "Rewriting to understand"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C02",
+      "section": "S1",
+      "title": "Les identités remarquables en images",
+      "en_title": "Algebraic identities in pictures",
+      "category": "application",
+      "noeuds": [
+        "identites",
+        "developpement",
+        "aires",
+        "contreExemple"
+      ],
+      "themes": [
+        "Calcul littéral",
+        "Géométrie : mesures"
+      ],
+      "points": [
+        "3-016",
+        "3-058",
+        "2-275",
+        "2-262",
+        "2-212"
+      ]
+    },
+    {
+      "key": "C07",
+      "section": "S1",
+      "title": "Découper un cube : (a + b)³",
+      "en_title": "Cutting up a cube: (a + b)³",
+      "category": "application",
+      "noeuds": [
+        "developpement",
+        "volumes",
+        "identites",
+        "contreExemple"
+      ],
+      "themes": [
+        "Calcul littéral",
+        "Géométrie dans l'espace"
+      ],
+      "points": [
+        "2-285",
+        "2-262",
+        "2-212",
+        "5-050"
+      ]
+    },
+    {
+      "key": "C03",
+      "section": "S1",
+      "title": "Pythagore démontré par des aires",
+      "en_title": "Pythagoras proved with areas",
+      "category": "application",
+      "noeuds": [
+        "pythagore",
+        "identites",
+        "aires"
+      ],
+      "themes": [
+        "Calcul littéral",
+        "Géométrie plane"
+      ],
+      "points": [
+        "4-034",
+        "4-072",
+        "2-262",
+        "2-275"
+      ]
+    },
+    {
+      "key": "C04",
+      "section": "S1",
+      "title": "Les lunules d'Hippocrate",
+      "en_title": "The lunes of Hippocrates",
+      "category": "application",
+      "noeuds": [
+        "aires",
+        "pythagore",
+        "factorisation",
+        "racines"
+      ],
+      "themes": [
+        "Calcul littéral",
+        "Géométrie : mesures"
+      ],
+      "points": [
+        "5-052",
+        "4-034",
+        "4-036",
+        "2-262",
+        "2-271"
+      ]
+    },
+    {
+      "key": "C01",
+      "section": "S2",
+      "title": "La ceinture autour de la Terre",
+      "en_title": "The belt around the Earth",
+      "category": "application",
+      "noeuds": [
+        "litteral",
+        "perimetres",
+        "developpement",
+        "aires"
+      ],
+      "themes": [
+        "Calcul littéral",
+        "Géométrie : mesures"
+      ],
+      "points": [
+        "2-262",
+        "2-273",
+        "2-496",
+        "5-052"
+      ]
+    },
+    {
+      "key": "C05",
+      "section": "S2",
+      "title": "La moyenne géométrique ne dépasse jamais la moyenne arithmétique",
+      "en_title": "The geometric mean never exceeds the arithmetic mean",
+      "category": "application",
+      "noeuds": [
+        "comparaison",
+        "identites",
+        "racines",
+        "pythagore"
+      ],
+      "themes": [
+        "Calcul littéral",
+        "Optimisation"
+      ],
+      "points": [
+        "2-286",
+        "2-276",
+        "2-271",
+        "2-275"
+      ]
+    },
+    {
+      "key": "C06",
+      "section": "S2",
+      "title": "Une somme qui se simplifie toute seule",
+      "en_title": "A sum that simplifies itself",
+      "category": "application",
+      "noeuds": [
+        "fractionnaires",
+        "racines",
+        "comparaison",
+        "boucleFor"
+      ],
+      "themes": [
+        "Calcul littéral",
+        "Calcul numérique"
+      ],
+      "points": [
+        "2-262",
+        "2-272",
+        "2-271",
+        "2-226"
+      ]
+    },
+    {
+      "key": "C08",
+      "section": "S2",
+      "title": "L'identité de Sophie Germain",
+      "en_title": "Sophie Germain's identity",
+      "category": "application",
+      "noeuds": [
+        "factorisation",
+        "identites",
+        "primalite",
+        "puissances",
+        "disjonction"
+      ],
+      "themes": [
+        "Calcul littéral",
+        "Nombres premiers"
+      ],
+      "points": [
+        "2-275",
+        "2-262",
+        "2-270",
+        "2-216",
+        "2-237"
+      ]
+    }
+  ]
+}
