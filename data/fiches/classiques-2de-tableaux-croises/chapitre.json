@@ -1,0 +1,32 @@
+{
+	"grade": "2",
+	"noeuds": {
+		"croises": { "id": "6924738e-9806-4033-98a9-44a4b9ff2a78", "nom": "Tableaux croisés" },
+		"frequences": {
+			"id": "794d04f6-7bf8-4694-9f1e-95e462adfe1c",
+			"nom": "fréquences marginales et conditionnelles"
+		},
+		"tableau": { "id": "20901f3c-0801-4b82-9701-2bc81b72d608", "nom": "tableau croisé d'effectifs" },
+		"calculsPourcentages": {
+			"id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"nom": "calculs de pourcentages"
+		},
+		"variationsPourcentage": {
+			"id": "4eb20dcf-a706-4d5b-a639-45816d694ef2",
+			"nom": "variations en pourcentage"
+		},
+		"comparaison": {
+			"id": "2472a2e3-5807-4054-848d-8030f45ce821",
+			"nom": "comparaison et encadrement"
+		},
+		"listes": { "id": "7ef22166-7f21-454d-81a8-467eef53adc7", "nom": "parcourir une liste" },
+		"conditions": {
+			"id": "195147df-81b9-4bc6-8470-6ebc4ad72174",
+			"nom": "instructions conditionnelles"
+		},
+		"simulation": { "id": "cf1c1205-9b37-4732-b98e-bec326c137a3", "nom": "simulation" },
+		"fluctuation": { "id": "791e7312-fbcd-4fa7-a0c0-54e82300f638", "nom": "fluctuation" }
+	},
+	"notions": ["croises"],
+	"deja_en_base": []
+}
