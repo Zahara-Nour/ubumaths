@@ -1,7 +1,7 @@
 ---
 title: Chantier classiques-2de-probabilites — grands classiques des probabilités conditionnelles (2de)
 date: 2026-12-25
-status: en cours
+status: clos le 2026-12-25
 ---
 
 # Chantier classiques-2de-probabilites — grands classiques de « Ne pas se laisser piéger par un test » (2de)
@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-25._
 
-- **État** : les deux fiches rédigées et relues (FR, EN, corrigés) ; simulation sur la prod et essai local réussis ; PR #4642 mergée le 2026-12-25.
-- **Prochaine action** : après le `--publier` de David : contrôle en base (7 exercices, 4 sections, brouillon), PDF, clôture du lot.
-- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-2de-probabilites --publier` depuis le dépôt principal.
+- **État** : clos. PR #4642 mergée ; fiches écrites en prod, en brouillon : « Grands classiques » `4100e6f4`, « Pour aller plus loin » `e8e251cb`.
+- **Contrôlé** : 7 exercices, 4 sections, tag « grand classique » (« Test de dépistage » compris) ; 8 PDF recompilés depuis la base.
+- **En attente de David** : relire et publier les deux brouillons (points à regarder en fin de page).
 - **Pièges** : ni indépendance ni probabilités totales nommées dans « Grands classiques » (programme de 2de) ; un seul script commun, ne pas le
   modifier ; `fiche:verifier` depuis le worktree : `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais `git add -f` un
   dossier entier (PDF et PNG).
@@ -20,7 +20,7 @@ _Mis à jour le 2026-12-25._
 
 ## Décisions
 
-- Contenu : [liste de 2de](classiques-liste-2de.md), en entier, sans ajout : cinq classiques, un « Vers la 1re », un « Au-delà ».
+- Contenu : [liste de 2de](../../wip/classiques-liste-2de.md), en entier, sans ajout : cinq classiques, un « Vers la 1re », un « Au-delà ».
 
 ## Relevé en base (prod, 2026-12-25)
 
@@ -33,7 +33,7 @@ _Mis à jour le 2026-12-25._
 - [x] Rédaction « Pour aller plus loin » (2 exercices, 2 variantes autonomes), pages relues
 - [x] Simulation, essai local
 - [x] PR mergée (#4642)
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] `--publier` par David, contrôle en base et PDF
 
 ## À regarder à la relecture (David)
 
