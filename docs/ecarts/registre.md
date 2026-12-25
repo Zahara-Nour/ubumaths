@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V409 · L272 · M82 · C72 · D63 · T62 · E125
+Derniers numéros : V410 · L272 · M82 · C72 · D63 · T62 · E125
 
 ## Écarts
 
@@ -892,3 +892,4 @@ Derniers numéros : V409 · L272 · M82 · C72 · D63 · T62 · E125
 - ~~D63 · décision produit · courbe · Bloc courbe : aucun réglage ne donne un repère orthonormé (réglages du repère : x, y, grille, taille, description) ; il faut élargir la fenêtre à la main pour que les deux unités soient égales. Gêne pour une symétrie par rapport à la droite y = x (C06 de classiques-2de-fonctions-reference : x prolongé jusqu'à 5,5). Relevé à la rédaction, 2026-12-25 · preuve : à la main · à faire~~ · clos le 2026-12-25 (#4641 : `repere: orthonormé`, la figure prend la forme de la fenêtre, choix de David ; en ligne au prochain `deploy:prod`)
 - V409 · bug visible · typst · PDF des fiches, tableau de signes ou de variations : l'étiquette d'une ligne qui est une fraction (\dfrac{(2x-1)(x-2)}{2x}) s'imprime très petite, \dfrac compris. Cause probable : generateLabels (variation-table-typst.ts) convertit l'étiquette sans markDisplayFractions. Vu le 2026-12-25 sur le corrigé C01, question 4) c), de classiques-2de-tableaux-signes (fiche:verifier) · preuve : à la main · à faire
 - ~~L272 · bug latent · tests · CorrectionCard.svelte.test.ts, « case figure et case texte » : l'énoncé d'une question à figure ne s'affiche qu'après un chargement à la demande (`loadConstructionPositions`), attendu 1 s par le test (délai par défaut) ; dépassé deux fois de suite en CI (PR #4635, shard client 4/4, 2026-12-25), jamais en local ; délai porté à 15 s dans #4635 · preuve : à la main · en cours (#4635)~~ · clos le 2026-12-25 (#4635 : délai de 15 s, CI verte)
+- V410 · bug visible · typst · PDF des fiches : dans un align*, le signe = est imprimé plus haut que le reste de la ligne quand elle porte des flèches de vecteur sans fraction (\overrightarrow{IJ} &= \overrightarrow{IB}+\overrightarrow{BJ}) ; les lignes avec fraction sont justes. Cause probable : cellules de la grille centrées en hauteur au lieu d'être posées sur la ligne de base. Vu dans le corrigé de data/fiches/classiques-2de-vecteurs/classiques (page 1, exercice 1, question 2 a), 2026-12-25 · preuve : à la main · à faire

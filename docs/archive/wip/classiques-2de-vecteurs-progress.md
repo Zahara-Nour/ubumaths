@@ -1,7 +1,7 @@
 ---
 title: Chantier classiques-2de-vecteurs — grands classiques de « Décrire un déplacement » (2de)
 date: 2026-12-25
-status: en cours
+status: clos le 2026-12-25
 ---
 
 # Chantier classiques-2de-vecteurs — grands classiques de « Décrire un déplacement : les vecteurs » (2de)
@@ -10,16 +10,17 @@ status: en cours
 
 _Mis à jour le 2026-12-25._
 
-- **État** : deux fiches rédigées et relues (FR, EN), simulation sur la prod et essai local réussis ; #4639 mergée. Rien en base pour l'instant.
-- **Prochaine action** : après le `--publier` de David : contrôle en base, PDF depuis la base, clôture du lot.
-- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-2de-vecteurs --publier` (dépôt principal, déjà à jour).
+- **État** : clos. #4639 mergée, fiches écrites en prod en brouillon le 2026-12-25 : « Grands classiques » `b44fa1f5` (2 sections, 5 exercices), « Pour
+  aller plus loin » `2950e478` (1 section, 1 exercice). 12 PDF régénérés depuis la base, sans débord.
+- **Prochaine action** : aucune.
+- **En attente de David** : relire et publier les brouillons (« À signaler à David pour sa relecture »).
 - **Pièges** : chapitre **avant** « droites » (aucune équation de droite) ; un seul script commun, ne pas le modifier ; `fiche:verifier` depuis le worktree :
   `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais `git add -f` un dossier entier (PDF et PNG).
-- **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
+- **Worktree** : retiré.
 
 ## Décisions
 
-- Contenu : [liste de 2de](classiques-liste-2de.md), en entier, sans ajout : cinq classiques, un sujet « Au-delà ».
+- Contenu : [liste de 2de](../../wip/classiques-liste-2de.md), en entier, sans ajout : cinq classiques, un sujet « Au-delà ».
 - Ceva et Ménélaüs : note hors programme, sans point.
 
 ## Relevé en base (prod, 2026-12-25)
@@ -34,7 +35,7 @@ _Mis à jour le 2026-12-25._
 - [x] Rédaction « Pour aller plus loin » (1 exercice, 1 variante autonome), pages relues
 - [x] Simulation, essai local
 - [x] PR mergée (#4639)
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] `--publier` par David, contrôle en base et PDF
 
 ## Vérifications
 
