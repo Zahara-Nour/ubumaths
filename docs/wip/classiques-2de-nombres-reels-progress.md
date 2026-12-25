@@ -8,11 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : les deux fiches sont écrites, relues (PDF des deux langues, écran pour C02) ; simulation et essai local réussis ; PR ouverte.
-- **Prochaine action** : merger, puis après `--publier`, contrôler en base et régénérer les PDF (`regen-depuis-base.ts`), clore le lot.
-- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-2de-nombres-reels --publier` (dépôt principal, après `git pull`).
+- **État** : #4623 mergée (2026-12-25), rien en base encore ; simulation refaite depuis `main`, réussie.
+- **Prochaine action** : après `--publier`, contrôler en base (6 exercices, 3 sections, brouillon), régénérer les PDF (`regen-depuis-base.ts`), compléter `fiches-exercices.md` § 1, clore le lot et archiver ce journal.
+- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-2de-nombres-reels --publier`, depuis le dépôt principal.
 - **Pièges** : l'inégalité des moyennes et les lunules sont réservées à `2de-calcul-algebrique` : ne pas les traiter.
-- **Worktree** : `../ubumaths-wt-classiques-2de-nombres-reels`, branche `feat/classiques-2de-nombres-reels`.
+- **Worktree** : retiré.
 
 ## Décisions
 
@@ -30,7 +30,7 @@ status: en cours
 - [x] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (1 exercice, 1 variante autonome), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
+- [x] PR mergée (#4623)
 - [ ] `--publier` par David, contrôle en base et PDF
 
 ## Remarques pour la relecture de David
