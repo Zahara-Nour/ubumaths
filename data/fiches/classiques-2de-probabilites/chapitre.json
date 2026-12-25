@@ -1,0 +1,46 @@
+{
+  "grade": "2",
+  "noeuds": {
+    "conditionnelles": {
+      "id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
+      "nom": "Probabilités conditionnelles"
+    },
+    "arbres": {
+      "id": "fa23577f-a1a8-45da-bff7-c073fed2e3f3",
+      "nom": "arbres pondérés"
+    },
+    "tableaux": {
+      "id": "621ae782-ed58-4869-83b7-39fec3edb215",
+      "nom": "tableaux croisés"
+    },
+    "inversion": {
+      "id": "b99215bd-1094-4ae1-94b0-e163661fd8bb",
+      "nom": "inversion du conditionnement"
+    },
+    "independance": {
+      "id": "96c1d264-f14d-4d20-b385-bfc5b4fc131b",
+      "nom": "indépendance"
+    },
+    "equiprobabilite": {
+      "id": "52f15108-5231-47e5-96c6-bd133a6617fe",
+      "nom": "équiprobabilité"
+    },
+    "evenements": {
+      "id": "bf76cfc3-c293-417c-a623-2a7cb502072a",
+      "nom": "événements"
+    },
+    "simulation": {
+      "id": "cf1c1205-9b37-4732-b98e-bec326c137a3",
+      "nom": "simulation"
+    }
+  },
+  "notions": [
+    "conditionnelles"
+  ],
+  "deja_en_base": [
+    {
+      "id": "8ecb100a-bf0f-490d-86f8-1b8c6f948c4c",
+      "titre": "Test de dépistage"
+    }
+  ]
+}
