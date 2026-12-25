@@ -1,7 +1,7 @@
 ---
 title: Écarts, lot typst-mise-en-page (V400, V401)
 date: 2026-12-25
-status: code fini, revue et PR
+status: fini (#4628, 2026-12-25)
 ---
 
 # Lot `typst-mise-en-page` : calculs coupés et résultats maigres au PDF
@@ -10,12 +10,10 @@ status: code fini, revue et PR
 
 _Mis à jour le 2026-12-25._
 
-- **État** : V400 et V401 corrigés (PDF et écran), tests verts, rendu relu ; doc à jour.
-- **Prochaine action** : revue `code-reviewer`, PR, merge ; puis clore V400 et V401 au registre.
-- **En attente de David** : rien (police grasse à 36 validée le 2026-12-25).
+- **État** : lot fini, V400 et V401 clos (#4628). Rien ne reste à faire. Les PDF et l'écran du site
+  changent à la prochaine mise en prod.
 - **Pièges** : Typst (version du site) ignore `stroke` sur une formule ; `bold()` ne touche que lettres et
   chiffres ; `set text(weight: "bold")` prend la police mathématique grasse, s'il y en a une.
-- **Worktree** : `../ubumaths-wt-ecarts-typst-mise-en-page`, branche `fix/ecarts-typst-mise-en-page`.
 
 ## Phase 0 : comportements proposés (posée et validée par David le 2026-12-25)
 
