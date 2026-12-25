@@ -70,7 +70,7 @@ Catégorie `recherche`. Une seule section, S1 « Vers le supérieur ».
   Définition : loi de Poisson de paramètre λ, P(Y = k) = e^(−λ) λᵏ/k! pour tout entier naturel k (Y peut prendre une infinité de valeurs ; on admet que la somme de toutes ces probabilités vaut 1 et que λ est la valeur moyenne).
   λ = 2 : 0.1353, 0.2707, 0.2707, 0.1804, 0.0902. (4) Relevé publié par Bortkiewicz en 1898 : morts par coup de pied de cheval dans des corps d'armée prussiens, 200 relevés annuels : 0 mort : 109 ;
   1 : 65 ; 2 : 22 ; 3 : 3 ; 4 : 1. Moyenne 122/200 = 0.61. Effectifs théoriques 200 P(Y = k) : 108.7, 66.3, 20.2, 4.1, 0.6. Accord remarquable ; pourquoi : beaucoup de
-  soldats, risque très faible pour chacun. (5) Un livre de 300 pages, 300 coquilles placées au hasard, indépendamment : page donnée : B(300 ; 1/300), λ = 1. Sans coquille : exact 0.3673, Poisson 0.3679 ; au moins 3 : exact 0.0801 (B),
+  soldats, risque très faible pour chacun. (5) Un livre de 300 pages, 300 coquilles placées au hasard, indépendamment : page donnée : B(300 ; 1/300), λ = 1. Sans coquille : exact 0.3673, Poisson 0.3679 ; au moins 3 : exact 0.0800 (B),
   Poisson 1 − 2.5/e ≈ 0.0803. Environ 110 pages sans coquille. ```barres``` au corrigé (relevé et théorie). Autonome : limites, relevé, livre.
 - **P02 « La loi hypergéométrique : tirer sans remise »** (A) — Urne de N boules dont R rouges ; on en tire n d'un coup (ou une à une sans remise : dire que cela revient au même). X nombre de rouges : ce n'est pas une loi
   binomiale (épreuves non indépendantes) : le montrer sur l'exemple. N = 10, R = 4, n = 3 : 1/6, 1/2, 3/10, 1/30. Formule : P(X = k) = binom(R ; k) binom(N − R ; n − k)/binom(N ; n), avec la convention binom(a ; b) = 0 si b > a.
