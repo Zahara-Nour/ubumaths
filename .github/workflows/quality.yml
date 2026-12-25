@@ -75,6 +75,9 @@ jobs:
       allegee: ${{ steps.allegee.outputs.allegee }}
       contenu: ${{ steps.nature.outputs.contenu }}
       cible: ${{ steps.nature.outputs.cible }}
+      typecheck_repris: ${{ steps.typecheck.outputs.typecheck_repris }}
+      shards_serveur: ${{ steps.shards.outputs.shards_serveur }}
+      liste_shards_serveur: ${{ steps.shards.outputs.liste_shards_serveur }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -118,6 +121,34 @@ jobs:
             echo "allegee=true" >> "$GITHUB_OUTPUT"
           else
             echo "allegee=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Commit de version : il ne change que CHANGELOG.md, la ligne `version` de
+      # package.json et scripts/docs-index/a-reverifier.json, rien que `pnpm check`
+      # lise. Son Type Check (~8 min, le job le plus long avec les tests) refaisait
+      # celui du merge d'avant : il est sauté quand ce dernier est VERT sur main
+      # (scripts/ci-typecheck-repris.sh). En cours, rouge, absent, illisible, ou un
+      # autre fichier touché : il tourne, comme avant (2026-12-24).
+      - name: Type Check repris de main ? (commit de version)
+        id: typecheck
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/ci-typecheck-repris.sh >> "$GITHUB_OUTPUT" || echo "typecheck_repris=false" >> "$GITHUB_OUTPUT"
+
+      # Tests serveur : 4 shards sur une PR (noms exigés par la protection de main,
+      # « Server Tests (shard n/4) »), 6 sur le commit de version, dont la CI est
+      # attendue par `pnpm deploy:prod` : avec 4, le shard le plus long (~500 s sur
+      # les v0.174.0 et v0.175.0) faisait à lui seul la durée de la CI (2026-12-24).
+      - name: Shards des tests serveur (6 sur un commit de version)
+        id: shards
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/main" ] &&
+             git log -1 --format=%s HEAD | grep -q '^chore(release): '; then
+            echo "shards_serveur=6" >> "$GITHUB_OUTPUT"
+            echo "liste_shards_serveur=[1, 2, 3, 4, 5, 6]" >> "$GITHUB_OUTPUT"
+          else
+            echo "shards_serveur=4" >> "$GITHUB_OUTPUT"
+            echo "liste_shards_serveur=[1, 2, 3, 4]" >> "$GITHUB_OUTPUT"
           fi
 
   lint:
@@ -284,7 +315,9 @@ jobs:
   typecheck:
     name: Type Check
     needs: version
-    if: ${{ !cancelled() && needs.version.result == 'success' && needs.version.outputs.contenu != 'true' }}
+    # Sauté aussi sur un commit de version dont le verdict est repris de main
+    # (sortie `typecheck_repris` de la Porte de la CI).
+    if: ${{ !cancelled() && needs.version.result == 'success' && needs.version.outputs.contenu != 'true' && needs.version.outputs.typecheck_repris != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -458,6 +491,7 @@ jobs:
 
   # Server tests (node env): the real regression gate — fast, deterministic,
   # no browser. Sharded for parallelism.
+  # 4 shards, 6 sur un commit de version (sortie `shards_serveur` de la Porte de la CI).
   # PR de contenu : les 4 jobs restent (checks exigés par la protection de main),
   # mais le shard 1 ne lance que les tests qui lisent scripts/questions ou
   # scripts/series/chapitres
@@ -468,7 +502,7 @@ jobs:
   # au-delà : suite entière. Script en échec : job rouge, à relancer (un shard seul en
   # suite entière laisserait des tests liés sans runner).
   test-server:
-    name: Server Tests (shard ${{ matrix.shard }}/4)
+    name: Server Tests (shard ${{ matrix.shard }}/${{ needs.version.outputs.shards_serveur || 4 }})
     needs: version
     if: ${{ !cancelled() && needs.version.result == 'success' && needs.version.outputs.allegee != 'true' }}
     runs-on: ubuntu-latest
@@ -476,16 +510,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: ${{ fromJSON(needs.version.outputs.liste_shards_serveur || '[1, 2, 3, 4]') }}
 
     env:
+      SHARDS: ${{ needs.version.outputs.shards_serveur || 4 }}
       # « complet », « cible » (PR de code ciblée), « contenu » (shard 1 d'une PR de
       # contenu) ou « rien » (shards 2-4 d'une PR de contenu).
       PORTEE: ${{ needs.version.outputs.contenu == 'true' && (matrix.shard == 1 && 'contenu' || 'rien') || (needs.version.outputs.cible == 'true' && 'cible' || 'complet') }}
 
     steps:
       - name: Portée
-        run: echo "Tests serveur, shard ${{ matrix.shard }}/4, portée $PORTEE"
+        run: echo "Tests serveur, shard ${{ matrix.shard }}/$SHARDS, portée $PORTEE"
 
       - name: Checkout code
         if: env.PORTEE != 'rien'
@@ -513,13 +548,13 @@ jobs:
         if: env.PORTEE != 'rien'
         run: cp .github/ci.env .env
 
-      - name: Run server tests (shard ${{ matrix.shard }}/4)
+      - name: Run server tests (shard ${{ matrix.shard }}/${{ env.SHARDS }})
         if: env.PORTEE == 'complet'
-        run: pnpm exec vitest run --project server --shard=${{ matrix.shard }}/4
+        run: pnpm exec vitest run --project server --shard="${{ matrix.shard }}/$SHARDS"
 
       - name: Run server tests (PR de code, tests liés aux fichiers changés)
         if: env.PORTEE == 'cible'
-        run: bash scripts/ci-lancer-tests-cibles.sh server ${{ matrix.shard }} 4
+        run: bash scripts/ci-lancer-tests-cibles.sh server ${{ matrix.shard }} "$SHARDS"
 
       - name: Run server tests (PR de contenu, tests qui lisent les modèles ou les séries)
         if: env.PORTEE == 'contenu'
@@ -533,20 +568,22 @@ jobs:
   # The real-Pyodide integration tests (*-real.svelte.test.ts) are excluded
   # here — they download and run Python in headless Chromium (slow + flaky in
   # CI) and stay runnable locally.
-  # Deux navigateurs en parallèle au lieu d'un (#1012) : le job raccourcit. Pas parmi
+  # Quatre navigateurs en parallèle (deux jusqu'au 2026-12-24, un avant #1012) : sur
+  # les v0.174.0 et v0.175.0, les deux shards (466 à 538 s) étaient les jobs les plus
+  # longs de la CI d'une version. Pas parmi
   # les checks exigés par la protection de main (vérifié le 2026-11-02) : CI Summary
   # les porte.
   # PR de contenu : sautés. Le projet `client` ne prend que src/**/*.svelte.test.*,
   # et aucun ne lit scripts/questions, scripts/series/chapitres ni docs/ : rien ne peut changer leur verdict.
   # PR de code ciblée : comme les tests serveur (scripts/ci-lancer-tests-cibles.sh).
   test-client:
-    name: Client Tests (browser, shard ${{ matrix.shard }}/2)
+    name: Client Tests (browser, shard ${{ matrix.shard }}/4)
     needs: version
     if: ${{ !cancelled() && needs.version.result == 'success' && needs.version.outputs.allegee != 'true' && needs.version.outputs.contenu != 'true' }}
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2]
+        shard: [1, 2, 3, 4]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # L'image officielle de Playwright : Chromium et ses dépendances système déjà
@@ -617,9 +654,9 @@ jobs:
           CIBLE: ${{ needs.version.outputs.cible }}
         run: |
           if [ "$CIBLE" = true ]; then
-            bash scripts/ci-lancer-tests-cibles.sh client ${{ matrix.shard }} 2
+            bash scripts/ci-lancer-tests-cibles.sh client ${{ matrix.shard }} 4
           else
-            pnpm exec vitest run --project client --shard=${{ matrix.shard }}/2
+            pnpm exec vitest run --project client --shard=${{ matrix.shard }}/4
           fi
 
   # Security gate for production dependencies (incl. transitive vulns Dependabot
@@ -777,10 +814,13 @@ jobs:
           fi
           # Un job sauté vaut succès quand c'est voulu : sur main allégée (tout sauf
           # typecheck et build), sur une PR de contenu (types, build, audit, garde,
-          # tests client).
+          # tests client), et pour le Type Check d'un commit de version dont le verdict
+          # est repris de main (sortie `typecheck_repris`).
           allegee="${{ needs.version.outputs.allegee }}"
           contenu="${{ needs.version.outputs.contenu }}"
           [ "$allegee" = true ] || [ "$contenu" = true ] && allegee_ou_contenu=true || allegee_ou_contenu=false
+          repris="${{ needs.version.outputs.typecheck_repris }}"
+          [ "$contenu" = true ] || [ "$repris" = true ] && contenu_ou_repris=true || contenu_ou_repris=false
           ok() { [ "$1" = "success" ] || { [ "$1" = "skipped" ] && [ "$2" = "true" ]; }; }
           echo "Lint: ${{ needs.lint.result }}"
           echo "Type Check: ${{ needs.typecheck.result }}"
@@ -792,7 +832,7 @@ jobs:
           echo "Garde SECURITY DEFINER: ${{ needs.definer-guard.result }}"
 
           if ! ok "${{ needs.lint.result }}" "$allegee" || \
-             ! ok "${{ needs.typecheck.result }}" "$contenu" || \
+             ! ok "${{ needs.typecheck.result }}" "$contenu_ou_repris" || \
              ! ok "${{ needs.types-tests.result }}" "$allegee_ou_contenu" || \
              ! ok "${{ needs.build.result }}" "$contenu" || \
              ! ok "${{ needs.test-server.result }}" "$allegee" || \
