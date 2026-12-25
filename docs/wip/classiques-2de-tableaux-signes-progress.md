@@ -8,12 +8,12 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : deux fiches rédigées, 44 pages relues (deux langues), simulation et essai local réussis ; PR ouverte.
-- **Prochaine action** : merge (`pnpm pr:merger`), puis `--publier` par David, contrôle en base, PDF, clôture du lot.
-- **En attente de David** : après le merge, `pnpm classiques:creer data/fiches/classiques-2de-tableaux-signes --publier` depuis le dépôt principal.
+- **État** : #4633 mergée le 2026-12-25 ; écriture en base attendue.
+- **Prochaine action** : après `--publier`, contrôle en base (3 exercices, 2 sections, brouillon), PDF par `regen-depuis-base.ts`, clôture du lot.
+- **En attente de David** : `pnpm classiques:creer data/fiches/classiques-2de-tableaux-signes --publier`, depuis le dépôt principal.
 - **Pièges** : une seule notion (« Inéquations : produit et quotient ») ; ni discriminant ni parabole générale en 2de ; un seul script commun, ne pas le
   modifier ; `fiche:verifier` : `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais `git add -f` un dossier entier (PDF, PNG).
-- **Worktree** : `../ubumaths-wt-classiques-2de-tableaux-signes`, branche `feat/classiques-2de-tableaux-signes`.
+- **Worktree** : retiré.
 
 ## Décisions
 
@@ -32,7 +32,7 @@ status: en cours
 - [x] Rédaction « Grands classiques » (2 exercices, 2 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (1 exercice, 1 variante autonome), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
+- [x] PR mergée (#4633)
 - [ ] `--publier` par David, contrôle en base et PDF
 
 ## Pour la relecture de David
@@ -45,4 +45,4 @@ Passages longs ou difficiles, qu'on peut rendre facultatifs :
 
 ## Défaut d'outil relevé
 
-- PDF : dans un tableau de signes, l'étiquette d'une ligne « quotient » (fraction) s'imprime très petite, `\dfrac` compris. À inscrire au registre des écarts.
+- PDF : dans un tableau de signes, l'étiquette d'une ligne « quotient » (fraction) s'imprime très petite, `\dfrac` compris. Au registre : V409.
