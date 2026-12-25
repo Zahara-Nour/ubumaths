@@ -1,0 +1,154 @@
+{
+  "fiche": "Loi binomiale · Grands classiques",
+  "fiche_en": "Binomial distribution · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Des jeux et des paris",
+      "position": 1,
+      "en": "Games and bets"
+    },
+    {
+      "id": "S2",
+      "title": "Décider sans trop se tromper",
+      "position": 2,
+      "en": "Deciding without too many mistakes"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "La question de Pepys à Newton",
+      "en_title": "Pepys's question to Newton",
+      "category": "application",
+      "noeuds": [
+        "expression",
+        "bernoulli"
+      ],
+      "themes": [
+        "Loi binomiale"
+      ],
+      "points": [
+        "TSPE-508",
+        "TSPE-618",
+        "TSPE-509",
+        "TSPE-510",
+        "TSPE-619"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S1",
+      "title": "Gagner en trois sets ou en cinq ?",
+      "en_title": "Best of three sets or best of five?",
+      "category": "application",
+      "noeuds": [
+        "expression",
+        "epreuves",
+        "loi",
+        "extremums"
+      ],
+      "themes": [
+        "Loi binomiale",
+        "Variables aléatoires",
+        "Optimisation"
+      ],
+      "points": [
+        "TSPE-505",
+        "TSPE-507",
+        "TSPE-618",
+        "TSPE-509",
+        "TSPE-416"
+      ]
+    },
+    {
+      "key": "C03",
+      "section": "S1",
+      "title": "Les boîtes d'allumettes de Banach",
+      "en_title": "Banach's matchboxes",
+      "category": "application",
+      "noeuds": [
+        "expression",
+        "epreuves",
+        "loi",
+        "esperance"
+      ],
+      "themes": [
+        "Loi binomiale",
+        "Variables aléatoires"
+      ],
+      "points": [
+        "TSPE-505",
+        "TSPE-618",
+        "TSPE-510",
+        "TSPE-509"
+      ]
+    },
+    {
+      "key": "C04",
+      "section": "S2",
+      "title": "Le théorème du jury de Condorcet",
+      "en_title": "Condorcet's jury theorem",
+      "category": "application",
+      "noeuds": [
+        "expression",
+        "bernoulli",
+        "epreuves"
+      ],
+      "themes": [
+        "Loi binomiale"
+      ],
+      "points": [
+        "TSPE-618",
+        "TSPE-509",
+        "TSPE-507",
+        "TSPE-619"
+      ]
+    },
+    {
+      "key": "C05",
+      "section": "S2",
+      "title": "La dame qui goûte le thé",
+      "en_title": "The lady tasting tea",
+      "category": "application",
+      "noeuds": [
+        "fluctuation",
+        "expression",
+        "combinaisons"
+      ],
+      "themes": [
+        "Loi binomiale",
+        "Dénombrement"
+      ],
+      "points": [
+        "TSPE-618",
+        "TSPE-511",
+        "TSPE-619",
+        "TSPE-312",
+        "TSPE-319"
+      ]
+    },
+    {
+      "key": "C06",
+      "section": "S2",
+      "title": "Corriger les erreurs en répétant le message",
+      "en_title": "Correcting errors by repeating the message",
+      "category": "application",
+      "noeuds": [
+        "expression",
+        "bernoulli"
+      ],
+      "themes": [
+        "Loi binomiale"
+      ],
+      "points": [
+        "TSPE-508",
+        "TSPE-618",
+        "TSPE-509",
+        "TSPE-619",
+        "TSPE-507"
+      ]
+    }
+  ]
+}
