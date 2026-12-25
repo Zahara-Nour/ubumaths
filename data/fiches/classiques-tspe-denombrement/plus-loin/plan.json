@@ -1,0 +1,107 @@
+{
+  "fiche": "Dénombrement · Pour aller plus loin",
+  "fiche_en": "Combinatorics · Going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Vers le supérieur",
+      "position": 1,
+      "en": "Towards higher education"
+    },
+    {
+      "id": "S2",
+      "title": "Au-delà du programme",
+      "position": 2,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "Les combinaisons avec répétition",
+      "en_title": "Combinations with repetition",
+      "category": "recherche",
+      "noeuds": [
+        "combinaisons",
+        "problemes",
+        "coefficients"
+      ],
+      "themes": [
+        "Dénombrement"
+      ],
+      "note": "Combinaisons avec répétition : approfondissement possible du programme de Terminale spécialité (TSPE-322), pas un attendu ; l'énoncé explique tout."
+    },
+    {
+      "key": "P02",
+      "section": "S1",
+      "title": "La formule du crible",
+      "en_title": "The inclusion–exclusion principle",
+      "category": "recherche",
+      "noeuds": [
+        "problemes",
+        "principes",
+        "parties",
+        "uplets"
+      ],
+      "themes": [
+        "Dénombrement",
+        "Probabilités simples"
+      ],
+      "note": "Formule du crible (inclusion-exclusion) : hors programme du lycée ; l'énoncé l'explique et la fait démontrer."
+    },
+    {
+      "key": "P03",
+      "section": "S2",
+      "title": "Les nombres de Catalan",
+      "en_title": "The Catalan numbers",
+      "category": "recherche",
+      "noeuds": [
+        "problemes",
+        "combinaisons",
+        "coefficients"
+      ],
+      "themes": [
+        "Dénombrement",
+        "Probabilités simples"
+      ],
+      "note": "Nombres de Catalan et principe de réflexion : hors programme du lycée ; l'énoncé explique la symétrie utilisée."
+    },
+    {
+      "key": "P04",
+      "section": "S2",
+      "title": "Le petit théorème de Fermat par des colliers de perles",
+      "en_title": "Fermat's little theorem with bead necklaces",
+      "category": "recherche",
+      "noeuds": [
+        "problemes",
+        "uplets",
+        "fermat"
+      ],
+      "themes": [
+        "Dénombrement",
+        "Nombres premiers",
+        "Divisibilité et division euclidienne"
+      ],
+      "note": "Petit théorème de Fermat : au programme de Terminale maths expertes, pas de Terminale spécialité ; la preuve par dénombrement n'utilise que la division euclidienne."
+    },
+    {
+      "key": "P05",
+      "section": "S2",
+      "title": "Six personnes : trois amis ou trois inconnus",
+      "en_title": "Six people: three friends or three strangers",
+      "category": "recherche",
+      "noeuds": [
+        "problemes",
+        "combinaisons",
+        "parties"
+      ],
+      "themes": [
+        "Dénombrement",
+        "Logique et raisonnement",
+        "Probabilités simples"
+      ],
+      "note": "Nombres de Ramsey : hors programme du lycée ; l'énoncé explique le coloriage et la méthode probabiliste."
+    }
+  ]
+}
