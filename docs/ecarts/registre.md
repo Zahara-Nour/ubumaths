@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V406 · L271 · M82 · C72 · D62 · T62 · E125
+Derniers numéros : V407 · L271 · M82 · C72 · D62 · T62 · E125
 
 ## Écarts
 
@@ -887,3 +887,4 @@ Derniers numéros : V406 · L271 · M82 · C72 · D62 · T62 · E125
 - V406 · bug visible · typst · PDF des fiches : dans une matrice ou un vecteur colonne, une ligne qui commence par \frac (ou \dfrac) collé au \\ précédent (« \frac{1}{2}\\\frac{1}{6} », LaTeX valide) sort cassée : les deux lignes se collent et la fraction est démontée (Typst produit : frac(1, 2)frac((, (), 1), 6)), sans alerte de check:ubumark ni de fiche:verifier. Contourné par une espace (« \\ \frac »). Écran non regardé ; reproduit sur une mini-fiche (fiche:verifier), 2026-12-25 · preuve : à la main · à faire
 - ~~L271 · bug latent · outillage · scripts/fiches/rendu-fiche.ts (l. 180) : la garde « mots découpés » prend les chiffres d'un nombre surligné (\overline{abcd}, \overline{abba}) pour un mot découpé, et pnpm fiche:verifier sort en échec alors que les PDF sont justes. Vu sur data/fiches/classiques-2de-multiples-diviseurs/classiques (PR #4625) · preuve : à la main · à faire~~ · clos le 2026-12-25 (#4629)
 - ~~C72 · commentaire périmé · outillage · data/fiches/classiques-tspe-denombrement/plus-loin : 58 sorties de fiche:verifier (PDF, PNG, typ) suivies par git, embarquées par un git add -f du dossier entier ; à retirer du suivi (git rm --cached), les sources restent · preuve : à la main · à faire~~ · clos le 2026-12-25 (#4629)
+- V407 · bug visible · fiches · PDF des corrigés (police manuscrite) : le chapeau de \widehat{BEC} est décalé vers la gauche, il couvre la fin du mot précédent et « BE » au lieu de « BEC ». Reproduit le 2026-12-25 en remplaçant « angle $BEC$ » par « angle $\widehat{BEC}$ » dans une copie du corrigé C03 de classiques-2de-calcul-algebrique (fiche:verifier, corrigé p. 7) ; contourné dans la fiche par « angle $BEC$ » · preuve : à la main · à faire
