@@ -1,0 +1,6 @@
+For every ~x>0~, we define $\log(x)=\dfrac{\ln(x)}{\ln(10)}$: this is the **common logarithm**, or logarithm to base 10, of ~x~. For every real number ~y~, we define $10^y=\mathrm{e}^{y\ln(10)}$; if ~y~ is an integer, this is the usual power.
+
+1. Show that $\log(ab)=\log(a)+\log(b)$ for ~a>0~ and ~b>0~, then that $\log(10^y)=y$ for every real number ~y~. What happens to $\log(x)$ when ~x~ is multiplied by ~10~?
+2. The sound level of a sound of intensity ~I~, in W/m², is $L=10\log\left(\dfrac{I}{I_0}\right)$, in decibels (dB), where $I_0=10^{-12}$ W/m². When several machines are running, their intensities add up. A single machine produces ~80~ dB. Do two identical machines produce ~160~ dB? How many are needed to reach ~90~ dB?
+3. The energy ~E~ radiated by an earthquake, in joules, and its magnitude ~M~ satisfy $\log(E)=4.8+1.5M$. One earthquake radiates $1\,000$ times more energy than another: what is the difference between their magnitudes? How many times more energetic is an earthquake of magnitude ~9~ than an earthquake of magnitude ~6~?
+4. The pH of a solution is $-\log(c)$, where ~c~ is the concentration of oxonium ions, in mol/L. One litre of a strong acid solution of pH ~3~ is mixed with one litre of a strong acid solution of pH ~5~. The amounts of oxonium ions add up. A student says the pH is ~4~. What do you think?

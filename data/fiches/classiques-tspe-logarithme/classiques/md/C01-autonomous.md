@@ -1,0 +1,6 @@
+Pour tout ~x>0~, on pose $\log(x)=\dfrac{\ln(x)}{\ln(10)}$ : c'est le **logarithme décimal** de ~x~. Pour tout réel ~y~, on pose $10^y=\mathrm{e}^{y\ln(10)}$ ; si ~y~ est entier, c'est la puissance habituelle.
+
+1. Montrer que $\log(ab)=\log(a)+\log(b)$ pour ~a>0~ et ~b>0~, puis que $\log(10^y)=y$ pour tout réel ~y~. Que devient $\log(x)$ quand on multiplie ~x~ par ~10~ ?
+2. Le niveau sonore d'un son d'intensité ~I~, en W/m², est $L=10\log\left(\dfrac{I}{I_0}\right)$, en décibels (dB), où $I_0=10^{-12}$ W/m². Quand plusieurs machines fonctionnent, leurs intensités s'ajoutent. Une machine seule produit ~80~ dB. Deux machines identiques produisent-elles ~160~ dB ? Combien en faut-il pour atteindre ~90~ dB ?
+3. L'énergie ~E~ rayonnée par un séisme, en joules, et sa magnitude ~M~ vérifient $\log(E)=4.8+1.5M$. Un séisme rayonne $1\,000$ fois plus d'énergie qu'un autre : quel est l'écart entre leurs magnitudes ? Combien de fois un séisme de magnitude ~9~ est-il plus énergétique qu'un séisme de magnitude ~6~ ?
+4. Le pH d'une solution est $-\log(c)$, où ~c~ est la concentration en ions oxonium, en mol/L. On mélange un litre d'une solution d'acide fort de pH ~3~ et un litre d'une solution d'acide fort de pH ~5~. Les quantités d'ions oxonium s'ajoutent. Un élève annonce un pH de ~4~. Qu'en penser ?
