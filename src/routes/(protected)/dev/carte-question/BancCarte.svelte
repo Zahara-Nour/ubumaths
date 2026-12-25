@@ -119,8 +119,11 @@
 	<div class="space-y-2">
 		<h2 class="text-2xl font-semibold">Banc de la carte : vrais modèles</h2>
 		<p class="text-sm text-muted-foreground">
-			{REAL_CASES.length} modèles publiés, un par sorte de case, tirés toujours de la même façon. Chaque
-			carte porte son nom : « sorte · mode ».
+			{REAL_CASES.filter((c) => !c.invented).length} modèles publiés, un par sorte de case, tirés toujours
+			de la même façon{#if REAL_CASES.some((c) => c.invented)}, et {REAL_CASES.filter(
+					(c) => c.invented
+				).length} modèle inventé pour une sorte qu’aucun modèle publié n’a encore{/if}. Chaque carte
+			porte son nom : « sorte · mode ».
 		</p>
 	</div>
 
@@ -157,7 +160,8 @@
 			<header>
 				<h3 class="text-lg font-semibold">{item.group} · {item.kind}</h3>
 				<p class="text-sm text-muted-foreground">
-					Modèle « {templateOf(item.id).title} » ({item.id}) · réponse fausse jouée : {item.wrongNote}
+					{item.invented ? 'Modèle inventé, pas en prod' : 'Modèle'} « {templateOf(item.id).title} » ({item.id})
+					· réponse fausse jouée : {item.wrongNote}
 				</p>
 			</header>
 			{#if 'error' in draw}
