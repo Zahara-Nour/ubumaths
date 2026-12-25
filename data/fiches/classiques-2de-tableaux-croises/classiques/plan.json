@@ -34,7 +34,7 @@
 			"category": "application",
 			"noeuds": ["frequences", "tableau", "calculsPourcentages", "variationsPourcentage"],
 			"themes": ["Statistiques à deux variables", "Pourcentages et évolutions"],
-			"points": ["2-383", "2-384", "2-485", "2-385", "2-486", "2-386", "2-375", "2-365", "2-367", "2-377"]
+			"points": ["2-383", "2-384", "2-485", "2-385", "2-486", "2-386", "2-375", "2-365", "2-367", "2-377", "2-427", "2-428"]
 		},
 		{
 			"key": "C03",
@@ -44,7 +44,7 @@
 			"category": "application",
 			"noeuds": ["frequences", "tableau", "calculsPourcentages", "comparaison"],
 			"themes": ["Statistiques à deux variables", "Pourcentages et évolutions"],
-			"points": ["2-383", "2-384", "2-485", "2-385", "2-486", "2-386", "2-487", "2-375", "2-364", "2-376"]
+			"points": ["2-383", "2-384", "2-485", "2-385", "2-486", "2-386", "2-487", "2-375", "2-364", "2-376", "2-276"]
 		}
 	]
 }
