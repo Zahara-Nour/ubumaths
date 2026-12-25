@@ -4,8 +4,8 @@
 
 _Mis à jour le 2026-12-25, avant la PR._
 
-- **État** : L265 confirmé dans le code ; tests rouges écrits, correctif en cours
-- **Prochaine action** : `notifyNewAssessment` écrit une notification par élève, revues (`code-reviewer` + `security-auditor`), PR
+- **État** : L265 corrigé et testé (unitaire, intégration rouge puis verte), revues faites
+- **Prochaine action** : PR, merge, puis clore le lot (registre, `ecarts-lots.md`, archiver ce journal)
 - **En attente de David** : rien
 - **Pièges** : le destinataire lit toute la ligne de sa notification (`target_user_ids` compris)
 - **Worktree / branche** : `../ubumaths-wt-ecarts-notifications-controles`, `fix/ecarts-notifications-controles`
