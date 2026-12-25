@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.180.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.179.0...v0.180.0) (2026-12-25)
+
+### ✨ Features
+
+- **classiques:** grands classiques de la loi des grands nombres, Terminale spé ([4c6d45e](https://github.com/Zahara-Nour/ubumaths/commit/4c6d45eb38cd63b715916e8cccebae46997f0a0f))
+- **classiques:** loi des grands nombres de Tle spé, conventions et plan ([d4421ac](https://github.com/Zahara-Nour/ubumaths/commit/d4421ac434f47aae30a17cb5171c00b5be073018))
+- **classiques:** plan des grands classiques du produit scalaire dans l'espace, Tle spé ([bb7fe6a](https://github.com/Zahara-Nour/ubumaths/commit/bb7fe6aa03dc1edf1bed396ca58cdb1231b71d72))
+- **classiques:** produit scalaire dans l'espace de Tle spé, fiche « Grands classiques » ([21be726](https://github.com/Zahara-Nour/ubumaths/commit/21be726390f35bf3a2c570f8e084658539f580dd))
+- **classiques:** produit scalaire dans l'espace de Tle spé, fiche « Pour aller plus loin » ([b848bea](https://github.com/Zahara-Nour/ubumaths/commit/b848bea4525f143a5131e7e59073631d110bdabf))
+- **classiques:** théorème central limite et aiguille de Buffon, Tle spé ([a03f24f](https://github.com/Zahara-Nour/ubumaths/commit/a03f24f2990842407f41b10491a89fcc8fc9f021))
+
+### 🐛 Bug Fixes
+
+- **classiques:** dés de Sicherman datés de 1977, attribution de la preuve de Barbier ([821a7cf](https://github.com/Zahara-Nour/ubumaths/commit/821a7cf5ae689e80903d833c53d5be3de41ee096))
+- **classiques:** écart de distance avant arrondi, Paris-New York ([0aca85e](https://github.com/Zahara-Nour/ubumaths/commit/0aca85ed524b443e722763bcd1050459eeb17af0))
+
+### 📚 Documentation
+
+- **classiques:** loi des grands nombres mergé ([#4618](https://github.com/Zahara-Nour/ubumaths/issues/4618)), écriture en prod attendue, écart L270 ([3adfbfc](https://github.com/Zahara-Nour/ubumaths/commit/3adfbfcff7770240748a451b034f765fb60ea664))
+
 ## [0.179.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.178.0...v0.179.0) (2026-12-25)
 
 ### ✨ Features
