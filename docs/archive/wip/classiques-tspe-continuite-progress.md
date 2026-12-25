@@ -19,6 +19,8 @@ _Clos le 2026-12-25._
   (TSPE-435, TSPE-436) : note et aucun point, comme « Les suites adjacentes » du chapitre précédent.
 - Table bancale : modèle par la hauteur du sol sous les quatre pieds, où tout se démontre, au lieu des deux fonctions admises
   de la version habituelle.
+- Validé par David le 2026-12-25, sans correction : l'approximation admise de la table bancale, le théorème des valeurs
+  intermédiaires appliqué avec des limites à l'infini (polynômes de degré impair), les versions guidées à 6 questions.
 
 ## Relevé en base (prod, 2026-12-25)
 
