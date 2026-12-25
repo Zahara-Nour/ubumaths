@@ -1,18 +1,18 @@
 ---
 title: Lot d'écarts chrono-signaux
 date: 2026-12-25
-status: en cours
+status: terminé
 ---
 
 # Lot d'écarts `chrono-signaux`
 
 ## Reprendre ici
 
-- **État** : L270 corrigé sur la branche, PR à merger.
-- **Prochaine action** : après le merge, clore le lot (registre, `ecarts-lots.md`, archiver ce journal).
+- **État** : lot fini ; L270 corrigé par #4622 et barré au registre.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
 - **Pièges** : aucun.
-- **Worktree** : `../ubumaths-wt-ecarts-chrono-signaux`, branche `fix/ecarts-chrono-signaux`.
+- **Worktree / branche** : retirés après le merge.
 
 ## Journal
 
