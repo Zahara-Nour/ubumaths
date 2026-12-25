@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-25, à la clôture._
 
 - **État** : **chantier clos le 2026-12-25.** PR 1 à 8 mergées (#4446, #4452, #4463, #4472, #4497, #4499, #4544, #4576), toutes vues en vrai (PR 7 sur la v0.177.0, PR 8 sur la v0.178.0). Axes 1, 2, 3, 5, 6, 7 faits ; axes 4 et 8 mesurés puis abandonnés par David le 2026-12-25.
 - **Prochaine action** : aucune.
-- **En attente de David** : rien. La référence des durées (`pnpm durees`) n'a pas de ligne pour « Server Tests (shard n/6) » ni « Client Tests (browser, shard n/4) » ; elle n'est changée que par lui.
+- **En attente de David** : rien. Référence des durées complétée par #4601 (2026-12-25).
 - **Pièges** : versés dans `docs/pratiques/environnement-de-dev.md` (§ GitHub, § Ce qu'on pourrait améliorer) et `docs/pratiques/git-workflow.md`.
 - **Worktree / branche** : aucun.
 
@@ -450,3 +450,7 @@ Mesure seule, rien de changé.
 ## Clôture (2026-12-25)
 
 Versement : la doc durable avait suivi chaque PR (`docs/pratiques/environnement-de-dev.md`, `docs/pratiques/git-workflow.md`, ADR 0021). Ajoutés à la clôture, dans `environnement-de-dev.md` : les pièges des shards et de la suite entière, la mesure de la v0.178.0, les deux axes écartés avec leurs chiffres, et ce qui n'a pas encore été vu (`VERCEL_GIT_PREVIOUS_SHA` après une version retenue). Journal archivé sous `docs/archive/wip/`.
+
+## Après la clôture : référence des durées (#4601, 2026-12-25)
+
+Demandé par David (« corrige le dernier point sur les durées »). `scripts/durees/reference.json` : tests client 1/4 à 4/4 à 339, 329, 329 et 303 s (médiane des 21 mesures de PR) ; tests serveur 1/6 à 6/6 à 240, 317, 365, 379, 237 et 250 s (CI de la v0.178.0, seule mesure : ces jobs n'existent que sur un commit de version, leur référence sert à l'alerte en direct de `deploy:prod`) ; lignes des tests client en 2 shards retirées. `pnpm durees --reference` non lancé : il aurait refait toutes les valeurs sur les médianes du moment. CI de la PR rouge une fois sur un test sans rapport (K7 de la calculatrice, écart L266), verte à la relance.
