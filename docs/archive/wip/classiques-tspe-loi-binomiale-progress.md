@@ -14,7 +14,7 @@ status: clos le 2026-12-25
 - **Prochaine action** : aucune.
 - **En attente de David** : relire et publier les brouillons (points à regarder ci-dessous).
 - **Pièges** : `E(X) = np` n'est vu qu'au chapitre suivant ; défauts de l'application inscrits : V391, V392.
-- **Worktree** : encore en place, avec le lien non suivi `scripts/fiches/.venv` ; retrait en attente de l'accord de David.
+- **Worktree** : retiré.
 
 ## Décisions
 
