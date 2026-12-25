@@ -8,7 +8,7 @@
  * `KaTeX_Size…`), flèches (SVG), barres de fraction et de racine (CSS). Une feuille
  * adoptée les épaissit (cf. `mathlive-no-strike.ts`).
  *
- * Seuls les SVG sans épaisseur propre : le trait de `\\cancel` ou d'`\\enclose` a la sienne,
+ * Seuls les SVG sans épaisseur propre : le trait de `\cancel` ou d'`\enclose` a la sienne,
  * en pixels, et 30 y couvriraient la formule.
  *
  * Sans `!important` : les barres propres à un jeu de polices (`mathlive-fonts.ts`)
