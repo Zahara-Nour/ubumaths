@@ -1,4 +1,4 @@
-Comment calculer $\sin0.5$ avec seulement des additions, des multiplications et des divisions ? On remplace la fonction sinus par des **polynômes**, des sommes de termes comme ~x~, ~x^3~ ou ~x^5~. En Inde, l'école du Kerala connaissait déjà ces sommes avant les mathématiciens européens. Tous les angles sont en radians, sauf mention contraire.
+Comment calculer $\sin0.5$ avec seulement des additions, des multiplications et des divisions ? On remplace la fonction sinus par des **polynômes**, des sommes de termes comme ~x~, ~x^3~ ou ~x^5~. En Inde, l'école du Kerala connaissait déjà ces sommes, attribuées à Madhava (vers 1400), plus de deux siècles avant Newton. Tous les angles sont en radians, sauf mention contraire.
 
 **Ce que l'on admet.** Les fonctions sinus et cosinus sont dérivables sur $\mathbb{R}$. La dérivée de la fonction sinus est la fonction cosinus ; la dérivée de la fonction cosinus est l'**opposé** de la fonction sinus.
 

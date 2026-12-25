@@ -1,4 +1,4 @@
-How can $\sin0.5$ be calculated with only additions, multiplications and divisions? We replace the sine function with **polynomials**, sums of terms such as ~x~, ~x^3~ or ~x^5~. In India, the Kerala school already knew these sums before European mathematicians. All angles are in radians unless stated otherwise.
+How can $\sin0.5$ be calculated with only additions, multiplications and divisions? We replace the sine function with **polynomials**, sums of terms such as ~x~, ~x^3~ or ~x^5~. In India, the Kerala school already knew these sums, attributed to Madhava (around 1400), more than two centuries before Newton. All angles are in radians unless stated otherwise.
 
 **What we assume.** The sine and cosine functions are differentiable on $\mathbb{R}$. The derivative of the sine function is the cosine function; the derivative of the cosine function is the **opposite** of the sine function.
 

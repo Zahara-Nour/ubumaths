@@ -8,7 +8,11 @@ _Clos le 2026-12-25._
   Grands classiques » `0e6c5db7` (4 exercices, 2 sections) et « Fonctions trigonométriques · Pour aller plus loin »
   `354947db` (3 exercices, 2 sections). Base contrôlée, PDF refaits depuis la base (débords : 0).
 - **En attente de David** : relecture et publication des brouillons ; garder ou non la question d'Al-Biruni (Ératosthène) ;
-  la phrase sur l'école du Kerala (polynômes du sinus) n'est pas sourcée.
+  recopier dans l'éditeur la phrase sur l'école du Kerala
+  (« Approcher le sinus par un polynôme », FR et EN), précisée dans les sources après la création en prod. Vérifiée :
+  [MacTutor](https://mathshistory.st-andrews.ac.uk/Biographies/Madhava/),
+  [Wikipédia](https://en.wikipedia.org/wiki/Madhava_series) ; aucun texte conservé de Madhava ne contient ces sommes,
+  d'où « attribuées à ».
 - **Pièges** : le produit scalaire vient APRÈS ce chapitre ; formules d'addition = maths expertes (points TEXP), section « Au-delà ».
 - **Défaut connu** : V380 (lot `typst-formules-3`), chapeau d'angle décalé dans le PDF des corrigés ; notation gardée.
 
