@@ -8,12 +8,12 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : « Calcul littéral · Grands classiques » rédigée, vérifiée et relue (8 exercices, 8 variantes autonomes, deux langues) ; simulation et essai local réussis ; PR ouverte.
-- **Prochaine action** : après le merge et `git pull`, `--publier` par David, puis contrôle en base, PDF, tableau des lots, archive.
+- **État** : « Calcul littéral · Grands classiques » rédigée, vérifiée et relue (8 exercices, 8 variantes autonomes, deux langues) ; simulation et essai local réussis ; PR #4632 mergée.
+- **Prochaine action** : `--publier` par David, puis contrôle en base, PDF, tableau des lots, archive.
 - **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-2de-calcul-algebrique --publier`, depuis le dépôt principal.
 - **Pièges** : un seul script commun, ne pas le modifier ; `fiche:verifier` depuis le worktree : `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ;
   ne jamais `git add -f` un dossier entier (PDF et PNG) ; `--publier` : David seul.
-- **Worktree** : `../ubumaths-wt-classiques-2de-calcul-algebrique`, branche `feat/classiques-2de-calcul-algebrique`.
+- **Worktree** : retiré au merge ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
@@ -29,7 +29,7 @@ status: en cours
 - [x] Conventions, plan, rangement
 - [x] Rédaction, 64 pages relues (énoncé et corrigé, deux langues)
 - [x] Simulation, essai local
-- [ ] PR mergée
+- [x] PR mergée (#4632)
 - [ ] `--publier` par David, contrôle en base et PDF
 
 ## Pour la relecture de David
