@@ -64,6 +64,11 @@
 - **Jeux mathématiques inspirés d'ailleurs** (réflexion, 2026-12-19, rien de tranché) : recherche
   sur le web, 9 pistes détaillées (lore, moteurs, outils à créer, intérêt, attrait) et 3 questions dans
   [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
+- **Deuxième campagne des Épures d'Achras** (David, 2026-12-25 : plus tard) : rejouables à volonté, les 7 constructions
+  des lots 2 et 3 (centre d'un cercle, tangentes, hexagone, triangle et carrés), qui ne tombent aujourd'hui que dans
+  l'épure du jour. À rouvrir si des élèves finissent les 20 épures et en redemandent ; regarder d'abord, après la
+  rentrée de janvier, combien jouent l'épure du jour et s'ils réussissent les figures longues. À trancher : ordre,
+  déblocage, gidouilles. Journal : [epures-achras](../archive/wip/epures-achras-progress.md).
 - **Un « coup défi » dans la Descente** (2026-12-19, à reparler après l'ouverture de la
   Descente) : un coup à part, plus long (une grille à rayer…), qui ferait beaucoup de dégâts (par
   exemple la moitié des points de vie de la Bête) ; variante : un défi réservé à la grosse Bête.

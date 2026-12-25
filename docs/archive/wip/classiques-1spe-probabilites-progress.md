@@ -10,6 +10,9 @@ _Clos le 2026-12-25._
   et anglais, par variante et toutes variantes) depuis la base, sans débord.
 - **Reste à David** : relire et publier les deux brouillons.
 - **Écart inscrit en route** : V385 (dernière page mal numérotée dans un corrigé « toutes variantes » de 14 pages).
+- **Mentions historiques vérifiées le 2026-12-25** (lettres de Pascal et Fermat, texte de Galilée, Stanford Encyclopedia of
+  Philosophy) : justes, sauf Méré « grand joueur », contesté (Bellhouse et Genest, 2024) → « homme de lettres », migration
+  `20261225105108_exercices_phrase_mere`.
 
 ## Relevé en base (prod, 2026-12-25)
 

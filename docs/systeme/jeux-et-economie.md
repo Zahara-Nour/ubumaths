@@ -129,7 +129,8 @@ rapporte rien mais ouvre la suivante, et compte comme une bonne réponse. Ni ind
 compte ; pour un élève connecté (avec consentement), chaque construction vérifiée compte comme une réponse, et la
 première épure gagnée du jour rapporte une gidouille, une fois la construction rejugée par le serveur. L'avancement
 est gardé sur l'appareil. L'**épure du jour**, pour les élèves connectés, est la même figure pour tous, une nouvelle
-chaque jour : les constructions se suivent, et la même revient une semaine plus tard avec une autre figure. Le
+chaque jour : les 14 constructions se suivent (celles de la campagne, le centre d'un cercle, deux tangentes, et quatre figures
+longues : hexagone, triangle et carrés), et la même revient deux semaines plus tard avec une autre figure. Le
 classement de l'école compte les épures du jour gagnées dans le mois (prénom seul) ; juste mais trop longue, elle n'y
 compte pas, mais on peut recommencer toute la journée. Celle de la veille rendue après minuit est refusée : « Cette
 épure était celle d'hier : voici celle du jour » ; la réponse compte quand même.

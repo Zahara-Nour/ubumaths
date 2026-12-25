@@ -130,6 +130,15 @@ lecture seule.
 - **La page est très longue** (près de 700 lignes) pour une carte : la partie « Local » détaille
   des outils qui ont désormais leur propre page (voir une page, prévenir David, tester sur un
   autre appareil).
+- **Examiné puis écarté par David le 2026-12-25** (mesures dans le
+  [journal `runners-satures`](../archive/wip/runners-satures-progress.md)) : tenir pour neutres,
+  dans la portée des tests d'intégration, les fichiers que la suite ne lit pas (`e2e/`,
+  `.claude/`, scripts non importés) : environ 13 % des minutes d'intégration, 91 % allant aux
+  suites complètes, surtout sur les PR à migration ; faire relire `deploy:prod` toutes les 10 s au
+  lieu de 30 : 10 s de gain par mise en prod.
+- **Pas encore vu** : ce que vaut `VERCEL_GIT_PREVIOUS_SHA` (lu par
+  `scripts/vercel-ignore-build.sh`) après une version construite mais jamais mise en ligne (CI
+  rouge, version retenue). À lire sur la version suivante le jour où cela arrive.
 - **Deux petits écarts restent** : l'en-tête du CHANGELOG nomme encore l'ancien outil de version
   (`standard-version`), et les commentaires de `check-incremental.sh` parlent tour à tour de
   « guard 2 » et « guard 3 » pour la même chose.
@@ -618,6 +627,15 @@ _Vérifié le 2026-12-08._
   2 heures après le merge) et la CI complète du commit de version. Essayer en local :
   `pnpm exec tsx scripts/ci-tests-lies.ts server --sortie /tmp/lies.txt -- <fichiers>`.
 
+- **Pièges des shards et de la suite entière** (chantier `runners-satures`, clos le 2026-12-25) :
+  la liste `FICHIERS_LOURDS` de `scripts/lib/shards-equilibres.ts` est relevée à la main (un test
+  devenu lourd n'y entre pas seul) ; un shard ne finit jamais avant son fichier de test le plus
+  long, donc ajouter des shards ne gagne plus rien en dessous de cette durée ; vitest nomme le
+  projet navigateur `client (chromium)`, pas `client` ; `scripts/deploy-prod.sh` lit le dernier
+  run de `quality.yml` pour le commit de version : ne jamais ajouter de `schedule` à ce workflow
+  (d'où `suite-entiere-main.yml` à part) ; un rouge de `suite-entiere-main.yml` n'est rejoué
+  qu'au passage suivant, qui peut venir 2 à 7 heures plus tard (créneaux sautés par GitHub).
+
 - **CI de main jamais annulée** (chaque commit de main doit avoir son verdict, `deploy:prod` cherche
   le dernier vert) ; sur une branche, un
   run périmé est annulé par le suivant.
@@ -816,6 +834,7 @@ _Vérifié le 2026-12-08 (chiffres des quotas et des mesures du tableau de bord 
 | 2026-12-22 | **shards de tests équilibrés** (`scripts/lib/shards-equilibres.ts`, branché par `test.sequence.sequencer`) : les fichiers de test lourds sont répartis entre les shards au lieu de suivre la seule empreinte du chemin ; le shard serveur 4/4 durait 488 s contre ~300 s pour les autres (v0.168.0)                                                                                                                                                                                                                                                                                |
 | 2026-12-22 | **tests ciblés sur les PR de code** : tests liés aux fichiers changés (`scripts/ci-tests-lies.ts`), suite entière sur `main` toutes les 2 heures (`suite-entiere-main.yml`) et sur le commit de version ; les tests des PR prenaient 60 % des minutes de runner, 21 % des jobs attendaient plus d'une minute                                                                                                                                                                                                                                                                       |
 | 2026-12-24 | **commit de version : Type Check repris de `main`, tests serveur en 6 shards ; tests client en 4 shards partout** (`scripts/ci-typecheck-repris.sh`) : sur les v0.174.0 et v0.175.0, Type Check (448 et 495 s), tests client (466 à 538 s) et tests serveur (jusqu'à 504 s) finissaient ensemble, et c'est le job le plus long qui fait l'attente de `pnpm deploy:prod`                                                                                                                                                                                                            |
+| 2026-12-25 | **PR 8 vue sur la v0.178.0** : Type Check sauté (verdict repris de `main`), 6 shards serveur de 237 à 379 s, 4 shards client de 308 à 384 s ; CI de la version 503 s, contre 664 s pour la v0.177.0 le matin même (une seule mesure, jour férié). Chantier `runners-satures` clos : [journal](../archive/wip/runners-satures-progress.md)                                                                                                                                                                                                                                          |
 
 _Vérifié le 2026-12-08 (numéros de PR, runs et durées mesurés : non vérifiés ; les décisions qui touchent des fichiers du dépôt le sont)._
 

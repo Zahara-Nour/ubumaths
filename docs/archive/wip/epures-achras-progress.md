@@ -1,23 +1,16 @@
 # Les Épures d'Achras — journal
 
-## Reprendre ici
+> **Clos le 2026-12-25** (décision de David) : le jeu `/games/epures` (campagne de 20 épures, épure du jour, classement
+> de l'école) et ses 14 modèles sont en prod (0.178.0). Vérifié à la clôture : 14 modèles publiés, épures du jour tirées
+> sans erreur jusqu'au 2027-01-08, tests à l'écran verts (`epures-achras`, `epures-longues`, élève fictif connecté).
+>
+> **Le durable** : `docs/systeme/jeux-et-economie.md` (le jeu), `docs/systeme/questions.md` (le juge),
+> `docs/systeme/ubumark.md` (l'écriture), `docs/systeme/base-de-donnees.md` (épure du jour),
+> `docs/pratiques/nouveau-defi.md` (écrire une épure). **Plus tard** : une deuxième campagne
+> ([futurs-chantiers.md](../../wip/futurs-chantiers.md)).
 
-_Mis à jour le 2026-12-24, lot 3 : outil et modèles en prod (0.176.0), modèles publiés, liste du jour à déployer._
-
-- **État** : étapes 1 à 4 finies, récréation mergée (#4519), le jeu `/games/epures` est en prod
-  (0.174.0). Lot 2 : juge prêt (#4521, #4523), 3 modèles dans `scripts/questions/epures-lot2` (§ Les modèles du
-  lot 2), **publiés** en prod (2026-12-24), ajoutés à `MODELES_DU_JOUR`. Épure du jour et classement : en prod (0.175.0).
-- **Prochaine action** : lot 3 mergé (#4562), rangé et publié en prod (2026-12-24). Après le `deploy:prod` : vérifier l'épure du
-  jour en prod, puis fin de chantier (versement, archivage) ou deuxième campagne (lots 2 et 3), à trancher par David.
-- **En attente de David** : un `deploy:prod`, plutôt le soir (liste du jour de 14 constructions, peut changer la figure en cours).
-- **Pièges** : ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d`
-  (les messages du juge la citent) ; points cachés non comptés comme départ ; tout point dont la solution se
-  sert doit être dans la fenêtre ; centre d'un cercle : `c = cercle_circonscrit(A, B, D)`, jamais un centre
-  O caché (« déjà dans la figure »).
-- **Worktree** : aucun.
-
-Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 3 de
-[jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
+Démarche : [nouveau-defi.md](../../pratiques/nouveau-defi.md) · piste 3 de
+[jeux-mathematiques-idees.md](../../wip/jeux-mathematiques-idees.md).
 
 ## Le relevé (2026-12-21)
 
@@ -238,7 +231,7 @@ n'alimente pas le suivi des points ; Python et Blockly, corrigés par l'appli, n
 **Modèles publiés** : 4 898, dont 430 cartes de cours, 4 347 avec un point, **121 sans point** (ni suivi ni
 paquet Programme ; la fiche de révision et la trace existent). Les 7 épures ont un point.
 
-Déjà décidé ([ADR 0038](../adr/0038-contenu-d-une-trace.md)) : une trace par essai ; jamais le tracé d'une figure.
+Déjà décidé ([ADR 0038](../../adr/0038-contenu-d-une-trace.md)) : une trace par essai ; jamais le tracé d'une figure.
 
 ### Règle générale (2026-12-23)
 
@@ -248,7 +241,7 @@ Déjà décidé ([ADR 0038](../adr/0038-contenu-d-une-trace.md)) : une trace par
 - **Demandé par David** : une règle commune pour les essais du même jour, acquis **et** révisions.
 - **Validé par David (2026-12-23)** : acquis (série et point) = dernière réponse du jour par modèle, réussites
   sur deux jours différents ; révisions = chaque réponse compte partout (fin du « meilleur du jour »,
-  [ADR 0016](../adr/0016-auto-evaluation-meilleur-resultat-du-jour.md)).
+  [ADR 0016](../../adr/0016-auto-evaluation-meilleur-resultat-du-jour.md)).
 - **Simulé sur le vrai moteur FSRS** (prochaine révision, question revue à 46 jours) : juste 163 j ; 10 justes
   le même jour 163 j ; ratée 3 j ; ratée puis juste 3 j ; 3 ratées puis juste 1 j ; ratée puis juste au
   « meilleur du jour » 163 j. L'abus qui motivait l'ADR 0016 (se déclarer juste plusieurs fois pour
@@ -261,7 +254,7 @@ Déjà décidé ([ADR 0038](../adr/0038-contenu-d-une-trace.md)) : une trace par
 
 **Tranché par David (« je valide », 2026-12-23)** :
 
-- **Q1** compte comme du travail : oui ([ADR 0060](../adr/0060-reponses-comptees-partout-acquis-sur-deux-jours.md)).
+- **Q1** compte comme du travail : oui ([ADR 0060](../../adr/0060-reponses-comptees-partout-acquis-sur-deux-jours.md)).
 - **Q2** jouable sans compte ; gains (et classement, plus tard) réservés aux élèves connectés.
 - **Q3** campagne de 20 épures, les 20 variations des 7 modèles publiés ; avancement dans le navigateur.
 - **Q4** épure du jour et classement de l'école : **après le lot 2** (7 constructions, la même reviendrait chaque semaine).

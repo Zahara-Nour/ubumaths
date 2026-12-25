@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-25, après la mise en prod de la v0.178.0._
+_Mis à jour le 2026-12-25, à la clôture._
 
-- **État** : PR 1 à 8 mergées (#4446, #4452, #4463, #4472, #4497, #4499, #4544, #4576), toutes vues en vrai. PR 7 vérifiée par la v0.177.0, PR 8 par la v0.178.0 (2026-12-25) : Type Check repris de `main` et sauté, « CI Summary » vert, 6 shards serveur (237 à 379 s), 4 shards client (308 à 384 s), CI de la version 503 s contre 664 s le matin. Axes recomptés (dernière section) : 1, 2, 3, 5, 6, 7 faits ; **4 et 8 ni faits ni tranchés**.
-- **Prochaine action** : selon la réponse de David sur les axes 4 et 8 : soit les faire (worktree neuf, phase 0 d'abord), soit clore : versement de la doc dans `docs/systeme/` et `docs/pratiques/`, archivage du journal.
-- **En attente de David** : (1) axe 4, filtre `paths` des tests d'intégration sur PR (12 % des minutes de runner, 71 PR sur 97 les déclenchaient le 2026-12-22) : l'examiner, ou l'abandonner ? (2) ensuite axe 8, `deploy:prod` qui relit toutes les 10 s au lieu de 30 : le faire, ou l'abandonner ? Une question à la fois. Dit le 2026-12-25 : la référence des durées (`pnpm durees`) n'a pas de ligne pour « Server Tests (shard n/6) » ni « Client Tests (browser, shard n/4) » ; elle n'est changée que par lui.
-- **Pièges en cours** : pas de `maintenance:on|off` pendant qu'une version est retenue par Vercel (non essayé) ; ne jamais relancer la CI d'une version dépassée ; un job de tests rouge « Calcul des tests liés en échec » se relance (si l'échec revient : étiquette `ci-complete` puis « Re-run all jobs », pas « Re-run failed jobs ») ; vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`) ; un rouge de `suite-entiere-main.yml` est rejoué au passage suivant, qui peut venir 2 à 7 heures plus tard (créneaux sautés par GitHub) ; un test qui lit les séries doit écrire `scripts/series/chapitres` en clair ; une autre session tient `ubumaths-wt-faille-parse5` : ne pas y toucher.
-- **Worktree / branche** : aucun (retirés par `pnpm pr:merger 4576`). Une suite se fait dans un worktree neuf.
+- **État** : **chantier clos le 2026-12-25.** PR 1 à 8 mergées (#4446, #4452, #4463, #4472, #4497, #4499, #4544, #4576), toutes vues en vrai (PR 7 sur la v0.177.0, PR 8 sur la v0.178.0). Axes 1, 2, 3, 5, 6, 7 faits ; axes 4 et 8 mesurés puis abandonnés par David le 2026-12-25.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien. La référence des durées (`pnpm durees`) n'a pas de ligne pour « Server Tests (shard n/6) » ni « Client Tests (browser, shard n/4) » ; elle n'est changée que par lui.
+- **Pièges** : versés dans `docs/pratiques/environnement-de-dev.md` (§ GitHub, § Ce qu'on pourrait améliorer) et `docs/pratiques/git-workflow.md`.
+- **Worktree / branche** : aucun.
 
 ## La demande (David, 2026-12-22)
 
@@ -418,3 +418,35 @@ Demandée par David. Run de la CI : 51769708561, vert, sans relance. 35 commits 
 | 8. `deploy:prod` : relire toutes les 10 s, ne plus attendre « CI Summary » | **pas fait** : `PAUSE` vaut toujours 30 s dans `scripts/deploy-prod.sh`, et « CI Summary » est le contrôle que Vercel attend depuis la PR 7 |
 
 Les axes 4 et 8 n'ont ni PR ni décision de David dans ce journal : question posée le 2026-12-25 avant toute clôture.
+
+## Axe 4 examiné : tests d'intégration sur les PR (2026-12-25)
+
+Demandé par David. Mesure seule, rien de changé. Période : du 2026-12-20 au 2026-12-25 matin, 237 PR mergées.
+
+- **Passages** : 191 passages de `nightly-integration.yml` lancés par des PR (155 branches), 4 540 minutes de runner.
+- **Le filtre `paths` n'est pas le coût.** Un passage lancé pour rien coûte deux jobs de 50 s (« Integration paths filter », « Integration scope »), soit 308 min sur la période (7 %). Le coût est décidé après, par le job de portée (`scripts/ci-integration-ciblee.sh` puis `scripts/ci-integration-touches.ts`, en place depuis le 2026-11-21) : suite complète en 4 shards, ou seulement les tests atteints.
+- **Suite complète : 147 passages sur 191, 4 137 min (91 %)**, 28 min de runner par passage ; shard 4/4 le plus long (médiane 558 s, 49 fois plus de 10 min). Tests ciblés : 39 passages, 86 min.
+- **Pourquoi la suite complète** (raison écrite par le job de portée) : 127 fois un fichier « ni code, ni doc, ni test d'intégration » ; 20 fois des tests réellement atteints, trop nombreux pour un seul shard ; 2 fois un fichier supprimé ou renommé.
+- **Les 127, par fichiers hors `src/` de la PR** (124 rattachés à leur PR, fichiers de la PR dans son état final) :
+  - 76 avec une migration (`supabase/migrations/`), dont 23 où c'est le seul fichier hors `src/` ;
+  - 9 avec `package.json` ou le lockfile seuls ;
+  - **21 où il n'y a que des fichiers que la suite ne lit pas a priori** : `e2e/` seul (13), `scripts/` seul (3), `data/` et `scripts/` (4), `.claude/` et `scripts/` (1). Environ 590 min, 13 % des minutes d'intégration. À vérifier fichier par fichier contre la fermeture des imports (certains `scripts/` et `data/` sont lus par la suite) ;
+  - le reste : mélanges avec migration, `tests/helpers/`, fixtures, `nightly-integration.yml` lui-même.
+- **Lecture** : l'axe tel qu'écrit le 2026-12-22 (resserrer `paths`) ne rapporte presque rien. Le gain possible est dans la règle de portée : tenir pour neutres les fichiers hors `src/` que la suite n'atteint pas (`e2e/`, `.claude/`, scripts non importés par la suite), au lieu de partir en suite complète au premier d'entre eux. Les PR à migration restent en suite complète (règles d'accès, schéma) : pas proposé.
+
+**Décision de David (2026-12-25) : axe 4 abandonné.** À « prépare-t-on la phase 0 de la version étroite (`e2e/`, `.claude/`, scripts non importés tenus pour neutres) ? », David a répondu non. Rien n'est changé à la règle de portée.
+
+## Axe 8 examiné : relectures de `deploy:prod` (2026-12-25)
+
+Mesure seule, rien de changé.
+
+- **« Ne plus attendre CI Summary » : sans objet depuis la PR 7.** Vercel retient la version sur ce contrôle ; le script ne peut pas conclure avant lui.
+- **Les ~45 s du 2026-12-22 venaient de trois boucles** de 30 s (CI, construction Vercel, bascule). Depuis la PR 7, Vercel et la bascule durent 0 à 1 s (`mises-en-prod.csv`, v0.176.0 à v0.178.0) : il reste une seule boucle.
+- **Attente mesurée entre la fin de la CI chez GitHub et la suite du script** : 28 s sur la v0.177.0 (07:01:49 → 07:02:17), 5 s sur la v0.178.0 (10:29:50 → 10:29:55). Attendu avec 30 s : 15 s en moyenne ; avec 10 s : 5 s. Gain : 10 s en moyenne, 20 s au plus, sur une mise en prod de 8 à 11 minutes.
+- **Coût** : une ligne (`PAUSE`, `scripts/deploy-prod.sh`), trois fois plus de lectures chez GitHub (sans effet sur les quotas), mais du code : branche, PR, CI.
+
+**Décision de David (2026-12-25) : axe 8 abandonné** (« on abandonne 8 »).
+
+## Clôture (2026-12-25)
+
+Versement : la doc durable avait suivi chaque PR (`docs/pratiques/environnement-de-dev.md`, `docs/pratiques/git-workflow.md`, ADR 0021). Ajoutés à la clôture, dans `environnement-de-dev.md` : les pièges des shards et de la suite entière, la mesure de la v0.178.0, les deux axes écartés avec leurs chiffres, et ce qui n'a pas encore été vu (`VERCEL_GIT_PREVIOUS_SHA` après une version retenue). Journal archivé sous `docs/archive/wip/`.
