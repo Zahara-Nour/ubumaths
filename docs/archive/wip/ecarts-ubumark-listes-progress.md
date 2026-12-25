@@ -1,18 +1,17 @@
 ---
 title: Lot d'écarts ubumark-listes (V388)
 date: 2026-12-25
-status: en cours
+status: fini (#4609, 2026-12-25)
 ---
 
 # Lot d'écarts `ubumark-listes`
 
 ## Reprendre ici
 
-- **État** : phase 0 validée par David le 2026-12-25 ; V388 et le second défaut corrigés, revue faite, PR ouverte.
-- **Prochaine action** : merger quand la CI est verte, puis clore le lot (registre, `ecarts-lots.md`, archivage de ce journal).
-- **En attente de David** : rien.
+- **État** : lot fini, V388 clos au registre, #4609 mergée le 2026-12-25. En prod au prochain `deploy:prod`.
+- **Prochaine action** : aucune.
 - **Pièges** : tester au-delà de `src/lib/ubumark` (`worksheets`, `typst`, `questions`) ; corriger seulement le rattachement casserait les tableaux (voir « Second défaut ») ; les lignes vides d'un bloc de code doivent rester.
-- **Worktree** : `../ubumaths-wt-ecarts-ubumark-listes`, branche `fix/ecarts-ubumark-listes`.
+- **Worktree** : retiré par `pr:merger`.
 
 ## Phase 0 (validée par David le 2026-12-25)
 
