@@ -52,7 +52,7 @@ L'idée est de calculer une même aire de deux façons : d'un seul coup, puis mo
    Les trois égalités sont donc vraies pour tous les réels ~a~ et ~b~, même négatifs ou nuls. La figure fait voir l'égalité, le calcul la démontre dans tous les cas.
 
 5.
-   a. On fait apparaître des nombres simples, ici ~100~ et ~50~ :
+   a. On fait apparaitre des nombres simples, ici ~100~ et ~50~ :
 
       $$\begin{align*} 103^2 &= (100+3)^2 \\ &= 10\,000+600+9 \\ &= 10\,609 \end{align*}$$
 

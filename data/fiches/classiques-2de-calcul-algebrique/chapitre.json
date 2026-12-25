@@ -21,17 +21,9 @@
       "id": "93f2261e-b00d-40a2-84f6-8f5663a87795",
       "nom": "expressions fractionnaires"
     },
-    "pythagore": {
-      "id": "67a8665d-7ee5-43df-8ed0-9230d57035df",
-      "nom": "Théorème de Pythagore"
-    },
     "aires": {
       "id": "8f71054a-d8a4-429f-8829-b6eead9c6cd8",
       "nom": "Aires"
-    },
-    "volumes": {
-      "id": "773d6f5c-62be-43a9-93bf-30d1b7cdf906",
-      "nom": "Volumes"
     },
     "perimetres": {
       "id": "390f3077-a13b-4556-9e85-e304a77c71c5",
@@ -64,6 +56,38 @@
     "puissances": {
       "id": "0440f40d-9150-4dc7-915d-a473affcbcae",
       "nom": "Puissances : calculs"
+    },
+    "isoler": {
+      "id": "25b5d574-e6e9-4faf-bb44-330281429eea",
+      "nom": "isoler une variable"
+    },
+    "substitution": {
+      "id": "2c5a0016-5e1d-47da-b482-298ef55fe954",
+      "nom": "substitution"
+    },
+    "longueurs": {
+      "id": "8e87ba03-9ea5-4fba-b274-bb4a23d2db8d",
+      "nom": "calcul de longueurs"
+    },
+    "reciproque": {
+      "id": "4d461e9a-831c-4079-b4cd-33d705bded3f",
+      "nom": "réciproque"
+    },
+    "cubePave": {
+      "id": "c89807d4-9675-4618-8c93-e548d36cc5e8",
+      "nom": "cube et pavé"
+    },
+    "disque": {
+      "id": "940cf7df-187e-4bf9-baca-c6f0fd529954",
+      "nom": "disque"
+    },
+    "triangles": {
+      "id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+      "nom": "triangles"
+    },
+    "parite": {
+      "id": "1a3ed5f7-33e6-4cb5-8dcc-f334f2a99287",
+      "nom": "pair ou impair"
     }
   },
   "notions": [

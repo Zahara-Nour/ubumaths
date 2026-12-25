@@ -48,8 +48,8 @@
       "category": "application",
       "noeuds": [
         "developpement",
-        "volumes",
         "identites",
+        "cubePave",
         "contreExemple"
       ],
       "themes": [
@@ -70,7 +70,8 @@
       "en_title": "Pythagoras proved with areas",
       "category": "application",
       "noeuds": [
-        "pythagore",
+        "longueurs",
+        "reciproque",
         "identites",
         "aires"
       ],
@@ -92,8 +93,9 @@
       "en_title": "The lunes of Hippocrates",
       "category": "application",
       "noeuds": [
-        "aires",
-        "pythagore",
+        "disque",
+        "longueurs",
+        "triangles",
         "factorisation",
         "racines"
       ],
@@ -116,10 +118,11 @@
       "en_title": "The belt around the Earth",
       "category": "application",
       "noeuds": [
-        "litteral",
-        "perimetres",
+        "isoler",
+        "substitution",
         "developpement",
-        "aires"
+        "perimetres",
+        "disque"
       ],
       "themes": [
         "Calcul littéral",
@@ -142,7 +145,7 @@
         "comparaison",
         "identites",
         "racines",
-        "pythagore"
+        "longueurs"
       ],
       "themes": [
         "Calcul littéral",
@@ -189,7 +192,8 @@
         "identites",
         "primalite",
         "puissances",
-        "disjonction"
+        "disjonction",
+        "parite"
       ],
       "themes": [
         "Calcul littéral",
