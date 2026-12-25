@@ -1,0 +1,33 @@
+{
+  "fiche": "Équations : premier degré · Pour aller plus loin",
+  "fiche_en": "Equations: linear · Going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Au-delà du programme",
+      "position": 1,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "Les cent volailles",
+      "en_title": "The hundred fowls",
+      "category": "recherche",
+      "noeuds": [
+        "diophantiennes",
+        "isoler",
+        "multiples",
+        "disjonction",
+        "boucleFor"
+      ],
+      "themes": [
+        "Équations et inéquations",
+        "Divisibilité et division euclidienne"
+      ],
+      "note": "Équations du premier degré en nombres entiers (diophantiennes) : au programme de Terminale maths expertes, pas de Seconde ; l'énoncé guide l'élimination d'une inconnue et n'utilise que la définition d'un multiple."
+    }
+  ]
+}
