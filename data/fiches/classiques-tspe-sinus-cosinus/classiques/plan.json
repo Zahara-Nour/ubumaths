@@ -1,0 +1,70 @@
+{
+	"fiche": "Fonctions trigonométriques · Grands classiques",
+	"fiche_en": "Trigonometric functions · Great classics",
+	"sections": [
+		{
+			"id": "S1",
+			"title": "Trouver le meilleur angle",
+			"position": 1,
+			"en": "Finding the best angle"
+		},
+		{
+			"id": "S2",
+			"title": "Répéter et osciller",
+			"position": 2,
+			"en": "Repeating and oscillating"
+		}
+	],
+	"exercises": [
+		{
+			"key": "C01",
+			"section": "S1",
+			"title": "La gouttière qui transporte le plus d'eau",
+			"en_title": "The gutter that carries the most water",
+			"category": "application",
+			"noeuds": ["derivees", "extremums", "longueurs", "equations"],
+			"themes": ["Fonctions trigonométriques", "Optimisation"],
+			"points": ["TSPE-454", "TSPE-459", "TSPE-457"]
+		},
+		{
+			"key": "C02",
+			"section": "S1",
+			"title": "L'échelle dans le couloir à angle droit",
+			"en_title": "The ladder in the right-angled corridor",
+			"category": "application",
+			"noeuds": ["derivees", "extremums", "longueurs", "composees", "point"],
+			"themes": ["Fonctions trigonométriques", "Optimisation"],
+			"points": ["TSPE-454", "TSPE-459", "TSPE-600", "TSPE-413", "TSPE-573"]
+		},
+		{
+			"key": "C03",
+			"section": "S1",
+			"title": "Où se placer pour voir un tableau ?",
+			"en_title": "Where should you stand to look at a painting?",
+			"category": "application",
+			"noeuds": ["derivees", "extremums", "angles"],
+			"themes": ["Fonctions trigonométriques", "Optimisation", "Géométrie : mesures"],
+			"points": ["TSPE-600", "TSPE-459", "TSPE-416"]
+		},
+		{
+			"key": "C04",
+			"section": "S2",
+			"title": "La touche cosinus de la calculatrice",
+			"en_title": "The cosine key of the calculator",
+			"category": "application",
+			"noeuds": ["derivees", "pointFixe", "comparaisonSuites", "tvi", "inequationsLn"],
+			"themes": ["Fonctions trigonométriques", "Limites de suites", "Continuité et TVI"],
+			"points": ["TSPE-454", "TSPE-600", "TSPE-430", "TSPE-432", "TSPE-578", "TSPE-596"]
+		},
+		{
+			"key": "C05",
+			"section": "S2",
+			"title": "Les oscillations amorties",
+			"en_title": "Damped oscillations",
+			"category": "application",
+			"noeuds": ["derivees", "parite", "comparaison", "composees", "inequationsExp"],
+			"themes": ["Fonctions trigonométriques", "Exponentielle", "Limites de fonctions"],
+			"points": ["TSPE-454", "TSPE-413", "TSPE-598", "TSPE-600", "TSPE-582", "TSPE-595"]
+		}
+	]
+}
