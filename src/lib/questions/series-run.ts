@@ -29,16 +29,26 @@ export function buildSeriesRun(result: TestResult, runId: string): SeriesRunPayl
 	};
 }
 
-/** `true` : enregistré (ou déjà reçu). `false` : à renvoyer, avec le même `runId`. */
-export async function sendSeriesRun(assignmentId: string, run: SeriesRunPayload): Promise<boolean> {
+/**
+ * - `saved` : enregistré (ou déjà reçu) ;
+ * - `gone` : la série n'est plus donnée à cet élève, renvoyer ne servirait à rien ;
+ * - `retry` : panne ou réseau coupé, à renvoyer avec le même `runId`.
+ */
+export type SeriesRunOutcome = 'saved' | 'gone' | 'retry';
+
+export async function sendSeriesRun(
+	assignmentId: string,
+	run: SeriesRunPayload
+): Promise<SeriesRunOutcome> {
 	try {
 		const response = await fetch(`/api/series/dons/${assignmentId}/passages`, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify(run)
 		});
-		return response.ok;
+		if (response.ok) return 'saved';
+		return response.status === 403 || response.status === 404 ? 'gone' : 'retry';
 	} catch {
-		return false;
+		return 'retry';
 	}
 }

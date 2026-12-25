@@ -32,14 +32,15 @@ describe('sendSeriesRun', () => {
 	afterEach(() => vi.unstubAllGlobals());
 
 	it.each([
-		['enregistré', async () => new Response('{}', { status: 201 }), true],
-		['refusé', async () => new Response('{}', { status: 500 }), false],
+		['enregistré', async () => new Response('{}', { status: 201 }), 'saved'],
+		['panne', async () => new Response('{}', { status: 500 }), 'retry'],
+		['série retirée', async () => new Response('{}', { status: 404 }), 'gone'],
 		[
 			'réseau coupé',
 			async () => {
 				throw new TypeError('Failed to fetch');
 			},
-			false
+			'retry'
 		]
 	])('%s → %s', async (_nom, reponse, attendu) => {
 		vi.stubGlobal('fetch', reponse);

@@ -213,6 +213,13 @@ describe('série donnée', () => {
 		await expect.element(page.getByText('Commencer')).toBeVisible();
 	});
 
+	it('échéance : le jour choisi par le prof, jamais le lendemain', async () => {
+		await render(WorkItemCard, {
+			item: makeItem('series', { dueAt: '2027-01-12T23:59:59.999Z' })
+		});
+		await expect.element(page.getByText('Pour le mardi 12 janvier')).toBeVisible();
+	});
+
 	it('faite : le meilleur résultat et « Refaire »', async () => {
 		await render(WorkItemCard, {
 			item: makeItem('series', {

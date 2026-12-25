@@ -512,6 +512,13 @@ export const GET: RequestHandler = async ({ locals }) => {
 			updated_at: profile.updated_at
 		};
 
+		// Titre des séries données : `series` est fermée à l'élève, la fonction ne rend que les siennes
+		const { data: seriesTitles, error: titlesError } = await supabase.rpc(
+			'get_my_series_assignments'
+		);
+		if (titlesError) throw new Error(`titres des séries illisibles : ${titlesError.message}`);
+		const givenTitles = new Map((seriesTitles ?? []).map((row) => [row.id, row.title]));
+
 		const exportData = {
 			// Metadata
 			_metadata: {
@@ -550,7 +557,10 @@ export const GET: RequestHandler = async ({ locals }) => {
 				mastery: mastery,
 				flashcard_decks: flashcardDecks,
 				automaths_sessions: testSessions,
-				series_donnees: givenSeries,
+				series_donnees: givenSeries.map((given) => ({
+					...given,
+					title: givenTitles.get(given.id) ?? null
+				})),
 				series_passages: seriesRuns
 			},
 

@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-25, ouverture du chantier._
+_Mis à jour le 2026-12-25, avant la PR._
 
-- **État** : phase 0 validée par David, rien de mergé
-- **Prochaine action** : tests rouges, puis migration, API, fenêtre « Donner », « Mon travail »
-- **En attente de David** : rien
-- **Pièges** : la fin d'une série libre n'écrit plus de séance depuis le 2026-11-11 (N13) : ne pas réécrire dans `test_sessions`
+- **État** : tout est codé, testé, revu (sécurité et code) et vu à l'écran ; doc système à jour
+- **Prochaine action** : PR, CI, merge, puis `pnpm db:migrate` depuis `main` (question d'accès tranchée, tests rouges sans la migration)
+- **En attente de David** : la mise en ligne (`pnpm deploy:prod`), à sa demande
+- **Pièges** : la fin d'une série libre n'écrit plus de séance depuis le 2026-11-11 (N13) : ne pas réécrire dans `test_sessions` ; une notification = un seul élève (sa ligne lui est lisible en entier)
 - **Worktree / branche** : `../ubumaths-wt-donner-serie`, `feat/donner-serie`
 
 ## Demande et phase 0 (validées par David le 2026-12-25)

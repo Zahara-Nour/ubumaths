@@ -36,7 +36,7 @@
 		Puzzle
 	} from '@lucide/svelte';
 	import { resolvePath } from '#lib/navigation/resolve-path.ts';
-	import { formatDistanceToNow } from 'date-fns';
+	import { format, formatDistanceToNow } from 'date-fns';
 	import { fr } from 'date-fns/locale';
 	import { formatDeadline } from '#lib/utils/dates.ts';
 	import { cn } from '#lib/utils.ts';
@@ -139,6 +139,12 @@
 	const dateLabel = $derived.by(() => {
 		if (item.status === 'done' && item.doneAt) {
 			return `Fait ${formatDistanceToNow(new Date(item.doneAt), { locale: fr, addSuffix: true })}`;
+		}
+		if (item.dueAt && item.source === 'series') {
+			// Une date sans heure, stockée en fin de journée UTC : lue telle quelle, sinon l'heure
+			// de Paris la ferait glisser au lendemain (comme HomeworkItemCard)
+			const day = new Date(`${item.dueAt.slice(0, 10)}T12:00:00`);
+			return `Pour le ${format(day, 'EEEE d MMMM', { locale: fr })}`;
 		}
 		if (item.dueAt) {
 			return formatDeadline(item.dueAt, 'detailed');

@@ -55,14 +55,8 @@ beforeEach(async () => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
-async function finir(don: string | null) {
-	const params = new URLSearchParams({
-		[SERIES_LINK_PARAM]: encodeSeriesParam([{ templateId: TEMPLATE_ID, quantity: 1, delay: 20 }]),
-		mode: 'typing',
-		...(don && { don })
-	});
-	url.current = new URL(`http://localhost/automaths/test?${params}`);
-	await render(Page, { data: { user: { id: 'eleve' } } } as never);
+/** Retourne la carte de cours, puis « Réussi » : la série (une question) est finie */
+async function jouerCarte() {
 	await vi.waitFor(() =>
 		expect(
 			document.querySelector(
@@ -70,7 +64,6 @@ async function finir(don: string | null) {
 			)
 		).not.toBeNull()
 	);
-	expect(passages).toEqual([]);
 	document
 		.querySelector<HTMLElement>(
 			'[data-testid="typing-card"] [role="button"], [data-testid="typing-card"] button'
@@ -81,6 +74,17 @@ async function finir(don: string | null) {
 	);
 	document.querySelector<HTMLElement>('[data-self-assess="found"]')!.click();
 	await expect.element(screen.getByText('Série terminée')).toBeVisible();
+}
+
+async function finir(don: string | null) {
+	const params = new URLSearchParams({
+		[SERIES_LINK_PARAM]: encodeSeriesParam([{ templateId: TEMPLATE_ID, quantity: 1, delay: 20 }]),
+		mode: 'typing',
+		...(don && { don })
+	});
+	url.current = new URL(`http://localhost/automaths/test?${params}`);
+	await render(Page, { data: { user: { id: 'eleve' } } } as never);
+	await jouerCarte();
 }
 
 describe('série donnée', () => {
@@ -98,6 +102,25 @@ describe('série donnée', () => {
 		await expect.element(bouton).not.toBeInTheDocument();
 		expect(passages).toHaveLength(2);
 		expect(passages[1].runId).toBe(passages[0].runId);
+	});
+
+	it('échec puis « Recommencer » : les deux passages partent, dans l’ordre', async () => {
+		statuts = [500, 201, 201];
+		await finir(DON);
+		await expect.element(screen.getByRole('button', { name: 'Réessayer' })).toBeVisible();
+		await screen.getByRole('button', { name: /Recommencer/ }).click();
+		await jouerCarte();
+		await vi.waitFor(() => expect(passages).toHaveLength(3));
+		expect(passages[1].runId).toBe(passages[0].runId);
+		expect(passages[2].runId).not.toBe(passages[0].runId);
+		await expect.element(screen.getByRole('button', { name: 'Réessayer' })).not.toBeInTheDocument();
+	});
+
+	it('série retirée entre-temps : le dire, sans « Réessayer »', async () => {
+		statuts = [404];
+		await finir(DON);
+		await expect.element(screen.getByText(/t’a retiré cette série/)).toBeVisible();
+		await expect.element(screen.getByRole('button', { name: 'Réessayer' })).not.toBeInTheDocument();
 	});
 
 	it.each([null, 'abc'])('don %s : rien ne part', async (don) => {

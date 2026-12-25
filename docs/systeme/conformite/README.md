@@ -250,6 +250,11 @@ l'export ne plante pas mais renvoie ces catégories **systématiquement vides**.
 > base (`deleted_at`, sans dire qui a supprimé), sans plafond. Lus au client service, filtrés sur
 > l'identité de la session. Une lecture en échec rend 500. `format_version` inchangé (`1.4`).
 >
+> ➕ **2026-12-25.** `activite.series_donnees` et `activite.series_passages` exportent les séries données
+> à l'élève (titre, échéance, consigne) et ses passages terminés (`series_assignments`,
+> `series_assignment_runs`), effacés en cascade avec le compte. Une lecture en échec rend 500.
+> `format_version` inchangé (`1.4`).
+>
 > ➕ **2026-12-24.** Toutes les listes de l'export sont lues par pages, sans plafond, et toute lecture
 > en échec rend 500 (écart T61 : messages privés coupés à 500, récompenses et traces à 1 000,
 > notifications à 200, pannes rendues en listes vides). `private_messages_sent` porte

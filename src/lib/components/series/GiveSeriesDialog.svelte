@@ -128,6 +128,8 @@
 			});
 			if (!response.ok) {
 				toaster.error(await readApiErrorMessage(response));
+				// Déjà retirée dans un autre onglet : la liste se remet à jour
+				await load(series.id, false);
 				return;
 			}
 			toaster.success(`Série retirée à ${assignment.studentName}`);

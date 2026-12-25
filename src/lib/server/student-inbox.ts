@@ -114,7 +114,7 @@ export async function getStudentWorkInbox(
 		fetchPythonNotebookItems(supabase, userId, classIds),
 		fetchPythonFileItems(supabase, userId, classIds),
 		fetchBlocklyItems(supabase, userId),
-		fetchSeriesItems(supabase, userId),
+		fetchSeriesItems(supabase, userId, classIds),
 		fetchHomeworkItems(supabase, userId)
 	]);
 
@@ -733,10 +733,16 @@ async function fetchBlocklyItems(
 /**
  * Séries données à cet élève (chantier `donner-serie`). « Fait » = un passage terminé, même avec
  * des erreurs ; le titre vient d'une fonction qui ne regarde que l'élève connecté.
+ *
+ * Élève d'une seule classe (cours particulier) : la série suit son emploi du temps, elle est
+ * urgente dès qu'elle est due au prochain cours (« Aujourd'hui »).
+ *
+ * Passages illisibles : aucune carte, plutôt qu'une série faite remontrée « à faire ».
  */
 async function fetchSeriesItems(
 	supabase: TypedSupabaseClient,
-	userId: string
+	userId: string,
+	classIds: string[]
 ): Promise<WorkItem[]> {
 	const [given, runs] = await Promise.all([
 		supabase.rpc('get_my_series_assignments'),
@@ -754,11 +760,13 @@ async function fetchSeriesItems(
 			'des passages de série'
 		).catch((error: Error) => {
 			logError('series.runs', error);
-			return [];
+			return null;
 		})
 	]);
 	logError('series.assignments', given.error);
+	if (runs === null) return [];
 	const byAssignment = groupRuns(runs);
+	const classId = classIds.length === 1 ? classIds[0] : null;
 
 	return (given.data ?? []).map<WorkItem>((row) => {
 		const summary = summarizeRuns(byAssignment.get(row.id) ?? []);
@@ -769,7 +777,7 @@ async function fetchSeriesItems(
 			title: row.title,
 			note: row.note,
 			seriesResult: summary.best,
-			classId: null,
+			classId,
 			className: null,
 			via: 'direct',
 			dueAt: homeworkDueAt(row.due_date),

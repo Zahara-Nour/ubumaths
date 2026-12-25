@@ -467,6 +467,31 @@ série du prof sous la forme `flash` (défaut) ou `interactive` ; l'élève la l
 en tire la maîtrise des séries du bloc « Je vérifie que j'ai compris »
 ([cours-et-chapitres.md](cours-et-chapitres.md)).
 
+## Donner une série à des élèves
+
+Bouton « Donner » de « Mes séries » (prof seulement), fenêtre `GiveSeriesDialog` : élèves cochés rangés
+par classe, échéance et consigne facultatives ; la même fenêtre montre qui a la série, son résultat, et
+« Retirer ». Toute une classe : cahier de texte (ADR 0053). Phase 0 validée par David le 2026-12-25.
+
+- **L'élève** la trouve dans « Mon travail » : `/dashboard/student/series/<don>` relit la composition du
+  moment et ouvre `/automaths/test` en Saisie, avec `don=<uuid>` et `depuis=mon-travail`.
+- **« Fait » = toutes les questions répondues dans le même passage**, même avec des erreurs. Arrêt en
+  route : rien n'est écrit, la série reste à faire. Le résultat vient du navigateur (ADR 0001) : **ce
+  n'est pas une note**. Le prof lit le premier passage, le meilleur et les modèles ratés.
+- **Un passage n'est jamais compté deux fois** : `runId` tiré par le navigateur, gardé au renvoi. Envoi
+  en échec : les passages attendent « Réessayer », dans l'ordre. Série retirée entre-temps : c'est dit.
+- **Redonner = retirer d'abord** ; l'avancement repart de zéro, les réponses (`skill_attempts`) restent.
+  Une série donnée ne se supprime pas (`SERIES_GIVEN_MESSAGE`).
+- **Échéance = une date**, lue sans heure ; passée, « en retard » 30 jours. Un élève d'une seule classe
+  suit son emploi du temps pour l'encadré « Aujourd'hui ».
+- Un élève qui quitte sa classe garde ses séries données : elles sont à son nom.
+
+Code : `src/lib/server/series-assignments.ts`, `src/lib/types/series-assignment.ts`,
+`src/lib/questions/series-run.ts`. Routes : `GET`/`POST /api/series/[id]/dons`,
+`DELETE /api/series/[id]/dons/[donId]` (prof), `POST /api/series/dons/[donId]/passages` (élève, 20 par
+minute, 100 passages gardés). Tests : `tests/integration/donner-serie.test.ts` (accès),
+`e2e/verifs/donner-serie.spec.ts` (parcours à l'écran).
+
 ## Le contrôle (noté)
 
 ### Modèle

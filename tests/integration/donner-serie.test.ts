@@ -196,6 +196,7 @@ describe('donner une série à des élèves choisis', () => {
 		await pg.query(
 			`delete from series_assignments where series_id in (select id from series where title like 'zz-don%')`
 		);
+		await pg.query(`delete from notifications where message like '%zz-don%'`);
 		await pg.query(`delete from series where title like 'zz-don%'`);
 		await pg.query(`delete from question_templates where title = 'zz-don-modele'`);
 		await pg.query(`delete from classes where name = 'zz-don-serie'`);
@@ -322,6 +323,37 @@ describe('donner une série à des élèves choisis', () => {
 		expect((await lea.client.from('series').select('id').eq('id', serieId)).data).toEqual([]);
 	});
 
+	it('une notification par élève : personne ne lit qui d’autre a la série', async () => {
+		const serie = await nouvelleSerie('zz-don notification', prof.id!);
+		const corps = { studentIds: [lea.id, tom.id], dueDate: null, note: null };
+		expect((await appeler(donner, prof, { id: serie }, corps)).status).toBe(201);
+		const { data, error } = await lea.client
+			.from('notifications')
+			.select('target_user_ids')
+			.like('message', '%zz-don notification%');
+		expect(error).toBeNull();
+		expect(data).toEqual([{ target_user_ids: [lea.id] }]);
+	});
+
+	it('RLS : le prof ne donne que SA série, à son nom, à un élève d’une classe ; l’admin rien', async () => {
+		const serie = await nouvelleSerie('zz-don policy', prof.id!);
+		const ligne = { series_id: serie, student_id: lea.id!, assigned_by: prof.id! };
+		const refus = [
+			[prof, { ...ligne, student_id: horsClasse.id! }],
+			[prof, { ...ligne, student_id: admin.id! }],
+			[prof, { ...ligne, series_id: serieAdminId }],
+			[prof, { ...ligne, assigned_by: admin.id! }],
+			[admin, { ...ligne, assigned_by: admin.id! }],
+			[admin, { ...ligne, series_id: serieAdminId, assigned_by: admin.id! }]
+		] as const;
+		for (const [qui, valeur] of refus) {
+			const { error } = await qui.client.from('series_assignments').insert(valeur);
+			expect(error?.code).toBe('42501');
+		}
+		// La même ligne, permise : les refus ne viennent pas d'autre chose
+		expect((await prof.client.from('series_assignments').insert(ligne)).error).toBeNull();
+	});
+
 	it('RLS : l’élève n’écrit ni don ni passage, n’efface rien', async () => {
 		const { rows } = await pg.query(
 			'select id from series_assignments where series_id = $1 and student_id = $2',
@@ -334,6 +366,11 @@ describe('donner une série à des élèves choisis', () => {
 			correct_answers: 10
 		});
 		expect(passage.error?.code).toBe('42501');
+		const runs = () => lea.client.from('series_assignment_runs');
+		expect(
+			(await runs().update({ correct_answers: 10 }).eq('student_id', lea.id!)).error?.code
+		).toBe('42501');
+		expect((await runs().delete().eq('student_id', lea.id!)).error?.code).toBe('42501');
 		const don = await lea.client
 			.from('series_assignments')
 			.insert({ series_id: serieId, student_id: lea.id!, assigned_by: lea.id! });
