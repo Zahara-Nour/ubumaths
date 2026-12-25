@@ -8,12 +8,12 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : les deux fiches sont rédigées, relues page par page (français et anglais) ; simulation et essai local réussis ; PR ouverte.
-- **Prochaine action** : PR mergée, puis `--publier` par David, contrôle en base et PDF, clôture du lot.
-- **En attente de David** : après le merge et `git pull`, depuis le dépôt principal :
+- **État** : les deux fiches sont rédigées, relues page par page (français et anglais) ; simulation et essai local réussis ; PR #4608 mergée (2026-12-25). Rien n'est encore écrit en prod.
+- **Prochaine action** : après le `--publier` de David : contrôle en base et PDF, clôture du lot.
+- **En attente de David** : lancer, depuis le dépôt principal :
   `! pnpm classiques:creer data/fiches/classiques-tspe-sinus-cosinus --publier`.
 - **Pièges** : ni formules d'addition, ni fonction tangente dans « Grands classiques » ; `\varphi` et `\varepsilon` cassent le PDF.
-- **Worktree** : `../ubumaths-wt-classiques-tspe-sinus-cosinus`, branche `feat/classiques-tspe-sinus-cosinus`.
+- **Worktree** : retiré après le merge ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
