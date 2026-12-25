@@ -31,8 +31,9 @@ interface Place {
 	colonne: number;
 }
 
-// Largeur d'une page A4, en points
+// Largeur et hauteur d'une page A4, en points
 const A4_LARGEUR_PT = 595.28;
+const A4_HAUTEUR_PT = 841.89;
 const PAGE_A4 = '#set page(paper: "a4")';
 const FIN_EN_TETE = '// ubumark: fin de l’en-tête\n';
 // Seule police mathématique chargée ici ; sans elle, une vraie formule ne compile pas
@@ -93,11 +94,16 @@ async function placer(
 	{
 		colonnes,
 		remplissage,
-		colonneDeDepart = 1
-	}: { colonnes: number; remplissage: number; colonneDeDepart?: number }
+		colonneDeDepart = 1,
+		paysage = false
+	}: { colonnes: number; remplissage: number; colonneDeDepart?: number; paysage?: boolean }
 ): Promise<Record<string, Place>> {
 	let source = generateTypst(parseMarkdown(markdown));
-	source = remplacer(source, PAGE_A4, `#set page(paper: "a4", columns: ${colonnes})`);
+	source = remplacer(
+		source,
+		PAGE_A4,
+		`#set page(paper: "a4", flipped: ${paysage}, columns: ${colonnes})`
+	);
 	const depart = colonneDeDepart === 2 ? '#colbreak()\n' : '';
 	source = remplacer(
 		source,
@@ -121,7 +127,10 @@ async function placer(
 		'\n#context for m in query(<sonde>) [#metadata((m.value, m.location().page(), m.location().position().x / 1pt)) <place>]\n';
 	const lignes = await interroger<[string, number, number]>(source);
 	return Object.fromEntries(
-		lignes.map(([nom, page, x]) => [nom, { page, colonne: x > A4_LARGEUR_PT / 2 ? 2 : 1 }])
+		lignes.map(([nom, page, x]) => [
+			nom,
+			{ page, colonne: x > (paysage ? A4_HAUTEUR_PT : A4_LARGEUR_PT) / 2 ? 2 : 1 }
+		])
 	);
 }
 
@@ -421,6 +430,13 @@ describe('calcul sur plusieurs lignes (V400)', () => {
 		for (const sonde of ['INTRO', 'L901', 'L904']) {
 			expect(p[sonde], sonde).toEqual({ page: 2, colonne: 1 });
 		}
+	}, 120_000);
+
+	it('même calcul : entier en portrait, coupé en paysage où il ne tiendrait pas', async () => {
+		const portrait = await placer(calcul(20), { colonnes: 2, remplissage: 14 });
+		expect([portrait.L901.colonne, portrait.L920.colonne]).toEqual([2, 2]);
+		const paysage = await placer(calcul(20), { colonnes: 2, remplissage: 6, paysage: true });
+		expect([paysage.L901.colonne, paysage.L920.colonne]).toEqual([1, 2]);
 	}, 120_000);
 
 	it('trop long pour une colonne : se coupe encore', async () => {

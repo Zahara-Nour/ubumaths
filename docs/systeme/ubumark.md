@@ -441,8 +441,9 @@ restait à gauche). Tests : `generators/__tests__/paragraphe-colle-typst.test.ts
 compilé, texte des pages lu par pdfjs).
 
 **Calcul sur plusieurs lignes, jamais coupé** (V400, 2026-12-25) : la grille d'un `align*` ou d'un
-calcul centré est dans un `block(breakable: false)` (`centeredCalculation`). Au-delà de
-`MAX_UNBROKEN_ROWS` (12 lignes), il pourrait ne tenir dans aucune colonne : il se coupe comme avant.
+calcul centré passe par `ubu-calcul` (en-tête de lisibilité), qui la mesure : bloc insécable jusqu'à 55 % de la
+hauteur de page. Plus haute, elle pourrait ne tenir dans aucune colonne (paysage, grande taille) :
+elle se coupe comme avant.
 La phrase qui l'annonce suit la règle ci-dessus. Tests : `generators/__tests__/coupures-colonnes.test.ts`.
 
 **Formule dans du gras** (`**le volume est divisé par $27$**`, V401, 2026-12-25) : le parseur pose

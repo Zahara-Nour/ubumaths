@@ -8,6 +8,9 @@
  * `KaTeX_Size…`), flèches (SVG), barres de fraction et de racine (CSS). Une feuille
  * adoptée les épaissit (cf. `mathlive-no-strike.ts`).
  *
+ * Seuls les SVG sans épaisseur propre : le trait de `\\cancel` ou d'`\\enclose` a la sienne,
+ * en pixels, et 30 y couvriraient la formule.
+ *
  * Sans `!important` : les barres propres à un jeu de polices (`mathlive-fonts.ts`)
  * l'emportent.
  *
@@ -16,7 +19,7 @@
 
 const BOLD_RULES = `
 [class*="ML__delim-size"], .ML__delim-mult { -webkit-text-stroke: 0.03em currentColor; }
-.ML__latex svg { stroke: currentColor; stroke-width: 30; }
+.ML__latex svg:not([stroke-width]) { stroke: currentColor; stroke-width: 30; }
 .ML__frac-line::after, .ML__sqrt-line::before { min-height: 0.07em; }
 `;
 

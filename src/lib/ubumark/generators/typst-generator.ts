@@ -273,11 +273,16 @@ export function generateTypst(ast: DocumentNode, options: TypstTranspilerOptions
  *    (`TYPST_BREAK_MARKER`, posé avant la chaîne collée) est dans la dernière
  *    colonne de sa page — x + 2 × largeur dépasse la largeur de la page. Une seule
  *    colonne : toujours vrai. Pas encore de marqueur (premier passage) : vrai ;
+ *  - `ubu-calcul(it)` : calcul sur plusieurs lignes, insécable tant qu'il tient dans 55 %
+ *    de la hauteur de page (paysage et grande taille compris). Plus haut, il pourrait ne
+ *    tenir dans aucune colonne et déborderait : il se coupe. Mesuré à la largeur de la
+ *    colonne quand un marqueur `<ubu-coupure>` la donne.
  *  - `ubu-code` : ligne de code trop large repliée en retrait (cf. code-typst.ts).
  */
 const PDF_READABILITY_HEADER = [
 	'#show math.equation.where(block: false): set text(top-edge: "bounds", bottom-edge: "bounds")',
 	'#let ubu-colle() = { let m = query(selector(<ubu-coupure>).before(here())); if m.len() == 0 { return true }; let d = m.last(); let w = if page.flipped { page.height } else { page.width }; type(w) != length or d.location().position().x + 2 * d.value > w }',
+	'#let ubu-calcul(it) = context { let m = query(selector(<ubu-coupure>).before(here())); let t = if m.len() == 0 { measure(it) } else { measure(width: m.last().value, it) }; let h = if page.flipped { page.width } else { page.height }; block(breakable: type(h) == length and t.height > 0.55 * h, it) }',
 	'#let ubu-item(num, body, w: "a)", tete: none, avant: ()) = { block(sticky: true, above: 1.5em, below: 0pt); v(0pt, weak: true); context { let n = measure(w).width + 0.5em; let d = 0.5em; let devant = []; for (m, l) in avant.rev() { let r = d + measure(m).width; devant = [#h(-r)#m#h(d)] + devant; d += measure(l).width + 0.5em }; let ligne(x) = [#h(-n)#devant#box(width: n - 0.5em, align(end, num))#h(0.5em)#x]; pad(left: n, if tete == none { ligne(body) } else { block(sticky: ubu-colle(), ligne(tete)); body }) }; v(0pt, weak: true); block(above: 0pt, below: 1.5em) }',
 	'#let ubu-item-bloc(num, body, w: "a)") = { block(sticky: true, above: 1.5em, below: 0pt); v(0pt, weak: true); context { let n = measure(w).width + 0.5em; pad(left: n, { block(sticky: true, above: 0pt, below: 0pt, place(top + left, dx: -n, box(width: n - 0.5em, align(end, num)))); v(0pt, weak: true); body }) }; v(0pt, weak: true); block(above: 0pt, below: 1.5em) }',
 	...CODE_TYPST_DEFINITIONS,
@@ -1377,8 +1382,7 @@ function generateAlignedGrid(rows: string[], relationEnColonne = false): string 
   row-gutter: 1em,
   align: (right + horizon, center + horizon, left + horizon, left + horizon),
 ${gridRows.join(',\n')}
-)`,
-		rows.length
+)`
 	);
 }
 
@@ -1409,22 +1413,16 @@ function generateSimpleAlignGrid(rows: string[]): string {
   row-gutter: 1em,
   align: (right + horizon, left + horizon),
 ${gridRows.join(',\n')}
-)`,
-		rows.length
+)`
 	);
 }
 
 /**
- * Lignes d'un calcul gardé d'un seul tenant : douze lignes de fractions font environ
- * 17 cm, moins qu'une colonne (A4 partout, ADR 0030). Au-delà, il pourrait ne tenir dans
- * aucune colonne et déborderait de la page : il se coupe comme avant.
+ * Calcul sur plusieurs lignes, centré, jamais coupé entre deux colonnes ou pages (V400).
+ * `ubu-calcul` (en-tête de lisibilité) le mesure : trop haut, il se coupe comme avant.
  */
-const MAX_UNBROKEN_ROWS = 12;
-
-/** Calcul sur plusieurs lignes, centré, jamais coupé entre deux colonnes ou pages (V400) */
-function centeredCalculation(grid: string, rowCount: number): string {
-	if (rowCount > MAX_UNBROKEN_ROWS) return `#align(center)[${grid}]`;
-	return `#align(center)[#block(breakable: false)[${grid}]]`;
+function centeredCalculation(grid: string): string {
+	return `#align(center)[#ubu-calcul[${grid}]]`;
 }
 
 // ============================================================================
@@ -4006,7 +4004,7 @@ function cellContentWithoutCode(
 		);
 		const inner = content.slice(open + 2, close);
 		parts.push(
-			`#strong[${cellContentWithoutCode(inner, language, genericFunctions, capitalPairs)}]`
+			`#strong[${masked.slice(open, close) === content.slice(open, close) ? '' : BOLD_MATH_RULE}${cellContentWithoutCode(inner, language, genericFunctions, capitalPairs)}]`
 		);
 		lastIndex = close + 2;
 	}
@@ -4064,6 +4062,9 @@ function cellMarkedContent(
 	parts.push(cellPlainContent(content.slice(lastIndex), language, genericFunctions, capitalPairs));
 	return parts.join('');
 }
+
+/** Dans un gras de cellule qui contient une formule : police mathématique grasse (V401) */
+const BOLD_MATH_RULE = '#show math.equation: set text(weight: "bold");';
 
 /** Formules d'une cellule (`$…$`, `~…~`), masquées avant de chercher un marquage */
 const CELL_MATH_SPANS = /\$[^$\n]+\$|(?<![\\~])~(?!~)[^~\n]+~(?!~)/g;

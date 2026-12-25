@@ -49,5 +49,8 @@ _Mis à jour le 2026-12-25._
 - Fiche de référence après correctif : aucun calcul coupé, aucun débord, corrigé de 13 à 14 pages.
 - Règle existante gardée (2026-11-09) : en fin de colonne, la phrase d'annonce reste en bas et le
   calcul commence en haut de la colonne suivante ; en fin de page, ils partent ensemble.
-- Cellule de tableau `**$27$**` : astérisques imprimées, comme avant ; aucun cas réel dans le dépôt,
+- Cellule de tableau, au PDF, gras qui contient une formule (`**$27$**`, `**total $27$**`) : astérisques imprimées, comme avant ; aucun cas réel dans le dépôt,
   pas d'écart inscrit.
+- Revue `code-reviewer` : trait de `\cancel` en gras illisible (corrigé, test) ; seuil de 12 lignes
+  qui débordait en paysage ou en grande taille (remplacé par une mesure, test) ; gras autour d'un
+  texte coloré dans une cellule, maigre au PDF (corrigé, test).

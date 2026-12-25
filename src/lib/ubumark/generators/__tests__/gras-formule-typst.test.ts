@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { parseMarkdown } from '#lib/ubumark/index.ts';
-import { generateTypst } from '#lib/ubumark/generators/typst-generator.ts';
+import { generateTypst, processTableCellContent } from '#lib/ubumark/generators/typst-generator.ts';
 
 const gras = (formule: string) =>
 	`#{ show math.equation: set text(weight: "bold"); math.bold($${formule}$) };`;
@@ -23,6 +23,12 @@ describe('formule dans du gras (V401)', () => {
 
 	it('écriture maison `~…~`', () => {
 		expect(typst('Donc **~27~**.')).toContain(gras('27'));
+	});
+
+	it('cellule de tableau : gras autour d’un texte coloré qui contient une formule', () => {
+		const regle = '#strong[#show math.equation: set text(weight: "bold");';
+		expect(processTableCellContent('**[$x$]{.orange}**')).toContain(regle);
+		expect(processTableCellContent('**[a]{.orange}** $x$')).not.toContain(regle);
 	});
 
 	it('hors du gras : rien ne change', () => {

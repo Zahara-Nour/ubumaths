@@ -47,4 +47,18 @@ describe('formule dans du gras (V401)', () => {
 		expect(trait(maigre)).toBe(0);
 		expect(trait(grasse)).toBeGreaterThan(0);
 	});
+
+	it('trait de `cancel` : son épaisseur ne change pas, la formule reste lisible', async () => {
+		const formule = String.raw`$\cancel{x+1}$`;
+		const [maigre, grasse] = await formules(`${formule} puis **${formule}**`);
+		expect(style(grasse, 'svg').strokeWidth).toBe(style(maigre, 'svg').strokeWidth);
+	});
+
+	it('flèche de vecteur épaissie', async () => {
+		const formule = String.raw`$\overrightarrow{AB}$`;
+		const [maigre, grasse] = await formules(`${formule} puis **${formule}**`);
+		expect(parseFloat(style(grasse, 'svg').strokeWidth)).toBeGreaterThan(
+			parseFloat(style(maigre, 'svg').strokeWidth)
+		);
+	});
 });
