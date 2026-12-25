@@ -8,8 +8,8 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : conventions, plan et rangement écrits ; rédaction des deux fiches en cours.
-- **Prochaine action** : relire les pages des deux fiches, puis simulation, essai local, PR.
+- **État** : « Pour aller plus loin » rédigée et relue (36 pages) ; « Grands classiques » en cours de rédaction.
+- **Prochaine action** : relire « Grands classiques », puis simulation, essai local, PR.
 - **En attente de David** : rien.
 - **Pièges** : notion « équations de droites » seule (titre composé) ; un seul script commun, ne pas le modifier ; `fiche:verifier` depuis le worktree :
   `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais `git add -f` un dossier entier (PDF et PNG).
@@ -28,7 +28,7 @@ status: en cours
 
 - [x] Conventions, plan, rangement
 - [ ] Rédaction « Grands classiques » (4 exercices, 4 variantes autonomes), pages relues
-- [ ] Rédaction « Pour aller plus loin » (2 exercices, 2 variantes autonomes), pages relues
+- [x] Rédaction « Pour aller plus loin » (2 exercices, 2 variantes autonomes), pages relues
 - [ ] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
