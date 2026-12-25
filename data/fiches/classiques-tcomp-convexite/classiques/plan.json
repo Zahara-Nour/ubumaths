@@ -2,18 +2,46 @@
 	"fiche": "Convexité · Grands classiques",
 	"fiche_en": "Convexity · Great classics",
 	"sections": [
-		{ "id": "S1", "title": "La convexité en économie", "position": 1, "en": "Convexity in economics" }
+		{
+			"id": "S1",
+			"title": "La convexité en économie",
+			"position": 1,
+			"en": "Convexity in economics"
+		}
 	],
 	"exercises": [
 		{
 			"key": "C01",
 			"section": "S1",
 			"title": "La courbe de Lorenz : qui possède quoi ?",
-			"en_title": "The Lorenz curve: who owns what?",
+			"en_title": "The Lorenz curve: who gets what?",
 			"category": "application",
-			"noeuds": ["caracterisations", "inegalites", "seconde", "cumulees", "extremums", "tangente", "tvi", "encadrement"],
-			"themes": ["Convexité", "Statistiques", "Continuité et TVI"],
-			"points": ["TCOMP-260", "TCOMP-261", "TCOMP-262", "TCOMP-352", "TCOMP-265", "TCOMP-229", "TCOMP-231", "TCOMP-339", "TCOMP-235"]
+			"noeuds": [
+				"caracterisations",
+				"convexite",
+				"inegalites",
+				"cumulees",
+				"operations",
+				"extremums",
+				"tvi",
+				"encadrement"
+			],
+			"themes": [
+				"Convexité",
+				"Statistiques",
+				"Continuité et TVI"
+			],
+			"points": [
+				"TCOMP-260",
+				"TCOMP-261",
+				"TCOMP-262",
+				"TCOMP-352",
+				"TCOMP-265",
+				"TCOMP-229",
+				"TCOMP-231",
+				"TCOMP-339",
+				"TCOMP-235"
+			]
 		},
 		{
 			"key": "C02",
@@ -21,9 +49,26 @@
 			"title": "Pourquoi s'assurer ?",
 			"en_title": "Why take out insurance?",
 			"category": "application",
-			"noeuds": ["inegalites", "caracterisations", "seconde", "esperance", "loi"],
-			"themes": ["Convexité", "Variables aléatoires"],
-			"points": ["TCOMP-260", "TCOMP-259", "TCOMP-352", "TCOMP-265", "TCOMP-229"]
+			"noeuds": [
+				"inegalites",
+				"caracterisations",
+				"convexite",
+				"seconde",
+				"operations",
+				"esperance",
+				"loi"
+			],
+			"themes": [
+				"Convexité",
+				"Variables aléatoires"
+			],
+			"points": [
+				"TCOMP-260",
+				"TCOMP-259",
+				"TCOMP-352",
+				"TCOMP-265",
+				"TCOMP-229"
+			]
 		}
 	]
 }

@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : conventions, plan et rangement écrits ; rédaction en cours.
-- **Prochaine action** : rédiger les deux exercices, vérifier les pages, `classiques:creer` en simulation puis `--essai-local`, PR.
-- **En attente de David** : rien.
+- **État** : fiche rédigée et relue (2 exercices, guidés et autonomes, FR et EN), simulation et essai local réussis ; PR ouverte.
+- **Prochaine action** : merger la PR une fois la CI verte, puis demander `--publier` à David ; après l'écriture, contrôle en base et PDF.
+- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-tcomp-convexite --publier`.
 - **Pièges** : pas de logarithme (chapitre suivant), pas d'indice de Gini ni d'aire (chapitre d'intégration).
 - **Worktree** : `ubumaths-wt-classiques-tcomp-convexite`, branche `feat/classiques-tcomp-convexite`.
 
@@ -29,7 +29,7 @@ status: en cours
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction (2 exercices, 2 variantes autonomes), pages relues
-- [ ] Simulation, essai local
+- [x] Rédaction (2 exercices, 2 variantes autonomes), pages relues
+- [x] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
