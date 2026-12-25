@@ -11,13 +11,13 @@ status: en cours
 _Mis à jour le 2026-12-25._
 
 - **État** : deux fiches rédigées et relues page par page (français et anglais), simulation sur la prod et essai local réussis ;
-  PR ouverte.
-- **Prochaine action** : après le merge et la commande de David, contrôler en base et régénérer les PDF
+  #4646 mergée. Pas encore écrites en prod.
+- **Prochaine action** : après la commande de David, contrôler en base et régénérer les PDF
   (`scripts/fiches/regen-depuis-base.ts`), puis clore le lot dans [classiques-lots.md](classiques-lots.md).
-- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-tcomp-suites --publier`.
+- **En attente de David** : depuis le dépôt principal, `! pnpm classiques:creer data/fiches/classiques-tcomp-suites --publier`.
 - **Pièges** : ni récurrence ni logarithme (hors programme, ou chapitre suivant) ; `fiche:verifier` depuis le worktree :
   `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais `git add -f` un dossier entier (PDF et PNG).
-- **Worktree** : `../ubumaths-wt-classiques-tcomp-suites`, branche `feat/classiques-tcomp-suites`.
+- **Worktree** : retiré ; la suite se fait dans le dépôt principal (doc seule).
 
 ## Décisions
 
@@ -35,7 +35,7 @@ _Mis à jour le 2026-12-25._
 - [x] Rédaction « Grands classiques » (4 exercices, 4 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (1 exercice, 1 variante autonome), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
+- [x] PR mergée (#4646)
 - [ ] `--publier` par David, contrôle en base et PDF
 
 ## À regarder à la relecture (David)
