@@ -1,17 +1,18 @@
 ---
 title: Chantier classiques-tspe-convexite — grands classiques de « Convexité » (Tle spé)
 date: 2026-12-25
-status: en cours, rédaction
+status: rédigé, à écrire en prod
 ---
 
 # Chantier classiques-tspe-convexite — grands classiques de « Convexité » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : conventions, plan et rangement écrits ; « Pour aller plus loin » rédigée et relue ; « Grands
-  classiques » en cours de rédaction (agent).
-- **Prochaine action** : `pnpm fiche:verifier` sur `classiques/`, relire les pages, `pnpm classiques:creer`, PR.
-- **En attente de David** : rien.
+- **État** : les deux fiches sont rédigées et relues (énoncés, corrigés, deux langues), simulation et essai local réussis.
+- **Prochaine action** : après le merge et l'écriture en prod, contrôle en base et PDF
+  (`scripts/fiches/regen-depuis-base.ts`), « fait » dans `classiques-lots.md`, journal archivé.
+- **En attente de David** : après le merge, depuis le dépôt principal à jour,
+  `! pnpm classiques:creer data/fiches/classiques-tspe-convexite --publier`.
 - **Pièges** : `\varepsilon` et `\varphi` font échouer le PDF ; pas de logarithme (chapitre suivant).
 - **Worktree** : `../ubumaths-wt-classiques-tspe-convexite`, branche `feat/classiques-tspe-convexite`.
 
@@ -29,8 +30,8 @@ status: en cours, rédaction
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction « Grands classiques » (3 exercices, 3 variantes autonomes), pages relues
+- [x] Rédaction « Grands classiques » (3 exercices, 3 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (2 exercices, 1 variante autonome), pages relues
-- [ ] Simulation, essai local
+- [x] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF

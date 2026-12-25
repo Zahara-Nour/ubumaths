@@ -25,9 +25,12 @@
       "noeuds": [
         "inflexion",
         "seconde",
-        "tangente",
+        "convexite",
+        "caracterisations",
         "composees",
-        "extremums"
+        "operations",
+        "extremums",
+        "tangente"
       ],
       "themes": [
         "Convexité",
@@ -52,7 +55,8 @@
       "noeuds": [
         "inegalites",
         "caracterisations",
-        "tangente"
+        "tangente",
+        "tvi"
       ],
       "themes": [
         "Convexité",
@@ -72,10 +76,12 @@
       "en_title": "Conjecturing and proving an nth derivative",
       "category": "application",
       "noeuds": [
-        "derivees",
+        "derivation",
         "seconde",
         "structure",
-        "inflexion"
+        "inflexion",
+        "operations",
+        "extremums"
       ],
       "themes": [
         "Dérivation",

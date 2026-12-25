@@ -52,6 +52,14 @@
     "moyenne": {
       "id": "7855ef87-35da-4b40-b1dc-6df8bdf88589",
       "nom": "moyenne"
+    },
+    "derivation": {
+      "id": "ccfd8ed9-1edf-411b-a540-f41afd66103a",
+      "nom": "Dérivation"
+    },
+    "tvi": {
+      "id": "5e07bbe6-5657-4873-a2a1-225d3124682b",
+      "nom": "valeurs intermédiaires"
     }
   },
   "notions": [
