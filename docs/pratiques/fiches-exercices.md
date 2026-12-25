@@ -258,6 +258,10 @@ Produit scalaire dans l'espace, Terminale spécialité (2026-12-25, brouillons) 
 l'espace · Grands classiques »** `be3bc82b` (2 sections, 4 ex.) et **« Orthogonalité et distances dans l'espace · Pour
 aller plus loin »** `431a7e5a` (2 sections, 2 ex.) — sources dans `data/fiches/classiques-tspe-espace-produit-scalaire/`.
 
+Nombres réels, 2de (2026-12-25, brouillons) : **« Ensembles de nombres · Grands classiques »** `11f9a6bc` (2 sections,
+5 ex.) et **« Ensembles de nombres · Pour aller plus loin »** `c2167fb5` (1 section, 1 ex.) — sources dans
+`data/fiches/classiques-2de-nombres-reels/`.
+
 Terminale spécialité : **« Continuité »** (2026-12-02, notion Continuité de la branche Fonctions) —
 technique `cfc5339b` (6 sections, 12 ex.) et applications `bdd6939a` (5 sections, 6 ex., dont 3
 avec une variante `autonomous` ; courbes et tableaux en blocs natifs, sans image), brouillons —

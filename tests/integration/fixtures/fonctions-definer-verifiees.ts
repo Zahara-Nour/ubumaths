@@ -586,7 +586,8 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	},
 	'award_weekly_best_bonuses(p_week_start date, p_week_end date)': {
 		categorie: 'admin',
-		justification: 'rôle admin de auth.uid() exigé (NULL = tâche planifiée)'
+		justification:
+			'rôle admin de auth.uid() exigé, sans profil refusé (auth.uid() NULL = tâche planifiée)'
 	},
 	'close_school_year(p_school_year_id uuid)': {
 		categorie: 'admin',
