@@ -1,0 +1,23 @@
+{
+  "grade": "2",
+  "noeuds": {
+    "inequationsPQ": { "id": "643eeae7-a419-4e25-8481-63bfe0c39a80", "nom": "Inéquations : produit et quotient" },
+    "tableauSignes": { "id": "38aa84a9-03fc-4cbe-8ea6-d9035e251b4d", "nom": "tableau de signes" },
+    "inequationProduit": { "id": "38df7701-00d0-4de9-aa37-ba9bd728d012", "nom": "inéquation produit" },
+    "inequationQuotient": { "id": "7c57ad6a-aa3a-4c55-8a84-be948bd6b4b6", "nom": "inéquation quotient" },
+    "comparaison": { "id": "2472a2e3-5807-4054-848d-8030f45ce821", "nom": "comparaison et encadrement" },
+    "fractionnaires": { "id": "93f2261e-b00d-40a2-84f6-8f5663a87795", "nom": "expressions fractionnaires" },
+    "identites": { "id": "ad32128c-7476-443e-89e3-1a9b301e9e2f", "nom": "identités remarquables" },
+    "factorisation": { "id": "2c0359a2-edd8-4827-9dcc-b36e5de3d43f", "nom": "factorisation" },
+    "fonctionInverse": { "id": "c787b75d-e412-4b0b-a7dd-4987f18c2499", "nom": "Fonction inverse" },
+    "contreExemple": { "id": "b30f8ceb-58d1-4d97-a319-45bb6dd9fc55", "nom": "contre-exemple" },
+    "disjonction": { "id": "58f09eb0-1e34-4241-b10b-77d6b07a065f", "nom": "disjonction de cas" },
+    "equivalence": { "id": "0cd5774a-31b9-4b3f-9a9d-75dee0a31d05", "nom": "équivalence" },
+    "boucleFor": { "id": "62ad4a4b-d704-423e-99fc-54c6f2e701a8", "nom": "boucle bornée" },
+    "inequationsSecondDegre": { "id": "600a88c8-4245-4105-a587-bcccb20d079d", "nom": "Inéquations : second degré" },
+    "formes": { "id": "41026638-14a2-4b1c-8767-85e1ea185d3f", "nom": "formes" },
+    "signeTrinome": { "id": "c0113c26-326a-42de-b261-1025cde739e1", "nom": "signe" }
+  },
+  "notions": ["inequationsPQ"],
+  "deja_en_base": []
+}

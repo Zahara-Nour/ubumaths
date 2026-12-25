@@ -1,0 +1,20 @@
+{
+  "fiche": "Inéquations : produit et quotient · Pour aller plus loin",
+  "fiche_en": "Inequalities: product and quotient · Going further",
+  "sections": [
+    { "id": "S1", "title": "Vers la 1re", "position": 1, "en": "Towards Year 12" }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "Le signe d'un trinôme sans le discriminant",
+      "en_title": "The sign of a quadratic without the discriminant",
+      "category": "recherche",
+      "noeuds": ["inequationsSecondDegre", "signeTrinome", "formes", "tableauSignes", "factorisation", "identites"],
+      "themes": ["Second degré", "Équations et inéquations"],
+      "points": ["1SPE-246", "1SPE-249", "1SPE-250", "1SPE-251", "1SPE-254"],
+      "explique": "La forme canonique d'un trinôme : l'énoncé la construit sur un exemple, puis en tire le signe avec un tableau de signes."
+    }
+  ]
+}
