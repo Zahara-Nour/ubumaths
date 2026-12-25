@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V388 · L267 · M82 · C71 · D62 · T62 · E125
+Derniers numéros : V390 · L267 · M82 · C71 · D62 · T62 · E125
 
 ## Écarts
 
@@ -864,3 +864,5 @@ Derniers numéros : V388 · L267 · M82 · C71 · D62 · T62 · E125
 - V388 · bug visible · ubumark · Dans une sous-question (liste à deux niveaux), un paragraphe écrit après une liste à puces, à la marge de la sous-question, est rangé dans la dernière puce, à l'écran comme au PDF. Cause : la lecture de la liste (src/lib/ubumark/parser, parseMarkdown), pas le générateur PDF ; juste au premier niveau. Reproduit avec « 1. Un. / 1. A. / 2. Deux cas : / - premier / - second / paragraphe ». Contourné en évitant ce paragraphe · preuve : à la main · à faire
 - L266 · bug latent · tests client · Test instable en CI : calculatrice.svelte.test.ts, K7 « un nom gardé paraît dans Mémoire, s'insère, s'efface, et rouvre avec la page » échoue par « attente trop longue » (ligne 152 : le bandeau aria-label « Mémoire » n'est pas paru 10 s après a=5 puis Entrée). Vu une fois le 2026-12-25 sur la PR #4601, qui ne change que scripts/durees/reference.json (run 51780270398, shard client 3/4, suite entière : 1 échec sur 1795 tests). Même famille que L206 (K7-N3), dont l'attente avait été portée à 10 s. Cause non cherchée : test trop juste, ou Entrée perdue quand le champ n'a pas encore le focus · preuve : à la main · à faire
 - L267 · bug latent · notifications · le prof (ou l'admin) écrit une notification à plusieurs élèves choisis : une seule ligne pour tous, chaque élève peut y lire l'identifiant des autres (createNotification, pages dashboard/teacher/notifications et dashboard/admin/notifications, sans lien dans l'interface) ; une ligne par élève changerait la liste des envois du prof (getCreatedNotifications), à trancher · preuve : à la main · à faire
+- V389 · bug visible · typst · PDF des fiches, tableau de variations : un zéro de la dérivée placé à une borne du domaine (« \frac{\pi}{2}: z » en dernière valeur) disparaît, la case s'arrête au signe ; le générateur n'écrit que les zéros intérieurs. Vu sur le tableau de S₂ de data/fiches/classiques-tspe-sinus-cosinus/plus-loin (P03, question 4 b) · preuve : à la main · à faire
+- V390 · bug visible · typst · PDF des énoncés : dans une figure, l'étiquette θ s'imprime ϑ alors que les formules du texte impriment θ ; l'étiquette est du texte simple en New Computer Modern (text("θ")), dont le thêta droit a ce dessin. Vu sur data/fiches/classiques-tspe-sinus-cosinus/classiques (C01, C02, C03) ; les corrigés, en Shantell, sont justes · preuve : à la main · à faire
