@@ -173,6 +173,31 @@ describe('chrono.mjs', () => {
 		expect(journal()).toHaveLength(0);
 	});
 
+	it('un SIGTERM reçu dès le lancement de la commande est transmis aussi', async () => {
+		// Le signal part à l'instant où `spawn` rend la main, avant toute autre ligne de
+		// chrono.mjs : sans écoute déjà posée, l'enveloppe meurt seule (code null).
+		const piege = join(racine, 'piege.cjs');
+		writeFileSync(
+			piege,
+			`const cp = require('node:child_process');
+			const vrai = cp.spawn;
+			cp.spawn = (...args) => {
+				const enfant = vrai(...args);
+				process.kill(process.pid, 'SIGTERM');
+				return enfant;
+			};
+			require('node:module').syncBuiltinESMExports();`
+		);
+		const enveloppe = spawn(
+			process.execPath,
+			['--require', piege, CHRONO, 'test-server', 'sleep', '5', '--'],
+			{ cwd: racine, env: env(), stdio: 'ignore' }
+		);
+		const code = await new Promise<number | null>((r) => enveloppe.on('exit', (c) => r(c)));
+		expect(code).toBe(128 + 15);
+		expect(journal()).toHaveLength(0);
+	});
+
 	it('commande introuvable : 127', () => {
 		expect(lancer(CHRONO, ['test-server', 'commande-qui-n-existe-pas', '--']).status).toBe(127);
 		expect(journal()).toHaveLength(0);
