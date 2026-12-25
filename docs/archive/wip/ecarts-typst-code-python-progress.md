@@ -7,7 +7,7 @@ _Mis à jour le 2026-12-25._
 - **État** : clos. #4598 mergée le 2026-12-25, V382 barré, pas encore en prod.
 - **Prochaine action** : aucune.
 - **Versé** : `docs/systeme/ubumark.md` (« Ligne de code trop large ») et `docs/systeme/fiches-et-pdf.md`.
-- **Non vérifié** : le PDF des carnets Python (`notebook-generator.ts`) a son propre bloc de code.
+- **Suite (2026-12-25)** : même défaut confirmé dans le PDF des carnets Python (cellules de code et tests), corrigé à la demande de David, branche `fix/carnets-code-replie`.
 
 ## Relevé
 

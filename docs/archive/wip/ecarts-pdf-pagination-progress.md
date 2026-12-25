@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-25._
+_Mis à jour le 2026-12-25, lot clos._
 
-- **État** : cause trouvée, correctif et tests écrits, mesuré sur toutes les fiches en base.
-- **Prochaine action** : merger la PR, puis clore le lot (registre, `ecarts-lots.md`, archiver ce journal).
+- **État** : clos. V385 corrigé par #4600 (mergée le 2026-12-25), barré au registre. Durable versé dans `docs/systeme/ubumark.md` (§ Collé en fin de page seulement).
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
 - **Pièges** : `compile-prod.mjs` n'affiche pas l'avertissement « layout did not converge » ; le lire par `runWithWorld` + `compile` (comme `coupures-colonnes.test.ts`).
-- **Worktree** : `../ubumaths-wt-ecarts-pdf-pagination`, branche `fix/ecarts-pdf-pagination`.
+- **Worktree** : retiré.
 
 ## Journal
 
