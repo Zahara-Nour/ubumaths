@@ -1,0 +1,51 @@
+{
+  "fiche": "Loi binomiale · Pour aller plus loin",
+  "fiche_en": "Binomial distribution · Going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Vers le supérieur",
+      "position": 1,
+      "en": "Towards higher education"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "La loi de Poisson : compter des évènements rares",
+      "en_title": "The Poisson distribution: counting rare events",
+      "category": "recherche",
+      "noeuds": [
+        "poisson",
+        "expression",
+        "comparaison"
+      ],
+      "themes": [
+        "Loi de Poisson",
+        "Loi binomiale",
+        "Limites de suites"
+      ],
+      "note": "Loi de Poisson : approfondissement possible du programme de Terminale spécialité (TSPE-517), pas un attendu ; l'énoncé explique tout."
+    },
+    {
+      "key": "P02",
+      "section": "S1",
+      "title": "La loi hypergéométrique : tirer sans remise",
+      "en_title": "The hypergeometric distribution: drawing without replacement",
+      "category": "recherche",
+      "noeuds": [
+        "combinaisons",
+        "loi",
+        "esperance",
+        "expression"
+      ],
+      "themes": [
+        "Dénombrement",
+        "Variables aléatoires",
+        "Loi binomiale"
+      ],
+      "note": "Loi hypergéométrique : hors programme du lycée ; la démonstration n'utilise que les combinaisons, et l'énoncé explique tout."
+    }
+  ]
+}

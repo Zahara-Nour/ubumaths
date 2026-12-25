@@ -1,0 +1,70 @@
+{
+  "grade": "T_SPE",
+  "noeuds": {
+    "binomiale": {
+      "id": "7f0932c3-16c8-4311-9864-f98d073bef9c",
+      "nom": "Loi binomiale"
+    },
+    "bernoulli": {
+      "id": "77b8ebc6-eb7a-4311-ab17-a07dff35fcb4",
+      "nom": "schéma de Bernoulli"
+    },
+    "expression": {
+      "id": "45aaf8a1-2b9d-4d36-9024-632b682b2cdd",
+      "nom": "expression de la loi"
+    },
+    "fluctuation": {
+      "id": "ebfc9230-6a59-4a79-8693-a7ce2dde2a96",
+      "nom": "intervalle de fluctuation"
+    },
+    "epreuves": {
+      "id": "7f3ef718-852b-456a-bd02-ae574e6a69dc",
+      "nom": "épreuves indépendantes successives"
+    },
+    "totales": {
+      "id": "7cbc2d4e-0a64-44a6-a950-b7e7069fb433",
+      "nom": "probabilités totales"
+    },
+    "loi": {
+      "id": "4e871e12-4abf-4dd3-bea7-933b1d08877b",
+      "nom": "loi d'une variable aléatoire"
+    },
+    "esperance": {
+      "id": "be72fee4-5d32-4494-b9b2-b63c3545e7f7",
+      "nom": "espérance"
+    },
+    "combinaisons": {
+      "id": "45184632-f878-4a46-94a4-cbbf3906a930",
+      "nom": "combinaisons"
+    },
+    "poisson": {
+      "id": "0ef5903a-aa2d-48af-b168-d7cad00ddae5",
+      "nom": "loi de Poisson"
+    },
+    "comparaison": {
+      "id": "ba3205ae-97dc-4c6c-abef-189e283a124a",
+      "nom": "comparaison et encadrement"
+    },
+    "extremums": {
+      "id": "2e77d4d9-646d-495e-b379-b662f7947a4f",
+      "nom": "variations et extremums"
+    },
+    "problemes": {
+      "id": "b6b9da4f-d0f5-495e-828a-286c76dc8192",
+      "nom": "Problèmes de dénombrement"
+    }
+  },
+  "notions": [
+    "binomiale"
+  ],
+  "deja_en_base": [
+    {
+      "id": "20cb8e38-c280-490e-acb5-5666bd1db22d",
+      "titre": "La surréservation"
+    },
+    {
+      "id": "ff4c9b15-c76c-49ba-ab76-83e3a8e0ed98",
+      "titre": "Mélanger les prélèvements avant de dépister une maladie"
+    }
+  ]
+}
