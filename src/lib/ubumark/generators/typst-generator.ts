@@ -862,13 +862,19 @@ function generateList(
 		const head = keepsWithNext(first, second)
 			? `, tete: [${generateParagraph(first as ParagraphNode, options)}]`
 			: '';
-		const itemContent = generateListItemContent(
+		const rawContent = generateListItemContent(
 			head ? { ...item, children: item.children.slice(1) } : item,
 			options,
 			newDepth,
 			after !== '' && !unbreakable,
 			head !== ''
 		);
+		// Élément qui commence par une chaîne (sous-question « 1) a) … », titre) : son
+		// numéro est collé à elle, le marqueur de la chaîne passe donc devant l'élément.
+		// Entre les deux, il partirait avec la chaîne et la décision de `ubu-colle()`
+		// s'inverserait à chaque passage : mise en page qui ne converge pas (V385)
+		const opensChain = rawContent.startsWith(`${TYPST_BREAK_MARKER}\n`);
+		const itemContent = opensChain ? rawContent.slice(TYPST_BREAK_MARKER.length + 1) : rawContent;
 		const content = after ? `${itemContent}\n${after}` : itemContent;
 		// Item qui commence par un bloc (formule centrée, cercle…) : numéro à côté du bloc
 		const helper =
@@ -877,7 +883,7 @@ function generateList(
 		// Numéro et première phrase collés au bloc qui suit (`tete`) : marqueur de
 		// coupure devant l'élément, sauf pour le premier d'une liste qui continue
 		// une chaîne (liste collée au paragraphe qui l'introduit)
-		const marker = head !== '' && !(index === 0 && chained);
+		const marker = (head !== '' || opensChain) && !(index === 0 && chained);
 		return { helper, num: label + head, content, unbreakable, sticky, marker };
 	});
 
