@@ -87,6 +87,14 @@ for (const mode of MODES) {
 	test.describe('téléphone', () => {
 		test.use({ viewport: { width: 390, height: 844 } });
 
+		// « C'est parti ! » demande le plein écran du navigateur : le Firefox sans fenêtre de
+		// Playwright passe alors à 1366 × 768, plus au téléphone. Refusé ici, comme sur iPhone.
+		test.beforeEach(({ page }) =>
+			page.addInitScript(() =>
+				Object.defineProperty(document, 'fullscreenEnabled', { get: () => false })
+			)
+		);
+
 		test(`E121 · téléphone, ${mode} : la barre repliée se voit, sous la question`, async ({
 			page
 		}) => {

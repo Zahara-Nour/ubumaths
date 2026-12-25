@@ -103,7 +103,7 @@ test.beforeAll(async () => {
 	const exSymbols = await createExercise(
 		'Verifs polices',
 		'Calculer.',
-		"$\\frac{a+b}{c} + \\sqrt{x}$ ; $\\mathbb{N} \\mathbb{Z} \\mathbb{R}$ ; $P(A) != P(B)$ ; $\\mathcal{P} \\mathcal{B} \\mathcal{E}$ ; $u \\cdot v$ ; $f''(x)$ ; $é + à + ê$ ; légende $\\mu$ $\\sigma$ ; 1ᵉʳ dans le texte. Coût : $\\text{coût : 5 \\$}$ fin."
+		"$\\frac{a+b}{c} + \\sqrt{x}$ ; $\\mathbb{N} \\mathbb{Z} \\mathbb{R}$ ; $P(A) \\neq P(B)$ ; $\\mathcal{P} \\mathcal{B} \\mathcal{E}$ ; $u \\cdot v$ ; $f''(x)$ ; $é + à + ê$ ; légende $\\mu$ $\\sigma$ ; 1ᵉʳ dans le texte. Coût : $\\text{coût : 5 \\$}$ fin."
 	);
 	const wMixed = await createWorksheet({
 		title: 'Verifs fiche mixte',
