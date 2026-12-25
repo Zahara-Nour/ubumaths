@@ -1,0 +1,49 @@
+{
+  "fiche": "Convexité · Pour aller plus loin",
+  "fiche_en": "Convexity · Going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Vers le supérieur",
+      "position": 1,
+      "en": "Towards higher education"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "L'inégalité de Jensen",
+      "en_title": "Jensen's inequality",
+      "category": "recherche",
+      "noeuds": [
+        "inegalites",
+        "caracterisations",
+        "moyenne"
+      ],
+      "themes": [
+        "Convexité",
+        "Variables aléatoires"
+      ],
+      "note": "Inégalité de Jensen : hors programme du lycée ; la démonstration n'utilise que les tangentes d'une fonction convexe."
+    },
+    {
+      "key": "P02",
+      "section": "S1",
+      "title": "Pourquoi la méthode de Newton double les décimales exactes",
+      "en_title": "Why Newton's method doubles the number of correct decimals",
+      "category": "recherche",
+      "noeuds": [
+        "inegalites",
+        "encadrement",
+        "tangente"
+      ],
+      "themes": [
+        "Convexité",
+        "Continuité et TVI",
+        "Suites"
+      ],
+      "note": "Vitesse de convergence de la méthode de Newton : hors programme du lycée ; l'énoncé rappelle la méthode et la démonstration n'utilise que la position d'une courbe par rapport à ses tangentes."
+    }
+  ]
+}
