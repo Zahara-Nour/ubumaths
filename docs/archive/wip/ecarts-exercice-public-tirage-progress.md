@@ -1,7 +1,7 @@
 ---
 title: Lot ecarts-exercice-public-tirage (V377)
 date: 2026-12-25
-status: corrigé, PR ouverte
+status: clos (#4584)
 ---
 
 # Lot ecarts-exercice-public-tirage — « Nouveau problème » sans effet (V377)
@@ -10,13 +10,13 @@ status: corrigé, PR ouverte
 
 _Mis à jour le 2026-12-25._
 
-- **État** : corrigé et vérifié à l'écran (base locale) ; PR ouverte.
-- **Prochaine action** : CI verte → merge, puis clore le lot (registre, `ecarts-lots.md`, archive).
-- **En attente de David** : rien. Tranché le 2026-12-25 : « je suis tes recos » (« Régénérer » seul).
+- **État** : lot clos, #4584 mergée le 2026-12-25 ; choix de David : « Régénérer » seul.
+- **Prochaine action** : aucune ici.
+- **En attente de David** : un `deploy:prod` ; ensuite barrer V377 au registre.
 - **Pièges** : `ExerciseDisplay` sert aussi à la page élève `/dashboard/student/exercises/[id]`, sans graine
   imposée : « Nouveau problème » y marche et doit y rester. `ecarts-fiches-variables-2` (PR 2 à venir)
   ne touche plus ces boutons.
-- **Worktree** : `../ubumaths-wt-ecarts-exercice-public-tirage`, branche `fix/ecarts-exercice-public-tirage`.
+- **Worktree** : aucun (retiré au merge).
 
 ## Constat
 
