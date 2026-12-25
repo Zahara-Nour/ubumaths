@@ -1,7 +1,7 @@
 We write that the debt is zero after the last instalment. There is no formula for the solution of this equation: we prove that it has only one solution, then we approximate it by bisection.
 
 1.
-   a. Just after instalment number ~n~, the debt is $D_n$. During the next month, it increases by $tD_n$: it becomes $D_n+tD_n=(1+t)D_n=qD_n$. Then €~110~ is paid. **So $D_{n+1}=qD_n-110$.**
+   a. Just after instalment number ~n~, the debt is $D_n$. During the next month, it increases by $tD_n$: it becomes $D_n+tD_n=(1+t)D_n=qD_n$. Then €110 is paid. **So $D_{n+1}=qD_n-110$.**
    b. We apply this relation three times, starting from $D_0=1200$:
 
       $$\begin{align*} D_1 &= 1200q-110 \\ D_2 &= q(1200q-110)-110 \\ &= 1200q^2-110q-110 \\ D_3 &= q(1200q^2-110q-110)-110 \\ &= 1200q^3-110q^2-110q-110 \end{align*}$$
@@ -16,9 +16,9 @@ We write that the debt is zero after the last instalment. There is no formula fo
 
       We divide by ~110~: **$D_{12}=0$ is equivalent to $S(v)=\dfrac{1200}{110}=\dfrac{120}{11}$**.
 
-   d. Each month, the sum is multiplied by ~q~. After ~n~ months, it is worth $v^nq^n=\left(\dfrac{1}{q}\right)^nq^n=1$: **it is worth €~1~**.
+   d. Each month, the sum is multiplied by ~q~. After ~n~ months, it is worth $v^nq^n=\left(\dfrac{1}{q}\right)^nq^n=1$: **it is worth €1**.
 
-      So receiving €~1~ in ~n~ months is equivalent to receiving $v^n$ euros today. The equality $1200=110(v+v^2+\ldots+v^{12})$ says that the twelve instalments, brought back to their value today, are worth exactly the €~1200~ lent.
+      So receiving €1 in ~n~ months is equivalent to receiving $v^n$ euros today. The equality $1200=110(v+v^2+\ldots+v^{12})$ says that the twelve instalments, brought back to their value today, are worth exactly the €1200 lent.
 
 2.
    a. The function ~S~ is a polynomial, so it is differentiable on $[0\,;1]$, and:
@@ -81,14 +81,14 @@ We write that the debt is zero after the last instalment. There is no formula fo
 
       $$\dfrac{D_0+D_1+\ldots+D_{11}}{12}=\dfrac{120}{12t}=\dfrac{10}{t}$$
 
-      With $t\approx0.014977$, **the average debt is about €~668~**.
+      With $t\approx0.014977$, **the average debt is about €668**.
 
-      The seller compares the €~120~ of interest with €~1200~, as if €~1200~ were owed during the whole year. **But part of the debt is paid back each month: it decreases, and on average it is only €~668~.** Paying €~120~ for an average debt of €~668~ is much more than ~10~%.
+      The seller compares the €120 of interest with €1200, as if €1200 were owed during the whole year. **But part of the debt is paid back each month: it decreases, and on average it is only €668.** Paying €120 for an average debt of €668 is much more than ~10~%.
 
 5.
-   a. The purchase costs €~400~ and €~108~ is paid straight away: ~400-108=292~ euros is left. **So the initial debt is €~292~.**
+   a. The purchase costs €400 and €108 is paid straight away: ~400-108=292~ euros is left. **So the initial debt is €292.**
 
-      Then €~100~ is paid three times. As in question 1), the debt after the last payment is zero when:
+      Then €100 is paid three times. As in question 1), the debt after the last payment is zero when:
 
       $$292q^3-100(q^2+q+1)=0$$
 
@@ -111,4 +111,4 @@ We write that the debt is zero after the last instalment. There is no formula fo
 
       Similarly, $T=q^{12}-1=\dfrac{1}{v^{12}}-1$. We calculate $\dfrac{1}{0.9866^{12}}-1\approx0.1757$ and $\dfrac{1}{0.9865^{12}}-1\approx0.1772$. **The annual rate is between ~17.5~% and ~17.8~%.**
 
-      The fee is indeed ~2~% of the price, but it is paid for a debt of €~292~, paid back in only three months. **The argument is misleading: this loan is almost as expensive as the one for the computer.**
+      The fee is indeed ~2~% of the price, but it is paid for a debt of €292, paid back in only three months. **The argument is misleading: this loan is almost as expensive as the one for the computer.**

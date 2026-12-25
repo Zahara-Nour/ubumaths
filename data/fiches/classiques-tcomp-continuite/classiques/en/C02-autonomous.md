@@ -9,5 +9,5 @@ Let $D_k$ be the debt, in euros, just after instalment number ~k~, with $D_0=M$.
    $$v+v^2+\ldots+v^n=\dfrac{M}{m}$$
 
 2. Prove that this equation, with unknown ~v~, has a solution in $]0\,;1[$ if and only if ~nm>M~, and that this solution is then unique. Interpret the condition ~nm>M~.
-3. Write a Python function `taux(M, n, m)` which returns the monthly rate and the annual rate of the loan. Use it for a €~1200~ purchase paid with “~10~% extra”, in ~6~ instalments of €~220~, in ~12~ instalments of €~110~, then in ~24~ instalments of €~55~.
-4. A shop offers to let you pay for a €~400~ purchase in four parts: €~108~ on the day of the purchase (€~100~ and an ~8~-euro fee), then €~100~ in one month, in two months and in three months. “A fee of only ~2~%!” Calculate the annual rate of this loan. Does the percentage of the fee allow us to compare two loans?
+3. Write a Python function `taux(M, n, m)` which returns the monthly rate and the annual rate of the loan. Use it for a €1200 purchase paid with “~10~% extra”, in ~6~ instalments of €220, in ~12~ instalments of €110, then in ~24~ instalments of €55.
+4. A shop offers to let you pay for a €400 purchase in four parts: €108 on the day of the purchase (€100 and an ~8~-euro fee), then €100 in one month, in two months and in three months. “A fee of only ~2~%!” Calculate the annual rate of this loan. Does the percentage of the fee allow us to compare two loans?

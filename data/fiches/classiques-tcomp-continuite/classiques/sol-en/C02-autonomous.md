@@ -59,7 +59,7 @@ We write that the debt is zero after the last instalment. We prove that the equa
    print(taux(1200, 24, 55))
    ```
 
-   In all three cases, €~1320~ is paid back, so ~nm>M~ and the rate exists. We obtain:
+   In all three cases, €1320 is paid back, so ~nm>M~ and the rate exists. We obtain:
 
    | Instalments | $6$ | $12$ | $24$ |
    | --- | --- | --- | --- |
@@ -68,7 +68,7 @@ We write that the debt is zero after the last instalment. We prove that the equa
 
    **Paying “~10~% extra” corresponds to very different annual rates: the shorter the loan, the higher the rate.** The extra sum paid is the same, but the money is available for less time.
 
-4. The purchase costs €~400~ and €~108~ is paid straight away. So the sum borrowed is ~400-108=292~ euros, paid back in ~3~ instalments of €~100~. The instruction `taux(292, 3, 100)` gives $t\approx0.01364$ and $T\approx0.17649$.
+4. The purchase costs €400 and €108 is paid straight away. So the sum borrowed is ~400-108=292~ euros, paid back in ~3~ instalments of €100. The instruction `taux(292, 3, 100)` gives $t\approx0.01364$ and $T\approx0.17649$.
 
    **The annual rate of this loan is about ~17.6~%**, although the fee is only ~2~% of the price.
 

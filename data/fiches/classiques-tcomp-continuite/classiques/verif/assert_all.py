@@ -63,6 +63,8 @@ NUMERO = r"^(\d\.|   [a-d]\.)(?=\s)"
 
 def formules(texte):
     texte = re.sub(r"```(figure|courbe).*?```", "", texte, flags=re.S)
+    # Anglais : « €1200 » en texte (le symbole ne se coupe pas du nombre) = « ~1200~ € » en français
+    texte = re.sub(r"€(\d+)", r"~\1~", texte)
     return sorted(re.findall(r"\$\$.*?\$\$|\$[^$]+\$|~[^~]+~", texte, re.S))
 
 
