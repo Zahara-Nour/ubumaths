@@ -22,9 +22,30 @@
 			"title": "Qui a survécu au Titanic ?",
 			"en_title": "Who survived the Titanic?",
 			"category": "application",
-			"noeuds": ["frequences", "tableau", "listes", "conditions"],
-			"themes": ["Statistiques à deux variables", "Pourcentages et évolutions"],
-			"points": ["2-383", "2-384", "2-485", "2-385", "2-486", "2-386", "2-487", "2-375", "2-387", "2-388"]
+			"noeuds": [
+				"frequences",
+				"tableau",
+				"croises",
+				"effectifs",
+				"listes",
+				"conditions"
+			],
+			"themes": [
+				"Statistiques à deux variables",
+				"Pourcentages et évolutions"
+			],
+			"points": [
+				"2-383",
+				"2-384",
+				"2-485",
+				"2-385",
+				"2-486",
+				"2-386",
+				"2-487",
+				"2-375",
+				"2-387",
+				"2-388"
+			]
 		},
 		{
 			"key": "C02",
@@ -32,9 +53,31 @@
 			"title": "Semmelweis et le lavage des mains",
 			"en_title": "Semmelweis and hand washing",
 			"category": "application",
-			"noeuds": ["frequences", "tableau", "calculsPourcentages", "variationsPourcentage"],
-			"themes": ["Statistiques à deux variables", "Pourcentages et évolutions"],
-			"points": ["2-383", "2-384", "2-485", "2-385", "2-486", "2-386", "2-375", "2-365", "2-367", "2-377", "2-427", "2-428"]
+			"noeuds": [
+				"frequences",
+				"tableau",
+				"effectifs",
+				"variationsPourcentage",
+				"comparaison"
+			],
+			"themes": [
+				"Statistiques à deux variables",
+				"Pourcentages et évolutions"
+			],
+			"points": [
+				"2-383",
+				"2-384",
+				"2-485",
+				"2-385",
+				"2-486",
+				"2-386",
+				"2-375",
+				"2-365",
+				"2-367",
+				"2-377",
+				"2-427",
+				"2-428"
+			]
 		},
 		{
 			"key": "C03",
@@ -42,9 +85,29 @@
 			"title": "Le paradoxe de Simpson : les admissions à Berkeley",
 			"en_title": "Simpson's paradox: admissions at Berkeley",
 			"category": "application",
-			"noeuds": ["frequences", "tableau", "calculsPourcentages", "comparaison"],
-			"themes": ["Statistiques à deux variables", "Pourcentages et évolutions"],
-			"points": ["2-383", "2-384", "2-485", "2-385", "2-486", "2-386", "2-487", "2-375", "2-364", "2-376", "2-276"]
+			"noeuds": [
+				"frequences",
+				"tableau",
+				"effectifs",
+				"calculsPourcentages",
+				"comparaison"
+			],
+			"themes": [
+				"Statistiques à deux variables",
+				"Pourcentages et évolutions"
+			],
+			"points": [
+				"2-383",
+				"2-384",
+				"2-485",
+				"2-385",
+				"2-486",
+				"2-386",
+				"2-375",
+				"2-364",
+				"2-376",
+				"2-276"
+			]
 		}
 	]
 }
