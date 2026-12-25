@@ -1,20 +1,24 @@
+---
+title: Chantier classiques-tspe-loi-binomiale — grands classiques de « Loi binomiale » (Tle spé)
+date: 2026-12-25
+status: clos le 2026-12-25
+---
+
 # Chantier classiques-tspe-loi-binomiale — grands classiques de « Loi binomiale » (Tle spé)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-25._
-
-- **État** : les deux fiches écrites, 74 pages relues (deux langues), simulation et essai local réussis ; PR ouverte.
-- **Prochaine action** : après le merge, contrôle en base (deux fiches en brouillon, 8 exercices, 3 sections, 2 mentions
-  « grand classique »), PDF par `regen-depuis-base.ts`, puis clôture.
-- **En attente de David** : après le merge et `git pull`, depuis le dépôt principal :
-  `! pnpm classiques:creer data/fiches/classiques-tspe-loi-binomiale --publier`.
-- **Pièges** : `E(X) = np` n'est vu qu'au chapitre suivant ; C02, C04 et C06 partagent la majorité, garder leurs angles distincts.
-- **Worktree** : `../ubumaths-wt-classiques-tspe-loi-binomiale`, branche `feat/classiques-tspe-loi-binomiale`.
+- **État** : clos. #4613 mergée, fiches écrites en prod en brouillon le 2026-12-25 : « Grands classiques » `9af03ff5`
+  (6 exercices), « Pour aller plus loin » `d33aee46` (2 exercices) ; 2 exercices marqués « grand classique ». 8 PDF (énoncé et
+  corrigé) régénérés depuis la base, même contenu que les pages relues.
+- **Prochaine action** : aucune.
+- **En attente de David** : relire et publier les brouillons (points à regarder ci-dessous).
+- **Pièges** : `E(X) = np` n'est vu qu'au chapitre suivant ; défauts de l'application inscrits : V391, V392.
+- **Worktree** : encore en place, avec le lien non suivi `scripts/fiches/.venv` ; retrait en attente de l'accord de David.
 
 ## Décisions
 
-- Contenu : [liste de Tle spé](classiques-liste-tspe.md), en entier, sans ajout : six classiques, deux sujets « Vers le supérieur ».
+- Contenu : [liste de Tle spé](../../wip/classiques-liste-tspe.md), en entier, sans ajout : six classiques, deux sujets « Vers le supérieur ».
   Sources et plan : `data/fiches/classiques-tspe-loi-binomiale/`.
 - L'ordre des classiques suit deux sections (jeux ; décisions), pas l'ordre de la liste.
 - Loi de Poisson : approfondissement du programme (TSPE-517), donc note, sans point, comme dans les chapitres précédents.
@@ -39,5 +43,5 @@ _Mis à jour le 2026-12-25._
 - [x] Rédaction « Grands classiques » (6 exercices, 6 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (2 exercices, 2 variantes autonomes), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] PR mergée
+- [x] `--publier` par David, contrôle en base et PDF
