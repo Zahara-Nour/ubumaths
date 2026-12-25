@@ -97,7 +97,7 @@ The first cases suggest a false formula. To find the true one, we count the chor
 
       By adding, we find that $R(n)$ is the sum:
 
-      $$\dbinom{n-1}{0}+\dbinom{n-1}{1}+\dbinom{n-1}{2}+\dbinom{n-1}{3}+\dbinom{n-1}{4}$$
+      $$\begin{align*} &\dbinom{n-1}{0}+\dbinom{n-1}{1}+\dbinom{n-1}{2} \\ &+\dbinom{n-1}{3}+\dbinom{n-1}{4} \end{align*}$$
 
       The sum of **the whole** of row ~n-1~ is $2^{n-1}$, the number of subsets of a set with ~n-1~ elements. If $n\leqslant5$, then $n-1\leqslant4$: the five terms contain the whole row, and the extra terms are zero. **So the conjecture is true up to ~n=5~** (for ~n=1~, $R(1)=1=2^0$).
 

@@ -3,7 +3,7 @@ Développer une puissance, c'est choisir une lettre dans chaque facteur : les co
 1.
    a. On multiplie par $(a+b)$, puis on regroupe :
 
-      $$\begin{align*} (a+b)^3 &= (a^2+2ab+b^2)(a+b) \\ &= a^3+a^2b+2a^2b+2ab^2+ab^2+b^3 \\ &= a^3+3a^2b+3ab^2+b^3 \end{align*}$$
+      $$\begin{align*} (a+b)^3 &= (a^2+2ab+b^2)(a+b) \\ &= a^3+a^2b+2a^2b \\ &+2ab^2+ab^2+b^3 \\ &= a^3+3a^2b+3ab^2+b^3 \end{align*}$$
 
    b. Pour ~n=2~, les coefficients $\dbinom{2}{0}$, $\dbinom{2}{1}$, $\dbinom{2}{2}$ valent ~1~, ~2~, ~1~ : la formule donne $b^2+2ab+a^2$. Pour ~n=3~, les coefficients valent ~1~, ~3~, ~3~, ~1~ : elle donne $b^3+3ab^2+3a^2b+a^3$. **Dans les deux cas, on retrouve le bon développement.**
 
@@ -60,14 +60,14 @@ Développer une puissance, c'est choisir une lettre dans chaque facteur : les co
       Le nombre $\dbinom{n}{k}$ compte les parties à ~k~ éléments. **La somme compte donc toutes les parties d'un ensemble à ~n~ éléments : il y en a $2^n$.**
    b. Pour $a=-1$ et ~b=1~, le terme numéro ~k~ est $\dbinom{n}{k}(-1)^k$, et $(-1+1)^n=0$ car $n\geqslant1$ :
 
-      $$\dbinom{n}{0}-\dbinom{n}{1}+\dbinom{n}{2}-\ldots+(-1)^n\dbinom{n}{n}=0$$
+      $$\dbinom{n}{0}-\dbinom{n}{1}+\dbinom{n}{2}-\ldots+(-1)^n\times\dbinom{n}{n}=0$$
 
       Les termes précédés du signe $+$ sont ceux où ~k~ est pair : leur somme est le nombre de parties dont le nombre d'éléments est pair. Les termes précédés du signe $-$ comptent les autres parties. La différence est nulle : **il y a autant de parties de chaque sorte**, c'est-à-dire $2^{n-1}$.
    c. **Première façon.** On dérive la puissance : $f'(x)=n(1+x)^{n-1}$.
 
       **Seconde façon.** On développe avec ~a=x~ et ~b=1~, puis on dérive chaque terme :
 
-      $$\begin{align*} f(x) &= \dbinom{n}{0}+\dbinom{n}{1}x+\ldots+\dbinom{n}{n}x^n \\ f'(x) &= \dbinom{n}{1}+2\dbinom{n}{2}x+\ldots+n\dbinom{n}{n}x^{n-1} \end{align*}$$
+      $$\begin{align*} f(x) &= \dbinom{n}{0}+\dbinom{n}{1}x+\ldots+\dbinom{n}{n}x^n \\ f'(x) &= \dbinom{n}{1}+2\dbinom{n}{2}x+\ldots+n\times\dbinom{n}{n}x^{n-1} \end{align*}$$
 
       Pour ~x=1~, la première façon donne $n\,2^{n-1}$ et la seconde donne la somme cherchée. **Elles sont égales.**
 

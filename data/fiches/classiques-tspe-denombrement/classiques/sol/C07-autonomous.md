@@ -97,7 +97,7 @@ Les premiers cas suggèrent une formule fausse. Pour trouver la vraie, on compte
 
       En ajoutant, on trouve que $R(n)$ est la somme :
 
-      $$\dbinom{n-1}{0}+\dbinom{n-1}{1}+\dbinom{n-1}{2}+\dbinom{n-1}{3}+\dbinom{n-1}{4}$$
+      $$\begin{align*} &\dbinom{n-1}{0}+\dbinom{n-1}{1}+\dbinom{n-1}{2} \\ &+\dbinom{n-1}{3}+\dbinom{n-1}{4} \end{align*}$$
 
       La somme de **toute** la ligne ~n-1~ est $2^{n-1}$, le nombre de parties d'un ensemble à ~n-1~ éléments. Si $n\leqslant5$, alors $n-1\leqslant4$ : les cinq termes contiennent toute la ligne, et les termes en trop sont nuls. **La conjecture est donc vraie jusqu'à ~n=5~** (pour ~n=1~, $R(1)=1=2^0$).
 

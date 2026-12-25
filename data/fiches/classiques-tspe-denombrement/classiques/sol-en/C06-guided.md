@@ -3,7 +3,7 @@ Expanding a power means choosing a letter in each factor: the coefficients count
 1.
    a. We multiply by $(a+b)$, then we group like terms:
 
-      $$\begin{align*} (a+b)^3 &= (a^2+2ab+b^2)(a+b) \\ &= a^3+a^2b+2a^2b+2ab^2+ab^2+b^3 \\ &= a^3+3a^2b+3ab^2+b^3 \end{align*}$$
+      $$\begin{align*} (a+b)^3 &= (a^2+2ab+b^2)(a+b) \\ &= a^3+a^2b+2a^2b \\ &+2ab^2+ab^2+b^3 \\ &= a^3+3a^2b+3ab^2+b^3 \end{align*}$$
 
    b. For ~n=2~, the coefficients $\dbinom{2}{0}$, $\dbinom{2}{1}$, $\dbinom{2}{2}$ equal ~1~, ~2~, ~1~: the formula gives $b^2+2ab+a^2$. For ~n=3~, the coefficients equal ~1~, ~3~, ~3~, ~1~: it gives $b^3+3ab^2+3a^2b+a^3$. **In both cases, we find the right expansion.**
 
@@ -60,14 +60,14 @@ Expanding a power means choosing a letter in each factor: the coefficients count
       The number $\dbinom{n}{k}$ counts the subsets with ~k~ elements. **So the sum counts all the subsets of a set with ~n~ elements: there are $2^n$ of them.**
    b. For $a=-1$ and ~b=1~, the term number ~k~ is $\dbinom{n}{k}(-1)^k$, and $(-1+1)^n=0$ because $n\geqslant1$:
 
-      $$\dbinom{n}{0}-\dbinom{n}{1}+\dbinom{n}{2}-\ldots+(-1)^n\dbinom{n}{n}=0$$
+      $$\dbinom{n}{0}-\dbinom{n}{1}+\dbinom{n}{2}-\ldots+(-1)^n\times\dbinom{n}{n}=0$$
 
       The terms preceded by the sign $+$ are those where ~k~ is even: their sum is the number of subsets with an even number of elements. The terms preceded by the sign $-$ count the other subsets. The difference is zero: **there are as many subsets of each kind**, that is, $2^{n-1}$.
    c. **First way.** We differentiate the power: $f'(x)=n(1+x)^{n-1}$.
 
       **Second way.** We expand with ~a=x~ and ~b=1~, then we differentiate each term:
 
-      $$\begin{align*} f(x) &= \dbinom{n}{0}+\dbinom{n}{1}x+\ldots+\dbinom{n}{n}x^n \\ f'(x) &= \dbinom{n}{1}+2\dbinom{n}{2}x+\ldots+n\dbinom{n}{n}x^{n-1} \end{align*}$$
+      $$\begin{align*} f(x) &= \dbinom{n}{0}+\dbinom{n}{1}x+\ldots+\dbinom{n}{n}x^n \\ f'(x) &= \dbinom{n}{1}+2\dbinom{n}{2}x+\ldots+n\times\dbinom{n}{n}x^{n-1} \end{align*}$$
 
       For ~x=1~, the first way gives $n\,2^{n-1}$ and the second gives the required sum. **They are equal.**
 

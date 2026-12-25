@@ -33,16 +33,16 @@ Développer une puissance, c'est choisir une lettre dans chaque facteur : les co
       **L'ensemble a $2^n$ parties.**
    b. On prend $a=-1$ et ~b=1~. Comme $n\geqslant1$, $(-1+1)^n=0$ :
 
-      $$\dbinom{n}{0}-\dbinom{n}{1}+\dbinom{n}{2}-\ldots+(-1)^n\dbinom{n}{n}=0$$
+      $$\dbinom{n}{0}-\dbinom{n}{1}+\dbinom{n}{2}-\ldots+(-1)^n\times\dbinom{n}{n}=0$$
 
       Les termes où ~k~ est pair sont précédés du signe $+$ : ils comptent les parties dont le nombre d'éléments est pair. Les autres sont précédés du signe $-$. La différence est nulle : **il y a autant de parties de chaque sorte**, c'est-à-dire $2^{n-1}$.
    c. On pose $f(x)=(1+x)^n$. En dérivant la puissance, $f'(x)=n(1+x)^{n-1}$. En développant d'abord, avec ~a=x~ et ~b=1~, puis en dérivant chaque terme :
 
-      $$f'(x)=\dbinom{n}{1}+2\dbinom{n}{2}x+\ldots+n\dbinom{n}{n}x^{n-1}$$
+      $$f'(x)=\dbinom{n}{1}+2\dbinom{n}{2}x+\ldots+n\times\dbinom{n}{n}x^{n-1}$$
 
       Pour ~x=1~, on obtient :
 
-      $$\dbinom{n}{1}+2\dbinom{n}{2}+\ldots+n\dbinom{n}{n}=n\,2^{n-1}$$
+      $$\dbinom{n}{1}+2\dbinom{n}{2}+\ldots+n\times\dbinom{n}{n}=n\,2^{n-1}$$
 
       C'est le total des nombres d'éléments de toutes les parties. On divise par leur nombre $2^n$, puisqu'elles sont équiprobables :
 

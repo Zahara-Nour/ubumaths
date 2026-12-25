@@ -74,7 +74,9 @@ In each question, the whole art lies in choosing the drawers well: there must be
                   return vus[s], partie
               vus[s] = partie
 
-      print(meme_somme([19, 36, 49, 60, 74, 86, 88, 89, 92, 93]))
+      liste = [19, 36, 49, 60, 74,
+               86, 88, 89, 92, 93]
+      print(meme_somme(liste))
       ```
 
       The program prints `([86, 88], [36, 49, 89])`. **Indeed, $86+88=174$ and $36+49+89=174$.** These two subsets have no element in common.

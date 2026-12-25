@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : conventions, plan et rangement écrits ; rédaction en cours (un agent par fiche).
-- **Prochaine action** : relire les écarts au plan, `pnpm fiche:verifier`, relire chaque page, simulation, essai local, PR.
-- **En attente de David** : rien.
+- **État** : les deux fiches sont écrites, relues page par page (FR et EN) ; simulation prod et essai local réussis ; PR ouverte.
+- **Prochaine action** : merge, `--publier` par David, puis contrôle en base, PDF (`regen-depuis-base.ts`), clôture du lot.
+- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-tspe-denombrement --publier` (dépôt principal, après `git pull`).
 - **Pièges** : `data/` est ignoré par git (`git add -f`).
 - **Worktree** : `../ubumaths-wt-classiques-tspe-denombrement`, branche `feat/classiques-tspe-denombrement`.
 
@@ -22,8 +22,13 @@
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction « Grands classiques » (8 exercices, 8 variantes autonomes), pages relues
-- [ ] Rédaction « Pour aller plus loin » (5 exercices, 5 variantes autonomes), pages relues
-- [ ] Simulation, essai local
+- [x] Rédaction « Grands classiques » (8 exercices, 8 variantes autonomes), pages relues
+- [x] Rédaction « Pour aller plus loin » (5 exercices, 5 variantes autonomes), pages relues
+- [x] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
+
+## Défauts du générateur PDF relevés (registre)
+
+- V393 : fond de cercle ignoré (collier de perles redessiné).
+- V396 : coefficient binomial collé à une lettre (écrit avec `\times`).

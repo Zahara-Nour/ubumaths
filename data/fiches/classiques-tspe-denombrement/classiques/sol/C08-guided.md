@@ -74,7 +74,9 @@ Dans chaque question, tout l'art est de bien choisir les tiroirs : il doit y en 
                   return vus[s], partie
               vus[s] = partie
 
-      print(meme_somme([19, 36, 49, 60, 74, 86, 88, 89, 92, 93]))
+      liste = [19, 36, 49, 60, 74,
+               86, 88, 89, 92, 93]
+      print(meme_somme(liste))
       ```
 
       Le programme affiche `([86, 88], [36, 49, 89])`. **En effet, $86+88=174$ et $36+49+89=174$.** Ces deux parties n'ont pas d'élément commun.

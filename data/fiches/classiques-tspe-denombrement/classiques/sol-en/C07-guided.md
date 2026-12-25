@@ -117,7 +117,7 @@ The first cases suggest a false formula. To find the true one, we count the chor
 
       This equality is still true for ~n~ from ~1~ to ~3~, because the last product is then zero, like $\dbinom{n}{4}$; and, for ~n=1~, so is the first one. We expand:
 
-      $$\begin{align*} n(n-1)(n-2)(n-3) &= (n^2-n)(n^2-5n+6) \\ &= n^4-6n^3+11n^2-6n \end{align*}$$
+      $$\begin{align*} &n(n-1)(n-2)(n-3) \\ &= (n^2-n)(n^2-5n+6) \\ &= n^4-6n^3+11n^2-6n \end{align*}$$
 
       We put everything over ~24~, with $12n(n-1)=12n^2-12n$:
 

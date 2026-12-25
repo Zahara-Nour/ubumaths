@@ -33,16 +33,16 @@ Expanding a power means choosing a letter in each factor: the coefficients count
       **The set has $2^n$ subsets.**
    b. We take $a=-1$ and ~b=1~. Since $n\geqslant1$, $(-1+1)^n=0$:
 
-      $$\dbinom{n}{0}-\dbinom{n}{1}+\dbinom{n}{2}-\ldots+(-1)^n\dbinom{n}{n}=0$$
+      $$\dbinom{n}{0}-\dbinom{n}{1}+\dbinom{n}{2}-\ldots+(-1)^n\times\dbinom{n}{n}=0$$
 
       The terms where ~k~ is even are preceded by the sign $+$: they count the subsets with an even number of elements. The others are preceded by the sign $-$. The difference is zero: **there are as many subsets of each kind**, that is, $2^{n-1}$.
    c. Let $f(x)=(1+x)^n$. Differentiating the power, $f'(x)=n(1+x)^{n-1}$. Expanding first, with ~a=x~ and ~b=1~, then differentiating each term:
 
-      $$f'(x)=\dbinom{n}{1}+2\dbinom{n}{2}x+\ldots+n\dbinom{n}{n}x^{n-1}$$
+      $$f'(x)=\dbinom{n}{1}+2\dbinom{n}{2}x+\ldots+n\times\dbinom{n}{n}x^{n-1}$$
 
       For ~x=1~, we get:
 
-      $$\dbinom{n}{1}+2\dbinom{n}{2}+\ldots+n\dbinom{n}{n}=n\,2^{n-1}$$
+      $$\dbinom{n}{1}+2\dbinom{n}{2}+\ldots+n\times\dbinom{n}{n}=n\,2^{n-1}$$
 
       This is the total of the numbers of elements of all the subsets. We divide by their number $2^n$, since they are equally likely:
 

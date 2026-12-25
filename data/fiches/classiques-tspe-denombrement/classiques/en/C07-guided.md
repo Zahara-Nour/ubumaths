@@ -44,7 +44,7 @@ texte(5, -2.5, "n = 4", couleur="noir")
 4. Where do the powers of ~2~ come from?
    a. Using Pascal's rule, show that, for every integer $n\geqslant2$, $R(n)$ is the sum:
 
-      $$\dbinom{n-1}{0}+\dbinom{n-1}{1}+\dbinom{n-1}{2}+\dbinom{n-1}{3}+\dbinom{n-1}{4}$$
+      $$\begin{align*} &\dbinom{n-1}{0}+\dbinom{n-1}{1}+\dbinom{n-1}{2} \\ &+\dbinom{n-1}{3}+\dbinom{n-1}{4} \end{align*}$$
 
    b. Deduce that $R(n)=2^{n-1}$ for ~n~ from ~2~ to ~5~. What is missing for ~n=6~?
    c. Calculate $R(10)$. Explain this result with the symmetry of row ~9~ of Pascal's triangle.

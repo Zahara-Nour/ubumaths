@@ -19,7 +19,7 @@ We build each hand through successive choices, checking that each hand is obtain
       **There are $3\,744$ full houses.**
    b. We choose the rank of the ~3~ cards, then these cards. The two other ranks form a combination of ~2~ ranks out of the ~12~ remaining. For each of them, there are ~4~ possible cards:
 
-      $$13\times\dbinom{4}{3}\times\dbinom{12}{2}\times4^2=13\times4\times66\times16=54\,912$$
+      $$\begin{align*} 13\times\dbinom{4}{3}\times\dbinom{12}{2}\times4^2 &= 13\times4\times66\times16 \\ &= 54\,912 \end{align*}$$
 
       **There are $54\,912$ hands with three of a kind.**
 
@@ -58,7 +58,7 @@ We build each hand through successive choices, checking that each hand is obtain
 
       We add the nine numbers:
 
-      $$\begin{align*} 40+624+3\,744+5\,108+10\,200 &= 19\,716 \\ 19\,716+54\,912+123\,552+1\,098\,240 &= 1\,296\,420 \\ 1\,296\,420+1\,302\,540 &= 2\,598\,960 \end{align*}$$
+      $$\begin{align*} &40+624+3\,744+5\,108+10\,200=19\,716 \\ &19\,716+54\,912+123\,552=198\,180 \\ &198\,180+1\,098\,240=1\,296\,420 \\ &1\,296\,420+1\,302\,540=2\,598\,960 \end{align*}$$
 
       **This is indeed the total number of hands.**
    c. We divide each number by $2\,598\,960$:

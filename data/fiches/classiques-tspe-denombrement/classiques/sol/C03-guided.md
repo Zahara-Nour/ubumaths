@@ -19,7 +19,7 @@ On construit chaque main par des choix successifs, en vérifiant que chaque main
       **Il y a $3\,744$ fulls.**
    b. On choisit la hauteur des ~3~ cartes, puis ces cartes. Les deux autres hauteurs forment une combinaison de ~2~ hauteurs parmi les ~12~ restantes. Pour chacune, il y a ~4~ cartes possibles :
 
-      $$13\times\dbinom{4}{3}\times\dbinom{12}{2}\times4^2=13\times4\times66\times16=54\,912$$
+      $$\begin{align*} 13\times\dbinom{4}{3}\times\dbinom{12}{2}\times4^2 &= 13\times4\times66\times16 \\ &= 54\,912 \end{align*}$$
 
       **Il y a $54\,912$ brelans.**
 
@@ -58,7 +58,7 @@ On construit chaque main par des choix successifs, en vérifiant que chaque main
 
       On ajoute les neuf nombres :
 
-      $$\begin{align*} 40+624+3\,744+5\,108+10\,200 &= 19\,716 \\ 19\,716+54\,912+123\,552+1\,098\,240 &= 1\,296\,420 \\ 1\,296\,420+1\,302\,540 &= 2\,598\,960 \end{align*}$$
+      $$\begin{align*} &40+624+3\,744+5\,108+10\,200=19\,716 \\ &19\,716+54\,912+123\,552=198\,180 \\ &198\,180+1\,098\,240=1\,296\,420 \\ &1\,296\,420+1\,302\,540=2\,598\,960 \end{align*}$$
 
       **C'est bien le nombre total de mains.**
    c. On divise chaque nombre par $2\,598\,960$ :

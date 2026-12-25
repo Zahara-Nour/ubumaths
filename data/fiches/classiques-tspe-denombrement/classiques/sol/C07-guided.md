@@ -117,7 +117,7 @@ Les premiers cas suggèrent une formule fausse. Pour trouver la vraie, on compte
 
       Cette égalité est encore vraie pour ~n~ de ~1~ à ~3~, car le dernier produit est alors nul, comme $\dbinom{n}{4}$ ; et, pour ~n=1~, le premier aussi. On développe :
 
-      $$\begin{align*} n(n-1)(n-2)(n-3) &= (n^2-n)(n^2-5n+6) \\ &= n^4-6n^3+11n^2-6n \end{align*}$$
+      $$\begin{align*} &n(n-1)(n-2)(n-3) \\ &= (n^2-n)(n^2-5n+6) \\ &= n^4-6n^3+11n^2-6n \end{align*}$$
 
       On met tout sur ~24~, avec $12n(n-1)=12n^2-12n$ :
 

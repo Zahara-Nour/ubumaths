@@ -37,7 +37,9 @@ To use it, we must say each time what the objects are and what the drawers are.
                   return vus[s], partie
               vus[s] = .........
 
-      print(meme_somme([19, 36, 49, 60, 74, 86, 88, 89, 92, 93]))
+      liste = [19, 36, 49, 60, 74,
+               86, 88, 89, 92, 93]
+      print(meme_somme(liste))
       ```
 
 6. Numbers in a line. We write ~n~ natural numbers in a line, with $n\geqslant2$: $u_1$, $u_2$, …, $u_n$. For every integer ~j~ from ~1~ to ~n~, let $S_j=u_1+u_2+\ldots+u_j$.

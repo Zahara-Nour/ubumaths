@@ -23,7 +23,7 @@ The number placed in front of $a^kb^{n-k}$ is called the **coefficient** of this
    b. By choosing $a=-1$ and ~b=1~, show that a set with ~n~ elements, with $n\geqslant1$, has as many subsets with an even number of elements as subsets with an odd number of elements.
    c. Let $f(x)=(1+x)^n$. Write $f'(x)$ in two ways, then show that:
 
-      $$\dbinom{n}{1}+2\dbinom{n}{2}+\ldots+n\dbinom{n}{n}=n\,2^{n-1}$$
+      $$\dbinom{n}{1}+2\dbinom{n}{2}+\ldots+n\times\dbinom{n}{n}=n\,2^{n-1}$$
 
       Deduce the average number of elements of a subset, all subsets being equally likely.
 6. A number that is almost an integer.

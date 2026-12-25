@@ -23,7 +23,7 @@ Le nombre placé devant $a^kb^{n-k}$ s'appelle le **coefficient** de ce terme.
    b. En choisissant $a=-1$ et ~b=1~, montrer qu'un ensemble à ~n~ éléments, avec $n\geqslant1$, a autant de parties dont le nombre d'éléments est pair que de parties dont le nombre d'éléments est impair.
    c. On pose $f(x)=(1+x)^n$. Écrire $f'(x)$ de deux façons, puis montrer que :
 
-      $$\dbinom{n}{1}+2\dbinom{n}{2}+\ldots+n\dbinom{n}{n}=n\,2^{n-1}$$
+      $$\dbinom{n}{1}+2\dbinom{n}{2}+\ldots+n\times\dbinom{n}{n}=n\,2^{n-1}$$
 
       En déduire le nombre moyen d'éléments d'une partie, toutes les parties étant équiprobables.
 6. Un nombre presque entier.

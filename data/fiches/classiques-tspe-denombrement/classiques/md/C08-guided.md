@@ -37,7 +37,9 @@ Pour s'en servir, il faut dire à chaque fois quels sont les objets et quels son
                   return vus[s], partie
               vus[s] = .........
 
-      print(meme_somme([19, 36, 49, 60, 74, 86, 88, 89, 92, 93]))
+      liste = [19, 36, 49, 60, 74,
+               86, 88, 89, 92, 93]
+      print(meme_somme(liste))
       ```
 
 6. Des nombres en ligne. On écrit ~n~ entiers naturels sur une ligne, avec $n\geqslant2$ : $u_1$, $u_2$, …, $u_n$. Pour tout entier ~j~ de ~1~ à ~n~, on pose $S_j=u_1+u_2+\ldots+u_j$.

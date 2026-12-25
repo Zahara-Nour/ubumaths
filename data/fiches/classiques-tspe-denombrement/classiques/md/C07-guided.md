@@ -44,7 +44,7 @@ texte(5, -2.5, "n = 4", couleur="noir")
 4. D'où viennent les puissances de ~2~ ?
    a. À l'aide de la relation de Pascal, montrer que, pour tout entier $n\geqslant2$, $R(n)$ est la somme :
 
-      $$\dbinom{n-1}{0}+\dbinom{n-1}{1}+\dbinom{n-1}{2}+\dbinom{n-1}{3}+\dbinom{n-1}{4}$$
+      $$\begin{align*} &\dbinom{n-1}{0}+\dbinom{n-1}{1}+\dbinom{n-1}{2} \\ &+\dbinom{n-1}{3}+\dbinom{n-1}{4} \end{align*}$$
 
    b. En déduire que $R(n)=2^{n-1}$ pour ~n~ de ~2~ à ~5~. Que manque-t-il pour ~n=6~ ?
    c. Calculer $R(10)$. Expliquer ce résultat avec la symétrie de la ligne ~9~ du triangle de Pascal.
