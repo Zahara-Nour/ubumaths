@@ -408,7 +408,7 @@ _Vérifié le 2026-12-08._
 - Minuscule grecque dans une étiquette (`"θ"`, `"a + δ"`, mesure d'angle) : au PDF, elle est écrite en
   mode math (`typstText`, `rendering/export-typst.ts`), penchée comme dans les formules ; la police du
   texte y dessinait ϑ. Restent dans le texte : les majuscules, les noms de points et le `μ` d'une unité
-  (`μm`). L'écran ne change pas.
+  (`μm`, `μΩ`). Sa boîte suit alors son dessin, jambage compris (`β`, `φ`). L'écran ne change pas.
 
 _Vérifié le 2026-12-08._
 

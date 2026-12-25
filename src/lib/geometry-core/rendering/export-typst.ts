@@ -105,10 +105,10 @@ function typstString(text: string): string {
 }
 
 /**
- * Minuscule grecque d'une étiquette. Le mu d'une unité (`μm`, `μg`) n'en est pas
- * une : collé à une lettre latine, il reste dans le texte.
+ * Minuscule grecque d'une étiquette. Le mu d'une unité (`μm`, `μΩ`) n'en est pas
+ * une : collé à une lettre latine ou à Ω, il reste dans le texte.
  */
-const GREEK_LETTER = /(μ(?![A-Za-z])|[α-λν-ω])/u;
+const GREEK_LETTER = /(μ(?![A-Za-zΩ])|[α-λν-ω])/u;
 
 /** Morceau de texte simple : ses minuscules grecques en mode math, le reste en chaîne */
 function textRunToTypst(text: string): string {

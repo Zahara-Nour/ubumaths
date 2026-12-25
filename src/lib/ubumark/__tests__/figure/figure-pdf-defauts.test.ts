@@ -202,6 +202,7 @@ describe('4. lettre grecque dans une étiquette (V390)', () => {
 
 	it('préfixe d’unité `μm` (mu grec) : reste droit', () => {
 		expect(pdf('texte(2, 1, "5 μm")')).toContain('"5 μm")');
+		expect(pdf('texte(2, 1, "5 μΩ")')).toContain('"5 μΩ")');
 		expect(pdf('texte(2, 1, "μ = 5")')).toContain('[$μ$#" = 5"])');
 	});
 });
