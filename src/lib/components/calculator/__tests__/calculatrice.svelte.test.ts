@@ -21,11 +21,15 @@ function button(container: HTMLElement, name: string): HTMLButtonElement {
 
 /**
  * Le champ, une fois ses écoutes posées (`NaturalField` vide son menu au même
- * moment) : taper plus tôt se perd (course vue à K9a).
+ * moment) : taper plus tôt se perd (course vue à K9a). Et une fois le VRAI focus
+ * arrivé : MathLive le pose 60 ms après `focus()`, mais `hasFocus()` dit oui tout
+ * de suite et un clic n'y change rien ; Entrée tapée avant part dans la page (L266).
  */
 function readyField(container: HTMLElement): MathfieldElement | null {
 	const field = container.querySelector<MathfieldElement>('math-field');
-	return field !== null && field.menuItems.length === 0 ? field : null;
+	return field !== null && field.menuItems.length === 0 && document.activeElement === field
+		? field
+		: null;
 }
 
 /**
