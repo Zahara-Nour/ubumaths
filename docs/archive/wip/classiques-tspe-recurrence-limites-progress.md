@@ -2,20 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-25._
+_Clos le 2026-12-25._
 
-- **État** : PR #4588 mergée le 2026-12-25 ; rien n'est encore écrit en prod.
-- **Prochaine action** : après `--publier`, contrôle en base (9 exercices, 2 sections par fiche, brouillon), PDF par
-  `scripts/fiches/regen-depuis-base.ts`, puis clôture du lot (`classiques-lots.md`, journal archivé).
-- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-tspe-recurrence-limites --publier`, depuis le
-  dépôt principal ; puis la relecture des brouillons.
-- **Pièges** : premier chapitre de l'année, donc ni continuité, ni logarithme, ni duplication du sinus. L'irrationalité de e
-  est déjà écrite en 1re spé : les suites adjacentes s'appliquent aux sommes alternées.
-- **Worktree / branche** : retirés après le merge.
+- **État** : fini. Contenu mergé par #4588, écrit en prod par David le 2026-12-25 : « Grands classiques »
+  `0a8d5d40-5657-4707-ac7a-33e7df61646a` et « Pour aller plus loin » `ffedede2-1e4a-45d4-9a64-59341fa2658a`, en brouillon.
+- **Contrôle en prod** : 9 exercices, 4 sections, niveaux, thèmes et tags conformes ; 12 PDF (énoncés, réponses et
+  corrigés, français et anglais) depuis la base, sans débord.
+- **Reste à David** : relire et publier les deux brouillons.
+- **Écart complété en route** : V374 (`\varepsilon` fait échouer le PDF, comme `\varphi`).
 
 ## Décisions
 
-- Contenu : [liste de Tle spé](classiques-liste-tspe.md), en entier, sans ajout. Sources et plan :
+- Contenu : [liste de Tle spé](../../wip/classiques-liste-tspe.md), en entier, sans ajout. Sources et plan :
   `data/fiches/classiques-tspe-recurrence-limites/`.
 - « Les suites adjacentes » sont un approfondissement du programme (TSPE-394). Le script refuse dans « Pour aller plus loin »
   un exercice dont tous les points sont du niveau : l'exercice porte une note, sans point. À confirmer par David à la relecture.
@@ -31,8 +29,8 @@ _Mis à jour le 2026-12-25._
 - [x] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (4 exercices, 1 variante autonome), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] PR mergée
+- [x] `--publier` par David, contrôle en base et PDF
 
 ## Rendu PDF
 
