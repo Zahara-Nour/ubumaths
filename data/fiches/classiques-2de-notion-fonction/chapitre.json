@@ -21,9 +21,17 @@
       "id": "f3e4bee0-dc79-4d45-9ad2-540640df7c3b",
       "nom": "équations et inéquations f(x) = k"
     },
-    "affines": {
-      "id": "01303d39-dbe9-4183-b3bf-ed703598aec1",
-      "nom": "Fonctions affines"
+    "equationsAffines": {
+      "id": "4add3625-1672-4354-8e0c-8037eab0a4aa",
+      "nom": "équations"
+    },
+    "thales": {
+      "id": "63e3a973-dd18-43a2-b3ad-52f6ba48e62f",
+      "nom": "calcul de longueurs"
+    },
+    "disjonction": {
+      "id": "58f09eb0-1e34-4241-b10b-77d6b07a065f",
+      "nom": "disjonction de cas"
     },
     "cylindre": {
       "id": "9cad2e9a-b1e9-4fb5-b3ad-f95ebf718f53",

@@ -25,10 +25,12 @@
       "noeuds": [
         "generalites",
         "images",
-        "affines",
+        "definition",
+        "equationsAffines",
         "cylindre",
         "cone",
-        "equations"
+        "equations",
+        "thales"
       ],
       "themes": [
         "Généralités sur les fonctions",
@@ -59,6 +61,7 @@
         "intervalles",
         "equations",
         "contreExemple",
+        "disjonction",
         "boucleWhile",
         "fonctionsPython"
       ],

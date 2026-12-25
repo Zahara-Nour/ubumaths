@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : relevé, conventions, plan et rangement écrits ; rédaction en cours.
-- **Prochaine action** : relire les écarts des agents, puis `fiche:verifier`, simulation, essai local, PR.
-- **En attente de David** : rien.
+- **État** : deux fiches rédigées, pages relues ; simulation prod et essai local verts ; PR ouverte.
+- **Prochaine action** : merger la PR, puis contrôler la base et les PDF après `--publier`, clore le lot (ids dans `fiches-exercices.md` § 1).
+- **En attente de David** : après le merge, `pnpm classiques:creer data/fiches/classiques-2de-notion-fonction --publier`.
 - **Pièges** : le chapitre vient avant « variations » (ni « croissante » ni « maximum »), avant la formule de la distance, avant le sinus d'un angle obtus ;
   un seul script commun, ne pas le modifier ; `fiche:verifier` depuis le worktree : `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais
   `git add -f` un dossier entier (PDF et PNG).
@@ -30,8 +30,15 @@ status: en cours
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction « Grands classiques » (3 exercices, 3 variantes autonomes), pages relues
-- [ ] Rédaction « Pour aller plus loin » (1 exercice, 1 variante autonome), pages relues
-- [ ] Simulation, essai local
+- [x] Rédaction « Grands classiques » (3 exercices, 3 variantes autonomes), pages relues
+- [x] Rédaction « Pour aller plus loin » (1 exercice, 1 variante autonome), pages relues
+- [x] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
+
+## Vérifications
+
+- `assert_all.py` : 298 assertions (classiques), 1649 (cycloïde) ; `check:ubumark` 0 problème ; `fiche:verifier` sans débord.
+- Rangement : un point exige son nœud (ou la notion parente) sur l'exercice ; la simulation a fait ajouter Thalès, équations affines,
+  ensemble de définition et disjonction de cas.
+- Chapeau d'angle décalé dans la police des corrigés : V380, déjà au registre.
