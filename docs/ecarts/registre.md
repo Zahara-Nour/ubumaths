@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V390 · L267 · M82 · C71 · D62 · T62 · E125
+Derniers numéros : V392 · L267 · M82 · C71 · D62 · T62 · E125
 
 ## Écarts
 
@@ -866,3 +866,5 @@ Derniers numéros : V390 · L267 · M82 · C71 · D62 · T62 · E125
 - L267 · bug latent · notifications · le prof (ou l'admin) écrit une notification à plusieurs élèves choisis : une seule ligne pour tous, chaque élève peut y lire l'identifiant des autres (createNotification, pages dashboard/teacher/notifications et dashboard/admin/notifications, sans lien dans l'interface) ; une ligne par élève changerait la liste des envois du prof (getCreatedNotifications), à trancher · preuve : à la main · à faire
 - V389 · bug visible · typst · PDF des fiches, tableau de variations : un zéro de la dérivée placé à une borne du domaine (« \frac{\pi}{2}: z » en dernière valeur) disparaît, la case s'arrête au signe ; le générateur n'écrit que les zéros intérieurs. Vu sur le tableau de S₂ de data/fiches/classiques-tspe-sinus-cosinus/plus-loin (P03, question 4 b) · preuve : à la main · suspendu par David (2026-11-05, montée de vartable, docs/wip/outils-manquants.md)
 - V390 · bug visible · typst · PDF des énoncés : dans une figure, l'étiquette θ s'imprime ϑ alors que les formules du texte impriment θ ; l'étiquette est du texte simple en New Computer Modern (text("θ")), dont le thêta droit a ce dessin. Vu sur data/fiches/classiques-tspe-sinus-cosinus/classiques (C01, C02, C03) ; les corrigés, en Shantell, sont justes · preuve : à la main · à faire
+- V391 · bug visible · typst · PDF des fiches : les combinaisons (\binom) s’impriment en petit dans une formule centrée dès qu’elles sont dans une fraction ou un align* (le générateur écrit binom(…) sans display(…), alors que les fractions du même calcul sont agrandies) ; \dbinom donne la même taille. Vu sur data/fiches/classiques-tspe-loi-binomiale/plus-loin (P02, énoncé et corrigé) · preuve : à la main · à faire
+- V392 · bug visible · mathAST · Écriture maison ~…~ : une factorielle suivie d’un égal sans espace (~0!=1~, ~4!=24~) est lue « différent de » et s’affiche « 4 ≠ 24 », sans alerte de check:ubumark ; ~4! = 24~ avec des espaces est juste. V371 n’a corrigé que le LaTeX au PDF. Vu à la rédaction de data/fiches/classiques-tspe-loi-binomiale (contourné par $0!=1$) · preuve : à la main · à faire
