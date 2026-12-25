@@ -1,16 +1,16 @@
 ---
 title: Chantier classiques-2de-nombres-reels — grands classiques de « Situer et encadrer un nombre » (2de)
 date: 2026-12-25
-status: en cours
+status: clos le 2026-12-25
 ---
 
 # Chantier classiques-2de-nombres-reels — grands classiques de « Situer et encadrer un nombre : les nombres réels » (2de)
 
 ## Reprendre ici
 
-- **État** : #4623 mergée (2026-12-25), rien en base encore ; simulation refaite depuis `main`, réussie.
-- **Prochaine action** : après `--publier`, contrôler en base (6 exercices, 3 sections, brouillon), régénérer les PDF (`regen-depuis-base.ts`), compléter `fiches-exercices.md` § 1, clore le lot et archiver ce journal.
-- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-2de-nombres-reels --publier`, depuis le dépôt principal.
+- **État** : lot clos. #4623 mergée, fiches `11f9a6bc` et `c2167fb5` en brouillon en prod, contrôlées en base ; 12 PDF régénérés depuis la base, sans débord.
+- **Prochaine action** : aucune pour la session.
+- **En attente de David** : relecture et publication des deux brouillons.
 - **Pièges** : l'inégalité des moyennes et les lunules sont réservées à `2de-calcul-algebrique` : ne pas les traiter.
 - **Worktree** : retiré.
 
@@ -31,7 +31,7 @@ status: en cours
 - [x] Rédaction « Pour aller plus loin » (1 exercice, 1 variante autonome), pages relues
 - [x] Simulation, essai local
 - [x] PR mergée (#4623)
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] `--publier` par David, contrôle en base et PDF
 
 ## Remarques pour la relecture de David
 
