@@ -1,22 +1,25 @@
 ---
 title: Chantier classiques-tspe-espace-equations — grands classiques de « De la figure aux calculs » (Tle spé)
 date: 2026-12-25
-status: en cours
+status: clos le 2026-12-25
 ---
 
 # Chantier classiques-tspe-espace-equations — grands classiques de « De la figure aux calculs : représenter les objets de l'espace par des équations » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : les deux fiches écrites, relues, PR #4626 mergée (2026-12-25). Rien n'est encore en base.
-- **Prochaine action** : après le geste de David, contrôle en base (8 exercices, 2 sections par fiche, brouillon), PDF par `scripts/fiches/regen-depuis-base.ts`, puis clôture (lot « fait », ids, journal archivé).
-- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-tspe-espace-equations --publier`, depuis le dépôt principal.
-- **Pièges** : sphère, coniques et produit vectoriel hors de « Grands classiques ». Défauts du PDF au registre : V380, V383, V400, V402, V403, V406 (inscrit pendant ce lot).
-- **Worktree** : retiré, la suite se fait depuis le dépôt principal.
+_Clos le 2026-12-25._
+
+- **État** : fini. Contenu mergé par #4626, écrit en prod par David le 2026-12-25 : « Grands classiques »
+  `10f4fbdf-6fbc-45de-9d80-dfe9cdfd5b18` et « Pour aller plus loin » `af07948d-8d66-46f4-86cd-136cf8a923d1`, en brouillon.
+- **Contrôle en prod** : 8 exercices, 4 sections, mention « grand classique » sur les 8 et sur `2d4e9017` ; 12 PDF (énoncés,
+  réponses et corrigés, français et anglais) depuis la base, sans débord.
+- **Reste à David** : relire et publier les deux brouillons.
+- **Défaut du PDF relevé** : V406 au registre (contourné dans les fiches).
 
 ## Décisions
 
-- Contenu : [liste de Tle spé](classiques-liste-tspe.md), en entier, sans ajout. Sources et plan : `data/fiches/classiques-tspe-espace-equations/`.
+- Contenu : [liste de Tle spé](../../wip/classiques-liste-tspe.md), en entier, sans ajout. Sources et plan : `data/fiches/classiques-tspe-espace-equations/`.
 - Une seule notion, « vecteur normal et équation cartésienne » : avec « représentation paramétrique » en plus, le titre composé devient « Géométrie · Grands classiques » (branche commune).
 - Tous les « Pour aller plus loin » portent une note, sans point : approfondissements non exigibles ou hors programme.
 
@@ -41,4 +44,4 @@ Non vu : le rendu à l'écran dans l'application (PDF seulement).
 - [x] Rédaction « Pour aller plus loin » (4 exercices, 4 variantes autonomes), pages relues
 - [x] Simulation, essai local
 - [x] PR mergée (#4626)
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] `--publier` par David, contrôle en base et PDF
