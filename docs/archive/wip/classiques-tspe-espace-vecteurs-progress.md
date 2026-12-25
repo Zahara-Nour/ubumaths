@@ -1,7 +1,7 @@
 ---
 title: Chantier classiques-tspe-espace-vecteurs — grands classiques des vecteurs de l'espace (Tle spé)
 date: 2026-12-25
-status: en cours
+status: clos le 2026-12-25
 ---
 
 # Chantier classiques-tspe-espace-vecteurs — grands classiques des vecteurs de l'espace (Tle spé)
@@ -10,18 +10,18 @@ status: en cours
 
 _Mis à jour le 2026-12-25._
 
-- **État** : les deux fiches sont écrites et relues page par page (FR, EN) ; simulation sur la prod et `--essai-local` réussis.
-  PR #4619 mergée le 2026-12-25 ; rien n'est encore écrit en prod.
-- **Prochaine action** : après l'écriture par David, contrôle en base et PDF (`regen-depuis-base.ts`), puis clôture (skill
-  `/classiques-chapitre`, § 5).
-- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-tspe-espace-vecteurs --publier`, depuis le dépôt principal (à jour).
+- **État** : clos. #4619 mergée, fiches écrites en prod en brouillon le 2026-12-25 : « Grands classiques » `44f19c39`
+  (2 sections, 5 exercices), « Pour aller plus loin » `47cf82bd` (2 sections, 3 exercices). 8 PDF (énoncé et corrigé, FR et EN)
+  régénérés depuis la base, sans débord ; ceux comparés aux pages relues ne diffèrent que par l'en-tête et le pied de page.
+- **Prochaine action** : aucune.
+- **En attente de David** : relire et publier les brouillons (points à regarder ci-dessous).
 - **Pièges** : ni produit scalaire ni équation de plan (chapitres suivants) ; titre composé sur la sous-notion « vecteurs de l'espace »,
-  pour laisser « Espace » au lot `tspe-espace-equations`.
-- **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
+  pour laisser « Espace » au lot `tspe-espace-equations`. Défauts du PDF au registre : V383, V400, V401.
+- **Worktree** : retiré.
 
 ## Décisions
 
-- Contenu : [liste de Tle spé](classiques-liste-tspe.md), en entier, sans ajout : cinq classiques, trois sujets « Pour aller plus loin ».
+- Contenu : [liste de Tle spé](../../wip/classiques-liste-tspe.md), en entier, sans ajout : cinq classiques, trois sujets « Pour aller plus loin ».
   Sources et plan : `data/fiches/classiques-tspe-espace-vecteurs/`.
 - Barycentre pondéré : approfondissement (TSPE-340), déjà traité en 1re dans le plan ; ici, « centre de gravité » seulement.
 - Hypercube : les dénombrements viennent du chapitre « dénombrement », vu avant.
@@ -37,7 +37,7 @@ _Mis à jour le 2026-12-25._
 - [x] Rédaction « Pour aller plus loin » (3 exercices, 3 variantes autonomes), pages relues
 - [x] Simulation, essai local
 - [x] PR mergée (#4619)
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] `--publier` par David, contrôle en base et PDF
 
 ## À signaler à David pour sa relecture
 
