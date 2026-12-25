@@ -89,7 +89,12 @@
 			<span class={inlineDetailClass(child.detail)}>
 				<InlineColor color={child.color}>
 					{#key child.expression}
-						<MathInline expression={child.expression} syntax={child.syntax} {genericFunctions} />
+						<MathInline
+							expression={child.expression}
+							syntax={child.syntax}
+							{genericFunctions}
+							bold={child.bold}
+						/>
 					{/key}
 				</InlineColor>
 			</span>
@@ -97,7 +102,12 @@
 			<!-- Formule d'un texte coloré `[…]{.orange}` (ADR 0042) -->
 			<InlineColor color={child.color}>
 				{#key child.expression}
-					<MathInline expression={child.expression} syntax={child.syntax} {genericFunctions} />
+					<MathInline
+						expression={child.expression}
+						syntax={child.syntax}
+						{genericFunctions}
+						bold={child.bold}
+					/>
 				{/key}
 			</InlineColor>
 		{:else if child.type === 'link'}

@@ -117,6 +117,7 @@
 				>{#key child.expression}<MathInline
 						expression={child.expression}
 						syntax={child.syntax}
+						bold={child.bold}
 					/>{/key}</InlineColor
 			>
 		{:else if child.type === 'link'}

@@ -35,6 +35,8 @@ interface Place {
 const A4_LARGEUR_PT = 595.28;
 const PAGE_A4 = '#set page(paper: "a4")';
 const FIN_EN_TETE = '// ubumark: fin de l’en-tête\n';
+// Seule police mathématique chargée ici ; sans elle, une vraie formule ne compile pas
+const POLICE_FORMULES = '#show math.equation: set text(font: "Chiphre Math")\n';
 const BLOC_HAUT = 'block(breakable: false, rect(width: 100%, height: 8cm))';
 
 let compilateur: Compilateur;
@@ -97,7 +99,11 @@ async function placer(
 	let source = generateTypst(parseMarkdown(markdown));
 	source = remplacer(source, PAGE_A4, `#set page(paper: "a4", columns: ${colonnes})`);
 	const depart = colonneDeDepart === 2 ? '#colbreak()\n' : '';
-	source = remplacer(source, FIN_EN_TETE, `${FIN_EN_TETE}${depart}#v(${remplissage}cm)\n`);
+	source = remplacer(
+		source,
+		FIN_EN_TETE,
+		`${FIN_EN_TETE}${POLICE_FORMULES}${depart}#v(${remplissage}cm)\n`
+	);
 	for (const [mot, typstMath] of [
 		['FIG', '$ F I G $'],
 		['FORM', '$ F O R M $']
@@ -105,6 +111,11 @@ async function placer(
 		if (source.includes(typstMath))
 			source = source.split(typstMath).join(`#metadata("${mot}") <sonde>\n#${BLOC_HAUT}`);
 	}
+	// Lignes d'un calcul aligné : membres de droite 901, 902…
+	source = source.replace(
+		/\[\$(9\d\d)\$\]/g,
+		(_, nombre: string) => `[#metadata("L${nombre}") <sonde>$${nombre}$]`
+	);
 	source = source.replace(/\b(INTRO\d*|PHRASE\d*)\b/g, '#metadata("$1") <sonde>$1');
 	source +=
 		'\n#context for m in query(<sonde>) [#metadata((m.value, m.location().page(), m.location().position().x / 1pt)) <place>]\n';
@@ -389,5 +400,32 @@ describe('espacement des items : identique à leur ancienne définition', () => 
 		const reference = await interroger<[string, number, number, number]>(sonde(ancien));
 		expect(nouveau).toHaveLength(13);
 		expect(nouveau).toEqual(reference);
+	}, 120_000);
+});
+
+describe('calcul sur plusieurs lignes (V400)', () => {
+	const calcul = (nombre: number) => {
+		const lignes = Array.from({ length: nombre }, (_, i) => `&= ${901 + i}`).join(' \\\\ ');
+		return `INTRO du calcul :\n\n$$\\begin{align*} A ${lignes} \\end{align*}$$\n\nSuite.`;
+	};
+
+	it('jamais coupé en fin de colonne : il commence en haut de la colonne 2', async () => {
+		const p = await placer(calcul(4), { colonnes: 2, remplissage: 22 });
+		expect(p.INTRO).toEqual({ page: 1, colonne: 1 });
+		expect(p.L901).toEqual({ page: 1, colonne: 2 });
+		expect(p.L904).toEqual({ page: 1, colonne: 2 });
+	}, 120_000);
+
+	it('jamais coupé en fin de page : il part avec la phrase qui l’annonce', async () => {
+		const p = await placer(calcul(4), { colonnes: 2, remplissage: 22, colonneDeDepart: 2 });
+		for (const sonde of ['INTRO', 'L901', 'L904']) {
+			expect(p[sonde], sonde).toEqual({ page: 2, colonne: 1 });
+		}
+	}, 120_000);
+
+	it('trop long pour une colonne : se coupe encore', async () => {
+		const p = await placer(calcul(40), { colonnes: 2, remplissage: 2 });
+		expect(p.L901).toEqual({ page: 1, colonne: 1 });
+		expect(p.L940).toEqual({ page: 1, colonne: 2 });
 	}, 120_000);
 });

@@ -723,7 +723,8 @@ function generateInline(node: InlineNode, options: ResolvedTypstTranspilerOption
 			//
 			// Future: When Typst fixes bug #4796, we can reconsider using box().
 			// ============================================================================
-			return wrapInlineDetail(wrapInlineColor(`$${typstMath}$`, node.color), node.detail);
+			const formula = node.bold ? boldFormula(typstMath) : `$${typstMath}$`;
+			return wrapInlineDetail(wrapInlineColor(formula, node.color), node.detail);
 		}
 
 		case 'line-break':
@@ -1369,13 +1370,16 @@ function generateAlignedGrid(rows: string[], relationEnColonne = false): string 
 		}
 	}
 
-	return `#align(center)[#grid(
+	return centeredCalculation(
+		`#grid(
   columns: (auto, auto, auto, auto),
   column-gutter: 0.5em,
   row-gutter: 1em,
   align: (right + horizon, center + horizon, left + horizon, left + horizon),
 ${gridRows.join(',\n')}
-)]`;
+)`,
+		rows.length
+	);
 }
 
 /**
@@ -1398,13 +1402,29 @@ function generateSimpleAlignGrid(rows: string[]): string {
 		}
 	}
 
-	return `#align(center)[#grid(
+	return centeredCalculation(
+		`#grid(
   columns: (auto, auto),
   column-gutter: 0.5em,
   row-gutter: 1em,
   align: (right + horizon, left + horizon),
 ${gridRows.join(',\n')}
-)]`;
+)`,
+		rows.length
+	);
+}
+
+/**
+ * Lignes d'un calcul gardé d'un seul tenant : douze lignes de fractions font environ
+ * 17 cm, moins qu'une colonne (A4 partout, ADR 0030). Au-delà, il pourrait ne tenir dans
+ * aucune colonne et déborderait de la page : il se coupe comme avant.
+ */
+const MAX_UNBROKEN_ROWS = 12;
+
+/** Calcul sur plusieurs lignes, centré, jamais coupé entre deux colonnes ou pages (V400) */
+function centeredCalculation(grid: string, rowCount: number): string {
+	if (rowCount > MAX_UNBROKEN_ROWS) return `#align(center)[${grid}]`;
+	return `#align(center)[#block(breakable: false)[${grid}]]`;
 }
 
 // ============================================================================
@@ -1657,6 +1677,16 @@ function generateCallout(kind: CalloutKind, content: string, language?: string):
 function wrapInlineColor(content: string, color: NamedColor | undefined): string {
 	if (!color) return content;
 	return `#text(fill: ${namedColorTypst(color)})[${content}];`;
+}
+
+/**
+ * Formule écrite dans du gras (V401). Le `*…*` de Typst ne touche pas une formule : la
+ * règle choisit la police mathématique grasse (New Computer Modern, Chiphre Math), signes
+ * compris ; `math.bold` met lettres et chiffres en gras quand la police n'en a pas (Luciole
+ * Math, repli sans la police grasse). `;` final : voir `wrapInlineDetail`.
+ */
+function boldFormula(typstMath: string): string {
+	return `#{ show math.equation: set text(weight: "bold"); math.bold($${typstMath}$) };`;
 }
 
 function wrapInlineDetail(content: string, kind: DetailKind | undefined): string {

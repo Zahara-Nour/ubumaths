@@ -1152,7 +1152,7 @@ Shantell / Chiphre Math), pour les seuls exercices dont la correction est visibl
 fiche + corrigé) ; aucun gabarit n'est réécrit. `withoutCorrectionFonts` les retire.
 `withCorrectionFonts` (tout le document) ne sert plus qu'à `/dev/polices` et, avec d'autres
 règles (paramètre `rules`), à `/dev/polices/luciole`.
-Les trois fichiers (`static/fonts/chiphre-math-typst/`, environ 1 Mo) ne sont chargés que par un
+Les quatre fichiers (`static/fonts/chiphre-math-typst/`, environ 1,4 Mo) ne sont chargés que par un
 compilateur à part (`src/lib/typst/compiler/correction-fonts-compiler.ts`, construit au premier
 Corrigé, partagé avec `/dev/polices`) : la fiche et les Réponses ne les téléchargent pas.
 `createFontsCompiler(fichiers)` construit un tel compilateur pour d'autres polices (essai Luciole).
@@ -1170,6 +1170,11 @@ U+1D7CE…, lettres grasses U+1D400… et grasses italiques U+1D468…, tous des
 pas et le PDF dessinait des **carrés vides**, sans erreur : Typst prend une autre police pour un
 glyphe absent, sauf ici. `chiphre-math-gras.test.ts` lit la `cmap`. Le chemin de `ChiphreMath.ttf`
 porte un `?v=` à changer à chaque reconstruction de la police (`/fonts/` est en cache 30 jours).
+**Chiphre Math grasse** (`ChiphreMath-Bold.ttf`, graisse 700, V401, 2026-12-25) : pour une formule
+écrite dans du gras ([ubumark](ubumark.md)), signes compris. Construite depuis `ChiphreMath.ttf` par
+`tools/chiphre-math/src/build_typst_math_bold_font.py`, à relancer après chaque reconstruction de la
+maigre : lettres et chiffres du vrai gras pris tels quels, tout le reste épaissi de 36 unités (choix
+de David, parmi 24, 36 et 46). New Computer Modern a déjà sa grasse dans le compilateur.
 Le `z` (et `𝑧`, `𝐳`) est dessiné à coins depuis le 2026-11-12 (`tools/chiphre-math/src/angular_z.py`) :
 celui de Shantell avait l'épaule ronde du `2`, et « 2z » se lisait « 22 ».
 
