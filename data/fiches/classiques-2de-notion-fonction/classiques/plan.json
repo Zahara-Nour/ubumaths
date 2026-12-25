@@ -1,0 +1,111 @@
+{
+  "fiche": "Généralités sur les fonctions · Grands classiques",
+  "fiche_en": "Functions: general concepts · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Décrire une situation par une courbe",
+      "position": 1,
+      "en": "Describing a situation with a graph"
+    },
+    {
+      "id": "S2",
+      "title": "Mesurer une courbe",
+      "position": 2,
+      "en": "Measuring a curve"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "Remplir un vase : quelle courbe pour quelle forme ?",
+      "en_title": "Filling a vase: which graph for which shape?",
+      "category": "application",
+      "noeuds": [
+        "generalites",
+        "images",
+        "definition",
+        "equationsAffines",
+        "cylindre",
+        "cone",
+        "equations",
+        "thales"
+      ],
+      "themes": [
+        "Généralités sur les fonctions",
+        "Fonctions affines"
+      ],
+      "points": [
+        "2-495",
+        "2-325",
+        "2-326",
+        "2-336",
+        "2-491",
+        "2-492",
+        "2-455",
+        "5-053",
+        "4-076",
+        "3-060"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S1",
+      "title": "Le tarif du parking",
+      "en_title": "The car park charges",
+      "category": "application",
+      "noeuds": [
+        "generalites",
+        "images",
+        "intervalles",
+        "equations",
+        "contreExemple",
+        "disjonction",
+        "boucleWhile",
+        "fonctionsPython"
+      ],
+      "themes": [
+        "Généralités sur les fonctions",
+        "Nombres réels et intervalles"
+      ],
+      "points": [
+        "2-495",
+        "2-325",
+        "2-448",
+        "2-453",
+        "2-407",
+        "2-212",
+        "2-216",
+        "2-227",
+        "2-232"
+      ]
+    },
+    {
+      "key": "C03",
+      "section": "S2",
+      "title": "Mesurer la longueur d'une courbe avec des petits segments",
+      "en_title": "Measuring the length of a curve with short line segments",
+      "category": "application",
+      "noeuds": [
+        "generalites",
+        "appartenance",
+        "pythagore",
+        "boucleFor",
+        "fonctionsPython"
+      ],
+      "themes": [
+        "Généralités sur les fonctions",
+        "Géométrie : mesures"
+      ],
+      "points": [
+        "2-362",
+        "2-327",
+        "2-447",
+        "2-226",
+        "2-232",
+        "4-034"
+      ]
+    }
+  ]
+}

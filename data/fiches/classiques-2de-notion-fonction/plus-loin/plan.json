@@ -1,0 +1,33 @@
+{
+  "fiche": "Généralités sur les fonctions · Pour aller plus loin",
+  "fiche_en": "Functions: general concepts · Going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Au-delà du programme",
+      "position": 1,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "La cycloïde, le chemin d'un point sur une roue",
+      "en_title": "The cycloid, the path of a point on a wheel",
+      "category": "recherche",
+      "noeuds": [
+        "generalites",
+        "trigo",
+        "cercle",
+        "pythagore",
+        "boucleFor"
+      ],
+      "themes": [
+        "Généralités sur les fonctions",
+        "Géométrie : mesures"
+      ],
+      "note": "Courbe décrite par deux fonctions d'une même variable (courbe paramétrée) : au programme d'aucune classe de lycée pour le plan ; sinus et cosinus d'un angle quelconque : Première spécialité. L'énoncé explique les deux et ne demande que la trigonométrie du triangle rectangle."
+    }
+  ]
+}
