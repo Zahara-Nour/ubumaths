@@ -4,11 +4,10 @@
 
 _Mis à jour le 2026-12-25._
 
-- **État** : forme A codée (`generators/code-typst.ts`), tests et doc faits ; PR à ouvrir après la revue.
-- **Prochaine action** : CI verte, merger ; puis barrer V382 au registre et clore le lot (skill `prendre-lot`, § 7).
-- **En attente de David** : rien.
-- **Pièges** : ne jamais envelopper le bloc entier dans `layout` (titre seul en bas de page). Les carnets (`notebook-generator.ts`) ont leur propre bloc de code, non touché, même défaut non vérifié.
-- **Worktree** : `../ubumaths-wt-ecarts-typst-code-python`, branche `fix/ecarts-typst-code-python`.
+- **État** : clos. #4598 mergée le 2026-12-25, V382 barré, pas encore en prod.
+- **Prochaine action** : aucune.
+- **Versé** : `docs/systeme/ubumark.md` (« Ligne de code trop large ») et `docs/systeme/fiches-et-pdf.md`.
+- **Non vérifié** : le PDF des carnets Python (`notebook-generator.ts`) a son propre bloc de code.
 
 ## Relevé
 
