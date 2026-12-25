@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-25, avant la PR._
+_Mis à jour le 2026-12-25, après #4617 : lot fini, journal archivé._
 
-- **État** : V393 confirmé ; tests rouges puis correctif dans `export-typst.ts`.
-- **Prochaine action** : revue, PR, merge, puis clore le lot (registre, `ecarts-lots.md`, journal archivé).
+- **État** : lot fini ; V393 corrigé par #4617 et barré au registre.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
 - **Pièges** : un test qui cherche `circle(` + `fill: rgb` passe grâce au rond d'un POINT ; viser `radius: 2,`.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-figure-cercle-fond`, `fix/ecarts-figure-cercle-fond`.
+- **Worktree / branche** : retirés après le merge.
 
 ## Journal
 
