@@ -86,8 +86,10 @@ describe('Règles du stockage', () => {
 	}
 
 	async function attendreRetraitRefuse(qui: Qui, bucket: string, chemin: string): Promise<void> {
-		const { data } = await clients[qui].storage.from(bucket).remove([chemin]);
-		expect(data ?? []).toEqual([]);
+		const { data, error } = await clients[qui].storage.from(bucket).remove([chemin]);
+		// Une règle qui plante n'est pas un refus.
+		expect(error).toBeNull();
+		expect(data).toEqual([]);
 		expect(await taille(bucket, chemin)).toBe(IMAGE.length);
 	}
 
@@ -212,9 +214,16 @@ describe('Règles du stockage', () => {
 			await attendreRetraitRefuse('prof', CHAT, chemin);
 		});
 
-		it('un groupe nommé comme l’identifiant d’un autre n’ouvre rien', async () => {
+		// L'ancienne règle lisait le nom du groupe : ce nom-là ouvrait tous les fichiers lus.
+		it('un groupe nommé par son propre identifiant n’ouvre pas les autres groupes', async () => {
 			const groupeAdmin = await creerGroupe('admin', ['prof', 'admin']);
-			await creerGroupe('prof', ['prof'], `${groupeAdmin}/x`);
+			const groupeProf = await creerGroupe('prof', ['prof']);
+			const { data } = await service
+				.from('conversations')
+				.update({ name: `${groupeProf}/x` })
+				.eq('id', groupeProf)
+				.select('id');
+			expect(data).toHaveLength(1);
 			const chemin = await deposer('admin', CHAT, groupeAdmin);
 			await attendreRetraitRefuse('prof', CHAT, chemin);
 		});

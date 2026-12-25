@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-25._
 
 - **État** : migration `20261225075851` et tests écrits, verts ; onze règles sur douze identiques à la prod (texte comparé), L258 corrigée.
-- **Prochaine action** : revues, PR, merge, puis `pnpm db:migrate` depuis la branche mergée et relecture des règles en prod ; clore le lot.
+- **Prochaine action** : merge de la PR (revues faites, rien de bloquant), puis `pnpm db:migrate` depuis la branche mergée et relecture des règles en prod ; clore le lot.
 - **En attente de David** : rien.
 - **Pièges** : ne pas créer les buckets dans la migration (`supabase/seed.sql` le fait) ; modèle suivi : `20261224181132` (L255) ; `tests/integration/security-chat-attachment-signing.test.ts` pose sa propre règle de lecture, à retirer pour qu'il prouve la vraie.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-regles-stockage`, `fix/ecarts-regles-stockage`.

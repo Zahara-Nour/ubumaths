@@ -1367,6 +1367,7 @@ par le serveur (client service) ; le jour du passage ne s'écrit que par
 enregistre le jour et rend le jour du passage précédent (NULL au premier) ; atomique (deux
 chargements simultanés ne rendent l'ancien jour qu'une fois), le jour ne recule jamais. Cascade
 depuis `profiles`. Test : `tests/integration/palotin-dernier-passage.test.ts`.
+
 Images des cartes VIP : bucket public `vip-card-images` : tout le monde lit, seul l'admin dépose,
 remplace et retire (`20261225075851`, règles de la prod).
 

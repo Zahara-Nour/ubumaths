@@ -14,8 +14,10 @@
 -- de `objects.name` (le chemin du fichier). Corrigée, elle fait ce qu'elle annonce :
 -- le créateur d'un groupe, prof ou admin, en retire aussi les fichiers déposés par
 -- l'autre (décision de David, 2026-12-25). Aucun accès de plus en lecture, rien pour
--- les élèves. L'identifiant est comparé en texte : un chemin mal formé ne fait pas
--- échouer la requête.
+-- les élèves. Accès retiré, à raison : un prof qui nommait son groupe
+-- `<identifiant du groupe>/x` pouvait retirer tout fichier du chat qu'il lisait. Cette
+-- règle compare l'identifiant en texte ; celle de lecture garde la conversion `::uuid`
+-- de la prod.
 --
 -- Chaque règle est retirée puis reposée dans la transaction de la migration : aucun
 -- instant sans règle. Les buckets ne sont pas créés ici : ils existent en prod, et
