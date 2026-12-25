@@ -1,7 +1,7 @@
 ---
 title: Lot d'écarts mathast-equivalence
 date: 2026-12-25
-status: en cours
+status: terminé
 ---
 
 # Lot d'écarts `mathast-equivalence`
@@ -10,13 +10,13 @@ status: en cours
 
 _Mis à jour le 2026-12-25._
 
-- **État** : V281, V199, L168 corrigés, revus (Opus), PR ouverte.
-- **Prochaine action** : `pnpm pr:merger`, puis clore le lot (registre, `ecarts-lots.md`, archivage de
-  ce journal).
-- **En attente de David** : rien (phase 0 validée le 2026-12-25).
+- **État** : lot fini. V281, V199, L168 corrigés (#4627, mergée le 2026-12-25), barrés au registre ;
+  journal archivé.
+- **Prochaine action** : aucune (`/prendre-lot` pour le lot suivant).
+- **En attente de David** : rien.
 - **Pièges** : le parseur LaTeX à importer dans un test est `parsePratt` (`parser/latex/parser-pratt`).
 - **Piège** : `atelier/tabuler-au-registre.test.ts` (`≈ 1` au lieu de `1`) rougit sous charge, vert seul.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-equivalence` · `fix/ecarts-mathast-equivalence`.
+- **Worktree / branche** : retirés par `pr:merger`.
 
 ## Constats (sonde du 2026-12-25, `areEquivalent` et juge des questions)
 
