@@ -8,8 +8,9 @@ status: en cours, rédaction
 
 ## Reprendre ici
 
-- **État** : conventions, plan et rangement écrits ; rédaction en cours (un agent par fiche).
-- **Prochaine action** : `pnpm fiche:verifier` sur chaque fiche, relire les pages, `pnpm classiques:creer`, PR.
+- **État** : conventions, plan et rangement écrits ; « Pour aller plus loin » rédigée et relue ; « Grands
+  classiques » en cours de rédaction (agent).
+- **Prochaine action** : `pnpm fiche:verifier` sur `classiques/`, relire les pages, `pnpm classiques:creer`, PR.
 - **En attente de David** : rien.
 - **Pièges** : `\varepsilon` et `\varphi` font échouer le PDF ; pas de logarithme (chapitre suivant).
 - **Worktree** : `../ubumaths-wt-classiques-tspe-convexite`, branche `feat/classiques-tspe-convexite`.
@@ -29,7 +30,7 @@ status: en cours, rédaction
 
 - [x] Conventions, plan, rangement
 - [ ] Rédaction « Grands classiques » (3 exercices, 3 variantes autonomes), pages relues
-- [ ] Rédaction « Pour aller plus loin » (2 exercices, 1 variante autonome), pages relues
+- [x] Rédaction « Pour aller plus loin » (2 exercices, 1 variante autonome), pages relues
 - [ ] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
