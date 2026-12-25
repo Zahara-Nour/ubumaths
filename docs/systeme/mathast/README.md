@@ -2538,8 +2538,10 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le bouton « Simplifie
 - **Valeur absolue (V194, 2026-12-25)** — `variations/absolute-value.ts` : quand la dérivée échoue
   et que f contient |u|, `computeVariations` coupe le domaine là où chaque u s'annule et aux
   valeurs interdites, écrit |u| = ±u sur chaque morceau (`formulaUnderSigns`), étudie chaque
-  morceau comme une fonction ordinaire, puis recolle. À la coupure, `derivativeAt` dit si f est
-  dérivable (`x|x|` : f'(0) = 0) ou non (`|x − 2|` : point critique `derivative_undefined`, double
+  morceau comme une fonction ordinaire, puis recolle. Images et bornes se lisent sur la formule du
+  morceau (sans |u|, donc exactes) ; une valeur interdite oubliée par `computeDomain` (0 pour
+  `1/(|x² − 1| − 1)`) est retirée du domaine. À la coupure, les pentes des deux morceaux, puis
+  `derivativeAt`, disent si f est dérivable (`x|x|` : f'(0) = 0) ou non (`|x − 2|` : point critique `derivative_undefined`, double
   barre dans la ligne de f' du tableau, valeur 0 dans celle de f). `derivative` est alors un nœud
   `piecewise` (« −1 si x < 2 ; 1 si x > 2 »), `derivativePieces` garde f' morceau par morceau ; une
   même formule partout s'écrit une fois (ln|x| : 1/x). Un palier est cité à ses deux bouts
@@ -2548,8 +2550,9 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le bouton « Simplifie
   de 12 coupures, pente infinie à la coupure (√|x|), ⌊u⌋.
 - **Extremum global sur une borne fermée (V200, 2026-12-25)** — `classifyGlobalExtrema` cite toute
   borne fermée où la valeur globale est atteinte, même si un extremum intérieur l'atteint aussi
-  (`x³ − 3x` sur [−2 ; 3] : f(−2) = f(1) = −2) ; extremums rangés de gauche à droite.
-- **u^v, x dans u et dans v (V201, 2026-12-25)** — `isVariablePower` (`common/variable-power.ts`) :
+  (`x³ − 3x` sur [−2 ; 3] : f(−2) = f(1) = −2) ; extremums rangés de gauche à droite. Deux
+  images proches se comparent par leur différence exacte (`sameImage` : 1600/e⁴⁰ n'est pas 0).
+- **u^v, x dans u et dans v (V201, 2026-12-25)** — `isVariablePower` (`common/variable-base-and-exponent.ts`) :
   définie pour u > 0 seulement, donc strictement positive ; `solve` conclut « pas de solution » pour
   `u^v = 0`, et f' de `x^x` se résout. L'image s'écrit `e^{−1/e}` (`(1/e)^u → e^{−u}` dans
   `exactValueToShow`), suivie de « ≈ 0,6922 » : `needsApproximation`, seulement pour une puissance

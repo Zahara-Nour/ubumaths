@@ -57,7 +57,7 @@ import { signOfProduct, signOfQuotient, signOfPower, signOfFunction, negateSign 
 import { toPolynomial, polyDegree, type Poly } from '../../factor/polynomial';
 import { mulRational, subRational, rationalToNumber } from '../../normal/rational';
 import { computeNumericValue } from '../../eval/numeric-value';
-import { isVariablePower } from '../../common/variable-power';
+import { isVariablePower } from '../../common/variable-base-and-exponent';
 
 // =============================================================================
 // Expression Structure Analysis

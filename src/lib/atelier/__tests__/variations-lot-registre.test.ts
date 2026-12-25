@@ -62,6 +62,29 @@ describe('V200 — extremum global atteint aussi sur une borne fermée', () => {
 		]);
 	});
 
+	it('x²e^(−x) dans [-1 ; 40] : f(40) = 1600/e^40 n’est pas le minimum 0', () => {
+		expect(
+			exactPoints('.variations x^2*e^(-x) dans [-1;40]').filter(([, , n]) => n === 'global_minimum')
+		).toEqual([[0, 0, 'global_minimum']]);
+		expect(
+			exactPoints('.variations x^2*e^(-x)+1 dans [-1;40]').filter(
+				([, , n]) => n === 'global_minimum'
+			)
+		).toEqual([[0, 1, 'global_minimum']]);
+	});
+
+	it('grandes valeurs : une borne égale à l’extremum reste citée', () => {
+		const natures = exactPoints('.variations x^3-6000000x dans [-2000sqrt(2);2000sqrt(2)]').map(
+			([, , n]) => n
+		);
+		expect(natures).toEqual([
+			'global_minimum',
+			'global_maximum',
+			'global_minimum',
+			'global_maximum'
+		]);
+	});
+
 	it('borne ouverte : jamais citée', () => {
 		expect(exactPoints('.variations x^3-3x dans ]-2;3]').map(([x]) => x)).toEqual([-1, 1, 3]);
 	});
@@ -216,6 +239,45 @@ describe('V194 — valeur absolue : étude complète', () => {
 		]);
 	});
 
+	// Revue du 2026-12-25 : l'image est lue sur la formule du morceau, sans |u|
+	it.each([
+		['e^(|x^2-2|)', /Minimum global : f\(√2\) = 1\n/],
+		['e^(-|x^2-3|)', /Maximum global : f\(√3\) = 1\n/],
+		['2^(|x-sqrt(2)|) dans [0;3]', /Maximum global : f\(3\) = 2\^\S*3 ?- ?sqrt\(2\)/],
+		['e^(|\\pi-x|) dans [0;5]', /Maximum global : f\(0\) = e\^\\pi/]
+	])('%s : la valeur exacte écrite', (e, expected) => {
+		const { output } = run(`.variations ${e}`);
+		expect(output).toMatch(expected);
+		expect(output).not.toMatch(/\d{9}/);
+	});
+
+	it('x/(|x² − 1| − 1) dans [-1 ; 1] : 0 est interdit, deux intervalles', () => {
+		const line = '.variations x/(|x^2-1|-1) dans [-1;1]';
+		const { output } = run(line);
+		expect(output).toMatch(/\[-1 ; 0\[\s*: \+/);
+		expect(output).toMatch(/\]0 ; 1\]\s*: \+/);
+		expect(output).not.toMatch(/\[-1 ; 1\]\s*: \+/);
+		expect(output).toContain('lim (x → 0⁻) f(x) = +∞');
+		expect(shown(line).table?.rows[1].values.get('0')).toMatchObject({ marker: 'asymptote' });
+	});
+
+	it('1/(|x² − 1| − 1) dans [0 ; 1] : ]0 ; 1]', () => {
+		expect(run('.variations 1/(|x^2-1|-1) dans [0;1]').output).toContain(']0 ; 1]');
+		expect(run('.variations 1/(||x|-1|-1) dans [0;2]').output).toContain(']0 ; 2[');
+	});
+
+	it.each(['|x^2-10000022|', '|ln(x)-12|', '|ln(x)-20|'])('%s : l’angle est vu', (e) => {
+		const { output } = run(`.variations ${e}`);
+		expect(output).toContain("f' non définie");
+		expect(output).toMatch(/Minimum global : f\(.+\) = 0\n/);
+	});
+
+	it('(x² − 2)|x² − 2| : dérivable en √2, aucun angle', () => {
+		const { output } = run('.variations (x^2-2)*|x^2-2|');
+		expect(output).toContain("x = √2 (f'=0)");
+		expect(output).not.toContain('non définie');
+	});
+
 	it('ln|x| : une seule formule 1/x, coupée en 0', () => {
 		const result = run('.variations ln(abs(x))');
 		expect(result.success).toBe(true);
@@ -234,8 +296,8 @@ describe('V194 — valeur absolue : étude complète', () => {
 	);
 
 	/**
-	 * Oracle indépendant : sur chaque intervalle annoncé croissant ou décroissant,
-	 * f calculée en flottants varie bien dans ce sens.
+	 * Oracle indépendant : les extremums annoncés sont ceux d'un balayage de f
+	 * calculée en flottants.
 	 */
 	it.each<[string, (x: number) => number]>([
 		['|x-2|', (x) => Math.abs(x - 2)],

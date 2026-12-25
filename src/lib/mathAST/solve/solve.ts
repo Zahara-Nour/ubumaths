@@ -87,7 +87,7 @@ import { transcendentalSolver, extractTranscendentalEquation } from './solvers/t
 import { extractLinearForm } from '../analysis/coefficient-utils';
 import { expandOddRootPowers } from '../common/odd-root-power';
 import { solveByPowerSubstitution } from './power-substitution';
-import { isVariablePower } from '../common/variable-power';
+import { isVariablePower } from '../common/variable-base-and-exponent';
 import { containsDecimal, solveConstantBaseExponential } from './constant-base-exponential';
 import { evaluateNodeToApproximatedNumber } from '../eval/evaluate';
 import { computeNumericValue } from '../eval/numeric-value';

@@ -43,7 +43,7 @@ import {
 } from '#lib/math/intervals/factory.ts';
 import { endpointToNumber } from '#lib/math/intervals/endpoint.ts';
 import { intervalSet } from '../domain/factory';
-import { containsNode, containsValue } from '../domain/algebra';
+import { containsNode, containsValue, excludePoints } from '../domain/algebra';
 import { findZerosWithStatus } from '../sign/helpers/zeros';
 import { differentiate } from '../differentiation/differentiate';
 import {
@@ -85,7 +85,10 @@ const MAX_CUTS = 12;
 /** Écart relatif au-delà duquel deux pentes sont nettement différentes. */
 const SLOPE_GAP = 1e-6;
 
-/** Écart sous lequel deux abscisses sont la même. */
+/** Écart absolu sous lequel deux pentes ne diffèrent peut-être que d'un arrondi. */
+const SLOPE_NOISE = 1e-13;
+
+/** Écart sous lequel deux abscisses sont la même, relatif au-delà de 1 (e^12 se calcule à 10⁻¹¹ près). */
 const SAME_ABSCISSA = 1e-10;
 
 // =============================================================================
@@ -122,7 +125,21 @@ export function absoluteValueStudy(
 			if (result.monotonicIntervals.some((mi) => mi.monotonicity === 'unknown')) return null;
 			pieces.push({ interval: part, study: result });
 		}
-		return pieces.length === 0 ? null : joined(expr, variable, domain, cuts, pieces, options);
+		if (pieces.length === 0) return null;
+		// Une valeur interdite que le domaine de f avait oubliée (0 pour
+		// 1/(|x² − 1| − 1)) : on recommence sur le domaine corrigé
+		const missing = forbiddenValues(variable, cuts, pieces);
+		if (missing === null) return null;
+		if (missing.length > 0) {
+			return absoluteValueStudy(
+				expr,
+				variable,
+				without(intervals, domain, missing),
+				options,
+				study
+			);
+		}
+		return joined(expr, variable, domain, cuts, pieces, options);
 	} catch {
 		// Un morceau ne s'étudie pas (⌊u⌋ à côté de |u|, dérivabilité non décidée)
 		return null;
@@ -162,7 +179,7 @@ function cutsOf(expr: MathNode, variable: string, domain: Domain): readonly Cut[
 	const cuts: Cut[] = [];
 	const push = (value: MathNode, approximate: number | undefined, defined: boolean): boolean => {
 		if (approximate === undefined || !Number.isFinite(approximate)) return false;
-		if (!cuts.some((cut) => Math.abs(cut.approximate - approximate) < SAME_ABSCISSA)) {
+		if (!cuts.some((cut) => sameNumber(cut.approximate, approximate))) {
 			cuts.push({ value, approximate, defined });
 		}
 		return true;
@@ -194,14 +211,93 @@ function cutInterval(whole: Interval, cuts: readonly Cut[]): Interval[] {
 	const parts: Interval[] = [];
 	let start = whole.lower;
 	for (const cut of cuts) {
-		if (cut.approximate <= lower + SAME_ABSCISSA || cut.approximate >= upper - SAME_ABSCISSA) {
-			continue;
-		}
+		const { approximate: at } = cut;
+		if (at <= lower || at >= upper || sameNumber(at, lower) || sameNumber(at, upper)) continue;
 		parts.push(interval(start, openEndpoint(cut.value)));
 		start = openEndpoint(cut.value);
 	}
 	parts.push(interval(start, whole.upper));
 	return parts;
+}
+
+// =============================================================================
+// Valeurs interdites oubliées
+// =============================================================================
+
+/**
+ * Les valeurs du domaine reçu où f n'est pas définie, lues sur les morceaux :
+ * leur formule n'a plus de |u|, son domaine se calcule bien. `null` si un
+ * morceau perd davantage que des points isolés.
+ */
+function forbiddenValues(
+	variable: string,
+	cuts: readonly Cut[],
+	pieces: readonly Piece[]
+): readonly MathNode[] | null {
+	const missing: MathNode[] = [];
+	for (const { interval: part, study } of pieces) {
+		const found = intervalsOf(study.domain);
+		if (found === null || found.length === 0) return null;
+		if (study.domain.kind === 'interval_set') {
+			missing.push(...(study.domain.excludedPoints ?? []).map((point) => point.value));
+		}
+		const ends: [Interval['lower'], Interval['lower']][] = [
+			[part.lower, found[0].lower],
+			[part.upper, found[found.length - 1].upper]
+		];
+		for (const [asked, kept] of ends) {
+			if (!sameAbscissa(asked.value, kept.value)) return null;
+			if (asked.type === 'closed' && kept.type === 'open') missing.push(asked.value);
+		}
+		for (let i = 1; i < found.length; i++) {
+			if (!sameAbscissa(found[i - 1].upper.value, found[i].lower.value)) return null;
+			missing.push(found[i].lower.value);
+		}
+	}
+	for (const cut of cuts) {
+		if (!cut.defined) continue;
+		const beside = pieces.filter(
+			(p) => isAt(p.interval.lower.value, cut) || isAt(p.interval.upper.value, cut)
+		);
+		if (beside.length < 2 || missing.some((value) => isAt(value, cut))) continue;
+		if (
+			beside.some((p) => evaluateAtCriticalPoint(p.study.expression, variable, cut.value) === null)
+		)
+			missing.push(cut.value);
+	}
+	return missing;
+}
+
+/** Le domaine privé de `values` : une borne s'ouvre, un point intérieur est exclu. */
+function without(
+	intervals: readonly Interval[],
+	domain: Domain,
+	values: readonly MathNode[]
+): Domain {
+	const forbidden = (end: MathNode) => values.some((value) => sameAbscissa(value, end));
+	const isEnd = (value: MathNode) =>
+		intervals.some((i) => sameAbscissa(i.lower.value, value) || sameAbscissa(i.upper.value, value));
+	const opened = intervals.map((i) =>
+		interval(
+			forbidden(i.lower.value) ? openEndpoint(i.lower.value) : i.lower,
+			forbidden(i.upper.value) ? openEndpoint(i.upper.value) : i.upper
+		)
+	);
+	const excluded = domain.kind === 'interval_set' ? (domain.excludedPoints ?? []) : [];
+	const points = [...excluded.map(({ value }) => value), ...values.filter((v) => !isEnd(v))];
+	return excludePoints(
+		intervalSet(opened),
+		points.sort((a, b) => endpointToNumber(a) - endpointToNumber(b))
+	);
+}
+
+function sameAbscissa(a: MathNode, b: MathNode): boolean {
+	const [x, y] = [endpointToNumber(a), endpointToNumber(b)];
+	return sameNumber(x, y);
+}
+
+function sameNumber(x: number, y: number): boolean {
+	return x === y || Math.abs(x - y) < SAME_ABSCISSA * Math.max(1, Math.abs(x), Math.abs(y));
 }
 
 // =============================================================================
@@ -239,9 +335,7 @@ function joined(
 			Number.isFinite(value) &&
 			(!containsValue(domain, value) ||
 				atJoints.some(
-					(j) =>
-						j.nature === 'derivative_undefined' &&
-						Math.abs((j.xApproximate ?? NaN) - value) < SAME_ABSCISSA
+					(j) => j.nature === 'derivative_undefined' && sameNumber(j.xApproximate ?? NaN, value)
 				))
 	);
 
@@ -262,7 +356,11 @@ function joined(
 		domain,
 		criticalPoints,
 		monotonicIntervals,
-		boundaryLimits
+		boundaryLimits,
+		(x) =>
+			pieces.find((p) =>
+				[p.interval.lower, p.interval.upper].some((end) => sameAbscissa(end.value, x))
+			)?.study.expression ?? expr
 	);
 	const derivativePieces = pieces.map((p): DerivativePiece => ({
 		interval: p.interval,
@@ -298,7 +396,7 @@ function joined(
 }
 
 function isAt(value: MathNode, cut: Cut): boolean {
-	return Math.abs(endpointToNumber(value) - cut.approximate) < SAME_ABSCISSA;
+	return sameNumber(endpointToNumber(value), cut.approximate);
 }
 
 /**
@@ -313,16 +411,36 @@ function criticalJoint(
 	cut: Cut,
 	pieces: readonly Piece[]
 ): CriticalPointInfo | null {
-	const image = evaluateAtCriticalPoint(expr, variable, cut.value);
+	const left = pieces.find((p) => isAt(p.interval.upper.value, cut));
+	const right = pieces.find((p) => isAt(p.interval.lower.value, cut));
+	if (left === undefined || right === undefined) throw new Error('A cut without two pieces');
+	// ⚠️ L'image se lit sur la formule d'un morceau, sans |u| : l'évaluateur
+	// remplaçait |√2² − 2| par un flottant mis en fraction (e^{55…/4·10²⁸})
+	const image = evaluateAtCriticalPoint(left.study.expression, variable, cut.value);
 	if (image === null) throw new Error('No value at a cut');
 	const critical = (nature: CriticalPointInfo['nature']): CriticalPointInfo => ({
 		x: cut.value,
 		xApproximate: cut.approximate,
 		y: image.y,
-		yApproximate: image.yApproximate,
+		// Lue sur l'écriture exacte : (√10000022)² − 10000022 vaut 2·10⁻⁹ en flottants
+		yApproximate: computeNumericValue(image.y) ?? image.yApproximate,
 		nature,
 		exact: true
 	});
+
+	// Les deux pentes d'abord : f est continue à la coupure (u s'y annule), deux
+	// pentes différentes font un angle, deux pentes nulles une tangente horizontale.
+	// ⚠️ `derivativeAt` lit le signe de u en flottant : pour |x² − 10000022|,
+	// u(√10000022) ≠ 0, et l'angle passait pour un point dérivable
+	const slopes = [left, right].map((p) => slopeAt(p.study.derivative, variable, cut.value));
+	const [a, b] = slopes;
+	if (a !== null && b !== null) {
+		if (a === 0 && b === 0) return critical('derivative_zero');
+		const gap = Math.abs(a - b);
+		if (gap > SLOPE_NOISE && gap > SLOPE_GAP * Math.max(Math.abs(a), Math.abs(b))) {
+			return critical('derivative_undefined');
+		}
+	}
 	try {
 		const slope = derivativeAt(expr, variable, cut.value, (formula, order) => {
 			let current = formula;
@@ -336,20 +454,17 @@ function criticalJoint(
 		return Math.abs(value) < SAME_ABSCISSA ? critical('derivative_zero') : null;
 	} catch (err) {
 		if (err instanceof NotDifferentiableAt) return critical('derivative_undefined');
-		// Non décidé exactement (|sin x| en π) : deux pentes finies NETTEMENT
-		// différentes font un angle ; égales aux arrondis près, on ne conclut pas
-		const left = pieces.find((p) => isAt(p.interval.upper.value, cut));
-		const right = pieces.find((p) => isAt(p.interval.lower.value, cut));
-		const slopes = [left, right].map((p) =>
-			p === undefined
-				? null
-				: computeNumericValue(substitute(p.study.derivative, { [variable]: cut.value }))
-		);
-		const [a, b] = slopes;
-		if (a === null || b === null || !Number.isFinite(a) || !Number.isFinite(b)) throw err;
-		if (Math.abs(a - b) <= SLOPE_GAP * Math.max(1, Math.abs(a), Math.abs(b))) throw err;
-		return critical('derivative_undefined');
+		// Ni l'un ni l'autre : on ne conclut pas
+		throw err;
 	}
+}
+
+/** La pente d'un morceau à la coupure, 0 seulement si elle l'est exactement ; `null` sans valeur. */
+function slopeAt(derivative: MathNode, variable: string, at: MathNode): number | null {
+	const slope = evaluateAtCriticalPoint(derivative, variable, at);
+	if (slope === null) return null;
+	const value = computeNumericValue(slope.y) ?? slope.yApproximate ?? null;
+	return value !== null && Number.isFinite(value) ? value : null;
 }
 
 /** Les morceaux, avec le point `[a ; a]` où f' s'annule à une coupure (comme x² en 0). */
@@ -364,8 +479,7 @@ function withStationaryJoints(
 				j.nature === 'derivative_zero' &&
 				result.length > 0 &&
 				mi.interval.lower.type === 'open' &&
-				Math.abs(endpointToNumber(mi.interval.lower.value) - (j.xApproximate ?? NaN)) <
-					SAME_ABSCISSA
+				sameNumber(endpointToNumber(mi.interval.lower.value), j.xApproximate ?? NaN)
 		);
 		if (joint !== undefined) {
 			result.push({
@@ -391,13 +505,14 @@ function globalExtrema(
 	domain: Domain,
 	criticalPoints: readonly CriticalPointInfo[],
 	intervals: readonly MonotonicInterval[],
-	limits: readonly BoundaryLimit[] | undefined
+	limits: readonly BoundaryLimit[] | undefined,
+	formulaAt: (x: MathNode) => MathNode
 ): ExtremumInfo[] {
 	const strict = findExtrema(expr, variable, criticalPoints, intervals, domain);
 	const flat = plateauEnds(criticalPoints, intervals, domain);
 	const candidates = [...strict, ...flat.map(({ extremum }) => extremum)];
 	const weak = new Set(flat.filter(({ sure }) => !sure).map(({ extremum }) => extremum.x));
-	return classifyGlobalExtrema(candidates, expr, variable, domain, limits).filter(
+	return classifyGlobalExtrema(candidates, expr, variable, domain, limits, formulaAt).filter(
 		(extremum) => !weak.has(extremum.x) || extremum.type.startsWith('global')
 	);
 }
@@ -415,9 +530,7 @@ function plateauEnds(
 		left !== undefined &&
 		right !== undefined &&
 		containsNode(domain, right.interval.lower.value) &&
-		Math.abs(
-			endpointToNumber(left.interval.upper.value) - endpointToNumber(right.interval.lower.value)
-		) < SAME_ABSCISSA;
+		sameAbscissa(left.interval.upper.value, right.interval.lower.value);
 	const ends: { extremum: ExtremumInfo; sure: boolean }[] = [];
 	wide.forEach((plateau, i) => {
 		if (plateau.monotonicity !== 'constant') return;
@@ -425,9 +538,7 @@ function plateauEnds(
 		const after = touches(plateau, wide[i + 1]) ? wide[i + 1].monotonicity : undefined;
 		const add = (at: MathNode, minimum: boolean) => {
 			const critical = criticalPoints.find(
-				(c) =>
-					c.xApproximate !== undefined &&
-					Math.abs(c.xApproximate - endpointToNumber(at)) < SAME_ABSCISSA
+				(c) => c.xApproximate !== undefined && sameNumber(c.xApproximate, endpointToNumber(at))
 			);
 			if (critical?.y === undefined) return;
 			ends.push({
