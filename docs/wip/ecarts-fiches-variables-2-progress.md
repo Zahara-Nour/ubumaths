@@ -2,15 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24 : PR 1 mergée (#4569)._
+_Mis à jour le 2026-12-25 : PR 2 prête._
 
-- **État** : le code ne lit plus et n'écrit plus les deux champs. Reste la PR 2 : retirer la colonne
-  `exercises.variables`, accord de David donné (« je te suis », 2026-12-24).
-- **Prochaine action** : #4569 dans `origin/production` ? Sinon, ne rien faire. Si oui : recompter en prod, puis
-  écrire la migration (§ « À couvrir par la PR 2 »).
-- **En attente de David** : un `deploy:prod` qui contient #4569.
-- **Pièges** : partir des définitions de fonctions **de la prod du jour** : #4563 en a changé et supprimé.
-- **Worktree** : aucun (retiré au merge) ; en recréer un pour la PR 2.
+- **État** : #4569 en prod (0.177.0). PR 2 écrite : migration `20261225070839_exercices_retrait_colonne_variables`,
+  revues sans finding bloquant restant.
+- **Prochaine action** : suite d'intégration complète, `types:cliquet` et `check:incremental` à voir verts (lancés, pas
+  encore finis au moment de ce commit), puis pousser et ouvrir la PR. CI verte et go de David sur le retrait : merge, `db:migrate` depuis `main` (lister avant),
+  contrôle en prod, clore L247 et le lot.
+- **En attente de David** : le go final, la migration étant destructive.
+- **Pièges** : `supabase db push` refuse un `lock table` nu (25P01) : il est dans un bloc `do`. Avant de revenir à une
+  version du site antérieure à la 0.177.0, jouer le rollback de la migration.
+- **Worktree** : `../ubumaths-wt-ecarts-fiches-variables-2` (branche `chore/ecarts-fiches-variables-2-colonne`).
 
 ## Mesures (prod, lecture seule, 2026-12-24)
 
@@ -64,3 +66,13 @@ Revue des deux PR : `code-reviewer` + `security-auditor`.
 1. `database.ts` et `anon-option-b.test.ts` (`is_exercise_parameterized`) ; tests d'intégration qui insèrent `variables`.
 2. `scripts/reecrire-virgule-decimale-base.ts` nomme encore la colonne (script ponctuel, déjà incompatible).
 3. Un export **SQL** d'avant la PR 1 nomme la colonne : il ne se rejouera plus tel quel. Les sauvegardes JSON restent bonnes.
+
+## PR 2 (2026-12-25)
+
+- Prod recomptée : 976 exercices (29 créés le matin même), 0 non vide. La migration recompte elle-même, sous verrou, et
+  s'arrête si une ligne n'est plus vide.
+- Partent avec la colonne : `idx_exercises_has_variables`, `idx_exercises_public_parameterized`,
+  `exercises_variables_is_array`, `is_exercise_parameterized`. Aucune vue ni policy ne la lisait.
+- Fonctions recréées à partir des définitions de la prod (empreintes comparées), mêmes appelants.
+- Décor `e2e/verifs/blocs-paquet6.spec.ts` : recopiait la colonne en SQL, corrigé.
+- `security-auditor` et `code-reviewer` : aucun finding bloquant restant.

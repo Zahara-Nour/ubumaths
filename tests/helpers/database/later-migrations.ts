@@ -89,11 +89,18 @@ export const FUSION_ECRITURE_SIMPLIFIEE =
 export const RETRAIT_ANCIENS_CHAMPS =
 	'supabase/migrations/20261224174100_exercices_retrait_anciens_champs.sql';
 /**
+ * Retrait de la colonne vide `exercises.variables` (écart L247) : les rollbacks antérieurs remettent
+ * des fonctions qui la lisent.
+ */
+export const RETRAIT_COLONNE_VARIABLES =
+	'supabase/migrations/20261225070839_exercices_retrait_colonne_variables.sql';
+/**
  * Du plus récent au plus ancien. Une migration qui change l'arbre APRÈS coup (nœud archivé, point
  * re-rattaché) va AUSSI dans `TREE_CHANGES` (plus bas), pour les tests qui rejouent une migration
  * plus ancienne.
  */
 const LATER = [
+	RETRAIT_COLONNE_VARIABLES,
 	RETRAIT_ANCIENS_CHAMPS,
 	FUSION_ECRITURE_SIMPLIFIEE,
 	POINTS_1GEN_PROBABILITES_CONDITIONNELLES,

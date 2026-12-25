@@ -118,12 +118,6 @@ async function exercise(): Promise<string> {
 		.update({ variations: VARIATIONS as never, shared: SHARED as never })
 		.eq('exercise_id', id);
 	if (error) throw new Error(`version : ${error.message}`);
-	// Ancien format, à la racine de l'exercice : l'API de création l'accepte encore
-	const root = await service
-		.from('exercises')
-		.update({ variables: [{ name: 'vieux', expression: 'FORMULE' }] as never })
-		.eq('id', id);
-	if (root.error) throw new Error(`exercice : ${root.error.message}`);
 	return id;
 }
 

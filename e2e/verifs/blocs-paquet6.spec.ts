@@ -824,8 +824,8 @@ async function copyFiche(sourceId: string, title: string): Promise<string> {
 	for (const row of placed) {
 		const copy = await sql<{ id: string }>(
 			withFirstVersion(
-				`insert into exercises (title, source, created_by, category, variables)
-				 select title, $3, $2, category, variables
+				`insert into exercises (title, source, created_by, category)
+				 select title, $3, $2, category
 				   from exercises where id = $1 returning id`,
 				{
 					variations: '(select variations from exercise_versions where id = $4)',

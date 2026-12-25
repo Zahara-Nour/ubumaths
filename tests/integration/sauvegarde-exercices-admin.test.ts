@@ -310,7 +310,6 @@ describe('plus de 1000 exercices', () => {
 			title: `Lot ${i}`,
 			category: model.category,
 			distribution_mode: model.distribution_mode,
-			variables: model.variables,
 			is_public: false,
 			created_by: teacher.id
 		}));

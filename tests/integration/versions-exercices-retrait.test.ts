@@ -6,8 +6,8 @@
  * versions-exercices, PR 4, destructive).
  *
  * Ce que le test prouve :
- * 1. `exercises` n'a plus de colonnes de contenu (`variations`, `shared`, `generic_functions`) ;
- *    `variables` reste.
+ * 1. `exercises` n'a plus de colonnes de contenu (`variations`, `shared`, `generic_functions`),
+ *    ni `variables`, partie après elles (écart L247).
  * 2. Les cinq fonctions mortes qui les lisaient n'existent plus.
  * 3. Le lien de partage d'un exercice rend toujours la fiche d'identité ET le contenu de la
  *    dernière version, au visiteur non connecté comme avant ; un jeton inconnu ne rend rien.
@@ -23,7 +23,10 @@ import { cleanupAllTestData } from '../helpers/database/trigger-test-helpers';
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import { extractRollback } from '../helpers/database/migration-rollback';
-import { RETRAIT_ANCIENS_CHAMPS } from '../helpers/database/later-migrations';
+import {
+	RETRAIT_ANCIENS_CHAMPS,
+	RETRAIT_COLONNE_VARIABLES
+} from '../helpers/database/later-migrations';
 
 // ============================================================================
 // TYPES
@@ -33,7 +36,6 @@ interface LigneDePartage {
 	id: string;
 	title: string | null;
 	is_public: boolean;
-	variables: unknown;
 	variations: unknown;
 	shared: unknown;
 	generic_functions: string[] | null;
@@ -158,8 +160,8 @@ afterAll(async () => {
 // ============================================================================
 
 describe('exercises ne garde que sa fiche d’identité', () => {
-	it('plus de colonnes de contenu ; variables reste', async () => {
-		expect(await colonnesDeContenu()).toEqual(['variables']);
+	it('plus de colonnes de contenu', async () => {
+		expect(await colonnesDeContenu()).toEqual([]);
 	});
 
 	it('les cinq fonctions qui lisaient l’ancien contenu n’existent plus', async () => {
@@ -191,7 +193,7 @@ describe('lien de partage d’un exercice', () => {
 				generic_functions: ligne.generic_functions
 			}
 		).toEqual(V2);
-		expect(ligne?.variables).toEqual([]);
+		expect(ligne).not.toHaveProperty('variables');
 	});
 
 	it('un jeton inconnu ne rend rien', async () => {
@@ -207,7 +209,8 @@ describe('rollback documenté', () => {
 	it('remet les colonnes, remplies avec la dernière version, et l’ancienne forme du lien', async () => {
 		await pg.query('begin');
 		try {
-			// Venue après : elle a retiré la fonction que ce rollback remplace
+			// Venues après : elles ont retiré la colonne et la fonction que ce rollback remet en jeu
+			await pg.query(extractRollback(RETRAIT_COLONNE_VARIABLES));
 			await pg.query(extractRollback(RETRAIT_ANCIENS_CHAMPS));
 			await pg.query(extractRollback(MIGRATION));
 			expect(await colonnesDeContenu()).toEqual([
