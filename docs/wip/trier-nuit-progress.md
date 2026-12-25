@@ -6,14 +6,14 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, tri de la nuit du 2026-12-24 (doc seulement, pas de PR)._
+_Mis à jour le 2026-12-25, tri de la nuit du 2026-12-25 (PR `test/verifs-nuit-2026-12-25`)._
 
-- **État** : nuit du 2026-12-24 triée : dix preuves « cassées » par une seule cause, un vrai défaut en prod (V369, l'Atelier figé par `exp(10000000 ln 2)`). Vérifications à l'écran pas jouées, ni le 23 ni le 24 ; relancées le 24, arrêtées à 410 tests sur 4 193 (mémoire), dix rouges à rejouer seuls.
-- **Prochaine action** : (1) rejouer seuls sur Chrome, machine calme, les dix rouges de la suite arrêtée (liste : section du 24), puis les classer ; (2) corriger V369 (`/prendre-lot`) ; tant qu'il est là, chaque nuit perd les preuves des tests vitest et laisse un vitest orphelin (L249). À la prochaine nuit complète : les huit tests recalés le 22 verts sur les cinq navigateurs, #2550 sur iPhone surtout (corrigé sans WebKit, prouvé sous Chrome à la même taille).
-- **En attente de David** : rien (vitest orphelin de la nuit du 24 arrêté avec son accord). E122 est pris par le lot `palotins-3` (journal `ecarts-palotins-3`).
-- **Rouges à ne pas retrier** : #1748 (E113), E107, E120, #2720 sur iPhone (E122), `chapitres` #1394 sur iPhone.
-- **Pièges en cours** : une nuit arrêtée (« délai dépassé ») saute les `afterAll` : la base locale garde le décor du test interrompu ; regarder les dates en base (`purchased_at`, `age_declared_at`) avant de classer ; un test écrit entre-temps peut dépendre de ce décor sali (#1747). Le décor bouge aussi par les captures de la doc : compter en base, jamais en dur. WebKit interdit de jour : rejouer un rouge iPhone sous Chrome avec `test.use({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true })`.
-- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-24` (`test/verifs-nuit-2026-12-24`), sans commit ; sert au rejeu des dix rouges, à retirer ensuite.
+- **État** : nuit du 2026-12-25 triée, première suite complète depuis le 22 : 17 rouges nouveaux, sept tests. Six recalés, un vrai défaut en prod (E125, liste déroulante plus haute que l'écran au téléphone). Les dix rouges de la suite arrêtée le 24 sont verts sur les cinq navigateurs : charge.
+- **Prochaine action** : corriger E125 (`/prendre-lot`), puis V369 s'il est encore ouvert. À la prochaine nuit : les six tests recalés verts sur les cinq navigateurs (WebKit pas rejoué de jour), #2550 sur iPhone (sauté cette nuit).
+- **En attente de David** : merger la PR du tri (`pnpm pr:merger <n>`).
+- **Rouges à ne pas retrier** : E107, E120, `chapitres` #1394 sur iPhone, `selecteur-exercices-filtres` « Pas encore donné à » sur iPhone (E125).
+- **Pièges en cours** : une nuit arrêtée (« délai dépassé ») saute les `afterAll` : la base locale garde le décor du test interrompu ; regarder les dates en base (`purchased_at`, `age_declared_at`) avant de classer ; un test écrit entre-temps peut dépendre de ce décor sali (#1747). Le décor bouge aussi par les captures de la doc : compter en base, jamais en dur. WebKit interdit de jour : rejouer un rouge iPhone sous Chrome avec `test.use({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true })`. Un décor de test nommé « Verifs … » (avec l'espace) est effacé par `wipeFiches` (`fiches.spec`) : préfixe collé et propre au navigateur.
+- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-25` (`test/verifs-nuit-2026-12-25`), retiré par `pr:merger` ; `../ubumaths-wt-trier-nuit-2026-12-24`, sans commit, ne sert plus.
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
 que la tâche de nuit ouvre quand il y a des rouges nouveaux (skill `/trier-nuit`, décision de
@@ -29,6 +29,38 @@ navigateurs. Le tri s'ouvre désormais quel que soit le nombre (#3833).
 Rouges connus, à ne pas retrier (au 2026-12-06) : #2866 #2536 #2492 sous Firefox (plantage du
 Firefox de Playwright 1.65, corrigé par Playwright 1.66) ; #2978 sous Firefox (E88) ; #2634
 Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `editeur-apercu`).
+
+## Nuit du 2026-12-25
+
+_Main joué : 8691881954. 17 rouges nouveaux (sept tests), 0 preuve cassée ; 6174 verts, 34 rouges,
+14 instables, 867 sautés. La nuit a ouvert le tri. Rejoué sur 8691881954 (Chrome, Firefox, Android ;
+WebKit jamais de jour), PR `test/verifs-nuit-2026-12-25`._
+
+- **exercices-hors-programme › éditeur** et **› évaluation écrite** (cinq navigateurs, rouges ou
+  instables, erreurs différentes d'un essai à l'autre) : **défaut du test, course sur le décor**.
+  Test du 24, première nuit. Trois effaceurs : son `beforeAll` retire les exercices « Verifs HP % »
+  des autres navigateurs ; il est rejoué par chaque worker du même navigateur ; `wipeFiches`
+  (`fiches.spec`) retire toute fiche « Verifs % ». Vert seul ; le dernier effaceur vu en rejouant
+  les deux fichiers ensemble. Décor « VerifsHP <navigateur> … », un worker par navigateur. Vert sur
+  les trois navigateurs à la fois, `fiches` #1280 en même temps. Même faiblesse, verte cette nuit,
+  dans deux autres fichiers : L263.
+- **fiches › #1280→#1297 corrigé PDF** (cinq navigateurs, deux essais) : **défaut du test,
+  changement voulu** b6ec37dd75 (V371 : `!=` est une factorielle suivie d'un égal, plus « ≠ »).
+  L'énoncé du test écrit `\neq` ; symboles attendus inchangés. Vert sur les trois.
+- **seances-paquet6 › #2565 « Revoir »** (cinq navigateurs, deux essais) : **défaut du test,
+  changement voulu** 552513bc4a (ADR 0060 : « Revoir » laisse ses traces). Attendu changé : cinq
+  traces, les deux dernières réussies, au lieu de trois ; titre recalé. Vert sur les trois.
+- **calc-plein-ecran › E121 téléphone, interactive** (Firefox, deux essais) : **défaut du test,
+  artefact du navigateur**. « C'est parti ! » demande le plein écran ; le Firefox sans fenêtre de
+  Playwright passe de 390 × 844 à 1366 × 768 (mesuré), donc au panneau d'ordinateur, sans bouton
+  « Question ». Plein écran refusé dans les tests au téléphone, comme sur iPhone. Vert sur les trois.
+- **selecteur-exercices-filtres › « Pas encore donné à »** (iPhone, deux essais) : **vrai défaut,
+  E125**, en prod. La liste de `MySelect` a une hauteur fixe : à 393 × 659, avec 15 choix, elle
+  descend à 725 px et sa dernière classe reste hors de l'écran. Reproduit sous Chrome à la même
+  taille. Test laissé rouge.
+- **Les dix rouges non classés du 24** (`atelier-calcul`, `affectations-declinaison`,
+  `automaths-series` #2376, `blockly-paquet7` PDF) : verts cette nuit sur les cinq navigateurs :
+  **charge**.
 
 ## Nuit du 2026-12-24
 
