@@ -70,7 +70,8 @@ d'enchaîner les séries.
 - l'absurde qui n'a pas de sens (« par prudence logique ») ;
 - les répliques confuses ou trop elliptiques, les allusions qu'il faut expliquer ;
 - la personnification d'un objet mathématique (l'asymptote « patiente » a été réécrite en soupe qui
-  refroidit) ;
+  refroidit ; l'ensemble vide en contribuable qui « habite » partout et ne paie pas de loyer a été
+  abandonné, 2026-12-25) ;
 - un sujet trop difficile à comprendre : la duplication du cube « à la règle et au compas » a été
   abandonnée. Une situation concrète du Royaume (rails, puits, soupe, rangs de Palotins) plutôt qu'un
   énoncé abstrait.
@@ -95,7 +96,23 @@ Un nouvel article suit le circuit ordinaire (branche → PR → CI), sauf pendan
 
 Dans l'ordre de parution, un article à la fois. Worktree `ubumaths-wt-relecture`, branche
 `relecture/shtam`, journal `shtam-relecture-progress.md` (une ligne par article : ✅ validé — ce qui
-a changé, ou ❌ abandonné — pourquoi).
+a changé, ou ❌ abandonné — pourquoi). La relecture des 56 premiers articles est close (2026-12-25) :
+journal archivé dans [docs/archive/wip/shtam-relecture-progress.md](../../../docs/archive/wip/shtam-relecture-progress.md).
+Une nouvelle relecture repart d'un worktree et d'un journal neufs, avec la même méthode.
+
+- **Afficher le texte complet** de l'article (titre, chapô, corps, vrai du faux), puis les remarques
+  numérotées, chacune avec une proposition. Après des changements, remontrer l'article entier, les
+  passages modifiés en gras.
+- **Un « oui » à une proposition n'est pas une validation** : remontrer l'article et demander
+  « Tu valides l'article N ? ». Seul ce oui-là déclenche le commit.
+- **Vérifier soi-même** les calculs et les faits du vrai du faux (dates, records, exemples chiffrés),
+  et dire ce qui a été vérifié. Pièges trouvés : un raisonnement incomplet (diagonale de Cantor sans
+  la règle 5 / 4 contre 0,0999… = 0,1), un fait technique approximatif (Python s'arrête au bout
+  d'environ 1 000 appels, pas « quand la mémoire est pleine »).
+- **Cohérence entre articles** : un article qui renvoie à un autre suit sa version validée (l'Hôtel de
+  l'Infini ne loge qu'un client de plus, pas un car infini ; le Czar au palais d'Hiver).
+- Un brouillon d'article non suivi peut traîner dans un autre worktree : le chercher en fin de
+  relecture (`git worktree list`, puis `git status` de chacun).
 
 - **Pendant les allers-retours** sur un article : pas de commit. Proposer en suivant les goûts
   ci-dessus, chaque proposition avec ma recommandation ; c'est David qui tranche le texte.

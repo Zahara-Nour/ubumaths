@@ -5,7 +5,7 @@ Branche `relecture/shtam` (worktree `ubumaths-wt-relecture`).
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-25, relecture terminée (article 56, brouillon RSA, publié)._
+_Mis à jour le 2026-12-25, chantier clos et journal archivé (méthode versée dans la skill `shtam`, § Relire avec David)._
 
 - **État** : **tous les articles relus**, 1 à 56 (54 validés, 2 abandonnés : 21 et 53, fichiers supprimés, créneaux du 30 novembre et du 22 mars libres), chacun commité et poussé sur `main`. Journal sorti des archives le 2026-12-20 (archivé par erreur le 2026-10-10).
 - **Prochaine action** : aucun article à relire (le 56 est le dernier en date). `ubumaths-wt-shtam-rsa` et `feat/shtam-rsa` retirés (accord de David). Reste la clôture du chantier, sur décision de David : versement du durable (préférences de titres, règles de relecture) puis archivage du journal. Si de nouveaux articles arrivent, même méthode : Afficher **le texte complet** de chaque article, puis les remarques. Un « oui » à une proposition n'est pas une validation : remontrer l'article et demander « tu valides l'article N ? ». (41 et 42, poussés sans cette question, confirmés par David le 2026-12-23.)

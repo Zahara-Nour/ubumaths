@@ -2,7 +2,7 @@
 
 Lot `127` d'[outils-lots.md](../../wip/outils-lots.md). Ligne n° 127 d'[outils-manquants.md](../../wip/outils-manquants.md).
 Né de la relecture de l'article 34 du Shtam, « Le tri des Palotins »
-([journal](../../wip/shtam-relecture-progress.md)) ; barres validées par David le 2026-12-23.
+([journal](shtam-relecture-progress.md)) ; barres validées par David le 2026-12-23.
 
 ## Reprendre ici
 
