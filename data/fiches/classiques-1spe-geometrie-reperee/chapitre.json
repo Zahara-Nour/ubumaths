@@ -1,0 +1,70 @@
+{
+  "grade": "1_SPE",
+  "noeuds": {
+    "reperee": {
+      "id": "41a2f42a-5052-4826-bc3b-b67fab9c83a3",
+      "nom": "Géométrie repérée"
+    },
+    "cercle": {
+      "id": "d1c5d2c7-712e-4078-a5c0-01aeb07202f5",
+      "nom": "équation de cercle"
+    },
+    "droites": {
+      "id": "d04f8c65-cc93-432a-bf13-1efd30a63386",
+      "nom": "équations de droites"
+    },
+    "milieu": {
+      "id": "afb47328-0a7c-44c8-9428-80111f5caee4",
+      "nom": "milieu et distance"
+    },
+    "projete": {
+      "id": "c5066dfa-b654-4205-a228-29a352db725d",
+      "nom": "projeté orthogonal"
+    },
+    "normal": {
+      "id": "e6186567-5fa4-45a9-b1dc-4daa8726db2a",
+      "nom": "vecteur normal et équation de droite"
+    },
+    "lieux": {
+      "id": "26b15bc5-3885-432e-9cb7-518da9d73fd0",
+      "nom": "lieux de points"
+    },
+    "coniques": {
+      "id": "7ffd3da1-b9fc-455e-a34e-add3cda6f341",
+      "nom": "coniques"
+    },
+    "triangles": {
+      "id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+      "nom": "triangles"
+    },
+    "diophante": {
+      "id": "3d8c7968-52dd-44cf-8eec-141f261d7cea",
+      "nom": "équations diophantiennes"
+    },
+    "sphere": {
+      "id": "6a3afdaa-f175-4fba-99b1-12ed67a41082",
+      "nom": "sphère"
+    },
+    "plan": {
+      "id": "f3a922c4-4d93-418e-8569-d1783202b058",
+      "nom": "vecteur normal et équation cartésienne"
+    },
+    "espace": {
+      "id": "091bc001-bf79-42b3-8ac0-33046883d0e5",
+      "nom": "coordonnées"
+    }
+  },
+  "notions": [
+    "reperee"
+  ],
+  "deja_en_base": [
+    {
+      "id": "7a85b5de-97a9-4292-aff4-95a00e3aba1d",
+      "titre": "À égale distance d'un point et d'une droite"
+    },
+    {
+      "id": "c49ed26f-c764-40e1-bcf4-f8481f1ed461",
+      "titre": "Le symétrique d'un point et le plus court chemin"
+    }
+  ]
+}

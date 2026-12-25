@@ -1,0 +1,127 @@
+{
+  "fiche": "Géométrie repérée · Grands classiques",
+  "fiche_en": "Coordinate geometry · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Des ensembles de points",
+      "position": 1,
+      "en": "Sets of points"
+    },
+    {
+      "id": "S2",
+      "title": "Droites et cercles",
+      "position": 2,
+      "en": "Lines and circles"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "Le cercle d'Apollonius",
+      "en_title": "The circle of Apollonius",
+      "category": "application",
+      "noeuds": [
+        "cercle",
+        "milieu",
+        "lieux"
+      ],
+      "themes": [
+        "Géométrie avec coordonnées"
+      ],
+      "points": [
+        "1SPE-333",
+        "1SPE-419",
+        "1SPE-437",
+        "2-301"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S1",
+      "title": "L'échelle qui glisse",
+      "en_title": "The sliding ladder",
+      "category": "application",
+      "noeuds": [
+        "cercle",
+        "milieu"
+      ],
+      "themes": [
+        "Géométrie avec coordonnées"
+      ],
+      "points": [
+        "1SPE-332",
+        "1SPE-418",
+        "1SPE-437",
+        "2-302"
+      ]
+    },
+    {
+      "key": "C03",
+      "section": "S2",
+      "title": "Des triplets pythagoriciens sur le cercle",
+      "en_title": "Pythagorean triples on the circle",
+      "category": "application",
+      "noeuds": [
+        "cercle",
+        "droites"
+      ],
+      "themes": [
+        "Géométrie avec coordonnées",
+        "Second degré"
+      ],
+      "points": [
+        "1SPE-329",
+        "1SPE-418",
+        "1SPE-437",
+        "2-441"
+      ]
+    },
+    {
+      "key": "C04",
+      "section": "S2",
+      "title": "La distance d'un point à une droite",
+      "en_title": "The distance from a point to a line",
+      "category": "application",
+      "noeuds": [
+        "projete",
+        "normal",
+        "cercle"
+      ],
+      "themes": [
+        "Géométrie avec coordonnées"
+      ],
+      "points": [
+        "1SPE-328",
+        "1SPE-331",
+        "1SPE-417",
+        "1SPE-437"
+      ]
+    },
+    {
+      "key": "C05",
+      "section": "S2",
+      "title": "Le cercle des neuf points",
+      "en_title": "The nine-point circle",
+      "category": "application",
+      "noeuds": [
+        "cercle",
+        "triangles",
+        "normal",
+        "milieu"
+      ],
+      "themes": [
+        "Géométrie avec coordonnées",
+        "Géométrie : configurations"
+      ],
+      "points": [
+        "1SPE-323",
+        "1SPE-330",
+        "1SPE-419",
+        "1SPE-437",
+        "2-302"
+      ]
+    }
+  ]
+}
