@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : conventions, plan et rangement écrits ; rédaction de la fiche en cours.
-- **Prochaine action** : rédiger les six exercices (`pedagogy-expert`), `fiche:verifier`, relire les pages, simulation, essai local, PR.
-- **En attente de David** : rien.
+- **État** : fiche écrite (6 exercices, guidés et autonomes, FR et EN), vérifiée, pages relues, simulation et essai local réussis ; PR ouverte.
+- **Prochaine action** : merger la PR, puis donner à David la commande `--publier`, contrôler en base, PDF, clôture du lot.
+- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-2de-fonctions-reference --publier`.
 - **Pièges** : le chapitre vient avant « tableaux de signes », « vecteurs » (pas de formule de la distance) ; la vitesse à un instant est réservée à
   `2de-variations` ; un seul script commun, ne pas le modifier ; `fiche:verifier` depuis le worktree :
   `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais `git add -f` un dossier entier (PDF et PNG).
@@ -29,7 +29,18 @@ status: en cours
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction (6 exercices, 6 variantes autonomes), pages relues
-- [ ] Simulation, essai local
+- [x] Rédaction (6 exercices, 6 variantes autonomes), pages relues
+- [x] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
+
+## Vérifications (2026-12-25)
+
+- `assert_all.py` : 837 assertions ; `check:ubumark` : 3334 formules, 0 problème ; `fiche:verifier` : 4 PDF, 0 débord (énoncé 8 p., corrigé 14 p.).
+- Toutes les pages relues, français et anglais. Pas vu : l'affichage à l'écran dans l'application.
+
+## Écarts au plan (acceptés)
+
+- C01 : fenêtre du graphique coupée à y = 4. C02 : schéma du phare ajouté au corrigé.
+- C03 : rapport des durées Lune / Terre par les carrés. C04 et C05 : tableaux coupés en deux (largeur de colonne).
+- C06 : droite nommée d, sommets E et F ; argument « √x et x du même côté de 1 » ajouté ; piste donnée dans la version autonome.
