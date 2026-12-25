@@ -136,6 +136,15 @@
   - **Avant d'écrire** : l'outil doit être en production (`deploy:prod`) avant de publier ou de
     retoucher un modèle ; jamais un grand nombre de lancers imposé (refusé : trop de cas). Règles :
     [blockly.md](../systeme/blockly.md) § Nombre aléatoire.
+- **Revoir la lecture en syntaxe custom des formules `$…$` des modèles** (David, 2026-12-25, écart V392).
+  Entre dollars, c'est censé être du LaTeX, lu par le seul parseur LaTeX, comme dans les fiches. Dans un
+  modèle, le site relit d'abord toute la formule en syntaxe custom et ne la garde en LaTeX que s'il
+  n'y arrive pas : la même écriture change donc de sens selon ce qui l'entoure (`$4!=24$` s'affichait
+  « 4 ≠ 24 », `$6!=6\times5!$` était juste). Origine : les valeurs tirées s'insèrent en syntaxe custom
+  (`e8731b6cd`, 2026-02-03). Piste : ne convertir que la valeur insérée. À mesurer d'abord : les modèles
+  qui comptent sur cette lecture (`$a/b$` rendu en fraction), et ce qui s'y est greffé (coefficients
+  nettoyés `1x` → `x`, sens de `AB`, cases `?`, grandeurs). Code : `convertMathZonesToLatex`,
+  `src/lib/questions/generator/content-resolver.ts`.
 - **Préparations de 2de à compléter** (2026-12-17) : le chantier `seconde` est clos, mais son tableau
   « Préparations à revoir » attend des Cours du collège (règle des signes, moyenne pondérée, fréquence,
   multiples et critères, résolution d'équation). À relire à chaque chapitre de 4e ou
