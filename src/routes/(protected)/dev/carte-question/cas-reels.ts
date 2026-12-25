@@ -387,6 +387,29 @@ export const REAL_CASES: RealCase[] = [
 		wrongNote: 'rayon trop court'
 	},
 	{
+		// Épure (figure à compléter à budget de gestes) : la réponse juste a UN trait de trop,
+		// pour montrer « Construite en 4 gestes, on peut en 3. » ; la juste sans remarque est
+		// déjà le cas « Figure à compléter »
+		id: '815ffa21',
+		group: 'Gestes',
+		kind: 'Épure, un trait de trop',
+		seed: 7,
+		right: [
+			'cercle(2;4;6;4)|cercle(6;4;2;4)|droite(4;7.46410161513775;4;0.53589838486225)|droite(2;4;4;7.46410161513775)'
+		],
+		wrong: ['droite(4;4;4;6)'],
+		wrongNote: 'trace la médiatrice à l’œil'
+	},
+	{
+		id: 'f3f832f3',
+		group: 'Gestes',
+		kind: 'Grille à rayer',
+		seed: 7,
+		right: ['1,1 1,2 2,3 3,3'],
+		wrong: ['1,1 1,2 2,3'],
+		wrongNote: 'oublie une case à rayer'
+	},
+	{
 		id: 'a7dfe502',
 		group: 'Gestes',
 		kind: 'Figure de travail, puis choix',
