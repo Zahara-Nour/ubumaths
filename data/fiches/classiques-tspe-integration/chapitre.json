@@ -1,91 +1,100 @@
 {
-  "grade": "T_SPE",
-  "noeuds": {
-    "calcul": {
-      "id": "83a394d1-ba60-4dcc-82b5-642908b88925",
-      "nom": "Calcul d'intégrales"
-    },
-    "aire": {
-      "id": "7edbe90f-eb83-4186-9014-8a8f2fbddd84",
-      "nom": "Intégrale et aire"
-    },
-    "parties": {
-      "id": "a6d00328-4702-40ed-afbc-839673b0ee60",
-      "nom": "intégration par parties"
-    },
-    "rectangles": {
-      "id": "1df44081-d11c-4dbb-9a4a-03c4c3f8cf8c",
-      "nom": "méthode des rectangles"
-    },
-    "primitive": {
-      "id": "607fd944-ac11-49d9-9625-0ad246b63a54",
-      "nom": "par une primitive"
-    },
-    "inegalites": {
-      "id": "0cc8d703-c7f8-42e9-970e-1d4af24901d1",
-      "nom": "positivité et inégalités"
-    },
-    "chasles": {
-      "id": "46768b38-3bf4-4404-80a3-7e5a7e01eee0",
-      "nom": "relation de Chasles"
-    },
-    "suitesInt": {
-      "id": "c1701651-2bf4-42d7-9122-45597fe46fcc",
-      "nom": "suites d'intégrales"
-    },
-    "entre": {
-      "id": "7e5dc2c7-9060-4a2d-8d9a-38fed678ae54",
-      "nom": "aire entre deux courbes"
-    },
-    "moyenne": {
-      "id": "933094d2-56ef-4c43-9658-18b9e9294354",
-      "nom": "Valeur moyenne"
-    },
-    "boule": {
-      "id": "17e866a3-f184-4d42-99f1-b928fda1129d",
-      "nom": "boule"
-    },
-    "volumes": {
-      "id": "773d6f5c-62be-43a9-93bf-30d1b7cdf906",
-      "nom": "Volumes"
-    },
-    "limGeo": {
-      "id": "012c4882-0827-4056-a55a-747aec68ad16",
-      "nom": "suites géométriques"
-    },
-    "encadrement": {
-      "id": "ba3205ae-97dc-4c6c-abef-189e283a124a",
-      "nom": "comparaison et encadrement"
-    },
-    "tvi": {
-      "id": "5e07bbe6-5657-4873-a2a1-225d3124682b",
-      "nom": "valeurs intermédiaires"
-    },
-    "logarithmes": {
-      "id": "f4c26640-7694-416f-b89a-b066e7f4928d",
-      "nom": "Logarithmes"
-    },
-    "structure": {
-      "id": "008029cb-f064-42a3-b10e-6d3f9f05f000",
-      "nom": "structure d'une récurrence"
-    },
-    "trigo": {
-      "id": "26ca7245-f68b-423b-a1e3-ba8f10edb5f4",
-      "nom": "Fonctions trigonométriques"
-    },
-    "croissances": {
-      "id": "c1f3c530-0799-4937-9909-d54bcf8112d1",
-      "nom": "croissances comparées"
-    }
-  },
-  "notions": [
-    "calcul",
-    "aire"
-  ],
-  "deja_en_base": [
-    {
-      "id": "90488f8c-2bda-43c1-a59a-40c5e04a3f00",
-      "titre": "Suite définie par une intégrale"
-    }
-  ]
+	"grade": "T_SPE",
+	"noeuds": {
+		"calcul": {
+			"id": "83a394d1-ba60-4dcc-82b5-642908b88925",
+			"nom": "Calcul d'intégrales"
+		},
+		"aire": {
+			"id": "7edbe90f-eb83-4186-9014-8a8f2fbddd84",
+			"nom": "Intégrale et aire"
+		},
+		"parties": {
+			"id": "a6d00328-4702-40ed-afbc-839673b0ee60",
+			"nom": "intégration par parties"
+		},
+		"rectangles": {
+			"id": "1df44081-d11c-4dbb-9a4a-03c4c3f8cf8c",
+			"nom": "méthode des rectangles"
+		},
+		"primitive": {
+			"id": "607fd944-ac11-49d9-9625-0ad246b63a54",
+			"nom": "par une primitive"
+		},
+		"inegalites": {
+			"id": "0cc8d703-c7f8-42e9-970e-1d4af24901d1",
+			"nom": "positivité et inégalités"
+		},
+		"chasles": {
+			"id": "46768b38-3bf4-4404-80a3-7e5a7e01eee0",
+			"nom": "relation de Chasles"
+		},
+		"suitesInt": {
+			"id": "c1701651-2bf4-42d7-9122-45597fe46fcc",
+			"nom": "suites d'intégrales"
+		},
+		"entre": {
+			"id": "7e5dc2c7-9060-4a2d-8d9a-38fed678ae54",
+			"nom": "aire entre deux courbes"
+		},
+		"moyenne": {
+			"id": "933094d2-56ef-4c43-9658-18b9e9294354",
+			"nom": "Valeur moyenne"
+		},
+		"boule": {
+			"id": "17e866a3-f184-4d42-99f1-b928fda1129d",
+			"nom": "boule"
+		},
+		"volumes": {
+			"id": "773d6f5c-62be-43a9-93bf-30d1b7cdf906",
+			"nom": "Volumes"
+		},
+		"limGeo": {
+			"id": "012c4882-0827-4056-a55a-747aec68ad16",
+			"nom": "suites géométriques"
+		},
+		"encadrement": {
+			"id": "ba3205ae-97dc-4c6c-abef-189e283a124a",
+			"nom": "comparaison et encadrement"
+		},
+		"tvi": {
+			"id": "5e07bbe6-5657-4873-a2a1-225d3124682b",
+			"nom": "valeurs intermédiaires"
+		},
+		"logarithmes": {
+			"id": "f4c26640-7694-416f-b89a-b066e7f4928d",
+			"nom": "Logarithmes"
+		},
+		"structure": {
+			"id": "008029cb-f064-42a3-b10e-6d3f9f05f000",
+			"nom": "structure d'une récurrence"
+		},
+		"trigo": {
+			"id": "26ca7245-f68b-423b-a1e3-ba8f10edb5f4",
+			"nom": "Fonctions trigonométriques"
+		},
+		"croissances": {
+			"id": "c1f3c530-0799-4937-9909-d54bcf8112d1",
+			"nom": "croissances comparées"
+		},
+		"linearite": {
+			"id": "51b02c02-fae2-45e5-aec0-4699f0c37d7e",
+			"nom": "linéarité"
+		},
+		"solution": {
+			"id": "93e24669-703f-4080-a994-7ff79cb0fe42",
+			"nom": "encadrement d'une solution"
+		},
+		"limFonctions": {
+			"id": "e6e7e3e3-bf3c-482c-8e47-275a639b9bfe",
+			"nom": "Limites de fonctions"
+		}
+	},
+	"notions": ["calcul", "aire"],
+	"deja_en_base": [
+		{
+			"id": "90488f8c-2bda-43c1-a59a-40c5e04a3f00",
+			"titre": "Suite définie par une intégrale"
+		}
+	]
 }
