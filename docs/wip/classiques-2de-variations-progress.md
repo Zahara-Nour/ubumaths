@@ -8,8 +8,8 @@ status: rédaction en cours
 
 ## Reprendre ici
 
-- **État** : les deux fiches rédigées et relues dans les deux langues ; simulation sur la prod acceptée.
-- **Prochaine action** : essai local, PR, `pnpm pr:merger`, puis donner à David la commande `--publier`.
+- **État** : les deux fiches rédigées et relues ; simulation et essai local réussis ; PR ouverte.
+- **Prochaine action** : merger la PR, puis donner à David `! pnpm classiques:creer data/fiches/classiques-2de-variations --publier`.
 - **En attente de David** : rien.
 - **Pièges** : chapitre avant « fonctions de référence » (ni parabole, ni variations de la fonction carré) ; « Généralités sur les fonctions · … » est déjà pris en 2de,
   d'où la notion « extremums » ; un seul script commun, ne pas le modifier ; `fiche:verifier` depuis le worktree :
@@ -32,7 +32,7 @@ status: rédaction en cours
 - [x] Conventions, plan, rangement
 - [x] Rédaction « Grands classiques » (2 exercices, 2 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (2 exercices, 2 variantes autonomes), pages relues
-- [ ] Simulation, essai local
+- [x] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
 
