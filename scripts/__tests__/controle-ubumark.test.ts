@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { parseMarkdown } from '#lib/ubumark/index.ts';
-import { commandesInconnues, problemesDeBlocs } from '../lib/controle-ubumark.ts';
+import {
+	commandesInconnues,
+	factorielleLueDifferent,
+	problemesDeBlocs
+} from '../lib/controle-ubumark.ts';
 
 const problemes = (md: string) => problemesDeBlocs(parseMarkdown(md).children);
 const arbre = (...lignes: string[]) => ['```probtree', 'root: U', '', ...lignes, '```'].join('\n');
@@ -49,5 +53,35 @@ describe('check:ubumark, commandes inconnues de MathLive', () => {
 		expect(
 			commandesInconnues('\\dfrac{1}{2}\\times\\widehat{ABC}+\\placeholder[0]{}\\cdots\\vec{u}')
 		).toEqual([]);
+	});
+});
+
+describe('check:ubumark, factorielle collée à un égal entre tildes (V392)', () => {
+	it.each([
+		'4!=24',
+		'0!=1',
+		'2*3!=12',
+		'(3+1)!=24',
+		'2!*3!=12',
+		'10!/8!=90',
+		'n!=n*(n-1)!',
+		'(n+1)!=(n+1)*n!'
+	])('%s est signalée', (formule) => {
+		expect(factorielleLueDifferent(formule)).toBe(true);
+	});
+
+	it.each([
+		'x!=2',
+		'x!=-1',
+		'q^n!=0',
+		'x^2!=1',
+		'u_0!=0',
+		'x+1!=0',
+		'4! = 24',
+		'3 != 0',
+		'n! = n*(n-1)!',
+		'n!'
+	])('%s ne dit rien', (formule) => {
+		expect(factorielleLueDifferent(formule)).toBe(false);
 	});
 });

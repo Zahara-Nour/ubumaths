@@ -3,7 +3,7 @@
  * des corrigés en base : pour chaque fichier .md d'un dossier, passe chaque formule
  * `~…~` et `$…$` au rendu écran et signale : erreur rouge, lettres découpées (un
  * nom de fonction non déclaré, `CM` lu comme `C·M`), nom grec sans antislash,
- * `\unit` résiduel, commande inconnue de MathLive (affichée en code brut). Signale aussi les blocs ```courbe et ```figure en erreur ou hors fenêtre,
+ * `\unit` résiduel, factorielle suivie d'un égal lue « différent de » (`4!=24` entre tildes), commande inconnue de MathLive (affichée en code brut). Signale aussi les blocs ```courbe et ```figure en erreur ou hors fenêtre,
  * et les blocs ```horloge, ```operation, ```collection, ```monnaie, ```partage, ```cubes, ```solide, ```patron
  * et ```scratch en erreur (instructions non reconnues comprises), dans les choix d'un ```choix aussi,
  * les blocs refusés par leur parseur (source affichée en code brut) et les ```probtree douteux
@@ -35,7 +35,11 @@ import type { PartageNode } from '#lib/ubumark/types/partage.ts';
 import type { EspaceNode } from '#lib/ubumark/types/espace.ts';
 import type { ScratchNode } from '#lib/ubumark/types/scratch.ts';
 import { checkScratchProgram } from '#lib/ubumark/utils/scratch-check.ts';
-import { commandesInconnues, problemesDeBlocs } from './lib/controle-ubumark.ts';
+import {
+	commandesInconnues,
+	factorielleLueDifferent,
+	problemesDeBlocs
+} from './lib/controle-ubumark.ts';
 
 type BlocNode =
 	| CourbeNode
@@ -138,6 +142,8 @@ for (const f of files(dir)) {
 		if (latex.includes('textcolor{red}')) issues.push(`ERREUR ${latex.slice(0, 90)}`);
 		if (/(?:^|[^\\a-zA-Z])([a-z] ){3,}[a-z](?![a-zA-Z])/.test(latex))
 			issues.push(`LETTRES ${latex.slice(0, 70)}`);
+		if (p.syntax === 'custom' && factorielleLueDifferent(p.expression))
+			issues.push('LU « DIFFÉRENT DE » : espace avant le = d’une factorielle, ou avant != pour ≠');
 		if (/\\unit\{/.test(latex)) issues.push('UNIT');
 		else {
 			const inconnues = commandesInconnues(latex);

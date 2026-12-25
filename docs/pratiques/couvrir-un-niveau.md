@@ -737,8 +737,8 @@ _Vérifié le 2026-12-08._
 - **Rendu, suite** (Tle spé) : `cleanCoefficients` ne nettoie que les formules que le moteur sait
   analyser (`(E) : y′ = …`, `x ↦ …` gardent « +-2x », « 1x³ ») → signes écrits par le gabarit
   (`coef()`, `terme()` de `docs/wip/questions/lot-tspe-integrales-primitives.py`) ; il réécrit
-  `P_{A}(B)` en « P_A B » et `(E)` en « E » → phrase sans formule. `!=` dans `$…$` est lu « ≠ »
-  (`3!=6` → « 3 ≠ 6 ») : écrire `3!\,=6`. Couleur toujours dans `$…$`. `|x|` dans un `{{if:}}`
+  `P_{A}(B)` en « P_A B » et `(E)` en « E » → phrase sans formule. `!=` collé dans `$…$` est une
+  factorielle suivie d'un égal (`$3!=6$`, depuis V392) ; « différent de » s'y écrit `\neq`. Couleur toujours dans `$…$`. `|x|` dans un `{{if:}}`
   coupe la condition → `\lvert x\rvert`. `{{eval:…}}` peut rendre `\dfrac{1}{2}`, illisible dans un
   ` ```courbe ` ; `round(…, 1)` est refusé par `eval`. `$i$` nu est rendu `\imaginaryI`. Sur le cercle
   ` ```trig `, `{{p}}*pi/6` s'affiche sans simplification (précalculer la fraction). Étiquette de

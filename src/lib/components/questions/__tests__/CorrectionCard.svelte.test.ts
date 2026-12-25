@@ -293,12 +293,18 @@ describe('CorrectionCard — lignes à case (décision « une seule carte », 20
 			answerResult: result(instance, ['droite(1;2;7;2)', 'oui'])
 		});
 		const recto = front(container);
-		await expect.poll(() => recto.querySelector('[data-testid="statement"]')).not.toBeNull();
+		// L'énoncé attend le calcul des positions, chargé à la demande (`loadConstructionPositions`) :
+		// plus d'une seconde (délai par défaut) en CI quand ce test est le premier à le demander
+		await expect
+			.poll(() => recto.querySelector('[data-testid="statement"]'), { timeout: 15_000 })
+			.not.toBeNull();
 		const shown = recto.querySelector('[data-testid="statement"]') as HTMLElement;
 		expect(shown.textContent).toContain('Trace la droite');
 		// La figure n'est que dans sa ligne de correction, pas dans l'énoncé montré
 		// (attendre qu'elle soit dessinée : son rendu est différé)
-		await expect.poll(() => recto.querySelector('[data-kind="figure"] svg')).not.toBeNull();
+		await expect
+			.poll(() => recto.querySelector('[data-kind="figure"] svg'), { timeout: 15_000 })
+			.not.toBeNull();
 		expect(shown.querySelector('svg, .figure-chargement')).toBeNull();
 		expect(recto.querySelectorAll('[data-kind="figure"]')).toHaveLength(1);
 	});

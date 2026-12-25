@@ -346,7 +346,9 @@ Depuis le 2026-10-05, les deux parseurs (LaTeX et maison) lisent la factorielle 
   factorielle) est **refusé** ; `(3!)!` est lu.
 - `\!` (espace négatif LaTeX) reste un espace, jamais une factorielle. En syntaxe maison, `!=`
   reste la relation ≠ (`x!=3` = x ≠ 3 ; écrire `x! = 3` avec une espace pour une factorielle) et
-  `!x` le NON logique.
+  `!x` le NON logique. Exception : entre dollars dans une **question** (`$4!=24$`, `$n!=…$`), `!=` collé
+  est une factorielle suivie d'un égal, comme en LaTeX, où ≠ s'écrit `\neq` (V392, David, 2026-12-25 ;
+  `FACTORIAL_EQUALS_REGEX`, `questions/generator/content-resolver.ts`). Conditions inchangées.
 - **Valeur** : `normalize` calcule en entiers exacts (BigInt) quand les arguments sont des
   entiers, n ⩽ 200 : `6!` ≡ 720, `\binom{10}{3}` ≡ 120, `\frac{30!}{3!27!}` ≡ 4060 (borne sur n,
   pas sur le résultat, contrairement à `eval` qui reste à ≤ 2⁵³ − 1). `n!`, `(1/2)!`,

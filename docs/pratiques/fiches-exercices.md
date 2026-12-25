@@ -677,7 +677,7 @@ Depuis le 2026-10-05, `n!` et `\binom{n}{k}` se lisent aussi dans une réponse d
 attendue, et `factorial(n)` / `binom(n, k)` s'affichent `n!` / `\binom{n}{k}` (plus
 `factorial\left( n \right)`). Carte de dénombrement : `"acceptCombinatorialNotation": true` sur
 la case pour que `\binom{32}{5}` ou `\frac{10!}{7!}` soit juste (sinon : calcul non effectué),
-jamais sur une consigne « Calcule $\binom{n}{2}$ ». En syntaxe maison, `x!=3` est `x ≠ 3`.
+jamais sur une consigne « Calcule $\binom{n}{2}$ ». En syntaxe maison, `x!=3` est `x ≠ 3` ; entre dollars dans une question, c'est `x! = 3`.
 Détail : `docs/systeme/mathast/convention-equivalence.md` (§ Notation combinatoire).
 
 Toujours vrai :
