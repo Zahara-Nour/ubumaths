@@ -10,8 +10,8 @@ status: en cours
 
 _Mis à jour le 2026-12-25._
 
-- **État** : conventions, plan et rangement écrits ; rédaction en cours.
-- **Prochaine action** : rédiger les deux fiches (un agent `pedagogy-expert` par fiche), relire les pages, simulation, essai local, PR.
+- **État** : « Pour aller plus loin » rédigée et relue (FR, EN, corrigés) ; « Grands classiques » en cours de rédaction par un agent.
+- **Prochaine action** : relire « Grands classiques », puis simulation, essai local, PR.
 - **En attente de David** : rien.
 - **Pièges** : ni indépendance ni probabilités totales nommées dans « Grands classiques » (programme de 2de) ; un seul script commun, ne pas le
   modifier ; `fiche:verifier` depuis le worktree : `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais `git add -f` un
@@ -30,7 +30,7 @@ _Mis à jour le 2026-12-25._
 
 - [x] Conventions, plan, rangement
 - [ ] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
-- [ ] Rédaction « Pour aller plus loin » (2 exercices, 2 variantes autonomes), pages relues
+- [x] Rédaction « Pour aller plus loin » (2 exercices, 2 variantes autonomes), pages relues
 - [ ] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF

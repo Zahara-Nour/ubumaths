@@ -51,7 +51,7 @@
       "themes": [
         "Probabilités conditionnelles"
       ],
-      "note": "Formule de Bayes répétée, écrite avec des cotes (filtre bayésien naïf) : au programme d'aucune classe de lycée sous cette forme. L'énoncé définit la cote et démontre la règle de mise à jour ; le reste se fait avec les probabilités conditionnelles de 2de."
+      "note": "Formule de Bayes répétée, écrite avec des cotes (filtre bayésien naïf) : au programme d'aucune classe de lycée sous cette forme. L'énoncé définit la cote, donne la règle de mise à jour avec un exemple et la fait démontrer ; le reste se fait avec les probabilités conditionnelles de 2de."
     }
   ]
 }
