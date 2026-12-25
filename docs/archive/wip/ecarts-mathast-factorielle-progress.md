@@ -1,7 +1,7 @@
 ---
 title: Lot d'écarts mathast-factorielle
 date: 2026-12-25
-status: en cours — PR (V392)
+status: fini (#4635, 2026-12-25)
 ---
 
 # Lot `mathast-factorielle`
@@ -10,16 +10,14 @@ status: en cours — PR (V392)
 
 _Mis à jour le 2026-12-25._
 
-- **État** : PR #4635 ouverte, code relu, rendu vérifié à l'écran. CI rouge deux fois sur un test de
-  `CorrectionCard` (question à figure, L272) : l'énoncé attend un chargement à la demande, délai du test
-  porté de 1 s à 15 s dans cette PR.
-- **Prochaine action** : merger au vert, puis clore le lot (V392 et L272 au registre, `ecarts-lots.md`,
-  archivage du journal).
+- **État** : lot clos. V392 et L272 (test de `CorrectionCard`, délai trop court en CI) corrigés par #4635.
+- **Prochaine action** : aucune. Suite possible : lecture en syntaxe custom de `$…$`, dans
+  [futurs-chantiers](../../wip/futurs-chantiers.md).
 - **En attente de David** : rien.
 - **Pièges** : `x!=2` est « x ≠ 2 » par convention écrite et testée (`convention-equivalence.md`, § Notation
   combinatoire), très employé dans les fiches ; les conditions des modèles (`{{if:c!=2|…}}`, `conditions`)
   passent par le même parseur : ne pas changer le tokenizer pour tous ses appelants.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-factorielle`, `fix/ecarts-mathast-factorielle`.
+- **Worktree / branche** : aucun.
 
 ## Sonde du 2026-12-25
 
