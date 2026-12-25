@@ -2481,7 +2481,8 @@ export function equivalenceForm(node: MathNode, ctx?: NormalizeContext): NormalF
 	);
 	const shiftContext: IntegerShiftContext = {
 		rationalValue: (candidate) => exactRationalValue(candidate, ctx),
-		splitExponent: (exponent) => splitExponentNode(exponent, ctx)
+		splitExponent: (exponent) => splitExponentNode(exponent, ctx),
+		termCount: (base) => normalizedTermCount(base, ctx)
 	};
 	// `2^{3!}` devient `2^{6}` : la suite ne lit un exposant que s'il est écrit
 	// comme un nombre. Détail dans `rules/integer-shift-power.ts`.
@@ -2879,6 +2880,22 @@ function splitIntegerShift(form: NormalForm): { shift: bigint; rest: NormalForm 
 	if (!constantTerm || constant === null || constant.d !== 1n) return { shift: 0n, rest: form };
 	const rest = form.numerator.filter((term) => term !== constantTerm);
 	return { shift: constant.n, rest: normalFormFromPolynomial(rest) };
+}
+
+/**
+ * Le nombre de termes d'une base normalisée, radicaux comptés un à un (`√2+√3`
+ * est UN monôme à deux termes algébriques) ; `null` si elle ne se normalise pas.
+ */
+function normalizedTermCount(base: MathNode, ctx: NormalizeContext | undefined): number | null {
+	try {
+		const form = normalize(base, arcDecompositionContext(ctx));
+		const count = (polynomial: readonly NormalTerm[]) =>
+			polynomial.reduce((sum, term) => sum + term.coefficient.terms.length, 0);
+		return Math.max(count(form.numerator), count(form.denominator));
+	} catch (error) {
+		if (error instanceof AbortError) throw error;
+		return null;
+	}
 }
 
 /**

@@ -6,6 +6,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { parsePratt } from '../../parser/latex/parser-pratt';
+import { parseCustom } from '../../parser/custom';
 import { areEquivalent } from '../../equivalence';
 import { toLatex } from '../../latex-generator';
 import { denormalize } from '../denormalize';
@@ -83,9 +84,7 @@ describe('L168 : un exposant constant est calculé', () => {
 	it.each([
 		['2^{3!}', '32'],
 		['2^{3!}', '8!'],
-		['x^{2+1}', 'x^2'],
-		// Dérivée n-ième, pas une puissance
-		['f^{(2)}(x)', 'f(x)^2']
+		['x^{2+1}', 'x^2']
 	])('%s ≢ %s', (a, b) => {
 		expect(eq(a, b)).toBe(false);
 	});
@@ -95,6 +94,45 @@ describe('L168 : un exposant constant est calculé', () => {
 		expect(eq('2^{20!}', '3^{20!}')).toBe(false);
 		expect(eq('x^{20!}', 'x^{20!}')).toBe(true);
 		expect(performance.now() - start).toBeLessThan(2000);
+	});
+});
+
+describe('exposant entre parenthèses sur une lettre : dérivée n-ième, pas une puissance', () => {
+	it.each([
+		['y^{(3)}', 'y^3'],
+		['y^{(2)}', 'y^2'],
+		['y^{(1)}', 'y'],
+		['y^{(3)}+y^{(2)}', 'y^3+y^2'],
+		['y^{(n+1)}', 'y\\,y^{(n)}'],
+		['f^{(3)}(x)', 'f^3(x)'],
+		['f^{(1)}(x)', 'f(x)'],
+		['f^{(n+1)}(x)', 'f\\cdot f^{(n)}(x)']
+	])('%s ≢ %s', (a, b) => {
+		expect(eq(a, b)).toBe(false);
+	});
+
+	it('le juge aussi', () => {
+		expect(specVerdicts('$?$', 'y^{(3)}', ['y^3'])['y^3'].status).toBe('incorrect');
+		expect(specVerdicts('$?$', 'y^{(n+1)}', ['y y^{(n)}'])['y y^{(n)}'].status).toBe('incorrect');
+	});
+
+	it('syntaxe maison : q^(k-1) reste une puissance', () => {
+		const same = (a: string, b: string) => areEquivalent(parseCustom(a), parseCustom(b));
+		expect(same('q^(k-1)-q^k', 'q^(k-1)*(1-q)')).toBe(true);
+		expect(same('2^(2+1)', '8')).toBe(true);
+	});
+});
+
+describe('coût borné : une base à beaucoup de termes ne se développe pas', () => {
+	it.each([
+		['(a+b+c+d+f+g)^{n+20}', '(a+b+c+d+f+g)^{20+n}', true],
+		['((x+y)^{n+20}+1)^{m+20}', '((x+y)^{n+20}+1)^{20+m}', true],
+		['(x+y+z)^{5!}', '1', false],
+		['(\\sqrt2+\\sqrt3+\\sqrt5+\\sqrt7)^{5!}', '1', false]
+	])('%s / %s', (a, b, expected) => {
+		const start = performance.now();
+		expect(eq(a, b)).toBe(expected);
+		expect(performance.now() - start).toBeLessThan(1500);
 	});
 });
 

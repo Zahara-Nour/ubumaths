@@ -396,8 +396,11 @@ Plutôt que de la changer (800-1 200 lignes, écarté le 2026-09-29), cinq règl
 - **Décalage entier, base quelconque** (V281, 2026-12-25, même fichier) : `a^{u+k} = a^u·a^k` pour `k`
   **entier**, vrai partout où les deux membres existent, sans hypothèse. `q^{k-1}-q^k ≡ q^{k-1}(1-q)`,
   `q·q^{k-1} ≡ q^k`, `q^{n+1}/q^n ≡ q`. Verdict du juge pour un attendu factorisé : `bad_form` au lieu
-  de `incorrect` (décision de David du 2026-12-25). Décalage borné : 1000 sur une lettre, 20 sur une
-  base composée.
+  de `incorrect` (décision de David du 2026-12-25). Bornes communes aux
+  deux règles : exposant ou décalage ≤ 1000 ; base à plusieurs termes, puissance développée ≤ 64
+  termes. Au-delà, le nœud reste opaque.
+- **Dérivée n-ième** : `y^{(3)}`, `f^{(n+1)}(x)` (exposant entre parenthèses, sur une lettre) ne sont
+  touchés par aucune des deux règles, `y^{(3)} ≢ y^3`. En revanche `y^{(n)} ≡ y^n`, défaut antérieur.
 - **Base variable, le reste** : **aucune règle** sans hypothèse — `x^a·x^b ≢ x^{a+b}`, `(x^2)^n ≢ x^{2n}`
   (supposer x > 0 d'office donnerait un faux positif en x = −1, n = ½). Tranché par l'ADR 0012 :
   reconnu quand le modèle déclare l'**hypothèse de l'énoncé** x > 0 (section suivante).

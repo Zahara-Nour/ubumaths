@@ -10,13 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-25._
 
-- **État** : V281, V199, L168 corrigés et commités sur la branche (`rules/integer-shift-power.ts`,
-  `rationalizeNthRootDenominator`), tests et doc écrits. Verts : suites mathAST, questions, utils,
-  atelier, exercises ; `check:incremental` 0 erreur. Pas de PR.
-- **Prochaine action** : lire la revue `code-reviewer` (Opus, lancée le 2026-12-25 ; à relancer si son
-  rapport est perdu), corriger, rejouer `types:cliquet` (rouge seulement sur une sonde `zz-revue-*` du
-  relecteur, à supprimer), PR, `pnpm pr:merger`, puis clore le lot (registre, `ecarts-lots.md`,
-  archivage de ce journal).
+- **État** : V281, V199, L168 corrigés, revus (Opus), PR ouverte.
+- **Prochaine action** : `pnpm pr:merger`, puis clore le lot (registre, `ecarts-lots.md`, archivage de
+  ce journal).
 - **En attente de David** : rien (phase 0 validée le 2026-12-25).
 - **Pièges** : le parseur LaTeX à importer dans un test est `parsePratt` (`parser/latex/parser-pratt`).
 - **Piège** : `atelier/tabuler-au-registre.test.ts` (`≈ 1` au lieu de `1`) rougit sous charge, vert seul.
@@ -50,3 +46,11 @@ n'est exigée. Restent faux : `q^k(1 − q)`, et `x^a·x^b` pour `x^{a+b}` (ADR 
 - Campagne aléatoire (sonde temporaire, contrôle numérique) : 38 198 paires, 0 faux positif, égalités
   manquées 651 → 194 ; 177 gagnées, 17 perdues (presque toutes : division par une somme avec racines).
 - 7 349 modèles du dépôt, 92 600 réponses de spec : aucun verdict changé.
+
+## Revue (`code-reviewer`, Opus, 2026-12-25)
+
+- Bloquant, corrigé : `y^{(3)}` (dérivée) devenait équivalent à `y^3`. Exposant entre parenthèses sur
+  une lettre : aucune des deux règles.
+- Important, corrigé : `(a+b+c+d+f+g)^{n+20}` développé, 60 s. Puissance développée bornée à 64 termes.
+- Laissés : `isZeroExpression` lève sur une base nulle cachée à exposant `n-1` (même comportement que
+  toute expression non définie) ; `y^{(n)} ≡ y^n`, antérieur, sans cas réel.
