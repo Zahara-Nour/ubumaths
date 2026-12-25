@@ -13,7 +13,9 @@
  *   3. non-régression : le client service crée toujours une notification système,
  *      le professeur écrit toujours pour sa classe, l'admin écrit toujours ;
  *   4. anon n'écrit toujours rien ;
- *   5. les deux policies visent les rôles attendus (ROUGE avant la migration).
+ *   5. les deux policies visent les rôles attendus (ROUGE avant la migration) ;
+ *   6. un contrôle donné à des élèves choisis : chacun ne lit que son propre
+ *      identifiant dans sa notification (écart L265).
  *
  * @vitest-environment node
  */
@@ -26,6 +28,7 @@ import {
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
+import { notifyNewAssessment } from '#lib/server/auto-notifications.ts';
 import type { Database } from '#lib/types/database.ts';
 
 // ============================================================================
@@ -269,5 +272,36 @@ describe('notifications système réservées au serveur', () => {
 		);
 		expect(rows).toHaveLength(1);
 		expect(rows[0].roles).toEqual(roles);
+	});
+
+	// --------------------------------------------------------------------------
+	// 6. Contrôle donné à des élèves choisis
+	// --------------------------------------------------------------------------
+
+	it('contrôle donné à deux élèves : chacun ne lit que sa notification', async () => {
+		const camarade = await TestData.profile().withRole('student').create();
+		const titre = `Contrôle ${MARQUE}`;
+		try {
+			await notifyNewAssessment({
+				assessmentId: crypto.randomUUID(),
+				assessmentTitle: titre,
+				teacherName: 'Prof Test',
+				studentIds: [eleveId, camarade.id]
+			});
+			const lecteurs = [
+				[eleve, eleveId],
+				[await clientFor(camarade.email), camarade.id]
+			] as const;
+			for (const [client, id] of lecteurs) {
+				const { data, error } = await client
+					.from('notifications')
+					.select('target_user_ids')
+					.like('message', `%${titre}%`);
+				expect(error).toBeNull();
+				expect(data).toEqual([{ target_user_ids: [id] }]);
+			}
+		} finally {
+			await service.from('notifications').delete().like('message', `%${titre}%`);
+		}
 	});
 });
