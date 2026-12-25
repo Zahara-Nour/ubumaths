@@ -993,11 +993,6 @@ export {
 	isPerfectSquareTrinomial,
 	isSumOfCubes,
 	isDifferenceOfCubes,
-	// Symmetry detection
-	detectSymmetry,
-	isEven,
-	isOdd,
-	hasNoSymmetry,
 	// Periodicity detection
 	detectPeriodicity,
 	isPeriodic,
@@ -1048,9 +1043,6 @@ export type {
 	PerfectSquareTrinomialInfo,
 	SumOfCubesInfo,
 	DifferenceOfCubesInfo,
-	// Symmetry
-	SymmetryType,
-	SymmetryResult,
 	// Periodicity
 	PeriodicityResult,
 	PeriodicityStep,

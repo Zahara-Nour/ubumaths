@@ -71,7 +71,8 @@ import {
 	isOne,
 	isZero,
 	mulRational,
-	negRational
+	negRational,
+	powRational
 } from '../../normal/rational';
 import { extractRational } from '../../common/numeric';
 import { hashMathNode } from '../../normal/hash';
@@ -201,6 +202,18 @@ interface Atom {
 	readonly exponent: number;
 }
 
+/**
+ * La plus grande puissance entière lue facteur par facteur ; au-delà, elle est un facteur
+ * à elle seule. À 16, `x` ne sortait plus de `x^{20} + x^{17}` (L25).
+ */
+const MAX_POWER = 1000n;
+
+/**
+ * La longueur permise à un coefficient élevé à une puissance (`(3x)^n` calcule 3ⁿ).
+ * `MAX_POWER` ne borne qu'un exposant : `((3x)^{1000})^{1000}` figeait le calcul.
+ */
+const MAX_COEFFICIENT_DIGITS = 100;
+
 const NO_POWERS: ReadonlyMap<string, number> = new Map();
 const NO_ATOMS: ReadonlyMap<string, Atom> = new Map();
 
@@ -226,6 +239,28 @@ function mulMonomial(a: Monomial, b: Monomial): Monomial {
 		atoms.set(key, { base: atom.base, exponent: (existing?.exponent ?? 0) + atom.exponent });
 	}
 	return { coefficient: mulRational(a.coefficient, b.coefficient), powers, atoms };
+}
+
+/**
+ * Un monôme élevé à une puissance entière : coefficient à la puissance, exposants
+ * multipliés. `null` si le nombre deviendrait trop long, ou un exposant inexact.
+ */
+function powMonomial(m: Monomial, exponent: number): Monomial | null {
+	const { n, d } = m.coefficient;
+	const digits = Math.max(absBigInt(n).toString().length, d.toString().length);
+	const unit = absBigInt(n) === 1n && d === 1n;
+	if (!unit && digits * exponent > MAX_COEFFICIENT_DIGITS) return null;
+
+	const powers = new Map([...m.powers].map(([name, e]) => [name, e * exponent]));
+	const atoms = new Map(
+		[...m.atoms].map(([key, atom]) => [
+			key,
+			{ base: atom.base, exponent: atom.exponent * exponent }
+		])
+	);
+	const exponents = [...powers.values(), ...[...atoms.values()].map((atom) => atom.exponent)];
+	if (!exponents.every(Number.isSafeInteger)) return null;
+	return { coefficient: powRational(m.coefficient, exponent), powers, atoms };
 }
 
 /** L'opposé d'un monôme. */
@@ -310,7 +345,7 @@ function toMonomials(node: MathNode, sumsAsAtoms: boolean): Monomial[] | null {
 		const exponent = extractRational(node.superscript);
 		// Un exposant non entier (`eˣ`, `x^{1/2}`) : la puissance entière est un
 		// facteur. `e²ˣ` n'est donc PAS vu comme `(eˣ)²`.
-		if (exponent === null || exponent.d !== 1n || exponent.n <= 0n || exponent.n > 16n) {
+		if (exponent === null || exponent.d !== 1n || exponent.n <= 0n || exponent.n > MAX_POWER) {
 			return [atomMonomial(node, 1)];
 		}
 		const base = recurse(node.base);
@@ -318,9 +353,7 @@ function toMonomials(node: MathNode, sumsAsAtoms: boolean): Monomial[] | null {
 		// `(x+1)²` est une somme élevée à une puissance : la développer serait
 		// défaire une factorisation. Sa base est un facteur, à l'exposant près.
 		if (base.length !== 1) return [atomMonomial(node.base, Number(exponent.n))];
-		let result = base[0];
-		for (let i = 1n; i < exponent.n; i++) result = mulMonomial(result, base[0]);
-		return [result];
+		return [powMonomial(base[0], Number(exponent.n)) ?? atomMonomial(node, 1)];
 	}
 
 	// Tout le reste — fonction, racine, lettre grecque… — est un facteur entier.

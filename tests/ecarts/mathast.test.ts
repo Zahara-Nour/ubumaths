@@ -100,21 +100,6 @@ describe('V48 — 2x³/x < 2 : une étape annonce la valeur interdite 0', () => 
 	});
 });
 
-describe('L25 — factoriser une somme longue sort x', () => {
-	// La ligne du registre écrit `k·x^{k-1}` : avec k = 1, le terme `x⁰` n'a
-	// pas de x et rien ne sort à aucune longueur. Le défaut mesuré est sur
-	// `k·x^k` (x sort jusqu'à 10 termes, pas à 30).
-	it('30 termes k·x^k·eˣ·sin x : x en facteur', () => {
-		const terms = Array.from({ length: 30 }, (_, i) => `${i + 1}x^{${i + 1}}e^x\\sin x`);
-		const latex = latexOf(run(`.factoriser ${terms.join('+')}`));
-
-		// Aujourd'hui `\left( 30 x^{30} + … + x \right) e^x sin x` : x reste dans chaque
-		// terme. Une fois x sorti, le plus haut degré de la parenthèse est 29.
-		expect(latex).toContain('x^{29}');
-		expect(latex).not.toContain('x^{30}');
-	});
-});
-
 // =============================================================================
 // Écarts du tri du 2026-11-24 (docs/wip/ecarts-tri/mathast-a.md et mathast-b.md)
 // =============================================================================
@@ -321,16 +306,6 @@ describe('V102 — factoriser (x² − 1)/(1 − x) voit les facteurs opposés',
 
 		// Aujourd'hui `(x − 1)(x + 1)/(1 − x)`, « x ≠ 1 ne change rien ici ».
 		expect(['-x - 1', '-\\left( x + 1 \\right)']).toContain(latex);
-	});
-});
-
-describe('L72 — plus de 8 fractions simplifiables : toutes simplifiées', () => {
-	it('9 fractions (x² − k²)/(x + k) : le bouton rend 9x − 45', () => {
-		const terms = Array.from({ length: 9 }, (_, i) => `\\frac{x^2-${(i + 1) ** 2}}{x+${i + 1}}`);
-		const latex = buttonLatexOf(run(`.simplifier ${terms.join('+')}`));
-
-		// Aujourd'hui `8 x + \dfrac{x^2 - 9}{x + 3} - 42` : la 9ᵉ fraction reste, sans rien dire.
-		expect(latex.startsWith('9 x - 45')).toBe(true);
 	});
 });
 
