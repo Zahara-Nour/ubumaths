@@ -1,0 +1,96 @@
+{
+  "fiche": "Vecteur normal et équation cartésienne · Pour aller plus loin",
+  "fiche_en": "Normal vector and Cartesian equation · Going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Vers le supérieur",
+      "position": 1,
+      "en": "Towards higher education"
+    },
+    {
+      "id": "S2",
+      "title": "Au-delà du programme",
+      "position": 2,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "Le produit vectoriel",
+      "en_title": "The vector product",
+      "category": "recherche",
+      "noeuds": [
+        "normal",
+        "scalaire",
+        "projete",
+        "positions"
+      ],
+      "themes": [
+        "Géométrie dans l'espace",
+        "Géométrie avec coordonnées",
+        "Géométrie : mesures"
+      ],
+      "note": "Produit vectoriel : hors programme du lycée (enseigné dans le supérieur) ; l'énoncé le définit par ses coordonnées. Trouver un vecteur orthogonal à deux autres est un approfondissement possible en Terminale spécialité."
+    },
+    {
+      "key": "P02",
+      "section": "S1",
+      "title": "Le plan tangent à une sphère",
+      "en_title": "The tangent plane to a sphere",
+      "category": "recherche",
+      "noeuds": [
+        "sphere",
+        "normal",
+        "projete",
+        "param"
+      ],
+      "themes": [
+        "Géométrie dans l'espace",
+        "Géométrie avec coordonnées",
+        "Géométrie : configurations"
+      ],
+      "note": "Équation d'une sphère, intersection avec un plan et plan tangent : approfondissements possibles en Terminale spécialité, non exigibles ; l'énoncé les explique et les fait démontrer."
+    },
+    {
+      "key": "P03",
+      "section": "S2",
+      "title": "Se repérer par GPS",
+      "en_title": "Finding your position with GPS",
+      "category": "recherche",
+      "noeuds": [
+        "sphere",
+        "param",
+        "normal",
+        "systemes"
+      ],
+      "themes": [
+        "Géométrie dans l'espace",
+        "Géométrie avec coordonnées",
+        "Équations et inéquations"
+      ],
+      "note": "Intersection de sphères : hors programme du lycée ; l'énoncé rappelle l'équation d'une sphère et guide la soustraction des équations."
+    },
+    {
+      "key": "P04",
+      "section": "S2",
+      "title": "Les coniques, sections d'un cône",
+      "en_title": "Conics as sections of a cone",
+      "category": "recherche",
+      "noeuds": [
+        "coniques",
+        "sections",
+        "normal",
+        "sphere"
+      ],
+      "themes": [
+        "Géométrie dans l'espace",
+        "Géométrie avec coordonnées",
+        "Géométrie : configurations"
+      ],
+      "note": "Coniques et équation d'un cône : hors programme du lycée ; l'énoncé définit le cône, le repère du plan de coupe et explique les boules de Dandelin."
+    }
+  ]
+}
