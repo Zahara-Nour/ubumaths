@@ -281,6 +281,14 @@ Tableaux de signes, Seconde (2026-12-25, brouillons) : **« Inéquations : produ
 `fd0864dc` (1 section, 2 ex.) et **« Inéquations : produit et quotient · Pour aller plus loin »** `e5cd1e8e` (1 section, 1 ex.,
 vers la 1re) — sources dans `data/fiches/classiques-2de-tableaux-signes/`.
 
+Vecteurs, Seconde (2026-12-25, brouillons) : **« Vecteurs · Grands classiques »** `b44fa1f5` (2 sections, 5 ex.) et
+**« Vecteurs · Pour aller plus loin »** `2950e478` (1 section, 1 ex., hors programme) — sources dans
+`data/fiches/classiques-2de-vecteurs/`.
+
+Équations de droites, Seconde (2026-12-25, brouillons) : **« Équations de droites · Grands classiques »** `4cc3ec27`
+(2 sections, 4 ex.) et **« Équations de droites · Pour aller plus loin »** `5aa0b5b9` (1 section, 2 ex., hors programme) —
+sources dans `data/fiches/classiques-2de-droites/`.
+
 Terminale spécialité : **« Continuité »** (2026-12-02, notion Continuité de la branche Fonctions) —
 technique `cfc5339b` (6 sections, 12 ex.) et applications `bdd6939a` (5 sections, 6 ex., dont 3
 avec une variante `autonomous` ; courbes et tableaux en blocs natifs, sans image), brouillons —
