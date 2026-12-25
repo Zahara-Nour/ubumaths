@@ -1,23 +1,24 @@
 ---
 title: Chantier classiques-2de-tableaux-croises — grands classiques de « Croiser deux caractères » (2de)
 date: 2026-12-25
-status: rédigé, à écrire en prod
+status: clos le 2026-12-25
 ---
 
 # Chantier classiques-2de-tableaux-croises — grands classiques de « Croiser deux caractères : les tableaux croisés » (2de)
 
 ## Reprendre ici
 
-- **État** : les deux fiches rédigées et relues, #4643 mergée le 2026-12-25. Rien n'est encore écrit en prod.
-- **Prochaine action** : après l'écriture par David, contrôle en base, PDF (`regen-depuis-base.ts`), clôture (table des lots, journal archivé).
-- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-2de-tableaux-croises --publier` depuis le dépôt principal.
+- **État** : clos. #4643 mergée, deux fiches écrites en prod en brouillon le 2026-12-25 : « Tableaux croisés · Grands classiques » `f090d27c` (2 sections, 3 ex.) et « Tableaux croisés · Pour aller plus loin » `6d1cd044` (1 section, 1 ex.). 12 PDF régénérés depuis la base, sans débord.
+- **Prochaine action** : aucune.
+- **En attente de David** : relire et publier les deux brouillons.
 - **Pièges** : un seul script commun, ne pas le modifier ; `fiche:verifier` depuis le worktree :
   `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais `git add -f` un dossier entier (PDF et PNG) ; `--publier` : David seul.
+- **PDF depuis la base** : `compile-prod.mjs` demande `--polices-corrige`, sinon les corrigés échouent (« current font does not support math »).
 - **Worktree** : retiré après le merge ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
-- Contenu : [liste de 2de](classiques-liste-2de.md), en entier, sans ajout : trois classiques, un sujet « Au-delà » (χ²).
+- Contenu : [liste de 2de](../../wip/classiques-liste-2de.md), en entier, sans ajout : trois classiques, un sujet « Au-delà » (χ²).
 - Ordre : Titanic, Semmelweis, puis Berkeley, le plus difficile. Test du χ² : note hors programme, sans point.
 
 ## Relevé en base (prod, 2026-12-25)
@@ -31,7 +32,7 @@ status: rédigé, à écrire en prod
 - [x] Rédaction « Pour aller plus loin » (1 exercice, 1 variante autonome), pages relues
 - [x] Simulation, essai local
 - [x] PR mergée (#4643)
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] `--publier` par David, contrôle en base et PDF
 
 ## Vérifications (2026-12-25)
 
