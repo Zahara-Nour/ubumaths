@@ -246,6 +246,10 @@ Calcul intégral, Terminale spécialité (2026-12-25, brouillons) : **« Intégr
 (2 sections, 5 ex.) et **« Intégration · Pour aller plus loin »** `104f8f49` (2 sections, 5 ex.) — sources dans
 `data/fiches/classiques-tspe-integration/`.
 
+Loi des grands nombres, Terminale spécialité (2026-12-25, brouillons) : **« Sommes et concentration · Grands
+classiques »** `defe173b` (2 sections, 5 ex.) et **« Sommes et concentration · Pour aller plus loin »** `53a81cb0`
+(2 sections, 2 ex.) — sources dans `data/fiches/classiques-tspe-grands-nombres/`.
+
 Vecteurs de l'espace, Terminale spécialité (2026-12-25, brouillons) : **« Vecteurs de l'espace · Grands classiques »**
 `44f19c39` (2 sections, 5 ex.) et **« Vecteurs de l'espace · Pour aller plus loin »** `47cf82bd` (2 sections, 3 ex.) —
 sources dans `data/fiches/classiques-tspe-espace-vecteurs/`.

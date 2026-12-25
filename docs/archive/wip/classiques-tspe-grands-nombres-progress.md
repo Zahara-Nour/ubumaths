@@ -1,22 +1,24 @@
 ---
 title: Chantier classiques-tspe-grands-nombres — grands classiques de « Loi des grands nombres » (Tle spé)
 date: 2026-12-25
-status: en cours
+status: clos le 2026-12-25
 ---
 
 # Chantier classiques-tspe-grands-nombres — grands classiques de « Loi des grands nombres » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : sept exercices écrits (guidé et autonome, deux langues), pages relues, simulation prod et essai local réussis ; mergé (#4618, 2026-12-25).
-- **Prochaine action** : après le geste de David : contrôle en base, PDF, ligne du lot, archivage.
-- **En attente de David** : depuis le dépôt principal, `! pnpm classiques:creer data/fiches/classiques-tspe-grands-nombres --publier`.
+- **État** : clos. #4618 mergée, fiches écrites en prod en brouillon le 2026-12-25 : « Grands classiques » `defe173b`
+  (2 sections, 5 exercices), « Pour aller plus loin » `53a81cb0` (2 sections, 2 exercices). 8 PDF (énoncé et corrigé, FR et EN)
+  régénérés depuis la base, sans débord, mêmes nombres de pages que ceux relus.
+- **Prochaine action** : aucune.
+- **En attente de David** : relire et publier les brouillons (points à regarder ci-dessous).
 - **Pièges** : la notion de l'arbre est « Sommes et concentration » : les fiches s'appellent « Sommes et concentration · … ».
 - **Worktree** : retiré au merge ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
-- Contenu : [liste de Tle spé](classiques-liste-tspe.md), en entier, sans ajout : cinq classiques, deux sujets « Pour aller plus loin »
+- Contenu : [liste de Tle spé](../../wip/classiques-liste-tspe.md), en entier, sans ajout : cinq classiques, deux sujets « Pour aller plus loin »
   (théorème central limite ; aiguille de Buffon). Sources et plan : `data/fiches/classiques-tspe-grands-nombres/`.
 - Théorème central limite et aiguille de Buffon : hors programme, donc note, sans point.
 
@@ -41,4 +43,4 @@ status: en cours
 - [x] Rédaction « Pour aller plus loin » (2 exercices, 2 variantes autonomes), pages relues
 - [x] Simulation, essai local
 - [x] PR mergée
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] `--publier` par David, contrôle en base et PDF
