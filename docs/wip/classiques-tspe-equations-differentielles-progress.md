@@ -8,14 +8,13 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : les deux fiches rédigées et relues, simulation et essai local verts, PR ouverte (`feat/classiques-tspe-equations-differentielles`).
+- **État** : les deux fiches rédigées et relues, simulation et essai local verts, PR #4604 mergée.
 - **Prochaine action** : après le `--publier` de David, contrôler en base, faire les PDF (`scripts/fiches/regen-depuis-base.ts`),
   clore le lot (`classiques-lots.md`, `fiches-exercices.md` § 1, journal archivé).
-- **En attente de David** : une fois la PR mergée, depuis le dépôt principal à jour,
+- **En attente de David** : depuis le dépôt principal à jour,
   `! pnpm classiques:creer data/fiches/classiques-tspe-equations-differentielles --publier`.
-- **Pièges** : `\varepsilon`, `\varphi` et `\lfloor` cassent le PDF ; pas d'intégrale (chapitre suivant) ; le venv du
-  worktree (`scripts/fiches/.venv`, pymupdf et sympy) n'est pas versionné.
-- **Worktree** : `../ubumaths-wt-classiques-tspe-equations-differentielles`, branche `feat/classiques-tspe-equations-differentielles`.
+- **Pièges** : `\varepsilon`, `\varphi` et `\lfloor` cassent le PDF ; pas d'intégrale (chapitre suivant).
+- **Worktree** : aucun (retiré au merge) ; la clôture est de la doc, directement sur `main`.
 
 ## Décisions
 
@@ -42,5 +41,5 @@ status: en cours
 - [x] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (4 exercices, 2 variantes autonomes), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
+- [x] PR mergée (#4604, 2026-12-25)
 - [ ] `--publier` par David, contrôle en base et PDF
