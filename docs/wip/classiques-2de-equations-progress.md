@@ -8,7 +8,7 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : conventions, plan et rangement écrits ; rédaction en cours.
+- **État** : conventions, plan et rangement écrits ; « Les cent volailles » rédigé et relu ; « Grands classiques » en cours de rédaction.
 - **Prochaine action** : relire les pages des deux fiches, puis simulation, essai local, PR.
 - **En attente de David** : rien.
 - **Pièges** : une seule notion (« Équations : premier degré »), sinon le titre devient « Algèbre · … » ; ni f(x), ni système, ni liste Python ;
@@ -28,7 +28,7 @@ status: en cours
 
 - [x] Conventions, plan, rangement
 - [ ] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
-- [ ] Rédaction « Pour aller plus loin » (1 exercice, 1 variante autonome), pages relues
+- [x] Rédaction « Pour aller plus loin » (1 exercice, 1 variante autonome), pages relues
 - [ ] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
