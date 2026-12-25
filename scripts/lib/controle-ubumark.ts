@@ -18,7 +18,7 @@ const VIRGULE_DECIMALE = /:\s*-?\d+,\d/;
 const REGLAGE = /^\s*(?:root|outcomes|intersection)\s*:/;
 
 /** `!=` après un membre tout en chiffres : `4!=24`, `2*3!=12`, `(3+1)!=24`, pas `u_0!=0` */
-const NOMBRE_COLLE = /(?:^|[=<>;])[\d\s+\-*/().]*[\d)]!=(?!=)/;
+const NOMBRE_COLLE = /(?:^|[=<>;])[\d\s+\-*/().!]*[\d)]!=(?!=)/;
 /** `!=` collé, avec une autre factorielle à sa droite : `n!=n*(n-1)!` */
 const FACTORIELLE_A_DROITE = /\S!=(?!=)[^;]*[\w)]!(?!=)/;
 

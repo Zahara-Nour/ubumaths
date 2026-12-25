@@ -2929,6 +2929,9 @@ _Vérifié le 2026-12-08._
     nettoyé pour lui-même (`cleanLogicalPieces`, `content-resolver.ts`), seulement s'il contient
     un chiffre (`(E)\iff …` garde ses parenthèses) ; un morceau illisible ou sans rien à
     nettoyer reste à l'octet près.
+    **`!=` entre dollars** : bien que la formule soit relue en syntaxe maison, `!=` collé y est toujours une
+    factorielle suivie d'un égal (`$4!=24$`, `FACTORIAL_EQUALS_REGEX`, même fichier ; V392), comme en LaTeX,
+    où « différent de » s'écrit `\neq`. `~…~` et les conditions gardent `!=` = « ≠ ».
 12. **Mode B échoue en silence** : une exception dans `generateCorrection` est journalisée
     (`console.warn`) et l'instance part sans `_renderedSteps` — l'élève voit la correction sans
     étapes plutôt qu'une erreur.

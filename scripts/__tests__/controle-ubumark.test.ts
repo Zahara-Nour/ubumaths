@@ -57,12 +57,18 @@ describe('check:ubumark, commandes inconnues de MathLive', () => {
 });
 
 describe('check:ubumark, factorielle collée à un égal entre tildes (V392)', () => {
-	it.each(['4!=24', '0!=1', '2*3!=12', '(3+1)!=24', 'n!=n*(n-1)!', '(n+1)!=(n+1)*n!'])(
-		'%s est signalée',
-		(formule) => {
-			expect(factorielleLueDifferent(formule)).toBe(true);
-		}
-	);
+	it.each([
+		'4!=24',
+		'0!=1',
+		'2*3!=12',
+		'(3+1)!=24',
+		'2!*3!=12',
+		'10!/8!=90',
+		'n!=n*(n-1)!',
+		'(n+1)!=(n+1)*n!'
+	])('%s est signalée', (formule) => {
+		expect(factorielleLueDifferent(formule)).toBe(true);
+	});
 
 	it.each([
 		'x!=2',

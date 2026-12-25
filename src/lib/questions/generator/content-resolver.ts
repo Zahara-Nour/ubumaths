@@ -184,8 +184,9 @@ function cleanLogicalPieces(
 			// Sans chiffre, aucun coefficient à nettoyer : `(E)\\iff …` garde le nom de
 			// l'équation (la règle des parenthèses en ferait `E`)
 			if (!/\d/.test(core)) return piece;
-			const cleaned = customToLatex(core, genericFunctions, true, capitalPairs);
-			const plain = customToLatex(core, genericFunctions, false, capitalPairs);
+			const formula = core.replace(FACTORIAL_EQUALS_REGEX, '! =');
+			const cleaned = customToLatex(formula, genericFunctions, true, capitalPairs);
+			const plain = customToLatex(formula, genericFunctions, false, capitalPairs);
 			if (cleaned === null || cleaned === plain) return piece;
 			const start = piece.indexOf(core);
 			return piece.slice(0, start) + cleaned + piece.slice(start + core.length);

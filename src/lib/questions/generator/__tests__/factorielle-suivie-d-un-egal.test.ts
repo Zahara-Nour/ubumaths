@@ -40,6 +40,17 @@ describe('entre dollars, « != » est une factorielle suivie d’un égal', () =
 	);
 });
 
+describe('formule à lien logique, coefficients nettoyés morceau par morceau', () => {
+	it('un morceau nettoyé garde sa factorielle', () => {
+		expect(afficher('$0+4!=24 \\iff x=1$', [], true)).toBe('$4! = 24 \\iff x=1$');
+		expect(afficher('$1n!=24 \\iff n=4$', [], true)).toBe('$n! = 24 \\iff n=4$');
+	});
+
+	it('rien à nettoyer : à l’octet près', () => {
+		expect(afficher('$4!=24 \\iff x=1$', [], true)).toBe('$4!=24 \\iff x=1$');
+	});
+});
+
 describe('ce qui ne change pas', () => {
 	it.each(['$x\\neq 2$', '$x\\ne 2$'])('%s ne devient pas une factorielle', (texte) => {
 		expect(afficher(texte)).toMatch(/\\neq?/);
