@@ -50,9 +50,12 @@ const WASM = join(
 // de macOS) pouvait donner au témoin un glyphe que la prod n'a pas (L9).
 
 // Polices du Corrigé (les mêmes fichiers que `CORRECTION_FONT_FILES`)
-const POLICES_CORRIGE = ['ShantellSans-Light.ttf', 'ShantellSans-Bold.ttf', 'ChiphreMath.ttf'].map(
-	(f) => join('static', 'fonts', 'chiphre-math-typst', f)
-);
+const POLICES_CORRIGE = [
+	'ShantellSans-Light.ttf',
+	'ShantellSans-Bold.ttf',
+	'ChiphreMath.ttf',
+	'ChiphreMath-Bold.ttf'
+].map((f) => join('static', 'fonts', 'chiphre-math-typst', f));
 
 const fichiers = [];
 const policesEnPlus = [];

@@ -1238,7 +1238,9 @@ function parseInlineContent(
 							}),
 							// Une formule dans un détail en ligne en hérite le type, et la couleur
 							...(node.detail && { detail: node.detail }),
-							...(node.color && { color: node.color })
+							...(node.color && { color: node.color }),
+							// Dans du gras, elle est en gras (V401)
+							...(node.bold && { bold: true })
 						});
 					}
 				}

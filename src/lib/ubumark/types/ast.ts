@@ -94,6 +94,8 @@ export interface MathInlineNode extends BaseNode {
 	detail?: DetailKind;
 	/** Formule dans un texte coloré `[…]{.orange}` (ADR 0042) */
 	color?: NamedColor;
+	/** Formule dans du gras `**…**` : en gras elle aussi (V401) */
+	bold?: boolean;
 }
 
 /**

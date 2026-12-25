@@ -2,6 +2,15 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier.
 
+## [1.23.0] - 2026-12-25
+
+### Ajouté
+
+- Script `build_typst_math_bold_font.py` : `ChiphreMath-Bold.ttf`, version grasse de la police Typst, pour les formules écrites dans du gras (V401)
+  - lettres latines et chiffres : ceux de Main-Bold, déjà dans la police maigre, sans épaississement (les épaissir encore les rendait plus noirs que le texte)
+  - signes, délimiteurs, flèches, racines, grec : tracé maigre épaissi de 36 unités (choisi par David parmi 24, 36 et 46), barres de fraction et de racine d'autant
+- Ordre : `build_typst_math_font.py`, puis `build_typst_math_bold_font.py`
+
 ## [1.22.0] - 2026-11-12
 
 ### Modifié

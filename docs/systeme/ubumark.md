@@ -440,6 +440,21 @@ ligne. Effet de bord voulu : le bloc qui suit ce premier paragraphe est centré,
 restait à gauche). Tests : `generators/__tests__/paragraphe-colle-typst.test.ts` (rendu réel
 compilé, texte des pages lu par pdfjs).
 
+**Calcul sur plusieurs lignes, jamais coupé** (V400, 2026-12-25) : la grille d'un `align*` ou d'un
+calcul centré passe par `ubu-calcul` (en-tête de lisibilité), qui la mesure : bloc insécable jusqu'à 55 % de la
+hauteur de page. Plus haute, elle pourrait ne tenir dans aucune colonne (paysage, grande taille) :
+elle se coupe comme avant.
+La phrase qui l'annonce suit la règle ci-dessus. Tests : `generators/__tests__/coupures-colonnes.test.ts`.
+
+**Formule dans du gras** (`**le volume est divisé par $27$**`, V401, 2026-12-25) : le parseur pose
+`bold` sur le nœud `math-inline`, la formule est en gras au PDF et à l'écran. PDF : `boldFormula`
+(`typst-generator.ts`) choisit la police mathématique grasse, signes compris, et `math.bold` en
+secours pour une police qui n'en a pas (Luciole Math : lettres et chiffres seulement). Écran :
+`MathInline` (`bold`) pose la graisse, dont le shadow DOM hérite ; `mathlive-bold.ts` épaissit ce
+que MathLive dessine sans police grasse (grands délimiteurs, racines, flèches, barres). Tests :
+`generators/__tests__/gras-formule-typst.test.ts`,
+`src/lib/components/markdown/__tests__/gras-formule.svelte.test.ts`.
+
 **Collé en fin de page seulement** (chantier coupures-pdf, décision de David du 2026-11-09) : sur
 plusieurs colonnes, la coupure n'est interdite qu'en fin de **page** ; en fin d'une colonne qui
 n'est pas la dernière, le paragraphe reste en bas et le bloc commence en haut de la colonne
