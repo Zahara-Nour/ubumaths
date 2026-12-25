@@ -222,6 +222,10 @@ Second degré (2026-12-25, brouillons) : **« Second degré · Grands classiques
 **« Second degré · Pour aller plus loin »** `30fbafc7` (2 sections, 3 ex. : Bombelli, Cardan, degré 3) — sources dans
 `data/fiches/classiques-1spe-second-degre/`.
 
+Dérivation (2026-12-25, brouillons) : **« Dérivation · Grands classiques »** `2f48f273` (3 sections, 6 ex.) et
+**« Dérivation · Pour aller plus loin »** `b84af817` (2 sections, 4 ex.) — sources dans
+`data/fiches/classiques-1spe-derivation/`.
+
 Terminale spécialité : **« Continuité »** (2026-12-02, notion Continuité de la branche Fonctions) —
 technique `cfc5339b` (6 sections, 12 ex.) et applications `bdd6939a` (5 sections, 6 ex., dont 3
 avec une variante `autonomous` ; courbes et tableaux en blocs natifs, sans image), brouillons —
