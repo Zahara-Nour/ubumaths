@@ -16,7 +16,7 @@ status: clos le 2026-12-25
 
 ## Décisions
 
-- Contenu : [liste de 2de](classiques-liste-2de.md), en entier, sans ajout. Sources et plan : `data/fiches/classiques-2de-nombres-reels/`.
+- Contenu : [liste de 2de](../../wip/classiques-liste-2de.md), en entier, sans ajout. Sources et plan : `data/fiches/classiques-2de-nombres-reels/`.
 - « Pour aller plus loin » : une seule section, « Au-delà du programme » (la liste n'a rien « Vers la 1re » dans ce chapitre).
 
 ## Relevé en base (prod, 2026-12-25)
