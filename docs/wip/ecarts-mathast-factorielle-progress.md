@@ -1,7 +1,7 @@
 ---
 title: Lot d'écarts mathast-factorielle
 date: 2026-12-25
-status: en cours — phase 0 posée à David (V392)
+status: en cours — PR (V392)
 ---
 
 # Lot `mathast-factorielle`
@@ -10,9 +10,9 @@ status: en cours — phase 0 posée à David (V392)
 
 _Mis à jour le 2026-12-25._
 
-- **État** : V392 vérifié, toujours vrai, et plus large qu'inscrit (voir « Sonde »). Aucun code.
-- **Prochaine action** : réponse de David à la phase 0, puis tests rouges, puis correctif.
-- **En attente de David** : la règle de lecture de `4!=24` (voir « Phase 0 »).
+- **État** : règle tranchée par David le 2026-12-25, codée et testée ; contrôles, revue et PR en cours.
+- **Prochaine action** : ouvrir la PR, merger au vert, clore le lot (registre, `ecarts-lots.md`, archivage).
+- **En attente de David** : rien.
 - **Pièges** : `x!=2` est « x ≠ 2 » par convention écrite et testée (`convention-equivalence.md`, § Notation
   combinatoire), très employé dans les fiches ; les conditions des modèles (`{{if:c!=2|…}}`, `conditions`)
   passent par le même parseur : ne pas changer le tokenizer pour tous ses appelants.
@@ -39,11 +39,16 @@ Usages relevés :
   5 modèles). Une seule est de la forme qui s'affiche mal : 0671ee48 « Permutations en Python » (publié),
   `${{eval:n}}!={{eval:factorial(n)}}$`, donc `$4!=24$` une fois les nombres tirés.
 
-## Phase 0 (posée le 2026-12-25)
+## Phase 0 (tranchée par David, 2026-12-25)
 
-Proposé : dans une formule **affichée** (`~…~` d'une fiche, `$…$` d'une question), un nombre écrit en
-chiffres collé à `!=` est une factorielle. Une lettre ou une parenthèse devant : « différent de », comme
-aujourd'hui. Conditions, réponses d'élève et Atelier : inchangés. `check:ubumark` signale
-`~n!=n*(n-1)!~` (lettre ou parenthèse devant, factorielle à droite), qui reste lu « différent de ».
+- Entre dollars dans une question, `!=` collé est toujours une factorielle suivie d'un égal (LaTeX : ≠ s'écrit
+  `\neq`).
+- Entre tildes, `!=` reste « différent de » (convention inchangée) ; `check:ubumark` signale `~4!=24~` et
+  `~n!=n*(n-1)!~`.
+- Conditions, réponses d'élève et Atelier : inchangés.
 
-Coût : `~3!=0~` voulu « 3 ≠ 0 » s'afficherait « 3! = 0 » (aucun cas trouvé) ; il s'écrit `~3 != 0~`.
+Écarté : « un nombre collé à `!=` est une factorielle » partout (règle à deux cas, `n!=…` resterait faux).
+
+Pourquoi `$…$` est lu en syntaxe maison dans une question : `e8731b6cd` (2026-02-03), les valeurs tirées
+s'insèrent en syntaxe maison, la formule entière est relue pour les convertir. À revoir : ligne ajoutée à
+`futurs-chantiers.md` à la demande de David.

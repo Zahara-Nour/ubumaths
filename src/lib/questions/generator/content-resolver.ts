@@ -51,6 +51,13 @@ const MATH_ZONE_REGEX = /\$\$([\s\S]+?)\$\$|\$([^$\n]+)\$/g;
  */
 const EXPR_MARKER_REGEX = /^<<expr:(expression[a-zA-Z0-9]*)>>/;
 
+/**
+ * Factorielle suivie d'un égal (`4!=24`, `n!=…`) : `!` collé à ce qui le précède (`\!`, espace
+ * négative, exclu). Entre dollars, c'est la lecture LaTeX, où « différent de » s'écrit `\neq` ;
+ * la syntaxe maison y lirait « ≠ » et affichait « 4 ≠ 24 » (V392, décision de David, 2026-12-25).
+ */
+const FACTORIAL_EQUALS_REGEX = /(?<=[^\s\\])!=/g;
+
 // Nombres exacts rendus par `{{eval:…}}` : `\dfrac{9}{7}`, `\sqrt{2}`, `\dfrac{\sqrt{3}}{2}`.
 // Arguments NUMÉRIQUES seulement : une formule d'auteur (`\dfrac{-b}{2a}`) n'est pas réécrite.
 const EXACT_SQRT_REGEX = /\\sqrt\{([\d.\s]+)\}/g;
@@ -199,6 +206,8 @@ function cleanLogicalPieces(
  *   indices per zone. assignBlankIndices needs raw `?` to assign global 0-based
  *   indices across statement blanks, text blanks, AND expression answerFormats.
  *
+ * - `4!=24` : une factorielle suivie d'un égal, jamais « ≠ » (FACTORIAL_EQUALS_REGEX)
+ *
  * Note: ~...~ and ~~...~~ zones are NOT converted - they stay in custom
  * syntax for answer comparison and other non-display purposes.
  *
@@ -229,7 +238,7 @@ function convertMathZonesToLatex(
 
 		// preserveHoles: ? stays as ? (not \placeholder[N]{}) for assignBlankIndices
 		const latex = customToLatex(
-			mathContent.trim(),
+			mathContent.trim().replace(FACTORIAL_EQUALS_REGEX, '! ='),
 			genericFunctions,
 			cleanCoefficients,
 			capitalPairs

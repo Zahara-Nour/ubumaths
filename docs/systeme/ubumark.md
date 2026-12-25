@@ -4005,7 +4005,8 @@ résiduel, blocs ` ```courbe ` / ` ```figure ` en erreur ou hors fenêtre, blocs
 `scripts/lib/controle-ubumark.ts` ajoute : commande inconnue de MathLive (`validateLatex`), bloc
 refusé par son parseur (un `code-block` d'un langage de `SPECIAL_BLOCK_LANGUAGES`), et pour
 ` ```probtree ` la virgule décimale (`A:0,25` est lu « probabilité 0, issue 25 ») et une somme
-différente de 1. Sortie 1 si un problème. À lancer **avant** d'écrire des énoncés ou corrigés en base.
+différente de 1. Entre tildes, `4!=24` et `n!=n*(n-1)!`, lus « ≠ » par la syntaxe maison, sont signalés
+(V392) : écrire `4! = 24`, ou `3 != 0` pour un vrai « différent de ». Sortie 1 si un problème. À lancer **avant** d'écrire des énoncés ou corrigés en base.
 
 _Vérifié le 2026-12-08._
 
