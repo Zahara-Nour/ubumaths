@@ -1,0 +1,93 @@
+{
+  "fiche": "Équations différentielles · Pour aller plus loin",
+  "fiche_en": "Differential equations · Going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Vers le supérieur",
+      "position": 1,
+      "en": "Towards higher education"
+    },
+    {
+      "id": "S2",
+      "title": "Au-delà du programme",
+      "position": 2,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "Le ressort et l'équation y″ + ω²y = 0",
+      "en_title": "The spring and the equation y″ + ω²y = 0",
+      "category": "recherche",
+      "noeuds": [
+        "generalites",
+        "trigo",
+        "seconde"
+      ],
+      "themes": [
+        "Équations différentielles",
+        "Fonctions trigonométriques"
+      ],
+      "note": "Équation y″ + ω²y = 0 : citée en exemple par le programme de Terminale spécialité, sans connaissance exigible ; la résolution complète est hors programme. L'énoncé explique tout."
+    },
+    {
+      "key": "P02",
+      "section": "S1",
+      "title": "La variation de la constante",
+      "en_title": "Variation of the constant",
+      "category": "recherche",
+      "noeuds": [
+        "ayf",
+        "forme",
+        "reference"
+      ],
+      "themes": [
+        "Équations différentielles",
+        "Primitives"
+      ],
+      "note": "Variation de la constante : hors programme du lycée (premier cycle du supérieur). En Terminale spécialité, la solution particulière est toujours donnée ; l'énoncé explique la méthode."
+    },
+    {
+      "key": "P03",
+      "section": "S2",
+      "title": "Proies et prédateurs",
+      "en_title": "Predators and prey",
+      "category": "recherche",
+      "noeuds": [
+        "generalites",
+        "ay",
+        "extremums",
+        "logarithmes",
+        "tvi"
+      ],
+      "themes": [
+        "Équations différentielles",
+        "Logarithme"
+      ],
+      "note": "Système différentiel de Lotka-Volterra : hors programme du lycée ; l'énoncé explique le système, la quantité conservée et la moyenne d'une fonction."
+    },
+    {
+      "key": "P04",
+      "section": "S2",
+      "title": "La courbe du chien",
+      "en_title": "The dog's pursuit curve",
+      "category": "recherche",
+      "noeuds": [
+        "generalites",
+        "primitive",
+        "forme",
+        "logarithmes",
+        "limites"
+      ],
+      "themes": [
+        "Équations différentielles",
+        "Primitives",
+        "Limites de fonctions"
+      ],
+      "note": "Courbe de poursuite : hors programme du lycée ; l'énoncé explique la vitesse d'un point du plan et n'utilise que des dérivées et des primitives."
+    }
+  ]
+}
