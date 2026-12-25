@@ -14,9 +14,14 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createTypstCompiler } from '@myriaddreamin/typst.ts/compiler';
 import { loadFonts } from '@myriaddreamin/typst.ts/options.init';
-import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
+import { getDocument, OPS } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { parseMarkdown } from '#lib/ubumark/index.ts';
 import { generateTypst } from '#lib/ubumark/generators/typst-generator.ts';
+import {
+	DEFAULT_NOTEBOOK_EXPORT_OPTIONS,
+	generateNotebookTypst
+} from '#lib/typst/generators/notebook-generator.ts';
+import type { NotebookCell, PythonNotebook } from '#lib/types/notebook.ts';
 
 const PAGE_A4 = '#set page(paper: "a4")';
 const FIN_EN_TETE = '// ubumark: fin de l’en-tête\n';
@@ -52,8 +57,8 @@ beforeAll(async () => {
 	});
 }, 120_000);
 
-/** Compile sans erreur ni avertissement, puis lit les lignes imprimées, de haut en bas */
-async function imprimer(source: string): Promise<Ligne[]> {
+/** Compile sans erreur ni avertissement, puis ouvre le PDF */
+async function compiler(source: string) {
 	compilateur.addSource('/main.typ', source);
 	const { result, diagnostics } = await compilateur.compile({
 		mainFilePath: '/main.typ',
@@ -62,7 +67,29 @@ async function imprimer(source: string): Promise<Ligne[]> {
 	});
 	const signales = (diagnostics ?? []).filter((d) => !d.message.startsWith('unknown font family'));
 	expect(signales).toEqual([]);
-	const doc = await getDocument({ data: new Uint8Array(result!) }).promise;
+	return getDocument({ data: new Uint8Array(result!) }).promise;
+}
+
+/** Couleur de chaque morceau de texte imprimé (1re page), espaces retirées */
+async function couleurs(source: string): Promise<{ texte: string; couleur: string }[]> {
+	const { fnArray, argsArray } = await (
+		await (await compiler(source)).getPage(1)
+	).getOperatorList();
+	let couleur = '';
+	const morceaux: { texte: string; couleur: string }[] = [];
+	fnArray.forEach((op, i) => {
+		if (op === OPS.setFillRGBColor) couleur = String(argsArray[i]);
+		if (op !== OPS.showText) return;
+		const glyphes = argsArray[i][0] as (number | { unicode: string })[];
+		const texte = glyphes.map((g) => (typeof g === 'number' ? '' : g.unicode)).join('');
+		morceaux.push({ texte: serrer(texte), couleur });
+	});
+	return morceaux.filter((m) => m.texte !== '');
+}
+
+/** Les lignes imprimées, de haut en bas */
+async function imprimer(source: string): Promise<Ligne[]> {
+	const doc = await compiler(source);
 	const lignes: Ligne[] = [];
 	for (let page = 1; page <= doc.numPages; page++) {
 		const { items } = await (await doc.getPage(page)).getTextContent();
@@ -221,5 +248,73 @@ describe('code qui tient dans la colonne : le rendu de Typst, au point près', (
 		}
 		// Le balayage passe bien par la coupure
 		expect([...pages]).toEqual([1, 2]);
+	}, 120_000);
+});
+
+describe('PDF des carnets Python', () => {
+	const COMMENTAIRE = '# on garde la plus petite distance trouvée jusqu’ici dans toute la liste';
+	const LIGNE = `        mini = sqrt((x - xA)**2 + (y - yA)**2) ${COMMENTAIRE}`;
+	const cellule = (reste: Partial<NotebookCell>) =>
+		({
+			id: 'c',
+			type: 'code',
+			source: '',
+			outputs: [],
+			execution_count: 1,
+			...reste
+		}) as NotebookCell;
+
+	function carnet(...cells: NotebookCell[]): string {
+		const notebook = {
+			id: 'n',
+			title: 'Essai',
+			description: null,
+			content: { version: '1.0', metadata: {}, cells },
+			author_id: 'a',
+			is_public: false
+		} as unknown as PythonNotebook;
+		return generateNotebookTypst({
+			notebook,
+			options: { ...DEFAULT_NOTEBOOK_EXPORT_OPTIONS, includeCoverPage: false }
+		});
+	}
+
+	it('cellule de code : suite fléchée, en retrait', async () => {
+		const lignes = await imprimer(
+			carnet(cellule({ source: `def f():\n${LIGNE}\n    return mini` }))
+		);
+		const i = lignes.findIndex((l) => l.texte.startsWith('mini = sqrt'));
+		expect(lignes[i + 1].texte).toMatch(/^↪ \S/);
+		expect(lignes[i + 1].gauche).toBeGreaterThan(lignes[i].gauche + 1);
+		expect(serrer(lignes[i].texte + lignes[i + 1].texte)).toBe(serrer(LIGNE));
+		expect(lignes[i + 2].texte).toBe('return mini');
+	}, 120_000);
+
+	it('la suite d’un commentaire coupé garde la couleur du commentaire', async () => {
+		const morceaux = await couleurs(carnet(cellule({ source: LIGNE })));
+		const debut = morceaux.findIndex((m) => m.texte.startsWith('#'));
+		const commentaire = morceaux.slice(debut);
+		expect(commentaire.map((m) => m.texte).join('')).toBe(serrer(COMMENTAIRE));
+		expect(new Set(commentaire.map((m) => m.couleur)).size).toBe(1);
+		// Témoin : le code, lui, n'est pas de cette couleur
+		expect(morceaux.find((m) => m.texte.startsWith('mini'))!.couleur).not.toBe(
+			commentaire[0].couleur
+		);
+	}, 120_000);
+
+	it('test à faire passer : suite fléchée', async () => {
+		const code = `assert f(${Array.from({ length: 40 }, (_, i) => i).join(', ')}) == 3`;
+		const lignes = await imprimer(
+			carnet(cellule({ type: 'checkpoint', checkpoint: { mode: 'assert', code } } as never))
+		);
+		expect(lignes.at(-1)!.texte).toMatch(/^↪ .*== 3$/);
+	}, 120_000);
+
+	it('sortie du programme : pas du code, repliée sans flèche', async () => {
+		const text = Array.from({ length: 60 }, (_, i) => i).join(', ');
+		const lignes = await imprimer(
+			carnet(cellule({ source: 'f()', outputs: [{ output_type: 'stream', name: 'stdout', text }] }))
+		);
+		expect(lignes.map((l) => l.texte).join('')).not.toContain('↪');
 	}, 120_000);
 });

@@ -177,7 +177,7 @@ describe('NotebookGenerator — code cells', () => {
 		});
 		// Label brackets are bracket-escaped inside the [...] markup block.
 		expect(out).toMatch(/In\s*\\\[3\\\]/);
-		expect(out).toMatch(/#raw\(block: true, lang: "python"/);
+		expect(out).toMatch(/#ubu-code\(raw\(block: true, lang: "python"/);
 		expect(out).toContain('print(');
 	});
 
@@ -220,7 +220,7 @@ describe('NotebookGenerator — code cells', () => {
 		});
 		// The dangerous payload appears, but as a quoted string argument to
 		// #raw — confirmed by finding the wrapping signature.
-		expect(out).toMatch(/#raw\(block: true, lang: "python", "/);
+		expect(out).toMatch(/#ubu-code\(raw\(block: true, lang: "python", "/);
 		// The injected `#text(red)[INJECTED]` is in the source string —
 		// not interpreted as a top-level Typst directive.
 		expect(out).toContain('#text(red)[INJECTED]');
