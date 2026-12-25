@@ -14,8 +14,8 @@ Un **défi** est une petite énigme mathématique de 1 à 5 minutes : grille à 
 construction, portes à conditions. Cette page dit comment un défi neuf devient une question de
 série, puis un jeu de récréation, **dans l'ordre et avec les pièges**. Elle est tirée du premier
 essai, **Les Comptes de Mère Ubu** (bloc ` ```rayer `, décembre 2026 :
-[journal archivé](../archive/wip/comptes-mere-ubu-progress.md), bloc puis chaîne). Les suivants la suivent : les
-Épures d'Achras, puis les Péages d'Empoche-les-Bains
+[journal archivé](../archive/wip/comptes-mere-ubu-progress.md), bloc puis chaîne). Les Épures d'Achras l'ont suivie
+([journal archivé](../archive/wip/epures-achras-progress.md)) ; ensuite, les Péages d'Empoche-les-Bains
 ([pistes](../wip/jeux-mathematiques-idees.md)).
 
 ## En clair
@@ -40,7 +40,7 @@ campagne, un défi du jour et un classement de l'école, où elle rapporte des g
 
 **David** :
 
-- choisit le défi suivant (les Épures d'Achras, puis les Péages, d'après les pistes) ;
+- choisit le défi suivant (les Péages, d'après les pistes) ;
 - répond aux questions de phase 0 de chaque étape, en particulier les **cinq questions de la
   récréation** (compte comme du travail ? sans compte ? campagne ? défi du jour ? gains ?) ;
 - relit les modèles dans `/dev/modeles` et met en prod entre les étapes.
@@ -75,8 +75,8 @@ campagne, un défi du jour et un classement de l'école, où elle rapporte des g
 
 ### Ce qu'on pourrait améliorer
 
-- **Un seul défi est passé par toute la chaîne** : la marche à suivre vient d'un seul essai,
-  et les Épures comme les Péages poseront des questions qu'elle ne couvre pas encore.
+- **Deux défis seulement sont passés par toute la chaîne**, tous deux pour le collège : les Péages,
+  pour le lycée, poseront des questions qu'elle ne couvre pas encore.
 - **L'avancement de la campagne reste dans le navigateur** : un élève averti peut viser le
   dernier registre sans jouer les autres. Le gain est borné (1 par jour, 6 par semaine), et
   David a accepté cette limite ; il faudra la lui reposer si un défi rapporte plus.
@@ -161,6 +161,16 @@ Démarche commune : [couvrir-un-niveau.md](couvrir-un-niveau.md). Ce qui est pro
 - **Durée** du modèle : la vraie (2 à 5 min). C'est ce qui le range parmi les défis.
 - Les modèles restent **brouillons** tant que le bloc n'est pas en prod ; relecture de David dans
   `/dev/modeles`, puis publication.
+
+**Écrire une épure** (figure à compléter avec `gestes:`), pièges vus sur les 14 modèles des Épures :
+
+- ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d` : les messages du juge
+  la citent ;
+- un point caché ne sert pas de départ, et tout point dont la solution se sert doit être dans la fenêtre ;
+- centre d'un cercle à retrouver : `c = cercle_circonscrit(A, B, D)`, jamais un centre O caché (« déjà dans la
+  figure »), et des coordonnées non rondes pour ce centre, sinon il se devine à l'œil ;
+- `gestes:` est la longueur de la solution de l'auteur, pas toujours un minimum prouvé : ne pas écrire « la plus
+  courte connue » (la tangente à centre donné, budget 4, se fait en 3).
 
 ## Étape 3 : jeux de classe et Descente
 
@@ -248,8 +258,5 @@ sur la question d'accès), et la mise en prod quand David la demande.
 
 ## Ce qui changera pour les défis suivants
 
-- **Épures d'Achras** : le juge de la figure à compléter existe déjà ; la question neuve est la
-  graine (une construction tirée au hasard, ou des épures fixes ?) et le budget de gestes. Voir
-  aussi le piège de la figure à compléter, étape 3.
 - **Péages** : il faut d'abord un **solveur** qui prouve qu'une salle a une solution (l'équivalent
   du compteur de solutions de `rayer`), avant tout écran.

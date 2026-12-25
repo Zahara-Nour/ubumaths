@@ -2,7 +2,7 @@
 
 Usage : python3 docs/wip/questions/lot-epures-2.py scripts/questions/epures-lot2
 
-Validé par David le 2026-12-24 (journal docs/wip/epures-achras-progress.md § Lot 2) : centre d'un
+Validé par David le 2026-12-24 (journal docs/archive/wip/epures-achras-progress.md § Lot 2) : centre d'un
 cercle nu en 6e (5 gestes) ; tangente en A en 4e, centre donné (4 gestes) puis inconnu (3 gestes).
 Comme au lot 1, le nombre de gestes n'est jamais écrit dans l'énoncé ni dans le coup de pouce.
 
