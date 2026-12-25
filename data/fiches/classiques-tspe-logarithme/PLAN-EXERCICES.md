@@ -93,7 +93,7 @@ Catégorie `recherche`. S1 « Vers le supérieur » (P01, P02), S2 « Au-delà d
   deux évènements indépendants : les informations s'ajoutent. Entropie d'une variable aléatoire (moyenne de l'information, une espérance) : H = −(p_1 log₂ p_1 + … + p_n log₂ p_n), p_i > 0. Deux issues : h(p) = −p log₂ p − (1 − p) log₂(1 − p) sur
   ]0 ; 1[ : limites 0 en 0 et en 1 (x ln x → 0), h'(p) = log₂((1 − p)/p), maximum 1 en 1/2 ; h(0.1) ≈ 0.469. n issues : H ≤ log₂ n, avec ln x ≤ x − 1 appliqué à x = 1/(n p_i) :
   H − log₂ n = (p_1 log₂(1/(n p_1)) + …) ≤ 0 ; égalité pour l'équiprobabilité. Coder : quatre symboles A, B, C, D de probabilités 1/2, 1/4, 1/8, 1/8 ; code 0, 10, 110, 111 :
-  longueur moyenne 1.75 bit = H, contre 2 bits pour un code de longueur fixe ; décoder 0100110111 → A B A A C D ; phrase admise : aucun code ne fait mieux que H en moyenne (Shannon, 1948).
+  longueur moyenne 1.75 bit = H, contre 2 bits pour un code de longueur fixe ; décoder 0100110111 → A B A C D ; phrase admise : aucun code ne fait mieux que H en moyenne (Shannon, 1948).
   Questions par oui ou non : au plus 2^k réponses avec k questions ; 20 questions distinguent au plus 1 048 576 personnages ; pour un million, k ≥ log₂ 10⁶ ≈ 19.93.
   Balance : 9 pièces dont une plus lourde, chaque pesée a 3 issues, au plus log₂ 3 ≈ 1.585 bit ; log₂ 9 / log₂ 3 = 2 : au moins 2 pesées, et 2 suffisent (3 contre 3, puis 1 contre 1).
   Courbe de h au corrigé. Autonome : h, la borne log₂ n, le code.
