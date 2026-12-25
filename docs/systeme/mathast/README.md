@@ -84,7 +84,7 @@ l'**Atelier** suffit.
 
 ### Ce qu'on pourrait améliorer
 
-- **35 écarts du registre** concernent le moteur, dont 15 visibles. Exemples : `√x³·√x` s'affiche `(√x)⁴` au lieu de `x²` ; des limites de Terminale
+- **35 écarts du registre** concernent le moteur, dont 15 visibles. Exemples : des limites de Terminale
   (arctan en +∞, `x e^{1/x} − x`) restent sans réponse ; `∛(1/2)` et `1/∛2` ne sont pas jugés
   égaux, alors qu'un élève pourrait écrire l'une pour l'autre.
 - **Des questions laissées à David** : un `(eˣ)²` tapé doit-il rester tel quel, alors que
@@ -2331,7 +2331,8 @@ l'a corrigé.
 e^{4x}`) ; `x(1/x − 1) → −x + x/x` (voulu, David, 2026-12-25, V78 : `x/x` ne devient
   pas 1 sans condition ; dans l'atelier, le bouton « Simplifier pour x ≠ 0 » donne `−x + 1`). `√x√x` → rien à développer (produit
   sans parenthèse), mais `√x³√x → (√x)⁴` (une puissance de racine déjà écrite) et
-  `∛x∛x → (∛x)²` se regroupent encore.
+  `∛x∛x → (∛x)²` se regroupent encore ; `(√x)⁴`, `(√x)⁶` ont leur bouton `x²`, `x³` « pour x ⩾ 0 »,
+  comme `(√x)²` (règle `even-power-sqrt`, V79, David, 2026-12-25).
 - Laissés par le § 4.2 de tidy-conditions (2026-10-26, `domainChanges` par ensembles), aucune
   valeur fausse : à plusieurs lettres, une réécriture qui rétrécit le domaine n'a ni bouton
   ni simplification quand une condition d'après porte sur deux lettres sans être affine, ou

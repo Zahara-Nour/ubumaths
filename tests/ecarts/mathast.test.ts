@@ -95,15 +95,6 @@ describe('V48 — 2x³/x < 2 : une étape annonce la valeur interdite 0', () => 
 // Écarts du tri du 2026-11-24 (docs/wip/ecarts-tri/mathast-a.md et mathast-b.md)
 // =============================================================================
 
-describe('V79 — développer √x³·√x ne rend pas (√x)⁴', () => {
-	it('rend x², ou garde l’écriture tapée', () => {
-		const latex = latexOf(run('.developper \\sqrt{x}^3\\sqrt{x}'));
-
-		// Aujourd'hui `\sqrt{x}^4`.
-		expect(['x^2', '\\sqrt{x}^3 \\sqrt{x}']).toContain(latex);
-	});
-});
-
 describe('V80 — factoriser ln(xy) − ln(xy) : le bouton va jusqu’à 0', () => {
 	it('le bouton rend 0', () => {
 		const latex = buttonLatexOf(run('.factoriser \\ln(xy)-\\ln(xy)'));

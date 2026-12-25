@@ -47,6 +47,7 @@ import { findNodes, mapNode, mapNodeTopDown } from '../transforms';
 import { isFunction } from '../guards';
 import type { SchoolLevel } from '../common/step-renderer-base';
 import { getPedagogicalSimplifyRuleDescription } from './descriptions-fr';
+import { powerRules, SQRT_POWER_RULE_NAMES } from '../pattern/rule-sets/powers';
 import { commonContentFactorRules } from '../pattern/rule-sets/common-factor';
 import { TRIG_VALUE_RULE_NAMES } from '../pattern/rule-sets/trig';
 import { categorizeRule, selectRulesForIntent, TRIG_REDUCTION_RULES } from './intent-rules';
@@ -74,6 +75,9 @@ import {
 // =============================================================================
 
 const DEFAULT_MAX_ITERATIONS = 20;
+
+/** `(√a)² = a`, `(√a)⁴ = a²` : rejouées après la mise au propre. */
+const SQRT_POWER_RULES = powerRules.filter((rule) => SQRT_POWER_RULE_NAMES.has(rule.name));
 
 // =============================================================================
 // Flag resolution
@@ -709,6 +713,22 @@ function runReduce(
 	}
 
 	if (options.toward === 'cleanest') {
+		// La mise au propre peut faire paraître une puissance de racine (`√x³·√x` →
+		// `(√x)⁴`) : `x²`, dont l'appelant dit la condition (V79)
+		if (tidied.steps.length > 0) {
+			const roots = runPatternLoop(
+				result,
+				SQRT_POWER_RULES,
+				DEFAULT_MAX_ITERATIONS,
+				undefined,
+				makeStep
+			);
+			if (roots.steps.length > 0) {
+				const tidiedAgain = tidyAsSteps(roots.result, makeStep);
+				steps.push(...roots.steps, ...tidiedAgain.steps);
+				result = tidiedAgain.result;
+			}
+		}
 		const develop = (node: MathNode) => rewrite(node, { ...options, toward: 'expanded' }).result;
 		// A/A dont A ne s'annule jamais : 1, sans condition (L3, `nonzero-quotient.ts`)
 		const quotients = cancelNonVanishingQuotients(result, makeStep);

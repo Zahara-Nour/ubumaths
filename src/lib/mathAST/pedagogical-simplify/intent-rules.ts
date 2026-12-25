@@ -359,6 +359,7 @@ const RULE_CATEGORY_MAP: ReadonlyMap<string, PedagogicalSimplifyCategory> = new 
 	// rule lives in `powers.ts`.
 	['sqrt-square', 'radicaux'],
 	['square-sqrt', 'radicaux'],
+	['even-power-sqrt', 'radicaux'],
 	['half-power-of-square', 'radicaux'],
 	// normalize-side radical steps
 	// √(AB²) = AB : une longueur est positive (lot Q-F, 2026-10-12)

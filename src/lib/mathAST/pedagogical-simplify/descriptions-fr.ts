@@ -147,6 +147,7 @@ const PATTERN_RULE_DESCRIPTIONS: Readonly<Record<string, string>> = {
 	'sqrt-zero': '√0 = 0',
 	'sqrt-square': '√(a²) = |a|',
 	'square-sqrt': '(√a)² = a (a positif)',
+	'even-power-sqrt': '(√a)²ⁿ = aⁿ (a positif)',
 	'half-power-of-square': 'On utilise $(a^2)^{\\frac{1}{2}} = \\sqrt{a^2} = |a|$',
 
 	// ---- règles de normalize dont le texte écrit `^` (V25) ---------------------
