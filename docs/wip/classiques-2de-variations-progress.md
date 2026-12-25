@@ -8,8 +8,8 @@ status: rédaction en cours
 
 ## Reprendre ici
 
-- **État** : « Pour aller plus loin » rédigée et relue dans les deux langues ; « Grands classiques » en cours de rédaction (agent).
-- **Prochaine action** : relire les pages, simulation, essai local, PR.
+- **État** : les deux fiches rédigées et relues dans les deux langues ; simulation sur la prod acceptée.
+- **Prochaine action** : essai local, PR, `pnpm pr:merger`, puis donner à David la commande `--publier`.
 - **En attente de David** : rien.
 - **Pièges** : chapitre avant « fonctions de référence » (ni parabole, ni variations de la fonction carré) ; « Généralités sur les fonctions · … » est déjà pris en 2de,
   d'où la notion « extremums » ; un seul script commun, ne pas le modifier ; `fiche:verifier` depuis le worktree :
@@ -30,8 +30,14 @@ status: rédaction en cours
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction « Grands classiques » (2 exercices, 2 variantes autonomes), pages relues
+- [x] Rédaction « Grands classiques » (2 exercices, 2 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (2 exercices, 2 variantes autonomes), pages relues
 - [ ] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
+
+## Vérifications
+
+- `assert_all.py` : 894 assertions (classiques), 2035 (plus loin) ; `check:ubumark` 0 problème ; `fiche:verifier` sans débord ; pages relues en
+  français et en anglais.
+- La boîte : six passages par deux faces (deux par longueur √85, √97, √109), tous traités.
