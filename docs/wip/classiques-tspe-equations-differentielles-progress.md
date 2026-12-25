@@ -8,9 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : « Pour aller plus loin » rédigée et relue ; « Grands classiques » en cours de rédaction.
-- **Prochaine action** : relire « Grands classiques » (`classiques/`, énoncés, corrigés, pages), puis simuler.
-- **En attente de David** : rien.
+- **État** : les deux fiches rédigées et relues, simulation et essai local verts, PR ouverte (`feat/classiques-tspe-equations-differentielles`).
+- **Prochaine action** : après le `--publier` de David, contrôler en base, faire les PDF (`scripts/fiches/regen-depuis-base.ts`),
+  clore le lot (`classiques-lots.md`, `fiches-exercices.md` § 1, journal archivé).
+- **En attente de David** : une fois la PR mergée, depuis le dépôt principal à jour,
+  `! pnpm classiques:creer data/fiches/classiques-tspe-equations-differentielles --publier`.
 - **Pièges** : `\varepsilon`, `\varphi` et `\lfloor` cassent le PDF ; pas d'intégrale (chapitre suivant) ; le venv du
   worktree (`scripts/fiches/.venv`, pymupdf et sympy) n'est pas versionné.
 - **Worktree** : `../ubumaths-wt-classiques-tspe-equations-differentielles`, branche `feat/classiques-tspe-equations-differentielles`.
@@ -30,12 +32,15 @@ status: en cours
 - Pêche (P03) : prises proportionnelles à chaque population, même coefficient p ; « une part égale » était faux pour p = 1.
 - Résultats admis et annoncés dans l'énoncé : retour des populations à leur départ (P03) ; route du chien dérivable, et son
   abscisse prend toutes les valeurs de ]0 ; 1] (P04).
+- Écarts au plan gardés (« Grands classiques ») : doublement de la courbe (C01), fonction nulle et programme d'Euler (C02),
+  réservoir trouvé vide (C05) dans la seule version guidée ; valeurs d'`euler` données dans l'énoncé.
+- Populations observées de C02 : ordres de grandeur connus, sans source citée.
 
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
+- [x] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (4 exercices, 2 variantes autonomes), pages relues
-- [ ] Simulation, essai local
+- [x] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
