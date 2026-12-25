@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V382 · L264 · M82 · C71 · D62 · T62 · E125
+Derniers numéros : V383 · L264 · M82 · C71 · D62 · T62 · E125
 
 ## Écarts
 
@@ -855,3 +855,4 @@ Derniers numéros : V382 · L264 · M82 · C71 · D62 · T62 · E125
 - L264 · bug latent · outillage · scripts/fiches/regen-depuis-base.ts : en anglais, les titres des exercices sortent en français, alors que exercises.translations est rempli et que l'application les imprime en anglais ; le contrôle après écriture en prod ne montre donc pas le vrai PDF anglais. Vu sur 61326d4f et 94f717ef le 2026-12-25 · preuve : commande `grep -q localizedExerciseTitle scripts/fiches/regen-depuis-base.ts` · à faire
 - V381 · bug visible · typst · Fiches PDF : dans un align* à deux colonnes d'égalités (`a &= 1 & b &= 2`), la seconde se colle à la première et on lit « a = 1b = 2 », sans alerte de fiche:verifier ; reproduit avec compile-prod.mjs, contourné en mettant une égalité par ligne · preuve : à la main · à faire
 - V382 · bug visible · typst · Fiches PDF : une ligne de Python plus large que la colonne passe à la ligne sans retrait ni marque, la suite se lit comme une nouvelle instruction hors du bloc ; reproduit avec compile-prod.mjs, contourné par des lignes courtes · preuve : à la main · à faire
+- V383 · bug visible · fiches PDF · dans un corrigé PDF (police Shantell), la flèche d'un vecteur à deux lettres (`\overrightarrow{AB}`, `arrow(A B)` en Typst) ne couvre que la première lettre ; dans les énoncés (police par défaut) elle couvre les deux ; vu le 2026-12-25 par `pnpm fiche:verifier` sur data/fiches/classiques-1spe-geometrie-reperee/classiques (corrige-4.png, exercice 3, question 3 a) ; vaut pour tous les corrigés à vecteurs · preuve : à la main · à faire
