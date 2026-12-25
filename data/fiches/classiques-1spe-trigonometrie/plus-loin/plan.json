@@ -1,0 +1,76 @@
+{
+  "fiche": "Fonctions trigonométriques · Pour aller plus loin",
+  "fiche_en": "Trigonometric functions: going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Vers la Terminale",
+      "position": 1,
+      "en": "Towards the final year"
+    },
+    {
+      "id": "S2",
+      "title": "Au-delà du programme",
+      "position": 2,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "Pourquoi sin x est proche de x",
+      "en_title": "Why sin x is close to x",
+      "category": "recherche",
+      "noeuds": [
+        "derivees",
+        "cosinus"
+      ],
+      "themes": [
+        "Fonctions trigonométriques",
+        "Cercle trigonométrique",
+        "Dérivation"
+      ],
+      "points": [
+        "TSPE-454"
+      ],
+      "explique": "la dérivée du sinus, obtenue en comparant sin x et x près de 0"
+    },
+    {
+      "key": "P02",
+      "section": "S2",
+      "title": "Les formules d'addition",
+      "en_title": "The addition formulae",
+      "category": "recherche",
+      "noeuds": [
+        "addition",
+        "cosinus"
+      ],
+      "themes": [
+        "Cercle trigonométrique"
+      ],
+      "points": [
+        "TEXP-230",
+        "TEXP-231",
+        "TEXP-242"
+      ],
+      "explique": "les formules d'addition et de duplication, démontrées pas à pas par des distances sur le cercle"
+    },
+    {
+      "key": "P03",
+      "section": "S2",
+      "title": "Approcher le sinus par un polynôme",
+      "en_title": "Approximating the sine by a polynomial",
+      "category": "recherche",
+      "noeuds": [
+        "derivees"
+      ],
+      "themes": [
+        "Fonctions trigonométriques",
+        "Dérivation",
+        "Calcul numérique"
+      ],
+      "note": "Développement du sinus en polynômes : hors programme du lycée. Les dérivées du sinus et du cosinus, vues en Terminale, sont données dans l'énoncé."
+    }
+  ]
+}
