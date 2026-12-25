@@ -1,0 +1,56 @@
+{
+  "fiche": "Sommes et concentration · Pour aller plus loin",
+  "fiche_en": "Sums and concentration · Going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Vers le supérieur",
+      "position": 1,
+      "en": "Towards higher education"
+    },
+    {
+      "id": "S2",
+      "title": "Au-delà du programme",
+      "position": 2,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "Le théorème central limite : la courbe en cloche",
+      "en_title": "The central limit theorem: the bell curve",
+      "category": "recherche",
+      "noeuds": [
+        "echantillons",
+        "binomiale_ev",
+        "bienayme"
+      ],
+      "themes": [
+        "Concentration et loi des grands nombres",
+        "Loi binomiale",
+        "Équations différentielles"
+      ],
+      "note": "Théorème central limite et loi normale : hors programme de Terminale spécialité ; l'énoncé explique tout et admet le théorème."
+    },
+    {
+      "key": "P02",
+      "section": "S2",
+      "title": "L'aiguille de Buffon : trouver π en jetant des aiguilles",
+      "en_title": "Buffon's needle: finding π by throwing needles",
+      "category": "recherche",
+      "noeuds": [
+        "grands_nombres",
+        "concentration",
+        "esperance_somme"
+      ],
+      "themes": [
+        "Concentration et loi des grands nombres",
+        "Variables aléatoires",
+        "Calcul intégral"
+      ],
+      "note": "Probabilité géométrique (rapport de deux aires) : hors programme du lycée ; l'énoncé l'explique, le reste utilise une intégrale et la linéarité de l'espérance."
+    }
+  ]
+}
