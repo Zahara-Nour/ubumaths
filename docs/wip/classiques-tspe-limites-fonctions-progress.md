@@ -2,10 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : conventions, plan et rangement écrits ; rédaction en cours.
-- **Prochaine action** : relire les pages des deux fiches (`pnpm fiche:verifier`), puis `pnpm classiques:creer` (simulation, essai local), PR.
-- **En attente de David** : rien.
-- **Pièges** : `\varepsilon` fait échouer tout le PDF (écrire `\epsilon`) ; `--publier` est réservé à David.
+- **État** : les deux fiches sont rédigées et relues page à page (français et anglais) ; simulation et essai local réussis. PR ouverte.
+- **Prochaine action** : merger la PR, puis demander à David le `--publier` ; ensuite contrôle en base, PDF, clôture.
+- **En attente de David** : après le merge, depuis le dépôt principal à jour,
+  `! pnpm classiques:creer data/fiches/classiques-tspe-limites-fonctions --publier`.
+- **Pièges** : `\varepsilon` fait échouer tout le PDF (écrire `\epsilon`) ; `git add -f` sur un dossier embarque les PDF et les images : nommer les sources ; `--publier` est réservé à David.
 - **Worktree** : `../ubumaths-wt-classiques-tspe-limites-fonctions`, branche `feat/classiques-tspe-limites-fonctions`.
 
 ## Décisions
@@ -23,8 +24,8 @@
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction « Grands classiques » (4 exercices, 4 variantes autonomes), pages relues
-- [ ] Rédaction « Pour aller plus loin » (2 exercices, 1 variante autonome), pages relues
-- [ ] Simulation, essai local
+- [x] Rédaction « Grands classiques » (4 exercices, 4 variantes autonomes), pages relues
+- [x] Rédaction « Pour aller plus loin » (2 exercices, 1 variante autonome), pages relues
+- [x] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
