@@ -2,12 +2,15 @@
 
 ## Reprendre ici
 
-- **État** : deux fiches rédigées, relues page par page (deux langues) et commitées ; simulation prod et essai local passés.
-- **Prochaine action** : après le merge et `--publier`, contrôle en base et PDF, puis clôture du lot.
-- **En attente de David** : après le merge, `pnpm classiques:creer data/fiches/classiques-1spe-trigonometrie --publier`.
+_Clos le 2026-12-25._
+
+- **État** : terminé. PR #4579 mergée et fiches écrites en prod le 2026-12-25, en brouillon : « Fonctions trigonométriques ·
+  Grands classiques » `0e6c5db7` (4 exercices, 2 sections) et « Fonctions trigonométriques · Pour aller plus loin »
+  `354947db` (3 exercices, 2 sections). Base contrôlée, PDF refaits depuis la base (débords : 0).
+- **En attente de David** : relecture et publication des brouillons ; garder ou non la question d'Al-Biruni (Ératosthène) ;
+  la phrase sur l'école du Kerala (polynômes du sinus) n'est pas sourcée.
 - **Pièges** : le produit scalaire vient APRÈS ce chapitre ; formules d'addition = maths expertes (points TEXP), section « Au-delà ».
 - **Défaut connu** : V380 (lot `typst-formules-3`), chapeau d'angle décalé dans le PDF des corrigés ; notation gardée.
-- **Worktree** : `../ubumaths-wt-classiques-1spe-trigonometrie`, branche `feat/classiques-1spe-trigonometrie`.
 
 ## Relevé en base (prod, 2026-12-25)
 
@@ -20,5 +23,5 @@
 - [x] Rédaction « Grands classiques » (4 exercices, 4 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (3 exercices, 1 variante autonome), pages relues
 - [x] Simulation, essai local
-- [ ] PR
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] PR #4579
+- [x] `--publier` par David, contrôle en base et PDF
