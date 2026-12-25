@@ -112,6 +112,11 @@ import { expandEulerPowers } from './rules/euler-power';
 import { applyEulerIdentities } from './rules/euler-identities';
 import { expandImaginaryExponentials } from './rules/euler-formula';
 import { expandPositiveBasePowers } from './rules/general-power';
+import {
+	computeConstantExponents,
+	splitIntegerShifts,
+	type IntegerShiftContext
+} from './rules/integer-shift-power';
 import { expandFractionalPowers } from './rules/fractional-power';
 import { expandNthRootPowers } from './rules/nth-root-power';
 import { expandLogBases } from './rules/log-base';
@@ -729,6 +734,54 @@ function rationalizeMonomialRadical(
 	}
 
 	return { numerator: mulPolynomials(numerator, [multiplier]), denominator: newDenominator };
+}
+
+/**
+ * Le pendant de `rationalizeMonomialRadical` pour les indices supérieurs à 2 :
+ * `1/∛2 → ∛4/2` (multiplicateur `ⁿ√(rⁿ⁻¹)` pour chaque `ⁿ√r` du dénominateur).
+ * Sans ce pas, `1/∛2 ≢ ∛4/2` et `1/∛2 ≢ ∛(1/2)` (écart V199).
+ *
+ * Chemin de l'équivalence SEUL (`equivalenceForm`) : l'affichage garde `1/∛2`,
+ * la rationalisation des racines n-ièmes n'est pas une écriture de lycée.
+ *
+ * Dénominateur à plusieurs monômes : le PREMIER coefficient devient rationnel,
+ * ce qui réunit `∛4·P/(∛4·(1-q))` et `P/(1-q)` (numérateur et dénominateur
+ * multipliés par une même constante non nulle : la valeur ne change pas).
+ *
+ * Forme rendue telle quelle si ce coefficient n'est pas un seul terme
+ * algébrique, porte l'unité imaginaire, ou si `rⁿ⁻¹` dépasse
+ * `MAX_RATIONALIZED_RADICAND`.
+ */
+function rationalizeNthRootDenominator(form: NormalForm): NormalForm {
+	if (form.denominator.length === 0) return form;
+	const { terms } = form.denominator[0].coefficient;
+	if (terms.length !== 1 || terms[0].hasImaginaryUnit === true) return form;
+	const { radicals } = terms[0];
+	// Un seul monôme à racines carrées : `rationalizeMonomialRadical` l'a déjà fait
+	if (radicals.length === 0) return form;
+
+	let multiplier = ALGEBRAIC_ONE;
+	for (const { radicand, index } of radicals) {
+		if (index > MAX_SPLIT_ROOT_INDEX) return form;
+		const complement = radicand ** (index - 1n);
+		if (complement > MAX_RATIONALIZED_RADICAND) return form;
+		const simplified = simplifyRadical(complement, index);
+		multiplier = mulAlgebraic(
+			multiplier,
+			algebraicFromRational(rational(simplified.coefficient, 1n))
+		);
+		if (simplified.radicand !== 1n) {
+			multiplier = mulAlgebraic(
+				multiplier,
+				algebraicFromRadical(reduceRadicalIndex(simplified.radicand, index))
+			);
+		}
+	}
+
+	const factor: NormalTerm[] = [{ coefficient: multiplier, monomial: EMPTY_MONOMIAL }];
+	const denominator = mulPolynomials([...form.denominator], factor);
+	if (denominator.length === 0 || !isPureRationalCoeff(denominator[0].coefficient)) return form;
+	return normalFormFromFraction(mulPolynomials([...form.numerator], factor), denominator);
 }
 
 // =============================================================================
@@ -2426,20 +2479,30 @@ export function equivalenceForm(node: MathNode, ctx?: NormalizeContext): NormalF
 			normalizeArgument: (argument) => normalize(argument, arcDecompositionContext(ctx))
 		}
 	);
+	const shiftContext: IntegerShiftContext = {
+		rationalValue: (candidate) => exactRationalValue(candidate, ctx),
+		splitExponent: (exponent) => splitExponentNode(exponent, ctx)
+	};
+	// `2^{3!}` devient `2^{6}` : la suite ne lit un exposant que s'il est écrit
+	// comme un nombre. Détail dans `rules/integer-shift-power.ts`.
+	const withExponents = computeConstantExponents(withEuler, shiftContext);
 	// `2^{x}` devient `exp(x·ln 2)` : sans ça, un exposant symbolique sur une
 	// base numérique restait opaque (`2^{x+1} ≢ 2·2^{x}`). Bases rationnelles
 	// strictement positives seulement — détail dans `rules/general-power.ts`.
 	const assumptions = ctx?.assumptions;
-	const withPositiveBases = expandPositiveBasePowers(withEuler, {
+	const withPositiveBases = expandPositiveBasePowers(withExponents, {
 		rationalValue: (candidate) => exactRationalValue(candidate, ctx),
 		// Base variable : seulement si l'énoncé la déclare strictement positive
 		...(assumptions && { isPositiveBase: assumptions.isPositive })
 	});
+	// `q^{k-1}` devient `q^{k}/q` : la partie entière d'un exposant littéral sort
+	// du nœud opaque, sans hypothèse sur la base (même module).
+	const withShifts = splitIntegerShifts(withPositiveBases, shiftContext);
 	// `x^{-\frac12}`, `x^{0.5}`, `(4x+1)^{\frac12}` deviennent des radicaux :
 	// une seule porte d'entrée pour les deux écritures d'une racine. Après
 	// `expandPositiveBasePowers`, qui laisse les exposants rationnels intacts.
 	// Détail dans `rules/fractional-power.ts`.
-	const withRoots = expandFractionalPowers(withPositiveBases, {
+	const withRoots = expandFractionalPowers(withShifts, {
 		rationalValue: (candidate) => exactRationalValue(candidate, ctx)
 	});
 	// `∛(x²)`, `∛(8x³)`, `⁴√(x³)` se distribuent en `(∛x)²`, `∛8·x`, `(⁴√x)³` :
@@ -2459,7 +2522,10 @@ export function equivalenceForm(node: MathNode, ctx?: NormalizeContext): NormalF
 	});
 	const form = canonicalizeDenominatorExponentials(
 		promoteEulerPowers(
-			mergeNegativeBasePowers(normalize(withArcs, { ...ctx, canonicalOpaquePowers: true }), ctx)
+			mergeNegativeBasePowers(
+				rationalizeNthRootDenominator(normalize(withArcs, { ...ctx, canonicalOpaquePowers: true })),
+				ctx
+			)
 		),
 		ctx
 	);
@@ -2813,6 +2879,25 @@ function splitIntegerShift(form: NormalForm): { shift: bigint; rest: NormalForm 
 	if (!constantTerm || constant === null || constant.d !== 1n) return { shift: 0n, rest: form };
 	const rest = form.numerator.filter((term) => term !== constantTerm);
 	return { shift: constant.n, rest: normalFormFromPolynomial(rest) };
+}
+
+/**
+ * L'exposant d'une puissance, séparé en partie entière constante et reste ;
+ * `null` si cette partie est nulle ou si l'exposant ne se normalise pas.
+ */
+function splitExponentNode(
+	exponent: MathNode,
+	ctx: NormalizeContext | undefined
+): { shift: bigint; rest: MathNode } | null {
+	let form: NormalForm;
+	try {
+		form = normalize(exponent, arcDecompositionContext(ctx));
+	} catch (error) {
+		if (error instanceof AbortError) throw error;
+		return null;
+	}
+	const { shift, rest } = splitIntegerShift(form);
+	return shift === 0n ? null : { shift, rest: denormalize(rest) };
 }
 
 /**

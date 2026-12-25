@@ -10,10 +10,16 @@ status: en cours
 
 _Mis à jour le 2026-12-25._
 
-- **État** : V281, V199, L168 vérifiés, tous les trois encore vrais. Aucun code écrit.
-- **Prochaine action** : après la réponse de David à la phase 0, tests rouges puis V281 en premier.
-- **En attente de David** : la question de phase 0 (section « Phase 0 »), sans réponse à ce jour.
+- **État** : V281, V199, L168 corrigés et commités sur la branche (`rules/integer-shift-power.ts`,
+  `rationalizeNthRootDenominator`), tests et doc écrits. Verts : suites mathAST, questions, utils,
+  atelier, exercises ; `check:incremental` 0 erreur. Pas de PR.
+- **Prochaine action** : lire la revue `code-reviewer` (Opus, lancée le 2026-12-25 ; à relancer si son
+  rapport est perdu), corriger, rejouer `types:cliquet` (rouge seulement sur une sonde `zz-revue-*` du
+  relecteur, à supprimer), PR, `pnpm pr:merger`, puis clore le lot (registre, `ecarts-lots.md`,
+  archivage de ce journal).
+- **En attente de David** : rien (phase 0 validée le 2026-12-25).
 - **Pièges** : le parseur LaTeX à importer dans un test est `parsePratt` (`parser/latex/parser-pratt`).
+- **Piège** : `atelier/tabuler-au-registre.test.ts` (`≈ 1` au lieu de `1`) rougit sous charge, vert seul.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-equivalence` · `fix/ecarts-mathast-equivalence`.
 
 ## Constats (sonde du 2026-12-25, `areEquivalent` et juge des questions)
@@ -28,7 +34,7 @@ _Mis à jour le 2026-12-25._
 
 ## Phase 0
 
-Proposé à David : ces écritures deviennent « bonne valeur, pas la forme demandée » (`bad_form`,
+**Validé par David le 2026-12-25** : ces écritures deviennent « bonne valeur, pas la forme demandée » (`bad_form`,
 0 point) là où une forme est exigée, comme `x² − x` pour `x(x − 1)`, et justes là où aucune forme
 n'est exigée. Restent faux : `q^k(1 − q)`, et `x^a·x^b` pour `x^{a+b}` (ADR 0012, inchangé).
 
@@ -38,3 +44,9 @@ n'est exigée. Restent faux : `q^k(1 − q)`, et `x^a·x^b` pour `x^{a+b}` (ADR 
   déjà appliquée aux bases rationnelles négatives (`mergeNegativeBasePowers`,
   `src/lib/mathAST/normal/normalize.ts`). À étendre aux bases variables, chemin de l'équivalence seul.
 - V199 : une racine n-ième (n ≥ 3) au dénominateur n'est pas rationalisée dans la forme normale.
+
+## Mesures (2026-12-25)
+
+- Campagne aléatoire (sonde temporaire, contrôle numérique) : 38 198 paires, 0 faux positif, égalités
+  manquées 651 → 194 ; 177 gagnées, 17 perdues (presque toutes : division par une somme avec racines).
+- 7 349 modèles du dépôt, 92 600 réponses de spec : aucun verdict changé.
