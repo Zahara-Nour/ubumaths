@@ -1,0 +1,93 @@
+{
+  "grade": "T_SPE",
+  "noeuds": {
+    "denombrer": {
+      "id": "e31afec7-a8fe-4363-8046-974bc89f6c54",
+      "nom": "Principes de dénombrement"
+    },
+    "permuter": {
+      "id": "165f30d8-7132-46e5-a194-5fa009b579ae",
+      "nom": "Arrangements et permutations"
+    },
+    "combiner": {
+      "id": "b0d50484-f7a8-4afd-83e0-c4349028cf7a",
+      "nom": "Combinaisons"
+    },
+    "problemes": {
+      "id": "b6b9da4f-d0f5-495e-828a-286c76dc8192",
+      "nom": "Problèmes de dénombrement"
+    },
+    "principes": {
+      "id": "6674a0eb-a289-46fb-abbf-15b0b27ab724",
+      "nom": "principes additif et multiplicatif"
+    },
+    "uplets": {
+      "id": "21c04da9-4d4b-4d5d-b523-1c3e205a6496",
+      "nom": "k-uplets"
+    },
+    "parties": {
+      "id": "a908a9af-dab2-4159-a78f-827d47597fcd",
+      "nom": "parties d'un ensemble"
+    },
+    "arrangements": {
+      "id": "a50d6c5b-c057-4ff8-b092-f22062253d2f",
+      "nom": "arrangements"
+    },
+    "factorielle": {
+      "id": "60634fe1-2dd3-4fa6-9aa9-1340700de1a0",
+      "nom": "factorielle"
+    },
+    "permutations": {
+      "id": "a67c5c19-8f35-4ede-a8ec-7838e59b0d64",
+      "nom": "permutations"
+    },
+    "combinaisons": {
+      "id": "45184632-f878-4a46-94a4-cbbf3906a930",
+      "nom": "combinaisons"
+    },
+    "coefficients": {
+      "id": "49cafc5f-958a-4766-8d24-8de51abd4c9b",
+      "nom": "coefficients binomiaux"
+    },
+    "pascal": {
+      "id": "d78d5a6b-77f9-4e62-a472-655fd0432479",
+      "nom": "triangle de Pascal"
+    },
+    "equiprobabilite": {
+      "id": "52f15108-5231-47e5-96c6-bd133a6617fe",
+      "nom": "équiprobabilité"
+    },
+    "esperance": {
+      "id": "be72fee4-5d32-4494-b9b2-b63c3545e7f7",
+      "nom": "espérance"
+    },
+    "recurrence": {
+      "id": "008029cb-f064-42a3-b10e-6d3f9f05f000",
+      "nom": "structure d'une récurrence"
+    },
+    "ipp": {
+      "id": "a6d00328-4702-40ed-afbc-839673b0ee60",
+      "nom": "intégration par parties"
+    },
+    "divisibilite": {
+      "id": "28de56e3-64d8-4a43-97cd-a070b551fbe1",
+      "nom": "multiples et diviseurs"
+    },
+    "fermat": {
+      "id": "c0eabbd0-20af-4ca0-8b7d-cdea05531e2a",
+      "nom": "petit théorème de Fermat"
+    }
+  },
+  "notions": [
+    "denombrer",
+    "permuter",
+    "combiner",
+    "problemes"
+  ],
+  "deja_en_base": [
+    {
+      "id": "2555870e-1cca-4a8f-8613-f407087499b9",
+      "titre": "Le triangle de Pascal"
+    }
+  ]
+}
