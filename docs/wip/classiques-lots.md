@@ -1,7 +1,7 @@
 ---
 title: Grands classiques et « Pour aller plus loin » — un chapitre par session
 date: 2026-12-24
-status: 51 chapitres du lycée écrits le 2026-12-24, 1re spé d'abord ; en cours : 1spe-geometrie-reperee, 1spe-probabilites, tspe-recurrence-limites
+status: 51 chapitres du lycée écrits le 2026-12-24, 1re spé d'abord ; en cours : 1spe-probabilites, tspe-recurrence-limites
 ---
 
 # Grands classiques : lots pour des sessions en parallèle
@@ -33,7 +33,7 @@ skill `/classiques-chapitre`. Aucun chapitre en Terminale expertes ni en voie te
 | `1spe-exponentielle`             | 1_SPE  | Modéliser un phénomène explosif : la fonction exponentielle                                        | fait (#4571, 2026-12-25)                        | `61326d4f`, `94f717ef` |
 | `1spe-trigonometrie`             | 1_SPE  | Prolonger la notion d'angle : la trigonométrie                                                     | fait (#4579, 2026-12-25)                        | `0e6c5db7`, `354947db` |
 | `1spe-produit-scalaire`          | 1_SPE  | Calculer angles et longueurs dans tout triangle : le produit scalaire                              | fait (#4581, 2026-12-25)                        | `3bcbdb27`, `133e7a08` |
-| `1spe-geometrie-reperee`         | 1_SPE  | Calculer pour démontrer : la géométrie repérée                                                     | classiques-1spe-geometrie-reperee (2026-12-25)  |                        |
+| `1spe-geometrie-reperee`         | 1_SPE  | Calculer pour démontrer : la géométrie repérée                                                     | fait (#4583, 2026-12-25)                        | `27d7397c`, `d2b8aaa4` |
 | `1spe-probabilites`              | 1_SPE  | Quantifier le hasard : les probabilités                                                            | classiques-1spe-probabilites (2026-12-25)       |                        |
 | `tspe-recurrence-limites`        | T_SPE  | Prouver pas à pas, prédire à l'infini : récurrence et limites de suites                            | classiques-tspe-recurrence-limites (2026-12-25) |                        |
 | `tspe-limites-fonctions`         | T_SPE  | Décrire le comportement aux bords : les limites de fonctions                                       |                                                 |                        |
