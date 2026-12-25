@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-25, avant la PR._
+_Mis à jour le 2026-12-25, après le merge._
 
-- **État** : tout est codé, testé, revu (sécurité et code) et vu à l'écran ; doc système à jour
-- **Prochaine action** : PR, CI, merge, puis `pnpm db:migrate` depuis `main` (question d'accès tranchée, tests rouges sans la migration)
+- **État** : PR 4593 mergée, migration `20261225104653` jouée en prod ; pas encore en ligne
+- **Prochaine action** : après la mise en ligne, vérifier en prod que « Donner » s'affiche dans « Mes séries », puis clore le chantier (doc système déjà à jour, archiver ce journal)
 - **En attente de David** : la mise en ligne (`pnpm deploy:prod`), à sa demande
-- **Pièges** : la fin d'une série libre n'écrit plus de séance depuis le 2026-11-11 (N13) : ne pas réécrire dans `test_sessions` ; une notification = un seul élève (sa ligne lui est lisible en entier)
-- **Worktree / branche** : `../ubumaths-wt-donner-serie`, `feat/donner-serie`
+- **Pièges** : une notification = un seul élève (sa ligne lui est lisible en entier) ; même défaut pour les contrôles, L265 au registre
+- **Worktree / branche** : retirés au merge
 
 ## Demande et phase 0 (validées par David le 2026-12-25)
 
