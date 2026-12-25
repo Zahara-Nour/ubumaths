@@ -226,6 +226,10 @@ Dérivation (2026-12-25, brouillons) : **« Dérivation · Grands classiques »*
 **« Dérivation · Pour aller plus loin »** `b84af817` (2 sections, 4 ex.) — sources dans
 `data/fiches/classiques-1spe-derivation/`.
 
+Fonction exponentielle (2026-12-25, brouillons) : **« Fonction exponentielle · Grands classiques »** `61326d4f`
+(2 sections, 5 ex.) et **« Fonction exponentielle · Pour aller plus loin »** `94f717ef` (2 sections, 4 ex.) — sources dans
+`data/fiches/classiques-1spe-exponentielle/`.
+
 Terminale spécialité : **« Continuité »** (2026-12-02, notion Continuité de la branche Fonctions) —
 technique `cfc5339b` (6 sections, 12 ex.) et applications `bdd6939a` (5 sections, 6 ex., dont 3
 avec une variante `autonomous` ; courbes et tableaux en blocs natifs, sans image), brouillons —

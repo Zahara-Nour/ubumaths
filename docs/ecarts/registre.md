@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V380 · L263 · M82 · C71 · D62 · T62 · E125
+Derniers numéros : V380 · L264 · M82 · C71 · D62 · T62 · E125
 
 ## Écarts
 
@@ -852,3 +852,4 @@ Derniers numéros : V380 · L263 · M82 · C71 · D62 · T62 · E125
 - L262 · bug latent · tests · capital-pairs-typst-empreinte.test.ts, « longueur : seules changent des saisies à majuscules collées » : trop juste en CI chargée, coupé à 5 045 ms pour une limite de 5 000 (Server Tests shard 1/4, PR #4571, 2026-12-24, sans lien avec son contenu) ; moins d'une seconde rejoué seul. Le corpus de plus de 1 200 saisies est rendu plusieurs fois. Pistes : calculer chaque rendu une seule fois, ou fixer un délai plus long à ce test · preuve : à la main · à faire
 - E125 · vérification à l'écran · interface · Liste déroulante MySelect plus haute que la place sur un petit écran : hauteur fixe (max-h-96, src/lib/components/MySelect.svelte:119) sans tenir compte de la place disponible. Sélecteur d'exercices d'une fiche, filtre « Pas encore donné à », 15 choix, écran de 393 × 659 : la liste va de 341 à 725 px et, défilée jusqu'en bas, sa dernière classe est à 672–716 px, hors de l'écran, donc hors d'atteinte au doigt. Dans la bibliothèque, ouverte vers le haut, elle commence à -48 px. Le menu dropdown-menu, lui, suit la hauteur disponible donnée par bits-ui. Filtre et liste en prod ; trouvé par la nuit du 2026-12-25 (selecteur-exercices-filtres « Pas encore donné à », iPhone), reproduit sous Chrome à la même taille · preuve : à la main · à faire
 - L263 · bug latent · vérifications à l'écran · Course sur le décor : le beforeAll de e2e/verifs/exercices-sans-anciens-champs.spec.ts et de e2e/verifs/exercice-valeurs-tirees.spec.ts efface les exercices « Verifs SAC % » et « Verifs VT % » de tous les navigateurs, joués en parallèle sur la même base ; même cause que exercices-hors-programme, rouge la nuit du 2026-12-25. Verts cette nuit-là. Remède : préfixe propre au navigateur · preuve : à la main · à faire
+- L264 · bug latent · outillage · scripts/fiches/regen-depuis-base.ts : en anglais, les titres des exercices sortent en français, alors que exercises.translations est rempli et que l'application les imprime en anglais ; le contrôle après écriture en prod ne montre donc pas le vrai PDF anglais. Vu sur 61326d4f et 94f717ef le 2026-12-25 · preuve : commande `grep -q localizedExerciseTitle scripts/fiches/regen-depuis-base.ts` · à faire

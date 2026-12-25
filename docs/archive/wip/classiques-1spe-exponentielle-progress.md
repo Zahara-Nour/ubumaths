@@ -1,23 +1,20 @@
 ---
 title: Grands classiques — la fonction exponentielle, 1re spécialité
 date: 2026-12-24
-status: en cours
+status: fini (2026-12-25)
 ---
 
 # Chantier classiques-1spe-exponentielle
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24._
+_Clos le 2026-12-25._
 
-- **État** : 9 exercices (deux fiches, deux langues) mergés par #4571 ; simulation sur la prod réussie depuis `main`. Rien n'est
-  encore écrit en prod.
-- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-1spe-exponentielle --publier`, depuis le dépôt
-  principal. À savoir avant : l'exercice sur Bernoulli recoupe en partie « Un encadrement du nombre e » `94ab6221`.
-- **Prochaine action** (après ce geste) : vérifier en base (9 exercices, sections, brouillon, 2 tags), PDF par
-  `scripts/fiches/regen-depuis-base.ts`, `fait (#4571, date)` dans `classiques-lots.md`, archiver ce journal.
-- **Pièges** : `PYTHON_FICHES=<venv>/bin/python` (PyMuPDF et sympy) pour `pnpm fiche:verifier`.
-- **Worktree / branche** : retirés au merge.
+- **État** : fini. Contenu mergé par #4571, écrit en prod par David le 2026-12-25 : « Grands classiques »
+  `61326d4f-e648-47bc-8cc0-92c52a4e86aa` et « Pour aller plus loin » `94f717ef-6bef-4bc0-80d6-87c2abb8536e`, en brouillon.
+- **Contrôle en prod** : 9 exercices, 4 sections, niveaux, thèmes et points conformes, 2 tags posés ; 8 PDF sans débord.
+- **Reste à David** : relire et publier les deux brouillons.
+- **Écarts inscrits en route** : L262 (test trop juste en CI), L264 (titres anglais dans `regen-depuis-base.ts`).
 
 ## Contenu
 
