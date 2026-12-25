@@ -1,21 +1,21 @@
 ---
 title: Lot typst-courbes — noms et graduations imprimés sur la courbe
 date: 2026-12-25
-status: codé et relu, PR ouverte
+status: lot fini, archivé (#4596)
 ---
 
 # Lot `typst-courbes` (V379)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-25, à l'ouverture de la PR._
+_Mis à jour le 2026-12-25, après #4596 : lot fini, journal archivé._
 
-- **État** : V379 corrigé à l'écran et au PDF, relu, vérifié à l'écran (clair, sombre, iPhone) et au PDF.
-- **Prochaine action** : CI verte → `pnpm pr:merger`, puis barrer V379 et clore le lot.
-- **En attente de David** : rien.
+- **État** : lot fini. V379 corrigé à l'écran et au PDF par #4596, mergée ; pas encore en prod.
+- **Prochaine action** : aucune dans ce lot ; après le prochain `deploy:prod`, barrer V379 au registre.
+- **En attente de David** : `deploy:prod`.
 - **Pièges** : les nombres des axes se dessinent après les tracés mais avant les disques (sinon ils
   effacent une borne de domaine).
-- **Worktree / branche** : `../ubumaths-wt-ecarts-typst-courbes`, `fix/ecarts-typst-courbes`.
+- **Worktree / branche** : retirés au merge.
 
 ## Constat (2026-12-25)
 
