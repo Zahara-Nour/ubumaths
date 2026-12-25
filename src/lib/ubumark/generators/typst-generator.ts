@@ -83,6 +83,7 @@ import { generateTableurTypst } from './tableur-typst';
 import { generateEchiquierTypst } from './echiquier-typst';
 import { generateMotifTypst } from './motif-typst';
 import { generateCalculTypst } from './calcul-typst';
+import { CODE_TYPST_DEFINITIONS, codeBlockTypst } from './code-typst';
 import { generatePythonAEcrireTypst } from './python-a-ecrire-typst';
 import { generatePartageTypst } from './partage-typst';
 import { generateEspaceTypst } from './espace-typst';
@@ -267,13 +268,15 @@ export function generateTypst(ast: DocumentNode, options: TypstTranspilerOptions
  *    coupures-pdf, David, 2026-11-09) : vrai quand le dernier marqueur de coupure
  *    (`TYPST_BREAK_MARKER`, posé avant la chaîne collée) est dans la dernière
  *    colonne de sa page — x + 2 × largeur dépasse la largeur de la page. Une seule
- *    colonne : toujours vrai. Pas encore de marqueur (premier passage) : vrai.
+ *    colonne : toujours vrai. Pas encore de marqueur (premier passage) : vrai ;
+ *  - `ubu-code` : ligne de code trop large repliée en retrait (cf. code-typst.ts).
  */
 const PDF_READABILITY_HEADER = [
 	'#show math.equation.where(block: false): set text(top-edge: "bounds", bottom-edge: "bounds")',
 	'#let ubu-colle() = { let m = query(selector(<ubu-coupure>).before(here())); if m.len() == 0 { return true }; let d = m.last(); let w = if page.flipped { page.height } else { page.width }; type(w) != length or d.location().position().x + 2 * d.value > w }',
 	'#let ubu-item(num, body, w: "a)", tete: none) = { block(sticky: true, above: 1.5em, below: 0pt); v(0pt, weak: true); context { let n = measure(w).width + 0.5em; let ligne(x) = [#h(-n)#box(width: n - 0.5em, align(end, num))#h(0.5em)#x]; pad(left: n, if tete == none { ligne(body) } else { block(sticky: ubu-colle(), ligne(tete)); body }) }; v(0pt, weak: true); block(above: 0pt, below: 1.5em) }',
 	'#let ubu-item-bloc(num, body, w: "a)") = { block(sticky: true, above: 1.5em, below: 0pt); v(0pt, weak: true); context { let n = measure(w).width + 0.5em; pad(left: n, { block(sticky: true, above: 0pt, below: 0pt, place(top + left, dx: -n, box(width: n - 0.5em, align(end, num)))); v(0pt, weak: true); body }) }; v(0pt, weak: true); block(above: 0pt, below: 1.5em) }',
+	...CODE_TYPST_DEFINITIONS,
 	'// ubumark: fin de l’en-tête',
 	''
 ].join('\n');
@@ -1628,7 +1631,7 @@ function wrapInlineDetail(content: string, kind: DetailKind | undefined): string
 /**
  * Generate code block node
  *
- * Uses Typst's raw block with language specification.
+ * Typst raw block ; une ligne trop large est repliée en retrait (`ubu-code`, V382).
  *
  * @param node - Code block node
  * @returns Typst raw block
@@ -1637,7 +1640,7 @@ function generateCodeBlock(node: CodeBlockNode): string {
 	// Don't include language to avoid syntax highlighting in PDF output
 	// Unescape markdown escape sequences (handles multiple levels like \\*)
 	const cleanedCode = unescapeMarkdown(node.code);
-	return '```\n' + cleanedCode + '\n```';
+	return codeBlockTypst(cleanedCode);
 }
 
 // ============================================================================

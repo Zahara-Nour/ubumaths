@@ -12,18 +12,13 @@
  * @module ubumark/generators/python-a-ecrire-typst
  */
 
+import { codeBlockTypst } from './code-typst';
 import type { PythonAEcrireNode } from '../types/python-a-ecrire';
 
 const FRAME = 'stroke: 0.5pt + luma(160), inset: 6pt, radius: 3pt';
 
 /** Message de la fiche pour un bloc en erreur */
 export const PYTHON_A_ECRIRE_UNAVAILABLE = 'Programme Python indisponible';
-
-/** Une suite de ``` plus longue que toute suite d'accents graves du code (bloc brut Typst) */
-function rawFence(code: string): string {
-	const longest = Math.max(0, ...[...code.matchAll(/`+/g)].map((m) => m[0].length));
-	return '`'.repeat(Math.max(3, longest + 1));
-}
 
 /** Typst d'un bloc ```python-a-ecrire : le départ en code, ou la fonction à écrire */
 export function generatePythonAEcrireTypst(node: PythonAEcrireNode): string {
@@ -34,6 +29,5 @@ export function generatePythonAEcrireTypst(node: PythonAEcrireNode): string {
 	if (depart.trim() === '') {
 		return `#block(${FRAME})[Écris en Python la fonction #raw("${fonction}"), à l’écran.]`;
 	}
-	const fence = rawFence(depart);
-	return `${fence}python\n${depart}\n${fence}`;
+	return codeBlockTypst(depart, 'python');
 }

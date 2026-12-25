@@ -3424,7 +3424,7 @@ describe('align* : ligne qui commence par \\left', () => {
 			'$$\\begin{align*}&\\left(a+b\\right)^2\\\\&=a^2+2ab+b^2\\end{align*}$$',
 			{ includeSetup: false }
 		);
-		expect(typst).not.toContain('<=');
+		expect(corps(typst)).not.toContain('<=');
 		expect(typst).not.toMatch(/\bft\(/);
 	});
 

@@ -477,6 +477,16 @@ s'imprimait « timesdots.c »).
 pour `4!=24` (V371), avant de convertir `\neq`, qui reste « ≠ ». Une apostrophe après une espace
 (`\vec{u}\,'`) reçoit une base vide, `thin ""'` : sans elle, Typst l'imprime en grand sur la ligne (V370).
 
+**Ligne de code trop large** (V382, décision de David du 2026-12-25) : Typst la repliait au bord
+gauche du bloc, et la suite se lisait comme une nouvelle instruction. `codeBlockTypst`
+(`generators/code-typst.ts`, blocs de code et départ d'un ` ```python-a-ecrire `) passe le bloc
+à la fonction Typst `ubu-code` (en-tête de lisibilité), qui mesure la colonne et coupe elle-même : à
+la dernière espace possible, sinon au bord ; la suite est en retrait de 2 espaces sous sa ligne, après
+une flèche grise « ↪ ». Le bloc reste celui de Typst, seules ses lignes trop larges sont réécrites,
+chacune dans une boîte (`show raw.line`) : un `layout` autour du bloc entier laissait le titre ou
+« 1) On écrit : » seul en bas de page. Les carnets Python (`notebook-generator.ts`) ont leur propre
+bloc de code et ne passent pas par là. Tests : `generators/__tests__/code-replie-typst.test.ts` (PDF réel, vraie police du code).
+
 **Titre d'exercice jamais seul en bas de page** (chantier coupures-pdf, PR 2, 2026-11-09). Le titre
 (`sticky`) ne suit le début de l'énoncé parti sur la page suivante que si le **premier morceau** du
 bloc de l'énoncé est vide (Typst 0.13, mesuré au compilateur de prod). Deux choses y laissaient une
