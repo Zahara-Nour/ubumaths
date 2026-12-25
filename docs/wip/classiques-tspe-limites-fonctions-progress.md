@@ -2,8 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : les deux fiches sont rédigées et relues page à page (français et anglais) ; simulation et essai local réussis. PR ouverte.
-- **Prochaine action** : merger la PR, puis demander à David le `--publier` ; ensuite contrôle en base, PDF, clôture.
+- **État** : #4599 mergée ; fiches rédigées et relues (français et anglais), simulation et essai local réussis. Rien en prod.
+- **Prochaine action** : après le `--publier` de David, contrôle en base (6 sujets, sections, brouillon), PDF par
+  `scripts/fiches/regen-depuis-base.ts`, ligne du lot dans `classiques-lots.md`, `fiches-exercices.md` § 1, archivage.
 - **En attente de David** : après le merge, depuis le dépôt principal à jour,
   `! pnpm classiques:creer data/fiches/classiques-tspe-limites-fonctions --publier`.
 - **Pièges** : `\varepsilon` fait échouer tout le PDF (écrire `\epsilon`) ; `git add -f` sur un dossier embarque les PDF et les images : nommer les sources ; `--publier` est réservé à David.
