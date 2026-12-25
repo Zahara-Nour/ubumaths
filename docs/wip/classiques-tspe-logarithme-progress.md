@@ -2,12 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : contenu fini, relu page à page (français et anglais), simulation et essai local réussis ; PR ouverte.
-- **Prochaine action** : merger, puis David lance `pnpm classiques:creer data/fiches/classiques-tspe-logarithme --publier`,
-  puis contrôle en base et PDF, clôture du lot.
-- **En attente de David** : rien.
+- **État** : contenu fini, relu page à page (français et anglais), simulation et essai local réussis ; #4605 mergée le 2026-12-25.
+- **Prochaine action** : après l'écriture par David, contrôle en base (10 exercices, 4 sections, brouillon) et PDF, clôture du lot.
+- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-tspe-logarithme --publier`, depuis le dépôt principal.
 - **Pièges** : `\varepsilon`, `\varphi` font échouer le PDF ; `\lfloor` en toutes lettres (V386) ; log décimal et a^b à définir dans l'énoncé.
-- **Worktree** : `../ubumaths-wt-classiques-tspe-logarithme`, branche `feat/classiques-tspe-logarithme`.
+- **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
@@ -28,5 +27,5 @@
 - [x] Rédaction « Grands classiques » (6 exercices, 6 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (4 exercices, 3 variantes autonomes), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
+- [x] PR mergée (#4605)
 - [ ] `--publier` par David, contrôle en base et PDF
