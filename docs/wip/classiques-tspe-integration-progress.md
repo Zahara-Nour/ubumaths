@@ -8,11 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : les deux fiches sont écrites et relues (toutes les pages, deux langues) ; simulation sur la prod et essai local réussis ; PR ouverte.
-- **Prochaine action** : après le merge, David lance `! pnpm classiques:creer data/fiches/classiques-tspe-integration --publier` (dépôt principal, après `git pull`) ; ensuite contrôle en base, PDF, clôture du lot.
+- **État** : les deux fiches sont écrites et relues (toutes les pages, deux langues) ; simulation sur la prod et essai local réussis ; PR #4612 mergée, worktree retiré.
+- **Prochaine action** : David lance `! pnpm classiques:creer data/fiches/classiques-tspe-integration --publier` (dépôt principal, après `git pull`) ; ensuite contrôle en base, PDF, clôture du lot.
 - **En attente de David** : la commande `--publier`.
 - **Pièges** : le venv des fiches est dans le dépôt principal (`PYTHON_FICHES=…`), sans sympy ; `\varphi` et `\varepsilon` cassent le PDF.
-- **Worktree** : `../ubumaths-wt-classiques-tspe-integration`, branche `feat/classiques-tspe-integration`.
+- **Worktree** : aucun, tout est sur `main`.
 
 ## Décisions
 
@@ -31,7 +31,7 @@ status: en cours
 - [x] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (5 exercices, 3 variantes autonomes), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
+- [x] PR mergée (#4612)
 - [ ] `--publier` par David, contrôle en base et PDF
 
 ## Remarques pour la relecture de David
