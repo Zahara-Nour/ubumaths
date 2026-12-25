@@ -131,6 +131,8 @@ export const GET: RequestHandler = async ({ locals }) => {
 			rewardEvents,
 			classMemberships,
 			testSessions,
+			givenSeries,
+			seriesRuns,
 			tutorConversations,
 			mathoux,
 			mathouDecorations,
@@ -317,6 +319,28 @@ export const GET: RequestHandler = async ({ locals }) => {
 					.range(from, to)
 			),
 
+			// Activité — séries données par le prof, et leurs passages terminés (donner-serie)
+			readAllPages('series_assignments', (from, to) =>
+				supabase
+					.from('series_assignments')
+					.select('id, series_id, due_date, note, created_at')
+					.eq('student_id', userId)
+					.order('created_at')
+					.order('id')
+					.range(from, to)
+			),
+			readAllPages('series_assignment_runs', (from, to) =>
+				supabase
+					.from('series_assignment_runs')
+					.select(
+						'assignment_id, total_questions, correct_answers, missed_template_ids, created_at'
+					)
+					.eq('student_id', userId)
+					.order('created_at')
+					.order('id')
+					.range(from, to)
+			),
+
 			// Tuteur IA : conversations et messages (C12, décision de David du 2026-10-11)
 			readAllPages('tutor_conversations', (from, to) =>
 				supabase
@@ -488,6 +512,13 @@ export const GET: RequestHandler = async ({ locals }) => {
 			updated_at: profile.updated_at
 		};
 
+		// Titre des séries données : `series` est fermée à l'élève, la fonction ne rend que les siennes
+		const { data: seriesTitles, error: titlesError } = await supabase.rpc(
+			'get_my_series_assignments'
+		);
+		if (titlesError) throw new Error(`titres des séries illisibles : ${titlesError.message}`);
+		const givenTitles = new Map((seriesTitles ?? []).map((row) => [row.id, row.title]));
+
 		const exportData = {
 			// Metadata
 			_metadata: {
@@ -525,7 +556,12 @@ export const GET: RequestHandler = async ({ locals }) => {
 				completions: completions,
 				mastery: mastery,
 				flashcard_decks: flashcardDecks,
-				automaths_sessions: testSessions
+				automaths_sessions: testSessions,
+				series_donnees: givenSeries.map((given) => ({
+					...given,
+					title: givenTitles.get(given.id) ?? null
+				})),
+				series_passages: seriesRuns
 			},
 
 			// Communications

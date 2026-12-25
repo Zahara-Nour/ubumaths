@@ -205,3 +205,30 @@ describe('WorkItemCard - forme d’une évaluation', () => {
 		expect(container.querySelector('[data-testid="work-item-form"]')).toBeNull();
 	});
 });
+
+describe('série donnée', () => {
+	it('à faire : la consigne du prof et « Commencer »', async () => {
+		await render(WorkItemCard, { item: makeItem('series', { note: 'Sans calculatrice' }) });
+		await expect.element(page.getByText('Sans calculatrice')).toBeVisible();
+		await expect.element(page.getByText('Commencer')).toBeVisible();
+	});
+
+	it('échéance : le jour choisi par le prof, jamais le lendemain', async () => {
+		await render(WorkItemCard, {
+			item: makeItem('series', { dueAt: '2027-01-12T23:59:59.999Z' })
+		});
+		await expect.element(page.getByText('Pour le mardi 12 janvier')).toBeVisible();
+	});
+
+	it('faite : le meilleur résultat et « Refaire »', async () => {
+		await render(WorkItemCard, {
+			item: makeItem('series', {
+				status: 'done',
+				doneAt: new Date().toISOString(),
+				seriesResult: { correct: 6, total: 10 }
+			})
+		});
+		await expect.element(page.getByTestId('work-item-series-result')).toHaveTextContent('6 sur 10');
+		await expect.element(page.getByText('Refaire')).toBeVisible();
+	});
+});

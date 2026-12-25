@@ -13,12 +13,14 @@
 		Play,
 		Plus,
 		Search,
+		Send,
 		Share2,
 		ShoppingCart,
 		Trash2
 	} from '@lucide/svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { submitAction, refreshPageData } from '#lib/utils/form-action.ts';
+	import GiveSeriesDialog from '#lib/components/series/GiveSeriesDialog.svelte';
 	import SeriesLinkShare from '#lib/components/series/SeriesLinkShare.svelte';
 	import TestModeDialog from '#lib/components/test/TestModeDialog.svelte';
 	import GrandPrixLaunchDialog from '#lib/components/grand-prix/GrandPrixLaunchDialog.svelte';
@@ -53,6 +55,9 @@
 	/** Série dont la fenêtre « Partager » (lien, QR code) est ouverte */
 	let shareTarget = $state<SeriesWithUsage | null>(null);
 	let shareOpen = $state(false);
+	/** Série dont la fenêtre « Donner » (élèves choisis) est ouverte */
+	let giveTarget = $state<SeriesWithUsage | null>(null);
+	let giveOpen = $state(false);
 
 	let gradeOptions = $derived(seriesGradeOptions(data.series));
 	let visibleSeries = $derived(filterSeries(data.series, { query, grade }));
@@ -93,6 +98,11 @@
 	function handleOpenShare(series: SeriesWithUsage) {
 		shareTarget = series;
 		shareOpen = true;
+	}
+
+	function handleOpenGive(series: SeriesWithUsage) {
+		giveTarget = series;
+		giveOpen = true;
 	}
 
 	function handleClearFilters() {
@@ -271,6 +281,18 @@
 								<Play class="mr-1 h-4 w-4" />
 								Lancer
 							</Button>
+							{#if data.grandPrixClasses}
+								<!-- Le prof seul donne du travail ; l'admin voit la page sans ce bouton -->
+								<Button
+									class="flex-1"
+									size="sm"
+									variant="outline"
+									onclick={() => handleOpenGive(series)}
+								>
+									<Send class="mr-1 h-4 w-4" />
+									Donner
+								</Button>
+							{/if}
 							<Button
 								class="flex-1"
 								size="sm"
@@ -311,6 +333,8 @@
 		classes={data.grandPrixClasses}
 	/>
 {/if}
+
+<GiveSeriesDialog bind:open={giveOpen} series={giveTarget} />
 
 <!-- Lien de la série, avec ou sans forme, et son QR code (Q44, Q46) -->
 <Dialog.Root bind:open={shareOpen}>

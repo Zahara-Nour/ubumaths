@@ -456,6 +456,14 @@ _Vérifié le 2026-12-08._
   `grade`, `items`, `created_by`) : une future colonne de contenu ajoutée à `series` restera
   modifiable sur une série verrouillée tant qu'on ne l'y ajoute pas.
   `chapter_series.form` : `flash`, `interactive` ou `typing` (Saisie, même migration).
+- `series_assignments` (migration `20261225104653`) : une série donnée à **un élève** (échéance et
+  consigne facultatives), une fois par élève. Lue par le prof (`is_teacher()`, l'admin **non**) et par
+  l'élève concerné. Écrite par le prof à son nom, pour **sa** série, à un élève actif d'une de ses
+  classes. Clé NO ACTION vers `series` : une série donnée ne se supprime pas.
+- `series_assignment_runs` : chaque passage **terminé** d'une série donnée (justes, total, modèles
+  ratés). **Écrit par le serveur seul** (client service) ; lu par l'élève (les siens) et le prof ; effacé
+  avec le don. `get_my_series_assignments()` (SECURITY DEFINER, sans paramètre) rend à l'élève connecté
+  le titre de ses séries : `series` lui reste fermée.
 - `exercises` (+ `exercise_curriculum_points`, `exercise_classifications`, `exercise_theme_links`) ; `exercise_assignments`
   (à un élève ou une classe), `exercise_completions`, `student_exercise_mastery` (auto-évaluation
   maîtrisé / à revoir).

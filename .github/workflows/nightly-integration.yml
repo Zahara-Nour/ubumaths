@@ -219,6 +219,7 @@ on:
       - 'src/routes/*/dashboard/student/cahier-texte/*/*page.server.ts'
       - 'src/routes/api/account/export/*server.ts'
       - 'src/routes/api/evaluations/assignments/*/start/*server.ts'
+      - 'src/routes/api/series/**'
       - 'src/routes/api/worksheets/templates/*/*server.ts'
       - 'src/routes/api/worksheets/*/sections/*/*server.ts'
       - 'src/routes/api/games/2048/scores/*server.ts'

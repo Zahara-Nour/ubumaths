@@ -403,8 +403,9 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   `createSystemNotification`, `getUnreadNotifications`, `getUnreadCount`, `markAsRead`,
   `markAllAsRead`, `deleteNotification` (masquage), `getCreatedNotifications`,
   `notifyAdminsOfPendingUser`, `notifyAdminsOfNewBugReport`.
-- Notifications automatiques : `src/lib/server/auto-notifications.ts`. Trois fonctions ont un
-  appelant : `notifyNewAssessment` (affectation d'une évaluation) et
+- Notifications automatiques : `src/lib/server/auto-notifications.ts`. Quatre fonctions ont un
+  appelant : `notifyNewAssessment` (affectation d'une évaluation), `notifySeriesGiven` (série donnée ;
+  **une notification par élève** : le destinataire lit toute sa ligne, `target_user_ids` compris) et
   `notifyErrorReportValidated` / `notifyErrorReportRejected` (signalements d'erreur de fiche :
   numéro de l'exercice dans la copie de l'élève, « 3+ » dans une déclinaison, ou aucun numéro s'il
   est inconnu, et lien
@@ -489,14 +490,15 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   (`skill_attempts`) du jour de Paris. Lot de liens au plafond PostgREST (1000) → ligne retirée plutôt
   que série tronquée. _Vérifié le 2026-12-16._
 - `src/lib/server/student-inbox.ts` (`getStudentWorkInbox`) est la **boîte de travail** de
-  l'élève : évaluations, exercices, fiches, Python et exercices Blocs à faire, rangés en cinq sections
+  l'élève : évaluations, exercices, fiches, Python, exercices Blocs et séries données à faire, rangés en cinq sections
   (`late`, `thisWeek`, `later`, `noDeadline`, `doneRecently`). Une affectation d'exercice
   `public` n'y figure pas (elle n'ouvre rien, cf. [exercices.md](exercices.md)). Seules les fiches,
   les exercices Blocs et les exercices donnés à l'élève **lui-même** y entrent : une distribution ou
   une affectation à la classe ouvre le contenu sans le mettre dans « Mon travail » (ADR 0053, Q13 ;
   Blocs : mon-travail PR 4, `fetchBlocklyItems` ; exercices : PR 8, Q36, `fetchExerciseItems` ne lit
   que les affectations `student` à son nom ; exercices Python : PR 9, `fetchPythonItems` de même,
-  « fait » = premier essai réussi, Q39). Une fiche est « faite » quand l'élève a positionné
+  « fait » = premier essai réussi, Q39 ; séries : `fetchSeriesItems`, « fait » = un passage terminé, même
+  avec des erreurs, carte « 6 sur 10 » et « Refaire », cf. [evaluations.md](evaluations.md#donner-une-série-à-des-élèves)). Une fiche est « faite » quand l'élève a positionné
   tous les exercices de **sa** copie : version et déclinaison de son groupe
   (`fetchStudentCopies` de `journal-homework-worksheets.ts`,
   [ADR 0050](../adr/0050-versions-et-declinaisons-d-une-fiche.md)). Les **travaux à faire du cahier

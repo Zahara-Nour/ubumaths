@@ -358,6 +358,8 @@ Le **lien d'une série enregistrée**, `/automaths/serie/<id>` (`src/lib/server/
 sa composition en base (`get_series_items_for_launch`) puis redirige vers `/automaths/test` en
 Saisie (`mode=typing`) ; composition illisible → page « Cette série n'a plus de questions » ;
 identifiant mal formé ou série inconnue → même 404, `noindex`.
+Une série **donnée** à l'élève porte en plus `don=<uuid>` : à la fin, la page envoie le passage
+(`src/lib/questions/series-run.ts`), et le garde pour « Réessayer » si l'envoi échoue.
 ([evaluations.md § Les formes d'une série](evaluations.md#les-formes-dune-série)).
 `series-type.ts` (type de série) relève d'[evaluations.md](evaluations.md) ; `shop.ts` et
 `marketplace.ts` de [jeux-et-economie](jeux-et-economie.md).
@@ -692,7 +694,8 @@ _Vérifié le 2026-12-08._
   classes actives, lues au chargement de la page par `loadGrandPrixClasses` : [grand-prix.md](grand-prix.md)),
   une septième « Bataille contre le Czar » ouvre `CzarLaunchDialog` (mêmes classes :
   [bataille-czar.md](bataille-czar.md)) ;
-  « Créer un contrôle » ; puis Modifier, Dupliquer, Supprimer, Partager en icônes seules
+  « Créer un contrôle » ; « Donner » (prof seulement) ouvre `GiveSeriesDialog`
+  ([evaluations.md](evaluations.md#donner-une-série-à-des-élèves)) ; puis Modifier, Dupliquer, Supprimer, Partager en icônes seules
   (`aria-label` + infobulle) ; Partager ouvre une fenêtre avec `SeriesLinkShare` (forme du lien,
   « Copier le lien », QR code). Le nombre de contrôles n'apparaît que s'il y en a, en lien vers
   « Mes contrôles » filtrés sur la série (`?serie=<id>`, identifiant validé par Zod ; inconnu ou

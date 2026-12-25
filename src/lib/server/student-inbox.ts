@@ -41,6 +41,9 @@ import { readStudentHomeworkConstructions } from '#lib/server/journal-homework-c
 import { readStudentHomeworkPython } from '#lib/server/journal-homework-python.ts';
 import { readStudentHomeworkSeries } from '#lib/server/journal-homework-series.ts';
 
+import { readAllRows } from '#lib/server/read-all-rows.ts';
+import { groupRuns, summarizeRuns } from '#lib/server/series-assignments.ts';
+
 const logger = createServerLogger('server/student-inbox');
 
 type TypedSupabaseClient = SupabaseClient<Database>;
@@ -101,6 +104,7 @@ export async function getStudentWorkInbox(
 		pythonNotebookItems,
 		pythonFileItems,
 		blocklyItems,
+		seriesItems,
 		homeworkItems
 	] = await Promise.all([
 		fetchAssessmentItems(supabase, userId, classIds),
@@ -110,6 +114,7 @@ export async function getStudentWorkInbox(
 		fetchPythonNotebookItems(supabase, userId, classIds),
 		fetchPythonFileItems(supabase, userId, classIds),
 		fetchBlocklyItems(supabase, userId),
+		fetchSeriesItems(supabase, userId, classIds),
 		fetchHomeworkItems(supabase, userId)
 	]);
 
@@ -121,6 +126,7 @@ export async function getStudentWorkInbox(
 		...pythonNotebookItems,
 		...pythonFileItems,
 		...blocklyItems,
+		...seriesItems,
 		...homeworkItems
 	];
 	const deduped = dedupItems(all);
@@ -716,6 +722,70 @@ async function fetchBlocklyItems(
 			doneAt,
 			href: `/blocs/exercices/${affectation.exercise_id}`,
 			assignedAt: affectation.created_at
+		};
+	});
+}
+
+// ============================================================================
+// SÉRIES DONNÉES
+// ============================================================================
+
+/**
+ * Séries données à cet élève (chantier `donner-serie`). « Fait » = un passage terminé, même avec
+ * des erreurs ; le titre vient d'une fonction qui ne regarde que l'élève connecté.
+ *
+ * Élève d'une seule classe (cours particulier) : la série suit son emploi du temps, elle est
+ * urgente dès qu'elle est due au prochain cours (« Aujourd'hui »).
+ *
+ * Passages illisibles : aucune carte, plutôt qu'une série faite remontrée « à faire ».
+ */
+async function fetchSeriesItems(
+	supabase: TypedSupabaseClient,
+	userId: string,
+	classIds: string[]
+): Promise<WorkItem[]> {
+	const [given, runs] = await Promise.all([
+		supabase.rpc('get_my_series_assignments'),
+		readAllRows(
+			(from, to) =>
+				supabase
+					.from('series_assignment_runs')
+					.select(
+						'assignment_id, total_questions, correct_answers, missed_template_ids, created_at'
+					)
+					.eq('student_id', userId)
+					.order('created_at')
+					.order('id')
+					.range(from, to),
+			'des passages de série'
+		).catch((error: Error) => {
+			logError('series.runs', error);
+			return null;
+		})
+	]);
+	logError('series.assignments', given.error);
+	if (runs === null) return [];
+	const byAssignment = groupRuns(runs);
+	const classId = classIds.length === 1 ? classIds[0] : null;
+
+	return (given.data ?? []).map<WorkItem>((row) => {
+		const summary = summarizeRuns(byAssignment.get(row.id) ?? []);
+		return {
+			source: 'series' satisfies WorkSource,
+			itemId: row.series_id,
+			assignmentId: row.id,
+			title: row.title,
+			note: row.note,
+			seriesResult: summary.best,
+			classId,
+			className: null,
+			via: 'direct',
+			dueAt: homeworkDueAt(row.due_date),
+			status: summary.doneAt ? 'done' : 'todo',
+			viewed: false,
+			doneAt: summary.doneAt,
+			href: `/dashboard/student/series/${row.id}`,
+			assignedAt: row.created_at
 		};
 	});
 }

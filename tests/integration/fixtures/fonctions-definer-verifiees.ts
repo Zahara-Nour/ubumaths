@@ -869,6 +869,11 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 		justification:
 			'is_teacher_or_admin() sinon 42501 ; rend un booléen seul (sujet d’évaluation pas encore passé), ni date ni classe (L188)'
 	},
+	'get_my_series_assignments()': {
+		categorie: 'auth-uid',
+		justification:
+			'séries données à auth.uid() seulement (aucun paramètre) : titre, consigne, échéance ; la table series reste fermée à l’élève (chantier donner-serie)'
+	},
 	'get_series_items_for_launch(p_series_id uuid)': {
 		categorie: 'non-personnel',
 		justification:

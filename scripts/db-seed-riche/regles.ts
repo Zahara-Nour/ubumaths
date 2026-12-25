@@ -209,6 +209,9 @@ export const INVENTE: readonly string[] = [
 	// Exercices Blocs donnés, et les essais des élèves (blockly-playground, étape 3)
 	'blockly_exercise_assignments',
 	'blockly_exercise_attempts',
+	// Séries données à des élèves choisis, et leurs passages terminés (donner-serie)
+	'series_assignments',
+	'series_assignment_runs',
 	// Échanges et modération
 	'conversations',
 	'conversation_participants',

@@ -60,6 +60,42 @@ export async function notifyNewAssessment(data: {
 	}
 }
 
+/** Notifications écrites en même temps */
+const NOTIFICATION_BATCH = 20;
+
+/**
+ * Prévient les élèves à qui le prof vient de donner une série (chantier `donner-serie`).
+ *
+ * UNE notification par élève : le destinataire d'une notification peut lire toute sa ligne,
+ * `target_user_ids` compris. Une seule pour tous dirait à chacun qui d'autre a la série.
+ */
+export async function notifySeriesGiven(data: {
+	seriesTitle: string;
+	teacherName: string;
+	studentIds: string[];
+}): Promise<void> {
+	try {
+		const notify = (studentId: string) =>
+			createSystemNotification({
+				title: 'Nouvelle série à travailler',
+				message: `<p><strong>${escapeHtml(data.teacherName)}</strong> t'a donné une série : <strong>${escapeHtml(data.seriesTitle)}</strong></p>`,
+				type: 'info',
+				priority: 'important',
+				system_event_type: 'assignment_created',
+				target_type: 'users',
+				target_user_ids: [studentId],
+				action_label: 'Voir mon travail',
+				action_url: '/dashboard/student/work'
+			});
+		for (let i = 0; i < data.studentIds.length; i += NOTIFICATION_BATCH) {
+			await Promise.all(data.studentIds.slice(i, i + NOTIFICATION_BATCH).map(notify));
+		}
+	} catch (error) {
+		// Une notification perdue n'annule pas la série donnée
+		logger.error('Error creating series notification:', error);
+	}
+}
+
 /** Ce qu'il faut pour annoncer à l'élève le sort de son signalement (D6) */
 interface ErrorReportNotice {
 	studentId: string;

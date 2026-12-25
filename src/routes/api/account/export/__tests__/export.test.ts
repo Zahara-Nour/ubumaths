@@ -24,6 +24,7 @@ const TEST_USER = { id: 'user-123', email: 'test@example.com' };
 // Mock Supabase client
 let mockSupabase: {
 	from: ReturnType<typeof vi.fn>;
+	rpc: ReturnType<typeof vi.fn>;
 	storage: { from: ReturnType<typeof vi.fn> };
 };
 /** Signature du lien d'une capture (client de l'élève) */
@@ -268,6 +269,8 @@ function setupMockSupabase() {
 	});
 
 	const build = () => ({
+		// Titres des séries données : `series` est fermée à l'élève
+		rpc: vi.fn().mockResolvedValue({ data: [{ id: 'don-1', title: 'Tables de 7' }], error: null }),
 		storage: { from: vi.fn(() => ({ createSignedUrl })) },
 		from: vi.fn((table: string) => {
 			// Determine the data for this table
@@ -890,6 +893,16 @@ describe('GET /api/account/export', () => {
 			['student_exercise_mastery', (d) => d.activite.mastery],
 			['srs_decks', (d) => d.activite.flashcard_decks],
 			['test_sessions', (d) => d.activite.automaths_sessions],
+			// Sans le titre, ajouté à la ligne (test « séries données » plus bas)
+			[
+				'series_assignments',
+				(d) =>
+					d.activite.series_donnees.map((row: unknown) => {
+						const { title: _title, ...line } = row as Record<string, unknown>;
+						return line;
+					})
+			],
+			['series_assignment_runs', (d) => d.activite.series_passages],
 			['friendships', (d) => d.social.friendships],
 			['tutor_conversations', (d) => d.tuteur.conversations],
 			['class_members', (d) => d.classes.memberships],
@@ -917,6 +930,8 @@ describe('GET /api/account/export', () => {
 			['skill_attempts', 'eq', ['created_at', 'id']],
 			['exercise_completions', 'eq', ['created_at', 'id']],
 			['test_sessions', 'eq', ['created_at', 'id']],
+			['series_assignments', 'eq', ['created_at', 'id']],
+			['series_assignment_runs', 'eq', ['created_at', 'id']],
 			['tutor_conversations', 'eq', ['created_at', 'id']],
 			['friendships', 'or', ['id']],
 			['srs_decks', 'eq', ['id']],
@@ -995,11 +1010,41 @@ describe('GET /api/account/export', () => {
 			'reward_events',
 			'class_members',
 			'test_sessions',
+			'series_assignments',
+			'series_assignment_runs',
 			'tutor_conversations'
 		])('%s illisible → 500', async (table) => {
 			failingTables.add(table);
 			await expect(GET(createMockEvent() as never)).rejects.toMatchObject({ status: 500 });
 		});
+	});
+
+	test('séries données : le titre, que l’élève ne peut pas lire dans `series`', async () => {
+		const client = mockSupabase;
+		const from = client.from.getMockImplementation() as (table: string) => unknown;
+		client.from.mockImplementation((table: string) =>
+			table === 'series_assignments'
+				? {
+						select: () => ({
+							eq: () => ({
+								order: () => ({
+									order: () => ({
+										range: async () => ({
+											data: [{ id: 'don-1', series_id: 's-1' }],
+											error: null
+										})
+									})
+								})
+							})
+						})
+					}
+				: from(table)
+		);
+		const response = await GET(createMockEvent() as never);
+		const data = await response.json();
+		expect(data.activite.series_donnees).toEqual([
+			{ id: 'don-1', series_id: 's-1', title: 'Tables de 7' }
+		]);
 	});
 
 	describe('Security', () => {
