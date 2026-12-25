@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V386 · L265 · M82 · C71 · D62 · T62 · E125
+Derniers numéros : V388 · L265 · M82 · C71 · D62 · T62 · E125
 
 ## Écarts
 
@@ -860,3 +860,5 @@ Derniers numéros : V386 · L265 · M82 · C71 · D62 · T62 · E125
 - V385 · bug visible · PDF des fiches · Corrigé long : dernière page mal numérotée (« 1 / 13 » au lieu de « 14 / 14 », et « 13 / 13 » sur l'avant-dernière). Vu sur le corrigé français de la fiche 5e79aafd rendu avec TOUTES les variantes (14 pages) ; juste en anglais, et juste en rendu par variante, comme dans l'application (guidée 8 pages, autonome 6). Cause non établie ; piste : mise en page Typst qui ne converge pas. Refaire : regen-depuis-base.ts 5e79aafd --modes correction --langues fr, puis compile-prod.mjs --polices-corrige, lire le pied de la page 14 · preuve : à la main · à faire
 - L265 · bug latent · notifications · un contrôle donné à plusieurs élèves choisis écrit une seule notification pour tous au lieu d'une par élève (notifyNewAssessment) ; faire comme notifySeriesGiven · preuve : à la main · à faire
 - V386 · bug visible · typst · PDF des fiches : \lfloor et \rfloor (partie entière), même avec \left et \right, ne sont pas convertis : le PDF imprime « lfloor y rfloor » ; check:ubumark ne signale rien, l’écran est juste. Contourné en écrivant les caractères ⌊ et ⌋ dans $…$ (data/fiches/classiques-tspe-continuite/plus-loin). Même famille que V374 · preuve : à la main · à faire
+- V387 · bug visible · typst · Corrigé PDF : quand une question commence directement par sa sous-question a) et que la première ligne de a) contient une fraction, le numéro « 3) » s'imprime plus haut que « a) » au lieu d'être sur la même ligne. Cause : ubu-item-bloc pose le numéro en haut du bloc (place(top + left)), sans suivre la ligne de texte. Vu sur les corrigés de data/fiches/classiques-tspe-limites-fonctions/classiques, reproduit sur une mini-fiche · preuve : à la main · à faire
+- V388 · bug visible · ubumark · Dans une sous-question (liste à deux niveaux), un paragraphe écrit après une liste à puces, à la marge de la sous-question, est rangé dans la dernière puce, à l'écran comme au PDF. Cause : la lecture de la liste (src/lib/ubumark/parser, parseMarkdown), pas le générateur PDF ; juste au premier niveau. Reproduit avec « 1. Un. / 1. A. / 2. Deux cas : / - premier / - second / paragraphe ». Contourné en évitant ce paragraphe · preuve : à la main · à faire
