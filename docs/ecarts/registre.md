@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V396 · L268 · M82 · C71 · D62 · T62 · E125
+Derniers numéros : V399 · L268 · M82 · C71 · D62 · T62 · E125
 
 ## Écarts
 
@@ -873,3 +873,6 @@ Derniers numéros : V396 · L268 · M82 · C71 · D62 · T62 · E125
 - V395 · bug visible · typst · PDF des fiches : dans une question, un tableau markdown placé juste après une liste à puces sort en texte brut (« | a | b | »), sans alerte de fiche:verifier. Sans la liste avant, le tableau est juste. Sans doute lié à V388 (paragraphe après des puces). Reproduit sur une mini-fiche · preuve : à la main · à faire
 - V396 · bug visible · typst · PDF des fiches : une lettre collée à un coefficient binomial (« n\dbinom{n}{n} », LaTeX valide, bien rendu à l’écran) s’imprime « nbinom(n,n) » : le remplacement de \binom dans src/lib/ubumark/generators/typst-generator.ts (~l. 3408) ne met pas d’espace devant « binom » ; contourné par \times dans classiques-tspe-denombrement (2026-12-25) · preuve : à la main · à faire
 - L268 · bug latent · notifications · droits en base restés après le retrait des pages d'envoi à la main (#4614) : policies INSERT et UPDATE de notifications pour le prof et l'admin, et GRANT d'écriture à anon (neutralisés par la RLS), dont plus aucun code ne se sert ; une session prof ou admin volée pourrait écrire à des élèves par l'API directe, sans limite de débit. Les retirer ensemble, garder la policy SELECT et celle de service_role. Relevé par security-auditor, 2026-12-25 · preuve : à la main · à faire (question d'accès à poser à David avant la migration)
+- V397 · bug visible · mathAST · « .eval e^(-|1/e-3|) » répond une fraction tirée d'un flottant, donnée pour exacte (e^{-1430969097075427/543656365691809}, attendu e^{1/e-3}) : l'évaluateur remplace |a| par un décimal quand a est irrationnel (revue de #4616, 2026-12-25) · preuve : à la main · à faire
+- V398 · bug visible · mathAST · « .domain 1/(|x^2-1|-1) » répond ℝ sauf -√2 et √2, il manque 0 (|0-1|-1 = 0), alors que « .solve |x^2-1|=1 » trouve bien 0 ; .variations corrige de son côté (revue de #4616, 2026-12-25) · preuve : à la main · à faire
+- V399 · bug visible · mathAST · « .variations (x^2)^x » écrit f'(x) = 2(x^2)^x(ln(x)+1) sur ℝ privé de 0 : ln(x) n'existe pas pour x < 0, attendu (x^2)^x(ln(x^2)+2) ; le reste de l'étude est juste (revue de #4616, 2026-12-25) · preuve : à la main · à faire
