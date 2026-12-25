@@ -8,8 +8,8 @@ status: en cours, rédaction
 
 ## Reprendre ici
 
-- **État** : conventions, plan et rangement écrits ; données historiques recoupées par le calcul.
-- **Prochaine action** : rédaction (un agent par fiche), relire les pages, simulation, essai local, PR.
+- **État** : plan écrit ; « Pour aller plus loin » (χ²) rédigée, relue et commitée ; « Grands classiques » en rédaction par un agent.
+- **Prochaine action** : relire les « Grands classiques », simulation, essai local, PR.
 - **En attente de David** : rien.
 - **Pièges** : un seul script commun, ne pas le modifier ; `fiche:verifier` depuis le worktree :
   `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais `git add -f` un dossier entier (PDF et PNG) ; `--publier` : David seul.
@@ -28,7 +28,7 @@ status: en cours, rédaction
 
 - [x] Conventions, plan, rangement
 - [ ] Rédaction « Grands classiques » (3 exercices, 3 variantes autonomes), pages relues
-- [ ] Rédaction « Pour aller plus loin » (1 exercice, 1 variante autonome), pages relues
+- [x] Rédaction « Pour aller plus loin » (1 exercice, 1 variante autonome), pages relues
 - [ ] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
