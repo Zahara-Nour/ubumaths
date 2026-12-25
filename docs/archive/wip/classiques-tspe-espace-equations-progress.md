@@ -14,7 +14,7 @@ _Clos le 2026-12-25._
   `10f4fbdf-6fbc-45de-9d80-dfe9cdfd5b18` et « Pour aller plus loin » `af07948d-8d66-46f4-86cd-136cf8a923d1`, en brouillon.
 - **Contrôle en prod** : 8 exercices, 4 sections, mention « grand classique » sur les 8 et sur `2d4e9017` ; 12 PDF (énoncés,
   réponses et corrigés, français et anglais) depuis la base, sans débord.
-- **Reste à David** : relire et publier les deux brouillons.
+- **Validé par David le 2026-12-25.** Reste son geste : publier les deux brouillons.
 - **Défaut du PDF relevé** : V406 au registre (contourné dans les fiches).
 
 ## Décisions
