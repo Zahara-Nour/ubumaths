@@ -1,0 +1,63 @@
+{
+  "grade": "T_SPE",
+  "noeuds": {
+    "param": {
+      "id": "635fd87a-a4b1-401e-9eca-07c5d01575e6",
+      "nom": "représentation paramétrique"
+    },
+    "normal": {
+      "id": "f3a922c4-4d93-418e-8569-d1783202b058",
+      "nom": "vecteur normal et équation cartésienne"
+    },
+    "positions": {
+      "id": "2fa8e507-20f2-4cb1-b95e-ec43eaab12a3",
+      "nom": "positions relatives et intersections"
+    },
+    "espace": {
+      "id": "8f7d9107-69f8-42ab-bfaa-db1f65e8b5dd",
+      "nom": "Espace"
+    },
+    "projete": {
+      "id": "dacfeff0-0e33-466d-bce9-1abf37240b1b",
+      "nom": "projeté orthogonal"
+    },
+    "angles": {
+      "id": "f9f20b89-f681-4985-b1f0-882f75ea8132",
+      "nom": "angles"
+    },
+    "scalaire": {
+      "id": "5d0029cf-79b8-4628-978c-789df16aa964",
+      "nom": "produit scalaire dans l'espace"
+    },
+    "sphere": {
+      "id": "6a3afdaa-f175-4fba-99b1-12ed67a41082",
+      "nom": "sphère"
+    },
+    "centrale": {
+      "id": "d115cdbc-44fb-4c6f-9aeb-a23c4a780474",
+      "nom": "perspective centrale"
+    },
+    "sections": {
+      "id": "79a5ec75-b67e-4787-87e1-d76e9facf094",
+      "nom": "sections planes"
+    },
+    "coniques": {
+      "id": "7ffd3da1-b9fc-455e-a34e-add3cda6f341",
+      "nom": "coniques"
+    },
+    "systemes": {
+      "id": "e388ea1e-1be2-4bb0-aa87-f8e4936c98e4",
+      "nom": "résolution"
+    }
+  },
+  "notions": [
+    "param",
+    "normal"
+  ],
+  "deja_en_base": [
+    {
+      "id": "2d4e9017-10ef-4df9-ad6b-5618ae810e09",
+      "titre": "La distance entre deux droites non coplanaires"
+    }
+  ]
+}

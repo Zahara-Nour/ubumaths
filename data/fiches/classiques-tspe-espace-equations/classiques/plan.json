@@ -1,0 +1,134 @@
+{
+  "fiche": "Représentation paramétrique · Vecteur normal et équation cartésienne · Grands classiques",
+  "fiche_en": "Parametric equations · Normal vector and Cartesian equation · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Des formules et des systèmes",
+      "position": 1,
+      "en": "Formulae and simultaneous equations"
+    },
+    {
+      "id": "S2",
+      "title": "Ombres et perspective",
+      "position": 2,
+      "en": "Shadows and perspective"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "La formule de la distance d'un point à un plan",
+      "en_title": "The formula for the distance from a point to a plane",
+      "category": "application",
+      "noeuds": [
+        "projete",
+        "normal",
+        "param",
+        "positions",
+        "sphere"
+      ],
+      "themes": [
+        "Géométrie dans l'espace",
+        "Géométrie avec coordonnées",
+        "Géométrie : mesures"
+      ],
+      "points": [
+        "TSPE-359",
+        "TSPE-369",
+        "TSPE-562",
+        "TSPE-363",
+        "TSPE-365",
+        "TSPE-364",
+        "TSPE-367",
+        "TSPE-565"
+      ]
+    },
+    {
+      "key": "C04",
+      "section": "S1",
+      "title": "Les trois gerbes des Neuf Chapitres",
+      "en_title": "The three sheaves of the Nine Chapters",
+      "category": "application",
+      "noeuds": [
+        "positions",
+        "param",
+        "normal",
+        "espace",
+        "systemes"
+      ],
+      "themes": [
+        "Géométrie dans l'espace",
+        "Géométrie avec coordonnées",
+        "Équations et inéquations"
+      ],
+      "points": [
+        "TSPE-372",
+        "TSPE-568",
+        "TSPE-551",
+        "TSPE-552",
+        "TSPE-374",
+        "TSPE-365",
+        "TSPE-364",
+        "TSPE-565",
+        "TSPE-567"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S2",
+      "title": "L'ombre d'un cube au soleil",
+      "en_title": "The shadow of a cube in the sun",
+      "category": "application",
+      "noeuds": [
+        "param",
+        "positions",
+        "projete",
+        "angles",
+        "espace"
+      ],
+      "themes": [
+        "Géométrie dans l'espace",
+        "Géométrie avec coordonnées",
+        "Géométrie : mesures",
+        "Géométrie : transformations"
+      ],
+      "points": [
+        "TSPE-363",
+        "TSPE-365",
+        "TSPE-372",
+        "TSPE-551",
+        "TSPE-561",
+        "TSPE-354",
+        "TSPE-567"
+      ]
+    },
+    {
+      "key": "C03",
+      "section": "S2",
+      "title": "Dessiner un cube en perspective : la fenêtre de Dürer",
+      "en_title": "Drawing a cube in perspective: Dürer's window",
+      "category": "application",
+      "noeuds": [
+        "param",
+        "centrale",
+        "positions",
+        "espace"
+      ],
+      "themes": [
+        "Géométrie dans l'espace",
+        "Géométrie avec coordonnées",
+        "Géométrie : transformations"
+      ],
+      "points": [
+        "TSPE-363",
+        "TSPE-365",
+        "TSPE-366",
+        "TSPE-372",
+        "TSPE-551",
+        "TSPE-567"
+      ]
+    }
+  ]
+}
