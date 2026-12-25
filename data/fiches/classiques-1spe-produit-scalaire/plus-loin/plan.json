@@ -1,0 +1,99 @@
+{
+  "fiche": "Produit scalaire · Pour aller plus loin",
+  "fiche_en": "Scalar product: going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Vers la Terminale",
+      "position": 1,
+      "en": "Towards the final year"
+    },
+    {
+      "id": "S2",
+      "title": "Au-delà du programme",
+      "position": 2,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "L'angle du méthane",
+      "en_title": "The methane angle",
+      "category": "recherche",
+      "noeuds": [
+        "espace",
+        "angles"
+      ],
+      "themes": [
+        "Géométrie dans l'espace",
+        "Géométrie : mesures"
+      ],
+      "points": [
+        "TSPE-342",
+        "TSPE-343",
+        "TSPE-345",
+        "TSPE-346",
+        "TSPE-347",
+        "TSPE-557"
+      ],
+      "explique": "le produit scalaire de deux vecteurs de l'espace et les coordonnées dans l'espace"
+    },
+    {
+      "key": "P02",
+      "section": "S2",
+      "title": "La puissance d'un point",
+      "en_title": "The power of a point",
+      "category": "recherche",
+      "noeuds": [
+        "lieux",
+        "proprietes"
+      ],
+      "themes": [
+        "Géométrie sans coordonnées",
+        "Géométrie : configurations"
+      ],
+      "note": "Puissance d'un point par rapport à un cercle : hors programme du lycée."
+    },
+    {
+      "key": "P03",
+      "section": "S2",
+      "title": "Le barycentre",
+      "en_title": "The barycentre",
+      "category": "recherche",
+      "noeuds": [
+        "vecteurs",
+        "lieux",
+        "proprietes"
+      ],
+      "themes": [
+        "Géométrie sans coordonnées",
+        "Géométrie : configurations"
+      ],
+      "points": [
+        "TSPE-340",
+        "TSPE-341",
+        "TSPE-554",
+        "1SPE-317"
+      ],
+      "explique": "le barycentre de deux ou trois points pondérés, la réduction d'une somme de vecteurs et les lignes de niveau"
+    },
+    {
+      "key": "P04",
+      "section": "S2",
+      "title": "Le point de Fermat",
+      "en_title": "The Fermat point",
+      "category": "recherche",
+      "noeuds": [
+        "proprietes",
+        "angles"
+      ],
+      "themes": [
+        "Géométrie sans coordonnées",
+        "Optimisation"
+      ],
+      "note": "Point de Fermat : hors programme du lycée ; la démonstration n'utilise que le produit scalaire de 1re."
+    }
+  ]
+}
