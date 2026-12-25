@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-25, après le merge de la PR 8 (#4576)._
+_Mis à jour le 2026-12-25, après la mise en prod de la v0.178.0._
 
-- **État** : PR 1 à 8 mergées (#4446, #4452, #4463, #4472, #4497, #4499, #4544, #4576). PR 7 : `deploy:prod` avance `production` dès le tag, Vercel retient la version pendant sa CI ; vérifiée en vrai par la v0.177.0 (2026-12-25). PR 8 (décision 3), mergée le 2026-12-25 : Type Check du commit de version repris de `main` (`scripts/ci-typecheck-repris.sh`, verdict lu dans le run de push de `main`), tests serveur en 6 shards sur la version, tests client en 4 partout. Pas encore vue sur une mise en prod.
-- **Prochaine action** : à la prochaine mise en prod (sur demande de David seulement), lire dans la CI de la version : la ligne `ci-typecheck-repris : …` du journal de la Porte de la CI (le jeton lit-il les deux adresses GitHub ?), le Type Check sauté ou non, « CI Summary » vert avec le Type Check sauté, les 6 jobs « Server Tests (shard n/6) », les 4 « Client Tests (browser, shard n/4) », la durée du plus long ; l'écrire dans une section du journal. Ensuite, avant de proposer la clôture : recompter les axes (section « Axes ») contre les PR mergées, puis versement de la doc et archivage du journal.
-- **En attente de David** : rien. Dit le 2026-12-25 : la référence des durées (`pnpm durees`) n'a pas de ligne pour « Server Tests (shard n/6) » ni « Client Tests (browser, shard n/4) » ; elle n'est changée que par lui.
+- **État** : PR 1 à 8 mergées (#4446, #4452, #4463, #4472, #4497, #4499, #4544, #4576), toutes vues en vrai. PR 7 vérifiée par la v0.177.0, PR 8 par la v0.178.0 (2026-12-25) : Type Check repris de `main` et sauté, « CI Summary » vert, 6 shards serveur (237 à 379 s), 4 shards client (308 à 384 s), CI de la version 503 s contre 664 s le matin. Axes recomptés (dernière section) : 1, 2, 3, 5, 6, 7 faits ; **4 et 8 ni faits ni tranchés**.
+- **Prochaine action** : selon la réponse de David sur les axes 4 et 8 : soit les faire (worktree neuf, phase 0 d'abord), soit clore : versement de la doc dans `docs/systeme/` et `docs/pratiques/`, archivage du journal.
+- **En attente de David** : (1) axe 4, filtre `paths` des tests d'intégration sur PR (12 % des minutes de runner, 71 PR sur 97 les déclenchaient le 2026-12-22) : l'examiner, ou l'abandonner ? (2) ensuite axe 8, `deploy:prod` qui relit toutes les 10 s au lieu de 30 : le faire, ou l'abandonner ? Une question à la fois. Dit le 2026-12-25 : la référence des durées (`pnpm durees`) n'a pas de ligne pour « Server Tests (shard n/6) » ni « Client Tests (browser, shard n/4) » ; elle n'est changée que par lui.
 - **Pièges en cours** : pas de `maintenance:on|off` pendant qu'une version est retenue par Vercel (non essayé) ; ne jamais relancer la CI d'une version dépassée ; un job de tests rouge « Calcul des tests liés en échec » se relance (si l'échec revient : étiquette `ci-complete` puis « Re-run all jobs », pas « Re-run failed jobs ») ; vitest nomme le projet navigateur `client (chromium)` ; un shard ne finit jamais avant son fichier de test le plus long ; `FICHIERS_LOURDS` est relevée à la main ; `main` ne lance que typecheck et build depuis le 2026-11-01 ; `deploy-prod.sh` lit le dernier run de `quality.yml` (ne jamais y ajouter de `schedule`) ; un rouge de `suite-entiere-main.yml` est rejoué au passage suivant, qui peut venir 2 à 7 heures plus tard (créneaux sautés par GitHub) ; un test qui lit les séries doit écrire `scripts/series/chapitres` en clair ; une autre session tient `ubumaths-wt-faille-parse5` : ne pas y toucher.
 - **Worktree / branche** : aucun (retirés par `pnpm pr:merger 4576`). Une suite se fait dans un worktree neuf.
 
@@ -391,3 +391,30 @@ Demandée par David. Run de la CI : 51742669156, vert, sans relance. PR 8 pas me
 - **Durées des jobs** : tests client 518 et 590 s, Type Check 575 s, tests serveur 283, 320, 364 et 452 s, les autres sous 210 s. Ce jour-là, l'attente tenait aux tests client et au Type Check, pas aux tests serveur.
 - **`ignoreCommand`** (lu par `vercel inspect <url> --logs`) : `commit af99ba973, dernier déploiement 869310a22` puis `src/ ou static/ a changé depuis 869310a22 → build`. 869310a22 est la v0.176.1, la version en ligne juste avant : `VERCEL_GIT_PREVIOUS_SHA` est juste dans le cas courant (version construite pendant sa CI, puis mise en ligne). Même lecture sur la v0.176.1 (dernier déploiement : la v0.176.0).
 - **Toujours pas vu** : ce que vaut `VERCEL_GIT_PREVIOUS_SHA` après une version construite mais jamais mise en ligne (CI rouge, version retenue). Aucune version rouge depuis la PR 7 ; à lire le jour où cela arrive, sur la version suivante.
+
+## Mise en prod de la v0.178.0 : la PR 8 vue en vrai (2026-12-25)
+
+Demandée par David. Run de la CI : 51769708561, vert, sans relance. 35 commits de `main` livrés, jusqu'à #4588.
+
+- **Type Check repris de `main`** : la Porte de la CI écrit `ci-typecheck-repris : verdict repris de 1e4ba1369f (Type Check vert), le Type Check de la version est sauté`, après trois commits de doc enjambés (`7c5fb2bfb0`, `16cd457c20`, `f94c6160c8`). Le jeton de la CI lit donc bien les deux adresses GitHub. Étape faite en 1 s.
+- **Type Check sauté, « CI Summary » vert** : job Type Check `skipped`, « CI Summary » `success`.
+- **Tests serveur en 6 shards** : 240, 317, 365, 379, 237 et 250 s (job entier, shards 1 à 6). Écart de 142 s entre le plus court et le plus long.
+- **Tests client en 4 shards** : 308, 382, 353 et 384 s (shards 1 à 4).
+- **Job le plus long** : tests client 4/4, 384 s ; puis client 2/4 (382 s) et serveur 4/6 (379 s). Les autres : Lint 162 s, Build 137 s, Garde SECURITY DEFINER 121 s, cliquet 114 s.
+- **CI de la version** : 503 s pour `deploy:prod` (`mises-en-prod.csv`), 497 s de bout en bout chez GitHub, contre 664 s et 634 s pour la v0.177.0 le matin même (4 shards serveur, 2 client, Type Check lancé de 575 s). Gain : 2 min 40 s. Vercel 0 s, bascule 0 s : la version était construite et retenue. Site vérifié par le script : v0.178.0 en ligne, 63 chemins répondent.
+- **Pas regardé** : attente des runners (jour férié, peu de sessions) ; une seule mise en prod, pas une médiane.
+
+## Recomptage des axes avant clôture (2026-12-25)
+
+| Axe                                                                        | Fait par                                                                                                                                    |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. CodeQL hors des merges                                                  | PR 1 (#4446)                                                                                                                                |
+| 2. Vercel pendant la CI de la version                                      | PR 7 (#4544), vue sur la v0.177.0                                                                                                           |
+| 3. Tests ciblés sur les PR, suite entière sur la version et `main`         | PR 3 à 6 (#4463, #4472, #4497, #4499)                                                                                                       |
+| 4. Filtre `paths` des tests d'intégration sur PR                           | **pas examiné**                                                                                                                             |
+| 5. Shards serveur équilibrés                                               | PR 1 et 2 (#4446, #4452)                                                                                                                    |
+| 6. Type Check sauté sur le commit de version                               | PR 8 (#4576), vue sur la v0.178.0                                                                                                           |
+| 7. Tests client en 4 shards                                                | PR 8 (#4576), vue sur la v0.178.0                                                                                                           |
+| 8. `deploy:prod` : relire toutes les 10 s, ne plus attendre « CI Summary » | **pas fait** : `PAUSE` vaut toujours 30 s dans `scripts/deploy-prod.sh`, et « CI Summary » est le contrôle que Vercel attend depuis la PR 7 |
+
+Les axes 4 et 8 n'ont ni PR ni décision de David dans ce journal : question posée le 2026-12-25 avant toute clôture.
