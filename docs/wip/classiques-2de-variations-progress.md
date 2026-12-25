@@ -8,7 +8,7 @@ status: rédaction en cours
 
 ## Reprendre ici
 
-- **État** : conventions, plan et rangement écrits ; rédaction des deux fiches en cours (un agent par fiche).
+- **État** : « Pour aller plus loin » rédigée et relue dans les deux langues ; « Grands classiques » en cours de rédaction (agent).
 - **Prochaine action** : relire les pages, simulation, essai local, PR.
 - **En attente de David** : rien.
 - **Pièges** : chapitre avant « fonctions de référence » (ni parabole, ni variations de la fonction carré) ; « Généralités sur les fonctions · … » est déjà pris en 2de,
@@ -31,7 +31,7 @@ status: rédaction en cours
 
 - [x] Conventions, plan, rangement
 - [ ] Rédaction « Grands classiques » (2 exercices, 2 variantes autonomes), pages relues
-- [ ] Rédaction « Pour aller plus loin » (2 exercices, 2 variantes autonomes), pages relues
+- [x] Rédaction « Pour aller plus loin » (2 exercices, 2 variantes autonomes), pages relues
 - [ ] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
