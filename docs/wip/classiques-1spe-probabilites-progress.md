@@ -21,7 +21,7 @@ _Mis à jour le 2026-12-25._
 
 - [x] Conventions, plan, rangement
 - [ ] Rédaction « Grands classiques » (6 exercices, 6 variantes autonomes), pages relues
-- [ ] Rédaction « Pour aller plus loin » (3 exercices, 2 variantes autonomes), pages relues
+- [x] Rédaction « Pour aller plus loin » (3 exercices, 2 variantes autonomes), pages relues
 - [ ] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
