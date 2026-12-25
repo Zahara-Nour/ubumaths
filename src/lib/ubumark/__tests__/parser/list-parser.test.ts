@@ -660,4 +660,20 @@ describe('paragraphe après les puces d’une sous-question', () => {
 			plan(['1. Un', '   - p', '', '     ```x``` est du code', '', '   suite', '   - b'])
 		).toEqual(['1.', '  Un', '  -', '    p', '    ```x``` est du code', '  suite', '  -', '    b']);
 	});
+
+	it('un bloc intérieur, en retrait, ne ferme pas celui qui le contient', () => {
+		const block = ['````associer', '- ```courbe', '  a', '  ```', '  -> A', '- ```courbe', '  b'];
+		const lines = [...block, '  ```', '  -> B', '````'];
+		expect(plan(['1. Un', '', ...lines.map((line) => `   ${line}`)])).toEqual([
+			'1.',
+			'  Un',
+			`  ${lines.join('\n')}`
+		]);
+	});
+
+	it('bloc ouvert sur la ligne de la puce, puis conclusion', () => {
+		expect(
+			plan(['1. Un', '   1. A', '      - ```courbe', '        x', '        ```', '', '      fin'])
+		).toEqual(['1.', '  Un', '  1.', '    A', '    -', '      ```courbe\n  x\n  ```', '    fin']);
+	});
 });

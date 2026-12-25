@@ -68,7 +68,7 @@ const LIST_ITEM_REGEX = /^(\s*)(?:(\d+|[a-z])[.)]|([-*+]))(?:\s+(.*))?$/;
 const FENCE_OPENING_REGEX = /^(`{3,}|~{3,})[\w-]*\s*$/;
 
 /** Ouverture ou fermeture d'un bloc de code ; un ```x``` en ligne n'en est pas une */
-const FENCE_MARKER_REGEX = /^ {0,3}(`{3,}(?!.*`)|~{3,})/;
+const FENCE_MARKER_REGEX = /^( {0,3})(`{3,}(?!.*`)|~{3,})/;
 
 /** Ligne finie par un saut de ligne dur : `\` ou deux espaces */
 const HARD_BREAK_REGEX = /(?:\\| {2})$/;
@@ -250,6 +250,7 @@ export function parseList(lines: string[]): ListNode[] {
 	// Track code fence state to handle blank lines inside code blocks
 	let inCodeFence = false;
 	let codeFenceChar = '';
+	let codeFenceIndent = 0; // Retrait de l'ouverture
 
 	// Track if we're in "late continuation mode" (content after nested items at parent level)
 	let inLateContination = false;
@@ -309,6 +310,7 @@ export function parseList(lines: string[]): ListNode[] {
 			// Reset code fence and late continuation state for new item
 			inCodeFence = false;
 			codeFenceChar = '';
+			codeFenceIndent = 0;
 			inLateContination = false;
 			// Bloc ouvert sur la ligne même de l'item (`- ```cubes`) : l'ouverture rejoint
 			// son corps dans la continuation, sinon les deux finissent dans deux
@@ -319,6 +321,12 @@ export function parseList(lines: string[]): ListNode[] {
 				parsed.content = '';
 				inCodeFence = true;
 				codeFenceChar = openingFence[1][0];
+				// Marge réelle du contenu, moins celle que retire la lecture des lignes suivantes
+				const contentColumn = parsed.column + parsed.marker.length + 1;
+				codeFenceIndent = Math.max(
+					0,
+					contentColumn - (parsed.indent + 1) * (parsed.ordered ? 3 : 2)
+				);
 			}
 		} else if (currentItem && !isBlank) {
 			// This is a continuation line (indented content after a list item)
@@ -420,12 +428,14 @@ export function parseList(lines: string[]): ListNode[] {
 			// Retrait toléré : sous « 1. / a. », le contenu d'une puce garde 2 espaces ici
 			const fenceMatch = trimmed.match(FENCE_MARKER_REGEX);
 			if (fenceMatch) {
-				const fenceType = fenceMatch[1][0]; // Get the fence character (` or ~)
+				const fenceType = fenceMatch[2][0]; // Get the fence character (` or ~)
 				if (!inCodeFence) {
 					// Opening fence
 					inCodeFence = true;
 					codeFenceChar = fenceType;
-				} else if (fenceType === codeFenceChar) {
+					codeFenceIndent = fenceMatch[1].length;
+				} else if (fenceType === codeFenceChar && fenceMatch[1].length <= codeFenceIndent) {
+					// Plus en retrait que l'ouverture : bloc intérieur (courbe dans un ````associer)
 					// Closing fence (must match opening type)
 					// For late continuations, append the closing fence to complete the block
 					if (inLateContination && currentItem.lateContinations.length > 0) {

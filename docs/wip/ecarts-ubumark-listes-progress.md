@@ -11,7 +11,7 @@ status: en cours
 - **État** : phase 0 validée par David le 2026-12-25 ; V388 et le second défaut corrigés, revue faite, PR ouverte.
 - **Prochaine action** : merger quand la CI est verte, puis clore le lot (registre, `ecarts-lots.md`, archivage de ce journal).
 - **En attente de David** : rien.
-- **Pièges** : corriger seulement le rattachement casserait les tableaux (voir « Second défaut ») ; les lignes vides d'un bloc de code doivent rester.
+- **Pièges** : tester au-delà de `src/lib/ubumark` (`worksheets`, `typst`, `questions`) ; corriger seulement le rattachement casserait les tableaux (voir « Second défaut ») ; les lignes vides d'un bloc de code doivent rester.
 - **Worktree** : `../ubumaths-wt-ecarts-ubumark-listes`, branche `fix/ecarts-ubumark-listes`.
 
 ## Phase 0 (validée par David le 2026-12-25)
@@ -55,3 +55,5 @@ s'afficherait en texte brut.
   (corrigé E1 du DM 1re spé, compilateur de la prod) avant les retouches de la revue.
 - Revue `code-reviewer` : quatre régressions trouvées (image, formule, accents graves en ligne, saut
   de ligne dur), corrigées, un test pour chacune.
+- CI rouge au premier passage : la clôture d'une courbe dans un bloc `associer` fermait le bloc
+  extérieur. Corrigé (une clôture plus en retrait que l'ouverture ne ferme pas), avec son test.
