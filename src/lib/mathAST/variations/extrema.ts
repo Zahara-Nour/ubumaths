@@ -26,6 +26,9 @@ import type {
 	BoundaryLimit
 } from './types';
 import { evaluate } from '../eval';
+import { subtract } from '../factory';
+import { isAddition, isSubtraction } from '../guards';
+import { mapNode } from '../transforms';
 import { substitute } from '../eval/substitute';
 import { exactImageToShow } from './critical-points';
 import { endpointToNumber } from '#lib/math/intervals/endpoint.ts';
@@ -53,6 +56,8 @@ export interface BoundaryValue {
 	 * pas atteinte, elle ne peut pas être un extremum. Absent = atteinte.
 	 */
 	readonly attained?: boolean;
+	/** Son écriture exacte, si elle est calculée. */
+	readonly exact?: MathNode;
 }
 
 // =============================================================================
@@ -240,6 +245,8 @@ export function findAdjacentIntervals(
  * @param variable - The variable name
  * @param domain - The domain of the function
  * @param boundaryLimits - Optional boundary limits for determining edge behavior
+ * @param formulaAt - La formule où calculer l'image d'une borne : celle du morceau
+ *   voisin pour une fonction avec |u| (V194), `expr` sinon
  * @returns Array of ExtremumInfo with global classifications added
  */
 export function classifyGlobalExtrema(
@@ -247,10 +254,16 @@ export function classifyGlobalExtrema(
 	expr: MathNode,
 	variable: string,
 	domain: Domain,
-	boundaryLimits?: readonly BoundaryLimit[]
+	boundaryLimits?: readonly BoundaryLimit[],
+	formulaAt: (x: MathNode) => MathNode = () => expr
 ): ExtremumInfo[] {
 	// Collect all y-values for comparison
-	const boundaryValues = getBoundaryValues(expr, variable, domain, boundaryLimits);
+	const boundaryValues = getBoundaryValues(expr, variable, domain, boundaryLimits).map((bv) => {
+		if (bv.attained === false) return bv;
+		// L'écriture exacte d'abord : son flottant n'a pas les arrondis de f(x)
+		const exact = computeYValue(formulaAt(bv.x), variable, bv.x);
+		return { ...bv, exact, y: evaluateToNumber(exact) ?? bv.y };
+	});
 
 	// Get y-values from local extrema
 	const localMinima = localExtrema.filter(
@@ -295,37 +308,48 @@ export function classifyGlobalExtrema(
 	if (unbounded.above) globalMaxValue = Infinity;
 	if (unbounded.below) globalMinValue = -Infinity;
 
+	const best = { minimum: reached(globalMinValue), maximum: reached(globalMaxValue) };
+
+	/** La valeur atteinte (ou la limite) qui vaut l'extremum global, avec son écriture exacte. */
+	function reached(value: number): ComparedValue {
+		const local = localExtrema.find((e) => e.yApproximate === value);
+		if (local !== undefined) return { approximate: value, exact: local.y };
+		const end = boundaryValues.find((bv) => bv.y === value && bv.attained !== false);
+		return { approximate: value, exact: end?.exact };
+	}
+
 	// Build the result array with upgraded types
 	const result: ExtremumInfo[] = [];
 
 	for (const extremum of localExtrema) {
-		const isGlobalMin =
-			(extremum.type === 'local_minimum' || extremum.type === 'global_minimum') &&
-			extremum.yApproximate !== undefined &&
-			Math.abs(extremum.yApproximate - globalMinValue) < 1e-10;
-
-		const isGlobalMax =
-			(extremum.type === 'local_maximum' || extremum.type === 'global_maximum') &&
-			extremum.yApproximate !== undefined &&
-			Math.abs(extremum.yApproximate - globalMaxValue) < 1e-10;
-
+		const value: ComparedValue | null =
+			extremum.yApproximate === undefined
+				? null
+				: { approximate: extremum.yApproximate, exact: extremum.y };
 		let newType = extremum.type;
-		if (isGlobalMin) {
+		if (
+			(extremum.type === 'local_minimum' || extremum.type === 'global_minimum') &&
+			value !== null &&
+			sameImage(value, best.minimum)
+		) {
 			newType = 'global_minimum';
-		} else if (isGlobalMax) {
+		} else if (
+			(extremum.type === 'local_maximum' || extremum.type === 'global_maximum') &&
+			value !== null &&
+			sameImage(value, best.maximum)
+		) {
 			newType = 'global_maximum';
 		}
-
-		result.push({
-			...extremum,
-			type: newType
-		});
+		result.push({ ...extremum, type: newType });
 	}
 
-	// Add boundary points as global extrema if they are the global min/max
-	// and no local extremum matches
-	const hasGlobalMinInLocal = result.some((e) => e.type === 'global_minimum');
-	const hasGlobalMaxInLocal = result.some((e) => e.type === 'global_maximum');
+	// Une borne fermée où la valeur globale est atteinte est un extremum global,
+	// même si un extremum intérieur l'atteint aussi : x³ − 3x sur [−2 ; 3] vaut −2
+	// en −2 et en 1 (V200, David, 2026-12-25). Déjà citée : une seule fois.
+	const citedAt = (x: number, type: ExtremumType) =>
+		result.some(
+			(e) => e.type === type && e.xApproximate !== undefined && Math.abs(e.xApproximate - x) < 1e-10
+		);
 
 	// ⚠️ Seules les bornes FERMÉES sont des valeurs atteintes. Une limite finie
 	// en une borne ouverte ou infinie compte pour la comparaison (un maximum
@@ -333,32 +357,28 @@ export function classifyGlobalExtrema(
 	// extremum : mesuré avant, `x ln(x)` annonçait « Maximum global :
 	// f(0) = 0 », 0 hors du domaine, et `ln(x)/x` « Minimum global : f(+∞) ».
 	for (const bv of boundaryValues.filter((value) => value.attained !== false)) {
-		if (!hasGlobalMinInLocal && Math.abs(bv.y - globalMinValue) < 1e-10) {
-			const yNode = computeYValue(expr, variable, bv.x);
+		const at = endpointToNumber(bv.x);
+		const y = bv.exact ?? computeYValue(formulaAt(bv.x), variable, bv.x);
+		const value: ComparedValue = { approximate: bv.y, exact: y };
+		for (const [type, target] of [
+			['global_minimum', best.minimum],
+			['global_maximum', best.maximum]
+		] as const) {
+			if (citedAt(at, type) || !sameImage(value, target)) continue;
 			result.push({
 				x: bv.x,
 				xApproximate: evaluateToNumber(bv.x) ?? undefined,
-				y: yNode,
+				y,
 				yApproximate: bv.y,
-				type: 'global_minimum',
-				exact: true
-			});
-		}
-
-		if (!hasGlobalMaxInLocal && Math.abs(bv.y - globalMaxValue) < 1e-10) {
-			const yNode = computeYValue(expr, variable, bv.x);
-			result.push({
-				x: bv.x,
-				xApproximate: evaluateToNumber(bv.x) ?? undefined,
-				y: yNode,
-				yApproximate: bv.y,
-				type: 'global_maximum',
+				type,
 				exact: true
 			});
 		}
 	}
 
-	return result;
+	// De gauche à droite, comme le tableau (tri stable : minimum avant maximum)
+	const abscissa = (e: ExtremumInfo) => e.xApproximate ?? Number.POSITIVE_INFINITY;
+	return result.sort((a, b) => (abscissa(a) === abscissa(b) ? 0 : abscissa(a) - abscissa(b)));
 }
 
 /**
@@ -600,6 +620,58 @@ function getBoundaryValues(
 	}
 
 	return values;
+}
+
+/** Une image à comparer : sa valeur flottante, et son écriture exacte si elle est connue. */
+interface ComparedValue {
+	readonly approximate: number;
+	readonly exact?: MathNode;
+}
+
+/** Écart relatif sous lequel deux flottants demandent un calcul exact. */
+const CLOSE = 1e-9;
+/** Écart relatif d'arrondi. */
+const ROUNDING = 1e-10;
+
+/**
+ * Deux images sont-elles égales ? Loin l'une de l'autre en flottants : non.
+ * Proches : la différence EXACTE tranche quand elle se réduit à 0
+ * (−4·10⁹√2 calculé de deux façons) ou à un produit sans somme, dont le
+ * flottant est fiable (1600/e⁴⁰ n'est pas 0) ; sinon, l'arrondi.
+ */
+function sameImage(a: ComparedValue, b: ComparedValue): boolean {
+	if (!Number.isFinite(a.approximate) || !Number.isFinite(b.approximate)) return false;
+	const gap = Math.abs(a.approximate - b.approximate);
+	const scale = Math.max(1, Math.abs(a.approximate), Math.abs(b.approximate));
+	if (gap > CLOSE * scale) return false;
+	if (a.exact !== undefined && b.exact !== undefined) {
+		const difference = exactDifference(a.exact, b.exact);
+		const value = difference === null ? null : evaluateToNumber(difference);
+		if (value === 0) return true;
+		if (difference !== null && value !== null && !hasSum(difference)) return false;
+	}
+	return gap < ROUNDING * scale;
+}
+
+/** a − b, réduite ; `null` si elle ne se calcule pas. */
+function exactDifference(a: MathNode, b: MathNode): MathNode | null {
+	const difference = subtract(a, b);
+	try {
+		const result = evaluate(difference, { mode: 'exact' });
+		return exactImageToShow(difference, result.status === 'value' ? result.node : null);
+	} catch {
+		return null;
+	}
+}
+
+/** Une somme ou une différence dans l'expression : son flottant peut n'être qu'un arrondi. */
+function hasSum(node: MathNode): boolean {
+	let found = false;
+	mapNode(node, (current) => {
+		if (isAddition(current) || isSubtraction(current)) found = true;
+		return current;
+	});
+	return found;
 }
 
 /**

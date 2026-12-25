@@ -192,19 +192,15 @@ describe('C10b-2 — Q-C10b2-1 (a) : un extremum manqué par l’étude → rép
 // =============================================================================
 
 describe('C10b-2 — Q-C10b2-2 (a) : dérivée non calculable', () => {
-	it.each(['abs(x-2)', '|x-2|'])('%s dans ]-10 ; 10[ : minimum local f(2) ≈ 0', (expression) => {
-		const result = run(`.variations ${expression} dans ]-10;10[`);
-		expect(result.error?.message).toBeUndefined();
+	// |x − 2| s'étudie exactement depuis V194 (a) (2026-12-25) : voir
+	// `variations-lot-registre.test.ts`. √|x| (pente infinie en 0) reste approchée.
+	it('sqrt(abs(x)) dans ]-10 ; 10[ : minimum local f(0) ≈ 0', () => {
+		const result = run('.variations sqrt(abs(x)) dans ]-10;10[');
 		expect(result.approached).toBe(true);
 		expect(result.output).toBe(
-			'Je ne sais pas étudier le signe de la dérivée ; extremums approchés : minimum local : f(2) ≈ 0'
+			'Je ne sais pas étudier le signe de la dérivée ; extremums approchés : minimum local : f(0) ≈ 0'
 		);
-		const points = described(result);
-		expect(points).toHaveLength(1);
-		expect(points[0].x).toBeCloseTo(2, 8);
-		expect(points[0].y).toBeCloseTo(0, 8);
-		expect(points[0].extremum).toBe('local_minimum');
-		expect(points[0].exact).toBe(false);
+		expect(described(result)).toEqual([{ x: 0, y: 0, extremum: 'local_minimum', exact: false }]);
 	});
 
 	it('V194 : l’Atelier répond au lieu de « Je n’ai pas su lire »', () => {
@@ -216,14 +212,14 @@ describe('C10b-2 — Q-C10b2-2 (a) : dérivée non calculable', () => {
 	});
 
 	it('sans intervalle : refus qui demande un intervalle', () => {
-		const result = run('.variations abs(x-2)');
+		const result = run('.variations sqrt(abs(x))');
 		expect(result.success).toBe(false);
 		expect(result.error?.message).toBe(
-			'Je ne sais pas étudier le signe de la dérivée : donne un intervalle pour des extremums approchés, comme .variations abs(x-2) dans ]-10 ; 10[.'
+			'Je ne sais pas étudier le signe de la dérivée : donne un intervalle pour des extremums approchés, comme .variations sqrt(abs(x)) dans ]-10 ; 10[.'
 		);
 		const shown = runInput(
 			{ atelier: new Atelier(), engine: new WebReplEngine() },
-			'.variations abs(x-2)'
+			'.variations sqrt(abs(x))'
 		);
 		expect(shown.kind).toBe('refus');
 		if (shown.kind === 'refus') expect(shown.message).toContain('donne un intervalle');
@@ -293,18 +289,18 @@ describe('C10b-2 — trop d’extremums pour l’étude exacte', () => {
 // =============================================================================
 
 describe('C10b-2 — revue : la réponse approchée', () => {
-	it('abs(x-2) dans [0 ; 5] : les bornes fermées sont des maximums locaux', () => {
-		const result = run('.variations abs(x-2) dans [0;5]');
+	it('sqrt(abs(x-1)) dans [0 ; 5] : les bornes fermées sont des maximums locaux', () => {
+		const result = run('.variations sqrt(abs(x-1)) dans [0;5]');
 		expect(result.approached).toBe(true);
 		expect(described(result)).toEqual([
-			{ x: 0, y: 2, extremum: 'local_maximum', exact: false },
-			{ x: expect.closeTo(2, 6), y: expect.closeTo(0, 6), extremum: 'local_minimum', exact: false },
-			{ x: 5, y: 3, extremum: 'local_maximum', exact: false }
+			{ x: 0, y: 1, extremum: 'local_maximum', exact: false },
+			{ x: expect.closeTo(1, 6), y: expect.closeTo(0, 3), extremum: 'local_minimum', exact: false },
+			{ x: 5, y: 2, extremum: 'local_maximum', exact: false }
 		]);
 	});
 
-	it('abs(x-2) dans ]0 ; 5[ : aucune borne', () => {
-		const result = run('.variations abs(x-2) dans ]0;5[');
+	it('sqrt(abs(x-1)) dans ]0 ; 5[ : aucune borne', () => {
+		const result = run('.variations sqrt(abs(x-1)) dans ]0;5[');
 		expect(described(result).map((p) => p.extremum)).toEqual(['local_minimum']);
 	});
 
@@ -320,7 +316,6 @@ describe('C10b-2 — revue : la réponse approchée', () => {
 	});
 
 	it.each([
-		['abs(x^2-1)', 'maximum local : f(0) ≈ 1'],
 		['abs(x)+sqrt(1-x^2)', 'minimum local : f(0) ≈ 1'],
 		['sqrt(abs(x))', 'minimum local : f(0) ≈ 0']
 	])('%s : abscisse 0 écrite 0, jamais en notation scientifique', (expression, expected) => {
@@ -335,8 +330,8 @@ describe('C10b-2 — revue : la réponse approchée', () => {
 	});
 
 	it.each([
-		['abs(x-1)*exp(x) dans ]-5;40[', ['local_maximum', 'local_minimum'], [0, 1]],
-		['abs(x-1)+exp(x) dans ]-5;40[', ['local_minimum'], [0]],
+		['abs(x-1)*exp(x) dans ]-5;40[', ['local_maximum', 'global_minimum'], [0, 1]],
+		['abs(x-1)+exp(x) dans ]-5;40[', ['global_minimum'], [0]],
 		['abs(x-2)+1/(x-0.3) dans ]-10;10[', ['local_minimum'], [2]]
 	] as const)(
 		'%s : une très grande valeur ailleurs (exponentielle, pôle) n’aveugle pas le balayage',
@@ -368,11 +363,12 @@ describe('C10b-2 — revue : la réponse approchée', () => {
 	);
 
 	it('abs(x) dans ]-10⁶ ; 10⁶[ et abs(sin(x)) : ni abscisse ni ordonnée en notation scientifique', () => {
-		expect(run('.variations abs(x) dans ]-1000000;1000000[').output).toContain(
+		expect(run('.variations sqrt(abs(x)) dans ]-1000000;1000000[').output).toContain(
 			'minimum local : f(0) ≈ 0'
 		);
 		const sine = run('.variations abs(sin(x)) dans ]-10;10[');
-		expect(sine.output).not.toContain('10⁻');
+		// `lim (x → 10⁻)` est une limite à gauche, pas une notation scientifique
+		expect(sine.output).not.toMatch(/×\s*10⁻/);
 		expect(sine.output).not.toContain('10^');
 	});
 

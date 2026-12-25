@@ -21,6 +21,7 @@ import {
 	isDelimiter,
 	isDivision,
 	isFunction,
+	isMathConstant,
 	isMultiplication,
 	isNumber,
 	isOpposite,
@@ -398,13 +399,37 @@ function integerRoot(n: bigint, k: number): bigint | null {
 // Outils
 // =============================================================================
 
-/** `exp(u)` → `e^{u}` : l'écriture que `tidy` sait mettre au propre (e^{−1} → 1/e). */
+/**
+ * `exp(u)` → `e^{u}` : l'écriture que `tidy` sait mettre au propre (e^{−1} → 1/e) ;
+ * `(1/e)^{u}` → `e^{−u}` (l'image de x^x en 1/e, V201).
+ */
 function toEulerPowers(node: MathNode): MathNode {
-	return mapNode(node, (current) =>
-		isFunction(current) && current.name === 'exp' && current.args.length === 1
-			? superscript(euler(), current.args[0])
-			: current
-	);
+	return mapNode(node, (current) => {
+		if (isFunction(current) && current.name === 'exp' && current.args.length === 1) {
+			return superscript(euler(), current.args[0]);
+		}
+		if (isSuperscript(current) && isInverseOfEuler(current.base)) {
+			return superscript(euler(), opposite(current.superscript));
+		}
+		return current;
+	});
+}
+
+/** `1/e` ou `e^{−1}`, parenthèses comprises. */
+function isInverseOfEuler(node: MathNode): boolean {
+	if (isDelimiter(node)) return isInverseOfEuler(node.content);
+	if (isDivision(node)) return isOne(node.numerator) && isEuler(node.denominator);
+	if (!isSuperscript(node) || !isEuler(node.base)) return false;
+	const exponent = rationalOf(node.superscript);
+	return exponent !== null && exponent.n === -1n && exponent.d === 1n;
+}
+
+function isEuler(node: MathNode): boolean {
+	return isMathConstant(node) && node.constant === 'euler';
+}
+
+function isOne(node: MathNode): boolean {
+	return isNumber(node) && node.value === '1';
 }
 
 /** La forme normale réécrite, `null` si `normalize` lève une exception. */

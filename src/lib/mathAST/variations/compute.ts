@@ -43,6 +43,7 @@ import { singlePeriodicFamily } from '../domain/periodic-families';
 import { containsValue, excludePoints, intersect, isEmpty } from '../domain/algebra';
 import { assertDomainResolved, DomainUnresolvedError } from '../domain/errors';
 import { analyzeSign } from '../sign';
+import { absoluteValueStudy } from './absolute-value';
 import { displayedDerivatives } from './display';
 import { isDivision, isMultiplication, isOpposite } from '../guards';
 import { findCriticalPointsWithStatus, sortCriticalPoints } from './critical-points';
@@ -206,6 +207,12 @@ export function computeVariations(rawExpr: MathNode, options?: VariationOptions)
 			opts.verbosity
 		);
 	} catch (err) {
+		// |u| : la fonction s'étudie morceau par morceau, là où u garde un signe
+		// (V194). Une étape qui ne se sait pas : le refus d'avant.
+		if (periodicCuts === undefined && !naturalDomainUndetermined) {
+			const study = absoluteValueStudy(rawExpr, variable, domain, opts, computeVariations);
+			if (study !== null) return study;
+		}
 		throw new DerivativeFailureError(
 			expr,
 			err instanceof Error ? err.message : 'Differentiation failed'
