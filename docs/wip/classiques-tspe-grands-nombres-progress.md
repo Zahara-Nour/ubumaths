@@ -8,11 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : sept exercices écrits (guidé et autonome, deux langues), pages relues, simulation prod et essai local réussis ; PR ouverte.
-- **Prochaine action** : merger la PR, puis après le geste de David : contrôle en base, PDF, ligne du lot, archivage.
-- **En attente de David** : après le merge, depuis le dépôt principal à jour, `! pnpm classiques:creer data/fiches/classiques-tspe-grands-nombres --publier`.
+- **État** : sept exercices écrits (guidé et autonome, deux langues), pages relues, simulation prod et essai local réussis ; mergé (#4618, 2026-12-25).
+- **Prochaine action** : après le geste de David : contrôle en base, PDF, ligne du lot, archivage.
+- **En attente de David** : depuis le dépôt principal, `! pnpm classiques:creer data/fiches/classiques-tspe-grands-nombres --publier`.
 - **Pièges** : la notion de l'arbre est « Sommes et concentration » : les fiches s'appellent « Sommes et concentration · … ».
-- **Worktree** : `../ubumaths-wt-classiques-tspe-grands-nombres`, branche `feat/classiques-tspe-grands-nombres`.
+- **Worktree** : retiré au merge ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
@@ -40,5 +40,5 @@ status: en cours
 - [x] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (2 exercices, 2 variantes autonomes), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
+- [x] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
