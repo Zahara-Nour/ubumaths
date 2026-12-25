@@ -2328,8 +2328,8 @@ l'a corrigé.
   valeur fausse : `(x+1)/π → x/π + 1/π` et `(x+1)/√2 → ½√2x + √2/2`, deux écritures (le
   coefficient ne passe devant que pour un dénominateur entier) ; `√8(x+1) → 2√2x + 2√2` ;
   ordre d'une somme d'exponentielles (`.développer eˣ(e^{2x} + 1 + e^{3x})` → `e^{3x} + eˣ +
-e^{4x}`) ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le bouton « Simplifier pour x ≠ 0 »
-  donne `−x + 1`, sans étapes, chantier tidy-conditions). `√x√x` → rien à développer (produit
+e^{4x}`) ; `x(1/x − 1) → −x + x/x` (voulu, David, 2026-12-25, V78 : `x/x` ne devient
+  pas 1 sans condition ; dans l'atelier, le bouton « Simplifier pour x ≠ 0 » donne `−x + 1`). `√x√x` → rien à développer (produit
   sans parenthèse), mais `√x³√x → (√x)⁴` (une puissance de racine déjà écrite) et
   `∛x∛x → (∛x)²` se regroupent encore.
 - Laissés par le § 4.2 de tidy-conditions (2026-10-26, `domainChanges` par ensembles), aucune

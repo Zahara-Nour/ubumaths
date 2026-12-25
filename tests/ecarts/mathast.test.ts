@@ -95,16 +95,6 @@ describe('V48 — 2x³/x < 2 : une étape annonce la valeur interdite 0', () => 
 // Écarts du tri du 2026-11-24 (docs/wip/ecarts-tri/mathast-a.md et mathast-b.md)
 // =============================================================================
 
-describe('V78 — développer x(1/x − 1) ne laisse pas x/x sur la ligne', () => {
-	it('la réponse ne contient pas la fraction x/x', () => {
-		const latex = latexOf(run('.developper x(\\frac{1}{x}-1)'));
-
-		// Aujourd'hui `-x + \dfrac{x}{x}`.
-		expect(latex).not.toBe('');
-		expect(latex).not.toContain('\\dfrac{x}{x}');
-	});
-});
-
 describe('V79 — développer √x³·√x ne rend pas (√x)⁴', () => {
 	it('rend x², ou garde l’écriture tapée', () => {
 		const latex = latexOf(run('.developper \\sqrt{x}^3\\sqrt{x}'));

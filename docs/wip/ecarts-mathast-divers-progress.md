@@ -1,7 +1,7 @@
 ---
 title: Lot d'écarts mathast-divers
 date: 2026-12-25
-status: en cours — PR 1 (#4640) mergée, V34 codé, V78 attend David
+status: en cours — PR 1 (#4640) mergée, V34 codé, V79 attend David
 ---
 
 # Lot `mathast-divers`
@@ -11,8 +11,8 @@ status: en cours — PR 1 (#4640) mergée, V34 codé, V78 attend David
 _Mis à jour le 2026-12-25._
 
 - **État** : PR 1 = #4640 mergée le 2026-12-25, M39, M80, L15, L25, L66, L72 barrés au registre. V34 codé sur `fix/ecarts-mathast-visibles`, pas encore relu. V102 et L68 déjà clos.
-- **Prochaine action** : V78 dès la réponse de David, puis V79, V83, V87, V97, L67, dans la même PR 2 ; revue Opus avant de l'ouvrir.
-- **En attente de David** : V78, posée le 2026-12-25. Tranché : V34 (2026-12-25), les termes sans i d'abord, avec des lettres aussi.
+- **Prochaine action** : V79 dès la réponse de David, puis V83, V87, V97, L67, dans la même PR 2 ; revue Opus avant de l'ouvrir.
+- **En attente de David** : V79 : garder `(√x)⁴` sur la ligne et ajouter un bouton « x², pour x ⩾ 0 » ? Posée le 2026-12-25. Tranché le 2026-12-25 : V34, les termes sans i d'abord, avec des lettres aussi ; V78, voulu, rien ne change.
 - **Pièges** : V87, l'ordre `√2 − 1 − √3` suit Q14 (décision du 2026-10-26), seule la phrase de l'étape est fausse ; V78, `x/x` gardé sur la ligne suit S3 (2026-10-23).
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-visibles`, `fix/ecarts-mathast-visibles`.
 
