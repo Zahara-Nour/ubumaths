@@ -249,8 +249,12 @@ export function generateTypst(ast: DocumentNode, options: TypstTranspilerOptions
  *    `w` = numéro le plus large de la liste, dont la place est réservée (comme `enum`) ;
  *    `tete` = premier paragraphe collé au bloc qui le suit, numéro compris (sinon
  *    le numéro resterait seul sur sa ligne, au-dessus du bloc collé) ;
+ *    `avant` = numéros des questions qui commencent par cet item (« 3) a) … »), du
+ *    plus extérieur au plus proche, avec leur largeur réservée : écrits à gauche du
+ *    sien, sur la même ligne de base (une fraction la fait descendre, V387) ;
  *  - `ubu-item-bloc` : item qui commence par un bloc (formule centrée, cercle…),
- *    numéro posé (`place`) à gauche de ce bloc, à sa hauteur ;
+ *    numéro posé (`place`) à gauche de ce bloc, à sa hauteur ; numéro vide si le
+ *    premier sous-item le porte (`avant`) ;
  *  - un titre d'exercice collé à l'énoncé ne suit le début de l'énoncé, parti sur
  *    la page suivante, que si le premier morceau de l'énoncé est VIDE (Typst 0.13,
  *    mesuré au compilateur de prod, chantier coupures-pdf § 5). Un `block` qui
@@ -274,7 +278,7 @@ export function generateTypst(ast: DocumentNode, options: TypstTranspilerOptions
 const PDF_READABILITY_HEADER = [
 	'#show math.equation.where(block: false): set text(top-edge: "bounds", bottom-edge: "bounds")',
 	'#let ubu-colle() = { let m = query(selector(<ubu-coupure>).before(here())); if m.len() == 0 { return true }; let d = m.last(); let w = if page.flipped { page.height } else { page.width }; type(w) != length or d.location().position().x + 2 * d.value > w }',
-	'#let ubu-item(num, body, w: "a)", tete: none) = { block(sticky: true, above: 1.5em, below: 0pt); v(0pt, weak: true); context { let n = measure(w).width + 0.5em; let ligne(x) = [#h(-n)#box(width: n - 0.5em, align(end, num))#h(0.5em)#x]; pad(left: n, if tete == none { ligne(body) } else { block(sticky: ubu-colle(), ligne(tete)); body }) }; v(0pt, weak: true); block(above: 0pt, below: 1.5em) }',
+	'#let ubu-item(num, body, w: "a)", tete: none, avant: ()) = { block(sticky: true, above: 1.5em, below: 0pt); v(0pt, weak: true); context { let n = measure(w).width + 0.5em; let d = 0.5em; let devant = []; for (m, l) in avant.rev() { let r = d + measure(m).width; devant = [#h(-r)#m#h(d)] + devant; d += measure(l).width + 0.5em }; let ligne(x) = [#h(-n)#devant#box(width: n - 0.5em, align(end, num))#h(0.5em)#x]; pad(left: n, if tete == none { ligne(body) } else { block(sticky: ubu-colle(), ligne(tete)); body }) }; v(0pt, weak: true); block(above: 0pt, below: 1.5em) }',
 	'#let ubu-item-bloc(num, body, w: "a)") = { block(sticky: true, above: 1.5em, below: 0pt); v(0pt, weak: true); context { let n = measure(w).width + 0.5em; pad(left: n, { block(sticky: true, above: 0pt, below: 0pt, place(top + left, dx: -n, box(width: n - 0.5em, align(end, num)))); v(0pt, weak: true); body }) }; v(0pt, weak: true); block(above: 0pt, below: 1.5em) }',
 	...CODE_TYPST_DEFINITIONS,
 	'// ubumark: fin de l’en-tête',
@@ -824,6 +828,19 @@ function widestLabel(pattern: string, first: number, last: number): string {
 }
 
 /**
+ * L'élément commence-t-il par une liste dont la première ligne est du texte
+ * (« 3) a) … », à toute profondeur) ? Son numéro s'écrit alors dans cette ligne.
+ */
+function startsWithSubItemLine(item: ListItemNode): boolean {
+	const first = item.children[0];
+	if (first?.type !== 'list') return false;
+	const subItem = first.items[0];
+	return (
+		subItem?.children[0]?.type === 'paragraph' || (!!subItem && startsWithSubItemLine(subItem))
+	);
+}
+
+/**
  * Generate list node with depth tracking for proper numbering
  *
  * Uses numbered lists for ordered, bullet lists for unordered.
@@ -833,6 +850,8 @@ function widestLabel(pattern: string, first: number, last: number): string {
  * @param options - Generator options
  * @param enumerateDepth - Current enumerate depth (only increments for ordered lists)
  * @param afterItem - Posé à la fin de chaque élément (questions, `afterQuestion`)
+ * @param outerNumbers - Numéros (et largeurs, en Typst) des éléments qui commencent par
+ *   cette liste, écrits dans la première ligne de son premier élément
  * @returns Typst list
  */
 function generateList(
@@ -841,7 +860,8 @@ function generateList(
 	enumerateDepth: number = 0,
 	afterItem?: (index: number) => string,
 	stickyLast = false,
-	chained = false
+	chained = false,
+	outerNumbers: string[] = []
 ): string {
 	// Calculate new depth: only ordered lists increment enumerate depth
 	const newDepth = node.ordered ? enumerateDepth + 1 : enumerateDepth;
@@ -854,7 +874,12 @@ function generateList(
 		? widestLabel(pattern, startNumber, startNumber + node.items.length - 1)
 		: '•';
 	const items = node.items.map((item: ListItemNode, index: number) => {
-		const label = `${node.ordered ? `numbering("${pattern}", ${startNumber + index})` : '[•]'}, w: "${widest}"`;
+		const number = node.ordered ? `numbering("${pattern}", ${startNumber + index})` : '[•]';
+		const outer = index === 0 ? outerNumbers : [];
+		// Numéro confié au premier sous-élément, avec ceux déjà reçus
+		const delegated = startsWithSubItemLine(item);
+		const label = `${delegated ? '[]' : number}, w: "${widest}"`;
+		const before = !delegated && outer.length > 0 ? `, avant: (${outer.join(', ')},)` : '';
 		// Fin de l'élément, après ses sous-éléments (cadre de réponse d'une question)
 		const after = afterItem?.(index) ?? '';
 		// Le cadre n'est jamais séparé de ce qui le précède : élément d'un seul bloc,
@@ -870,7 +895,8 @@ function generateList(
 			options,
 			newDepth,
 			after !== '' && !unbreakable,
-			head !== ''
+			head !== '',
+			delegated ? [...outer, `(${number}, "${widest}")`] : []
 		);
 		// Élément qui commence par une chaîne (sous-question « 1) a) … », titre) : son
 		// numéro est collé à elle, le marqueur de la chaîne passe donc devant l'élément.
@@ -887,7 +913,7 @@ function generateList(
 		// coupure devant l'élément, sauf pour le premier d'une liste qui continue
 		// une chaîne (liste collée au paragraphe qui l'introduit)
 		const marker = (head !== '' || opensChain) && !(index === 0 && chained);
-		return { helper, num: label + head, content, unbreakable, sticky, marker };
+		return { helper, num: label + before + head, content, unbreakable, sticky, marker };
 	});
 
 	// `:colonnes N` : grille lue en lignes (a) b) / c) d)). `columns()` de Typst ne se
@@ -924,7 +950,8 @@ function generateListItemContent(
 	options: ResolvedTypstTranspilerOptions,
 	currentDepth: number,
 	stickyLast = false,
-	afterHead = false
+	afterHead = false,
+	outerNumbers: string[] = []
 ): string {
 	const blocks: string[] = [];
 
@@ -942,7 +969,15 @@ function generateListItemContent(
 
 		if (child.type === 'list') {
 			// Nested list - generate with current depth
-			const listContent = generateList(child, options, currentDepth, undefined, sticky, chained);
+			const listContent = generateList(
+				child,
+				options,
+				currentDepth,
+				undefined,
+				sticky,
+				chained,
+				i === 0 ? outerNumbers : []
+			);
 			// Add blank line before nested list if there's content before it
 			if (blocks.length > 0) {
 				blocks.push('\n' + listContent);

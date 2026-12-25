@@ -502,7 +502,10 @@ bloc qui part en entier. D'où `ubu-item` / `ubu-item-bloc` : `context` puis `pa
 précédés d'un bloc vide collé qui emmène la trace du `context` ; l'espacement de l'item (1,5em, le
 plus grand l'emporte sur celui du voisin) porté par deux blocs vides de hauteur nulle, `v(0pt, weak:
 true)` annulant l'espacement du gabarit entre eux et le contenu ; `ubu-item-bloc` pose son numéro par
-`place` (la grille laissait une trace). La tête collée (`tete:`) reste dans le même `pad` que le
+`place` (la grille laissait une trace). Question qui commence par sa sous-question (« 3) a) … ») :
+« 3) » s'écrit dans la première ligne de « a) » (`avant:` d'`ubu-item`, à toute profondeur), sinon
+une fraction en tête de a) le laissait plus haut (V387, `numero-sous-question-typst.test.ts`) ; si
+a) commence lui-même par un bloc, les deux numéros restent posés en haut. La tête collée (`tete:`) reste dans le même `pad` que le
 corps : un dessin en tête d'un `pad` à part ne la laissait pas le suivre. En tête d'un document qui
 suit un titre d'exercice (`chainedStart`) : bloc vide collé (`CHAINED_START_TYPST`) pour un énoncé
 qui commence par un dessin. Espacements identiques au point près (test contre l'ancienne
@@ -510,7 +513,7 @@ définition). Effet de bord accepté par David : le texte des questions est dés
 le reste de la fiche (l'ancienne définition le laissait souvent en drapeau). Tests :
 `coupures-colonnes.test.ts`, le dessin `cetz` y est imité par un `layout` centré (hors réseau).
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-25._
 
 ### Marques en ligne propres à ubumark
 
