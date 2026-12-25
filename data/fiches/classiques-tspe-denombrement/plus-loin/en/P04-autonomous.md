@@ -5,20 +5,24 @@ We take a prime number ~p~ and an integer $a\geqslant1$. We will prove that ~p~ 
 **Necklaces.** We close a row to make a necklace. Two rows give the same necklace, up to a rotation, when they are in the same family. On the figure, we read BBOBO clockwise starting from the top bead, and BOBOB starting from the next one.
 
 ```figure
-fenetre: -2.6 ; 2.6 ; -2.3 ; 2.6
+fenetre: -2.2 ; 2.2 ; -1.9 ; 2.2
 description: A circular necklace of 5 beads. Clockwise from the top: blue, blue, orange, blue, orange, marked with the letters B, B, O, B, O.
 ---
-cercle(point(0, 0, visible=faux), rayon=1.5, couleur="gris", epaisseur=2)
-cercle(point(0, 1.500, visible=faux), rayon=0.3, couleur="bleu", remplissage="bleu", opacite_fond=1)
-texte(0, 2.150, "B", couleur="bleu")
-cercle(point(1.427, 0.464, visible=faux), rayon=0.3, couleur="bleu", remplissage="bleu", opacite_fond=1)
-texte(2.045, 0.664, "B", couleur="bleu")
-cercle(point(0.882, -1.214, visible=faux), rayon=0.3, couleur="orange", remplissage="orange", opacite_fond=1)
-texte(1.264, -1.739, "O", couleur="orange")
-cercle(point(-0.882, -1.214, visible=faux), rayon=0.3, couleur="bleu", remplissage="bleu", opacite_fond=1)
-texte(-1.264, -1.739, "B", couleur="bleu")
-cercle(point(-1.427, 0.464, visible=faux), rayon=0.3, couleur="orange", remplissage="orange", opacite_fond=1)
-texte(-2.045, 0.664, "O", couleur="orange")
+segment(point(0.291, 1.288, visible=faux), point(1.135, 0.675, visible=faux), couleur="gris", epaisseur=2)
+segment(point(1.315, 0.121, visible=faux), point(0.993, -0.871, visible=faux), couleur="gris", epaisseur=2)
+segment(point(0.522, -1.214, visible=faux), point(-0.522, -1.214, visible=faux), couleur="gris", epaisseur=2)
+segment(point(-0.993, -0.871, visible=faux), point(-1.315, 0.121, visible=faux), couleur="gris", epaisseur=2)
+segment(point(-1.135, 0.675, visible=faux), point(-0.291, 1.288, visible=faux), couleur="gris", epaisseur=2)
+cercle(point(0, 1.5, visible=faux), rayon=0.36, couleur="bleu", epaisseur=3)
+texte(0, 1.5, "B", couleur="bleu")
+cercle(point(1.427, 0.464, visible=faux), rayon=0.36, couleur="bleu", epaisseur=3)
+texte(1.427, 0.464, "B", couleur="bleu")
+cercle(point(0.882, -1.214, visible=faux), rayon=0.36, couleur="orange", epaisseur=3)
+texte(0.882, -1.214, "O", couleur="orange")
+cercle(point(-0.882, -1.214, visible=faux), rayon=0.36, couleur="bleu", epaisseur=3)
+texte(-0.882, -1.214, "B", couleur="bleu")
+cercle(point(-1.427, 0.464, visible=faux), rayon=0.36, couleur="orange", epaisseur=3)
+texte(-1.427, 0.464, "O", couleur="orange")
 ```
 
 1. **The size of the families.** For rows of ~4~ beads, compare the family of BBOO and that of BOBO. Now suppose that ~p~ is prime. Prove that a row whose beads are not all of the same colour has a family of exactly ~p~ rows. You may let ~s~ be the smallest integer, between ~1~ and ~p~, such that shifting by ~s~ gives the row again, and write the Euclidean division of ~p~ by ~s~.

@@ -7,20 +7,24 @@ On prend un nombre premier ~p~ et un entier $a\geqslant1$. On doit à Pierre de 
 **Le collier.** On ferme une rangée pour former un collier. Deux rangées donnent le même collier, à une rotation près, quand elles sont dans la même famille. Sur la figure, on lit dans le sens des aiguilles d'une montre. À partir de la perle du haut, on lit BBOBO ; à partir de la suivante, on lit BOBOB, qui est de la même famille.
 
 ```figure
-fenetre: -2.6 ; 2.6 ; -2.3 ; 2.6
+fenetre: -2.2 ; 2.2 ; -1.9 ; 2.2
 description: Un collier circulaire de 5 perles. Dans le sens des aiguilles d'une montre, à partir du haut : bleu, bleu, orange, bleu, orange, repérées par les lettres B, B, O, B, O.
 ---
-cercle(point(0, 0, visible=faux), rayon=1.5, couleur="gris", epaisseur=2)
-cercle(point(0, 1.500, visible=faux), rayon=0.3, couleur="bleu", remplissage="bleu", opacite_fond=1)
-texte(0, 2.150, "B", couleur="bleu")
-cercle(point(1.427, 0.464, visible=faux), rayon=0.3, couleur="bleu", remplissage="bleu", opacite_fond=1)
-texte(2.045, 0.664, "B", couleur="bleu")
-cercle(point(0.882, -1.214, visible=faux), rayon=0.3, couleur="orange", remplissage="orange", opacite_fond=1)
-texte(1.264, -1.739, "O", couleur="orange")
-cercle(point(-0.882, -1.214, visible=faux), rayon=0.3, couleur="bleu", remplissage="bleu", opacite_fond=1)
-texte(-1.264, -1.739, "B", couleur="bleu")
-cercle(point(-1.427, 0.464, visible=faux), rayon=0.3, couleur="orange", remplissage="orange", opacite_fond=1)
-texte(-2.045, 0.664, "O", couleur="orange")
+segment(point(0.291, 1.288, visible=faux), point(1.135, 0.675, visible=faux), couleur="gris", epaisseur=2)
+segment(point(1.315, 0.121, visible=faux), point(0.993, -0.871, visible=faux), couleur="gris", epaisseur=2)
+segment(point(0.522, -1.214, visible=faux), point(-0.522, -1.214, visible=faux), couleur="gris", epaisseur=2)
+segment(point(-0.993, -0.871, visible=faux), point(-1.315, 0.121, visible=faux), couleur="gris", epaisseur=2)
+segment(point(-1.135, 0.675, visible=faux), point(-0.291, 1.288, visible=faux), couleur="gris", epaisseur=2)
+cercle(point(0, 1.5, visible=faux), rayon=0.36, couleur="bleu", epaisseur=3)
+texte(0, 1.5, "B", couleur="bleu")
+cercle(point(1.427, 0.464, visible=faux), rayon=0.36, couleur="bleu", epaisseur=3)
+texte(1.427, 0.464, "B", couleur="bleu")
+cercle(point(0.882, -1.214, visible=faux), rayon=0.36, couleur="orange", epaisseur=3)
+texte(0.882, -1.214, "O", couleur="orange")
+cercle(point(-0.882, -1.214, visible=faux), rayon=0.36, couleur="bleu", epaisseur=3)
+texte(-0.882, -1.214, "B", couleur="bleu")
+cercle(point(-1.427, 0.464, visible=faux), rayon=0.36, couleur="orange", epaisseur=3)
+texte(-1.427, 0.464, "O", couleur="orange")
 ```
 
 1. **Des exemples.**
