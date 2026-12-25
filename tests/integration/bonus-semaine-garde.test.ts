@@ -9,7 +9,7 @@
  * Ce que le fichier prouve :
  *   1. un compte sans profil est refusé et rien n'est versé (ROUGE avant la migration
  *      `bonus_semaine_garde_sans_profil`) ;
- *   2. un élève et un prof restent refusés ;
+ *   2. un élève, un prof et un visiteur non connecté restent refusés ;
  *   3. témoins : l'admin et l'appel sans utilisateur versent toujours le bonus.
  *
  * @vitest-environment node
@@ -79,6 +79,14 @@ async function bonusVerse(id: string): Promise<boolean> {
 
 async function effacerSemaine(): Promise<void> {
 	const pg = await getPostgresClient();
+	// Les messages de fin de semaine d'abord : cleanupAllTestData ne les purge pas.
+	await pg.query(
+		`delete from notifications
+		  where system_event_type = 'weekly_best_bonus'
+		    and target_user_ids && array(
+		      select student_id from weekly_best_rewards where week_start = $1)`,
+		[SEMAINE.p_week_start]
+	);
 	await pg.query('delete from weekly_best_rewards where week_start = $1', [SEMAINE.p_week_start]);
 }
 
@@ -132,6 +140,16 @@ describe('award_weekly_best_bonuses : réservée à l’admin et à la tâche pl
 	it.each(['student', 'teacher'] as const)('un compte %s est refusé', async (role) => {
 		const { client } = await compteConnecte(role);
 		await attendreRefus(client);
+	});
+
+	it('un visiteur non connecté n’a pas le droit d’exécuter la fonction', async () => {
+		// Sa session n'a pas d'utilisateur, comme la tâche planifiée : seul le droit EXECUTE l'arrête.
+		const visiteur = createClient<Database>(SUPABASE_URL, ANON_KEY, {
+			auth: { persistSession: false, autoRefreshToken: false }
+		});
+		const { error } = await visiteur.rpc('award_weekly_best_bonuses', SEMAINE);
+		expect(error?.code).toBe('42501');
+		expect(await bonusVerse(gagnantId)).toBe(false);
 	});
 
 	it('témoin : l’admin verse le bonus', async () => {
