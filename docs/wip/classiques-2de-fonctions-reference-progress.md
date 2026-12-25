@@ -8,13 +8,13 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : fiche écrite (6 exercices, guidés et autonomes, FR et EN), vérifiée, pages relues, simulation et essai local réussis ; PR ouverte.
-- **Prochaine action** : merger la PR, puis donner à David la commande `--publier`, contrôler en base, PDF, clôture du lot.
-- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-2de-fonctions-reference --publier`.
+- **État** : fiche écrite (6 exercices, guidés et autonomes, FR et EN), vérifiée, pages relues, simulation et essai local réussis ; PR #4636 mergée. Rien encore en prod.
+- **Prochaine action** : après la commande de David : contrôler en base, PDF, clôture du lot.
+- **En attente de David** : depuis le dépôt principal, `! pnpm classiques:creer data/fiches/classiques-2de-fonctions-reference --publier`.
 - **Pièges** : le chapitre vient avant « tableaux de signes », « vecteurs » (pas de formule de la distance) ; la vitesse à un instant est réservée à
   `2de-variations` ; un seul script commun, ne pas le modifier ; `fiche:verifier` depuis le worktree :
   `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais `git add -f` un dossier entier (PDF et PNG).
-- **Worktree** : `../ubumaths-wt-classiques-2de-fonctions-reference`, branche `feat/classiques-2de-fonctions-reference`.
+- **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
@@ -31,7 +31,7 @@ status: en cours
 - [x] Conventions, plan, rangement
 - [x] Rédaction (6 exercices, 6 variantes autonomes), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
+- [x] PR mergée (#4636)
 - [ ] `--publier` par David, contrôle en base et PDF
 
 ## Vérifications (2026-12-25)
