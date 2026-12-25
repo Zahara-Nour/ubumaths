@@ -313,6 +313,13 @@ export function isPlainTerm(term: TidyTerm): boolean {
 	return !term.verbatim && term.unit === null;
 }
 
+/** Une somme de nombres : ni lettre, ni unité, ni terme opaque (`√2 − √3 − 1`, `2 + i`). */
+export function isSumOfNumbers(terms: readonly TidyTerm[]): boolean {
+	return terms.every(
+		(term) => isPlainTerm(term) && term.factors.every((factor) => !containsUnknown(factor.base))
+	);
+}
+
 /** Un terme qui n'est qu'un nombre rationnel (ni facteur, ni unité). */
 function isRationalTerm(term: TidyTerm): boolean {
 	return term.factors.length === 0 && isPlainTerm(term);

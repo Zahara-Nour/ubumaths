@@ -60,11 +60,6 @@ function buttonLatexOf(result: CalcResult): string {
 	return buttonOf(result)?.latex ?? '';
 }
 
-/** Les étapes du « Comment ? » d'une réponse (aucune : tableau vide). */
-function stepsOf(result: CalcResult) {
-	return 'steps' in result && result.steps ? result.steps : [];
-}
-
 describe('V40 — valeur absolue hors périmètre : pas de « aucune solution » faux', () => {
 	// Aujourd'hui `solve` refuse par `no-solution` + `error`, pour des équations qui
 	// ont des solutions (−1/2 ; ±2). Aucune erreur n'est avalée : un test qui lève reste rouge.
@@ -191,16 +186,6 @@ describe('V86 — simplifier exp(10000000 ln 2) répond vite et court', () => {
 describe('L68 — 2^{1/3} et ∛2 sont reconnus égaux', () => {
 	it('leur différence se simplifie en 0', () => {
 		expect(latexOf(run('.simplifier 2^{1/3}-\\sqrt[3]{2}'))).toBe('0');
-	});
-});
-
-describe('V87 — simplifier √2 − √3 − 1 ne range pas « par puissances de x »', () => {
-	it('n’a aucune étape de rangement par degré', () => {
-		const result = run('.simplifier \\sqrt2-\\sqrt3-1');
-
-		// Aujourd'hui `√2 − 1 − √3`, étape « par puissances décroissantes de x » sans x.
-		expect(latexOf(result)).not.toBe('');
-		expect(stepsOf(result).map((step) => step.rule)).not.toContain('tidy-sort-terms');
 	});
 });
 

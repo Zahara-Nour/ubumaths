@@ -594,7 +594,7 @@ _Vérifié le 2026-12-08._
 
 - `options.recorder` (`TidyStepRecorder`) : `tidy` raconte ses étapes
   (`tidy-fold-numbers` « On calcule les nombres », `tidy-collect-like-terms`,
-  `tidy-sort-terms`, `tidy-number-first`, `tidy-without-i-first`, `tidy-choose-unit`,
+  `tidy-sort-terms`, `tidy-sort-numbers` (somme sans lettre, « On range les nombres », V87), `tidy-number-first`, `tidy-without-i-first`, `tidy-choose-unit`,
   `tidy-write-duration` « On décompose la durée en heures, minutes, secondes » — dit
   même quand seul l'affichage change (`1[h]+30[min]` → `1[h] 30[min]`, 2026-11-03 ;
   `tidyAsSteps` compare l'écriture À L'ÉCRAN, `sameShown`, pour que `.simplifier` la montre),

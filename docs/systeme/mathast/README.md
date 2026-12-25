@@ -2382,7 +2382,8 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (voulu, David, 2026-12-25, V78 : `x/x` 
     (`.simplifier` les réduit, en étapes : `eˣ`, `e²`, `2`). ~~`2^{1/3}` et `∛2` ont des formes
     normales différentes~~ : corrigé, même forme normale (hachage `1*R3:2`, mesuré le
     2026-12-08) ;
-  - Q14 : entre constantes, le rationnel d'abord, donc `√2 − √3 − 1` s'écrit `√2 − 1 − √3`.
+  - Q14 : entre constantes, le rationnel d'abord, donc `√2 − √3 − 1` s'écrit `√2 − 1 − √3`,
+    étape « On range les nombres » (V87, 2026-12-25).
 - Laissés par le chantier valeurs-remarquables (2026-10-27) :
   - ~~`.domaine 1/(x − cos(π/3))` gardait `cos(π/3)`~~ : corrigé le 2026-12-24 (D31), `ℝ \ {1/2}`,
     l'étape de valeur d'abord, dans l'Atelier (`domain-steps.ts`) et dans les corrections ;

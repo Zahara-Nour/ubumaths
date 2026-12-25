@@ -93,6 +93,7 @@ import {
 	numberFirst,
 	orderUnderMinus,
 	isAlgebraicComplex,
+	isSumOfNumbers,
 	sortFactors,
 	sortTerms,
 	withoutImaginaryUnitFirst
@@ -2340,7 +2341,11 @@ function narrateSum(
 	step('tidy-number-first', buildSum(numberFirst(unitedCollected)));
 	// `iy + x` → `x + iy` : sa propre phrase aussi (V34)
 	step('tidy-without-i-first', buildSum(withoutImaginaryUnitFirst(numberFirst(unitedCollected))));
-	return step('tidy-sort-terms', buildSum(sortKeepingCancelled(unitedCollected)));
+	// Sans lettre, il n'y a pas de degré à dire (V87)
+	const sorting: TidyRule = isSumOfNumbers(unitedCollected)
+		? 'tidy-sort-numbers'
+		: 'tidy-sort-terms';
+	return step(sorting, buildSum(sortKeepingCancelled(unitedCollected)));
 }
 
 /**

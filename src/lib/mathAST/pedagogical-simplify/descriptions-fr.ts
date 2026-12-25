@@ -581,7 +581,9 @@ const LYCEE_EXPLANATIONS: RuleFnMap<ExplainFn> = {
 		'Chaque terme s’écrit le plus simplement possible : nombres calculés, signes simplifiés, facteurs regroupés.'
 	),
 	'tidy-sort-terms': () => 'On range les termes par puissances décroissantes de x.',
-	'tidy-number-first': () => 'Dans un produit, le nombre s’écrit devant les lettres : x × 3 = 3x.',
+	'tidy-sort-numbers': () =>
+		'Dans une somme de nombres, on écrit les termes positifs d’abord, et l’entier avant les racines.',
+	'tidy-number-first': () => 'Dans une somme de nombres, on écrit l’entier d’abord : 1 + √2.',
 	'tidy-without-i-first': () =>
 		'Dans une somme avec i, on écrit d’abord les termes sans i, puis ceux où i est en facteur : x + iy.',
 	'fraction-factorise': () =>
