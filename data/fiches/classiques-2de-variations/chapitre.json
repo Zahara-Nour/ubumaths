@@ -1,0 +1,61 @@
+{
+  "grade": "2",
+  "noeuds": {
+    "extremums": {
+      "id": "7b98a5c5-2d80-4889-bcc5-ca81bac3575e",
+      "nom": "extremums"
+    },
+    "variations": {
+      "id": "34c0ff1a-0aad-407f-b7cc-5054fd3f5339",
+      "nom": "variations"
+    },
+    "thales": {
+      "id": "63e3a973-dd18-43a2-b3ad-52f6ba48e62f",
+      "nom": "calcul de longueurs"
+    },
+    "pythagore": {
+      "id": "8e87ba03-9ea5-4fba-b274-bb4a23d2db8d",
+      "nom": "calcul de longueurs"
+    },
+    "litteral": {
+      "id": "ce9818ba-e994-4b63-bd17-80833260506d",
+      "nom": "Calcul littéral"
+    },
+    "aireTriangle": {
+      "id": "c686ea35-288c-46b1-b08c-cb8e7a5d2224",
+      "nom": "triangle quelconque"
+    },
+    "triangles": {
+      "id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+      "nom": "triangles"
+    },
+    "patrons": {
+      "id": "20e4f657-f2de-4636-bcfd-eae928e2fc4e",
+      "nom": "patrons"
+    },
+    "boucleFor": {
+      "id": "62ad4a4b-d704-423e-99fc-54c6f2e701a8",
+      "nom": "boucle bornée"
+    },
+    "taux": {
+      "id": "db29cbb6-64c2-4b18-b5f6-0a76531574a8",
+      "nom": "taux de variation"
+    },
+    "nombreDerive": {
+      "id": "b6c274da-6978-4c64-965f-b69d00024d9b",
+      "nom": "nombre dérivé"
+    },
+    "variationsDerivee": {
+      "id": "2e77d4d9-646d-495e-b379-b662f7947a4f",
+      "nom": "variations et extremums"
+    },
+    "cercle": {
+      "id": "2c566c85-ae7f-42cb-90cc-9dcdcee9219e",
+      "nom": "cercle"
+    }
+  },
+  "notions": [
+    "extremums"
+  ],
+  "deja_en_base": []
+}
