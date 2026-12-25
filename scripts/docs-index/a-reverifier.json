@@ -4,17 +4,17 @@
 		{
 			"doc": "systeme/questions.md",
 			"verifie": "2026-12-13",
-			"count": 240
+			"count": 243
 		},
 		{
 			"doc": "systeme/base-de-donnees.md",
 			"verifie": "2026-12-10",
-			"count": 238
+			"count": 240
 		},
 		{
 			"doc": "systeme/ubumark.md",
 			"verifie": "2026-12-08",
-			"count": 197
+			"count": 198
 		},
 		{
 			"doc": "systeme/mathast/README.md",
@@ -24,7 +24,7 @@
 		{
 			"doc": "systeme/fiches-et-pdf.md",
 			"verifie": "2026-12-08",
-			"count": 132
+			"count": 133
 		},
 		{
 			"doc": "systeme/cours-et-chapitres.md",
@@ -99,7 +99,7 @@
 		{
 			"doc": "systeme/messagerie-et-moderation.md",
 			"verifie": "2026-12-08",
-			"count": 23
+			"count": 24
 		},
 		{
 			"doc": "systeme/univers-chiphre.md",

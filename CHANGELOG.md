@@ -2,6 +2,72 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.178.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.177.0...v0.178.0) (2026-12-25)
+
+### ✨ Features
+
+- **classiques:** fiche « Grands classiques » de la trigonométrie de 1re spé ([0cb8e44](https://github.com/Zahara-Nour/ubumaths/commit/0cb8e44e660fbdff9c9d1a96b08442a4c0cfb799))
+- **classiques:** fiche « Pour aller plus loin » de la trigonométrie de 1re spé ([c95c9a7](https://github.com/Zahara-Nour/ubumaths/commit/c95c9a7f614442e5ead7b19d2912bd0f84dc9a0b))
+- **classiques:** géométrie repérée de 1re spé, fiche Grands classiques ([010632e](https://github.com/Zahara-Nour/ubumaths/commit/010632e3d8900c2412926588027bf1952b079877))
+- **classiques:** géométrie repérée de 1re spé, fiche Pour aller plus loin ([43ed66a](https://github.com/Zahara-Nour/ubumaths/commit/43ed66acb4cce472bf3a3df4d0aad908c57c4b9f))
+- **classiques:** géométrie repérée de 1re spé, plan et rangement ([a8d2019](https://github.com/Zahara-Nour/ubumaths/commit/a8d2019a3e29b04c332bdc689dff8704a905aad7))
+- **classiques:** grands classiques et pour aller plus loin, récurrence et limites, Tle spé ([e49d4f6](https://github.com/Zahara-Nour/ubumaths/commit/e49d4f626f19d03f0581bc66c1cd7f60111da0ae))
+- **classiques:** plan des grands classiques de récurrence et limites, Tle spé ([aa6c01c](https://github.com/Zahara-Nour/ubumaths/commit/aa6c01c22e8209ca8b574bd04b081d98fa16145e))
+- **classiques:** plan des grands classiques du produit scalaire de 1re spé ([68cbe69](https://github.com/Zahara-Nour/ubumaths/commit/68cbe6932f83f391fd34529aae3c645954977f18))
+- **classiques:** probabilités de 1re spé, fiche « Grands classiques » ([3417a01](https://github.com/Zahara-Nour/ubumaths/commit/3417a01ca566f491e65af95feef0796b0918a8dd))
+- **classiques:** probabilités de 1re spé, fiche « Pour aller plus loin » ([704866d](https://github.com/Zahara-Nour/ubumaths/commit/704866d27f430c2dcf2308aebe7ad97c2e06643f))
+- **classiques:** produit scalaire de 1re spé, fiche « Grands classiques » ([e76ab11](https://github.com/Zahara-Nour/ubumaths/commit/e76ab1185e7168b694a1433ff61b389b54d48c63))
+- **classiques:** produit scalaire de 1re spé, fiche « Pour aller plus loin » ([092e247](https://github.com/Zahara-Nour/ubumaths/commit/092e2477d3984ad1ac5aacecbe2cbad97dbfe48b))
+
+### 🐛 Bug Fixes
+
+- **classiques:** préciser la phrase sur l'école du Kerala ([52d1af6](https://github.com/Zahara-Nour/ubumaths/commit/52d1af61b8d0dbe41dc2769485e6d82bb65d7b74))
+- **exercices:** page publique, un seul bouton pour tirer d'autres valeurs (V377) ([eba4154](https://github.com/Zahara-Nour/ubumaths/commit/eba415463f09a3e63525643a350d3c3522e9e3c3))
+- **interface:** liste MySelect jamais plus haute que la place à l'écran (E125) ([6a71149](https://github.com/Zahara-Nour/ubumaths/commit/6a711496a75f6d30c8e6eb88adce55f37bb82b24))
+- **notifications:** texte sur toute la largeur et bouton visible au téléphone (V376) ([60661a4](https://github.com/Zahara-Nour/ubumaths/commit/60661a4b4ca685de4f791a02bc8ecadf8bc8531b))
+- **questions:** un bug situé par un catch intermédiaire reste une panne (L257) ([a1506a0](https://github.com/Zahara-Nour/ubumaths/commit/a1506a08563d0199d5f0814c290674eae10c03ce))
+- **stockage:** règles du chat, des exercices et des cartes VIP au dépôt (L258 à L261) ([84abace](https://github.com/Zahara-Nour/ubumaths/commit/84abacecabefdf4c0d28b90a199b09a488b3304c))
+
+### 📚 Documentation
+
+- **base:** exercises.variables retirée ([6d32c60](https://github.com/Zahara-Nour/ubumaths/commit/6d32c606271fdf0c0f0ecd330ac7f215eab04e64))
+- **classiques:** conventions et plan de la trigonométrie de 1re spé ([c988f72](https://github.com/Zahara-Nour/ubumaths/commit/c988f72c0db556ef0c241d90bc3b42f5874bee2f))
+- **classiques:** dérivation de 1re spé écrite en prod, lot clos, journal archivé ([dbc71cf](https://github.com/Zahara-Nour/ubumaths/commit/dbc71cf39bc920a99c7b366ec993312e9b6db8cd))
+- **classiques:** exponentielle de 1re spé écrite en prod, lot clos, journal archivé ([1413257](https://github.com/Zahara-Nour/ubumaths/commit/1413257cfeae3c555d16762843595b9215bae451))
+- **classiques:** géométrie repérée de 1re spé écrite en prod, lot clos, journal archivé ([5891c5f](https://github.com/Zahara-Nour/ubumaths/commit/5891c5fc2b3d582cd2e215539def7ef2759dcc0f))
+- **classiques:** journal et plan à jour, récurrence et limites ([93a1313](https://github.com/Zahara-Nour/ubumaths/commit/93a131337995caf255f7ed292396c43c327515c9))
+- **classiques:** plan des grands classiques de probabilités de 1re spé ([5b087c3](https://github.com/Zahara-Nour/ubumaths/commit/5b087c3c347364a24ef33ea0a52d117b3a320583))
+- **classiques:** probabilités de 1re spé mergées, écriture en prod attendue ([91e6dc7](https://github.com/Zahara-Nour/ubumaths/commit/91e6dc7b9b0f24aec26b02ec3e990bb8d178f8de))
+- **classiques:** produit scalaire de 1re spé écrit en prod, lot clos, journal archivé ([c481fb1](https://github.com/Zahara-Nour/ubumaths/commit/c481fb1d84994f497be31c5368d54410d7351b81))
+- **classiques:** récurrence et limites mergées, écriture en prod attendue ([f94c616](https://github.com/Zahara-Nour/ubumaths/commit/f94c6160c84ccf114aaeaa085b098b5dc6c918d5))
+- **classiques:** second degré de 1re spé écrit en prod, lot clos, journal archivé ([402c57a](https://github.com/Zahara-Nour/ubumaths/commit/402c57ae8b0fc8de5061d5f5d79ca0f76394b9d6))
+- **classiques:** trigonométrie de 1re spé écrite en prod, lot clos, journal archivé ([306d489](https://github.com/Zahara-Nour/ubumaths/commit/306d4893e136d072478892f5eff7d174771d2546))
+- **ecarts:** clore L247, lot fiches-variables-2 fini ([79204b6](https://github.com/Zahara-Nour/ubumaths/commit/79204b6e46ad445c90217a37b0ae6d4d26827695))
+- **ecarts:** écart V374, même échec avec varepsilon ([c6a305c](https://github.com/Zahara-Nour/ubumaths/commit/c6a305ca503add908b3439a8760f288b1b1d32fa))
+- **ecarts:** flèche des vecteurs trop courte dans les corrigés PDF ([309db4a](https://github.com/Zahara-Nour/ubumaths/commit/309db4a154da17f924646f7d14cae366763a31cf))
+- **ecarts:** liste MySelect (E125) corrigée par [#4577](https://github.com/Zahara-Nour/ubumaths/issues/4577), attend la mise en prod ([394899d](https://github.com/Zahara-Nour/ubumaths/commit/394899d6f7a4b38510fc4f97042b90d59e04c07d))
+- **ecarts:** lot exercice-public-tirage clos ([#4584](https://github.com/Zahara-Nour/ubumaths/issues/4584)), journal archivé ([01ad170](https://github.com/Zahara-Nour/ubumaths/commit/01ad17018e16fa9f756c4584e787c720fe1a8886))
+- **ecarts:** lot interface-telephone fait, bandeau de notification inscrit ([072fd06](https://github.com/Zahara-Nour/ubumaths/commit/072fd0630c13ec256b2718466b50be148627f147))
+- **ecarts:** lot questions-5 fait, L257 clos ([#4578](https://github.com/Zahara-Nour/ubumaths/issues/4578)), journal archivé ([7eb03e4](https://github.com/Zahara-Nour/ubumaths/commit/7eb03e40898063e7fbb297c8b0780e4f29d05e65))
+- **ecarts:** lot regles-stockage clos ([#4585](https://github.com/Zahara-Nour/ubumaths/issues/4585)), journal archivé ([d75631b](https://github.com/Zahara-Nour/ubumaths/commit/d75631bd5b9bcf6888330036cc1ddbf18f4ea76e))
+- **fiches:** fiches de dérivation de 1re spé dans l'inventaire ([60f81b9](https://github.com/Zahara-Nour/ubumaths/commit/60f81b930ecfd452d3f3a826b0cddb7ca0ec2b60))
+- **wip:** classiques-lots, lots 1spe-probabilites, tspe-recurrence-limites pris ([889e989](https://github.com/Zahara-Nour/ubumaths/commit/889e989165a6e2af9edae2136a9a047135afc241))
+- **wip:** classiques-lots, lots 1spe-trigonometrie, 1spe-produit-scalaire, 1spe-geometrie-reperee pris ([2ad6332](https://github.com/Zahara-Nour/ubumaths/commit/2ad63321541a41554ce6ab95b9bfa6eb77731289))
+- **wip:** ecarts-exercice-public-tirage, choix de David et correctif ([2302815](https://github.com/Zahara-Nour/ubumaths/commit/2302815388a6f2ca25d2e7a03ba7f0320461ead1))
+- **wip:** ecarts-exercice-public-tirage, journal et phase 0 ([a15fae2](https://github.com/Zahara-Nour/ubumaths/commit/a15fae21fab043271561fda111d093216d91e245))
+- **wip:** ecarts-lots, écarts neufs rangés (sept lots) ([f0f99c1](https://github.com/Zahara-Nour/ubumaths/commit/f0f99c1569be84f9eb5d124c640b0bcebbe7e59b))
+- **wip:** ecarts-lots, lot tests-instables pris ([7c5fb2b](https://github.com/Zahara-Nour/ubumaths/commit/7c5fb2bfb06a246b3f776ae70f4e997286733573))
+- **wip:** ecarts-lots, lots interface-telephone, exercice-public-tirage, regles-stockage, questions-5 pris ([4d031cb](https://github.com/Zahara-Nour/ubumaths/commit/4d031cbdd5ad4d6fc2aae35ebd94df2547053df7))
+- **wip:** ecarts-lots, V381 à V384 rangés ([16cd457](https://github.com/Zahara-Nour/ubumaths/commit/16cd457c2060a4baa5c9e4ec0d3b585e05628a2d))
+- **wip:** ecarts-regles-stockage, journal et question d'accès ([1685322](https://github.com/Zahara-Nour/ubumaths/commit/16853221cfd664de80c8694196b4e9ca34c745ca))
+- **wip:** produit scalaire de 1re spé relu, prêt à livrer ([d9897a6](https://github.com/Zahara-Nour/ubumaths/commit/d9897a64ff538468e6077349e608dee06d93585c))
+- **wip:** registre des écarts, V381 et V382 (fiches PDF) inscrits, V380 complété ([1360bde](https://github.com/Zahara-Nour/ubumaths/commit/1360bde98234161fbef1a49a38724d8c5e8cdec0))
+- **wip:** retrait de exercises.variables, journal de la PR 2 ([f343b1a](https://github.com/Zahara-Nour/ubumaths/commit/f343b1a6a4d25bf271de414ae05857cb6474bd61))
+- **wip:** runners-satures, ligne ignoreCommand de la v0.177.0 lue ([2985d39](https://github.com/Zahara-Nour/ubumaths/commit/2985d39b997a5e961db9b0d21d0678ef7d726fd7))
+- **wip:** runners-satures, PR 8 codée et relue, reste à traiter la revue ([d6932a2](https://github.com/Zahara-Nour/ubumaths/commit/d6932a24992bac64e57c732f22590b3d0c0f4557))
+- **wip:** runners-satures, PR 8 mergée, reste à la lire sur une mise en prod ([3527929](https://github.com/Zahara-Nour/ubumaths/commit/3527929b2248d710c1046d933f8ad536c9952cc3))
+- **wip:** runners-satures, v0.177.0 en prod, PR 7 vérifiée en vrai ([0028a14](https://github.com/Zahara-Nour/ubumaths/commit/0028a144a62029eab1c4cbc7f59210f7b1941f14))
+
 ## [0.177.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.176.1...v0.177.0) (2026-12-25)
 
 ### ⚠ BREAKING CHANGES
