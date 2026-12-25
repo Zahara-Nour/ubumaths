@@ -1,0 +1,73 @@
+{
+  "fiche": "Géométrie repérée · Pour aller plus loin",
+  "fiche_en": "Coordinate geometry: going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Vers la Terminale",
+      "position": 1,
+      "en": "Towards the final year"
+    },
+    {
+      "id": "S2",
+      "title": "Au-delà du programme",
+      "position": 2,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "Le plan médiateur et la sphère",
+      "en_title": "The perpendicular bisector plane and the sphere",
+      "category": "recherche",
+      "noeuds": [
+        "sphere",
+        "plan",
+        "espace",
+        "scalaireEspace"
+      ],
+      "themes": [
+        "Géométrie dans l'espace"
+      ],
+      "points": [
+        "TSPE-346",
+        "TSPE-358",
+        "TSPE-360",
+        "TSPE-376"
+      ],
+      "explique": "les coordonnées dans l'espace, la distance entre deux points, le plan médiateur et l'équation d'une sphère"
+    },
+    {
+      "key": "P02",
+      "section": "S2",
+      "title": "L'ellipse du jardinier",
+      "en_title": "The gardener's ellipse",
+      "category": "recherche",
+      "noeuds": [
+        "coniques",
+        "milieu"
+      ],
+      "themes": [
+        "Géométrie avec coordonnées"
+      ],
+      "note": "Ellipse, foyers et équation réduite : hors programme actuel du lycée (coniques des anciens programmes)."
+    },
+    {
+      "key": "P03",
+      "section": "S2",
+      "title": "L'axe radical de deux cercles",
+      "en_title": "The radical axis of two circles",
+      "category": "recherche",
+      "noeuds": [
+        "cercle",
+        "normal"
+      ],
+      "themes": [
+        "Géométrie avec coordonnées"
+      ],
+      "note": "Puissance d'un point et axe radical : hors programme du lycée (anciens programmes)."
+    }
+  ]
+}
