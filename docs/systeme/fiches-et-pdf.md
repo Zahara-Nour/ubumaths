@@ -1191,7 +1191,8 @@ Une police sans un glyphe donne des carrés (cas de `n⃗`,
 **Figures** : courbes, figures géométriques et graphiques statistiques sont rendus en cetz depuis
 la **même scène** que l'écran ; tout module qui appelle `generateTypst` pour un PDF importe
 `src/lib/ubumark/generators/figure-typst-setup.ts` (c'est le cas des deux générateurs de fiche) →
-[ubumark.md](ubumark.md) § Invariants. Un **QR code** placé par l'auteur (bloc ` ```qr `) est
+[ubumark.md](ubumark.md) § Invariants. Une **ligne de code** plus large que la colonne est repliée en retrait, après une
+flèche grise « ↪ » (`ubu-code`, V382) → [ubumark.md](ubumark.md). Un **QR code** placé par l'auteur (bloc ` ```qr `) est
 dessiné par Typst lui-même, sans cetz ni registre, et compte pour une figure dans la hauteur des
 cadres de réponse (`answer-frames.ts`) → [qr-codes.md](qr-codes.md). Une **horloge**
 (` ```horloge `), une **opération posée** (` ```operation `, `table` Typst native, cases de
