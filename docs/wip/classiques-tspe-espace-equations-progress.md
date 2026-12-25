@@ -8,11 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : les deux fiches écrites, toutes les pages relues (FR et EN) ; simulation sur la prod et essai local réussis ; PR ouverte.
-- **Prochaine action** : merge, puis commande `--publier` à David ; ensuite contrôle en base, PDF, clôture.
-- **En attente de David** : rien ; à la fin, sa commande `--publier`.
+- **État** : les deux fiches écrites, relues, PR #4626 mergée (2026-12-25). Rien n'est encore en base.
+- **Prochaine action** : après le geste de David, contrôle en base (8 exercices, 2 sections par fiche, brouillon), PDF par `scripts/fiches/regen-depuis-base.ts`, puis clôture (lot « fait », ids, journal archivé).
+- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-tspe-espace-equations --publier`, depuis le dépôt principal.
 - **Pièges** : sphère, coniques et produit vectoriel hors de « Grands classiques ». Défauts du PDF au registre : V380, V383, V400, V402, V403, V406 (inscrit pendant ce lot).
-- **Worktree** : `../ubumaths-wt-classiques-tspe-espace-equations`, branche `feat/classiques-tspe-espace-equations`.
+- **Worktree** : retiré, la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
@@ -40,5 +40,5 @@ Non vu : le rendu à l'écran dans l'application (PDF seulement).
 - [x] Rédaction « Grands classiques » (4 exercices, 4 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (4 exercices, 4 variantes autonomes), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
+- [x] PR mergée (#4626)
 - [ ] `--publier` par David, contrôle en base et PDF
