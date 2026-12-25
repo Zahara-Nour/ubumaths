@@ -81,8 +81,7 @@ function exercise(id: string, title: string | null, isPublic: boolean, createdBy
 		category: 'technique',
 		is_public: isPublic,
 		created_by: createdBy,
-		extra_grades: ['6'],
-		variables: []
+		extra_grades: ['6']
 	};
 }
 

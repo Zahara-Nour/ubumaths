@@ -4796,7 +4796,6 @@ export type Database = {
 					title: string | null;
 					translations: Json | null;
 					updated_at: string;
-					variables: NonNullable<Json>;
 				};
 				ComputedFields: never;
 				Insert: {
@@ -4820,7 +4819,6 @@ export type Database = {
 					title?: string | null;
 					translations?: Json | null;
 					updated_at?: string;
-					variables?: NonNullable<Json>;
 				};
 				Update: {
 					category?: string;
@@ -4843,7 +4841,6 @@ export type Database = {
 					title?: string | null;
 					translations?: Json | null;
 					updated_at?: string;
-					variables?: NonNullable<Json>;
 				};
 				Relationships: [
 					{
@@ -18289,7 +18286,6 @@ export type Database = {
 					title: string;
 					translations: Json;
 					updated_at: string;
-					variables: Json;
 					variations: Json;
 				}[];
 			};
@@ -18342,7 +18338,6 @@ export type Database = {
 					optional_deadline: string;
 					shared: Json;
 					tags: string[];
-					variables: Json;
 					variations: Json;
 					view_count: number;
 				}[];
@@ -18608,7 +18603,6 @@ export type Database = {
 				Returns: boolean;
 			};
 			is_evaluation_owner: { Args: { p_evaluation_id: string }; Returns: boolean };
-			is_exercise_parameterized: { Args: { exercise_id: string }; Returns: boolean };
 			is_file_assigned_to_student: { Args: { p_file_id: string }; Returns: boolean };
 			is_friend: { Args: { p_user_id: string }; Returns: boolean };
 			is_in_assigned_class: { Args: { p_assignment_id: string }; Returns: boolean };
