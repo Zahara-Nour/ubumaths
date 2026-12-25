@@ -151,6 +151,16 @@ describe('ligne de code trop large', () => {
 		expect(serrer(lignes.map((l) => l.texte).join(''))).toBe(mot);
 	}, 120_000);
 
+	// Largeur infinie : une erreur ici ferait échouer toute la fiche
+	it('bloc seulement mesuré (`measure`) : compile, rien à replier', async () => {
+		const source = typst(bloc(LONGUE), 7).replace(
+			/#ubu-code\((```[\s\S]*?```)\)/,
+			'#context [large #calc.round(measure(ubu-code($1)).width / 1cm)]'
+		);
+		const lignes = await imprimer(source);
+		expect(lignes.map((l) => l.texte).join('')).toMatch(/^large 1\d$/);
+	}, 120_000);
+
 	it('retrait plus large que la colonne : se termine, rien de perdu', async () => {
 		const lignes = await imprimer(typst(bloc(' '.repeat(60) + 'x = une_valeur + autre'), 3));
 		expect(serrer(lignes.map((l) => l.texte).join(''))).toBe('x=une_valeur+autre');
