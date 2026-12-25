@@ -310,6 +310,27 @@ describe('PDF des carnets Python', () => {
 		expect(lignes.at(-1)!.texte).toMatch(/^↪ .*== 3$/);
 	}, 120_000);
 
+	it('caractère composé coupé par une couleur : rien de perdu en fin de ligne', async () => {
+		const source = `t = [${'"\u0301", '.repeat(30)}"ABCDEFGHIJ"]`;
+		const lignes = await imprimer(carnet(cellule({ source })));
+		// Guillemets imprimés, mais que pdfjs ne relit pas à côté d'un accent combinant
+		expect(lignes.at(-1)!.texte).toMatch(/ABCDEFGHIJ\W*\]$/);
+		expect(lignes.some((l) => l.texte.startsWith('↪'))).toBe(true);
+	}, 120_000);
+
+	it('ligne plus haute qu’une page : tout est imprimé', async () => {
+		const source = `data = [${Array.from({ length: 2500 }, (_, i) => i).join(', ')}]\nprint("APRES")`;
+		const texte = (await imprimer(carnet(cellule({ source })))).map((l) => l.texte).join('');
+		expect(texte).toContain('2499]');
+		expect(texte).toContain('print("APRES")');
+	}, 120_000);
+
+	it('des milliers d’espaces dans une ligne : le PDF compile', async () => {
+		const source = `x = 1${' '.repeat(10_100)}# FIN`;
+		const texte = (await imprimer(carnet(cellule({ source })))).map((l) => l.texte).join('');
+		expect(texte).toContain('# FIN');
+	}, 120_000);
+
 	it('sortie du programme : pas du code, repliée sans flèche', async () => {
 		const text = Array.from({ length: 60 }, (_, i) => i).join(', ');
 		const lignes = await imprimer(

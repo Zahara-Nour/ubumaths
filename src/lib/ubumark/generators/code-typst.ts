@@ -25,13 +25,17 @@
  *  - `ubu-code(it)` : `it` est un bloc `raw`, qui reste tel quel : seules ses lignes trop
  *    larges sont réécrites, chacune dans une boîte. Envelopper le bloc entier dans `layout`
  *    laissait le titre ou « 1) On écrit : » seul en bas de page (mesuré au compilateur de
- *    prod). Largeur infinie (bloc seulement mesuré) : rien à replier.
+ *    prod). Trois cas gardent la ligne de Typst ou perdent les couleurs :
+ *    largeur infinie (bloc seulement mesuré), rien à replier ; ligne démesurée (plus de
+ *    30 morceaux ou de 4 000 octets), car une boîte ne se coupe pas entre deux pages et le
+ *    bas serait perdu ; caractère composé coupé par une couleur (`"` + accent), repliée
+ *    sans couleur, car les positions ne correspondent plus.
  */
 export const CODE_TYPST_DEFINITIONS = [
 	'#let ubu-replie(ligne, cols) = { let c = ligne.clusters(); let n = c.position(x => x != " "); let retrait = calc.min(n + 2, calc.quo(cols, 2)); let bornes = (); let i = 0; let place = cols; let mini = n; while c.len() - i > place { let k = place; while k > mini and c.at(i + k) != " " and c.at(i + k - 1) != " " { k -= 1 }; if k <= mini { k = place }; let fin = i + k; while fin > i and c.at(fin - 1) == " " { fin -= 1 }; bornes.push((i, fin)); i += k; while i < c.len() and c.at(i) == " " { i += 1 }; place = cols - retrait - 2; mini = 0 }; if i < c.len() { bornes.push((i, c.len())) }; (retrait, bornes) }',
 	'#let ubu-plages(corps) = if corps.has("text") { ((corps.text, x => x),) } else if corps.has("children") { corps.children.map(ubu-plages).sum(default: ()) } else if corps.has("child") { let (f, styles) = (corps.func(), corps.styles); ubu-plages(corps.child).map(((t, g)) => (t, x => f(g(x), styles))) } else { () }',
 	'#let ubu-tranche(plages, a, b) = { let i = 0; for (t, g) in plages { let c = t.clusters(); let (d, f) = (calc.max(a - i, 0), calc.min(b - i, c.len())); if d < f { g(c.slice(d, f).join()) }; i += c.len() } }',
-	'#let ubu-code(it) = { show raw.line: l => if l.text.trim() == "" { l } else { box(layout(t => { if t.width.pt().is-infinite() { l } else { let cols = calc.max(8, calc.floor(t.width / measure("0" * 100).width * 100 + 0.001)); if l.text.clusters().len() <= cols { l } else { let plages = ubu-plages(l.body); if plages.map(p => p.at(0)).join() != l.text { plages = ((l.text, x => x),) }; let (retrait, bornes) = ubu-replie(l.text, cols); bornes.map(((a, b)) => ubu-tranche(plages, a, b)).join([#linebreak()#(" " * retrait)#text(fill: luma(110))[↪]#(" ")]) } } })) }; it }'
+	'#let ubu-code(it) = { show raw.line: l => if l.text.trim() == "" or l.text.len() > 4000 { l } else { box(layout(t => { if t.width.pt().is-infinite() { l } else { let cols = calc.max(8, calc.floor(t.width / measure("0" * 100).width * 100 + 0.001)); if l.text.clusters().len() <= cols { l } else { let plages = ubu-plages(l.body); if plages.map(p => p.at(0)).join() != l.text or plages.map(p => p.at(0).clusters().len()).sum() != l.text.clusters().len() { plages = ((l.text, x => x),) }; let (retrait, bornes) = ubu-replie(l.text, cols); if bornes.len() > 30 { l } else { bornes.map(((a, b)) => ubu-tranche(plages, a, b)).join([#linebreak()#(" " * retrait)#text(fill: luma(110))[↪]#(" ")]) } } } })) }; it }'
 ];
 
 /**
