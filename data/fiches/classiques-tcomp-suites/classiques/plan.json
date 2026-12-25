@@ -1,0 +1,39 @@
+{
+  "fiche": "Suites · Grands classiques",
+  "fiche_en": "Sequences · Great classics",
+  "sections": [
+    { "id": "S1", "title": "Un prix, une dépense", "position": 1, "en": "A price, a spending plan" },
+    { "id": "S2", "title": "Des populations en mouvement", "position": 2, "en": "Populations on the move" }
+  ],
+  "exercises": [
+    {
+      "key": "C01", "section": "S1", "title": "Le marché en toile d'araignée", "en_title": "The cobweb market",
+      "category": "application",
+      "noeuds": ["escalier", "auxiliaire", "constante", "comparaison", "seuil"],
+      "themes": ["Suites", "Limites de suites"],
+      "points": ["TCOMP-377", "TCOMP-211", "TCOMP-212", "TCOMP-213", "TCOMP-214", "TCOMP-205", "TCOMP-216"]
+    },
+    {
+      "key": "C03", "section": "S1", "title": "Le multiplicateur de Keynes", "en_title": "The Keynesian multiplier",
+      "category": "application",
+      "noeuds": ["geoLimite", "geoSomme", "seuil"],
+      "themes": ["Suites", "Limites de suites", "Pourcentages et évolutions"],
+      "points": ["TCOMP-377", "TCOMP-210", "TCOMP-215", "TCOMP-216"]
+    },
+    {
+      "key": "C02", "section": "S2", "title": "Ville et campagne : où s'arrête l'exode ?",
+      "en_title": "Town and country: where does the exodus stop?",
+      "category": "application",
+      "noeuds": ["auxiliaire", "constante", "limiteAG", "seuil"],
+      "themes": ["Suites", "Limites de suites", "Pourcentages et évolutions"],
+      "points": ["TCOMP-377", "TCOMP-208", "TCOMP-213", "TCOMP-214", "TCOMP-209", "TCOMP-216"]
+    },
+    {
+      "key": "C04", "section": "S2", "title": "Lynx et lièvres", "en_title": "Lynx and hares",
+      "category": "application",
+      "noeuds": ["recurrentes", "recurrence", "pointFixe"],
+      "themes": ["Suites"],
+      "points": ["TCOMP-377", "TCOMP-217", "TCOMP-212", "TCOMP-209"]
+    }
+  ]
+}
