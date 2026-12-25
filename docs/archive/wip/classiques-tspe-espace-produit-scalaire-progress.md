@@ -1,22 +1,23 @@
 ---
 title: Chantier classiques-tspe-espace-produit-scalaire — grands classiques de « Mesurer l'espace » (Tle spé)
 date: 2026-12-25
-status: en cours
+status: clos le 2026-12-25
 ---
 
 # Chantier classiques-tspe-espace-produit-scalaire — grands classiques de « Mesurer l'espace : le produit scalaire » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : les deux fiches sont rédigées, vérifiées et relues (58 pages) ; simulation sur la prod et essai local réussis ; PR ouverte.
-- **Prochaine action** : après le merge, David lance `--publier` ; puis contrôle en base et PDF par `regen-depuis-base.ts`.
-- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-tspe-espace-produit-scalaire --publier`, depuis le dépôt principal.
-- **Pièges** : ni équation de plan ni représentation paramétrique (chapitre suivant) ; un point du plan exige son nœud dans `noeuds`.
-- **Worktree** : `../ubumaths-wt-classiques-tspe-espace-produit-scalaire`, branche `feat/classiques-tspe-espace-produit-scalaire`.
+- **État** : clos. #4620 mergée, fiches écrites en prod en brouillon le 2026-12-25 : « Grands classiques » `be3bc82b`
+  (2 sections, 4 exercices), « Pour aller plus loin » `431a7e5a` (2 sections, 2 exercices). 12 PDF régénérés depuis la base, sans débord.
+- **Prochaine action** : aucune.
+- **En attente de David** : relire et publier les brouillons (remarques ci-dessous).
+- **Pièges** : ni équation de plan ni représentation paramétrique (chapitre suivant). Défauts du PDF au registre : V380, V383, V400, V402, V403.
+- **Worktree** : retiré.
 
 ## Décisions
 
-- Contenu : [liste de Tle spé](classiques-liste-tspe.md), en entier, sans ajout. Sources et plan : `data/fiches/classiques-tspe-espace-produit-scalaire/`.
+- Contenu : [liste de Tle spé](../../wip/classiques-liste-tspe.md), en entier, sans ajout. Sources et plan : `data/fiches/classiques-tspe-espace-produit-scalaire/`.
 - Sphère circonscrite : approfondissement non exigible du programme (TSPE-361) ; l'exercice porte donc une note, pas de point.
 
 ## Relevé en base (prod, 2026-12-25)
@@ -29,8 +30,8 @@ status: en cours
 - [x] Rédaction « Grands classiques » (4 exercices, 4 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (2 exercices, 2 variantes autonomes), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] PR mergée (#4620)
+- [x] `--publier` par David, contrôle en base et PDF
 
 ## Remarques pour la relecture de David
 
