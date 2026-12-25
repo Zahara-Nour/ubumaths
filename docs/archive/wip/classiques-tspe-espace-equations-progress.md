@@ -33,7 +33,15 @@ _Clos le 2026-12-25._
 Faits admis dans les énoncés, sans démonstration :
 
 - Classiques : le centre de la boule est à distance r des quatre plans ; le contour de l'ombre du cube et de l'ombre sur le mur ; le contour de l'image du cube, dont la forme ne dépend pas de la position de l'écran.
-- Pour aller plus loin : le volume d'un parallélépipède ; l'ellipse, la parabole et l'hyperbole définies par leur équation réduite ; les données physiques arrondies (Terre, station, lumière) et la date de 1822 pour Dandelin, non recoupées avec une source.
+- Pour aller plus loin : le volume d'un parallélépipède ; l'ellipse, la parabole et l'hyperbole définies par leur équation réduite ; les données physiques arrondies (Terre, station, lumière).
+
+Sources vérifiées le 2026-12-25, rien à corriger dans les fiches :
+
+- Dandelin : [mémoire lu le 1er avril 1822](https://commons.wikimedia.org/wiki/File:Dandelin-1822.pdf), p. 171-172 : les deux sphères, FT = NT, DT = MT, somme constante.
+- Neuf Chapitres, chapitre 8, problème 1 : [mêmes données et mêmes réponses](<https://en.wikipedia.org/wiki/Fangcheng_(mathematics)>) ; ouvrage compilé sur plusieurs siècles, « environ deux mille ans » est un ordre de grandeur.
+- Dürer : [traité de 1525](https://bridwell.omeka.net/exhibits/show/durer/lastbooks/underweysungdermessung), gravure du luth.
+- GPS : [quatrième satellite à la place d'une horloge atomique](https://www.faa.gov/about/office_org/headquarters_offices/ato/service_units/techops/navservices/gnss/gps/howitworks).
+- Rayon terrestre : [6371 km](https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html). Station : 400 à 420 km selon les sources (407 km pour [Boeing](https://www.boeing.com/space/international-space-station)).
 
 Non vu : le rendu à l'écran dans l'application (PDF seulement).
 
