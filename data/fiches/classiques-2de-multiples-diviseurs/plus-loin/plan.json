@@ -1,0 +1,68 @@
+{
+  "fiche": "Arithmétique · Pour aller plus loin",
+  "fiche_en": "Number theory · Going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Au-delà du programme",
+      "position": 1,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "L'algorithme d'Euclide",
+      "en_title": "Euclid's algorithm",
+      "category": "recherche",
+      "noeuds": [
+        "pgcd",
+        "euclidienne",
+        "simplification",
+        "multiples",
+        "boucleWhile"
+      ],
+      "themes": [
+        "PGCD, Bézout et Gauss",
+        "Divisibilité et division euclidienne"
+      ],
+      "note": "PGCD et algorithme d'Euclide : au programme de Terminale maths expertes, pas de Seconde ; l'énoncé définit le PGCD et n'utilise que la division euclidienne et les diviseurs communs."
+    },
+    {
+      "key": "P02",
+      "section": "S1",
+      "title": "Quel jour de la semaine es-tu né ?",
+      "en_title": "What day of the week were you born?",
+      "category": "recherche",
+      "noeuds": [
+        "congruences",
+        "euclidienne",
+        "multiples",
+        "disjonction"
+      ],
+      "themes": [
+        "Congruences",
+        "Divisibilité et division euclidienne"
+      ],
+      "note": "Congruences : au programme de Terminale maths expertes, pas de Seconde ; l'énoncé les définit et démontre la seule propriété utilisée."
+    },
+    {
+      "key": "P03",
+      "section": "S1",
+      "title": "Le chiffre de César et le chiffrement affine",
+      "en_title": "The Caesar cipher and the affine cipher",
+      "category": "recherche",
+      "noeuds": [
+        "chiffrement",
+        "congruences",
+        "multiples",
+        "fonctionsPython"
+      ],
+      "themes": [
+        "Congruences"
+      ],
+      "note": "Congruences et chiffrement affine : au programme de Terminale maths expertes, pas de Seconde ; l'énoncé définit la congruence modulo 26 et l'inverse d'un nombre."
+    }
+  ]
+}
