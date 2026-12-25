@@ -1,0 +1,138 @@
+{
+  "fiche": "Suites · Grands classiques",
+  "fiche_en": "Sequences · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Raisonner par récurrence",
+      "position": 1,
+      "en": "Proof by induction"
+    },
+    {
+      "id": "S2",
+      "title": "Démontrer une convergence",
+      "position": 2,
+      "en": "Proving convergence"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "Tous les crayons sont de la même couleur",
+      "en_title": "All pencils are the same colour",
+      "category": "application",
+      "noeuds": [
+        "structure",
+        "contreExemple"
+      ],
+      "themes": [
+        "Récurrence",
+        "Logique et raisonnement"
+      ],
+      "points": [
+        "TSPE-304"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S1",
+      "title": "L'inégalité de Bernoulli et la limite de qⁿ",
+      "en_title": "Bernoulli's inequality and the limit of qⁿ",
+      "category": "application",
+      "noeuds": [
+        "geometrique",
+        "structure",
+        "comparaison",
+        "seuil"
+      ],
+      "themes": [
+        "Récurrence",
+        "Limites de suites"
+      ],
+      "points": [
+        "TSPE-389",
+        "TSPE-383",
+        "TSPE-386",
+        "TSPE-381",
+        "TSPE-570",
+        "TSPE-392"
+      ]
+    },
+    {
+      "key": "C04",
+      "section": "S2",
+      "title": "La somme des inverses des carrés",
+      "en_title": "The sum of the reciprocals of the squares",
+      "category": "application",
+      "noeuds": [
+        "monotone",
+        "structure",
+        "sommes",
+        "comparaison"
+      ],
+      "themes": [
+        "Limites de suites",
+        "Récurrence",
+        "Suites"
+      ],
+      "points": [
+        "TSPE-384",
+        "TSPE-385",
+        "TSPE-386",
+        "TSPE-381"
+      ]
+    },
+    {
+      "key": "C03",
+      "section": "S2",
+      "title": "La moyenne arithmético-géométrique de Gauss",
+      "en_title": "Gauss's arithmetic-geometric mean",
+      "category": "application",
+      "noeuds": [
+        "monotone",
+        "structure",
+        "operations",
+        "recurrentes"
+      ],
+      "themes": [
+        "Limites de suites",
+        "Récurrence",
+        "Suites"
+      ],
+      "points": [
+        "TSPE-384",
+        "TSPE-385",
+        "TSPE-386",
+        "TSPE-382"
+      ]
+    },
+    {
+      "key": "C05",
+      "section": "S2",
+      "title": "Les quotients de Fibonacci et le nombre d'or",
+      "en_title": "Fibonacci quotients and the golden ratio",
+      "category": "application",
+      "noeuds": [
+        "comparaison",
+        "structure",
+        "geometrique",
+        "pointFixe",
+        "seuil"
+      ],
+      "themes": [
+        "Limites de suites",
+        "Récurrence",
+        "Suites"
+      ],
+      "points": [
+        "TSPE-385",
+        "TSPE-386",
+        "TSPE-383",
+        "TSPE-570",
+        "TSPE-393",
+        "TSPE-392"
+      ]
+    }
+  ]
+}

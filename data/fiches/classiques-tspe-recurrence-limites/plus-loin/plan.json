@@ -1,0 +1,89 @@
+{
+  "fiche": "Suites · Pour aller plus loin",
+  "fiche_en": "Sequences · Going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Vers le supérieur",
+      "position": 1,
+      "en": "Towards higher education"
+    },
+    {
+      "id": "S2",
+      "title": "Au-delà du programme",
+      "position": 2,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "Les suites adjacentes",
+      "en_title": "Adjacent sequences",
+      "category": "recherche",
+      "noeuds": [
+        "monotone",
+        "comparaison",
+        "sommes"
+      ],
+      "themes": [
+        "Limites de suites",
+        "Suites"
+      ],
+      "note": "Suites adjacentes : approfondissement possible du programme de Terminale spécialité (TSPE-394), pas un attendu ; l'énoncé explique tout. Séries alternées : supérieur."
+    },
+    {
+      "key": "P02",
+      "section": "S1",
+      "title": "Le théorème de Cesàro",
+      "en_title": "Cesàro's theorem",
+      "category": "recherche",
+      "noeuds": [
+        "definition",
+        "comparaison",
+        "sommes"
+      ],
+      "themes": [
+        "Limites de suites",
+        "Suites"
+      ],
+      "note": "Théorème de Cesàro : hors programme du lycée ; la démonstration n'utilise que la définition de la limite."
+    },
+    {
+      "key": "P03",
+      "section": "S2",
+      "title": "La suite logistique et le chaos",
+      "en_title": "The logistic map and chaos",
+      "category": "recherche",
+      "noeuds": [
+        "recurrentes",
+        "structure",
+        "pointFixe"
+      ],
+      "themes": [
+        "Suites",
+        "Récurrence"
+      ],
+      "note": "Cycles et sensibilité aux conditions initiales : hors programme du lycée ; la formule sin(2x) est donnée dans l'énoncé."
+    },
+    {
+      "key": "P04",
+      "section": "S2",
+      "title": "Cantor : on ne peut pas numéroter tous les réels",
+      "en_title": "Cantor: the real numbers cannot be numbered",
+      "category": "recherche",
+      "noeuds": [
+        "monotone",
+        "absurde",
+        "reels"
+      ],
+      "themes": [
+        "Limites de suites",
+        "Logique et raisonnement",
+        "Nombres réels et intervalles"
+      ],
+      "note": "Ensembles dénombrables : hors programme du lycée ; la démonstration n'utilise que la convergence d'une suite croissante majorée."
+    }
+  ]
+}
