@@ -35,6 +35,11 @@ export interface RealCase {
 	wrongNote: string;
 	/** Plusieurs cases : certaines justes, d'autres fausses ou vides */
 	partial?: string[];
+	/**
+	 * Modèle inventé pour le banc (dans `modeles-inventes/`) : aucun modèle publié n'a encore
+	 * cette sorte de case. À remplacer par un vrai dès qu'il y en a un.
+	 */
+	invented?: true;
 }
 
 /** État d'une réponse enregistrée (résultat d'un contrôle) */
@@ -43,6 +48,11 @@ export type RecordedState = 'juste' | 'fausse' | 'partielle' | 'vide';
 // Constantes
 
 const TEMPLATES = import.meta.glob<QuestionTemplate>('./modeles-reels/*.json', {
+	eager: true,
+	import: 'default'
+});
+
+const INVENTED_TEMPLATES = import.meta.glob<QuestionTemplate>('./modeles-inventes/*.json', {
 	eager: true,
 	import: 'default'
 });
@@ -87,6 +97,16 @@ export const REAL_CASES: RealCase[] = [
 		right: ['0'],
 		wrong: ['1'],
 		wrongNote: 'l’inverse'
+	},
+	{
+		id: 'choix-messages',
+		group: 'Choix',
+		kind: 'QCM, un message par mauvaise option',
+		seed: 7,
+		right: ['0'],
+		wrong: ['1'],
+		wrongNote: 'additionne au lieu de multiplier',
+		invented: true
 	},
 	// --- Cases ordinaires
 	{
@@ -422,10 +442,11 @@ export const REAL_CASES: RealCase[] = [
 
 // Functions
 
-/** Le modèle d'un cas, lu dans `modeles-reels/` */
+/** Le modèle d'un cas, lu dans `modeles-reels/` (ou `modeles-inventes/`) */
 export function templateOf(id: string): QuestionTemplate {
-	const template = TEMPLATES[`./modeles-reels/${id}.json`];
-	if (!template) throw new Error(`modèle ${id} absent de modeles-reels/`);
+	const template =
+		TEMPLATES[`./modeles-reels/${id}.json`] ?? INVENTED_TEMPLATES[`./modeles-inventes/${id}.json`];
+	if (!template) throw new Error(`modèle ${id} absent de modeles-reels/ et de modeles-inventes/`);
 	return template;
 }
 
