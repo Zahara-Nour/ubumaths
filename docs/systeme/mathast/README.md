@@ -2406,7 +2406,8 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (voulu, David, 2026-12-25, V78 : `x/x` 
     la sortie texte mêle encore (`{1/2}e^0,5-1/2`) ; paramètre au dénominateur laissé en
     fraction (`0,5e^{ax}` de 0 à 1 → `(e^a − 1)/(2a)`, avec « (a ≠ 0) ») ; `0,5x²` de 0 à a →
     `\dfrac{1}{6}a³` ;
-  - `.simplifier` : `x(−eˣ)e` non regroupé (→ `−e x eˣ`) ; `\frac{e^{2x}x}{eˣx}` : `cleanest` rend
+  - `.simplifier` : ~~`x(−eˣ)e` non regroupé~~ : corrigé le 2026-12-25 (V83, `−x e^{x+1}`,
+    `after-tidy-rules.ts`) ; `\frac{e^{2x}x}{eˣx}` : `cleanest` rend
     `\frac{x eˣ}{x}` ; l'Atelier garde la ligne et propose `eˣ` « pour e ≠ 0 et x ≠ 0 » (une
     condition sur la constante e) ;
   - ~~`factored` sur `(a+b)(a−b)/((a−b)(a+b))` rend `(a+b)·1/(a+b)`~~ : l'intention rend `1`,

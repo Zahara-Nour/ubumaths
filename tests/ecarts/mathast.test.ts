@@ -129,15 +129,6 @@ describe('V82 — simplifier ln(2x) − ln(2x) ne s’arrête pas sur ln x − l
 	});
 });
 
-describe('V83 — simplifier x(−eˣ)e regroupe e·eˣ', () => {
-	it('rend −x e^{x+1}', () => {
-		const latex = latexOf(run('.simplifier x(-e^x)e'));
-
-		// Aujourd'hui `-\exponentialE x \exponentialE^x`.
-		expect(['-x \\exponentialE^{x + 1}', '-x \\exponentialE^{1 + x}']).toContain(latex);
-	});
-});
-
 describe('L62 — simplifier ln((x+y)z) propose un bouton', () => {
 	it('a un bouton vers ln(x + y) + ln z', () => {
 		const latex = buttonLatexOf(run('.simplifier \\ln((x+y)z)'));

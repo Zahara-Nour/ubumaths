@@ -67,12 +67,6 @@ const evenPowerOfSqrt: Rule = createRule(
 	}
 );
 
-/** Les règles d'une puissance paire de racine carrée, `(√a)² = a` comprise. */
-export const SQRT_POWER_RULE_NAMES: ReadonlySet<string> = new Set([
-	'square-sqrt',
-	'even-power-sqrt'
-]);
-
 /** La moitié d'un exposant entier pair supérieur à 2, `null` sinon. */
 function halfAbove(exponent: MathNode | null): bigint | null {
 	const value = exponent === null ? null : extractExactRational(exponent);

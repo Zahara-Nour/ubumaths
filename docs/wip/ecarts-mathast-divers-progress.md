@@ -1,7 +1,7 @@
 ---
 title: Lot d'écarts mathast-divers
 date: 2026-12-25
-status: en cours — PR 1 (#4640) mergée, V34 et V79 codés, V83 attend David
+status: en cours — PR 1 (#4640) mergée, V34, V79, V83 codés, V87 attend David
 ---
 
 # Lot `mathast-divers`
@@ -10,9 +10,9 @@ status: en cours — PR 1 (#4640) mergée, V34 et V79 codés, V83 attend David
 
 _Mis à jour le 2026-12-25._
 
-- **État** : PR 1 = #4640 mergée le 2026-12-25, M39, M80, L15, L25, L66, L72 barrés au registre. V34 et V79 codés sur `fix/ecarts-mathast-visibles`, pas encore relus ; V78 fermé (voulu). V102 et L68 déjà clos.
-- **Prochaine action** : V83 dès la réponse de David, puis V87, V97, L67, dans la même PR 2 ; revue Opus avant de l'ouvrir.
-- **En attente de David** : V83 : `x(−eˣ)e` → `−x e^{x+1}`, comme `x eˣ e` ? Posée le 2026-12-25. Tranché le 2026-12-25 : V34, les termes sans i d'abord, avec des lettres aussi ; V78, voulu, rien ne change ; V79, la ligne garde `(√x)⁴`, le bouton donne `x²` pour x ⩾ 0.
+- **État** : PR 1 = #4640 mergée le 2026-12-25, M39, M80, L15, L25, L66, L72 barrés au registre. V34, V79 et V83 codés sur `fix/ecarts-mathast-visibles`, pas encore relus ; V78 fermé (voulu). V102 et L68 déjà clos.
+- **Prochaine action** : V87 dès la réponse de David, puis V97, L67, dans la même PR 2 ; revue Opus avant de l'ouvrir.
+- **En attente de David** : V87 : quelle phrase quand on range une somme de nombres (`√2 − √3 − 1` → `√2 − 1 − √3`) ? Posée le 2026-12-25. Tranché le 2026-12-25 : V34, les termes sans i d'abord, avec des lettres aussi ; V78, voulu, rien ne change ; V79, la ligne garde `(√x)⁴`, le bouton donne `x²` pour x ⩾ 0 ; V83, `x(−eˣ)e` → `−x e^{x+1}`.
 - **Pièges** : V87, l'ordre `√2 − 1 − √3` suit Q14 (décision du 2026-10-26), seule la phrase de l'étape est fausse ; V78, `x/x` gardé sur la ligne suit S3 (2026-10-23).
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-visibles`, `fix/ecarts-mathast-visibles`.
 
@@ -38,5 +38,5 @@ _Mis à jour le 2026-12-25._
 ## PR 2 : bugs visibles
 
 - V34 : `splitByImaginaryUnit` (`tidy/order.ts`), étape propre `tidy-without-i-first`. `ix − 2` devient `−2 + ix` (un témoin le fixait dans l'autre sens). `.developper` garde son ordre.
-- V79 : règle `even-power-sqrt` (`pattern/rule-sets/powers.ts`), rejouée après `tidy` dans `cleanest` ; `x√x√x` a aussi son bouton `x²`. `(√x)³` reste tel quel.
+- V79, V83 : règles rejouées après `tidy` dans `cleanest` (`after-tidy-rules.ts`), base e seulement pour V83 (`2ˣ + 2ˣ` reste `2 × 2ˣ`). V79 : règle `even-power-sqrt` (`pattern/rule-sets/powers.ts`) ; `x√x√x` a aussi son bouton `x²`. `(√x)³` reste tel quel.
 - Vu en passant, à traiter avec V87 : l'explication de `tidy-number-first` parle d'un produit (« x × 3 = 3x ») alors que l'étape range une somme (`√2 + 1` → `1 + √2`).

@@ -47,7 +47,7 @@ import { findNodes, mapNode, mapNodeTopDown } from '../transforms';
 import { isFunction } from '../guards';
 import type { SchoolLevel } from '../common/step-renderer-base';
 import { getPedagogicalSimplifyRuleDescription } from './descriptions-fr';
-import { powerRules, SQRT_POWER_RULE_NAMES } from '../pattern/rule-sets/powers';
+import { AFTER_TIDY_RULES } from './after-tidy-rules';
 import { commonContentFactorRules } from '../pattern/rule-sets/common-factor';
 import { TRIG_VALUE_RULE_NAMES } from '../pattern/rule-sets/trig';
 import { categorizeRule, selectRulesForIntent, TRIG_REDUCTION_RULES } from './intent-rules';
@@ -75,9 +75,6 @@ import {
 // =============================================================================
 
 const DEFAULT_MAX_ITERATIONS = 20;
-
-/** `(√a)² = a`, `(√a)⁴ = a²` : rejouées après la mise au propre. */
-const SQRT_POWER_RULES = powerRules.filter((rule) => SQRT_POWER_RULE_NAMES.has(rule.name));
 
 // =============================================================================
 // Flag resolution
@@ -713,19 +710,19 @@ function runReduce(
 	}
 
 	if (options.toward === 'cleanest') {
-		// La mise au propre peut faire paraître une puissance de racine (`√x³·√x` →
-		// `(√x)⁴`) : `x²`, dont l'appelant dit la condition (V79)
+		// Ce que la mise au propre fait paraître : `(√x)⁴` de `√x³·√x` (V79, l'appelant
+		// dit la condition), `−e x eˣ` de `x(−eˣ)e` (V83)
 		if (tidied.steps.length > 0) {
-			const roots = runPatternLoop(
+			const revealed = runPatternLoop(
 				result,
-				SQRT_POWER_RULES,
+				AFTER_TIDY_RULES,
 				DEFAULT_MAX_ITERATIONS,
 				undefined,
 				makeStep
 			);
-			if (roots.steps.length > 0) {
-				const tidiedAgain = tidyAsSteps(roots.result, makeStep);
-				steps.push(...roots.steps, ...tidiedAgain.steps);
+			if (revealed.steps.length > 0) {
+				const tidiedAgain = tidyAsSteps(revealed.result, makeStep);
+				steps.push(...revealed.steps, ...tidiedAgain.steps);
 				result = tidiedAgain.result;
 			}
 		}
