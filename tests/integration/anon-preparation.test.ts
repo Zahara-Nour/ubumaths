@@ -2,14 +2,15 @@
  * Policies qui interrogent classes / class_members : `authenticated`, plus `public`
  * ===============================================================================
  *
- * Migration `20261001130000_policies_classes_vers_authenticated` : 14 policies
+ * Migration `20261001130000_policies_classes_vers_authenticated` : 14 policies (13
+ * depuis L268, qui retire celle d'écriture des notifications par le prof)
  * de 10 tables passent de `TO public` à `TO authenticated`, sans changer leurs
  * conditions. C'est la préparation du retrait de SELECT à `anon` sur `classes`
  * et `class_members` (une sous-requête de policy tourne avec les droits de
  * l'appelant).
  *
  * Ce que le fichier prouve :
- *   1. les 14 policies ciblent `authenticated` (ROUGE avant la migration) ;
+ *   1. les 13 policies ciblent `authenticated` (ROUGE avant la migration) ;
  *   2. leurs USING / WITH CHECK sont identiques au caractère près (empreintes
  *      md5 relevées en prod le 2026-10-01, avant la migration) ;
  *   3. non-régression : l'élève membre lit toujours, l'élève extérieur ne lit
@@ -69,14 +70,6 @@ const POLICIES = [
 		'messages',
 		'Users can view messages in their conversations',
 		'a803b8342f171a1b43d23d2761083b08'
-	],
-	[
-		'notifications',
-		'Teachers can create notifications for their classes',
-		// Changée exprès par 20261205144955 (D37 : tout élève, hors-classe
-		// compris, en ciblage nominatif) ; avant : 49989b797469f2d1175f4b61ce2b1c3e
-		// (20261128163026, L83), puis e4ff05319199094167b49bec6a20e1d9.
-		'0161b6f57dcac9a4daae80e08f25175c'
 	],
 	[
 		'notifications',
@@ -348,22 +341,6 @@ describe('policies classes / class_members ciblées sur authenticated', () => {
 			.from('game_class_settings')
 			.update({ base_difficulty: 2 })
 			.eq('class_id', classe)
-			.select('id');
-		expect(error).toBeNull();
-		expect(data).toHaveLength(1);
-	});
-
-	it('le professeur crée toujours une notification pour sa classe', async () => {
-		const { data, error } = await enseignant
-			.from('notifications')
-			.insert({
-				title: 'Notif prof ZZ',
-				message: 'Rappel',
-				type: 'reminder',
-				target_type: 'classes',
-				target_class_ids: [classe],
-				created_by: profId
-			})
 			.select('id');
 		expect(error).toBeNull();
 		expect(data).toHaveLength(1);

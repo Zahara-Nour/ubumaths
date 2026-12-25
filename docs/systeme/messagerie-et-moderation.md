@@ -748,17 +748,13 @@ _Vérifié le 2026-12-13._
 
 ### Notifications
 
-- **Notification système = serveur seul.** Policy d'INSERT système réservée à `service_role`
-  (`20261001140000_notifications_systeme_reservees_au_serveur.sql`) ; `insertSystemNotification`
-  impose `is_system = true` et `created_by = null`. Test :
+- **Le serveur seul écrit.** Aucun compte, prof et admin compris, ne crée, ne modifie ni ne
+  supprime une notification : ni policy, ni droit d'écriture pour `anon` et `authenticated`
+  (`20261225141639_notifications_ecriture_serveur_seul.sql`, L268). `insertSystemNotification`
+  (client service) impose `is_system = true` et `created_by = null`. Test :
   `tests/integration/notifications-systeme-serveur.test.ts`.
-- **Notification d'un compte = à son nom, figée après envoi** (seul `deleted_at` bouge) :
-  trigger `guard_notification_authorship_trg` (`20261001220000_securite_points_mineurs.sql`, Q77).
-- **Un prof ne cible que des classes ou des comptes élèves**, hors-classe compris (D37,
-  `20261205144955` ; un prof, un admin ou un identifiant inconnu sont refusés), jamais `all` ni
-  `role` : policy « Teachers can create notifications for their classes ». Aucune page ne s'en
-  sert depuis le 2026-12-25, la policy reste en base. Test :
-  `tests/integration/ecarts-messagerie.test.ts`.
+- Seconde barrière, sans effet tant qu'aucun droit n'est rouvert : le trigger
+  `guard_notification_authorship_trg` (`20261001220000_securite_points_mineurs.sql`, Q77).
 - **Élève archivé** : ne voit plus les notifications de la classe quittée
   (`20260912200000_archived_members_lose_class_notifications.sql`, test
   `tests/integration/archived-member-class-notifications.test.ts`).
@@ -857,7 +853,7 @@ expression régulière ;
 - Décisions consignées en tête de migration : messagerie option B (`20260618093000`), gardes
   d'appelant (`20260902091000`, `20261003190000`), fil filtré (`20260902102000`), amitiés non
   forgeables et suppression par l'admin (`20260915480000`, `20260915560000`), notifications
-  système au serveur (`20261001140000`), Q77 (`20261001220000`), lecture seule gardée par la
+  écrites par le serveur seul (`20261001140000`, `20261225141639`), Q77 (`20261001220000`), lecture seule gardée par la
   base (`20261014110000`, décision de David du 2026-10-10).
 
 ## Écarts connus

@@ -3,17 +3,19 @@
  * ====================================================
  *
  * Migration `20261001140000_notifications_systeme_reservees_au_serveur` :
- * « Users can create system notifications » ne vise plus que service_role, et
- * « Admins can create any notification » passe de public à authenticated.
+ * « Users can create system notifications » ne vise plus que service_role.
+ * Migration `20261225141639_notifications_ecriture_serveur_seul` (L268) : plus aucun
+ * compte n'écrit dans la table, prof et admin compris.
  *
  * Ce que le fichier prouve :
  *   1. un élève connecté ne peut plus diffuser une notification système à toute
  *      l'école, ni s'en adresser une (ROUGE avant la migration) ;
  *   2. le professeur ne le peut pas non plus (ROUGE avant la migration) ;
- *   3. non-régression : le client service crée toujours une notification système,
- *      le professeur écrit toujours pour sa classe, l'admin écrit toujours ;
+ *   3. le client service crée toujours une notification système ; le professeur et
+ *      l'admin n'écrivent, ne modifient et ne suppriment plus rien (ROUGE avant L268) ;
  *   4. anon n'écrit toujours rien ;
- *   5. les deux policies visent les rôles attendus (ROUGE avant la migration) ;
+ *   5. il ne reste que la policy de lecture et celle du serveur, et aucun droit
+ *      d'écriture pour anon et authenticated (ROUGE avant L268) ;
  *   6. un contrôle donné à des élèves choisis : chacun ne lit que son propre
  *      identifiant dans sa notification (écart L265).
  *
@@ -111,6 +113,7 @@ describe('notifications système réservées au serveur', () => {
 	let admin: SupabaseClient<Database>;
 	let eleveId: string;
 	let profId: string;
+	let adminId: string;
 	let classe: string;
 
 	beforeAll(async () => {
@@ -121,6 +124,7 @@ describe('notifications système réservées au serveur', () => {
 		const profilAdmin = await TestData.profile().withRole('admin').create();
 		eleveId = profilEleve.id;
 		profId = profilProf.id;
+		adminId = profilAdmin.id;
 
 		const ecole = await insert('schools', {
 			name: `Lycée ${MARQUE}`,
@@ -201,9 +205,9 @@ describe('notifications système réservées au serveur', () => {
 			.update({ target_type: 'all', deleted_at: new Date().toISOString() })
 			.eq('id', id)
 			.select('id');
-		// Refus RLS d'un UPDATE : zéro ligne, sans erreur.
-		expect(error).toBeNull();
-		expect(data).toEqual([]);
+		// Le droit UPDATE lui-même est retiré (L268) : erreur, et non zéro ligne.
+		expect(error?.code).toBe('42501');
+		expect(data).toBeNull();
 		const { data: apres } = await service
 			.from('notifications')
 			.select('target_type, deleted_at')
@@ -213,7 +217,7 @@ describe('notifications système réservées au serveur', () => {
 	});
 
 	// --------------------------------------------------------------------------
-	// 3. Non-régression
+	// 3. Le serveur écrit, plus aucun compte
 	// --------------------------------------------------------------------------
 
 	it('le client service crée toujours une notification système', async () => {
@@ -229,49 +233,102 @@ describe('notifications système réservées au serveur', () => {
 		expect(data).toHaveLength(1);
 	});
 
-	it('le professeur écrit toujours une notification pour sa classe', async () => {
-		const { data, error } = await enseignant
+	it("le professeur n'écrit plus de notification, ni pour sa classe ni pour un élève", async () => {
+		const commun = {
+			title: `prof-classe ${MARQUE}`,
+			message: 'Pour la classe',
+			type: 'info',
+			created_by: profId
+		};
+		const classeVisee = await enseignant
 			.from('notifications')
-			.insert({
-				title: `prof-classe ${MARQUE}`,
-				message: 'Pour la classe',
-				type: 'info',
-				target_type: 'classes',
-				target_class_ids: [classe],
-				created_by: profId
-			})
-			.select('id');
-		expect(error).toBeNull();
-		expect(data).toHaveLength(1);
+			.insert({ ...commun, target_type: 'classes', target_class_ids: [classe] });
+		expect(classeVisee.error?.code).toBe('42501');
+		const eleveVise = await enseignant
+			.from('notifications')
+			.insert({ ...commun, target_type: 'users', target_user_ids: [eleveId] });
+		expect(eleveVise.error?.code).toBe('42501');
+		expect(await lignesAvecTitre('prof-classe')).toBe(0);
 	});
 
-	it("l'admin écrit toujours une notification à toute l'école", async () => {
+	it("l'admin n'écrit plus de notification", async () => {
 		const { error } = await admin.from('notifications').insert({
 			title: `admin-all ${MARQUE}`,
 			message: 'Annonce',
 			type: 'announcement',
 			target_type: 'all'
 		});
-		expect(error).toBeNull();
-		expect(await lignesAvecTitre('admin-all')).toBe(1);
+		expect(error?.code).toBe('42501');
+		expect(await lignesAvecTitre('admin-all')).toBe(0);
+	});
+
+	it("ni le professeur ni l'admin ne modifient ou ne suppriment une notification, même à leur nom", async () => {
+		for (const [client, auteur, nom] of [
+			[enseignant, profId, 'fige-prof'],
+			[admin, adminId, 'fige-admin']
+		] as const) {
+			const id = await insert('notifications', {
+				title: `${nom} ${MARQUE}`,
+				message: 'Message',
+				type: 'info',
+				target_type: 'all',
+				created_by: auteur
+			});
+			const modif = await client
+				.from('notifications')
+				.update({ message: 'Changé' })
+				.eq('id', id)
+				.select('id');
+			expect(modif.error?.code).toBe('42501');
+			const suppression = await client.from('notifications').delete().eq('id', id).select('id');
+			expect(suppression.error?.code).toBe('42501');
+			const { data: apres } = await service
+				.from('notifications')
+				.select('message')
+				.eq('id', id)
+				.single();
+			expect(apres).toEqual({ message: 'Message' });
+
+			// La lecture, elle, ne change pas.
+			const lecture = await client.from('notifications').select('id').eq('id', id);
+			expect(lecture.error).toBeNull();
+			expect(lecture.data).toEqual([{ id }]);
+		}
 	});
 
 	// --------------------------------------------------------------------------
-	// 5. Rôles des policies
+	// 5. Policies et droits restants
 	// --------------------------------------------------------------------------
 
-	it.each([
-		['Users can create system notifications', ['service_role']],
-		['Admins can create any notification', ['authenticated']]
-	])('la policy « %s » vise %j', async (policy, roles) => {
+	it('il ne reste que la policy de lecture et celle du serveur', async () => {
 		const pg = await getPostgresClient();
-		const { rows } = await pg.query<{ roles: string[] }>(
-			`select roles::text[] as roles from pg_policies
-			 where schemaname = 'public' and tablename = 'notifications' and policyname = $1`,
-			[policy]
+		const { rows } = await pg.query<{ policyname: string; cmd: string; roles: string[] }>(
+			`select policyname, cmd, roles::text[] as roles from pg_policies
+			 where schemaname = 'public' and tablename = 'notifications' order by policyname`
 		);
-		expect(rows).toHaveLength(1);
-		expect(rows[0].roles).toEqual(roles);
+		expect(rows).toEqual([
+			{
+				policyname: 'Users can create system notifications',
+				cmd: 'INSERT',
+				roles: ['service_role']
+			},
+			{
+				policyname: 'Users can view notifications targeting them',
+				cmd: 'SELECT',
+				roles: ['authenticated']
+			}
+		]);
+	});
+
+	it.each(['anon', 'authenticated'])('%s ne garde que le droit de lire', async (role) => {
+		const pg = await getPostgresClient();
+		const { rows } = await pg.query<{ droit: string }>(
+			`select a.privilege_type as droit
+			 from pg_class c, aclexplode(c.relacl) a
+			 where c.oid = 'public.notifications'::regclass and a.grantee = $1::regrole`,
+			[role]
+		);
+		expect(rows).toEqual([{ droit: 'SELECT' }]);
 	});
 
 	// --------------------------------------------------------------------------

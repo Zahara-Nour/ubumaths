@@ -1,7 +1,7 @@
 ---
 title: Écarts, lot notifications-droits-base
 date: 2026-12-25
-status: phase 0, question d'accès posée à David
+status: migration et tests écrits, PR à ouvrir, merge en attente de David
 ---
 
 # Chantier `ecarts-notifications-droits-base`
@@ -10,10 +10,11 @@ status: phase 0, question d'accès posée à David
 
 _Mis à jour le 2026-12-25._
 
-- **État** : L268 vérifié, toujours vrai. Aucun code, aucune migration écrite
-- **Prochaine action** : après la réponse de David, tests d'intégration rouges, puis migration
-- **En attente de David** : (1) question d'accès ci-dessous ; (2) `pnpm deploy:prod` de #4614,
-  **avant** d'appliquer la migration
+- **État** : question d'accès tranchée (oui). Tests, migration `20261225141639` et doc écrits
+- **Prochaine action** : PR ouverte, CI verte, puis attendre David ; après son go : merge,
+  `db:migrate`, barrer L268
+- **En attente de David** : (1) `pnpm deploy:prod` de #4614, **avant** la migration ; (2) son go pour
+  merger et appliquer
 - **Pièges** : migration de type `DROP POLICY` : ne pas merger sans le go de David (`db:migrate`
   pousse toutes les migrations en attente)
 - **Worktree / branche** : `../ubumaths-wt-ecarts-notifications-droits-base`,
@@ -32,12 +33,14 @@ _Mis à jour le 2026-12-25._
   policies ni des GRANT de `anon` et `authenticated`.
 - #4614 (retrait des pages d'envoi) n'est pas encore dans `origin/production`.
 
-## Question d'accès (posée, sans réponse)
+## Question d'accès
+
+David, 2026-12-25 : « oui ».
 
 Le prof et l'admin perdent le droit d'écrire ou de modifier une notification depuis leur session ;
 personne ne gagne rien, la lecture ne change pas.
 
-## Plan, si oui
+## Plan
 
 1. Tests d'abord : retourner les cas « le prof / l'admin écrit toujours » de
    `ecarts-messagerie.test.ts`, `securite-points-mineurs.test.ts` et
