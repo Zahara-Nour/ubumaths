@@ -279,7 +279,7 @@ describe('sécurité : points mineurs Q76 / Q77 / Q78', () => {
 				.eq('id', id);
 			expect(error?.code).toBe('42501');
 
-			// Le masquage passe par le serveur (deleteNotification, client service) : la
+			// Seul le client service peut masquer (aucune page ne le fait plus) : la
 			// policy SELECT (deleted_at is null) refuse au compte la ligne masquée.
 			const { error: errMasque } = await service
 				.from('notifications')

@@ -21,7 +21,6 @@
  * - `data:` URLs with malicious payloads
  *
  * **Used By**:
- * - `createNotification()` - Teacher/admin notifications
  * - `createSystemNotification()` - Automated system messages
  * - All auto-notification helpers
  *

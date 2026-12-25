@@ -81,11 +81,6 @@ describe('Security M4 — teacher form actions enforce role', () => {
 		await assertRoleGuarded(actions.deleteScheduleEntry as ActionFn);
 	});
 
-	it('notifications · create', async () => {
-		const { actions } = await import('../notifications/+page.server');
-		await assertRoleGuarded(actions.create as ActionFn);
-	});
-
 	it('contenu/worksheets · delete', async () => {
 		const { actions } = await import('../contenu/worksheets/+page.server');
 		await assertRoleGuarded(actions.delete as ActionFn);
