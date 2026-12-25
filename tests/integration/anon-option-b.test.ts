@@ -216,7 +216,6 @@ const FONCTIONS_REVOQUEES = [
 	'public.increment_stats_change_counter()',
 	'public.increment_template_instantiation_count()',
 	'public.increment_tutor_message_count()',
-	'public.is_exercise_parameterized(uuid)',
 	'public.is_valid_grade_array(text[])',
 	'public.log_achievements_to_events()',
 	'public.log_bonus_history_to_events()',
@@ -373,11 +372,12 @@ describe('(a) anon n’a plus aucun droit sur les objets fermés', () => {
 	// 2026-12-09 (cahier-de-texte) : `journal_entry_activities` supprimée → 125 relations, 128 fonctions.
 	// 2026-12-21 (annales-bac, PR 4, ADR 0058) : `exercise_curriculum_points` rouverte en lecture à
 	// anon (points des exercices publics, question d'accès validée par David) → 124 relations.
-	it('l’inventaire compte 124 relations et 128 fonctions', () => {
+	// 2026-12-25 (écart L247) : `is_exercise_parameterized` supprimée → 127 fonctions.
+	it('l’inventaire compte 124 relations et 127 fonctions', () => {
 		expect(RELATIONS_FERMEES).toHaveLength(124);
 		expect(new Set(RELATIONS_FERMEES).size).toBe(124);
-		expect(FONCTIONS_REVOQUEES).toHaveLength(128);
-		expect(new Set(FONCTIONS_REVOQUEES).size).toBe(128);
+		expect(FONCTIONS_REVOQUEES).toHaveLength(127);
+		expect(new Set(FONCTIONS_REVOQUEES).size).toBe(127);
 	});
 
 	it.each(RELATIONS_FERMEES)('table/vue %s : aucun droit pour anon', async (rel) => {

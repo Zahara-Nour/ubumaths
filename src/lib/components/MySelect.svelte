@@ -116,7 +116,7 @@
 {#snippet selectContent()}
 	<Select.Portal to={portalTo}>
 		<Select.Content
-			class="z-[200] max-h-96 w-[var(--bits-select-anchor-width)] overflow-hidden rounded-md border bg-popover p-1 shadow-md"
+			class="z-[200] max-h-[min(24rem,var(--bits-select-content-available-height))] w-[var(--bits-select-anchor-width)] overflow-hidden rounded-md border bg-popover p-1 shadow-md"
 			sideOffset={4}
 			{...contentProps}
 		>

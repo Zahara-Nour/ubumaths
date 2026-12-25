@@ -1078,7 +1078,8 @@ pour une série figée (`src/lib/worksheets/serie-automatismes.ts`, ADR 0011), p
 (`src/lib/server/descente/combat.ts`) et par `POST /api/questions/generate/[id]` (graine facultative).
 
 Échec de génération : `errors` donne à l'auteur la raison (condition impossible, case mal écrite).
-Un bug du générateur (`TypeError`, `ReferenceError` au catch global) est mis à part : `internal: true`,
+Un bug du générateur (`TypeError`, `ReferenceError`, même situé par un catch intermédiaire, qui garde
+l'erreur d'origine dans `cause`) est mis à part : `internal: true`,
 message fixe, détail au journal. La route de l'aperçu rend 400 pour une erreur du modèle, 404 pour un
 modèle absent, 500 pour une panne (base ou générateur).
 

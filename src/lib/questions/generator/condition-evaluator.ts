@@ -328,7 +328,8 @@ function evaluateSingleCondition(condition: string, bindings: EvalBindings): boo
 		ast = parseCustom(normalizeCondition(condition));
 	} catch (e) {
 		throw new ConditionSyntaxError(
-			`Condition '${condition}' could not be parsed: ${e instanceof Error ? e.message : String(e)}`
+			`Condition '${condition}' could not be parsed: ${e instanceof Error ? e.message : String(e)}`,
+			{ cause: e }
 		);
 	}
 

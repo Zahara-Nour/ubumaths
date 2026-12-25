@@ -488,6 +488,8 @@ fi
 # merge (groupe de concurrence propre aux commits de version). L'attendre
 # coûtait ~6 min à une mise en prod lancée juste après un merge (6 sur 18 du
 # 14 au 23/11). Une CI de main ROUGE arrête toujours tout.
+# Le Type Check de la version n'est sauté que si celui de main est déjà VERT
+# (scripts/ci-typecheck-repris.sh) : en cours ici, il tourne sur la version.
 cible=""
 # 1 : la CI de la cible vient d'être relancée ici (elle n'est donc pas verte,
 # quoi que GitHub réponde dans les secondes qui suivent).

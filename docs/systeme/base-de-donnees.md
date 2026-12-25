@@ -545,7 +545,8 @@ _Vérifié le 2026-12-08._
   existant est devenu sa v1. Les anciennes colonnes de contenu d'`exercises` sont supprimées
   (`20261126221127`, PR 4, destructive : réconciliées avant, 428 exercices sur 428 identiques à
   leur v1), avec cinq fonctions mortes qui les lisaient (`get_my|teacher|all_exercise_assignments`,
-  `exercise_has_multiple_variations`, `exercise_variation_count`). `get_shared_exercise`
+  `exercise_has_multiple_variations`, `exercise_variation_count`). `exercises.variables`, vide, est
+  partie ensuite avec `is_exercise_parameterized` (`20261225070839`). `get_shared_exercise`
   rend un objet explicite : la fiche d'identité, le niveau calculé, les thèmes et le contenu de la
   dernière version.
   Accès (`20261222131834`) : une version porte la correction, elle se lit donc **moins** que son
