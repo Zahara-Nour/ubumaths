@@ -404,8 +404,9 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   `markAllAsRead`, `deleteNotification` (masquage), `getCreatedNotifications`,
   `notifyAdminsOfPendingUser`, `notifyAdminsOfNewBugReport`.
 - Notifications automatiques : `src/lib/server/auto-notifications.ts`. Quatre fonctions ont un
-  appelant : `notifyNewAssessment` (affectation d'une évaluation), `notifySeriesGiven` (série donnée ;
-  **une notification par élève** : le destinataire lit toute sa ligne, `target_user_ids` compris) et
+  appelant : `notifyNewAssessment` (évaluation affectée : une notification pour les classes, une par
+  élève choisi), `notifySeriesGiven` (série donnée : une par élève ; **jamais une notification pour
+  plusieurs élèves choisis**, le destinataire lit toute sa ligne, `target_user_ids` compris) et
   `notifyErrorReportValidated` / `notifyErrorReportRejected` (signalements d'erreur de fiche :
   numéro de l'exercice dans la copie de l'élève, « 3+ » dans une déclinaison, ou aucun numéro s'il
   est inconnu, et lien
