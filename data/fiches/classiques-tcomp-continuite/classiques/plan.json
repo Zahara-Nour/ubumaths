@@ -1,0 +1,68 @@
+{
+  "fiche": "Continuité · Grands classiques",
+  "fiche_en": "Continuity · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Résoudre sans formule",
+      "position": 1,
+      "en": "Solving without a formula"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "Jusqu'où s'enfonce une boule de bois dans l'eau ?",
+      "en_title": "How deep does a wooden ball sink in water?",
+      "category": "application",
+      "noeuds": [
+        "tvi",
+        "encadrement",
+        "reciproque",
+        "variations",
+        "volumes"
+      ],
+      "themes": [
+        "Continuité et TVI",
+        "Dérivation",
+        "Géométrie : mesures"
+      ],
+      "points": [
+        "TCOMP-222",
+        "TCOMP-339",
+        "TCOMP-233",
+        "TCOMP-235",
+        "TCOMP-243",
+        "TCOMP-231",
+        "TCOMP-223",
+        "TCOMP-340"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S1",
+      "title": "Le vrai taux d'un crédit",
+      "en_title": "The true rate of a loan",
+      "category": "application",
+      "noeuds": [
+        "encadrement",
+        "tvi",
+        "emprunt",
+        "modeliser"
+      ],
+      "themes": [
+        "Continuité et TVI",
+        "Suites",
+        "Pourcentages et évolutions"
+      ],
+      "points": [
+        "TCOMP-339",
+        "TCOMP-235",
+        "TCOMP-243",
+        "TCOMP-348",
+        "TCOMP-377"
+      ]
+    }
+  ]
+}
