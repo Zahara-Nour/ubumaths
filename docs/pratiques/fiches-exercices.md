@@ -218,6 +218,9 @@ simulation, `--essai-local`, `--publier` par David), qui pose aussi thèmes (ADR
 rattrapés par `completer-pilote-suites.ts`. ⚠️ Pour ajouter un tag à un exercice déjà en base, insérer le
 seul lien : `syncResourceTags` efface d'abord tous les tags. Et `resource_tags` n'a pas de clé
 étrangère vers l'exercice : un script qui défait ses exercices supprime aussi leurs tags.
+Second degré (2026-12-25, brouillons) : **« Second degré · Grands classiques »** `9e622aeb` (3 sections, 7 ex.) et
+**« Second degré · Pour aller plus loin »** `30fbafc7` (2 sections, 3 ex. : Bombelli, Cardan, degré 3) — sources dans
+`data/fiches/classiques-1spe-second-degre/`.
 
 Terminale spécialité : **« Continuité »** (2026-12-02, notion Continuité de la branche Fonctions) —
 technique `cfc5339b` (6 sections, 12 ex.) et applications `bdd6939a` (5 sections, 6 ex., dont 3
