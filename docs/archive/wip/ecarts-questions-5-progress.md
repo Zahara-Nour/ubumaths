@@ -1,18 +1,18 @@
 ---
 title: Lot d'écarts questions-5 (L257)
 date: 2026-12-25
-status: en cours
+status: clos (#4578)
 ---
 
 # Lot d'écarts `questions-5`
 
 ## Reprendre ici
 
-- **État** : L257 corrigé sur la branche `fix/ecarts-questions-5`, PR à merger.
-- **Prochaine action** : merger, barrer L257 au registre, clore le lot dans `ecarts-lots.md`, archiver ce journal.
+- **État** : lot clos, L257 corrigé (#4578 mergée le 2026-12-25) et barré au registre.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien (lot sans décision).
 - **Pièges** : un catch qui réemballe une erreur du générateur doit passer `{ cause }`, sinon le bug redevient une raison d'auteur.
-- **Worktree** : `../ubumaths-wt-ecarts-questions-5`.
+- **Worktree** : retiré.
 
 ## L257
 
