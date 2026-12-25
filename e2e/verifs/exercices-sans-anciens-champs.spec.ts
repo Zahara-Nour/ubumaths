@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { expect, test } from '@playwright/test';
 import { login, sql, TEACHER } from './helpers/carnet';
 import { TEACHER_ID } from './helpers/fiches';
@@ -17,14 +18,15 @@ import { gotoSettled, SHOTS_DIR } from './helpers/pages';
 
 // Constantes
 const LOCAL = process.env.VERIFS_URL === undefined;
-const RUN = `Verifs SAC ${Date.now().toString(36)}`;
-const TOKEN = `verifssac${Date.now().toString(36)}abcdefghijklmnop`.slice(0, 32);
+const TOKEN = randomUUID().replaceAll('-', '');
 // `A'B'` ne se lit que comme une longueur : en produit, la formule est en erreur
 const VARIATIONS = JSON.stringify([
 	{ label: 'guided', hints: [], statement_md: "Calculer ~A'B'~.", solution_md: "~A'B'=5~" }
 ]);
 
 // Variables
+/** Titre du décor, propre au navigateur : ils tournent en parallèle sur la même base */
+let run: string;
 let exerciseId: string;
 let slug: string;
 let matrices: { id: string; name: string };
@@ -34,15 +36,20 @@ test.describe('exercice sans anciens champs (base locale)', () => {
 	test.describe.configure({ mode: 'serial' });
 
 	test.beforeAll(async () => {
-		// Restes d'un passage interrompu
-		await sql(`delete from exercises where created_by = $1 and title like 'Verifs SAC %'`, [
-			TEACHER_ID
+		const project = test.info().project.name;
+		const stamp = Date.now().toString(36);
+		const prefix = `Verifs SAC ${project}`;
+		run = `${prefix} ${stamp}`;
+		slug = `verifs-sac-${project}-${stamp}`;
+		// Restes d'un passage interrompu de CE navigateur
+		await sql('delete from exercises where created_by = $1 and title like $2', [
+			TEACHER_ID,
+			`${prefix} %`
 		]);
-		slug = `verifs-sac-${Date.now().toString(36)}`;
 		[{ id: exerciseId }] = await sql<{ id: string }>(
 			`insert into exercises (title, slug, extra_grades, created_by, category)
 			 values ($1, $2, '{T_EXP}', $3, 'technique') returning id`,
-			[RUN, slug, TEACHER_ID]
+			[run, slug, TEACHER_ID]
 		);
 		await sql(
 			`insert into exercise_versions (exercise_id, number, variations, created_by)
@@ -109,14 +116,14 @@ test.describe('exercice sans anciens champs (base locale)', () => {
 			[exerciseId, matrices.id]
 		);
 		await login(page, TEACHER.email, TEACHER.password);
-		await gotoSettled(page, `/dashboard/teacher/recherche?q=${encodeURIComponent(RUN)}`);
-		await expect(page.getByText(RUN).first()).toBeVisible();
+		await gotoSettled(page, `/dashboard/teacher/recherche?q=${encodeURIComponent(run)}`);
+		await expect(page.getByText(run).first()).toBeVisible();
 		await expect(page.getByText(matrices.name).first()).toBeVisible();
 		await page.screenshot({ path: `${SHOTS_DIR}/sans-anciens-champs-recherche.png` });
 
 		await page.context().clearCookies();
 		await gotoSettled(page, `/exercice/${slug}?token=${TOKEN}`);
-		await expect(page.getByText(RUN).first()).toBeVisible();
+		await expect(page.getByText(run).first()).toBeVisible();
 		await page.screenshot({ path: `${SHOTS_DIR}/sans-anciens-champs-partage.png` });
 	});
 });

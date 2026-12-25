@@ -13,15 +13,18 @@ import { gotoSettled, SHOTS_DIR } from './helpers/pages';
 
 // Constantes
 const LOCAL = process.env.VERIFS_URL === undefined;
-const STAMP = Date.now().toString(36);
-const SLUGS = { drawn: `verifs-tirage-${STAMP}`, fixed: `verifs-fixe-${STAMP}` };
+
+// Variables
+/** Décor propre au navigateur : ils tournent en parallèle sur la même base */
+let titlePrefix: string;
+let slugs: { drawn: string; fixed: string };
 
 // Fonctions
 async function createPublicExercise(slug: string, statement: string, shared: unknown) {
 	const [{ id }] = await sql<{ id: string }>(
 		`insert into exercises (title, slug, created_by, category, is_public)
 		 values ($1, $2, $3, 'technique', true) returning id`,
-		[`Verifs VT ${slug}`, slug, TEACHER_ID]
+		[`${titlePrefix} ${slug}`, slug, TEACHER_ID]
 	);
 	await sql(
 		`insert into exercise_versions (exercise_id, number, variations, shared, created_by)
@@ -40,22 +43,27 @@ test.describe('exercice à valeurs tirées (base locale)', () => {
 	test.describe.configure({ mode: 'serial' });
 
 	test.beforeAll(async () => {
-		// Restes d'un passage interrompu
-		await sql(`delete from exercises where created_by = $1 and title like 'Verifs VT %'`, [
-			TEACHER_ID
+		const project = test.info().project.name;
+		const stamp = `${project}-${Date.now().toString(36)}`;
+		titlePrefix = `Verifs VT ${project}`;
+		slugs = { drawn: `verifs-tirage-${stamp}`, fixed: `verifs-fixe-${stamp}` };
+		// Restes d'un passage interrompu de CE navigateur
+		await sql('delete from exercises where created_by = $1 and title like $2', [
+			TEACHER_ID,
+			`${titlePrefix} %`
 		]);
-		await createPublicExercise(SLUGS.drawn, 'Nombre tiré : {{a}}.', {
+		await createPublicExercise(slugs.drawn, 'Nombre tiré : {{a}}.', {
 			variables: [{ name: 'a', expression: '{{1000..999999}}' }]
 		});
-		await createPublicExercise(SLUGS.fixed, 'Nombre fixe : 12.', null);
+		await createPublicExercise(slugs.fixed, 'Nombre fixe : 12.', null);
 	});
 
 	test.afterAll(async () => {
-		await sql('delete from exercises where slug = any($1)', [Object.values(SLUGS)]);
+		await sql('delete from exercises where slug = any($1)', [Object.values(slugs)]);
 	});
 
 	test('avec variables : « Régénérer » change les valeurs', async ({ page }) => {
-		await gotoSettled(page, `/exercice/${SLUGS.drawn}`);
+		await gotoSettled(page, `/exercice/${slugs.drawn}`);
 		const statement = page.getByText(/Nombre tiré : \d+/).first();
 		await expect(statement).toBeVisible();
 		// Un seul bouton de tirage : la page impose sa graine (V377)
@@ -67,7 +75,7 @@ test.describe('exercice à valeurs tirées (base locale)', () => {
 	});
 
 	test('sans variables : pas de « Régénérer »', async ({ page }) => {
-		await gotoSettled(page, `/exercice/${SLUGS.fixed}`);
+		await gotoSettled(page, `/exercice/${slugs.fixed}`);
 		await expect(page.getByText('Nombre fixe : 12.').first()).toBeVisible();
 		await expect(page.getByRole('button', { name: 'Régénérer' })).toHaveCount(0);
 	});
