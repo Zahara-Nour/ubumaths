@@ -1,0 +1,111 @@
+{
+  "fiche": "Produit scalaire · Grands classiques",
+  "fiche_en": "Scalar product · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Mesurer un triangle",
+      "position": 1,
+      "en": "Measuring a triangle"
+    },
+    {
+      "id": "S2",
+      "title": "Des points remarquables",
+      "position": 2,
+      "en": "Special points"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "La formule de Héron",
+      "en_title": "Heron's formula",
+      "category": "application",
+      "noeuds": [
+        "angles",
+        "aires"
+      ],
+      "themes": [
+        "Géométrie : mesures",
+        "Géométrie sans coordonnées"
+      ],
+      "points": [
+        "1SPE-316",
+        "1SPE-319",
+        "1SPE-436",
+        "2-308"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S1",
+      "title": "La loi des sinus",
+      "en_title": "The sine rule",
+      "category": "application",
+      "noeuds": [
+        "angles",
+        "aires"
+      ],
+      "themes": [
+        "Géométrie : mesures",
+        "Géométrie sans coordonnées"
+      ],
+      "points": [
+        "1SPE-324",
+        "1SPE-316",
+        "1SPE-320",
+        "2-308"
+      ]
+    },
+    {
+      "key": "C03",
+      "section": "S2",
+      "title": "Le centre de gravité d'un triangle",
+      "en_title": "The centroid of a triangle",
+      "category": "application",
+      "noeuds": [
+        "vecteurs",
+        "proprietes",
+        "angles"
+      ],
+      "themes": [
+        "Géométrie sans coordonnées",
+        "Géométrie : configurations",
+        "Optimisation"
+      ],
+      "points": [
+        "1SPE-326",
+        "2-309",
+        "1SPE-312",
+        "1SPE-315",
+        "1SPE-436"
+      ]
+    },
+    {
+      "key": "C04",
+      "section": "S2",
+      "title": "La droite d'Euler",
+      "en_title": "The Euler line",
+      "category": "application",
+      "noeuds": [
+        "proprietes",
+        "angles",
+        "colinearite"
+      ],
+      "themes": [
+        "Géométrie sans coordonnées",
+        "Géométrie : configurations",
+        "Géométrie avec coordonnées"
+      ],
+      "points": [
+        "1SPE-318",
+        "1SPE-325",
+        "1SPE-312",
+        "1SPE-315",
+        "1SPE-436",
+        "2-317"
+      ]
+    }
+  ]
+}

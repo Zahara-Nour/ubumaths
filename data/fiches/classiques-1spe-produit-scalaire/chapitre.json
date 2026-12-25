@@ -1,0 +1,58 @@
+{
+  "grade": "1_SPE",
+  "noeuds": {
+    "scalaire": {
+      "id": "13322c55-ec45-43c5-9c84-3fb034df583e",
+      "nom": "Produit scalaire"
+    },
+    "angles": {
+      "id": "35cfd263-d25e-4680-ae51-471ef852b8ac",
+      "nom": "angles et longueurs"
+    },
+    "proprietes": {
+      "id": "b5b42982-2c36-44bf-a658-8a2d4ae6e941",
+      "nom": "propriétés"
+    },
+    "lieux": {
+      "id": "26b15bc5-3885-432e-9cb7-518da9d73fd0",
+      "nom": "lieux de points"
+    },
+    "aires": {
+      "id": "c686ea35-288c-46b1-b08c-cb8e7a5d2224",
+      "nom": "triangle quelconque"
+    },
+    "vecteurs": {
+      "id": "c3205350-1c8b-404c-bf3c-a0b59bf69318",
+      "nom": "Vecteurs"
+    },
+    "colinearite": {
+      "id": "5fed3dde-0161-484e-9f71-97a74d00bf8d",
+      "nom": "colinéarité"
+    },
+    "espace": {
+      "id": "5d0029cf-79b8-4628-978c-789df16aa964",
+      "nom": "produit scalaire dans l'espace"
+    }
+  },
+  "notions": [
+    "scalaire"
+  ],
+  "deja_en_base": [
+    {
+      "id": "e2f47f06-4ad9-429b-8df3-848ac7680d4d",
+      "titre": "Théorème de Viviani"
+    },
+    {
+      "id": "2e42480d-afb8-4afd-bda6-77c2bae88d05",
+      "titre": "Les hauteurs d'un triangle sont concourantes"
+    },
+    {
+      "id": "4f2d714a-f765-4ea9-88df-d4a50349fcf0",
+      "titre": "L'inégalité de Cauchy-Schwarz"
+    },
+    {
+      "id": "14248843-434c-4547-beeb-cb96777615e9",
+      "titre": "Parallélogramme et losange"
+    }
+  ]
+}
