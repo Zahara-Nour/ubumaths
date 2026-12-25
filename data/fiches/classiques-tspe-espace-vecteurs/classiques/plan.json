@@ -1,0 +1,151 @@
+{
+  "fiche": "Vecteurs de l'espace · Grands classiques",
+  "fiche_en": "Vectors in space · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Des tétraèdres",
+      "position": 1,
+      "en": "Tetrahedra"
+    },
+    {
+      "id": "S2",
+      "title": "Droites, plans et sections",
+      "position": 2,
+      "en": "Lines, planes and cross-sections"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "Les médianes d'un tétraèdre sont concourantes",
+      "en_title": "The medians of a tetrahedron are concurrent",
+      "category": "application",
+      "noeuds": [
+        "coplanaires",
+        "vecteurs",
+        "colineaires",
+        "espace"
+      ],
+      "themes": [
+        "Géométrie dans l'espace",
+        "Géométrie sans coordonnées"
+      ],
+      "points": [
+        "TSPE-327",
+        "TSPE-335",
+        "TSPE-328",
+        "TSPE-550",
+        "TSPE-339"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S1",
+      "title": "Le théorème de Varignon dans l'espace",
+      "en_title": "Varignon's theorem in space",
+      "category": "application",
+      "noeuds": [
+        "coplanaires",
+        "vecteurs",
+        "positions",
+        "espace",
+        "milieux",
+        "parallelogrammes"
+      ],
+      "themes": [
+        "Géométrie dans l'espace",
+        "Géométrie sans coordonnées",
+        "Géométrie : configurations"
+      ],
+      "points": [
+        "TSPE-327",
+        "TSPE-330",
+        "TSPE-335",
+        "TSPE-551",
+        "TSPE-339"
+      ]
+    },
+    {
+      "key": "C03",
+      "section": "S2",
+      "title": "Un plan qui coupe un cube en hexagone",
+      "en_title": "A plane that cuts a cube in a hexagon",
+      "category": "application",
+      "noeuds": [
+        "sections",
+        "coplanaires",
+        "coordonnees",
+        "positions",
+        "espace"
+      ],
+      "themes": [
+        "Géométrie dans l'espace",
+        "Géométrie avec coordonnées",
+        "Géométrie : mesures"
+      ],
+      "points": [
+        "TSPE-331",
+        "TSPE-332",
+        "TSPE-333",
+        "TSPE-552",
+        "TSPE-339"
+      ]
+    },
+    {
+      "key": "C04",
+      "section": "S2",
+      "title": "La diagonale du cube percée au tiers",
+      "en_title": "The diagonal of a cube pierced at one third",
+      "category": "application",
+      "noeuds": [
+        "coplanaires",
+        "positions",
+        "colineaires",
+        "vecteurs",
+        "espace"
+      ],
+      "themes": [
+        "Géométrie dans l'espace",
+        "Géométrie sans coordonnées",
+        "Géométrie : mesures"
+      ],
+      "points": [
+        "TSPE-327",
+        "TSPE-331",
+        "TSPE-335",
+        "TSPE-551",
+        "TSPE-552",
+        "TSPE-339"
+      ]
+    },
+    {
+      "key": "C05",
+      "section": "S2",
+      "title": "Le théorème du toit",
+      "en_title": "The roof theorem",
+      "category": "application",
+      "noeuds": [
+        "positions",
+        "coplanaires",
+        "colineaires",
+        "sections",
+        "espace"
+      ],
+      "themes": [
+        "Géométrie dans l'espace",
+        "Géométrie sans coordonnées",
+        "Géométrie : configurations"
+      ],
+      "points": [
+        "TSPE-328",
+        "TSPE-330",
+        "TSPE-331",
+        "TSPE-336",
+        "TSPE-552",
+        "TSPE-339"
+      ]
+    }
+  ]
+}
