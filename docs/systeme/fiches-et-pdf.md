@@ -1282,7 +1282,8 @@ _Vérifié le 2026-12-19._
 
 1. `scripts/fiches/rendu-fiche.ts` — Typst par le **vrai** `WorksheetGenerator` (gabarit
    `STUDENT_STYLE_TEMPLATE`), FR / EN × énoncé / corrigé ; signale les erreurs de formule rendues
-   en texte et les mots découpés lettre par lettre ;
+   en texte et les mots découpés lettre par lettre (`mots-decoupes.ts` ; les chiffres d'un nombre
+   surligné, `\overline{abcd}`, n'en sont pas) ;
 2. `scripts/fiches/compile-prod.mjs` — compilation par le compilateur **exact** de la production
    (`@myriaddreamin/typst-ts-web-compiler` en devDependency, même version que `TYPST_VERSION`) ;
    le Typst CLI local n'est pas un témoin fiable ;
