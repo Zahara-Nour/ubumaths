@@ -897,8 +897,8 @@ describe('GET /api/account/export', () => {
 			[
 				'series_assignments',
 				(d) =>
-					d.activite.series_donnees.map((row: Record<string, unknown>) => {
-						const { title: _title, ...line } = row;
+					d.activite.series_donnees.map((row: unknown) => {
+						const { title: _title, ...line } = row as Record<string, unknown>;
 						return line;
 					})
 			],
