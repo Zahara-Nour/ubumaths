@@ -489,8 +489,10 @@ gauche du bloc, et la suite se lisait comme une nouvelle instruction. `codeBlock
 la dernière espace possible, sinon au bord ; la suite est en retrait de 2 espaces sous sa ligne, après
 une flèche grise « ↪ ». Le bloc reste celui de Typst, seules ses lignes trop larges sont réécrites,
 chacune dans une boîte (`show raw.line`) : un `layout` autour du bloc entier laissait le titre ou
-« 1) On écrit : » seul en bas de page. Les carnets Python (`notebook-generator.ts`) ont leur propre
-bloc de code et ne passent pas par là. Tests : `generators/__tests__/code-replie-typst.test.ts` (PDF réel, vraie police du code).
+« 1) On écrit : » seul en bas de page. Les couleurs de Typst sont gardées
+(`ubu-tranche`). Une ligne démesurée (plus de 30 morceaux ou de 4 000 octets) garde le repli de
+Typst : une boîte ne se coupe pas entre deux pages. Les carnets Python (`notebook-generator.ts`) passent aussi par `ubu-code`, pour leurs cellules de
+code et leurs tests, pas pour les sorties. Tests : `generators/__tests__/code-replie-typst.test.ts` (PDF réel, vraie police du code).
 
 **Titre d'exercice jamais seul en bas de page** (chantier coupures-pdf, PR 2, 2026-11-09). Le titre
 (`sticky`) ne suit le début de l'énoncé parti sur la page suivante que si le **premier morceau** du

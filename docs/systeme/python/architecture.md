@@ -693,7 +693,7 @@ generateNotebookPdf() refuse d'emblée un carnet d'ÉLÈVE ouvert par autrui (fo
        ▼
 NotebookGenerator (src/lib/typst/generators/notebook-generator.ts)
        │   ├─ markdown cell → parseMarkdown(source) + generateTypst(ast, { includeSetup: false })  (UbuMark)
-       │   ├─ code cell     → #raw(block:true, lang:"python", "<escaped>")
+       │   ├─ code cell     → #ubu-code(raw(block:true, lang:"python", "<escaped>"))
        │   ├─ output stream → #raw block coloré (gray/red)
        │   ├─ output PNG    → #image("/notebook/cell-X/output-Y.png")
        │   └─ checkpoint    → #block ambré + spec mode + hint si includeHints
@@ -716,6 +716,8 @@ Uint8Array PDF → Blob + download
 **Carnet d'élève lu par autrui** : l'export est refusé (`FOREIGN_NOTEBOOK_PDF_ERROR`) — son markdown passerait par Typst et ses images externes seraient téléchargées par le navigateur du lecteur.
 
 **Sécurité d'injection** : `escapeTypstBrackets` sur tout contenu utilisateur interpolé dans un bloc `[...]` (titres, hints, error names). Code source dans `#raw(...)` plutôt qu'un fence markdown → pas de breakout via ` ``` `. `escapeRawTypst` escape `\` et `"` pour les string literals Typst.
+
+**Ligne trop large** : `ubu-code` (`CODE_TYPST_DEFINITIONS`, partagé avec les fiches) replie la ligne d'une cellule de code ou d'un test en retrait, après une flèche grise « ↪ » ; les sorties gardent le repli de Typst → [ubumark.md](../ubumark.md) § « Ligne de code trop large ».
 
 **Math** : le markdown passe par `parseMarkdown` + `generateTypst` d'UbuMark, qui gèrent les 4 syntaxes (`$..$`, `$$..$$`, `~..~`, `~~..~~` ; branche `node.syntax === 'custom'` du générateur Typst, sinon LaTeX via `convertLatexToTypstMath`) — partagé avec le pipeline worksheet, **0 duplication**.
 
