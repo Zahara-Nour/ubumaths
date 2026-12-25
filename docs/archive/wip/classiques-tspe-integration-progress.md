@@ -1,22 +1,23 @@
 ---
 title: Chantier classiques-tspe-integration — grands classiques de « Calcul intégral » (Tle spé)
 date: 2026-12-25
-status: en cours
+status: clos le 2026-12-25
 ---
 
 # Chantier classiques-tspe-integration — grands classiques de « Calcul intégral » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : les deux fiches sont écrites et relues (toutes les pages, deux langues) ; simulation sur la prod et essai local réussis ; PR #4612 mergée, worktree retiré.
-- **Prochaine action** : David lance `! pnpm classiques:creer data/fiches/classiques-tspe-integration --publier` (dépôt principal, après `git pull`) ; ensuite contrôle en base, PDF, clôture du lot.
-- **En attente de David** : la commande `--publier`.
-- **Pièges** : le venv des fiches est dans le dépôt principal (`PYTHON_FICHES=…`), sans sympy ; `\varphi` et `\varepsilon` cassent le PDF.
-- **Worktree** : aucun, tout est sur `main`.
+- **État** : clos. #4612 mergée, fiches écrites en prod en brouillon le 2026-12-25 : « Grands classiques » `460fb71a`
+  (5 exercices), « Pour aller plus loin » `104f8f49` (5 exercices). 8 PDF (énoncé et corrigé) régénérés depuis la base, 0 débord.
+- **Prochaine action** : aucune.
+- **En attente de David** : relire et publier les brouillons (questions supprimables : fin du journal).
+- **Pièges** : un point du plan exige son nœud (ou la notion parente) dans `noeuds` ; défauts du générateur inscrits : V394, V395.
+- **Worktree** : retiré.
 
 ## Décisions
 
-- Contenu : [liste de Tle spé](classiques-liste-tspe.md), en entier, sans ajout. Sources et plan : `data/fiches/classiques-tspe-integration/`.
+- Contenu : [liste de Tle spé](../../wip/classiques-liste-tspe.md), en entier, sans ajout. Sources et plan : `data/fiches/classiques-tspe-integration/`.
 - Volume par tranches (boule, trompette, Gauss) : hors programme, la formule est expliquée et donnée dans chaque énoncé qui s'en sert.
 - Encadrement de H(n) : approfondissement du programme (TSPE-497), donc ce point n'est pas posé ; l'exercice porte les points d'intégration qu'il travaille.
 - Série harmonique : ni doublement, ni livres empilés, ni constante d'Euler (déjà dans deux autres exercices).
@@ -32,7 +33,7 @@ status: en cours
 - [x] Rédaction « Pour aller plus loin » (5 exercices, 3 variantes autonomes), pages relues
 - [x] Simulation, essai local
 - [x] PR mergée (#4612)
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] `--publier` par David, contrôle en base et PDF
 
 ## Remarques pour la relecture de David
 
