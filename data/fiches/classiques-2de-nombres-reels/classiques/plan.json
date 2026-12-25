@@ -1,0 +1,138 @@
+{
+  "fiche": "Ensembles de nombres · Grands classiques",
+  "fiche_en": "Sets of numbers · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Fractions et irrationnels",
+      "position": 1,
+      "en": "Fractions and irrational numbers"
+    },
+    {
+      "id": "S2",
+      "title": "Des racines carrées en longueurs",
+      "position": 2,
+      "en": "Square roots as lengths"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "√2 n'est pas une fraction",
+      "en_title": "√2 is not a fraction",
+      "category": "application",
+      "noeuds": [
+        "irrationnels",
+        "absurde",
+        "multiples",
+        "simplification"
+      ],
+      "themes": [
+        "Nombres réels et intervalles",
+        "Logique et raisonnement"
+      ],
+      "points": [
+        "2-256",
+        "2-422",
+        "2-217",
+        "2-240",
+        "2-212"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S1",
+      "title": "0,999… = 1",
+      "en_title": "0.999… = 1",
+      "category": "application",
+      "noeuds": [
+        "nzdqr",
+        "formeDecimale",
+        "irrationnels",
+        "distance"
+      ],
+      "themes": [
+        "Nombres réels et intervalles",
+        "Calcul numérique"
+      ],
+      "points": [
+        "2-248",
+        "2-258",
+        "2-259",
+        "2-238",
+        "2-420"
+      ]
+    },
+    {
+      "key": "C03",
+      "section": "S2",
+      "title": "Pourquoi une feuille A4 mesure 21 sur 29,7",
+      "en_title": "Why an A4 sheet measures 21 by 29.7",
+      "category": "application",
+      "noeuds": [
+        "irrationnels",
+        "carre",
+        "arrondis",
+        "agrandissement"
+      ],
+      "themes": [
+        "Nombres réels et intervalles",
+        "Géométrie : mesures"
+      ],
+      "points": [
+        "2-422",
+        "2-281",
+        "2-254",
+        "2-271"
+      ]
+    },
+    {
+      "key": "C04",
+      "section": "S2",
+      "title": "La spirale de Théodore",
+      "en_title": "The spiral of Theodorus",
+      "category": "application",
+      "noeuds": [
+        "irrationnels",
+        "racines",
+        "pythagore",
+        "while"
+      ],
+      "themes": [
+        "Nombres réels et intervalles",
+        "Géométrie plane"
+      ],
+      "points": [
+        "2-422",
+        "2-271",
+        "2-250",
+        "2-413"
+      ]
+    },
+    {
+      "key": "C05",
+      "section": "S2",
+      "title": "Construire √a à la règle et au compas",
+      "en_title": "Constructing √a with straightedge and compasses",
+      "category": "application",
+      "noeuds": [
+        "irrationnels",
+        "racines",
+        "constructions",
+        "pythagore"
+      ],
+      "themes": [
+        "Nombres réels et intervalles",
+        "Géométrie plane",
+        "Géométrie sans coordonnées"
+      ],
+      "points": [
+        "2-422",
+        "2-250",
+        "2-271",
+        "2-262"
+      ]
+    }
+  ]
+}
