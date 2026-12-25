@@ -11,13 +11,13 @@ status: en cours
 _Mis à jour le 2026-12-25._
 
 - **État** : les deux fiches sont écrites et relues page par page (FR, EN) ; simulation sur la prod et `--essai-local` réussis.
-- **Prochaine action** : après le merge et l'écriture par David, contrôle en base et PDF (`regen-depuis-base.ts`), puis clôture (skill
+  PR #4619 mergée le 2026-12-25 ; rien n'est encore écrit en prod.
+- **Prochaine action** : après l'écriture par David, contrôle en base et PDF (`regen-depuis-base.ts`), puis clôture (skill
   `/classiques-chapitre`, § 5).
-- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-tspe-espace-vecteurs --publier`, depuis le dépôt principal, après
-  le merge et `git pull`.
+- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-tspe-espace-vecteurs --publier`, depuis le dépôt principal (à jour).
 - **Pièges** : ni produit scalaire ni équation de plan (chapitres suivants) ; titre composé sur la sous-notion « vecteurs de l'espace »,
   pour laisser « Espace » au lot `tspe-espace-equations`.
-- **Worktree** : `../ubumaths-wt-classiques-tspe-espace-vecteurs`, branche `feat/classiques-tspe-espace-vecteurs`.
+- **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
@@ -36,7 +36,7 @@ _Mis à jour le 2026-12-25._
 - [x] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (3 exercices, 3 variantes autonomes), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
+- [x] PR mergée (#4619)
 - [ ] `--publier` par David, contrôle en base et PDF
 
 ## À signaler à David pour sa relecture
