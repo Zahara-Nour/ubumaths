@@ -8,13 +8,13 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-25, après #4577._
+_Mis à jour le 2026-12-25, PR de V376 à ouvrir._
 
-- **État** : E125 corrigé et mergé (#4577), ouvert au registre jusqu’au `deploy:prod`. V376 (page « Notifications » au téléphone) en phase 0, rien codé.
-- **Prochaine action** : V376 selon la réponse de David : recréer le worktree, voir le défaut à l’écran avec un décor (une notification non lue), corriger.
-- **En attente de David** : V376 au téléphone, texte sur toute la largeur et A (recommandé) bouton « Marquer comme lue » visible en dessous, ou B sans bouton (toucher la notification la marque déjà comme lue).
+- **État** : E125 mergé (#4577). V376 corrigé, PR à ouvrir. Les deux restent ouverts au registre jusqu’au `deploy:prod`.
+- **Prochaine action** : après le merge, V376 dans « Attend David », lot `fait`, journal archivé.
+- **En attente de David** : rien (V376 : option A choisie le 2026-12-25).
 - **Pièges en cours** : WebKit interdit de jour ; rejouer un rouge iPhone sous Chrome avec `test.use({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true })`.
-- **Worktree / branche** : aucun (retirés au merge) ; à recréer, `../ubumaths-wt-ecarts-interface-telephone`, `fix/ecarts-interface-telephone-notifications`.
+- **Worktree / branche** : `../ubumaths-wt-ecarts-interface-telephone`, `fix/ecarts-interface-telephone-notifications`.
 
 ## Journal
 
@@ -24,3 +24,5 @@ _Mis à jour le 2026-12-25, après #4577._
 - V376, cause lue dans le code : le bouton « Marquer comme lue » garde sa place à droite mais n'apparaît qu'au survol (`opacity-0 group-hover:opacity-100`) ; au téléphone il est invisible, et serre le texte.
 - E125 corrigé : `max-h-[min(24rem,var(--bits-select-content-available-height))]`. Test `MySelect-petit-ecran.svelte.test.ts`, rouge avant. `selecteur-exercices-filtres` rejoué sous Chrome à 393 × 659 : 3 verts. WebKit : à la prochaine nuit.
 - V376 pas encore revu à l'écran : `eleve01` n'a aucune notification non lue en base locale, il faudra un décor.
+- V376, choix de David : A, bouton « Marquer comme lue » toujours visible sous le texte au téléphone. Tablette au doigt : visible à droite. Ordinateur : inchangé (survol). Deux tests dans `pages-paquet8.spec.ts`, celui du téléphone rouge avant.
+- Vu sur la capture, hors lot : le bandeau de notification déborde au téléphone (`NotificationBanner.svelte`), à inscrire au registre.

@@ -396,6 +396,61 @@ test.describe('#2825 — clic sur une notification', () => {
 			});
 		});
 	}
+
+	test.describe('ordinateur, à la souris', () => {
+		test.use({ viewport: DESKTOP });
+
+		test('V376 — « Marquer comme lue » à droite du texte, au survol seulement @bureau', async ({
+			page
+		}) => {
+			const notifTitle = await seedNotification('/dashboard/teacher/programme', 'survol');
+			await signIn(page, TEACHER);
+			await gotoSettled(page, '/dashboard/notifications');
+			const heading = page.getByRole('heading', { name: notifTitle, level: 3 });
+			const card = page.locator('div.group').filter({ has: heading });
+			const markAsRead = card.getByRole('button', { name: 'Marquer comme lue', exact: true });
+			await expect(heading).toBeVisible();
+			await page.mouse.move(0, 0);
+			await expect(markAsRead).toHaveCSS('opacity', '0');
+			await card.hover();
+			await expect(markAsRead).toHaveCSS('opacity', '1');
+			const headingBox = await heading.boundingBox();
+			const buttonBox = await markAsRead.boundingBox();
+			if (!headingBox || !buttonBox) throw new Error('carte non mesurable');
+			expect(buttonBox.x).toBeGreaterThanOrEqual(headingBox.x + headingBox.width);
+		});
+	});
+
+	test.describe('téléphone, au doigt', () => {
+		test.use({ viewport: PHONE, hasTouch: true });
+
+		test('V376 — le texte prend la largeur de la carte, « Marquer comme lue » visible dessous', async ({
+			page
+		}) => {
+			const notifTitle = await seedNotification('/dashboard/teacher/programme', 'telephone');
+			await signIn(page, TEACHER);
+			await gotoSettled(page, '/dashboard/notifications');
+			const card = page
+				.locator('div.group')
+				.filter({ has: page.getByRole('heading', { name: notifTitle, level: 3 }) });
+			const heading = card.getByRole('heading', { level: 3 });
+			const markAsRead = card.getByRole('button', { name: 'Marquer comme lue', exact: true });
+			await expect(heading).toBeVisible();
+			await expect(markAsRead).toHaveCSS('opacity', '1');
+
+			const cardBox = await card.boundingBox();
+			const headingBox = await heading.boundingBox();
+			const buttonBox = await markAsRead.boundingBox();
+			if (!cardBox || !headingBox || !buttonBox) throw new Error('carte non mesurable');
+			expect(headingBox.width).toBeGreaterThan(cardBox.width * 0.6);
+			expect(buttonBox.y).toBeGreaterThan(headingBox.y + headingBox.height);
+			await page.screenshot({ path: '.captures/verifs/notifications-telephone.png' });
+
+			await markAsRead.tap();
+			await expect(heading).toHaveCount(0);
+			await expect(page).toHaveURL(/\/dashboard\/notifications/);
+		});
+	});
 });
 
 // ============================================================================
