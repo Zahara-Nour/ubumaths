@@ -216,10 +216,24 @@ La forme normale garde un radical à **indice minimal** (`reduceRadicalIndex`, `
 `⁴√4 = √2`, `⁶√8 = √2`, `⁴√9 = √3`, `⁶√4 = ∛2`, et `4^{1/4}` ≡ `√2`, `4^{3/4}` ≡ `2√2`,
 `∜2 · ∜2` ≡ `√2`. `⁴√8` et `∛4` restent tels quels. Une réponse de bonne valeur à un attendu écrit en
 puissance (`√2` pour `4^{1/4}`) est donc reconnue : « bonne valeur, pas la forme demandée »
-(`bad_form`), comme `2` pour `8^{1/3}` (décision de David du 2026-12-05). Les radicandes
-fractionnaires ne sont pas traités (V199).
+(`bad_form`), comme `2` pour `8^{1/3}` (décision de David du 2026-12-05).
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-25._
+
+## Racine n-ième au dénominateur, n ≥ 3 (V199, 2026-12-25)
+
+`1/∛2 ≡ ∛4/2 ≡ ∛(1/2) ≡ 2^{-1/3}`, `∜(1/5) ≡ 1/∜5`, `(1/2)^{4/3} ≡ 2^{-4/3}` : comme pour la racine
+carrée, le dénominateur est rationalisé (`rationalizeNthRootDenominator`, `normal/normalize.ts`,
+multiplicateur `ⁿ√(rⁿ⁻¹)`). Sur le chemin de `equivalenceForm` **seul** : `1/∛2` s'affiche toujours
+`1/∛2`. Verdict du juge : `bad_form` au lieu de `incorrect` (décision de David du 2026-12-25). Restent
+non reconnus : une somme avec racine n-ième au dénominateur (`1/(1+∛2)`, `x(2+∛2)/(2+∛2) ≢ x`), un
+indice > 12, `rⁿ⁻¹` > 10¹².
+
+Mesure (V281, L168, V199 ensemble) : 38 198 paires aléatoires contrôlées numériquement, 0 faux
+positif, égalités manquées 651 → 194 (17 perdues, presque toutes de la famille ci-dessus) ; 92 600
+réponses de spec des 7 349 modèles du dépôt : aucun verdict changé.
+
+_Vérifié le 2026-12-25._
 
 ## Racine d'une fraction numérique : même valeur que sa forme rationalisée
 
@@ -367,7 +381,7 @@ _Vérifié le 2026-12-08._
 ## Exposants littéraux (#521)
 
 La forme normale ne porte que des exposants **rationnels** (`SymbolicFactor.exponent: Rational`).
-Plutôt que de la changer (800-1 200 lignes, écarté le 2026-09-29), trois règles sur le chemin de
+Plutôt que de la changer (800-1 200 lignes, écarté le 2026-09-29), cinq règles sur le chemin de
 `equivalenceForm` seul — rien ne change à l'affichage :
 
 - **Base numérique strictement positive** (`rules/general-power.ts`) : `a^u → exp(u·ln a)` quand
@@ -376,7 +390,18 @@ Plutôt que de la changer (800-1 200 lignes, écarté le 2026-09-29), trois règ
   `(a^u)^p(a^v)^q = a^{pu+qv}` (p, q entiers), vrais partout où les deux membres existent.
   `5(-2)^n ≡ -10(-2)^{n-1}`. `(-2)^{2n} ≢ 4^n` (en n = ½ : −2 contre 2).
 - **Exposant opaque** (L137, 2026-12-07) : le drapeau `canonicalOpaquePowers` de `normalize.ts`, posé par `equivalenceForm` et par la comparaison seuls, bâtit la puissance sur sa base et son exposant mis sous forme normale : `x^{i/2} ≡ x^{\frac12 i}`, `x^{y+1} ≡ x^{1+y}`. Sur le chemin de l'affichage il reste éteint : `x^{1.5}` et `\ln(0.1)` gardent l'écriture de l'élève.
-- **Base variable** : **aucune règle** sans hypothèse — `x^a·x^b ≢ x^{a+b}`, `(x^2)^n ≢ x^{2n}`
+- **Exposant à calculer** (L168, 2026-12-25, `rules/integer-shift-power.ts`) : un exposant de valeur
+  entière est écrit comme cet entier. `2^{3!} ≡ 64`, `2^{2+1} ≡ 8`, `x^{3!} ≡ x^6` (jusqu'à 1000 en valeur
+  absolue).
+- **Décalage entier, base quelconque** (V281, 2026-12-25, même fichier) : `a^{u+k} = a^u·a^k` pour `k`
+  **entier**, vrai partout où les deux membres existent, sans hypothèse. `q^{k-1}-q^k ≡ q^{k-1}(1-q)`,
+  `q·q^{k-1} ≡ q^k`, `q^{n+1}/q^n ≡ q`. Verdict du juge pour un attendu factorisé : `bad_form` au lieu
+  de `incorrect` (décision de David du 2026-12-25). Bornes communes aux
+  deux règles : exposant ou décalage ≤ 1000 ; base à plusieurs termes, puissance développée ≤ 64
+  termes. Au-delà, le nœud reste opaque.
+- **Dérivée n-ième** : `y^{(3)}`, `f^{(n+1)}(x)` (exposant entre parenthèses, sur une lettre) ne sont
+  touchés par aucune des deux règles, `y^{(3)} ≢ y^3`. En revanche `y^{(n)} ≡ y^n`, défaut antérieur.
+- **Base variable, le reste** : **aucune règle** sans hypothèse — `x^a·x^b ≢ x^{a+b}`, `(x^2)^n ≢ x^{2n}`
   (supposer x > 0 d'office donnerait un faux positif en x = −1, n = ½). Tranché par l'ADR 0012 :
   reconnu quand le modèle déclare l'**hypothèse de l'énoncé** x > 0 (section suivante).
 
@@ -384,7 +409,7 @@ Faux négatifs connus : `(-2)^n/(-2)^m ≢ (-2)^{n-m}`, `(-2)^n(-3)^n ≢ 6^n`, 
 `(√2)^x ≢ 2^{x/2}`, `0^x ≢ 0`. Revue adverse : 7 729 paires, 0 faux positif.
 Reconnu en revanche : `(2^x+4^x)/2^x ≡ 1+2^x`.
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-25._
 
 ## Hypothèses de l'énoncé (ADR 0012)
 
@@ -393,11 +418,11 @@ des domaines ∩ le domaine **déclaré**. Vocabulaire : `positive` (x > 0), `no
 `nonzero`, `integer`, `natural` (`src/lib/mathAST/assumptions.ts`, traduit en `TypeContext` de
 `numtype`). Sans hypothèse, ou `{}` : rien ne change (verdicts de la revue #521 identiques à l'octet).
 
-| hypothèse   | devient juste                                                                                             | reste faux                                         |
-| ----------- | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| x > 0       | `x^a·x^b ≡ x^{a+b}`, `x^{a+2} ≡ x²·x^a`, `(x^a)^b ≡ x^{ab}`, `2^x·x^x ≡ (2x)^x`, `√(x²) ≡ x`, `\|x\| ≡ x` | `x^a ≡ x^b`, `(−x)^a(−x)^b ≡ (−x)^{a+b}`, `−x ≡ x` |
-| x ≥ 0       | `√(x²) ≡ x`, `\|x\| ≡ x`                                                                                  | `x^a·x^b ≡ x^{a+b}` (0^a)                          |
-| n entier, ℕ | `(−2)^{2n} ≡ 4^n`, `(−1)^{2n} ≡ 1`, `(−1)^n(−1)^n ≡ 1`, `((−2)^n)² ≡ 4^n`                                 | `2^n ≡ 3^n`, `(−2)^n ≡ 2^n`, `(−2)^{3n} ≡ 8^n`     |
+| hypothèse   | devient juste                                                                         | reste faux                                         |
+| ----------- | ------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| x > 0       | `x^a·x^b ≡ x^{a+b}`, `(x^a)^b ≡ x^{ab}`, `2^x·x^x ≡ (2x)^x`, `√(x²) ≡ x`, `\|x\| ≡ x` | `x^a ≡ x^b`, `(−x)^a(−x)^b ≡ (−x)^{a+b}`, `−x ≡ x` |
+| x ≥ 0       | `√(x²) ≡ x`, `\|x\| ≡ x`                                                              | `x^a·x^b ≡ x^{a+b}` (0^a)                          |
+| n entier, ℕ | `(−2)^{2n} ≡ 4^n`, `(−1)^{2n} ≡ 1`, `(−1)^n(−1)^n ≡ 1`, `((−2)^n)² ≡ 4^n`             | `2^n ≡ 3^n`, `(−2)^n ≡ 2^n`, `(−2)^{3n} ≡ 8^n`     |
 
 Trois règles, sur le chemin de `equivalenceForm` seul, chacune gardée par un prédicat de `numtype`
 ET par la présence d'une variable déclarée dans l'expression (une hypothèse sur `y` ne change rien
