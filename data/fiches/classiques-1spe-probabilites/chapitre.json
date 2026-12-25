@@ -1,0 +1,24 @@
+{
+  "grade": "1_SPE",
+  "noeuds": {
+    "conditionnelles": { "id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2", "nom": "Probabilités conditionnelles" },
+    "totales": { "id": "7cbc2d4e-0a64-44a6-a950-b7e7069fb433", "nom": "probabilités totales" },
+    "independance": { "id": "96c1d264-f14d-4d20-b385-bfc5b4fc131b", "nom": "indépendance" },
+    "epreuves": { "id": "7f3ef718-852b-456a-bd02-ae574e6a69dc", "nom": "épreuves indépendantes successives" },
+    "variables": { "id": "40a7c860-8472-4303-a39d-34980fa8a200", "nom": "Variables aléatoires" },
+    "loi": { "id": "4e871e12-4abf-4dd3-bea7-933b1d08877b", "nom": "loi d'une variable aléatoire" },
+    "esperance": { "id": "be72fee4-5d32-4494-b9b2-b63c3545e7f7", "nom": "espérance" },
+    "variance": { "id": "4fc7371b-52a9-4289-8dfd-593c64fd26a6", "nom": "variance et écart-type" },
+    "equiprobabilite": { "id": "52f15108-5231-47e5-96c6-bd133a6617fe", "nom": "équiprobabilité" },
+    "simulation": { "id": "cf1c1205-9b37-4732-b98e-bec326c137a3", "nom": "simulation" },
+    "geoSomme": { "id": "2adca282-538d-4779-81aa-84b368d1765f", "nom": "somme des termes" },
+    "binomiale": { "id": "45aaf8a1-2b9d-4d36-9024-632b682b2cdd", "nom": "expression de la loi" },
+    "bernoulli": { "id": "77b8ebc6-eb7a-4311-ab17-a07dff35fcb4", "nom": "schéma de Bernoulli" },
+    "tchebychev": { "id": "3dfa48d4-de94-494c-8611-17fa789dc731", "nom": "Bienaymé-Tchebychev" }
+  },
+  "notions": ["conditionnelles", "variables"],
+  "deja_en_base": [
+    { "id": "521d5f07-ebd0-4dbb-aa82-4d55457bad9b", "titre": "Monte-Carlo : aire sous la parabole et π" },
+    { "id": "eb567e6b-2868-4334-a2f4-873416ccc2e6", "titre": "Une marche aléatoire" }
+  ]
+}
