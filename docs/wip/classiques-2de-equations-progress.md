@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : conventions, plan et rangement écrits ; « Les cent volailles » rédigé et relu ; « Grands classiques » en cours de rédaction.
-- **Prochaine action** : relire les pages des deux fiches, puis simulation, essai local, PR.
-- **En attente de David** : rien.
+- **État** : deux fiches rédigées et relues page par page (6 exercices, 12 variantes, FR et EN) ; simulation sur la prod et essai local réussis ; PR ouverte.
+- **Prochaine action** : après le merge et l'écriture par David, contrôler en base, régénérer les PDF, clore le lot.
+- **En attente de David** : `pnpm classiques:creer data/fiches/classiques-2de-equations --publier`, depuis le dépôt principal, après le merge.
 - **Pièges** : une seule notion (« Équations : premier degré »), sinon le titre devient « Algèbre · … » ; ni f(x), ni système, ni liste Python ;
   `fiche:verifier` : `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais `git add -f` un dossier entier.
 - **Worktree** : `../ubumaths-wt-classiques-2de-equations`, branche `feat/classiques-2de-equations`.
@@ -27,8 +27,8 @@ status: en cours
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
+- [x] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (1 exercice, 1 variante autonome), pages relues
-- [ ] Simulation, essai local
+- [x] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
