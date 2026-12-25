@@ -362,8 +362,7 @@ function applyOuterFirst(
  * at every node it visits.
  *
  * Stops on : structural fixpoint (no rule fired), `maxIterations` exceeded
- * (dit en console : une règle qui tourne en rond est un défaut, L15), or abort
- * signal.
+ * (dit en console s'il restait des règles à appliquer, L15), or abort signal.
  */
 function runPatternLoop(
 	node: MathNode,
@@ -408,6 +407,12 @@ function runPatternLoop(
 		if (nodesEqual(after, before)) return { result: current, steps, aborted: false };
 		current = after;
 	}
+
+	// Fini juste au dernier passage : rien à signaler
+	const unfinished =
+		applyOuterFirst(rules, current).steps.length > 0 ||
+		!nodesEqual(applyRulesDeepOnceTracked(rules, current).result, current);
+	if (!unfinished) return { result: current, steps, aborted: false };
 
 	// Les noms de règles seulement : l'expression est la saisie d'un élève
 	const lastRules = steps.slice(-6).map((step) => step.rule);

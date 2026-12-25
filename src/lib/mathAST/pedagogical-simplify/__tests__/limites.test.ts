@@ -31,6 +31,14 @@ describe('facteur commun : les grandes puissances (L25)', () => {
 		expect(factored('x^{20}+x^{17}')).not.toContain('x^{20}');
 	});
 
+	it('garde telle quelle une puissance dont le coefficient serait immense', () => {
+		const start = performance.now();
+		const latex = factored('((3x)^{1000})^{1000}+x');
+
+		expect(latex.length).toBeLessThan(100);
+		expect(performance.now() - start).toBeLessThan(2000);
+	});
+
 	it('garde le même facteur commun sous 16', () => {
 		expect(factored('6x^3+4x^2')).toBe('2 x^2 \\left( 3 x + 2 \\right)');
 	});
@@ -69,15 +77,24 @@ describe('étapes d’un calcul qui rétrécit le domaine (L66)', () => {
 describe('la boucle de règles dit qu’elle s’arrête à sa limite (L15)', () => {
 	it('prévient en console, avec les dernières règles, sans l’expression', () => {
 		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-		rewrite(parseLatex('ze^x+2e^x'), {
-			toward: 'factored',
+		rewrite(parseLatex('\\ln(abcd)'), {
+			toward: 'reduced',
 			schoolLevel: 'lycee',
 			maxIterations: 1
 		});
 
-		expect(warn).toHaveBeenCalled();
-		expect(String(warn.mock.calls[0][0])).toContain('common-factor');
-		expect(String(warn.mock.calls[0][0])).not.toContain('ze');
+		expect(warn).toHaveBeenCalledTimes(1);
+		expect(String(warn.mock.calls[0][0])).toMatch(/dernières règles : \S/);
+		expect(String(warn.mock.calls[0][0])).not.toContain('abcd');
+	});
+
+	it('ne dit rien quand le calcul finit juste au dernier passage', () => {
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+		const one = { toward: 'reduced', schoolLevel: 'lycee', maxIterations: 1 } as const;
+		const { steps } = rewrite(parseLatex('e^{\\ln 3}'), one);
+
+		expect(steps.length).toBeGreaterThan(0);
+		expect(warn).not.toHaveBeenCalled();
 	});
 
 	it('ne dit rien quand le calcul finit', () => {

@@ -11,8 +11,9 @@ import { findNodes } from '../transforms';
 const MIN_REWRITES = 8;
 
 /**
- * Au-delà, l'Atelier se figerait : il vérifie le domaine à chaque étape (20 fractions :
- * environ 6 s, mesuré le 2026-12-25). Aucun exercice n'en écrit autant.
+ * Au-delà, l'Atelier se figerait : il vérifie le domaine à chaque étape (20 fractions du
+ * second degré : environ 6 s, plus au troisième degré, mesuré le 2026-12-25). Les
+ * suivantes restent telles quelles ; aucun exercice n'en écrit autant.
  */
 const MAX_REWRITES = 20;
 
