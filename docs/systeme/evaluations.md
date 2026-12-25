@@ -1,6 +1,9 @@
 ---
 rubrique: eleves
 couvre:
+  - 'src/lib/server/series-assignments.ts'
+  - 'src/lib/types/series-assignment.ts'
+  - 'src/routes/(protected)/dashboard/student/series/**'
   - 'src/routes/(protected)/dashboard/teacher/{assessments,evaluation-tasks,presques-evaluations}/**'
   - 'src/routes/(protected)/dashboard/student/{assessments,competences,work}/**'
   - 'src/routes/api/{evaluations,tests,test-mode,series}/**'
