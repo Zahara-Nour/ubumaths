@@ -10,13 +10,13 @@ status: en cours
 
 _Mis à jour le 2026-12-25._
 
-- **État** : les deux fiches rédigées et relues (FR, EN, corrigés) ; simulation sur la prod et essai local réussis ; PR ouverte.
-- **Prochaine action** : PR mergée, puis `--publier` (David), puis contrôle en base et PDF, clôture du lot.
-- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-2de-probabilites --publier` depuis le dépôt principal.
+- **État** : les deux fiches rédigées et relues (FR, EN, corrigés) ; simulation sur la prod et essai local réussis ; PR #4642 mergée le 2026-12-25.
+- **Prochaine action** : après le `--publier` de David : contrôle en base (7 exercices, 4 sections, brouillon), PDF, clôture du lot.
+- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-2de-probabilites --publier` depuis le dépôt principal.
 - **Pièges** : ni indépendance ni probabilités totales nommées dans « Grands classiques » (programme de 2de) ; un seul script commun, ne pas le
   modifier ; `fiche:verifier` depuis le worktree : `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais `git add -f` un
   dossier entier (PDF et PNG).
-- **Worktree** : `../ubumaths-wt-classiques-2de-probabilites`, branche `feat/classiques-2de-probabilites`.
+- **Worktree** : retiré ; la suite se fait dans le dépôt principal (doc seule).
 
 ## Décisions
 
@@ -32,7 +32,7 @@ _Mis à jour le 2026-12-25._
 - [x] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (2 exercices, 2 variantes autonomes), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
+- [x] PR mergée (#4642)
 - [ ] `--publier` par David, contrôle en base et PDF
 
 ## À regarder à la relecture (David)
