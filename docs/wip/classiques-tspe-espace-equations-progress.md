@@ -8,10 +8,10 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : conventions, plan et rangement écrits ; rédaction confiée à deux agents (une fiche chacun).
-- **Prochaine action** : relire les écarts au plan, puis chaque page (énoncé, corrigé, deux langues), simulation, essai local, PR.
+- **État** : « Grands classiques » écrite, commitée, toutes les pages relues (FR et EN), rien à corriger ; « Pour aller plus loin » en rédaction (agent).
+- **Prochaine action** : relire « Pour aller plus loin » (écarts au plan, chaque page, deux langues), puis simulation, essai local, PR.
 - **En attente de David** : rien ; à la fin, sa commande `--publier`.
-- **Pièges** : sphère, coniques et produit vectoriel hors de « Grands classiques ». Défauts du PDF au registre : V380, V383, V400, V402, V403.
+- **Pièges** : sphère, coniques et produit vectoriel hors de « Grands classiques ». Défauts du PDF au registre : V380, V383, V400, V402, V403, V406 (inscrit pendant ce lot).
 - **Worktree** : `../ubumaths-wt-classiques-tspe-espace-equations`, branche `feat/classiques-tspe-espace-equations`.
 
 ## Décisions
@@ -28,7 +28,7 @@ status: en cours
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction « Grands classiques » (4 exercices, 4 variantes autonomes), pages relues
+- [x] Rédaction « Grands classiques » (4 exercices, 4 variantes autonomes), pages relues
 - [ ] Rédaction « Pour aller plus loin » (4 exercices, 4 variantes autonomes), pages relues
 - [ ] Simulation, essai local
 - [ ] PR mergée
