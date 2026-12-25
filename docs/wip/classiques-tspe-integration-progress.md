@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : conventions, plan et rangement écrits, résultats vérifiés par le calcul ; rédaction à lancer.
-- **Prochaine action** : un agent `pedagogy-expert` par fiche, puis relecture des pages.
-- **En attente de David** : rien.
+- **État** : les deux fiches sont écrites et relues (toutes les pages, deux langues) ; simulation sur la prod et essai local réussis ; PR ouverte.
+- **Prochaine action** : après le merge, David lance `! pnpm classiques:creer data/fiches/classiques-tspe-integration --publier` (dépôt principal, après `git pull`) ; ensuite contrôle en base, PDF, clôture du lot.
+- **En attente de David** : la commande `--publier`.
 - **Pièges** : le venv des fiches est dans le dépôt principal (`PYTHON_FICHES=…`), sans sympy ; `\varphi` et `\varepsilon` cassent le PDF.
 - **Worktree** : `../ubumaths-wt-classiques-tspe-integration`, branche `feat/classiques-tspe-integration`.
 
@@ -28,8 +28,13 @@ status: en cours
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
-- [ ] Rédaction « Pour aller plus loin » (5 exercices, 3 variantes autonomes), pages relues
-- [ ] Simulation, essai local
+- [x] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
+- [x] Rédaction « Pour aller plus loin » (5 exercices, 3 variantes autonomes), pages relues
+- [x] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
+
+## Remarques pour la relecture de David
+
+- Énoncés longs, avec la question à retirer si besoin : la boule guidée (2) c) ou 3) b)), la série harmonique guidée (3), les sommes de Riemann guidées (6), l'intégrale de Gauss (5) b)).
+- Défauts du générateur PDF, sans toucher au contenu : intégrales petites au fil du texte et dans un `align*`.
