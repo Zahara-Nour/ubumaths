@@ -8,13 +8,13 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-25, avant la première PR._
+_Mis à jour le 2026-12-25, après #4577._
 
-- **État** : lot ouvert. E125 (liste `MySelect` plus haute que l'écran) corrigé, PR à ouvrir ; V376 (page « Notifications » au téléphone) en phase 0.
-- **Prochaine action** : après le merge, barrer E125 au registre ; puis V376 selon la réponse de David (worktree à recréer s'il a été retiré).
-- **En attente de David** : V376, où mettre « Marquer comme lue » au téléphone.
+- **État** : E125 corrigé et mergé (#4577), ouvert au registre jusqu’au `deploy:prod`. V376 (page « Notifications » au téléphone) en phase 0, rien codé.
+- **Prochaine action** : V376 selon la réponse de David : recréer le worktree, voir le défaut à l’écran avec un décor (une notification non lue), corriger.
+- **En attente de David** : V376 au téléphone, texte sur toute la largeur et A (recommandé) bouton « Marquer comme lue » visible en dessous, ou B sans bouton (toucher la notification la marque déjà comme lue).
 - **Pièges en cours** : WebKit interdit de jour ; rejouer un rouge iPhone sous Chrome avec `test.use({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true })`.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-interface-telephone`, `fix/ecarts-interface-telephone`.
+- **Worktree / branche** : aucun (retirés au merge) ; à recréer, `../ubumaths-wt-ecarts-interface-telephone`, `fix/ecarts-interface-telephone-notifications`.
 
 ## Journal
 
