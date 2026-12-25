@@ -1045,6 +1045,13 @@ bornes, la virgule y est décimale ; de même pour `y:` et `droite:`.
 permet, des deux axes et des autres courbes. Sous l'ancre quand la courbe monte (`below`), au-dessus sinon : il ne
 tombe pas sur son propre trait.
 
+**Nom d'un point** (V379, David, 2026-12-25 ; `courbe-noms-points.test.ts`) : en haut à droite du point, sinon dans le
+premier coin libre (haut gauche, bas droite, bas gauche) ; aucun coin libre → en haut à droite, avec un contour
+couleur du fond (`placePointNames`, `utils/courbe-point-names.ts`). Sont évités : courbes, droites, axes, disques,
+nombres des axes, « O », noms de courbes et noms de points déjà placés. Coin choisi dans la scène (`scene.points[].corner`, `halo`), donc le
+même à l'écran et au PDF. **Nombres des axes** : toujours en face de leur trait, dessinés par-dessus les tracés avec
+le même contour (`.courbe-nombres`), mais sous les disques (bornes, contacts, données).
+
 **Aire** (`courbe-aire-entre.test.ts`) — `aire: f ; -2 ; 4` (entre f et l'axe des abscisses) ou `aire: f ; g ; 0 ; pi/2`
 (entre deux courbes, restreinte aux deux domaines), au plus `COURBE_LIMITS.areas`. Fond uni de la couleur de f ; avec
 `hachures` en fin de ligne, hachures et contour, à l'écran (`<pattern>`) et au PDF (`tiling`). Refusé : fonction
