@@ -1,20 +1,20 @@
 ---
 title: Lot d'écarts bandeau-notifications (V384)
 date: 2026-12-25
-status: V384 corrigé, PR à merger
+status: clos
 ---
 
 # Lot `bandeau-notifications` : V384
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-25, avant toute PR._
+_Clos le 2026-12-25, après #4594._
 
 - **État** : V384 corrigé (choix A de David, 2026-12-25), tests V384 verts, rendu vu à 390 px et sur ordinateur.
-- **Prochaine action** : PR verte → merger, puis clore le lot (registre, `ecarts-lots.md`, archiver ce journal).
+- **Prochaine action** : aucune, #4594 mergée ; la ligne V384 du registre se barre après `deploy:prod`.
 - **En attente de David** : rien.
 - **Pièges en cours** : `[data-hors-capture]` existe ailleurs dans la page, viser `main [data-hors-capture].sticky.border-b` ; décor sans écrire en base : intercepter `**/api/notifications/unread?**`.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-bandeau-notifications`, `fix/ecarts-bandeau-notifications`.
+- **Worktree / branche** : retirés au merge.
 
 ## Mesures (2026-12-25, Chromium, trois notifications, lien « Voir l'exercice »)
 
