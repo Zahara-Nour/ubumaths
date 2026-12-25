@@ -2,16 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-25 : PR 2 prête._
+_Mis à jour le 2026-12-25. Chantier CLOS, journal archivé._
 
-- **État** : #4569 en prod (0.177.0). PR 2 écrite : migration `20261225070839_exercices_retrait_colonne_variables`,
-  revues sans finding bloquant restant.
-- **Prochaine action** : PR ouverte, NE PAS merger sans le go de David. CI verte et go reçu : merge, `db:migrate` depuis `main` (lister avant),
-  contrôle en prod, clore L247 et le lot.
-- **En attente de David** : le go final, la migration étant destructive.
-- **Pièges** : `supabase db push` refuse un `lock table` nu (25P01) : il est dans un bloc `do`. Avant de revenir à une
-  version du site antérieure à la 0.177.0, jouer le rollback de la migration.
-- **Worktree** : `../ubumaths-wt-ecarts-fiches-variables-2` (branche `chore/ecarts-fiches-variables-2-colonne`).
+- **État** : L247 clos. #4569 (code) et #4580 (colonne) mergées ; migration `20261225070839` jouée en prod le 2026-12-25
+  avec l'accord de David, colonne recomptée vide juste avant (976 exercices).
+- **Prochaine action** : aucune. V377 a son propre lot (`exercice-public-tirage`).
+- **Piège** : avant de revenir à une version du site antérieure à la 0.177.0, jouer le rollback de la migration.
 
 ## Mesures (prod, lecture seule, 2026-12-24)
 
