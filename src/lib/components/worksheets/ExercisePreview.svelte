@@ -28,6 +28,7 @@
 	import { formatGradeShort } from '#lib/utils/grades.ts';
 	import { displayedGrades } from '#lib/exercises/level.ts';
 	import ExerciseDisplay from '#lib/components/exercises/ExerciseDisplay.svelte';
+	import { isParameterized } from '#lib/exercises/generator/instance-generator.ts';
 	import type { Exercise } from '#lib/exercises/types.ts';
 	import { getExerciseContentSafe, exerciseCategoryLabel } from '#lib/exercises/types.ts';
 
@@ -42,14 +43,14 @@
 	// Get content from variations (single source of truth)
 	let content = $derived(getExerciseContentSafe(exercise));
 
-	// Niveau calculé, à défaut les niveaux cochés (ADR 0058)
-	let shownGrades = $derived(displayedGrades(exercise.level, exercise.grades));
+	// Niveau calculé et « possible aussi en… » (ADR 0058)
+	let shownGrades = $derived(displayedGrades(exercise.level));
 
 	// Local state for solution toggle
 	let showSolution = $state(false);
 
 	// Derived values
-	let hasVariables = $derived(exercise.variables && exercise.variables.length > 0);
+	let hasVariables = $derived(isParameterized(exercise));
 
 	/**
 	 * Get category label from category value
@@ -77,7 +78,7 @@
 			{#if hasVariables}
 				<Badge variant="outline" class="gap-1">
 					<Variable class="h-3 w-3" />
-					Parametrable
+					Paramétrable
 				</Badge>
 			{/if}
 
@@ -144,8 +145,8 @@
 			class="rounded-lg border border-blue-200 bg-blue-50 p-3 dark:border-blue-800 dark:bg-blue-950"
 		>
 			<p class="text-sm text-blue-700 dark:text-blue-300">
-				<span class="font-medium">{lore.learning.exercise} parametrable:</span>
-				{exercise.variables?.length} variable(s) definies. Chaque eleve recevra des valeurs differentes.
+				<span class="font-medium">{lore.learning.exercise} paramétrable :</span>
+				valeurs tirées au sort.
 			</p>
 		</div>
 	{/if}

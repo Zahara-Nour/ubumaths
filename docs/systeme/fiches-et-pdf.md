@@ -49,13 +49,16 @@ sous quatre types, qui décident de ce que porte l'en-tête de la feuille :
 | **Examen blanc**      | Nom, classe, date, la durée, les points et le total ; au choix la calculatrice et la place pour répondre.      |
 
 Une fiche d'exercices a en plus une **catégorie** (Entraînement technique, Applications,
-Automatismes, Révisions, Pour aller plus loin) et des **notions** du programme (« Suites », « Dérivation »…). Sans titre
+Grands classiques, Automatismes, Révisions, Pour aller plus loin) et des **notions** du programme (« Suites », « Dérivation »…). Sans titre
 écrit à la main, c'est elles qui font le titre imprimé : « Suites · Dérivation » en grand, la
 catégorie en petit dessous, le badge du niveau (« 1ère Spé ») à gauche.
 
 Une fiche **Pour aller plus loin** dépasse le programme de la classe (préparer l'année suivante, aller
-au-delà du programme). Elle porte la mention « Facultatif : pas exigible cette année », sur la page de
-l'élève et en tête des énoncés du PDF : on peut donc l'ouvrir à toute la classe.
+au-delà du programme). On peut l'ouvrir à toute la classe ; seule sa catégorie la distingue.
+
+Une fiche **Grands classiques** réunit des problèmes célèbres, plus longs que ceux de la fiche
+Applications, mais faisables avec le programme de la classe. On y pioche un exercice (devoir maison,
+travail de groupe) ; la fiche Applications reste assez courte pour être distribuée sur papier.
 
 **Le PDF** est fabriqué dans le navigateur, sans serveur d'impression. Une même fiche donne quatre
 documents :
@@ -300,7 +303,7 @@ Le Markdown → Typst lui-même vit dans ubumark : `src/lib/ubumark/generators/t
 - `src/lib/server/worksheets/assignment-classes.ts` — `fetchAssignmentClasses`, `fetchClassesByAssignment`, `formatClassNames` (jonction `worksheet_assignment_classes`).
 - `src/lib/server/worksheets/correction-release.ts` — Libération de la correction : `canAccessCorrections`, `releaseCorrections` (relit la ligne écrite : zéro ligne = refus de la RLS → échec), `revokeCorrections`, `updateCorrectionSettings`, `getCorrectionReleaseStatus`.
 - `src/lib/server/worksheets/correction-visibility.ts` — `isCorrectionVisible`, `getCorrectionVisibilityMap`, `getCorrectionContext` (cascade, voir plus bas). Ne vérifie **pas** l'autorisation : à l'appelant.
-- `src/lib/server/worksheets/line-contents.ts` — `fetchLineContents`, `withLineContents` : le contenu (énoncé **et** correction) des lignes d'une fiche, lu avec le client service pour un élève ou un visiteur. À n'appeler qu'avec des lignes déjà obtenues sous les droits de la personne ; contenu manquant = erreur, jamais une fiche vide. L'appelant n'envoie la correction que si `correction-visibility.ts` l'autorise.
+- `src/lib/server/worksheets/line-contents.ts` — `fetchLineContents`, `withLineContents` : le contenu (énoncé **et** correction) des lignes d'une fiche, lu avec le client service pour un élève ou un visiteur. À n'appeler qu'avec des lignes déjà obtenues sous les droits de la personne ; contenu manquant = erreur, jamais une fiche vide. L'appelant n'envoie la correction que si `correction-visibility.ts` l'autorise. `withLineCapitalPairs` : ajoute à chaque exercice le sens de `AB` (`capital_pairs`) d'après ses thèmes, pour une fiche rendue par la base sans eux (lien du cahier ou du cours, sujet d'évaluation passée ouvert par un élève) ; le sens seul part, jamais les thèmes.
 - `src/lib/server/worksheets/shared-worksheet.ts` — `forVisitor` : la fiche d'un lien sans compte (cahier, cours) réduite à l'énoncé **rempli** : ni correction, ni formules des valeurs tirées (L237), ni indices, ni autres versions, sauf sujet d'évaluation passée (`correction_visible`), transmis entier. Le serveur calcule la copie du visiteur (niveau guidé, langue de la fiche) ; elle est la même que celle du prof hors affectation. Les cadres de réponse, mesurés sur la correction, sont résolus ici et partent dans `answer_frame_lines`.
 - `src/lib/server/worksheets/display-number.ts` — `fetchCopyNumbering` : le numéro d'un exercice dans la copie de chaque élève (ordre mélangé compris, `copyDisplayNumbers`), pour les signalements ; `resolveExercisesAtDisplayNumbers` (`[[worksheet:…#3]]`).
 - `src/lib/server/worksheets/assignment-target.ts` — **Ce que vise une distribution** (ADR 0054, points 4-5) : une classe **ou** des élèves choisis. `targetError` (validation précoce du PATCH), `isClassOrStudentsViolation` / `isOneClassViolation` (codes de la base `DG001` et index unique `worksheet_assignment_classes_une_classe`) et leurs messages. Lus par le POST et le PATCH des affectations et les deux routes d'ajout d'élèves (`…/students`, 400 sur une distribution à une classe).
@@ -353,9 +356,9 @@ Le Markdown → Typst lui-même vit dans ubumark : `src/lib/ubumark/generators/t
 (bouton PDF ; en tête, « Quitter » vers la liste des fiches, ou « Retour aux fiches » quand la fiche
 est en consultation seule, `read_only` — [composants-ui.md § BackLink](../pratiques/composants-ui.md#backlink--bouton-retour-obligatoire)).
 
-`ExerciseSelector.svelte` (choisir les exercices d'une fiche, `GET /api/exercises`) et son aperçu
-`ExercisePreview.svelte` montrent le **niveau calculé** de chaque exercice, à défaut ses niveaux
-cochés (`displayedGrades`, ADR 0058 ; détail dans [exercices.md](exercices.md)). Ses
+`ExerciseSelector.svelte` (choisir les exercices d'une fiche, `GET /api/exercises` ; « Paramétrable » sur un exercice à valeurs tirées, `isParameterized`) et son aperçu
+`ExercisePreview.svelte` montrent le **niveau calculé** de chaque exercice et « possible aussi
+en… » (`displayedGrades`, ADR 0058 ; détail dans [exercices.md](exercices.md)). Ses
 filtres sont ceux de la bibliothèque (`ExerciseFiltersPanel`, dont « Pas encore donné à » une classe,
 qui cache ce qu'elle a déjà eu), gardés dans l'adresse de la fiche ;
 leurs listes viennent du chargement de la page (`filterOptions`), dont l'arbre sert aussi aux notions.
@@ -397,8 +400,8 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
   ligne). Statut `draft` / `published` / `archived` (garde des libellés :
   `src/lib/utils/__tests__/type-de-fiche-controle.test.ts`).
 - **Catégorie, notions, titre** ([ADR 0041](../adr/0041-categorie-et-notions-d-une-fiche.md)) :
-  `category` (fiche d'exercices seulement : Entraînement technique, Applications, Automatismes,
-  Révisions, Pour aller plus loin), notions de l'arbre (`worksheet_classifications`, notion ou sous-notion, autant qu'on
+  `category` (fiche d'exercices seulement : Entraînement technique, Applications, Grands
+  classiques, Automatismes, Révisions, Pour aller plus loin), notions de l'arbre (`worksheet_classifications`, notion ou sous-notion, autant qu'on
   veut pour toute fiche depuis le 2026-11-19), `custom_title`. L'éditeur
   (`MetadataCards`) les règle et envoie `category`, `custom_title`, `notions` (identifiants, dans
   l'ordre) à `PUT /api/worksheets/[id]`, qui passe par `worksheet-classification.ts` : sans titre
@@ -445,10 +448,11 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
   via `getExerciseContentSafe` / `generateExerciseInstance` (`src/lib/exercises/`) ;
   `worksheet_exercises.variation_index` force une variation. Les **fonctions déclarées**
   (`generic_functions`) suivent l'exercice jusqu'au PDF. Le **sens de `AB`** (longueur ou produit,
-  `capital_pairs`) aussi : résolu depuis le thème de l'exercice (`exerciseCapitalPairs`,
-  `Graphes et matrices` ou physique → produit, sinon longueur), à la génération de l'instance
+  `capital_pairs`) aussi : résolu depuis les thèmes de l'exercice (`exerciseCapitalPairs`,
+  groupe Matrices ou Graphes → produit, sinon longueur), à la génération de l'instance
   (`buildWorksheetCopy`) et par les API qui composent la vue élève
-  (`StudentExerciseView.capital_pairs` : le sens, pas le thème). Une instance stockée sans le
+  (`StudentExerciseView.capital_pairs` : le sens, pas le thème). Fiche ouverte par un lien, ou sujet
+  d'évaluation passée ouvert par un élève : le serveur l'ajoute (`withLineCapitalPairs`). Une instance stockée sans le
   champ s'imprime comme avant (produit).
 - **Instance par élève** : à l'ouverture, l'API élève **recalcule** la copie (ADR 0023) ;
   `worksheet_instances` n'est plus lue par aucun code (table vide, suppression prévue : vide, non vérifié le 2026-12-08, la prod ne se lit pas ici).
@@ -852,11 +856,7 @@ français du niveau (David, 2026-11-25) ; aucun niveau →
 rien (`{{level_badges}}`, `levels()` du générateur ; `{{level}}` / `{{level_short}}` restent
 remplis pour les gabarits des profs ; un gabarit sans `{{title_sub}}`, style d'un prof écrit avant, reçoit dans `{{title}}` le titre complet « notions · catégorie » ; un gabarit avec
 `{{title_sub}}` mais sans `{{title_notions}}`, écrit avant le 2026-11-20, garde les notions en
-grand au lieu de la branche, `PrintedTitle.flat` et `notions`). **Mention « Facultatif »** d'une fiche
-`going_further` (`optionalNotice`, ADR 0041 amendé le 2026-12-24) : à l'écran, dans `WorksheetHeader` et
-sur la fiche ouverte par un lien (`cours/[token]/fiche`, `cahier/[token]/fiche`) ; au PDF, posée par le générateur devant les
-énoncés, hors du gabarit, donc dans tous les styles et sous un titre libre, copie du prof comprise ;
-rien sur les Réponses ni le Corrigé (`aller-plus-loin.test.ts`). Ces données arrivent au PDF par chaque chemin : éditeur du
+grand au lieu de la branche, `PrintedTitle.flat` et `notions`). Ces données arrivent au PDF par chaque chemin : éditeur du
 prof (`GET /api/worksheets/[id]`, `classifications`), vue de l'élève et aperçu d'affectation
 (`grades`, `category`, `custom_title`, `classifications` de `StudentWorksheetView`), corrigé de
 classe, liens de partage (fonctions SQL). Les onze autres styles de Chiphre n'ont que leur fiche et prennent les autres formes du
@@ -1114,7 +1114,7 @@ titre composé se recompose au prochain enregistrement) ; catégorie, `custom_ti
 (`?version=`), sinon la dernière (ADR 0050) ;
 `section_id` est remappé vers la section copiée. Tout est lu avant d'écrire ; chaque insertion
 vérifie son erreur et ses lignes rendues (`.select`) ; au moindre échec la copie créée par la
-requête est supprimée (nettoyage lui-même vérifié, journalisé sinon) et la route répond 500. Tests :
+requête est supprimée (nettoyage lui-même vérifié ; s'il échoue, il est journalisé et le message dit que la copie existe) et la route répond 500. Tests :
 `duplicate/__tests__/echec-partiel.test.ts`, intégration `duplication-fiche-complete` (colonne par
 colonne) et `cadres-lignes-duplication`.
 

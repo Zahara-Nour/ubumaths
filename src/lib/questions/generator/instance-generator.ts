@@ -182,12 +182,28 @@ import { expectedParametricLatex } from '../parametric/parametric-line-answer';
 import { formatParametricAnswer, parseParametricAnswer } from '../parametric/parametric-lines';
 import { evaluateConditions } from './condition-evaluator';
 import { createRandomSource, randomIndex, type RandomSource } from '#lib/utils/random.ts';
+import { createServerLogger } from '#lib/utils/logger.ts';
 import { expectedInRequiredUnit } from '#lib/questions/units/required-unit.ts';
 import {
 	IMPOSSIBLE_EXPECTED,
 	impossibleAnswerLatex,
 	isImpossibleExpected
 } from '#lib/questions/impossible-answer.ts';
+
+// Journaliseur serveur : `createLogger` est muet en production
+const logger = createServerLogger('questions/generator/instance-generator');
+
+/** Rendu à la place du message d'un bug : il ne dirait rien à l'auteur du modèle */
+const INTERNAL_ERROR_MESSAGE = 'Erreur interne du générateur de questions';
+
+/**
+ * Bug du générateur, ou raison destinée à l'auteur du modèle ? Aucun code de `src/lib` ne
+ * lance exprès une `TypeError` ni une `ReferenceError`. `RangeError` et `SyntaxError` n'en
+ * sont pas : elles portent aussi des raisons utiles (« échantillon vide », `BigInt('1.5')`).
+ */
+function isGeneratorBug(error: unknown): boolean {
+	return error instanceof TypeError || error instanceof ReferenceError;
+}
 
 /** Le nom d'un message « Fonction inconnue » du parseur */
 const UNKNOWN_FUNCTION_NAME = /Fonction inconnue : ([A-Za-z]+)\./;
@@ -2413,6 +2429,10 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 			instance: finalInstance
 		};
 	} catch (error) {
+		if (isGeneratorBug(error)) {
+			logger.error('Bug pendant la génération du modèle', template?.id, error);
+			return { success: false, errors: [INTERNAL_ERROR_MESSAGE], internal: true };
+		}
 		return {
 			success: false,
 			errors: [error instanceof Error ? error.message : `Unknown error: ${String(error)}`]

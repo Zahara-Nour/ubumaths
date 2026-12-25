@@ -8,12 +8,10 @@ import type { ExerciseFilterState } from '#lib/exercises/filters.ts';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 import type { Exercise, DistributionMode, InstanceGenerationResult } from '#lib/exercises/types.ts';
-import type { Variable } from '#lib/ubumark/index.ts';
 import {
 	generateExerciseInstance,
 	generateStudentSeed,
-	generateGroupSeed,
-	isParameterized
+	generateGroupSeed
 } from '#lib/exercises/generator/instance-generator.ts';
 import { generateExerciseSlug } from '#lib/exercises/slug-generator.ts';
 import {
@@ -27,6 +25,7 @@ import {
 } from '#lib/server/resource-tags.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import { fetchExerciseLevel, fetchExerciseLevels } from '#lib/server/exercise-levels.ts';
+import { fetchExerciseThemeRefs } from '#lib/server/exercise-themes.ts';
 import { saveOffProgrammeNote } from '#lib/server/exercise-off-programme.ts';
 import {
 	createFirstVersion,
@@ -75,41 +74,6 @@ export interface PaginationOptions {
  */
 function isValidDistributionMode(mode: unknown): mode is DistributionMode {
 	return mode === 'on_demand' || mode === 'per_student' || mode === 'per_group';
-}
-
-/**
- * Validate and serialize variables for database insert
- *
- * @param variables - Variables to validate
- * @returns Validated variables or error
- */
-function validateVariables(
-	variables: unknown
-): { valid: true; variables: Variable[] } | { valid: false; error: string } {
-	// If undefined or null, return empty array (static exercise)
-	if (variables === undefined || variables === null) {
-		return { valid: true, variables: [] };
-	}
-
-	// Must be an array
-	if (!Array.isArray(variables)) {
-		return { valid: false, error: 'Variables must be an array' };
-	}
-
-	// Validate each variable has required fields
-	for (const variable of variables) {
-		if (!variable || typeof variable !== 'object') {
-			return { valid: false, error: 'Each variable must be an object' };
-		}
-		if (!variable.name || typeof variable.name !== 'string') {
-			return { valid: false, error: 'Each variable must have a name (string)' };
-		}
-		if (!variable.expression || typeof variable.expression !== 'string') {
-			return { valid: false, error: 'Each variable must have an expression (string)' };
-		}
-	}
-
-	return { valid: true, variables: variables as Variable[] };
 }
 
 // ============================================================================
@@ -229,10 +193,11 @@ export async function getExercises(
 	}
 
 	// Lecture groupée : une requête pour toute la page, pas une par ligne.
-	const [tagsByExercise, levels] = await Promise.all([
+	const [tagsByExercise, levels, themes] = await Promise.all([
 		fetchTagNamesForResources(supabase, 'exercise', ids),
-		// Niveau calculé (ADR 0058) : les badges le lisent, à défaut `grades`.
-		fetchExerciseLevels(supabase, ids)
+		// Niveau calculé (ADR 0058) : les badges le lisent.
+		fetchExerciseLevels(supabase, ids),
+		fetchExerciseThemeRefs(supabase, ids)
 	]);
 
 	// Contenu : la DERNIÈRE version de chaque exercice (hors fiche, ADR 0044).
@@ -240,7 +205,8 @@ export async function getExercises(
 	const enriched = withContent.map((row) => ({
 		...row,
 		tags: tagsByExercise.get(row.id) ?? [],
-		level: levels.get(row.id) ?? null
+		level: levels.get(row.id) ?? null,
+		themes: themes.get(row.id) ?? []
 	}));
 
 	return {
@@ -267,14 +233,15 @@ export async function getExercise(supabase: SupabaseClient<Database>, id: string
 		return { data: null, error };
 	}
 
-	const [tags, level] = await Promise.all([
+	const [tags, level, themes] = await Promise.all([
 		fetchResourceTagNames(supabase, 'exercise', id).catch(() => []),
-		// Niveau calculé (ADR 0058) : les badges le lisent, à défaut `grades`.
-		fetchExerciseLevel(supabase, id)
+		// Niveau calculé (ADR 0058) : les badges le lisent.
+		fetchExerciseLevel(supabase, id),
+		fetchExerciseThemeRefs(supabase, [id])
 	]);
 	// Contenu : la DERNIÈRE version (hors fiche, ADR 0044).
 	const withContent = await withLatestVersion(supabase, data);
-	return { data: { ...withContent, tags, level }, error: null };
+	return { data: { ...withContent, tags, level, themes: themes.get(id) ?? [] }, error: null };
 }
 
 /**
@@ -312,21 +279,25 @@ export async function getExerciseBySlug(supabase: SupabaseClient<Database>, slug
 		return { data: null, error };
 	}
 
-	const [tags, level] = await Promise.all([
+	const [tags, level, themes] = await Promise.all([
 		fetchResourceTagNames(supabase, 'exercise', data.id).catch(() => []),
-		// Niveau calculé (ADR 0058) : les badges le lisent, à défaut `grades`.
-		fetchExerciseLevel(supabase, data.id)
+		// Niveau calculé (ADR 0058) : les badges le lisent.
+		fetchExerciseLevel(supabase, data.id),
+		fetchExerciseThemeRefs(supabase, [data.id])
 	]);
 	// Contenu : la DERNIÈRE version (hors fiche, ADR 0044).
 	const withContent = await withLatestVersion(supabase, data);
-	return { data: { ...withContent, tags, level }, error: null };
+	return {
+		data: { ...withContent, tags, level, themes: themes.get(data.id) ?? [] },
+		error: null
+	};
 }
 
 /**
  * Create a new exercise
  * Only teachers can create exercises
  *
- * Supports both legacy format (statement_md, solution_md, variables) and
+ * Supports both legacy format (statement_md, solution_md) and
  * variations format (variations array with optional shared defaults).
  */
 export async function createExercise(
@@ -351,20 +322,8 @@ export async function createExercise(
 		return { data: null, error: new SearchIndexedRequiresPublicError() };
 	}
 
-	// Validate legacy variables (if provided) - backward compatibility
-	// Note: The legacy 'variables' field is separate from variations.variables
-	const variablesValidation = validateVariables(exercise.variables);
-	if (!variablesValidation.valid) {
-		return {
-			data: null,
-			error: new Error(`Invalid variables: ${variablesValidation.error}`)
-		};
-	}
-
 	// Generate slug if not provided
-	const slug =
-		(exercise as { slug?: string }).slug ||
-		generateExerciseSlug((exercise as { topic?: string }).topic);
+	const slug = (exercise as { slug?: string }).slug || generateExerciseSlug(exercise.title);
 
 	// Tags are stored in `resource_tags`, not on the row.
 	// Strip them from the row insert; we'll attach them via the junction below.
@@ -386,10 +345,6 @@ export async function createExercise(
 	const insertData = {
 		...identity,
 		slug,
-		variables:
-			variablesValidation.variables.length > 0
-				? (variablesValidation.variables as unknown as Database['public']['Tables']['exercises']['Row']['variables'])
-				: undefined,
 		distribution_mode: distributionMode,
 		created_by: userId,
 		// Jamais coché implicitement : seule une demande explicite sur un exercice public.
@@ -507,25 +462,6 @@ export async function updateExercise(
 		}
 	}
 
-	// Validate legacy variables if provided
-	if (updates.variables !== undefined) {
-		const variablesValidation = validateVariables(updates.variables);
-		if (!variablesValidation.valid) {
-			return {
-				data: null,
-				error: new Error(`Invalid variables: ${variablesValidation.error}`)
-			};
-		}
-		// Replace with validated variables
-		updates = {
-			...updates,
-			variables:
-				variablesValidation.variables.length > 0
-					? (variablesValidation.variables as unknown as Database['public']['Tables']['exercises']['Row']['variables'])
-					: undefined
-		};
-	}
-
 	// Tags are stored in the junction table; strip them from the row update.
 	const tagsUpdate: string[] | undefined = Array.isArray((updates as { tags?: unknown }).tags)
 		? ((updates as { tags: string[] }).tags ?? undefined)
@@ -557,7 +493,12 @@ export async function updateExercise(
 		if (rowError) throw rowError;
 		// « Possible aussi en… » peut avoir changé : niveau relu (ADR 0058)
 		const level = await fetchExerciseLevel(supabase, id);
-		data = { ...withVersionContent(row, version), tags: existing.tags ?? [], level };
+		data = {
+			...withVersionContent(row, version),
+			tags: existing.tags ?? [],
+			level,
+			themes: existing.themes
+		};
 	} catch (e) {
 		logger.error('Error updating exercise:', e);
 		// Erreur PostgREST : un objet, pas une `Error` ; son `code` est gardé (23514, P0002…)
@@ -810,10 +751,11 @@ export async function getTeacherExercises(
 	}
 
 	// Lecture groupée : une requête pour toute la page, pas une par ligne.
-	const [tagsByExercise, levels] = await Promise.all([
+	const [tagsByExercise, levels, themes] = await Promise.all([
 		fetchTagNamesForResources(supabase, 'exercise', ids),
-		// Niveau calculé (ADR 0058) : les badges le lisent, à défaut `grades`.
-		fetchExerciseLevels(supabase, ids)
+		// Niveau calculé (ADR 0058) : les badges le lisent.
+		fetchExerciseLevels(supabase, ids),
+		fetchExerciseThemeRefs(supabase, ids)
 	]);
 
 	// `ranked` remplace la liste des rangements, que l'écran n'a pas à recevoir.
@@ -826,7 +768,8 @@ export async function getTeacherExercises(
 	const enriched = withContent.map((row) => ({
 		...row,
 		tags: tagsByExercise.get(row.id) ?? [],
-		level: levels.get(row.id) ?? null
+		level: levels.get(row.id) ?? null,
+		themes: themes.get(row.id) ?? []
 	}));
 
 	return {
@@ -972,38 +915,4 @@ export async function generateExerciseInstanceServer(
 		parseAST: options?.parseAST ?? false,
 		variationIndex: options?.variationIndex
 	});
-}
-
-/**
- * Check if an exercise has variables (is parameterized)
- *
- * Uses the database helper function `is_exercise_parameterized` to check
- * if an exercise has variables defined.
- *
- * @param supabase - Supabase client
- * @param exerciseId - Exercise to check
- * @returns True if exercise has variables
- *
- * @example
- * ```typescript
- * const hasVariables = await isExerciseParameterized(supabase, 'ex-123');
- * if (hasVariables) {
- *   console.log('Exercise is parameterized');
- * }
- * ```
- */
-export async function isExerciseParameterizedServer(
-	supabase: SupabaseClient<Database>,
-	exerciseId: string
-): Promise<boolean> {
-	// Use the client-side utility function with fetched exercise
-	const { data: exercise, error } = await getExercise(supabase, exerciseId);
-
-	if (error || !exercise) {
-		return false;
-	}
-
-	// Cast to Exercise type and use utility
-	const exerciseTemplate = exercise as unknown as Exercise;
-	return isParameterized(exerciseTemplate);
 }

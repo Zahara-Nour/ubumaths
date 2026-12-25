@@ -473,7 +473,9 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   qui ne peut pas revenir (disparu, notion ou thème archivés et pas déjà posés, point hors des notions de l'exercice, numéro de
   sujet pris par un autre exercice) est écarté et l'exercice revient sans lui : le compte rendu JSON
   le signale, le fichier SQL l'écarte sans rien dire. Les listes de référence elles-mêmes (arbre,
-  thèmes, points, sujets) ne sont pas sauvegardées. Test :
+  thèmes, points, sujets) ne sont pas sauvegardées. Une sauvegarde d'avant le 2026-12-24 peut porter le
+  thème libre (`topic`), les niveaux cochés (`grades`), la notion principale (`is_primary`) et l'ancien champ `variables` : elle est
+  acceptée, ces champs sont ignorés (ADR 0058). Test :
   `tests/integration/sauvegarde-exercices-rangement.test.ts`.
   Le titre anglais (`exercises.translations`) est sauvegardé et restauré ; une sauvegarde antérieure
   à la colonne ne l'efface pas à la restauration. De même pour « possible aussi en… »
@@ -572,7 +574,7 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   élève lit le nom et l'avatar du prof.
 - Page « Mon profil » : `src/routes/(protected)/dashboard/profile/+page.svelte` (pour un élève, la
   boutique d'avatars, voir [jeux-et-economie.md](jeux-et-economie.md) ; préférences,
-  « Changer mon mot de passe » → `/auth/update-password?depuis=profil`, export des données,
+  « Changer mon mot de passe » → `/auth/update-password?depuis=profil`, export des données (un réussi par heure, cinq essais au plus),
   suppression du compte, déconnexion). Pour un enfant inscrit par son parent, elle affiche
   « Identifiant : noelie042 » au lieu de l'adresse fictive (`childLoginIdOf`).
 - Champ mot de passe : `src/lib/components/MyPasswordInput.svelte` (afficher/masquer ; `data-secret` : masqué sur l’image d’un signalement), utilisé par

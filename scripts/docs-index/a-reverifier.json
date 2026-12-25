@@ -1,30 +1,35 @@
 {
-	"calculeLe": "2026-12-24",
+	"calculeLe": "2026-12-25",
 	"docs": [
-		{
-			"doc": "systeme/base-de-donnees.md",
-			"verifie": "2026-12-10",
-			"count": 228
-		},
 		{
 			"doc": "systeme/questions.md",
 			"verifie": "2026-12-13",
-			"count": 225
+			"count": 240
+		},
+		{
+			"doc": "systeme/base-de-donnees.md",
+			"verifie": "2026-12-10",
+			"count": 238
 		},
 		{
 			"doc": "systeme/ubumark.md",
 			"verifie": "2026-12-08",
-			"count": 195
+			"count": 197
 		},
 		{
 			"doc": "systeme/mathast/README.md",
 			"verifie": "2026-12-08",
-			"count": 154
+			"count": 163
+		},
+		{
+			"doc": "systeme/fiches-et-pdf.md",
+			"verifie": "2026-12-08",
+			"count": 132
 		},
 		{
 			"doc": "systeme/cours-et-chapitres.md",
 			"verifie": "2026-12-08",
-			"count": 129
+			"count": 131
 		},
 		{
 			"doc": "systeme/jeux-et-economie.md",
@@ -32,14 +37,9 @@
 			"count": 115
 		},
 		{
-			"doc": "systeme/fiches-et-pdf.md",
-			"verifie": "2026-12-08",
-			"count": 114
-		},
-		{
 			"doc": "systeme/atelier.md",
 			"verifie": "2026-12-08",
-			"count": 97
+			"count": 98
 		},
 		{
 			"doc": "systeme/geometrie/README.md",
@@ -52,14 +52,14 @@
 			"count": 83
 		},
 		{
+			"doc": "systeme/exercices.md",
+			"verifie": "2026-12-08",
+			"count": 71
+		},
+		{
 			"doc": "systeme/srs.md",
 			"verifie": "2026-12-08",
 			"count": 58
-		},
-		{
-			"doc": "systeme/exercices.md",
-			"verifie": "2026-12-08",
-			"count": 56
 		},
 		{
 			"doc": "systeme/mathast/panel-simplifications.md",
@@ -79,12 +79,12 @@
 		{
 			"doc": "systeme/auth.md",
 			"verifie": "2026-12-09",
-			"count": 38
+			"count": 40
 		},
 		{
 			"doc": "systeme/comptes-classes-ecoles.md",
 			"verifie": "2026-12-11",
-			"count": 36
+			"count": 37
 		},
 		{
 			"doc": "systeme/statistiques.md",
@@ -97,29 +97,34 @@
 			"count": 25
 		},
 		{
+			"doc": "systeme/messagerie-et-moderation.md",
+			"verifie": "2026-12-08",
+			"count": 23
+		},
+		{
 			"doc": "systeme/univers-chiphre.md",
 			"verifie": "2026-12-08",
 			"count": 23
 		},
 		{
-			"doc": "systeme/messagerie-et-moderation.md",
+			"doc": "pratiques/environnement-de-dev.md",
 			"verifie": "2026-12-08",
 			"count": 22
 		},
 		{
 			"doc": "systeme/evaluations.md",
 			"verifie": "2026-12-13",
-			"count": 21
-		},
-		{
-			"doc": "pratiques/environnement-de-dev.md",
-			"verifie": "2026-12-08",
-			"count": 20
+			"count": 22
 		},
 		{
 			"doc": "systeme/buddy-palotins.md",
 			"verifie": "2026-12-15",
 			"count": 20
+		},
+		{
+			"doc": "systeme/serveur.md",
+			"verifie": "2026-12-09",
+			"count": 19
 		},
 		{
 			"doc": "systeme/calculatrice.md",
@@ -132,17 +137,22 @@
 			"count": 17
 		},
 		{
-			"doc": "systeme/serveur.md",
-			"verifie": "2026-12-09",
-			"count": 17
-		},
-		{
 			"doc": "systeme/blockly.md",
 			"verifie": "2026-12-13",
 			"count": 15
 		},
 		{
+			"doc": "pratiques/skills-claude.md",
+			"verifie": "2026-12-08",
+			"count": 14
+		},
+		{
 			"doc": "systeme/conformite/rgpd.md",
+			"verifie": "2026-12-08",
+			"count": 14
+		},
+		{
+			"doc": "systeme/grapheur.md",
 			"verifie": "2026-12-08",
 			"count": 14
 		},
@@ -152,14 +162,9 @@
 			"count": 13
 		},
 		{
-			"doc": "systeme/grapheur.md",
-			"verifie": "2026-12-08",
+			"doc": "systeme/realtime.md",
+			"verifie": "2026-12-10",
 			"count": 13
-		},
-		{
-			"doc": "pratiques/skills-claude.md",
-			"verifie": "2026-12-08",
-			"count": 12
 		},
 		{
 			"doc": "systeme/carnet-de-liaison.md",
@@ -174,11 +179,6 @@
 		{
 			"doc": "systeme/conformite/consentement-parental.md",
 			"verifie": "2026-12-08",
-			"count": 10
-		},
-		{
-			"doc": "systeme/realtime.md",
-			"verifie": "2026-12-10",
 			"count": 10
 		},
 		{
@@ -207,6 +207,11 @@
 			"count": 8
 		},
 		{
+			"doc": "pratiques/registre-des-ecarts.md",
+			"verifie": "2026-12-08",
+			"count": 7
+		},
+		{
 			"doc": "systeme/coquille-et-caches.md",
 			"verifie": "2026-12-08",
 			"count": 7
@@ -217,14 +222,14 @@
 			"count": 6
 		},
 		{
-			"doc": "systeme/page-erreur.md",
+			"doc": "pratiques/fiches-exercices.md",
 			"verifie": "2026-12-08",
 			"count": 6
 		},
 		{
-			"doc": "pratiques/registre-des-ecarts.md",
+			"doc": "systeme/page-erreur.md",
 			"verifie": "2026-12-08",
-			"count": 5
+			"count": 6
 		},
 		{
 			"doc": "systeme/python/architecture.md",
@@ -238,6 +243,11 @@
 		},
 		{
 			"doc": "pratiques/composants-ui.md",
+			"verifie": "2026-12-08",
+			"count": 4
+		},
+		{
+			"doc": "pratiques/evaluations.md",
 			"verifie": "2026-12-08",
 			"count": 4
 		},
@@ -310,11 +320,6 @@
 			"doc": "systeme/mathast/tidy-spec.md",
 			"verifie": "2026-12-08",
 			"count": 3
-		},
-		{
-			"doc": "pratiques/evaluations.md",
-			"verifie": "2026-12-08",
-			"count": 2
 		},
 		{
 			"doc": "pratiques/nouveau-defi.md",

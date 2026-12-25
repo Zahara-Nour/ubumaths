@@ -41,7 +41,7 @@ export const figureACompleterEntry: BlockCatalogEntry = {
 					values: 'un nombre entier de 1 à 20',
 					defaultValue: 'aucun budget',
 					description:
-						'Fait de la figure une épure : une construction à la règle et au compas seuls, sur papier uni, en un nombre de gestes visé. Un geste est un trait encore là à la fin (droite, segment, cercle, report) ; un trait effacé ou un point placé ne compte pas. Une construction juste mais plus longue reste juste, avec le message « Construite en 5 gestes, on peut en 4. » ; le nombre visé n’est pas montré avant de valider. Une seule vérification, parmi droite m = …, point M = …, cercle c = … et triangle ABC : … ; la perpendiculaire et la parallèle s’y construisent sans équerre. Une droite ou un point y admet toute expression, comme la tangente droite t = perpendiculaire(A, droite(O, A)). Pour une droite ou un point à construire, l’élève peut partir d’un point quelconque d’un cercle déjà tracé. Les points cachés (visible=faux) ne servent pas de départ. Demande la solution (tracer:). Une épure n’est jamais tirée dans un jeu de classe.'
+						'Fait de la figure une épure : une construction à la règle et au compas seuls, sur papier uni, en un nombre de gestes visé. Un geste est un trait encore là à la fin (droite, segment, cercle, report) ; un trait effacé ou un point placé ne compte pas. Une construction juste mais plus longue reste juste, avec le message « Construite en 5 gestes, on peut en 4. » ; le nombre visé n’est pas montré avant de valider. Une seule vérification, parmi droite m = …, point M = …, cercle c = …, triangle ABC : … et regulier 4 sur A ; B (de côté [AB], déjà tracé, d’un côté ou de l’autre) ou regulier 6 dans O ; A (inscrit dans le cercle de centre O, de sommet A) : un polygone régulier de 3, 4 ou 6 côtés, tracés en segments ; la perpendiculaire et la parallèle s’y construisent sans équerre. Une droite ou un point y admet toute expression, comme la tangente droite t = perpendiculaire(A, droite(O, A)). Pour une droite ou un point à construire, l’élève peut partir d’un point quelconque d’un cercle déjà tracé. Les points cachés (visible=faux) ne servent pas de départ. Demande la solution (tracer:). Une épure n’est jamais tirée dans un jeu de classe.'
 				},
 				{
 					key: 'tracer',
@@ -102,6 +102,29 @@ export const figureACompleterEntry: BlockCatalogEntry = {
 			),
 			explanation:
 				'gestes: 3 : deux cercles et une droite. Les lignes tracer: donnent la solution de l’auteur : elle est jugée à l’écriture et sert de corrigé. Un élève qui laisse un trait de plus a juste, et lit « Construite en 4 gestes, on peut en 3. »'
+		},
+		{
+			title: 'Épure : le triangle équilatéral inscrit dans un cercle',
+			source: fence(
+				'figure-a-completer',
+				'fenetre: 0 ; 10 ; 0 ; 8',
+				'verifier: regulier 3 dans O ; A',
+				'gestes: 5',
+				'tracer: d = droite(O, A)',
+				'tracer: D = intersection(d, c, 1)',
+				'tracer: k = cercle(D, passant=O)',
+				'tracer: B = intersection(c, k, 1)',
+				'tracer: C = intersection(c, k, 2)',
+				'tracer: x = segment(A, B)',
+				'tracer: y = segment(B, C)',
+				'tracer: z = segment(C, A)',
+				'---',
+				'O = point(5, 4)',
+				'A = point(7, 4.6)',
+				'c = cercle(O, passant=A)'
+			),
+			explanation:
+				'regulier 3 dans O ; A : trois côtés, dans le cercle de centre O, de sommet A. Les côtés comptent comme des gestes et se tracent en segments ; un côté tracé en droite dépasse, la réponse est fausse. « regulier 4 sur A ; B » demande le carré de côté [AB].'
 		},
 		{
 			title: 'Droite, segment, demi-droite et point sous condition',

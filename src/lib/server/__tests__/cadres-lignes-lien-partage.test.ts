@@ -335,6 +335,13 @@ describe('sujet d’évaluation passée, par le lien du cahier', () => {
 	it('la base a ouvert la correction : elle part avec la fiche', async () => {
 		const payload = { ...rpcPayload({ answers_on_sheet: true }), correction_visible: true };
 		const shared = await resolveWorksheetByShareToken(client(payload), TOKEN, WORKSHEET_ID);
-		expect(shared).toEqual(payload);
+		// Transmise telle quelle, plus le sens de `AB` de chaque exercice (M82)
+		expect(shared).toEqual({
+			...payload,
+			exercises: payload.exercises.map((line) => ({
+				...line,
+				exercise: { ...line.exercise, capital_pairs: 'length' }
+			}))
+		});
 	});
 });

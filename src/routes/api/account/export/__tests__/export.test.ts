@@ -6,7 +6,7 @@
  *
  * Tests cover:
  * - Authentication requirement
- * - Rate limiting (1 per hour)
+ * - Rate limiting (un export réussi par heure, cinq essais)
  * - Data structure validation
  * - All data categories included
  * - Sensitive data exclusion
@@ -58,7 +58,8 @@ vi.mock('#lib/server/serviceRoleClient.ts', () => ({
 
 // Mock rate limiter
 vi.mock('#lib/server/middleware/rateLimit.ts', () => ({
-	rateLimit: vi.fn()
+	rateLimit: vi.fn(),
+	releaseRateLimit: vi.fn()
 }));
 
 import * as rateLimit from '#lib/server/middleware/rateLimit.ts';
@@ -325,8 +326,6 @@ function setupMockSupabase() {
 			});
 			const singleFn = vi.fn().mockReturnValue(terminalResult);
 			const maybeSingleFn = vi.fn().mockReturnValue(terminalResult);
-			const orFn = vi.fn().mockReturnValue(terminalResult);
-
 			// order() returns something with limit() or range() (lecture par pages) ;
 			// order() peut s'enchaîner (second critère de tri)
 			const rangeFn = vi.fn((from: number) => {
@@ -339,6 +338,8 @@ function setupMockSupabase() {
 				order: orderFn,
 				...terminalResult
 			}));
+
+			const orFn = vi.fn().mockReturnValue({ order: orderFn, ...terminalResult });
 
 			// contains() (array filter, e.g. notifications.target_user_ids) → order/limit
 			const containsFn = vi.fn().mockReturnValue({
@@ -416,6 +417,37 @@ describe('GET /api/account/export', () => {
 			await expect(GET(event as never)).rejects.toMatchObject({
 				status: 429
 			});
+			// Refusé d'emblée : le quota de l'export réussi n'est pas rendu
+			expect(rateLimit.releaseRateLimit).not.toHaveBeenCalled();
+		});
+
+		// Écart L256 : un export en échec ne consomme pas l'export de l'heure
+		test('L256 — export réussi : le quota reste consommé', async () => {
+			await GET(createMockEvent() as never);
+			expect(rateLimit.releaseRateLimit).not.toHaveBeenCalled();
+		});
+
+		test('L256 — export en échec : le quota est rendu, l’essai reste compté', async () => {
+			failingTables.add('messages');
+			await expect(GET(createMockEvent() as never)).rejects.toMatchObject({ status: 500 });
+			expect(rateLimit.releaseRateLimit).toHaveBeenCalledTimes(1);
+			expect(rateLimit.releaseRateLimit).toHaveBeenCalledWith(`account_export:${TEST_USER.id}`);
+			expect(mockRateLimitFn).toHaveBeenCalledWith(
+				`account_export_attempts:${TEST_USER.id}`,
+				5,
+				60 * 60 * 1000
+			);
+		});
+
+		test('L256 — plus de cinq essais dans l’heure : 429, sans rien lire', async () => {
+			mockRateLimitFn.mockImplementation((key: string) => {
+				if (key.startsWith('account_export_attempts:')) {
+					throw Object.assign(new Error('Rate limited'), { status: 429 });
+				}
+			});
+			await expect(GET(createMockEvent() as never)).rejects.toMatchObject({ status: 429 });
+			expect(mockSupabase.from).not.toHaveBeenCalled();
+			expect(rateLimit.releaseRateLimit).toHaveBeenCalledWith(`account_export:${TEST_USER.id}`);
 		});
 	});
 
@@ -823,6 +855,100 @@ describe('GET /api/account/export', () => {
 			expect(data.communications.notifications).toBeDefined();
 		});
 
+		// Écart T44 : la RLS cache les messages d'une conversation quittée ou supprimés
+		test('T44 — messages de chat lus au client service, filtrés sur la session, par pages', async () => {
+			const message = (n: number) => ({ id: `m${n}`, plain_text: 'zz', deleted_at: null });
+			const first = Array.from({ length: 1000 }, (_, n) => message(n));
+			pagesByTable.set('messages', [first, [message(1000)]]);
+
+			const response = await GET(createMockEvent() as never);
+			const data = await response.json();
+			expect(data.communications.messages_sent).toHaveLength(1001);
+
+			const service = serviceClient.current as typeof mockSupabase;
+			const index = service.from.mock.calls.findIndex((call) => call[0] === 'messages');
+			expect(index).toBeGreaterThanOrEqual(0);
+			const select = service.from.mock.results[index].value.select;
+			expect(select.mock.results[0].value.eq).toHaveBeenCalledWith('sender_id', TEST_USER.id);
+			expect(select.mock.calls[0][0]).toMatch(/\bdeleted_at\b/);
+			// Ce que la modération sait du message n'est pas exporté sans décision
+			expect(select.mock.calls[0][0]).not.toMatch(/flag|report/);
+			expect(mockSupabase.from.mock.calls.map((call) => call[0])).not.toContain('messages');
+		});
+
+		// Écart T61 : messages privés coupés à 500, et les autres listes à 200 ou 1 000, sans le dire
+		type Exported = Record<string, Record<string, unknown[]>>;
+		test.each<[string, (data: Exported) => unknown[]]>([
+			['private_messages', (d) => d.communications.private_messages_sent],
+			['notifications', (d) => d.communications.notifications],
+			['reward_events', (d) => d.rewards.events],
+			['skill_attempts', (d) => d.evaluation.tentatives],
+			['student_point_state', (d) => d.evaluation.connaissances],
+			['student_competence_level', (d) => d.evaluation.competences],
+			['student_observable_state', (d) => d.evaluation.observables],
+			['exercise_completions', (d) => d.activite.completions],
+			['student_exercise_mastery', (d) => d.activite.mastery],
+			['srs_decks', (d) => d.activite.flashcard_decks],
+			['test_sessions', (d) => d.activite.automaths_sessions],
+			['friendships', (d) => d.social.friendships],
+			['tutor_conversations', (d) => d.tuteur.conversations],
+			['class_members', (d) => d.classes.memberships],
+			['student_mathoux', (d) => d.gaming.mathoux],
+			['student_mathou_decorations', (d) => d.gaming.mathou_decorations],
+			['student_avatars', (d) => d.gaming.avatars],
+			['comptes_daily_wins', (d) => d.gaming.comptes_du_jour],
+			['epures_daily_wins', (d) => d.gaming.epures_du_jour]
+		])('T61 — %s : lu page après page, sans coupure', async (table, rowsOf) => {
+			const row = (n: number) => ({ rang: n });
+			pagesByTable.set(table, [Array.from({ length: 1000 }, (_, n) => row(n)), [row(1000)]]);
+
+			const response = await GET(createMockEvent() as never);
+			const rows = rowsOf(await response.json());
+
+			expect(rows).toHaveLength(1001);
+			expect(rows[1000]).toEqual(row(1000));
+		});
+
+		// Sans dernière clé unique, une ligne à cheval sur deux pages manque ou se répète
+		test.each([
+			['private_messages', 'eq', ['sent_at', 'id']],
+			['notifications', 'contains', ['created_at', 'id']],
+			['reward_events', 'eq', ['created_at', 'id']],
+			['skill_attempts', 'eq', ['created_at', 'id']],
+			['exercise_completions', 'eq', ['created_at', 'id']],
+			['test_sessions', 'eq', ['created_at', 'id']],
+			['tutor_conversations', 'eq', ['created_at', 'id']],
+			['friendships', 'or', ['id']],
+			['srs_decks', 'eq', ['id']],
+			['student_point_state', 'eq', ['point_id']],
+			['student_competence_level', 'eq', ['math_competence_id']],
+			['student_observable_state', 'eq', ['observable_id']],
+			['student_exercise_mastery', 'eq', ['exercise_id']],
+			['class_members', 'eq', ['class_id']],
+			['student_mathoux', 'eq', ['notion_id']],
+			['student_mathou_decorations', 'eq', ['decoration']],
+			['student_avatars', 'eq', ['avatar_key']],
+			['comptes_daily_wins', 'eq', ['played_on']],
+			['epures_daily_wins', 'eq', ['played_on']]
+		])('T61 — %s : pages triées sur une clé unique', async (table, filter, keys) => {
+			await GET(createMockEvent() as never);
+			const index = mockSupabase.from.mock.calls.findIndex((c) => c[0] === table);
+			const filtered =
+				mockSupabase.from.mock.results[index].value.select.mock.results[0].value[filter];
+			// Le filtre porte toujours sur l'identité de la session
+			expect(JSON.stringify(filtered.mock.calls[0])).toContain(TEST_USER.id);
+			const { order } = filtered.mock.results[0].value;
+			expect(order.mock.calls.map((c: unknown[]) => c[0])).toEqual(keys);
+		});
+
+		test('T61 — un message privé dit s’il a été retiré des envoyés', async () => {
+			await GET(createMockEvent() as never);
+			const index = mockSupabase.from.mock.calls.findIndex((c) => c[0] === 'private_messages');
+			const { select } = mockSupabase.from.mock.results[index].value;
+			expect(select.mock.calls[0][0]).toMatch(/\bdeleted_by_sender\b/);
+			expect(select.mock.results[0].value.eq).toHaveBeenCalledWith('sender_id', TEST_USER.id);
+		});
+
 		test('rewards section has correct structure', async () => {
 			const event = createMockEvent();
 
@@ -852,7 +978,24 @@ describe('GET /api/account/export', () => {
 			'student_combat_moves',
 			'student_buddies',
 			'bug_reports',
-			'student_last_visits'
+			'student_last_visits',
+			'messages',
+			'private_messages',
+			'profiles',
+			'student_point_state',
+			'student_competence_level',
+			'skill_attempts',
+			'student_observable_state',
+			'exercise_completions',
+			'student_exercise_mastery',
+			'srs_decks',
+			'friendships',
+			'notifications',
+			'game_players',
+			'reward_events',
+			'class_members',
+			'test_sessions',
+			'tutor_conversations'
 		])('%s illisible → 500', async (table) => {
 			failingTables.add(table);
 			await expect(GET(createMockEvent() as never)).rejects.toMatchObject({ status: 500 });
@@ -909,7 +1052,6 @@ describe('GET /api/account/export', () => {
 			expect(fromCalls).toContain('exercise_completions');
 			expect(fromCalls).toContain('student_exercise_mastery');
 			expect(fromCalls).toContain('srs_decks');
-			expect(fromCalls).toContain('messages');
 			expect(fromCalls).toContain('friendships');
 			expect(fromCalls).toContain('notifications');
 		});

@@ -1,7 +1,7 @@
 {
 	"name": "chiphre",
 	"private": true,
-	"version": "0.175.0",
+	"version": "0.177.0",
 	"type": "module",
 	"imports": {
 		"#lib/*": "./src/lib/*",
@@ -67,6 +67,8 @@
 		"durees": "tsx scripts/durees/index.ts",
 		"nuit": "tsx scripts/nuit/index.ts",
 		"outils": "tsx scripts/outils/index.ts",
+		"classiques": "tsx scripts/classiques/index.ts",
+		"classiques:creer": "tsx scripts/classiques/creer.ts",
 		"ecarts": "tsx scripts/ecarts/index.ts",
 		"annales": "tsx scripts/annales/index.ts",
 		"env:pull": "vercel env pull .env.local",

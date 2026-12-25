@@ -67,7 +67,6 @@ import { SITE_GIDOUILLE_TYPST, SITE_NAME, SITE_QR_TYPST } from '../templates/sit
 import { levelBadge } from '../worksheet-palette';
 import {
 	isWorksheetCategory,
-	optionalNotice,
 	printedTitle,
 	type PrintedTitle
 } from '#lib/worksheets/worksheet-title.ts';
@@ -286,16 +285,6 @@ export class WorksheetGenerator extends BaseTypstGenerator<WorksheetGeneratorInp
 	}
 
 	/**
-	 * Mention « Facultatif » d'une fiche « Pour aller plus loin », en tête des
-	 * énoncés dans tous les styles. Copie du prof comprise : c'est elle qu'on
-	 * photocopie pour la classe.
-	 */
-	private optionalNotice(worksheet: WorksheetRow): string {
-		const notice = optionalNotice(worksheet.category, this.locale);
-		return notice ? `#text(style: "italic")[${escapeTypst(notice)}]\n\n` : '';
-	}
-
-	/**
 	 * Les niveaux de la fiche, du plus petit au plus grand : noms complets et
 	 * courts séparés par « · » (gabarits des profs qui les impriment encore),
 	 * badges (forme courte, ADR 0041) en tête de la page 1 et au bas de page.
@@ -404,14 +393,12 @@ export class WorksheetGenerator extends BaseTypstGenerator<WorksheetGeneratorInp
 		// Ce que seul l'élève reçoit (consignes, ★, copie individuelle) : en tête
 		// des énoncés, dans tous les styles ; vide pour la copie du prof
 		const exercisesTypst =
-			(mode === 'worksheet' ? this.optionalNotice(worksheet) : '') +
 			(mode === 'worksheet'
 				? renderDocumentPreamble(this.document(input), {
 						individualCopyNotice: this.options.individualCopyNotice,
 						instructionsInTemplate: templateContent.includes('{{instructions}}')
 					})
-				: '') +
-			this.generateExercises(input, mode, layout);
+				: '') + this.generateExercises(input, mode, layout);
 		// Fiche + corrections : les réponses ou le corrigé, après les énoncés
 		const corrections = ending ? this.generateExercises(input, ending, layout) : '';
 		// Le bandeau du corrigé (« CORRIGÉ », « RÉPONSES »)

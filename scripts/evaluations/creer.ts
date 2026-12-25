@@ -74,7 +74,7 @@ async function main() {
 	const { data: dejaLa, error: e0 } = await supabase
 		.from('exercises')
 		.select('title')
-		.eq('topic', plan.topic)
+		.eq('created_by', DAVID)
 		.in(
 			'title',
 			exos.map((e) => e.title)
@@ -82,7 +82,7 @@ async function main() {
 	if (e0) throw new Error(`Lecture impossible : ${e0.message}`);
 	if (dejaLa && dejaLa.length > 0)
 		throw new Error(`Déjà présents : ${dejaLa.map((e) => e.title).join(', ')}`);
-	console.log(`  ✓ ${exos.length} exercices neufs validés (thème « ${plan.topic} »)`);
+	console.log(`  ✓ ${exos.length} exercices neufs validés`);
 
 	const { data: fichesExistantes, error: e1 } = await supabase
 		.from('worksheets')

@@ -93,12 +93,18 @@
 - **Doublons de l'arbre des notions** (David, 2026-12-21) : un même contenu rangeable à deux nœuds
   (second degré à trois endroits, x² = k, division euclidienne, contraposée…). Sans effet sur les
   thèmes (la table de correspondance les absorbe) ; gêne seulement le filtre Notion. À reprendre si
-  ce filtre le demande. Revue complète : journal `annales-bac` § « Doublons : revue complète ».
+  ce filtre le demande. Revue complète : journal [annales-bac](../archive/wip/annales-bac-progress.md) § « Doublons : revue
+  complète ».
 - **Points du programme mal placés dans l'arbre** (David, 2026-12-21, ex-Q8.3 du chantier `annales-bac`) :
   ~13 points accrochés au mauvais nœud (point de 1re sur la notion parente, sous-notion qui ne porte que le
   point de Terminale ; cas « suite auxiliaire » en 1re). Ne sert plus au niveau des exercices (lu sur leurs
-  points) ; sert encore aux points proposés à la saisie et au repli par les nœuds. Liste : journal
-  `annales-bac` § Q8.
+  points) ; sert encore aux points proposés à la saisie et au repli par les nœuds. Constat : journal
+  [annales-bac](../archive/wip/annales-bac-progress.md) § Q8.
+- **Thèmes d'exercice du collège et du primaire** (ADR 0058, 2026-12-21) : les 59 thèmes couvrent le lycée ;
+  ceux du collège et du primaire sont à écrire, avec leurs nœuds. Table validée du lycée :
+  [annales-bac-table-themes](../archive/wip/annales-bac-table-themes.md).
+- **Sujets de l'épreuve anticipée** (2026-12-23) : pour un même centre et un même mois, il y a trois sujets
+  (spécialité, hors spécialité, technologique) que `exam_papers` ne distingue pas. À régler avant de les importer.
 
 ## Modèles de questions et programmes
 
@@ -140,8 +146,8 @@
 - **Tags : chantier à reprendre entièrement** (David, 2026-12-20, pendant la phase 0 d'`annales-bac`) :
   les tags d'exercices font doublon avec le classement (les plus employés sont des notions :
   « polynômes du second degré » 34, « dérivée » 21, « intégration » 13). Important, à revoir
-  complètement, hors du chantier `annales-bac`. Mesures : journal `docs/wip/annales-bac-progress.md`
-  (branche `feat/annales-bac` tant qu'elle n'est pas mergée). Le point précédent (tags des modèles)
+  complètement, hors du chantier `annales-bac`. Mesures : journal
+  [annales-bac](../archive/wip/annales-bac-progress.md). Le point précédent (tags des modèles)
   s'y rattache.
 - **Retirer l'arrondi du registre** (2026-12-05) : rendre la valeur pleine. Défauts vus, à inscrire
   au registre des écarts à l'ouverture. Journal : [registre-reference](../archive/wip/registre-reference-progress.md).

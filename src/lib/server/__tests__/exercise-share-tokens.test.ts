@@ -65,7 +65,7 @@ function createMockSupabase(overrides: Record<string, unknown> = {}) {
 	});
 
 	// getExerciseByShareToken now resolves via the RPC:
-	// supabase.rpc('get_exercise_by_share_token', { p_token }).maybeSingle()
+	// supabase.rpc('get_shared_exercise', { p_token }).maybeSingle()
 	mockRpc.mockReturnValue({
 		maybeSingle: mockMaybeSingle
 	});
@@ -199,7 +199,7 @@ describe('exercise-share-tokens', () => {
 
 	describe('getExerciseByShareToken', () => {
 		// H8: getExerciseByShareToken now delegates to the SECURITY DEFINER RPC
-		// get_exercise_by_share_token, which returns the exercise row for a valid token
+		// get_shared_exercise, which returns the exercise row for a valid token
 		// and NO rows for any invalid case (unknown / expired / revoked) — a single
 		// generic 'Token invalide' is returned so token state is never leaked.
 		it('should return exercise for a valid token (via RPC)', async () => {
@@ -207,16 +207,25 @@ describe('exercise-share-tokens', () => {
 
 			const supabase = createMockSupabase();
 			supabase._mocks.mockMaybeSingle.mockResolvedValue({
-				data: mockExercise,
+				data: {
+					...mockExercise,
+					computed_grades: ['1_SPE'],
+					extra_grades: ['T_EXP'],
+					off_programme: false,
+					themes: [{ name: 'Suites', group_key: 'analyse' }]
+				},
 				error: null
 			});
 
 			const result = await getExerciseByShareToken(supabase, mockToken);
+			// Le niveau et les thèmes viennent avec l'exercice : la page n'a pas d'autre lecture
+			expect(result.data?.level).toMatchObject({ computed: ['1_SPE'], extra: ['T_EXP'] });
+			expect(result.data?.themes).toEqual([{ name: 'Suites', group_key: 'analyse' }]);
 
 			expect(result.error).toBeNull();
 			expect(result.data).toBeDefined();
 			expect(result.data?.id).toBe(mockExerciseId);
-			expect(supabase._mocks.mockRpc).toHaveBeenCalledWith('get_exercise_by_share_token', {
+			expect(supabase._mocks.mockRpc).toHaveBeenCalledWith('get_shared_exercise', {
 				p_token: mockToken
 			});
 		});

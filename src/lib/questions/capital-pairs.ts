@@ -58,6 +58,9 @@ const PRODUCT_CONTEXTS: ReadonlySet<string> = new Set([
 	'Graphes et matrices'
 ]);
 
+/** Groupes de thèmes d'exercice (`exercise_theme_groups.key`) où `AB` est un produit. */
+const PRODUCT_THEME_GROUPS: ReadonlySet<string> = new Set(['matrices', 'graphes']);
+
 /**
  * Sujet d'exercice de physique (`Physique-chimie`, `Sciences physiques`) : contexte
  * « produit » (`U = RI`, `P = UI`). Aucun en base au 2026-10-12 ; règle écrite pour un
@@ -119,13 +122,14 @@ export function resolveCapitalPairs({
 }
 
 /**
- * Sens de deux majuscules collées dans un EXERCICE rédigé (`~AB^2~`) : le contexte
- * seul, son sujet (`exercises.topic`), sans déclaration (décision Q-J du 2026-10-12).
- * Même table que les questions : `Graphes et matrices` ou un sujet de physique →
- * produit ; tout autre sujet, ou aucun → longueur.
+ * Sens de deux majuscules collées dans un EXERCICE rédigé (`~AB^2~`) : ses thèmes seuls,
+ * sans déclaration (décisions Q-J du 2026-10-12 et du 2026-12-24, ADR 0058). Un thème du
+ * groupe Matrices ou Graphes → produit ; tout autre thème, ou aucun → longueur.
  */
-export function exerciseCapitalPairs(topic: string | null | undefined): CapitalPairs {
-	return resolveCapitalPairs({ context: topic }).capitalPairs;
+export function exerciseCapitalPairs(
+	themes: readonly { group_key: string }[] | null | undefined
+): CapitalPairs {
+	return themes?.some((t) => PRODUCT_THEME_GROUPS.has(t.group_key)) ? 'product' : 'length';
 }
 
 /** « une longueur, par défaut » / « un produit, contexte Graphes et matrices » */

@@ -109,8 +109,6 @@ describe('placer une ressource créée dans une section', () => {
 		exercice = await insert('exercises', {
 			title: 'Exercice placement WW',
 			created_by: enseignant.id,
-			grades: ['1_SPE'],
-			topic: 'Placement WW',
 			category: 'application'
 		});
 	}, 120_000);

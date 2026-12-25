@@ -18,12 +18,11 @@ describe('validateExerciseExport', () => {
 			statement_md: 'Résoudre $x^2 = 4$',
 			solution_md: '$x = \\pm 2$',
 			title: 'Équation du second degré',
-			source: 'Livre de maths',
-			grades: ['3', '2'],
-			topic: 'Algèbre'
+			source: 'Livre de maths'
 		};
 
-		const result = validateExerciseExport(validExport);
+		// Anciens champs (ADR 0058) : acceptés, retirés
+		const result = validateExerciseExport({ ...validExport, grades: ['3', '2'], topic: 'Algèbre' });
 
 		expect(result.success).toBe(true);
 		expect(result.data).toEqual(validExport);
@@ -162,8 +161,6 @@ describe('validateExerciseExport', () => {
 		expect(result.success).toBe(true);
 		expect(result.data?.title).toBeUndefined();
 		expect(result.data?.source).toBeUndefined();
-		expect(result.data?.grades).toBeUndefined();
-		expect(result.data?.topic).toBeUndefined();
 	});
 });
 

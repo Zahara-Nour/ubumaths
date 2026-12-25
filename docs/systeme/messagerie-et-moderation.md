@@ -162,13 +162,9 @@ n'y entre pas, même si le site le laisserait supprimer n'importe quel message d
 - **Trois pages sans lien** : « Mes notifications » du prof, celle de l'admin, et la page des
   amitiés ne s'ouvrent qu'en tapant leur adresse.
 - **L'admin n'a aucune page de modération** : il ne voit ni les signalements ni les restrictions.
-- **Le bouton « Supprimer » du chat** s'affiche pour le prof sur tous les messages, même ceux de
-  l'admin, que le site refuse ensuite de supprimer (V283).
 - **Une question à trancher** : un message marqué automatiquement dans une conversation à deux
   entre élèves vaut-il un signalement ? Aujourd'hui le prof en lit le texte et le nom de l'auteur
   sans qu'aucun élève ne se soit plaint (T43).
-- **L'export des données d'un élève** oublie ses messages de chat d'une conversation qu'il a
-  quittée (T44).
 - **« Muet », « Temporaire » et « Ban » ont le même effet** : seule la date de fin les distingue.
 - **« Messages marqués »** n'a ni lien vers la conversation ni état « traité » : le prof ne sait pas
   lesquels il a déjà regardés.
@@ -354,7 +350,9 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   décision de David du 2026-12-05). La liste (`MessageReportsTable`) en
   garde un aperçu de 60 caractères ; `ActiveRestrictionsTable`, `ModerationLogsTable` ;
   `DeleteMessageDialog` et `RestrictedUserBanner` servent dans le chat (`ChatMessageList`,
-  `ChatWindow`).
+  `ChatWindow`). « Supprimer » n'y est proposé que là où la route l'accepte : à l'admin partout, au
+  prof sur ses messages et ceux d'un élève (`canDeleteMessage`, d'après `chatStore.staffIds` ;
+  personnel inconnu : sur les siens seulement).
 - API : `src/routes/api/moderation/` —
   - `reports/[id]/` (PUT) → RPC `review_report` (statut `reviewed` / `dismissed` / `actioned`,
     option de suppression du message : le prof ne supprime qu'un message d'élève, l'admin tout ;
@@ -411,6 +409,15 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   « Voir l'exercice » vers `/dashboard/student/worksheets/<affectation>#exercice-<id>`, voir
   [fiches-et-pdf.md](fiches-et-pdf.md)).
   Le marché écrit les siennes via `src/lib/server/marketplace/notifications.ts`.
+- **Bilan quotidien** : écrit en base par `run_daily_summaries` (pg_cron, chaque heure), à 18 h
+  dans le fuseau de l'école, le lendemain d'un jour où la classe a cours (`class_schedules`).
+  Seul l'élève actif, hors compte de test, dont les gidouilles, bonus, cartes VIP ou
+  avertissements ont changé la veille le reçoit (un avertissement retiré le jour même ne compte pas) ; une ligne `daily_summaries` par élève, classe et
+  jour, donc pas de doublon si la tâche est relancée. Les chiffres sont dans `metadata`, la page
+  les met en phrases (`formatDailySummaryFromMetadata`, gidouilles à la virgule) ; `message` n'est
+  qu'un titre de repli. Une panne laisse une ligne « failed » dans `background_job_runs`, lue par
+  la page admin des tâches (la fonction ne relève pas l'erreur : `cron.job_run_details` reste
+  « succeeded »). Tests : `tests/integration/bilan-quotidien.test.ts`. _Vérifié le 2026-12-24._
 - API : `src/routes/api/notifications/` — `unread/`, `unread-count/`, `mark-read/`,
   `mark-all-read/`. Store `src/lib/stores/notifications.svelte.ts` (`notificationStore`) ;
   le temps réel passe par `notificationsRealtime` ([realtime.md](realtime.md)).

@@ -42,7 +42,7 @@ const UNKNOWN_ID = '00000000-0000-4000-8000-00000000dead';
 /** Lu en base par `placementOf` et par la relecture SQL, dans la même forme */
 const PLACEMENT_SQL = `
 	select e.exam_paper_id, e.exam_exercise_number, e.source_type_id,
-		(select json_agg(json_build_object('node_id', c.node_id, 'is_primary', c.is_primary, 'position', c.position) order by c.position)
+		(select json_agg(json_build_object('node_id', c.node_id, 'position', c.position) order by c.position)
 			from public.exercise_classifications c where c.exercise_id = e.id) as notions,
 		(select json_agg(t.theme_id order by t.theme_id)
 			from public.exercise_theme_links t where t.exercise_id = e.id) as themes,
@@ -93,8 +93,8 @@ function initialPlacement() {
 		exam_exercise_number: 2,
 		source_type_id: sourceTypeId,
 		notions: [
-			{ node_id: spots[0].node, is_primary: false, position: 0 },
-			{ node_id: spots[1].node, is_primary: true, position: 1 }
+			{ node_id: spots[0].node, position: 0 },
+			{ node_id: spots[1].node, position: 1 }
 		],
 		themes: themes.slice(0, 2).sort(),
 		points: [spots[0].point, spots[1].point].sort()
@@ -139,7 +139,7 @@ async function rearrange() {
 	await must(
 		service
 			.from('exercise_classifications')
-			.insert({ exercise_id: exerciseId, node_id: spots[2].node, is_primary: true, position: 5 })
+			.insert({ exercise_id: exerciseId, node_id: spots[2].node, position: 5 })
 	);
 	await must(
 		service
@@ -175,8 +175,8 @@ async function resetPlacement() {
 	);
 	await must(
 		service.from('exercise_classifications').insert([
-			{ exercise_id: exerciseId, node_id: spots[0].node, is_primary: false, position: 0 },
-			{ exercise_id: exerciseId, node_id: spots[1].node, is_primary: true, position: 1 }
+			{ exercise_id: exerciseId, node_id: spots[0].node, position: 0 },
+			{ exercise_id: exerciseId, node_id: spots[1].node, position: 1 }
 		])
 	);
 	await must(
@@ -298,7 +298,7 @@ describe('exercice encore en base', () => {
 		await must(
 			service
 				.from('exercise_classifications')
-				.insert({ exercise_id: otherId, node_id: spots[2].node, is_primary: true, position: 0 })
+				.insert({ exercise_id: otherId, node_id: spots[2].node, position: 0 })
 		);
 		await must(
 			service
@@ -340,11 +340,10 @@ describe('élément qui ne peut pas revenir : signalé, le reste revient', () =>
 				...record,
 				exam_paper_id: UNKNOWN_ID,
 				source_type_id: UNKNOWN_ID,
-				// La principale a disparu : la première qui reste le devient
 				classifications: [
-					{ node_id: spots[0].node, is_primary: false, position: 0 },
-					{ node_id: UNKNOWN_ID, is_primary: true, position: 1 },
-					{ node_id: branchId, is_primary: false, position: 2 }
+					{ node_id: spots[0].node, position: 0 },
+					{ node_id: UNKNOWN_ID, position: 1 },
+					{ node_id: branchId, position: 2 }
 				],
 				theme_ids: [themes[0], UNKNOWN_ID, archivedThemeId],
 				// Le 2e point n'est plus sur une notion de l'exercice : refusé par la base
@@ -368,7 +367,7 @@ describe('élément qui ne peut pas revenir : signalé, le reste revient', () =>
 			exam_paper_id: null,
 			exam_exercise_number: null,
 			source_type_id: null,
-			notions: [{ node_id: spots[0].node, is_primary: true, position: 0 }],
+			notions: [{ node_id: spots[0].node, position: 0 }],
 			themes: [themes[0]],
 			points: [spots[0].point]
 		});
@@ -377,12 +376,12 @@ describe('élément qui ne peut pas revenir : signalé, le reste revient', () =>
 	describe('notion archivée depuis', () => {
 		const archive = (archived_at: string | null) =>
 			must(service.from('classification_nodes').update({ archived_at }).eq('id', archivableNode));
-		/** L'exercice, sauvegardé avec la notion du décor propre à ce cas, en principale */
+		/** L'exercice, sauvegardé avec la notion du décor propre à ce cas */
 		const record = (): BackupRecord => ({
 			...recordOf(exerciseId),
 			classifications: [
-				{ node_id: spots[0].node, is_primary: false, position: 0 },
-				{ node_id: archivableNode, is_primary: true, position: 1 }
+				{ node_id: spots[0].node, position: 0 },
+				{ node_id: archivableNode, position: 1 }
 			],
 			point_ids: [spots[0].point]
 		});
@@ -395,7 +394,7 @@ describe('élément qui ne peut pas revenir : signalé, le reste revient', () =>
 			expect(result.errors.map((e) => e.table)).toEqual(['exercise_classifications']);
 			expect(result.errors[0].error).toContain('archivée');
 			expect(await placementOf(exerciseId)).toMatchObject({
-				notions: [{ node_id: spots[0].node, is_primary: true, position: 0 }],
+				notions: [{ node_id: spots[0].node, position: 0 }],
 				points: [spots[0].point]
 			});
 		});
@@ -405,7 +404,7 @@ describe('élément qui ne peut pas revenir : signalé, le reste revient', () =>
 			await must(
 				service
 					.from('exercise_classifications')
-					.update({ is_primary: false, position: 9 })
+					.update({ position: 9 })
 					.eq('exercise_id', exerciseId)
 					.eq('node_id', archivableNode)
 			);
@@ -434,14 +433,23 @@ describe('élément qui ne peut pas revenir : signalé, le reste revient', () =>
 });
 
 describe('lecture du fichier', () => {
-	it('deux notions principales : fichier refusé, rien n’est écrit', async () => {
+	it('ancien fichier (thème libre, niveaux cochés, notion principale) : accepté, champs ignorés', async () => {
 		const record = recordOf(exerciseId);
+		const former = {
+			...record,
+			topic: 'Algèbre',
+			grades: ['2'],
+			classifications: record.classifications?.map((c, i) => ({ ...c, is_primary: i === 1 }))
+		};
+		expect((await restore(former, 'replace')).errors).toEqual([]);
+		expect(await placementOf(exerciseId)).toEqual(initialPlacement());
+	});
+
+	it('même notion deux fois : fichier refusé, rien n’est écrit', async () => {
+		const record = recordOf(exerciseId);
+		const [first] = record.classifications ?? [];
 		const result = await restore(
-			{
-				...record,
-				title: 'Jamais écrit',
-				classifications: record.classifications?.map((c) => ({ ...c, is_primary: true }))
-			},
+			{ ...record, title: 'Jamais écrit', classifications: [first, { ...first, position: 9 }] },
 			'replace'
 		);
 		expect(result.success).toBe(false);
@@ -477,7 +485,7 @@ describe('fichier SQL', () => {
 			await replay([
 				`delete from public.exercise_curriculum_points where exercise_id = '${exerciseId}'`,
 				`delete from public.exercise_classifications where exercise_id = '${exerciseId}'`,
-				`insert into public.exercise_classifications (exercise_id, node_id, is_primary) values ('${exerciseId}', '${spots[2].node}', true)`,
+				`insert into public.exercise_classifications (exercise_id, node_id) values ('${exerciseId}', '${spots[2].node}')`,
 				`insert into public.exercise_curriculum_points (exercise_id, point_id) values ('${exerciseId}', '${spots[2].point}')`,
 				`insert into public.exercise_theme_links (exercise_id, theme_id) values ('${exerciseId}', '${themes[2]}')`
 			])
@@ -485,18 +493,11 @@ describe('fichier SQL', () => {
 	});
 
 	it('notion archivée : écartée d’un exercice supprimé, gardée sur un exercice en place', async () => {
-		// Une notion sans enfant (une notion qui a un enfant actif ne s'archive pas), en principale
-		await must(
-			service
-				.from('exercise_classifications')
-				.update({ is_primary: false })
-				.eq('exercise_id', exerciseId)
-		);
+		// Une notion sans enfant (une notion qui a un enfant actif ne s'archive pas)
 		await must(
 			service.from('exercise_classifications').insert({
 				exercise_id: exerciseId,
 				node_id: archivableNode,
-				is_primary: true,
 				position: 2
 			})
 		);
@@ -508,8 +509,8 @@ describe('fichier SQL', () => {
 		).toEqual({
 			...saved,
 			notions: [
-				{ node_id: spots[0].node, is_primary: true, position: 0 },
-				{ node_id: spots[1].node, is_primary: false, position: 1 }
+				{ node_id: spots[0].node, position: 0 },
+				{ node_id: spots[1].node, position: 1 }
 			]
 		});
 	});

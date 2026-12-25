@@ -30,6 +30,12 @@ vi.mock('#lib/server/resource-tags.ts', () => ({
 	fetchResourceIdsByAnyTag: vi.fn().mockResolvedValue([])
 }));
 
+// Thèmes de l'exercice : couverts par `exercices-sans-anciens-champs.test.ts` (intégration).
+vi.mock('#lib/server/exercise-themes.ts', async (original) => ({
+	...(await original<typeof import('#lib/server/exercise-themes.ts')>()),
+	fetchExerciseThemeRefs: vi.fn().mockResolvedValue(new Map())
+}));
+
 // Niveau calculé (vue `exercise_levels`) : couvert par son test d'intégration.
 vi.mock('#lib/server/exercise-levels.ts', () => ({
 	fetchExerciseLevels: vi.fn().mockResolvedValue(new Map()),
@@ -123,10 +129,8 @@ function exerciseRow(id: string): ExerciseRow {
 		exam_exercise_number: null,
 		category: 'technique',
 		format: 'classic',
-		grades: ['3'],
 		extra_grades: [],
 		off_programme: false,
-		topic: null,
 		created_at: '2024-01-01T00:00:00Z',
 		updated_at: '2024-01-01T00:00:00Z',
 		created_by: 'user-123',
@@ -258,10 +262,8 @@ describe('getExercise', () => {
 			exam_exercise_number: null,
 			category: 'technique',
 			format: 'classic',
-			grades: ['3'],
 			extra_grades: [],
 			off_programme: false,
-			topic: 'Algèbre',
 			created_at: '2024-01-01T00:00:00Z',
 			updated_at: '2024-01-01T00:00:00Z',
 			created_by: 'user-123',
@@ -346,10 +348,8 @@ describe('createExercise', () => {
 			source_type_id: null,
 			exam_paper_id: null,
 			exam_exercise_number: null,
-			grades: null,
 			extra_grades: [],
 			off_programme: false,
-			topic: null,
 			created_at: '2024-01-01T00:00:00Z',
 			updated_at: '2024-01-01T00:00:00Z',
 			created_by: 'user-123',
@@ -401,7 +401,6 @@ describe('createExercise', () => {
 		expect(mockSupabase.__mockQuery.insert).toHaveBeenCalledWith({
 			category: newExercise.category,
 			distribution_mode: 'on_demand', // Default value
-			variables: undefined, // Empty variables array becomes undefined
 			created_by: 'user-123',
 			search_indexed: false, // « Afficher sur Google » : jamais coché implicitement
 			slug: expect.any(String) // Auto-generated slug
@@ -410,6 +409,8 @@ describe('createExercise', () => {
 		const insertedIdentity = mockSupabase.__mockQuery.insert.mock.calls[0][0];
 		expect(insertedIdentity).not.toHaveProperty('variations');
 		expect(insertedIdentity).not.toHaveProperty('shared');
+		// Ancienne colonne (L247) : plus jamais écrite
+		expect(insertedIdentity).not.toHaveProperty('variables');
 		// Result carries `tags` from the original input (merged in after junction sync).
 		expect(result.data).toMatchObject({ id: createdExercise.id, tags: newExercise.tags });
 		expect(result.error).toBeNull();
@@ -428,10 +429,8 @@ describe('updateExercise', () => {
 			exam_exercise_number: null,
 			category: 'technique',
 			format: 'classic',
-			grades: ['3'],
 			extra_grades: [],
 			off_programme: false,
-			topic: 'Algèbre',
 			created_at: '2024-01-01T00:00:00Z',
 			updated_at: '2024-01-01T00:00:00Z',
 			created_by: 'user-123',
@@ -548,10 +547,8 @@ describe('updateExercise', () => {
 			exam_exercise_number: null,
 			category: 'technique',
 			format: 'classic',
-			grades: null,
 			extra_grades: [],
 			off_programme: false,
-			topic: null,
 			created_at: '2024-01-01T00:00:00Z',
 			updated_at: '2024-01-01T00:00:00Z',
 			created_by: 'owner-456',
@@ -600,10 +597,8 @@ describe('deleteExercise', () => {
 			exam_exercise_number: null,
 			category: 'technique',
 			format: 'classic',
-			grades: null,
 			extra_grades: [],
 			off_programme: false,
-			topic: null,
 			created_at: '2024-01-01T00:00:00Z',
 			updated_at: '2024-01-01T00:00:00Z',
 			created_by: 'user-123',
@@ -698,10 +693,8 @@ describe('deleteExercise', () => {
 			exam_exercise_number: null,
 			category: 'technique',
 			format: 'classic',
-			grades: null,
 			extra_grades: [],
 			off_programme: false,
-			topic: null,
 			created_at: '2024-01-01T00:00:00Z',
 			updated_at: '2024-01-01T00:00:00Z',
 			created_by: 'owner-456',

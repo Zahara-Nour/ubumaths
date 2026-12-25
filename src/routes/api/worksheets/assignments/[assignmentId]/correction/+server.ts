@@ -23,6 +23,7 @@
  *   (Q9). Groupe inconnu : 400.
  */
 
+import { EXERCISE_THEME_LINKS } from '#lib/server/exercise-themes.ts';
 import { fetchTrackLabels, withTrackLabels } from '#lib/server/worksheets/track-labels.ts';
 import { WORKSHEET_LINE_VERSION, withLineVersion } from '#lib/server/exercise-versions.ts';
 import { worksheetVersionTotalPoints } from '#lib/server/worksheets/worksheet-version.ts';
@@ -111,8 +112,7 @@ export const GET: RequestHandler = async ({ params, locals, url }) => {
 							id,
 							title,
 							translations,
-							variables,
-							topic
+							${EXERCISE_THEME_LINKS}
 						),
 						${WORKSHEET_LINE_VERSION}
 					)

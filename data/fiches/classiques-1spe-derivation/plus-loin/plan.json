@@ -1,0 +1,97 @@
+{
+  "fiche": "Dérivation · Pour aller plus loin",
+  "fiche_en": "Differentiation: going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Vers la Terminale",
+      "position": 1,
+      "en": "Towards the final year"
+    },
+    {
+      "id": "S2",
+      "title": "Au-delà du programme",
+      "position": 2,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "Le trajet du maître-nageur",
+      "en_title": "The lifeguard's path",
+      "category": "recherche",
+      "noeuds": [
+        "composees",
+        "variations"
+      ],
+      "themes": [
+        "Dérivation",
+        "Optimisation"
+      ],
+      "points": [
+        "TSPE-413",
+        "TSPE-408"
+      ],
+      "explique": "la dérivée de √u, cas particulier de la dérivée d'une fonction composée"
+    },
+    {
+      "key": "P02",
+      "section": "S1",
+      "title": "Au-dessus de ses tangentes",
+      "en_title": "Above its tangents",
+      "category": "recherche",
+      "noeuds": [
+        "inegalites",
+        "caracterisations",
+        "seconde",
+        "inflexion"
+      ],
+      "themes": [
+        "Convexité",
+        "Dérivation"
+      ],
+      "points": [
+        "TSPE-409",
+        "TSPE-411",
+        "TSPE-412",
+        "TSPE-417",
+        "TSPE-421"
+      ],
+      "explique": "la dérivée seconde, la fonction convexe (courbe au-dessus de ses tangentes) et le point d'inflexion"
+    },
+    {
+      "key": "P03",
+      "section": "S2",
+      "title": "Le théorème de Rolle et les accroissements finis",
+      "en_title": "Rolle's theorem and the mean value theorem",
+      "category": "recherche",
+      "noeuds": [
+        "variations",
+        "tangente"
+      ],
+      "themes": [
+        "Dérivation"
+      ],
+      "note": "Théorème de Rolle et accroissements finis : hors programme du lycée (premier cycle du supérieur)."
+    },
+    {
+      "key": "P04",
+      "section": "S2",
+      "title": "La règle de L'Hôpital",
+      "en_title": "L'Hôpital's rule",
+      "category": "recherche",
+      "noeuds": [
+        "nombre",
+        "formes",
+        "limitePoint"
+      ],
+      "themes": [
+        "Dérivation",
+        "Limites de fonctions"
+      ],
+      "note": "Règle de L'Hôpital : hors programme du lycée ; les formes indéterminées sont vues en Terminale."
+    }
+  ]
+}

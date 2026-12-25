@@ -1,0 +1,23 @@
+{
+  "grade": "1_SPE",
+  "noeuds": {
+    "exponentielle": { "id": "ea762fa7-0f08-4ac2-a885-e328dd3d2da1", "nom": "Fonction exponentielle" },
+    "croissance": { "id": "9e567f65-f137-4506-b044-d4fff7be5d9d", "nom": "croissance et décroissance exponentielles" },
+    "algebre": { "id": "44206987-801c-459c-bae7-648c7b9a2d84", "nom": "propriétés algébriques" },
+    "expDerivee": { "id": "c7ec7e0c-9204-4371-8e51-c42cc5f2d160", "nom": "dérivée" },
+    "approximation": { "id": "2a86a152-3e07-4da7-ada4-7c0b32639dc4", "nom": "approximation affine" },
+    "extremums": { "id": "2e77d4d9-646d-495e-b379-b662f7947a4f", "nom": "variations et extremums" },
+    "composees": { "id": "42dffc12-7fcf-47ff-9ddf-c027ecdcf6cb", "nom": "fonctions composées" },
+    "deriveeSeconde": { "id": "1b4cc141-9672-44b4-bc4d-6292e0036738", "nom": "dérivée seconde" },
+    "inflexion": { "id": "d73c91a2-355d-465e-9be4-00c84bfb0b6f", "nom": "point d'inflexion" },
+    "croissancesComparees": { "id": "c1f3c530-0799-4937-9909-d54bcf8112d1", "nom": "croissances comparées" },
+    "factorielle": { "id": "60634fe1-2dd3-4fa6-9aa9-1340700de1a0", "nom": "factorielle" },
+    "irrationnels": { "id": "8a06f704-d530-481f-b480-fa4ae6bf2edf", "nom": "nombres irrationnels" },
+    "absurde": { "id": "bae1ecd2-3289-476a-bb3b-2f583022f773", "nom": "par l'absurde" }
+  },
+  "notions": ["exponentielle"],
+  "deja_en_base": [
+    { "id": "52fa13d4-259b-41cd-b84c-1f7d38d6e8e6", "titre": "Enquête : l'heure du décès" },
+    { "id": "5fa9d234-02fa-45ad-b00a-9e72ef48011c", "titre": "Propagation d'une rumeur" }
+  ]
+}

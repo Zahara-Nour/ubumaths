@@ -18,6 +18,7 @@
 // ============================================================================
 
 import type { Variable, ResolvedVariable, DocumentNode } from '#lib/ubumark/index.ts';
+import type { ExerciseThemeRef } from '#lib/exercises/themes.ts';
 import type { GradeCode } from '#lib/types/grades.ts';
 import type { ExerciseLevel } from '#lib/exercises/level.ts';
 import type { ContentLocale, TranslatedLocale } from '#lib/types/locale.ts';
@@ -144,7 +145,7 @@ export interface ExerciseResource {
  * ```typescript
  * const exercise: Exercise = {
  *   distribution_mode: 'on_demand',
- *   variables: [{ name: 'a', expression: '{{1..10}}' }]
+ *   shared: { variables: [{ name: 'a', expression: '{{1..10}}' }] }
  * };
  * // Each refresh generates new values
  * ```
@@ -153,7 +154,7 @@ export interface ExerciseResource {
  * ```typescript
  * const exercise: Exercise = {
  *   distribution_mode: 'per_student',
- *   variables: [{ name: 'a', expression: '{{1..100}}' }]
+ *   shared: { variables: [{ name: 'a', expression: '{{1..100}}' }] }
  * };
  * // Each student gets consistent values (seeded by student_id)
  * ```
@@ -162,7 +163,7 @@ export interface ExerciseResource {
  * ```typescript
  * const exercise: Exercise = {
  *   distribution_mode: 'per_group',
- *   variables: [{ name: 'x', expression: '{{1..20}}' }]
+ *   shared: { variables: [{ name: 'x', expression: '{{1..20}}' }] }
  * };
  * // All students in assignment see same values
  * ```
@@ -289,11 +290,13 @@ export interface InstanceGenerationResult {
  * ```typescript
  * const exercise: Exercise = {
  *   id: 'ex-456',
- *   variables: [
- *     { name: 'a', expression: '{{1..10}}' },
- *     { name: 'b', expression: '{{1..10}}' },
- *     { name: 'sum', expression: '{{eval:a+b}}' }
- *   ],
+ *   shared: {
+ *     variables: [
+ *       { name: 'a', expression: '{{1..10}}' },
+ *       { name: 'b', expression: '{{1..10}}' },
+ *       { name: 'sum', expression: '{{eval:a+b}}' }
+ *     ]
+ *   },
  *   statement_md: 'Calculate ${{a}} + {{b}}$',
  *   solution_md: 'The answer is ${{sum}}$',
  *   distribution_mode: 'per_student',
@@ -312,7 +315,7 @@ export interface Exercise {
 	/** Unique identifier (UUID) */
 	id: string;
 
-	/** URL-friendly slug (topic-nanoid format, e.g., "algebre-k8m2n4p7") */
+	/** URL-friendly slug (titre-nanoid, « connexions-stables-k8m2n4p7 ») */
 	slug?: string;
 
 	// Metadata
@@ -338,14 +341,6 @@ export interface Exercise {
 	tags: string[];
 
 	// Parameterization
-	/**
-	 * Variable definitions for parameterized exercises
-	 *
-	 * If undefined or empty, exercise is static (not parameterized)
-	 * Variables are resolved in declaration order
-	 */
-	variables?: Variable[];
-
 	/**
 	 * How exercise instances are distributed to students
 	 *
@@ -374,9 +369,6 @@ export interface Exercise {
 	search_indexed?: boolean;
 
 	// Additional metadata
-	/** Applicable grade levels (e.g., ['3', '2', '1_SPE']) - uses GradeCode from unified system */
-	grades?: GradeCode[];
-
 	/**
 	 * « Possible aussi en… » (ADR 0058) : niveaux ajoutés à la main au niveau calculé.
 	 * @default []
@@ -392,8 +384,8 @@ export interface Exercise {
 	 */
 	level?: ExerciseLevel | null;
 
-	/** Topic category (e.g., 'Algèbre', 'Géométrie') */
-	topic?: string;
+	/** Thèmes choisis (ADR 0058), joints par les lectures serveur ; absent : non lus. */
+	themes?: ExerciseThemeRef[];
 
 	/** Supplementary resources (videos, PDFs, links, etc.) */
 	resources?: ExerciseResource[];
@@ -762,10 +754,12 @@ export type ParameterizedExercise = Exercise;
  * // Template (what teacher creates)
  * const template: Exercise = {
  *   id: 'ex-123',
- *   variables: [
- *     { name: 'a', expression: '{{1..10}}' },
- *     { name: 'b', expression: '{{1..10}}' }
- *   ],
+ *   shared: {
+ *     variables: [
+ *       { name: 'a', expression: '{{1..10}}' },
+ *       { name: 'b', expression: '{{1..10}}' }
+ *     ]
+ *   },
  *   statement_md: 'Calculate ${{a}} + {{b}}$',
  *   solution_md: 'The answer is ${{eval:a+b}}$',
  *   distribution_mode: 'per_student',
@@ -836,12 +830,6 @@ export interface ExerciseInstance {
 
 	/** Source reference (copied from template) */
 	source?: string;
-
-	/** Grade levels (copied from template) */
-	grades?: GradeCode[];
-
-	/** Topic (copied from template) */
-	topic?: string;
 
 	// Instance-specific data
 	/**
@@ -947,10 +935,12 @@ export interface ExerciseInstance {
  *   title: 'Addition Practice',
  *   category: 'technique',
  *   tags: ['addition', 'arithmetic'],
- *   variables: [
- *     { name: 'a', expression: '{{1..20}}' },
- *     { name: 'b', expression: '{{1..20}}' }
- *   ],
+ *   shared: {
+ *     variables: [
+ *       { name: 'a', expression: '{{1..20}}' },
+ *       { name: 'b', expression: '{{1..20}}' }
+ *     ]
+ *   },
  *   statement_md: 'Calculate ${{a}} + {{b}}$',
  *   solution_md: 'The answer is ${{eval:a+b}}$',
  *   distribution_mode: 'on_demand',
@@ -994,9 +984,11 @@ export type ExerciseCreate = Omit<Exercise, 'id' | 'created_at' | 'updated_at'>;
  * ```typescript
  * const update: ExerciseUpdate = {
  *   id: 'ex-456',
- *   variables: [
- *     { name: 'a', expression: '{{1..10}}' }
- *   ],
+ *   shared: {
+ *     variables: [
+ *       { name: 'a', expression: '{{1..10}}' }
+ *     ]
+ *   },
  *   statement_md: 'Calculate {{a}} + 5',
  *   distribution_mode: 'per_student'
  * };
@@ -1198,10 +1190,6 @@ export interface ExerciseExportV1 {
 	// Content
 	statement_md: string;
 	solution_md: string;
-
-	// Additional metadata
-	grades?: GradeCode[];
-	topic?: string;
 }
 
 /**
@@ -1225,12 +1213,10 @@ export interface ExerciseExportV2 {
 	solution_md: string;
 
 	// Additional metadata
-	grades?: GradeCode[];
 	/** « Possible aussi en… » (ADR 0058) ; absent des exports antérieurs. */
 	extra_grades?: GradeCode[];
 	/** Hors programme ; absent des exports antérieurs. La note du prof n'est jamais exportée. */
 	off_programme?: boolean;
-	topic?: string;
 
 	// Variations system
 	variations?: ExerciseVariation[];
@@ -1262,8 +1248,6 @@ export interface ExerciseFrontmatterV1 {
 	source?: string;
 	category: ExerciseCategory;
 	tags: string[];
-	grades?: GradeCode[];
-	topic?: string;
 }
 
 /**
@@ -1280,8 +1264,6 @@ export interface ExerciseFrontmatterV2 {
 	/** Forme de l'énoncé (ADR 0058) ; absent = `classic`. */
 	format?: ExerciseFormat;
 	tags: string[];
-	grades?: GradeCode[];
-	topic?: string;
 
 	// Variations system
 	variations?: ExerciseVariation[];
@@ -1335,8 +1317,6 @@ export interface ExportOptions {
 export interface ImportOptions {
 	/** How to handle duplicates (based on title + statement hash) */
 	onDuplicate: 'skip' | 'replace' | 'create-copy';
-	/** Validate exercises before import */
-	validate?: boolean;
 }
 
 // ============================================================================
@@ -1800,7 +1780,6 @@ export interface ValidatedAssignmentData extends CreateExerciseAssignment {
  *   exercise_is_public: false,
  *   category: 'application',
  *   tags: ['géométrie', 'pythagore'],
- *   grades: ['3'],
  *
  *   // Creator details
  *   assigned_by_name: 'Marie Dupont',
@@ -1823,9 +1802,6 @@ export interface AssignedExerciseWithDetails extends ExerciseAssignment {
 
 	/** Exercise category */
 	category: ExerciseCategory;
-
-	/** Applicable grade levels */
-	grades: GradeCode[] | null;
 
 	// From profiles (teacher)
 	/** Full name of teacher who assigned */
@@ -2336,7 +2312,7 @@ export function mergeExerciseVariables(
  * @example Using shared solution
  * ```typescript
  * const shared = {
- *   variables: [{ name: 'a', expression: '{{1..10}}' }],
+ *   shared: { variables: [{ name: 'a', expression: '{{1..10}}' }] },
  *   solution_md: 'The answer is {{a}}'
  * };
  * const variation = {

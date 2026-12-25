@@ -237,8 +237,6 @@ describe('ADR 0029, étape 3b — corrections de la revue', () => {
 			const ex = await insert(service, 'exercises', {
 				title: 'Exercice revue ZZ',
 				created_by: profId,
-				grades: ['1_SPE'],
-				topic: 'Revue ZZ',
 				category: 'application'
 			});
 			await insert(prof, 'chapter_exercises', { template_id: modele, exercise_id: ex });

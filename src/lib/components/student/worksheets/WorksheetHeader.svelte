@@ -10,7 +10,6 @@
 
 <script lang="ts">
 	import { worksheetPdfFileName } from '#lib/worksheets/pdf-file-name.ts';
-	import { optionalNotice } from '#lib/worksheets/worksheet-title.ts';
 	import { WORKSHEET_TYPE_LABELS } from '#lib/utils/worksheet-type-labels.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
@@ -240,8 +239,6 @@
 	let typeBadgeVariant = $derived(getTypeBadgeVariant(worksheet.type));
 	let closesInfo = $derived(formatClosesAt(worksheet.closes_at));
 	let TypeIcon = $derived(typeInfo.icon);
-	// Interface en français, quelle que soit la langue de la fiche
-	let optional = $derived(optionalNotice(worksheet.category, 'fr'));
 </script>
 
 <div class="space-y-4">
@@ -303,9 +300,6 @@
 
 			<!-- Title -->
 			<Card.Title class="text-2xl leading-tight sm:text-3xl">{worksheet.title}</Card.Title>
-			{#if optional}
-				<p class="text-sm text-muted-foreground">{optional}</p>
-			{/if}
 		</Card.Header>
 
 		<Card.Content class="space-y-4">

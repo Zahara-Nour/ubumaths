@@ -73,6 +73,10 @@ describe('composedTitle (le titre écrit en base)', () => {
 		expect(composedTitle('going_further', notions('Suites'))).toBe('Suites · Pour aller plus loin');
 	});
 
+	it('fiche « Grands classiques » (David, 2026-12-24)', () => {
+		expect(composedTitle('classics', notions('Suites'))).toBe('Suites · Grands classiques');
+	});
+
 	it('plusieurs notions, dans l’ordre', () => {
 		expect(composedTitle('review', notions('Suites', 'Dérivation'))).toBe(
 			'Suites · Dérivation · Révisions'

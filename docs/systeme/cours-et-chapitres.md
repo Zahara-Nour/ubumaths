@@ -955,7 +955,9 @@ RPC `hidden_assessment_worksheets` ; lecture en échec → toutes les fiches ret
 le lien public. Après : énoncé **et** correction, sans bouton, pour l'élève avec compte
 (`/dashboard/student/cahier-texte/fiche/[id]`, RPC `get_assessment_worksheet_for_student` : séance
 publiée et passée de sa classe qui cite la fiche ; un sujet n'est jamais distribué, la résolution
-`worksheets/fiche/[id]` y renvoie faute de distribution) et sur le lien public. Un élève qui lirait
+`worksheets/fiche/[id]` y renvoie faute de distribution) et sur le lien public. Dans les deux cas, le
+serveur ajoute à chaque exercice le sens de `AB` (longueur ou produit) d'après ses thèmes, pour le PDF
+(`withLineCapitalPairs`, [fiches-et-pdf.md](fiches-et-pdf.md)). Un élève qui lirait
 ses séances par l'API, sous la RLS, verrait encore le nom d'un sujet caché (pas la fiche). Tests :
 `tests/integration/cahier-sujets-evaluation.test.ts`, `assessment-subjects.test.ts`.
 
@@ -1123,11 +1125,10 @@ Ce que lit un visiteur sans compte, par trois portes seulement :
   notés, quiz, révisions, progression.
 - `/cours/[token]/fiche/[id]` — RPC `get_course_worksheet_by_share_token` : fiche publiée dans un
   chapitre visible **et** distribuée à la classe ; PDF `reader`, sans correction ni formules des
-  valeurs tirées (le serveur, `forVisitor`, n'envoie que l'énoncé rempli), dans le style de
+  valeurs tirées (le serveur, `forVisitor`, n'envoie que l'énoncé rempli et le sens de `AB`), dans le style de
   la fiche (lot 4b : `style_id`, mise en page d'un style de l'auteur), avec son niveau, sa
   catégorie, sa case « titre libre » et ses notions (ADR 0041 : `publicWorksheetSchema` les garde,
-  sinon le PDF du lien ne serait pas celui de la classe ; voir [fiches-et-pdf.md](fiches-et-pdf.md)). Une
-  fiche « Pour aller plus loin » y porte la mention « Facultatif » sous son titre.
+  sinon le PDF du lien ne serait pas celui de la classe ; voir [fiches-et-pdf.md](fiches-et-pdf.md)).
   La branche de chaque notion est ajoutée après la RPC (`withBranches`, lecture publique de
   l'arbre ; en échec, les notions sans branche) : deux notions d'une même branche impriment la
   branche en titre, comme le PDF de la classe. `withBranches` y joint aussi les noms anglais de la

@@ -16,7 +16,6 @@ import { expectNoHorizontalOverflow, gotoSettled, SHOTS_DIR } from './helpers/pa
 
 // Constantes
 const LOCAL = process.env.VERIFS_URL === undefined;
-const RUN = `Verifs HP ${Date.now().toString(36)}`;
 const NOTE = 'programme de 2012';
 const STUDENT_PASSWORD = 'local-eleve';
 const VARIATIONS = JSON.stringify([
@@ -24,6 +23,8 @@ const VARIATIONS = JSON.stringify([
 ]);
 
 // Variables
+/** Début des titres du décor, propre au navigateur : ils tournent en parallèle sur la même base */
+let run: string;
 let editedId: string;
 let classicId: string;
 let assessmentId: string;
@@ -32,8 +33,8 @@ let assignmentId: string;
 
 async function newExercise(title: string, offProgramme: boolean): Promise<string> {
 	const [{ id }] = await sql<{ id: string }>(
-		`insert into exercises (title, grades, extra_grades, off_programme, created_by, category)
-		 values ($1, '{}', $2, $3, $4, 'technique') returning id`,
+		`insert into exercises (title, extra_grades, off_programme, created_by, category)
+		 values ($1, $2, $3, $4, 'technique') returning id`,
 		[title, offProgramme ? ['1_SPE'] : [], offProgramme, TEACHER_ID]
 	);
 	await sql(
@@ -46,14 +47,20 @@ async function newExercise(title: string, offProgramme: boolean): Promise<string
 
 test.describe('exercice hors programme (base locale)', () => {
 	test.skip(!LOCAL, 'base locale');
+	// Un seul worker par navigateur : le `beforeAll` d'un second effacerait le décor du premier
+	test.describe.configure({ mode: 'default' });
 
 	test.beforeAll(async () => {
-		// Restes d'un passage interrompu
-		await sql(`delete from exercises where created_by = $1 and title like 'Verifs HP %'`, [
-			TEACHER_ID
+		// « VerifsHP », collé : le ménage de `fiches.spec` efface toute fiche « Verifs … »
+		const prefix = `VerifsHP ${test.info().project.name}`;
+		run = `${prefix} ${Date.now().toString(36)}`;
+		// Restes d'un passage interrompu de CE navigateur
+		await sql('delete from exercises where created_by = $1 and title like $2', [
+			TEACHER_ID,
+			`${prefix} %`
 		]);
-		editedId = await newExercise(`${RUN} à cocher`, false);
-		classicId = await newExercise(`${RUN} suites adjacentes`, true);
+		editedId = await newExercise(`${run} à cocher`, false);
+		classicId = await newExercise(`${run} suites adjacentes`, true);
 		await sql('insert into exercise_off_programme_notes (exercise_id, note) values ($1, $2)', [
 			classicId,
 			NOTE
@@ -63,9 +70,9 @@ test.describe('exercice hors programme (base locale)', () => {
 			 select 'exercise', $1, id from tags where slug = 'grand-classique'`,
 			[classicId]
 		);
-		const exercises = [{ exercise: { id: classicId, title: RUN } }];
-		assessmentId = await createWorksheet({ title: `${RUN} éval`, type: 'assessment', exercises });
-		worksheetId = await createWorksheet({ title: `${RUN} fiche`, exercises });
+		const exercises = [{ exercise: { id: classicId, title: run } }];
+		assessmentId = await createWorksheet({ title: `${run} éval`, type: 'assessment', exercises });
+		worksheetId = await createWorksheet({ title: `${run} fiche`, exercises });
 		assignmentId = await assignWorksheet(worksheetId, ['eleve01@local.test']);
 	});
 
@@ -126,7 +133,7 @@ test.describe('exercice hors programme (base locale)', () => {
 		await page.screenshot({ path: `${SHOTS_DIR}/hors-programme-evaluation.png` });
 
 		await gotoSettled(page, `/dashboard/teacher/contenu/worksheets/${worksheetId}`);
-		await expect(page.getByText(`${RUN} suites adjacentes`).first()).toBeVisible();
+		await expect(page.getByText(`${run} suites adjacentes`).first()).toBeVisible();
 		await expect(page.getByText('1 exercice hors programme')).toHaveCount(0);
 	});
 

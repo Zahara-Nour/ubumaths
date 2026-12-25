@@ -495,7 +495,7 @@ describe('écritures', () => {
 				variations: [{ ...file.variations[0], solution_md: 'Corrigé remplacé' }]
 			},
 			teacherId,
-			{ onDuplicate: 'replace', validate: true }
+			{ onDuplicate: 'replace' }
 		);
 		expect(replaced.error).toBeUndefined();
 		expect(replaced.exerciseId).toBe(id);

@@ -1,6 +1,6 @@
 # 0058 — Classement des exercices : thèmes, catégorie, format, sujet d'examen, niveau calculé
 
-- **Statut** : acceptée (David, 2026-12-21, stockage compris) — phase 0 du chantier `annales-bac` (journal `docs/wip/annales-bac-progress.md`).
+- **Statut** : acceptée (David, 2026-12-21, stockage compris) — phase 0 du chantier `annales-bac` (livré le 2026-12-24, journal `docs/archive/wip/annales-bac-progress.md`).
   Rouvre et amende [0019](0019-classement-branche-notion-sous-notion.md) (case « principale », liste
   des catégories, source) et [0020](0020-arbre-central-programmes-pointeurs.md) point 1 (taxonomie
   « unique »).
@@ -48,7 +48,7 @@ Un champ par question posée (principe de l'ADR 0019, gardé) :
    titre de chapitre, sans niveau (« Suites » sert en 1re et en Terminale). **Plusieurs par
    exercice** ; on coche tous ceux qui disent l'esprit de l'exercice : un thème quand une partie ou
    plusieurs questions en relèvent, jamais pour un outil utilisé une fois.
-   - Liste : **59 thèmes en 10 groupes** (`docs/wip/annales-bac-table-themes.md`, validée le
+   - Liste : **59 thèmes en 10 groupes** (`docs/archive/wip/annales-bac-table-themes.md`, validée le
      2026-12-21) : Analyse · Calcul et algèbre · Arithmétique · Nombres complexes · Matrices · Graphes ·
      Probabilités et statistiques · géométrie en trois groupes (_Où_ : plane, espace ; _Avec quoi_ :
      avec ou sans coordonnées ; _Pour faire quoi_ : configurations, transformations, mesures).
@@ -201,6 +201,10 @@ Décidé avec David (chantier `aller-plus-loin`) :
   se choisit alors à la main par « possible aussi en… », un au moins. L'exercice ne porte aucun point
   du programme, la base le refuse dans les deux sens. Un exercice de l'année suivante n'est pas hors
   programme : il garde son niveau calculé.
+- **Une fiche ne contient que des exercices qu'un élève de son niveau peut faire seul.** Un exercice
+  d'une fiche de 1re qui fait découvrir une notion de Terminale l'explique entièrement dans son énoncé ;
+  il porte ses points de Terminale **et** « possible aussi en 1re spé ». C'est l'« approfondissement
+  voulu » du point 4. Si l'énoncé suppose la notion connue, l'exercice ne va pas dans la fiche.
 - La **note du prof** a sa propre table, lue par l'auteur et l'admin seulement : l'élève lit toute la
   ligne d'`exercises`.
 - **« Grand classique »** est un tag, montré à l'élève, indépendant de la case et du format

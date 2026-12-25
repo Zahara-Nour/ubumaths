@@ -2,6 +2,7 @@
 rubrique: claude
 couvre:
   - 'scripts/fiches/**'
+  - 'scripts/classiques/**'
 verifie: 2026-12-08
 ---
 
@@ -94,7 +95,8 @@ aussi vérifier que rien d'autre n'a bougé dans toutes les fiches en base.
 
 - **Chaque fiche a son propre script, copié sur celui du thème le plus proche** : les évaluations
   ont abandonné cette méthode en décembre 2026, parce qu'elle recopiait les défauts d'un script à
-  l'autre. Les fiches n'ont pas encore de script commun.
+  l'autre. Seules les fiches « Grands classiques » et « Pour aller plus loin » ont un script commun
+  (`pnpm classiques:creer`, 2026-12-24).
 - **Les sources des fiches de 1re spécialité et des premières de Seconde sont perdues** : on ne
   peut plus les retoucher que dans l'éditeur.
 - **Thèmes restant à couvrir en 1re spécialité** : les listes en Python dans chaque thème, la
@@ -139,7 +141,7 @@ parfois `autonomous`). Depuis le 2026-10-12, David veut des **sections dans les 
 **illustrations** dans la fiche d'applications : le thème « Variables aléatoires » a été refait
 ainsi (voir la ligne du tableau) et sert de modèle.
 
-| Thème (topic en base)              | Entraînement technique                                               | Applications                     | Script                                                                                     |
+| Thème                              | Entraînement technique                                               | Applications                     | Script                                                                                     |
 | ---------------------------------- | -------------------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------ |
 | Second degré                       | `b5ca9ed3`                                                           | `d6c03510` (de David, complétée) | `create-exercices-technique-second-degre.ts` puis `create-fiche-technique-second-degre.ts` |
 | Suites                             | `f09992e6`                                                           | `2d043bf5`                       | `create-suites-1spe.ts`                                                                    |
@@ -205,6 +207,18 @@ que l'original (élèves seuls). Type de source **« Épreuve anticipée »** aj
 `data/fiches/dm-vacances-eam-1spe/`. ⚠️ `scripts/` n'est pas couvert par `check:incremental` : vérifier
 le typage d'un script avec `tsgo --noEmit -p` sur un tsconfig temporaire qui l'inclut.
 
+Première spécialité, thème Suites : **17 « grands classiques »** (2026-12-24), en deux fiches :
+**« Suites · Grands classiques »** `8f3c2580` (catégorie `classics`, 4 sections, 10 ex. : Koch, Hanoï, Fibonacci…),
+à part parce que trop longue (5 pages) pour la fiche Applications `2d043bf5` distribuée sur papier (13 ex.) ; et
+**« Suites · Pour aller plus loin »** `11ba7893` (catégorie `going_further` : « Vers la Terminale », 4 ex. aux
+points de Terminale spécialité ; « Au-delà du programme », 3 ex. à case « Hors programme »). Sources dans
+`data/fiches/classiques-1spe-suites/`, modèle des autres chapitres : skill `/classiques-chapitre`, lots dans
+[classiques-lots.md](../wip/classiques-lots.md), **script commun `pnpm classiques:creer <dossier>`** (`scripts/classiques/` :
+simulation, `--essai-local`, `--publier` par David), qui pose aussi thèmes (ADR 0058) et titre anglais, oubliés au pilote et
+rattrapés par `completer-pilote-suites.ts`. ⚠️ Pour ajouter un tag à un exercice déjà en base, insérer le
+seul lien : `syncResourceTags` efface d'abord tous les tags. Et `resource_tags` n'a pas de clé
+étrangère vers l'exercice : un script qui défait ses exercices supprime aussi leurs tags.
+
 Terminale spécialité : **« Continuité »** (2026-12-02, notion Continuité de la branche Fonctions) —
 technique `cfc5339b` (6 sections, 12 ex.) et applications `bdd6939a` (5 sections, 6 ex., dont 3
 avec une variante `autonomous` ; courbes et tableaux en blocs natifs, sans image), brouillons —
@@ -246,8 +260,11 @@ _Vérifié le 2026-12-08._ (§ 1 : chemins de scripts et dossiers `data/fiches/`
   leur présence dans des fiches, leur corrigé et leur traduction.
 
   ```sql
-  select left(id::text,8), title, topic from exercises
-  where '1_SPE' = any(grades) and variations::text ilike '%vecteur normal%';
+  select left(e.id::text, 8), e.title from exercises e
+  join exercise_levels l on l.exercise_id = e.id
+  where '1_SPE' = any(l.computed_grades || l.extra_grades)
+    and exists (select 1 from exercise_versions v
+                where v.exercise_id = e.id and v.variations::text ilike '%vecteur normal%');
   ```
 
 ### 2.2 Écrire les conventions du thème
@@ -852,7 +869,7 @@ _Vérifié le 2026-12-08 (de « Règles d'écriture qui évitent un défaut » �
   les modifier (ils restent aussi dans leurs fiches d'origine). Ne jamais modifier une fiche ou un
   exercice publié de David sans son accord.
 - **Brouillons** (`status: draft`) : David relit et publie.
-- **Thème (topic)** : un par chapitre du programme (`Suites`, `Variables aléatoires`, `Géométrie
+- **Thème** : un par chapitre du programme (`Suites`, `Variables aléatoires`, `Géométrie
 repérée`…). Les titres d'exercices sont uniques par thème (« Bilan technique » existe dans chacun).
 - **Hors programme** (nouveau programme, 2026-09-25) : dans les brouillons, un exercice entièrement
   hors programme va dans une section « Pour aller plus loin (terminale) » ; une question hors

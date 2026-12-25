@@ -2900,6 +2900,10 @@ export function convertLatexToTypstMath(latex: string): string {
 	// couleur hexadécimale de `\textcolor{#FF5722}`, que convertTextcolorCommand lit.
 	result = protectAuthorHashes(result);
 
+	// Factorielle suivie d'un égal (`4!=24`) : Typst lit `!=` comme « différent de » et
+	// imprimait « 4 ≠ 24 ». AVANT la conversion de `\neq` en `!=`, seule source légitime.
+	result = result.replace(/!=/g, '! =');
+
 	// ========================================================================
 	// DOUBLE QUOTE AS DOUBLE PRIME (Step 1 of 2)
 	// ========================================================================
@@ -3509,6 +3513,9 @@ export function convertLatexToTypstMath(latex: string): string {
 	// Add spaces around to prevent merging with adjacent letters (e.g., "a\:n" -> "a med n", not "amedn")
 	result = result.replace(/\\qquad/g, ' wide ');
 	result = result.replace(/\\quad/g, ' quad ');
+	// Apostrophe après une espace (`\vec{u}\,'`) : sans base, Typst l'imprime en grand sur la
+	// ligne. Une chaîne vide lui en donne une, et l'apostrophe reste en exposant.
+	result = result.replace(/(\\[,:;])\s*(?=')/g, '$1""');
 	result = result.replace(/\\,/g, ' thin ');
 	result = result.replace(/\\:/g, ' med ');
 	result = result.replace(/\\;/g, ' thick ');

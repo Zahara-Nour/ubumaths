@@ -372,7 +372,7 @@ test('#2565 — forme Saisie : une question à la fois, ni chrono ni retournemen
 	await shootPage(page, '2565-saisie-bilan');
 });
 
-test('#2565 — forme Saisie : « Revoir celles que je n’avais pas réussies » ne rejoue que les ratées, sans nouvelle trace ; chaque réponse est tracée dès « Valider »', async ({
+test('#2565 — forme Saisie : « Revoir celles que je n’avais pas réussies » ne rejoue que les ratées ; chaque réponse est tracée dès « Valider », « Revoir » compris', async ({
 	page
 }) => {
 	test.setTimeout(240_000);
@@ -427,9 +427,10 @@ test('#2565 — forme Saisie : « Revoir celles que je n’avais pas réussies �
 		page.getByTestId('typing-summary').getByText('2 questions réussies sur 2')
 	).toBeVisible();
 	await expect(page.getByRole('button', { name: /Revoir celles/ })).toHaveCount(0);
-	// « Revoir » n'ajoute rien : toujours 3 traces
-	await page.waitForLoadState('networkidle');
-	expect((await attemptsOf(E17, 'typing', [template])).length).toBe(3);
+	// « Revoir » laisse ses traces comme le premier tour (ADR 0060) : 2 de plus, réussies
+	await expect
+		.poll(async () => (await attemptsOf(E17, 'typing', [template])).map((row) => row.success))
+		.toEqual([true, false, false, true, true]);
 });
 
 test('#2565 — forme Saisie, carte de cours : retourner puis « Pas réussi / Réussi » ; la carte compte dans le bilan à part', async ({

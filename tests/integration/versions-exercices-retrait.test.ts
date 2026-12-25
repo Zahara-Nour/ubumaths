@@ -23,6 +23,7 @@ import { cleanupAllTestData } from '../helpers/database/trigger-test-helpers';
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import { extractRollback } from '../helpers/database/migration-rollback';
+import { RETRAIT_ANCIENS_CHAMPS } from '../helpers/database/later-migrations';
 
 // ============================================================================
 // TYPES
@@ -174,7 +175,7 @@ describe('exercises ne garde que sa fiche d’identité', () => {
 describe('lien de partage d’un exercice', () => {
 	it('rend au visiteur la fiche d’identité et le contenu de la dernière version', async () => {
 		const { data, error } = await visiteur
-			.rpc('get_exercise_by_share_token' as never, { p_token: TOKEN } as never)
+			.rpc('get_shared_exercise' as never, { p_token: TOKEN } as never)
 			.maybeSingle();
 		expect(error).toBeNull();
 		const ligne = data as LigneDePartage | null;
@@ -195,7 +196,7 @@ describe('lien de partage d’un exercice', () => {
 
 	it('un jeton inconnu ne rend rien', async () => {
 		const { data, error } = await visiteur
-			.rpc('get_exercise_by_share_token' as never, { p_token: `${TOKEN}x` } as never)
+			.rpc('get_shared_exercise' as never, { p_token: `${TOKEN}x` } as never)
 			.maybeSingle();
 		expect(error).toBeNull();
 		expect(data).toBeNull();
@@ -206,6 +207,8 @@ describe('rollback documenté', () => {
 	it('remet les colonnes, remplies avec la dernière version, et l’ancienne forme du lien', async () => {
 		await pg.query('begin');
 		try {
+			// Venue après : elle a retiré la fonction que ce rollback remplace
+			await pg.query(extractRollback(RETRAIT_ANCIENS_CHAMPS));
 			await pg.query(extractRollback(MIGRATION));
 			expect(await colonnesDeContenu()).toEqual([
 				'generic_functions',

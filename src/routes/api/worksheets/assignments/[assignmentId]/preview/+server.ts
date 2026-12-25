@@ -44,10 +44,10 @@
  * - If studentId provided, must be a valid student in the assignment
  */
 
+import { EXERCISE_THEME_LINKS } from '#lib/server/exercise-themes.ts';
 import { fetchTrackLabels, keepTrackLines } from '#lib/server/worksheets/track-labels.ts';
 import { WORKSHEET_LINE_VERSION, withLineVersion } from '#lib/server/exercise-versions.ts';
 import { worksheetVersionTotalPoints } from '#lib/server/worksheets/worksheet-version.ts';
-import { exerciseCapitalPairs } from '#lib/questions/capital-pairs.ts';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireAuth } from '#lib/server/middleware/auth.ts';
@@ -339,9 +339,8 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 					id,
 					title,
 					translations,
-					variables,
 					resources,
-					topic
+					${EXERCISE_THEME_LINKS}
 				),
 				${WORKSHEET_LINE_VERSION}
 			`
@@ -503,9 +502,9 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 				exerciseView.generic_functions = exerciseData.generic_functions;
 			}
 
-			// Sens de `AB` (longueur ou produit) résolu ici depuis le thème (Q-J) :
+			// Sens de `AB` (longueur ou produit) déjà résolu depuis les thèmes (Q-J) :
 			// la vue reçoit le sens, pas le thème.
-			exerciseView.capital_pairs = exerciseCapitalPairs(exerciseData.topic);
+			exerciseView.capital_pairs = exerciseData.capital_pairs;
 
 			if (resolved.hints && resolved.hints.length > 0) {
 				exerciseView.hints = resolved.hints;

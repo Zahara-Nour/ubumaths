@@ -149,8 +149,6 @@ describe('élève archivé — le chapitre de son ancienne classe', () => {
 		const exercice = await insert('exercises', {
 			title: 'Exercice archivé ZZ',
 			created_by: enseignant.id,
-			grades: ['1_SPE'],
-			topic: 'Archivé ZZ',
 			category: 'application'
 		});
 		lienExercice = await insert('chapter_exercises', {

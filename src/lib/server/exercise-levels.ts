@@ -2,8 +2,7 @@
  * Lecture du niveau calculé des exercices (vue `exercise_levels`, ADR 0058, PR 4).
  *
  * La vue est en `security_invoker` : elle ne rend que les exercices que le lecteur
- * peut lire. Un exercice absent de la réponse n'a pas de niveau lu : ses badges
- * retombent sur les niveaux cochés (`displayedGrades`).
+ * peut lire. Un exercice absent de la réponse n'a pas de niveau lu : aucun badge.
  */
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';

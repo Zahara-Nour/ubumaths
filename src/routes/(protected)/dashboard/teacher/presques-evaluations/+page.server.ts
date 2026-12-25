@@ -9,7 +9,11 @@
 import type { PageServerLoad, Actions } from './$types';
 import { fail } from '@sveltejs/kit';
 import { requireRole } from '#lib/server/middleware/auth.ts';
-import { fetchTagNamesForResources, syncResourceTags } from '#lib/server/resource-tags.ts';
+import {
+	fetchTagNamesForResources,
+	syncResourceTags,
+	tagNewResourceOrUndo
+} from '#lib/server/resource-tags.ts';
 import {
 	uploadEvaluationMetadataSchema,
 	updateEvaluationSchema,
@@ -172,7 +176,32 @@ export const actions: Actions = {
 		// 42P10 — il n'existe aucune contrainte unique sur `tags.name`, l'unicité
 		// porte sur le slug. L'échec était avalé par un `console.warn` : les tags
 		// n'étaient jamais enregistrés dans le catalogue partagé.
-		await syncResourceTags(locals.supabase, 'parody_evaluation', inserted.id, metadata.tags);
+		const tagsOutcome = await tagNewResourceOrUndo(
+			locals.supabase,
+			'parody_evaluation',
+			'parody_evaluations',
+			inserted.id,
+			metadata.tags
+		);
+		if (tagsOutcome === 'undone') {
+			const { data: removed, error: removeError } = await locals.supabase.storage
+				.from(STORAGE_BUCKET)
+				.remove([storagePath]);
+			if (removeError || removed?.length !== 1) {
+				logger.error('[parody-evaluations:upload] PDF non retiré :', { storagePath, removeError });
+			}
+			return fail(500, {
+				action: 'upload',
+				error: 'Impossible d’enregistrer les tags : la presque évaluation n’a pas été déposée'
+			});
+		}
+		if (tagsOutcome === 'kept') {
+			// La ligne est restée : garder son PDF, sinon elle pointerait dans le vide
+			return fail(500, {
+				action: 'upload',
+				error: 'La presque évaluation existe déjà, mais ses tags n’ont pas été enregistrés'
+			});
+		}
 
 		return { action: 'upload', success: true };
 	},

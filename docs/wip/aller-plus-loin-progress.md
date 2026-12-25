@@ -2,18 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, après #4539 (PR 2 mergée, migration en prod)._
+_Mis à jour le 2026-12-24, les cinq listes du lycée validées, tous les lots ouverts._
 
-- **État** : PR 1 (#4532) et PR 2 (#4539) sur `main` ; migration `20261224070502` appliquée en prod. Code pas encore déployé.
-- **Prochaine action** : pilote « Suites » en 1re spé (comportement 10), écrire **tous** les classiques listés
-  (§ Grands classiques de « Suites ») : 10 en Applications, 7 en « Pour aller plus loin ». Worktree à créer d'abord.
-- **En attente de David** : rien pour commencer. À demander à la relecture : mention « Grand classique » aussi sur
-  « Balle qui rebondit » et « Pyramide de gobelets » ? Un `pnpm deploy:prod` quand il veut.
-- **Pièges** : la case « Hors programme » n'existe à l'écran en prod qu'après le déploiement.
-  La base refuse la case et un point du programme ensemble : retirer les points, puis cocher.
-  La note du prof reste dans sa table : la ligne `exercises` est lue par les élèves.
-  « Approfondissement » = points facultatifs du BO, « Classique » = format d'exercice.
-- **Worktree / branche** : aucun, à créer pour le pilote.
+- **État** : outillage (#4561) et règle de niveau (#4564) sur `main`. Les cinq listes sont validées sans retrait
+  ([2de](classiques-liste-2de.md), [1re générale](classiques-liste-1gen.md), [1re spé](classiques-liste-1spe.md),
+  [Terminale spé](classiques-liste-tspe.md), [Terminale comp.](classiques-liste-tcomp.md)) ; plus aucun lot n'attend dans
+  [classiques-lots.md](classiques-lots.md).
+- **Prochaine action** : suivre les lots (`pnpm classiques`) et relancer `pnpm classiques lancer` quand une place se libère
+  (trois sessions à la fois, 1re spé d'abord). Terminale expertes et techno : pas de modèle de chapitre, donc pas de lot.
+- **En attente de David** : rien ici ; chaque lot lui donnera sa commande `--publier`.
+- **Chercher un doublon** : dans `exercise_versions.variations` ; `exercises.search_text` ne contient que le titre et la source.
+- **Pièges** : la base refuse la case « Hors programme » et un point du programme ensemble : retirer les points d'abord.
+  Défauts du PDF contournés dans les textes : V372 à V374 (`v_nu_n`, `\phantom`, `\varphi`). Un même titre de fiche
+  (« Suites · Grands classiques ») est permis à deux niveaux, pas deux fois au même niveau.
+- **Worktree / branche** : aucun (retirés au merge de #4564).
 
 ## But
 
@@ -22,15 +24,16 @@ suivante, savoir-faire d'anciens programmes, recherche), sans brouiller les fich
 
 ## Décisions (David, 2026-12-24)
 
-| Sujet                   | Décision                                                                                                |
-| ----------------------- | ------------------------------------------------------------------------------------------------------- |
-| Où vont ces exercices   | Une **fiche séparée** « Pour aller plus loin », par chapitre qui s'y prête                              |
-| Qui la voit             | **Toute la classe**, en libre accès dans le chapitre, marquée facultative                               |
-| Rangement dans la fiche | **Par but** : « Vers la Terminale » (l'année suivante du niveau), « Au-delà du programme »              |
-| Grands classiques       | Critère : les outils du programme suffisent → fiche **Applications** ; sinon → « Pour aller plus loin » |
+| Sujet                   | Décision                                                                                                                                     |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Où vont ces exercices   | Une **fiche séparée** « Pour aller plus loin », par chapitre qui s'y prête                                                                   |
+| Qui la voit             | **Toute la classe**, en libre accès dans le chapitre                                                                                         |
+| Rangement dans la fiche | **Par but** : « Vers la Terminale » (l'année suivante du niveau), « Au-delà du programme »                                                   |
+| Grands classiques       | Les outils du programme suffisent → fiche **« Grands classiques »** (à part, trop long pour Applications) ; sinon → « Pour aller plus loin » |
 
 Aller plus loin est un rapport entre l'exercice et la classe, pas une propriété de l'exercice : un
-exercice de Terminale donné en 1re reste un exercice de Terminale.
+exercice de Terminale donné en 1re reste un exercice de Terminale, marqué « possible aussi en 1re spé »
+quand son énoncé suffit à un élève de 1re (règle du 2026-12-24).
 
 ## Phase 0 — comportements validés (David, 2026-12-24)
 
@@ -41,20 +44,21 @@ exercice de Terminale donné en 1re reste un exercice de Terminale.
 3. Case cochée sans niveau : enregistrement refusé, message clair.
 4. Un exercice hors programme ne porte aucun point du programme (il ne compte jamais dans le suivi) ; cocher
    la case sur un exercice qui en a demande de les retirer d'abord.
-5. Un exercice de l'année suivante **n'est pas** hors programme : il garde son niveau calculé.
+5. Un exercice de l'année suivante **n'est pas** hors programme : il garde son niveau calculé. Dans une fiche du niveau
+   d'avant, il porte en plus « possible aussi en… », et son énoncé explique toute la notion nouvelle (David, 2026-12-24).
 6. Tag **« grand classique »**, indépendant de la case, avec une mention visible par l'élève sur l'exercice.
 
 **Fiche « Pour aller plus loin »**
 
-7. Nouvelle catégorie de fiche ; mention « Facultatif : pas exigible cette année » à l'écran et sur le PDF.
+7. Nouvelle catégorie de fiche ; mention « Facultatif » ajoutée, puis retirée à la demande de David (2026-12-24).
 8. Deux sections : « Vers la Terminale » (ou l'année suivante) et « Au-delà du programme ».
 9. Dans le chapitre : rangée après les autres fiches, ouverte à toute la classe ; dans « Mon travail »
    seulement si elle est donnée à des élèves choisis.
 
-**Fiche Applications**
+**Fiche « Grands classiques »**
 
-10. Deux ou trois grands classiques par chapitre, faisables avec les outils du programme, d'après une liste
-    validée par David.
+10. Les grands classiques faisables avec les outils du programme, d'après une liste validée par David ; fiche à
+    part depuis le 2026-12-24 (ils étaient d'abord prévus dans la fiche Applications).
 
 **Évaluation écrite**
 
@@ -91,12 +95,28 @@ Relevé : fiche « Suites · Applications » (13 exercices), énoncés de toute 
 - **Décision de David** : écrire tous ceux de la liste, pas une sélection (remplace « deux ou trois » du comportement 10
   pour ce chapitre). « La légende de l'échiquier » reçoit la mention.
 
+## Industrialisation — phase 0 validée par David le 2026-12-24
+
+Demande de David : un skill, et plusieurs chantiers en parallèle pour tous les chapitres de tous les niveaux du lycée.
+Relevé (prod) : 52 modèles de chapitre au lycée (2de 14, 1re gén. 6, 1re spé 8, Tle spé 14, Tle comp. 10), 51 restants ;
+aucun en Tle expertes ni en techno (`/chapitres-niveau` d'abord).
+
+1. **Listes par niveau, avant de lancer** : une page par niveau, tous les chapitres, classiques et sujets « Pour aller
+   plus loin » ; un classique n'est rangé que dans un chapitre, tous niveaux confondus. David valide la page.
+2. **Tableau de répartition** `docs/wip/classiques-lots.md` : un chapitre par ligne, réservé par un commit poussé.
+3. **Skill `/classiques-chapitre`** : un chapitre = une session, de la liste validée aux fiches en brouillon.
+4. **Script commun** : remplace `create-suites-classiques-1spe.ts` (803 lignes) ; ce qui est propre au chapitre passe
+   dans son dossier `data/fiches/…`. Un chapitre n'ajoute alors que des données.
+5. **Lanceur** sur le modèle de `pnpm outils lancer` (`scripts/lots/effets.ts` réutilisable) ; trois sessions à la fois.
+6. Un chapitre sans matière n'a qu'une fiche, ou aucune. Terminale : « Vers le supérieur » au lieu de « Vers la Terminale ».
+
 ## Découpage
 
 - [x] **PR 1** — catégorie de fiche, mention à l'écran et au PDF, rangement dans le chapitre (7, 8, 9)
 - [x] **PR 2** (#4539) — case, note, niveau, points, tag « grand classique », avertissement en évaluation (1 à 6, 11)
-- [ ] **Pilote** — « Suites » en 1re spé : liste des grands classiques, fiche « Pour aller plus loin » (10) ; relecture de David
-- [ ] Autres chapitres, après la relecture du pilote ; sort des sections « Pour aller plus loin » existantes
+- [x] **Pilote** — « Suites » en 1re spé : liste des grands classiques, fiche « Pour aller plus loin » (10) ; relecture de David
+- [x] **Industrialisation** — script commun, skill, tableau de répartition, lanceur
+- [ ] Autres chapitres, niveau par niveau, 1re spé d'abord ; sort des sections « Pour aller plus loin » existantes
 
 ## Journal
 
@@ -123,3 +143,22 @@ Relevé : fiche « Suites · Applications » (13 exercices), énoncés de toute 
   restaurée sur un exercice devenu hors programme, peut être refusée (signalé au compte rendu, rien n'est perdu).
 - CI, premier passage : deux rouges, corrigés. Le déclencheur des points passait avant la garde des règles (ordre
   alphabétique des noms) : renommé. La table des notes n'était pas classée pour la base locale : jamais copiée.
+
+### Industrialisation — outillage (2026-12-24)
+
+- `scripts/classiques/` : `plan.ts` (lecture du dossier, sans base), `creer.ts` (simulation, `--essai-local`, `--publier`),
+  lanceur. Le tableau de lots de `pnpm outils` est devenu commun (`scripts/lots/tableau.ts`) ; ses tests n'ont pas changé.
+- Contrôles neufs : un point qui dépasse le niveau est refusé dans « Grands classiques », et l'inverse dans « Pour aller
+  plus loin » ; doublon de titre cherché dans toute la banque ; titre composé comparé au plan dès la simulation.
+- Données du pilote passées au nouveau format (`data/fiches/classiques-1spe-suites/`) ; ses deux scripts sont retirés.
+  Essai local : 17 exercices écrits, relus, défaits. Simulation sur la prod : refuse les 17, déjà en base.
+- **Trouvé en route** : le pilote n'avait posé ni thème (filtre Thèmes aveugle) ni titre anglais d'exercice.
+  Rattrapage : `completer-pilote-suites.ts`.
+- Revue de code : un défaut corrigé (un échec pendant le marquage des exercices déjà en base laissait des mentions sans le
+  dire) ; `--essai-local` passe désormais par ce chemin.
+- **Règle de niveau** (David, 2026-12-24) : une fiche de 1re ne contient que ce qu'un élève de 1re peut faire seul. Posée
+  dans l'ADR 0058, la skill et le script (`explique` obligatoire dans `plus-loin/plan.json`).
+- Relecture des 13 exercices concernés : les 4 du pilote expliquent tout ; 7 des 9 exercices des sections « Pour aller plus
+  loin (terminale) » se font avec les outils de 1re et restent « 1re spé » ; « Dériver une fonction composée avec une
+  fonction affine » `4c1eea1a` et « Parité et périodicité » `e4ea47ab` reçoivent une explication et leurs points de Terminale
+  (`scripts/classiques/marquer-possible-aussi-1spe.ts`, lancé par David).

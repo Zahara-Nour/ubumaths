@@ -60,6 +60,7 @@
 	} from '@lucide/svelte';
 	import { formatGradeShort } from '#lib/utils/grades.ts';
 	import { displayedGrades } from '#lib/exercises/level.ts';
+	import { isParameterized } from '#lib/exercises/generator/instance-generator.ts';
 	import type { Exercise } from '#lib/exercises/types.ts';
 	import { getExerciseContentSafe, exerciseCategoryLabel } from '#lib/exercises/types.ts';
 	import {
@@ -434,7 +435,7 @@
 							{@const selected = isSelected(exercise.id)}
 							{@const disabled = alreadyAdded || (!selected && !canSelectMore)}
 							{@const content = getExerciseContentSafe(exercise)}
-							{@const shownGrades = displayedGrades(exercise.level, exercise.grades)}
+							{@const shownGrades = displayedGrades(exercise.level)}
 
 							<div
 								class="flex items-start gap-3 rounded-lg border p-3 transition-colors hover:bg-muted/50 {selected &&
@@ -484,7 +485,7 @@
 											{getCategoryLabel(exercise.category)}
 										</Badge>
 
-										{#if exercise.variables && exercise.variables.length > 0}
+										{#if isParameterized(exercise)}
 											<Badge variant="outline">Paramétrable</Badge>
 										{/if}
 

@@ -104,6 +104,7 @@ const SECTION = {
 // ============================================================================
 
 const loggerError = vi.hoisted(() => vi.fn());
+const tagMocks = vi.hoisted(() => ({ fetchNames: vi.fn(), sync: vi.fn() }));
 
 vi.mock('#lib/server/middleware/auth.ts', () => ({
 	requireRoles: async () => ({
@@ -113,8 +114,8 @@ vi.mock('#lib/server/middleware/auth.ts', () => ({
 }));
 
 vi.mock('#lib/server/resource-tags.ts', () => ({
-	fetchResourceTagNames: async () => [],
-	syncResourceTags: async () => undefined
+	fetchResourceTagNames: tagMocks.fetchNames,
+	syncResourceTags: tagMocks.sync
 }));
 
 vi.mock('#lib/utils/logger.ts', () => ({
@@ -151,6 +152,7 @@ function client(scenario: Scenario, sections: unknown[]) {
 					if (table === 'worksheet_versions') return { data: { id: VERSION_ID }, error: null };
 					if (table === 'worksheet_sections') return { data: sections, error: null };
 					if (table === 'worksheet_exercises') return { data: [EXERCISE], error: null };
+					if (table === 'worksheet_classifications') return { data: [], error: null };
 				}
 				if (call.op === 'insert') {
 					if (table === 'worksheets') return { data: { ...ORIGINAL, id: COPY_ID }, error: null };
@@ -216,6 +218,8 @@ const OK_SECTION: Result = { data: [{ id: '550e8400-e29b-41d4-a716-446655440022'
 beforeEach(() => {
 	calls = [];
 	loggerError.mockClear();
+	tagMocks.fetchNames.mockReset().mockResolvedValue([]);
+	tagMocks.sync.mockReset().mockResolvedValue(undefined);
 });
 
 describe('dupliquer une fiche : une copie incomplète est supprimée', () => {
@@ -261,14 +265,33 @@ describe('dupliquer une fiche : une copie incomplète est supprimée', () => {
 		);
 	});
 
-	it('nettoyage qui ne supprime rien → toujours 500, et l’échec du nettoyage est journalisé', async () => {
+	// L252 : sans annulation, un nouvel essai laissait deux copies
+	it('enregistrement des tags en échec → 500 et copie supprimée', async () => {
+		tagMocks.fetchNames.mockResolvedValue(['suites']);
+		tagMocks.sync.mockRejectedValue(new Error('panne'));
+
+		await expect(
+			duplicate({
+				sectionInsert: OK_SECTION,
+				exerciseInsert: { data: [{ id: 'x' }], error: null },
+				worksheetDelete: OK_DELETE
+			})
+		).rejects.toMatchObject(ABORTED);
+
+		expect(deletes()).toEqual([{ table: 'worksheets', op: 'delete', filters: [['id', COPY_ID]] }]);
+	});
+
+	it('nettoyage qui ne supprime rien → 500 qui dit que la copie existe, échec journalisé', async () => {
 		await expect(
 			duplicate({
 				sectionInsert: OK_SECTION,
 				exerciseInsert: { data: null, error: { message: 'boom' } },
 				worksheetDelete: { data: [], error: null }
 			})
-		).rejects.toMatchObject(ABORTED);
+		).rejects.toMatchObject({
+			status: 500,
+			body: { message: expect.stringContaining('existe déjà') }
+		});
 
 		expect(deletes()).toHaveLength(1);
 		expect(loggerError).toHaveBeenCalledWith(

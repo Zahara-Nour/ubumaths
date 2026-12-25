@@ -587,7 +587,8 @@ _Vérifié le 2026-12-19._
      page (comme dans une série libre) ; le serveur ne sait pas quelles épures l'élève a ouvertes. Gain borné par les plafonds.
      **Épure du jour** (valeur 4) : `lireEpureDuJour` prend, parmi les modèles **publiés** de `MODELES_DU_JOUR`, celui
      du rang du jour (jours depuis 1970, date de Paris), une autre variation à chaque tour et une graine tirée de la
-     date ; publier ou dépublier un modèle change donc l'épure du jour en cours. Un modèle créé s'ajoute à cette liste
+     date ; publier ou dépublier un modèle change donc l'épure du jour en cours. Les figures
+     longues (lot 3 : hexagone, triangle et carrés) y sont à trois jours au moins l'une de l'autre. Un modèle créé s'ajoute à cette liste
      à la main (un test le rappelle dès que son fichier a un `id`). Gagnée, elle s'écrit dans `epures_daily_wins`
      **avant** la réponse et la gidouille : si l'écriture échoue (500), l'élève renvoie tout. Celle d'hier (409
      `epure_perimee`) compte comme réponse, sans gidouille ni classement ; une date future ou impossible rend 400. La page renvoie l'`empreinte` de la

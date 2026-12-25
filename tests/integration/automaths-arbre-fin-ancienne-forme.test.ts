@@ -22,6 +22,7 @@ import { getPostgresClient } from '../helpers/database/postgres-client';
 import { cleanupAllTestData } from '../helpers/database/trigger-test-helpers';
 import { TestData } from '../helpers/database/test-data-factory';
 import { extractRollback } from '../helpers/database/migration-rollback';
+import { RETRAIT_ANCIENS_CHAMPS } from '../helpers/database/later-migrations';
 
 // ============================================================================
 // TYPES
@@ -248,6 +249,8 @@ describe("Fin de l'ancienne forme (lot 4b) : état de la base après la migratio
 
 		beforeAll(async () => {
 			await pg.query('savepoint avant_rollback');
+			// La migration rejouée redéfinit `resources`, qui lisait encore `exercises.topic`
+			await pg.query(extractRollback(RETRAIT_ANCIENS_CHAMPS));
 			await pg.query(extractRollback(MIGRATION));
 			await pg.query(
 				`update public.question_templates set theme = 'T', domain = 'D', subdomain = 'S' where id = $1`,

@@ -46,7 +46,6 @@ import type {
 	DistributionMode,
 	ExerciseCategory
 } from '#lib/exercises/types.ts';
-import type { GradeCode } from '#lib/types/grades.ts';
 import { validateAssignmentData } from '#lib/exercises/types.ts';
 import { asExerciseCategory } from '#lib/types/exercise-row.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -376,7 +375,7 @@ export async function getAssignmentsForExercise(
 			id, exercise_id, assigned_by, assigned_to_type, student_id, class_id,
 			assigned_at, optional_deadline, notes, is_active,
 			exercise:exercises!exercise_assignments_exercise_id_fkey (
-				title, distribution_mode, is_public, category, grades
+				title, distribution_mode, is_public, category
 			),
 			assigner:profiles!exercise_assignments_assigned_by_fkey ( full_name ),
 			student:profiles!exercise_assignments_student_id_fkey ( full_name ),
@@ -425,7 +424,6 @@ export async function getAssignmentsForExercise(
 		| 'distribution_mode'
 		| 'exercise_is_public'
 		| 'category'
-		| 'grades'
 		| 'assigned_by_name'
 		| 'assigned_to_name'
 	> & {
@@ -434,7 +432,6 @@ export async function getAssignmentsForExercise(
 			distribution_mode: DistributionMode;
 			is_public: boolean;
 			category: ExerciseCategory;
-			grades: GradeCode[] | null;
 		} | null;
 		assigner: { full_name: string | null } | null;
 		student: { full_name: string | null } | null;
@@ -461,7 +458,6 @@ export async function getAssignmentsForExercise(
 				distribution_mode: exercise?.distribution_mode as DistributionMode,
 				exercise_is_public: exercise?.is_public ?? false,
 				category: asExerciseCategory(exercise?.category ?? ''),
-				grades: exercise?.grades ?? null,
 				assigned_by_name: assigner?.full_name ?? '',
 				assigned_to_name: assignedToName
 			} as AssignedExerciseWithDetails;

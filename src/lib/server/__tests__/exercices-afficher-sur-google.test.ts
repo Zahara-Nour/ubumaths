@@ -33,6 +33,12 @@ vi.mock('#lib/server/resource-tags.ts', () => ({
 	fetchResourceIdsByAnyTag: vi.fn().mockResolvedValue([])
 }));
 
+// Thèmes de l'exercice : couverts par `exercices-sans-anciens-champs.test.ts` (intégration).
+vi.mock('#lib/server/exercise-themes.ts', async (original) => ({
+	...(await original<typeof import('#lib/server/exercise-themes.ts')>()),
+	fetchExerciseThemeRefs: vi.fn().mockResolvedValue(new Map())
+}));
+
 // Niveau calculé (vue `exercise_levels`) : couvert par son test d'intégration.
 vi.mock('#lib/server/exercise-levels.ts', () => ({
 	fetchExerciseLevels: vi.fn().mockResolvedValue(new Map()),
@@ -71,10 +77,8 @@ function exerciseRow(overrides: Partial<ExerciseRow> = {}): ExerciseRow {
 		search_text: null,
 		category: 'technique',
 		format: 'classic',
-		grades: null,
 		extra_grades: [],
 		off_programme: false,
-		topic: null,
 		created_at: '2026-10-01T08:00:00+00:00',
 		updated_at: '2026-10-02T08:00:00+00:00',
 		created_by: TEACHER_ID,
@@ -493,8 +497,6 @@ function backupWith(record: Record<string, unknown>) {
 					tags: [],
 					statement_md: 'Q ?',
 					solution_md: 'R',
-					grades: null,
-					topic: null,
 					distribution_mode: 'on_demand',
 					variables: [],
 					variations: VARIATIONS,

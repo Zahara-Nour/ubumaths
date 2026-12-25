@@ -36,14 +36,11 @@ const sampleExercise: Exercise = {
 	source: 'Test Book',
 	category: 'technique',
 	tags: ['algèbre', 'équations'],
-	grades: ['3', '2'],
-	topic: 'Algèbre',
 	created_at: '2024-01-01T00:00:00Z',
 	updated_at: '2024-01-01T00:00:00Z',
 	created_by: 'user-123',
 	distribution_mode: 'on_demand',
 	is_public: false,
-	variables: [],
 	// Content is in variations (single source of truth)
 	variations: [
 		{
@@ -143,8 +140,8 @@ describe('exportExerciseToJSON', () => {
 		expect(parsed.solution_md).toBe('$x = \\pm 2$');
 		expect(parsed.title).toBe('Test Exercise');
 		expect(parsed.source).toBe('Test Book');
-		expect(parsed.grades).toEqual(['3', '2']);
-		expect(parsed.topic).toBe('Algèbre');
+		expect(parsed).not.toHaveProperty('grades');
+		expect(parsed).not.toHaveProperty('topic');
 		// v2.0 includes variations
 		expect(parsed.variations).toEqual([
 			{ label: 'default', statement_md: 'Résoudre $x^2 = 4$', solution_md: '$x = \\pm 2$' }
@@ -645,37 +642,25 @@ describe('importExerciseFromJSON', () => {
 		expect(result.error).toContain('invalide');
 	});
 
-	it('should skip validation when validate is false', async () => {
+	// L'ancienne option `validate: false` écrivait le fichier tel quel (L247)
+	it('valide toujours, même quand un ancien client demande `validate: false`', async () => {
 		const mockSupabase = createMockSupabase() as any;
-		const dataWithInvalidDifficulty = {
-			version: '1.0',
-			category: 'invalid_category',
-			tags: [],
-			statement_md: 'Question',
-			solution_md: 'Answer'
-		};
-
-		// Mock no duplicates
-		mockSupabase.__mockQuery.range.mockResolvedValue({ data: [], error: null });
-		// Mock successful insert (would fail validation normally)
-		mockSupabase.__mockQuery.single.mockResolvedValue({
-			data: { id: 'new-id', category: 'invalid_category', created_by: 'user-123' },
-			error: null
-		});
-
+		const options = { validate: false, onDuplicate: 'skip' as const };
 		const result = await importExerciseFromJSON(
 			mockSupabase,
-			dataWithInvalidDifficulty,
-			'user-123',
 			{
-				validate: false,
-				onDuplicate: 'skip'
-			}
+				version: '1.0',
+				category: 'invalid_category',
+				tags: [],
+				statement_md: 'Question',
+				solution_md: 'Answer',
+				variables: [{ name: 'a', expression: '{{1..10}}' }]
+			},
+			'user-123',
+			options
 		);
-
-		// Since validation is skipped, it proceeds to insert (which would work in this mock)
-		expect(mockSupabase.from).toHaveBeenCalled();
-		expect(result.success).toBe(true);
+		expect(result.success).toBe(false);
+		expect(mockSupabase.from).not.toHaveBeenCalled();
 	});
 });
 

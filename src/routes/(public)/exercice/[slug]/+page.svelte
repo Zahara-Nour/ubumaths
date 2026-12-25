@@ -20,7 +20,10 @@
 	import { Slider } from '#lib/components/ui/slider/index.ts';
 	import ExerciseDisplay from '#lib/components/exercises/ExerciseDisplay.svelte';
 	import { isVariationsExercise, getExerciseContentSafe } from '#lib/exercises/types.ts';
-	import { generateExerciseInstance } from '#lib/exercises/generator/instance-generator.ts';
+	import {
+		generateExerciseInstance,
+		isParameterized
+	} from '#lib/exercises/generator/instance-generator.ts';
 	import { formatGradeForDisplay } from '#lib/utils/grades.ts';
 	import { isGreatClassic } from '#lib/exercises/great-classic.ts';
 	import { displayedGrades } from '#lib/exercises/level.ts';
@@ -109,14 +112,14 @@
 		guided: 'Rookie'
 	};
 
-	// Niveau calculé, à défaut les niveaux cochés (ADR 0058)
-	const shownGrades = $derived(displayedGrades(data.exercise.level, data.exercise.grades));
+	// Niveau calculé et « possible aussi en… » (ADR 0058)
+	const shownGrades = $derived(displayedGrades(data.exercise.level));
 	// Mention d'après le tag ; un visiteur sans compte ne lit pas les tags, il ne la voit pas
 	const greatClassic = $derived(isGreatClassic(data.exercise.tags));
 	const hasVariations = $derived(isVariationsExercise(data.exercise));
-	const hasVariables = $derived(data.exercise.variables && data.exercise.variables.length > 0);
-	// isParameterized is true if there are variables OR variations (affects link sharing)
-	const isParameterized = $derived(hasVariables || hasVariations);
+	const hasVariables = $derived(isParameterized(data.exercise));
+	// Des valeurs tirées OU des niveaux de guidage : le lien copié porte l'état affiché
+	const hasInstanceState = $derived(hasVariables || hasVariations);
 
 	// Meta description for SEO
 	const metaDescription = $derived(
@@ -210,7 +213,7 @@
 		}
 
 		// Add seed for parameterized exercises
-		if (isParameterized) {
+		if (hasInstanceState) {
 			params.set('seed', currentSeed.toString());
 		}
 
@@ -510,7 +513,7 @@
 							</span>
 						{/if}
 					</p>
-					{#if isParameterized}
+					{#if hasInstanceState}
 						<p class="mt-2 text-xs text-muted-foreground/70">
 							Seed: {currentSeed}
 						</p>
@@ -680,7 +683,7 @@
 						</span>
 					{/if}
 				</p>
-				{#if isParameterized}
+				{#if hasInstanceState}
 					<p class="mt-2 text-xs text-muted-foreground/70">
 						Seed: {currentSeed}
 					</p>
@@ -852,7 +855,7 @@
 					</span>
 				{/if}
 			</p>
-			{#if isParameterized}
+			{#if hasInstanceState}
 				<p class="mt-2 text-xs text-muted-foreground/70">
 					Seed: {currentSeed}
 				</p>

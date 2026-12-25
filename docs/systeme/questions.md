@@ -336,8 +336,7 @@ d'examen** (`exam-papers.ts`, sans import : précisions, mois, bornes, `examSour
 seulement, le texte enregistré étant écrit par la base), la traduction
 (`translation-status.ts`, `translation-draft.ts` : énoncé, correction et réponses `answers_md`), les images (`services/`) et l'avertissement
 `bare-greek-warnings.ts` (`~2pi~` lu 2 × p × i). `isParameterized` (générateur) dit si un
-exercice a des variables, où qu'elles soient (`shared`, niveaux de guidage, ancienne colonne
-`variables`), y compris sur une ligne brute aux colonnes `null`. Démarche d'écriture : [fiches-exercices](../pratiques/fiches-exercices.md).
+exercice a des variables (`shared` ou niveaux de guidage, là où le tirage les lit), y compris sur une ligne brute aux colonnes `null`. Démarche d'écriture : [fiches-exercices](../pratiques/fiches-exercices.md).
 
 Visibilité (`Exercise.is_public`, `Exercise.search_indexed`) : un exercice public est lisible par
 son lien (`/exercice/[slug]`) ; il n'est proposé à Google (sitemap, pas de `noindex`) que si le
@@ -678,8 +677,9 @@ _Vérifié le 2026-12-08._
   `generate/[id]`) ; leurs écritures (`POST`, `PUT`, `DELETE`, `bulk-status`) se gardent par
   `requireAdmin` et écrivent avec le client rendu (vrai compte admin, ou prof en mode
   administration : [auth.md](auth.md) § Élévation admin ; la RLS réserve l'écriture des modèles
-  au compte admin) ; un `DELETE` qui ne supprime aucune ligne répond 404 ; une panne imprévue
-  de `POST` ou `PUT` répond 500 `{ success: false, errors: ['Internal server error'] }` (un refus
+  au compte admin) ; un `DELETE` qui ne supprime aucune ligne répond 404 ; une exception
+  imprévue de `POST` ou `PUT`, `generate/[id]` compris, répond 500
+  `{ success: false, errors: ['Internal server error'] }` (un refus
   du modèle, lui, garde son code et ses raisons dans `errors`). Admin
   `src/routes/(protected)/dashboard/admin/questions/`
   (liste, `create`, `[id]/edit`, `[id]/preview`), Automaths `src/routes/(public)/automaths/`
@@ -1058,8 +1058,8 @@ présent sur une instance neuve, et dans `toPublicQuestion`). Une instance sans 
 avant) est lue comme avant : produit, défaut du parseur. L'éditeur propose « Deux majuscules
 collées (AB) désignent : » et signale une réponse attendue qui contient un nom de figure (`ABC`)
 en mode longueur (`figureNameWarnings`) : elle ne pourrait jamais être acceptée.
-Les **exercices rédigés** n'ont pas de déclaration (Q-J) : `exerciseCapitalPairs(topic)` applique la
-même table de contexte à leur thème (écran : `ExerciseDisplay` prof et élève, `ExerciseModal`,
+Les **exercices rédigés** n'ont pas de déclaration (Q-J) : `exerciseCapitalPairs(themes)` lit leurs
+thèmes, groupe Matrices ou Graphes → produit (écran : `ExerciseDisplay` prof et élève, `ExerciseModal`,
 `ExerciseForm`, aperçu d'affectation, signalements ; PDF : `generateTypst({ capitalPairs })`).
 Le même sens vaut pour l'**écriture** (lot 5) : formules `$…$` de l'énoncé, des choix et de la
 correction relues en syntaxe maison (`resolveMarkdownContent`, `resolveCorrectionContent`),
@@ -1076,6 +1076,11 @@ tirée de la graine d'un lien « Mêmes nombres pour tous » par `seriesSeedSequ
 une graine neuve à chaque révision), le serveur pour les évaluations (graine enregistrée par élève),
 pour une série figée (`src/lib/worksheets/serie-automatismes.ts`, ADR 0011), pour la descente
 (`src/lib/server/descente/combat.ts`) et par `POST /api/questions/generate/[id]` (graine facultative).
+
+Échec de génération : `errors` donne à l'auteur la raison (condition impossible, case mal écrite).
+Un bug du générateur (`TypeError`, `ReferenceError` au catch global) est mis à part : `internal: true`,
+message fixe, détail au journal. La route de l'aperçu rend 400 pour une erreur du modèle, 404 pour un
+modèle absent, 500 pour une panne (base ou générateur).
 
 Multivue de la forme En classe (`src/lib/questions/series-views.ts`, `drawOtherViews`) : pour une
 question tirée, jusqu'à deux autres versions du même modèle et de la même variation, avec les
@@ -1508,7 +1513,14 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    admettent toute expression, imbriquée comprise (`droite t = perpendiculaire(A, droite(O, A))`, `proven`
    de `assertLines` et `assertPoints`) ; sans `gestes:`, la liste des constructions sur papier uni reste
    fermée. L'objet attendu est celui que VAUT le nom interne (`expectedElement`, `FigureScene.elementIdOf`),
-   jamais le premier objet étiqueté : les appels intérieurs portent la même étiquette. Écartée des jeux
+   jamais le premier objet étiqueté : les appels intérieurs portent la même étiquette.
+   **Polygone régulier** (`regulier 4 sur A ; B`, `regulier 6 dans O ; A`, `construction/regular.ts`, lot 3, David,
+   2026-12-24) : triangle équilatéral, carré ou hexagone, sur un côté tracé (d'un côté ou de l'autre) ou
+   inscrit. Chaque sommet doit être construit et chaque côté couvert par des segments qui ne le dépassent
+   pas ; un côté tracé en droite est faux (« Tes côtés dépassent »), les autres traits sont de la
+   construction. Un compas ouvert au hasard y construit une perpendiculaire (`freeOpening`), sauf ouvert jusqu'à un
+   sommet cherché. Les côtés comptent dans les gestes ; la correction les prend dans la solution de l'auteur
+   (`regularSolution`). Écartée des jeux
    de classe (`construction.epure` de la case).
    Vérification `point A' = <expression>`
    (outil point, réponse `point(x;y)`, `construction/point.ts`, lot 2a du chantier) : l'élève place des

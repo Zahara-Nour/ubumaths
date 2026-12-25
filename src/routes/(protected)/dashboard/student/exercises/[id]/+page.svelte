@@ -25,9 +25,9 @@
 	const categoryLabel = $derived(
 		data.exercise.category ? exerciseCategoryLabel(data.exercise.category) : 'Non catégorisé'
 	);
-	// Niveau calculé, à défaut les niveaux cochés (ADR 0058)
+	// Niveau calculé et « possible aussi en… » (ADR 0058)
 	const gradeLabels = $derived(
-		displayedGrades(data.exercise.level, data.exercise.grades).map(formatGradeShort).join(', ')
+		displayedGrades(data.exercise.level).map(formatGradeShort).join(', ')
 	);
 
 	// « Grand classique » a sa mention : le tag ne se répète pas dessous

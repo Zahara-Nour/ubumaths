@@ -1,0 +1,112 @@
+{
+  "fiche": "Suites · Grands classiques",
+  "fiche_en": "Sequences · Great classics",
+  "sections": [
+    {"id": "S1", "title": "Des figures qui se répètent", "position": 1, "en": "Repeating figures"},
+    {"id": "S2", "title": "Compter et additionner", "position": 2, "en": "Counting and adding up"},
+    {"id": "S3", "title": "Modéliser une évolution", "position": 3, "en": "Modelling a change over time"},
+    {"id": "S4", "title": "Paradoxe et énigme", "position": 4, "en": "A paradox and a puzzle"}
+  ],
+  "exercises": [
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "Le flocon de Koch",
+      "en_title": "The Koch snowflake",
+      "category": "application",
+      "noeuds": ["geoSomme", "geoTerme", "recurrence", "limite"],
+      "themes": ["Suites", "Géométrie plane", "Géométrie : mesures"],
+      "points": ["1SPE-227", "1SPE-225", "1SPE-376", "1SPE-231"]
+    },
+    {
+      "key": "C08",
+      "section": "S1",
+      "title": "Le triangle de Sierpiński",
+      "en_title": "The Sierpiński triangle",
+      "category": "application",
+      "noeuds": ["geoTerme", "geoSomme", "recurrence"],
+      "themes": ["Suites", "Géométrie plane", "Géométrie : mesures"],
+      "points": ["1SPE-225", "1SPE-227", "1SPE-376"]
+    },
+    {
+      "key": "C09",
+      "section": "S1",
+      "title": "Des carrés emboîtés",
+      "en_title": "Nested squares",
+      "category": "application",
+      "noeuds": ["geoSomme", "recurrence"],
+      "themes": ["Suites", "Géométrie plane", "Géométrie : mesures"],
+      "points": ["1SPE-227", "1SPE-376"]
+    },
+    {
+      "key": "C10",
+      "section": "S2",
+      "title": "Les poignées de main",
+      "en_title": "Handshakes",
+      "category": "application",
+      "noeuds": ["recurrence", "ariSomme"],
+      "themes": ["Suites", "Dénombrement"],
+      "points": ["1SPE-376", "1SPE-234"]
+    },
+    {
+      "key": "C02",
+      "section": "S2",
+      "title": "Les tours de Hanoï",
+      "en_title": "The Tower of Hanoi",
+      "category": "application",
+      "noeuds": ["recurrence", "geoTerme"],
+      "themes": ["Suites"],
+      "points": ["1SPE-240", "1SPE-376", "1SPE-225"]
+    },
+    {
+      "key": "C05",
+      "section": "S2",
+      "title": "Sommes des carrés et des cubes",
+      "en_title": "Sums of squares and cubes",
+      "category": "application",
+      "noeuds": ["sommes"],
+      "themes": ["Suites", "Calcul littéral"],
+      "points": ["1SPE-241", "1SPE-381"]
+    },
+    {
+      "key": "C03",
+      "section": "S3",
+      "title": "Les lapins de Fibonacci",
+      "en_title": "Fibonacci's rabbits",
+      "category": "application",
+      "noeuds": ["recurrence", "limite"],
+      "themes": ["Suites"],
+      "points": ["1SPE-239", "1SPE-377", "1SPE-231"]
+    },
+    {
+      "key": "C06",
+      "section": "S3",
+      "title": "Rembourser un emprunt",
+      "en_title": "Paying back a loan",
+      "category": "application",
+      "noeuds": ["modeles", "geoTerme"],
+      "themes": ["Suites", "Pourcentages et évolutions"],
+      "points": ["1SPE-242", "1SPE-225"]
+    },
+    {
+      "key": "C07",
+      "section": "S4",
+      "title": "Achille et la tortue",
+      "en_title": "Achilles and the tortoise",
+      "category": "application",
+      "noeuds": ["geoSomme", "limite"],
+      "themes": ["Suites"],
+      "points": ["1SPE-227", "1SPE-220"]
+    },
+    {
+      "key": "C04",
+      "section": "S4",
+      "title": "La suite de Syracuse",
+      "en_title": "The Collatz sequence",
+      "category": "application",
+      "noeuds": ["recurrence", "limite"],
+      "themes": ["Suites"],
+      "points": ["1SPE-239", "1SPE-378", "1SPE-220"]
+    }
+  ]
+}

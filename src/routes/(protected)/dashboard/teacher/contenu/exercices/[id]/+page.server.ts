@@ -147,7 +147,7 @@ export const load: PageServerLoad = async ({ locals, params, fetch, url }) => {
 		throw error(500, 'Impossible de charger les données');
 	});
 
-	// Rangement de l'exercice (D41) : ses notions, principale d'abord, et l'arbre
+	// Rangement de l'exercice (D41) : ses notions et l'arbre
 	// pour en ajouter. La base n'accepte que les points posés sur l'un de ses
 	// nœuds ou sur leur notion (règle 1) ; non rangé, il n'en reçoit aucun.
 	// Thèmes (ADR 0058) : ceux choisis, et ceux que ses nœuds proposent.
@@ -187,7 +187,6 @@ export const load: PageServerLoad = async ({ locals, params, fetch, url }) => {
 		const name = node?.name ?? 'Notion inconnue';
 		return {
 			node_id: p.node_id,
-			is_primary: p.is_primary,
 			label: node?.kind === 'subnotion' && parent ? `${parent.name} › ${name}` : name
 		};
 	});
