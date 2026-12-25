@@ -2,18 +2,18 @@
 
 ## Reprendre ici
 
-_2026-12-25._
+_Clos le 2026-12-25._
 
-- **État** : contenu mergé par #4597 ; rien en prod.
-- **Prochaine action** : après `--publier`, contrôle en base (8 exercices, 4 sections, brouillons, 2 mentions), PDF par
-  `scripts/fiches/regen-depuis-base.ts`, puis clore le lot (`classiques-lots.md`, journal archivé).
-- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-tspe-continuite --publier`, depuis le dépôt principal.
-- **Pièges** : `\varepsilon` et `\varphi` font échouer tout le PDF ; `scripts/fiches/.venv` n'a pas sympy.
-- **Worktree** : retiré après le merge.
+- **État** : fini. Contenu mergé par #4597, écrit en prod par David le 2026-12-25 : « Grands classiques »
+  `1a329c9c-21b4-4abf-8030-1cafaa244d57` et « Pour aller plus loin » `49f8c058-95af-43e8-87a6-c5b2e1a79e17`, en brouillon.
+- **Contrôle en prod** : 8 exercices, 4 sections, 2 mentions « grand classique » ; 12 PDF (énoncés, réponses et corrigés,
+  français et anglais) depuis la base, sans débord.
+- **Reste à David** : relire et publier les deux brouillons.
+- **Écart inscrit en route** : V386 (`\lfloor` et `\rfloor` en toutes lettres dans les PDF).
 
 ## Décisions
 
-- Contenu : [liste de Tle spé](classiques-liste-tspe.md), en entier, sans ajout. Sources et plan :
+- Contenu : [liste de Tle spé](../../wip/classiques-liste-tspe.md), en entier, sans ajout. Sources et plan :
   `data/fiches/classiques-tspe-continuite/`.
 - La démonstration du théorème des valeurs intermédiaires et l'équation f(x + y) = f(x) + f(y) sont des approfondissements du programme
   (TSPE-435, TSPE-436) : note et aucun point, comme « Les suites adjacentes » du chapitre précédent.
@@ -31,7 +31,7 @@ _2026-12-25._
 - [x] Rédaction « Pour aller plus loin » (3 exercices, 2 variantes autonomes), pages relues
 - [x] Simulation, essai local
 - [x] PR mergée (#4597)
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] `--publier` par David, contrôle en base et PDF
 
 ## Rendu PDF
 
