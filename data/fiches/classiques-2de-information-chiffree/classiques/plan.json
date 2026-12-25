@@ -1,0 +1,113 @@
+{
+	"fiche": "Proportionnalité · Grands classiques",
+	"fiche_en": "Proportionality · Great classics",
+	"sections": [
+		{
+			"id": "S1",
+			"title": "Un pourcentage, mais de quoi ?",
+			"position": 1,
+			"en": "A percentage, but of what?"
+		},
+		{
+			"id": "S2",
+			"title": "Un pourcentage, année après année",
+			"position": 2,
+			"en": "A percentage, year after year"
+		}
+	],
+	"exercises": [
+		{
+			"key": "C01",
+			"section": "S1",
+			"title": "La pastèque qui sèche",
+			"en_title": "The drying watermelon",
+			"category": "application",
+			"noeuds": [
+				"calculsPourcentages",
+				"variationsPourcentage",
+				"effectifs",
+				"generalites",
+				"inverseVariations",
+				"comparaison",
+				"premierDegre"
+			],
+			"themes": [
+				"Pourcentages et évolutions",
+				"Fonctions de référence"
+			],
+			"points": [
+				"2-375",
+				"2-490",
+				"2-365",
+				"2-366",
+				"2-367",
+				"2-377",
+				"2-495",
+				"2-360",
+				"2-277",
+				"2-428",
+				"2-429"
+			]
+		},
+		{
+			"key": "C02",
+			"section": "S1",
+			"title": "Le verre de vin et le verre d'eau",
+			"en_title": "The glass of wine and the glass of water",
+			"category": "application",
+			"noeuds": [
+				"calculsPourcentages",
+				"variationsPourcentage",
+				"successives",
+				"effectifs",
+				"fractionnaires",
+				"boucle"
+			],
+			"themes": [
+				"Pourcentages et évolutions",
+				"Calcul littéral"
+			],
+			"points": [
+				"2-375",
+				"2-272",
+				"2-366",
+				"2-367",
+				"2-368",
+				"2-378",
+				"2-227",
+				"2-283"
+			]
+		},
+		{
+			"key": "C03",
+			"section": "S2",
+			"title": "Combien d'années pour doubler ?",
+			"en_title": "How many years to double?",
+			"category": "application",
+			"noeuds": [
+				"successives",
+				"variationsPourcentage",
+				"puissances",
+				"boucle",
+				"python"
+			],
+			"themes": [
+				"Pourcentages et évolutions",
+				"Calcul numérique"
+			],
+			"points": [
+				"2-366",
+				"2-367",
+				"2-377",
+				"2-368",
+				"2-378",
+				"2-478",
+				"2-379",
+				"2-270",
+				"2-227",
+				"2-283",
+				"2-231"
+			]
+		}
+	]
+}
