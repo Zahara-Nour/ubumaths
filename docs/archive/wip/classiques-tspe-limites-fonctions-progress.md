@@ -8,8 +8,7 @@ _Clos le 2026-12-25._
   `22094f3a-b805-400a-8230-91b5fc8c029a` et « Pour aller plus loin » `398bd95c-6432-415a-bcff-d0238183c40d`, en brouillon.
 - **Contrôle en prod** : 6 exercices, 3 sections ; 12 PDF (énoncés, réponses et corrigés, français et anglais) depuis la
   base, sans débord.
-- **Reste à David** : relire et publier les deux brouillons ; confirmer que les asymptotes obliques et la définition avec ε
-  restent sans point du programme (note au prof seulement).
+- **Reste à David** : relire et publier les deux brouillons.
 - **Écarts inscrits en route** : V387 (numéro décalé au PDF), V388 (paragraphe après une liste à puces).
 
 ## Décisions
@@ -17,7 +16,8 @@ _Clos le 2026-12-25._
 - Contenu : [liste de Tle spé](../../wip/classiques-liste-tspe.md), en entier, sans ajout. Sources et plan :
   `data/fiches/classiques-tspe-limites-fonctions/`.
 - « Les asymptotes obliques » sont un approfondissement du programme (TSPE-406, TSPE-584) : une note, sans point, comme « Les suites
-  adjacentes » du chapitre précédent. À confirmer par David à la relecture.
+  adjacentes » du chapitre précédent. La définition avec ε, elle, est hors programme : note
+  sans point aussi. Les deux validés par David le 2026-12-25.
 - Titre de C04 raccourci : « exp(−1/x), plus plate en 0 que toutes les puissances ».
 
 ## Relevé en base (prod, 2026-12-25)
