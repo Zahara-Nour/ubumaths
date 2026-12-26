@@ -304,6 +304,11 @@ Convexité, Terminale complémentaires (2026-12-26, brouillon) : **« Convexité
 2 ex. : courbe de Lorenz, assurance ; pas de « Pour aller plus loin » dans la liste) — sources dans
 `data/fiches/classiques-tcomp-convexite/`.
 
+Intégration, Terminale complémentaires (2026-12-26, brouillons) : **« Intégration · Grands classiques »** `ec924fc4`
+(2 sections, 4 ex. : aire sous l'hyperbole, π par des rectangles, indice de Gini, surplus du consommateur) et **« Intégration ·
+Pour aller plus loin »** `5de82dd4` (1 section, 1 ex. : tonneaux de Kepler) — sources dans
+`data/fiches/classiques-tcomp-integration/`.
+
 Logarithme, Terminale complémentaires (2026-12-26, brouillon) : **« Logarithmes · Grands classiques »** `27baf844` (2 sections,
 3 ex. : Neper, fusée de Tsiolkovski, Weber-Fechner ; pas de « Pour aller plus loin » dans la liste) — sources dans
 `data/fiches/classiques-tcomp-logarithme/`.
