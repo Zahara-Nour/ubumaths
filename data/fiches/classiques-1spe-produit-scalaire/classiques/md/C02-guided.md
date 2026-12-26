@@ -1,5 +1,7 @@
 De 1792 à 1798, Delambre et Méchain mesurent le méridien entre Dunkerque et Barcelone avec une chaîne de triangles : très peu de longueurs mesurées au sol, et beaucoup d'angles. La **loi des sinus** donne ensuite toutes les autres longueurs.
 
+Source : J.-B. Delambre et P. Méchain, Base du système métrique décimal, 1806-1810.
+
 Dans un triangle ~ABC~, on note ~a=BC~, ~b=CA~, ~c=AB~, ~S~ l'aire, et $\alpha$, $\beta$, $\gamma$ les angles de sommets ~A~, ~B~, ~C~. **Rappel** : $S=\dfrac{1}{2}ab\sin\gamma$.
 
 1. Démonstration de la loi des sinus.

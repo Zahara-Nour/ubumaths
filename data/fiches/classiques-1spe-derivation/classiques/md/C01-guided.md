@@ -1,5 +1,7 @@
 Selon une légende grecque, un oracle demanda de doubler le volume d'un autel cubique. Si l'arête de l'autel mesure ~1~, celle du nouvel autel est le nombre positif $\alpha$ tel que $\alpha^3=2$ : on le note $\sqrt[3]{2}$. Pour le calculer, on utilise la fonction ~f~ définie sur $]0\,;+\infty[$ par ~f(x)=x^3-2~ et ses tangentes. La figure montre sa courbe et, en pointillés, sa tangente au point d'abscisse ~2~.
 
+Source : Théon de Smyrne, Exposition des connaissances mathématiques utiles pour la lecture de Platon, qui cite Ératosthène.
+
 ```courbe
 x: 0 ; 2.5
 y: -4 ; 8

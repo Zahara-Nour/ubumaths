@@ -6,16 +6,19 @@ _Mis à jour le 2026-12-26, les 52 chapitres sont écrits, tout est en brouillon
 
 - **État** : les 52 lots de [classiques-lots.md](classiques-lots.md) sont faits. En base (relevé du 2026-12-26) : 91 fiches,
   52 « Grands classiques » et 39 « Pour aller plus loin », toutes en brouillon, dans aucun modèle de chapitre ni aucune classe.
-- **Prochaine action** : lire les réponses de la page de relecture de 1re spé (78 exercices ; artefact
-  `745b0643-34c8-48b0-9f1d-73eec8e2e372`, <https://claude.ai/artifact/FNME3eeVyjGm6B4FWMH5gm>, collection `avis`, un document par
-  exercice : `etat` ok ou revoir, `note`), corriger les « à revoir », puis même page pour le niveau suivant. Ensuite :
-  publication, rangement dans les modèles de chapitre, clôture (versement, archivage du journal, des listes et du tableau).
-- **En attente de David** : relire la page de 1re spé, un niveau à la fois.
+- **Prochaine action** : (a) sources de 1re spé mergées (#4677), **pas encore en base** : la simulation dit « 30 à écrire » tant
+  que David n'a pas lancé le report, « 30 déjà à jour » ensuite. (b) Après le report, refaire les
+  images de la page de relecture. (c) Lire ses réponses : artefact `745b0643-34c8-48b0-9f1d-73eec8e2e372`
+  (<https://claude.ai/artifact/FNME3eeVyjGm6B4FWMH5gm>), collection `avis` (`etat` ok ou revoir, `note`), corriger, niveau suivant.
+- **En attente de David** : (1) relire la page de 1re spé, un niveau à la fois ; (2) lancer le report des lignes « Source » de
+  1re spé en base (30 exercices, `scripts/classiques/corriger.ts`, commande au journal) ; (3) « La datation au carbone 14 » :
+  la phrase « En réalité, la mesure indique une proportion comprise entre 52 % et 54 % » est fausse (mesure publiée : 4550 ans
+  BP, soit environ 57 % ; 53 % correspond à l'âge corrigé), reformulation proposée.
 - **Chercher un doublon** : dans `exercise_versions.variations` ; `exercises.search_text` ne contient que le titre et la source.
 - **Pièges** : la base refuse la case « Hors programme » et un point du programme ensemble : retirer les points d'abord.
   Défauts du PDF contournés dans les textes : V372 à V374 (`v_nu_n`, `\phantom`, `\varphi`). Un même titre de fiche
   (« Suites · Grands classiques ») est permis à deux niveaux, pas deux fois au même niveau.
-- **Worktree / branche** : aucun (retirés au merge de #4564).
+- **Worktree / branche** : aucun (retirés après #4677).
 
 ## But
 
@@ -164,3 +167,21 @@ aucun en Tle expertes ni en techno (`/chapitres-niveau` d'abord).
   loin (terminale) » se font avec les outils de 1re et restent « 1re spé » ; « Dériver une fonction composée avec une
   fonction affine » `4c1eea1a` et « Parité et périodicité » `e4ea47ab` reçoivent une explication et leurs points de Terminale
   (`scripts/classiques/marquer-possible-aussi-1spe.ts`, lancé par David).
+
+### Sources des énoncés de 1re spé (2026-12-26)
+
+- La règle « les sources sont écrites dans l'exercice » date du 2026-12-26, après l'écriture de la 1re spé : 34 lignes
+  « Source » ajoutées à 30 exercices, dans chaque version et les deux langues. Un simple nom (formule de Binet, flocon de
+  Koch) n'est pas un fait à sourcer.
+- Report en base : `pnpm tsx scripts/classiques/corriger.ts --avant f20126871c data/fiches/classiques-1spe-* --publier`.
+  Simulation sur la prod : 30 à écrire, aucun retouché depuis sa création. Essai local : écriture, rejeu sans effet, refus
+  d'un texte retouché ou d'une fiche déjà donnée à des élèves (revue `code-reviewer`).
+- Les fiches de Terminale spé, de 2de et de Terminale comp. ont été écrites en grande partie avant la règle : même passage à
+  faire à la relecture de chaque niveau.
+- Références confirmées en ligne en partie seulement. De mémoire, à vérifier : Kepler, L'Hôpital, Pappus, Robson, Delambre,
+  Al-Khwârizmî, Cardan, Bombelli, Aristote, Archimède, Héron, Plofker.
+- Carbone 14, question 5 guidée, reformulation proposée à David (sans réponse) : « Une mesure n'est jamais exacte. On suppose
+  maintenant que la proportion est comprise entre 52 % et 54 %. » Calculs et corrigé inchangés ; français et anglais.
+- **Page de relecture, recette** : par exercice et variante, `WorksheetGenerator` (énoncé, corrigé), page Typst de 10,5 cm sans
+  en-tête, `compile-prod.mjs`, `pdftoppm`, WebP, un JSON d'images par fiche (`w/<id>.json`) ; capacité `db`, accès propriétaire.
+  Scripts hors du dépôt, dans le scratchpad de la session du 2026-12-26 (`gen/`), qui peut disparaître.

@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V419 · L276 · M82 · C72 · D64 · T62 · E125
+Derniers numéros : V419 · L276 · M82 · C72 · D65 · T62 · E125
 
 ## Écarts
 
@@ -907,3 +907,4 @@ Derniers numéros : V419 · L276 · M82 · C72 · D64 · T62 · E125
 - V419 · bug visible · mathAST · .intégrer 1/\sqrt[5]{x^2} de -1 à 1 rend −5/3 ⁵√((−1)³) + 5/3 au lieu de 10/3 : la racine cinquième d’un cube négatif n’est pas calculée. Valeur juste. Relevé pendant V271 (mathast-divers-2, #4675), ajouté à la demande de David, 2026-12-26 · preuve : à la main · à faire
 - L275 · bug latent · calculatrice · K7-N3 (`calculatrice.svelte.test.ts`) : la question « Remplacer f ? » ne paraît pas en 10 s après la seconde saisie `f(x)=0{Enter}` ; rouge au hasard en CI (run 51683385430, 2026-12-24, issue #4573), récidive de L206. #4607 (L266) attend le vrai focus avant la PREMIÈRE saisie seulement ; rien ne prouve que la seconde soit couverte. Chercher la cause, ne pas élargir l’attente · preuve : à la main · à faire
 - L276 · bug latent · migrations · pnpm migration:horodatage peut rendre un horodatage déjà pris, et son test (garde-migrations-horodatage, « une seconde déjà prise est sautée ») rougit parfois la CI : sous pipefail, « printf | grep -q » échoue quand grep ferme le tube avant la fin (reproduit 1 fois sur 200 avec 2 000 lignes) ; lire la liste par <<< au lieu du tube · preuve : commande `f=scripts/garde-migrations-horodatage.sh; test -f "$f" && ! grep -q "| grep -qx" "$f"` · à faire
+- D65 · décision produit · sécurité · Les comptes connectés gardent les droits INSERT, UPDATE, DELETE sur gidouilles_activity, reward_events et vip_cards_activity ; seule l'absence de policy d'écriture les arrête. Les retirer, comme pour notifications (L268). Relevé par l'audit de #4676. · preuve : à la main · à faire

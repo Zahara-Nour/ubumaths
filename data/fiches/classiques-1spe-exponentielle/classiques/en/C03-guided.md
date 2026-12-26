@@ -1,5 +1,7 @@
 We invest €~1~ for one year, at an annual rate of $100\%$. If the bank pays the interest all at once, we have €~2~ at the end of the year. Jacob Bernoulli wondered what happens when the interest is paid more often: the year is split into ~n~ equal periods and, at the end of each one, the capital increases by the fraction ~1/n~ of its value. Do we become rich if the bank pays the interest every second?
 
+Source: J. Bernoulli, "Quaestiones nonnullae de usuris", Acta Eruditorum, May 1690.
+
 For every integer ~n>=1~, let ~u_n~ be the capital, in euros, at the end of the year.
 
 1. First calculations.

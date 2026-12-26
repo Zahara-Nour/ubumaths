@@ -54,3 +54,5 @@ texte(1.45, 0.7, "dₜ")
    b. Let $(a\,;b\,;c)$ be a Pythagorean triple. Show that the number ~t~ associated with the point $\left(\dfrac{a}{c}\,;\dfrac{b}{c}\right)$ is $t=\dfrac{b}{a+c}$, and that ~0<t<1~.
    c. Deduce that every Pythagorean triple is proportional to a triple from question 3) b).
    d. Find ~p~ and ~q~ for the triple $(21\,;20\,;29)$, then for the triple $(119\,;120\,;169)$. The latter corresponds to the first row of the Babylonian tablet Plimpton 322, engraved around 1800 BC.
+
+      Source: E. Robson, "Neither Sherlock Holmes nor Babylon: A Reassessment of Plimpton 322", Historia Mathematica, 2001.

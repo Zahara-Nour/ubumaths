@@ -1,5 +1,7 @@
 The diagonals of a regular pentagon form a five-pointed star, which tradition associates with the Pythagoreans. They also give the exact value of $\cos 36^\circ$. Consider a regular pentagon ~ABCDE~ with side ~1~, inscribed in a circle with centre ~O~. Its diagonals all have the same length: let ~x=AC=AD~. The bisector of the angle $\widehat{ACD}$ meets $[AD]$ at ~F~.
 
+Source: Lucian of Samosata, A Slip of the Tongue in Greeting.
+
 ```figure
 fenetre: -4 ; 4 ; -3.5 ; 4.1
 taille: moyenne

@@ -1,5 +1,7 @@
 In the 16th century, the Italian mathematician Cardano looks for two numbers whose sum is ~10~ and whose product is ~40~. They would be the solutions of the equation ~x^2-10x+40=0~, whose discriminant is ~-60~: no real number works. Another Italian, Bombelli, whose *Algebra* is published in 1572, dares to calculate with a number whose square is ~-1~. Today this number is written $i$.
 
+Sources: G. Cardano, Ars magna, 1545; R. Bombelli, L'Algebra, 1572.
+
 **The rules of calculation (assumed)**
 
 - There is a set of numbers, the **complex numbers**, which contains all the real numbers and a number $i$ such that $i^2=-1$.

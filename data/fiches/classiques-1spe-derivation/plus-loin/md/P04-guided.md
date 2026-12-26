@@ -1,5 +1,7 @@
 La **règle de L'Hôpital** porte le nom du marquis de L'Hôpital, auteur du premier manuel de calcul différentiel (1696), qui la devait à Jean Bernoulli. Elle utilise les dérivées pour étudier certains quotients.
 
+Sources : G. de L'Hôpital, Analyse des infiniment petits pour l'intelligence des lignes courbes, 1696 ; correspondance de Jean Bernoulli, publiée en 1955.
+
 **Limite en un nombre.** Soit ~a~ un nombre et ~q~ une fonction définie près de ~a~, mais pas forcément en ~a~. Si $q(x)$ se rapproche autant qu'on veut d'un nombre ~L~ quand ~x~ se rapproche de ~a~ sans être égal à ~a~, on dit que ~L~ est la **limite** de ~q~ en ~a~, et on écrit :
 
 $$\lim_{x\to a}q(x)=L$$

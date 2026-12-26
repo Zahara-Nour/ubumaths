@@ -37,3 +37,5 @@ segment(B, M, couleur="bleu", epaisseur=2)
    d. Retrouver le résultat de la question 3) c).
 
 Ces cercles sont appelés **cercles d'Apollonius**, du nom d'un mathématicien grec de l'Antiquité.
+
+Source : Pappus d'Alexandrie, Collection mathématique, livre VII, qui décrit un traité perdu d'Apollonius, les Lieux plans.

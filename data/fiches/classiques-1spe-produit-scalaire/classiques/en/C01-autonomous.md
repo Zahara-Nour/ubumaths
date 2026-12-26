@@ -1,5 +1,7 @@
 In the 1st century, Heron of Alexandria proved a formula that gives the area of a triangle from its three sides, without measuring any height or angle. In a triangle ~ABC~, let ~a=BC~, ~b=CA~, ~c=AB~, let ~S~ be the area and let $p=\dfrac{a+b+c}{2}$ be the semi-perimeter.
 
+Source: Heron of Alexandria, Metrica, Book I.
+
 **Reminder**: $S=\dfrac{1}{2}ab\sin\gamma$, where $\gamma$ is the angle at the vertex ~C~.
 
 1. In this question, ~a=13~, ~b=14~ and ~c=15~. Calculate $\cos\gamma$, then the exact value of ~S~.

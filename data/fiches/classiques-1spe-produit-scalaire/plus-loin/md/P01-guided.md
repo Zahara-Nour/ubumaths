@@ -61,4 +61,7 @@ $$\begin{align*} \vec{u}\cdot\vec{v} &= xx'+yy'+zz' \\ \|\vec{u}\| &= \sqrt{x^2+
    b. On note $\theta$ l'angle entre deux liaisons quelconques et ~r~ la longueur commune des quatre liaisons. En calculant $\overrightarrow{OA}\cdot(\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD})$ de deux façons, démontrer que $1+3\cos\theta=0$. Comparer avec la question 2) b).
 5. Deux conséquences.
    a. Dans le méthane, une liaison mesure environ ~109~ pm (un picomètre, noté pm, vaut $10^{-12}$ m). Avec la formule d'Al-Kashi dans le triangle $AOB$, calculer la distance entre deux atomes d'hydrogène, au picomètre près.
+
+      Source : NIST, Computational Chemistry Comparison and Benchmark Database ; valeur arrondie.
+
    b. Les arêtes $[AB]$ et $[CD]$ du tétraèdre n'ont aucun point commun. Démontrer que les vecteurs $\overrightarrow{AB}$ et $\overrightarrow{CD}$ sont pourtant orthogonaux.

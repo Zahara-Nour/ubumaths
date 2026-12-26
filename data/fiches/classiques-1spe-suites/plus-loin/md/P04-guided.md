@@ -1,5 +1,7 @@
 Un cercle de rayon ~1~ a pour demi-périmètre $\pi$. Archimède a eu l'idée de coincer ce cercle entre deux polygones réguliers : l'un **inscrit** (ses sommets sont sur le cercle), l'autre **circonscrit** (ses côtés touchent le cercle). Il part de deux hexagones, puis double le nombre de côtés.
 
+Source : Archimède, De la mesure du cercle.
+
 ```figure
 fenetre: -1.3 ; 1.3 ; -1.15 ; 1.15
 description: Un cercle de rayon 1, un hexagone régulier inscrit dans ce cercle et un hexagone régulier circonscrit, dont les côtés touchent le cercle.

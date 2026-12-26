@@ -61,4 +61,7 @@ $$\begin{align*} \vec{u}\cdot\vec{v} &= xx'+yy'+zz' \\ \|\vec{u}\| &= \sqrt{x^2+
    b. Let $\theta$ be the angle between any two bonds and ~r~ the common length of the four bonds. By working out $\overrightarrow{OA}\cdot(\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD})$ in two ways, prove that $1+3\cos\theta=0$. Compare with question 2) b).
 5. Two consequences.
    a. In methane, a bond is about ~109~ pm long (one picometre, written pm, is $10^{-12}$ m). Using the cosine rule in triangle $AOB$, work out the distance between two hydrogen atoms, to the nearest picometre.
+
+      Source: NIST, Computational Chemistry Comparison and Benchmark Database; rounded value.
+
    b. The edges $[AB]$ and $[CD]$ of the tetrahedron have no point in common. Prove that the vectors $\overrightarrow{AB}$ and $\overrightarrow{CD}$ are nevertheless orthogonal.

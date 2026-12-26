@@ -37,5 +37,8 @@ Soit $F$ et $F'$ deux points distincts et ~a~ un réel tel que $2a>FF'$. L'**ell
    a. Soit $P(x\,;y)$ un point du plan et $Q\left(x\,;\dfrac{3y}{5}\right)$. Démontrer que $P$ est sur $\mathcal{C}$ si et seulement si $Q$ est sur l'ellipse. Comment obtient-on l'ellipse à partir du cercle ?
    b. On découpe le disque de rayon ~5~ en bandes verticales très fines, presque rectangulaires. Que deviennent la largeur et la hauteur de chaque bande quand on aplatit le disque ? On admet que l'aire de l'intérieur de l'ellipse s'obtient ainsi. Calculer cette aire, en m², au dixième près.
 5. Une comète. L'orbite de la comète de Halley est à peu près une ellipse dont le Soleil occupe un foyer $F$, avec $a\approx17.8$ et $c\approx17.2$. L'unité est l'unité astronomique (ua), la distance moyenne de la Terre au Soleil. On choisit le repère comme à la question 3) : le Soleil est en $F(c\,;0)$.
+
+   Source : NASA, Jet Propulsion Laboratory, Small-Body Database ; valeurs arrondies.
+
    a. Avec la formule $MF=a-\dfrac{cx}{a}$, déterminer entre quelles valeurs varie $MF$ quand $M$ parcourt l'ellipse.
    b. Calculer la plus petite et la plus grande distance de la comète au Soleil.

@@ -37,5 +37,8 @@ Let $F$ and $F'$ be two distinct points and ~a~ a real number such that $2a>FF'$
    a. Let $P(x\,;y)$ be a point of the plane and $Q\left(x\,;\dfrac{3y}{5}\right)$. Prove that $P$ lies on $\mathcal{C}$ if and only if $Q$ lies on the ellipse. How do we obtain the ellipse from the circle?
    b. We cut the disc of radius ~5~ into very thin vertical strips, which are almost rectangular. What happens to the width and the height of each strip when the disc is flattened? We assume that the area inside the ellipse is obtained in this way. Work out this area, in m², to one decimal place.
 5. A comet. The orbit of Halley's comet is roughly an ellipse with the Sun at one focus $F$, with $a\approx17.8$ and $c\approx17.2$. The unit is the astronomical unit (au), the average distance from the Earth to the Sun. We choose the coordinate system as in question 3): the Sun is at $F(c\,;0)$.
+
+   Source: NASA, Jet Propulsion Laboratory, Small-Body Database; rounded values.
+
    a. Using the formula $MF=a-\dfrac{cx}{a}$, find the values between which $MF$ varies as $M$ moves along the ellipse.
    b. Work out the smallest and the greatest distance from the comet to the Sun.

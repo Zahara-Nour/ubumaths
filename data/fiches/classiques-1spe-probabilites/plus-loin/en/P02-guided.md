@@ -1,5 +1,7 @@
 The variance measures how spread out a random variable is around its expected value. What does it tell us about the probability of being far from the expected value? Irénée-Jules Bienaymé and Pafnuty Chebyshev, two 19th-century mathematicians, gave an answer that holds for all random variables.
 
+Sources: I.-J. Bienaymé, Comptes rendus de l'Académie des sciences, 1853; P. Chebyshev, "Des valeurs moyennes", Journal de mathématiques pures et appliquées, 1867.
+
 Let ~X~ be a random variable that takes a finite number of values, with expected value $\mu$ and variance ~V(X)~. Let $\delta$ be a strictly positive number.
 
 **The event studied.** We are interested in the event "~X~ is at a distance of at least $\delta$ from $\mu$", that is "$X\leqslant\mu-\delta$ or $X\geqslant\mu+\delta$". The distance between the numbers ~X~ and $\mu$ is the absolute value of their difference, $|X-\mu|$. So the event is written $|X-\mu|\geqslant\delta$.
