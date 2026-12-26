@@ -30,7 +30,8 @@ import type { TestAnswerResult, TestResult } from '#lib/types/test.ts';
 import { workListSchema } from '#lib/server/validation/bug-reports.ts';
 import { resolvedMarkdown } from '#lib/ubumark/index.ts';
 import { problemReport } from '../problem-report.svelte.ts';
-import { currentWork, questionWork } from '../work-in-progress.svelte.ts';
+import { questionWork } from '../question-work.ts';
+import { currentWork } from '../work-in-progress.svelte.ts';
 
 const ATTEMPT = '550e8400-e29b-41d4-a716-446655440010';
 const LINK = 'Un souci avec cette correction ?';

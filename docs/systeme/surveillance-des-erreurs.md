@@ -415,7 +415,9 @@ _Vérifié le 2026-12-08._
   vérifie).
 - **Travail en cours** (`work-in-progress.svelte.ts`, `session_context.work`) : `QuestionCard`,
   `FlashCard`, `ExerciseDisplay`, la fenêtre d'un exercice de fiche et la page d'un exercice Python se
-  déclarent par `provideWorkInProgress`. Relevé **à l'ouverture** du panneau (`openProblemReport`),
+  déclarent par `provideWorkInProgress`. ⚠️ Ce fichier est chargé par **toutes** les pages (bouton de la
+  barre du haut) : ce qui lit une question vit dans `question-work.ts`, importé par ses cartes seulement
+  (sinon 542 Ko de moteur de maths partout ; garde : `socle-sans-moteur-de-maths.test.ts`). Relevé **à l'ouverture** du panneau (`openProblemReport`),
   pas à l'envoi : un chrono peut faire passer à la question suivante. Plusieurs questions à l'écran :
   celle que l'élève a touchée en dernier, sinon les plus centrées (4 au plus). Identifiant, titre, graine et
   variation redonnent le tirage ; réponse case par case (texte des choix cochés), 10 000 caractères par question, absente si rien

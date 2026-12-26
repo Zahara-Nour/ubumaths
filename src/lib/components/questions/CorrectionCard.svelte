@@ -74,10 +74,8 @@
 	import LexiconToggle from './LexiconToggle.svelte';
 	import LexiconOff from '#lib/components/markdown/LexiconOff.svelte';
 	import ReportProblemButton from '#lib/components/bug-reports/ReportProblemButton.svelte';
-	import {
-		provideWorkInProgress,
-		questionWork
-	} from '#lib/components/bug-reports/work-in-progress.svelte.ts';
+	import { provideWorkInProgress } from '#lib/components/bug-reports/work-in-progress.svelte.ts';
+	import { questionWork } from '#lib/components/bug-reports/question-work.ts';
 	import type { QuestionSource } from '#lib/types/bug-reports.ts';
 
 	// Props
