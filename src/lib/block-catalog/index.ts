@@ -32,6 +32,7 @@ import { calculEntry } from './calcul';
 import { robotEntry } from './robot';
 import { labyrintheEntry } from './labyrinthe';
 import { rayerEntry } from './rayer';
+import { traverserEntry } from './traverser';
 import { yohakuEntry } from './yohaku';
 import { tableurEntry } from './tableur';
 import { echiquierEntry } from './echiquier';
@@ -74,6 +75,7 @@ export const BLOCK_CATALOG: BlockCatalogEntry[] = [
 	robotEntry,
 	labyrintheEntry,
 	rayerEntry,
+	traverserEntry,
 	yohakuEntry,
 	tableurEntry,
 	echiquierEntry,

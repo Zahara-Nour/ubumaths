@@ -79,6 +79,8 @@ import { parseLabyrintheContent } from '#lib/ubumark/parser/labyrinthe-parser.ts
 import { expectedLabyrintheAnswer } from '#lib/ubumark/utils/labyrinthe-answer.ts';
 import { parseRayerContent } from '#lib/ubumark/parser/rayer-parser.ts';
 import { expectedRayerAnswer } from '#lib/ubumark/utils/rayer-answer.ts';
+import { parseTraverserContent } from '#lib/ubumark/parser/traverser-parser.ts';
+import { expectedTraverserAnswer } from '#lib/ubumark/utils/traverser-answer.ts';
 import { parseYohakuContent } from '#lib/ubumark/parser/yohaku-parser.ts';
 import { expectedYohakuAnswer } from '#lib/ubumark/utils/yohaku-answer.ts';
 import { parseTableurContent } from '#lib/ubumark/parser/tableur-parser.ts';
@@ -220,6 +222,15 @@ export function buildAnswerOf(
 			return { errors: node.errors.map((e) => e.message) };
 		}
 		return { answer: expectedRayerAnswer(node.spec) };
+	}
+	if (kind === 'traverser') {
+		// Grille à traverser : la grille et le bon chemin (le juge refait le calcul)
+		const node = parseTraverserContent(source);
+		if (node.caseIndex !== undefined) return { errors: [CASE_IS_AUTOMATIC] };
+		if (node.errors.length > 0 || node.spec === null) {
+			return { errors: node.errors.map((e) => e.message) };
+		}
+		return { answer: expectedTraverserAnswer(node.spec) };
 	}
 	if (kind === 'motif') {
 		// Motif à continuer : la dernière étape du bloc, recadrée (jugée à une translation près)

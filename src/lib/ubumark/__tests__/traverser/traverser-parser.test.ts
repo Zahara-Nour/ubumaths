@@ -6,6 +6,7 @@ import {
 	findTraverserBlocks,
 	parseTraverserContent
 } from '../../parser/traverser-parser';
+import { expectedTraverserAnswer } from '../../utils/traverser-answer';
 import { parseMarkdown } from '../../parser';
 import { createRandomSource } from '#lib/utils/random.ts';
 
@@ -67,6 +68,20 @@ describe('réglages lus', () => {
 	});
 });
 
+describe('graine figée', () => {
+	it('la graine 7 donne toujours cette grille (une série imprimée ne change pas)', () => {
+		const spec = lire(
+			'grille: 3 x 3',
+			'opérations: +, −, ×, carré',
+			'contrôles: comparaison, distance',
+			'graine: 7'
+		).spec!;
+		expect(expectedTraverserAnswer(spec)).toMatchInlineSnapshot(
+			`"{"colonnes":3,"depart":3,"cible":72,"cases":["*3","|5|3","+7",">=1","*3","+9","+5","^2","*2"],"chemin":"1,1 2,1 2,2 2,3 3,3"}"`
+		);
+	});
+});
+
 describe('refus, en français', () => {
 	it.each([
 		[['traverser: oui'], /il manque la ligne grille/],
@@ -74,9 +89,9 @@ describe('refus, en français', () => {
 		[['grille: 5 x 3'], /de 2 à 4 colonnes et de 2 à 4 lignes/],
 		[['grille: 1 x 3'], /de 2 à 4 colonnes/],
 		[['grille: 3 x 3', 'opérations: +, racine'], /opération « racine » inconnue/],
-		[['grille: 3 x 3', 'opérations:'], /opération « » inconnue/],
-		[['grille: 3 x 3', 'opérations: +, +'], /opération « \+ » écrite deux fois/],
-		[['grille: 3 x 3', 'opérations: ×, carré'], /il faut + ou −/],
+		[['grille: 3 x 3', 'opérations:'], /il manque un mot dans la liste/],
+		[['grille: 3 x 3', 'opérations: +, +'], /« \+ » écrite deux fois/],
+		[['grille: 3 x 3', 'opérations: ×, carré'], /il faut \+ ou −/],
 		[['grille: 3 x 3', 'contrôles: premier'], /contrôle « premier » inconnu/],
 		[['grille: 3 x 3', 'contrôles: aucun, multiple'], /« aucun » ne va avec rien d’autre/],
 		[['grille: 2 x 2', 'contrôles: multiple'], /grille trop petite pour des contrôles/],
@@ -102,15 +117,15 @@ describe('repérage et graines', () => {
 	const BLOC = '```traverser\ngrille: 3 x 3\ntraverser: oui\n```';
 
 	it('bloc du document lu comme nœud, avec sa suite', () => {
-		const { ast } = parseMarkdown(`Avant.\n\n${BLOC}\n\nAprès.`);
-		expect(ast!.children.map((n) => n.type)).toEqual(['paragraph', 'traverser', 'paragraph']);
+		const ast = parseMarkdown(`Avant.\n\n${BLOC}\n\nAprès.`);
+		expect(ast.children.map((n) => n.type)).toEqual(['paragraph', 'traverser', 'paragraph']);
 	});
 
 	it('bloc non fermé : en erreur, la suite est gardée', () => {
-		const { ast } = parseMarkdown('```traverser\ngrille: 3 x 3\n\nAprès.');
-		const bloc = ast!.children[0];
+		const ast = parseMarkdown('```traverser\ngrille: 3 x 3\n\nAprès.');
+		const bloc = ast.children[0];
 		expect(bloc.type === 'traverser' && bloc.errors[0].message).toMatch(/bloc non fermé/);
-		expect(ast!.children).toHaveLength(2);
+		expect(ast.children).toHaveLength(2);
 	});
 
 	it('seuls les blocs `traverser: oui` sont des questions ; en retrait : signalés', () => {

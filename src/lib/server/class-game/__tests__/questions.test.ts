@@ -259,13 +259,13 @@ describe('défis écartés du tirage', () => {
 		expect(noQuestionMessage(tirage)).toBe("Cette série n'a pas de question à corriger");
 	});
 
-	it('les blocs de défi : rayer, labyrinthe, tortue, motif, robot ; pas les autres gestes', () => {
+	it('les blocs de défi : rayer, traverser, labyrinthe, tortue, motif, robot ; pas les autres gestes', () => {
 		const instance = (construire: string) =>
 			({
 				...QUESTION,
 				blanks: [{ expectedAnswer: '5', type: 'math', construire }]
 			}) as QuestionInstance;
-		for (const kind of ['rayer', 'labyrinthe', 'tortue', 'motif', 'robot']) {
+		for (const kind of ['rayer', 'traverser', 'labyrinthe', 'tortue', 'motif', 'robot']) {
 			expect(challengeKindsOf(instance(kind))).toEqual([kind]);
 		}
 		for (const kind of ['yohaku', 'echiquier', 'line', 'horloge', 'collection']) {

@@ -137,6 +137,12 @@ import {
 } from './labyrinthe-parser';
 import { findRayerBlocks, parseRayer, parseRayerContent, isRayerBlockStart } from './rayer-parser';
 import {
+	findTraverserBlocks,
+	parseTraverser,
+	parseTraverserContent,
+	isTraverserBlockStart
+} from './traverser-parser';
+import {
 	findYohakuBlocks,
 	parseYohaku,
 	parseYohakuContent,
@@ -623,6 +629,7 @@ function parseBlocks(
 	const robotBlocks = findRobotBlocks(lines);
 	const labyrintheBlocks = findLabyrintheBlocks(lines);
 	const rayerBlocks = findRayerBlocks(lines);
+	const traverserBlocks = findTraverserBlocks(lines);
 	const yohakuBlocks = findYohakuBlocks(lines);
 	const tableurBlocks = findTableurBlocks(lines);
 	const echiquierBlocks = findEchiquierBlocks(lines);
@@ -667,6 +674,7 @@ function parseBlocks(
 		{ ranges: robotBlocks, parse: parseRobot, language: 'robot' },
 		{ ranges: labyrintheBlocks, parse: parseLabyrinthe, language: 'labyrinthe' },
 		{ ranges: rayerBlocks, parse: parseRayer, language: 'rayer' },
+		{ ranges: traverserBlocks, parse: parseTraverser, language: 'traverser' },
 		{ ranges: yohakuBlocks, parse: parseYohaku, language: 'yohaku' },
 		{ ranges: tableurBlocks, parse: parseTableur, language: 'tableur' },
 		{ ranges: echiquierBlocks, parse: parseEchiquier, language: 'echiquier' },
@@ -757,6 +765,7 @@ function parseBlocks(
 			...robotBlocks,
 			...labyrintheBlocks,
 			...rayerBlocks,
+			...traverserBlocks,
 			...yohakuBlocks,
 			...tableurBlocks,
 			...echiquierBlocks,
@@ -793,6 +802,7 @@ function parseBlocks(
 			...findRobotBlocks(originalLines),
 			...findLabyrintheBlocks(originalLines),
 			...findRayerBlocks(originalLines),
+			...findTraverserBlocks(originalLines),
 			...findYohakuBlocks(originalLines),
 			...findTableurBlocks(originalLines),
 			...findEchiquierBlocks(originalLines),
@@ -2035,6 +2045,12 @@ const SPECIAL_BLOCK_KINDS = [
 		language: 'rayer'
 	},
 	{
+		is: isTraverserBlockStart,
+		find: findTraverserBlocks,
+		parse: parseTraverser,
+		language: 'traverser'
+	},
+	{
 		is: isYohakuBlockStart,
 		find: findYohakuBlocks,
 		parse: parseYohaku,
@@ -2374,6 +2390,10 @@ function parseContentWithCodeBlocks(
 			// Grille à rayer dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans
 			// case (bloc en retrait), l'élève n'y répond pas
 			blocks.push(parseRayerContent(restoreMathPlaceholders(code, placeholders)));
+		} else if (language === 'traverser') {
+			// Grille à traverser dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans
+			// case (bloc en retrait), l'élève n'y répond pas
+			blocks.push(parseTraverserContent(restoreMathPlaceholders(code, placeholders)));
 		} else if (language === 'python-a-ecrire') {
 			// Programme Python dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans
 			// case (bloc en retrait), l'élève n'y répond pas

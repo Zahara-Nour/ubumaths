@@ -601,6 +601,7 @@ export type { CalculNode } from './calcul';
 export type { RobotNode } from './robot';
 export type { LabyrintheNode } from './labyrinthe';
 export type { RayerNode } from './rayer';
+export type { TraverserNode } from './traverser';
 export type { YohakuNode } from './yohaku';
 export type { TableurNode } from './tableur';
 export type { EchiquierNode } from './echiquier';
@@ -635,6 +636,7 @@ import type { CalculNode } from './calcul';
 import type { RobotNode } from './robot';
 import type { LabyrintheNode } from './labyrinthe';
 import type { RayerNode } from './rayer';
+import type { TraverserNode } from './traverser';
 import type { YohakuNode } from './yohaku';
 import type { TableurNode } from './tableur';
 import type { EchiquierNode } from './echiquier';
@@ -682,6 +684,7 @@ export type BlockNode =
 	| RobotNode
 	| LabyrintheNode
 	| RayerNode
+	| TraverserNode
 	| YohakuNode
 	| TableurNode
 	| EchiquierNode

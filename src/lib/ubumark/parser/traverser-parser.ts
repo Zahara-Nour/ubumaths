@@ -237,6 +237,7 @@ function lireSortes<T>(
 ): T[] {
 	const lues = new Set<T>();
 	for (const mot of value.split(',').map((m) => m.trim())) {
+		if (mot === '') throw new LineError('il manque un mot dans la liste (sépare par des virgules)');
 		const sorte = connues.get(sansAccent(mot.toLowerCase()));
 		if (sorte === undefined) throw new LineError(inconnue(mot));
 		if (lues.has(sorte)) throw new LineError(`« ${mot} » écrite deux fois`);
@@ -317,7 +318,7 @@ export function parseTraverserContent(source: string): TraverserNode {
 					);
 					if (!r.operations.includes('+') && !r.operations.includes('-')) {
 						throw new LineError(
-							'opérations : il faut + ou −, sinon presque toutes les grilles se ressemblent'
+							'opérations : il faut + ou − (sans eux, presque aucune grille n’a un seul bon chemin)'
 						);
 					}
 					break;

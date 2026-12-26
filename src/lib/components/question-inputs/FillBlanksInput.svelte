@@ -92,6 +92,7 @@
 	import RobotCode from '#lib/components/markdown/nodes/RobotCode.svelte';
 	import Labyrinthe from '#lib/components/markdown/nodes/Labyrinthe.svelte';
 	import Rayer from '#lib/components/markdown/nodes/Rayer.svelte';
+	import Traverser from '#lib/components/markdown/nodes/Traverser.svelte';
 	import Yohaku from '#lib/components/markdown/nodes/Yohaku.svelte';
 	import Tableur from '#lib/components/markdown/nodes/Tableur.svelte';
 	import Echiquier from '#lib/components/markdown/nodes/Echiquier.svelte';
@@ -268,6 +269,7 @@
 		if (node.type === 'robot') return node.caseIndex !== undefined;
 		if (node.type === 'labyrinthe') return node.caseIndex !== undefined;
 		if (node.type === 'rayer') return node.caseIndex !== undefined;
+		if (node.type === 'traverser') return node.caseIndex !== undefined;
 		if (node.type === 'yohaku') return node.caseIndex !== undefined;
 		if (node.type === 'tableur') return node.caseIndex !== undefined;
 		if (node.type === 'echiquier') return node.caseIndex !== undefined;
@@ -701,7 +703,7 @@
 			// Plan vide : le premier bouton de la réserve ; droite à placer : la droite
 			slot.build
 				.querySelector<HTMLElement>(
-					'.construire-ajouter:not(:disabled), [data-signe-case]:not(:disabled), [role="slider"], [data-ranger-focus]:not(:disabled), [data-associer-focus]:not(:disabled), [data-trous-focus]:not(:disabled), [data-tortue-focus]:not(:disabled), [data-robot-focus]:not(:disabled), [data-labyrinthe-focus]:not(:disabled), [data-rayer-focus]:not(:disabled), math-field[data-yohaku-focus]:not([read-only]), input[data-tableur-focus]:not(:disabled), [data-echiquier-colonne="0"] button:not(:disabled), [data-calcul-focus]:not(:disabled), [data-graduer-focus]:not(:disabled), math-field[data-resolution-focus], math-field[data-parametrique-focus], [data-python-case] .cm-content, .partage-colorier [role="button"]:not([aria-disabled="true"]), .cubes-geste [role="button"]:not([aria-disabled="true"]), .motif-grille [role="button"]:not([aria-disabled="true"]), .cubes-saisie input:not(:disabled), .motif-piles input:not(:disabled), .patron-geste [role="button"]:not([aria-disabled="true"]), .solide-geste [role="button"]:not([aria-disabled="true"])'
+					'.construire-ajouter:not(:disabled), [data-signe-case]:not(:disabled), [role="slider"], [data-ranger-focus]:not(:disabled), [data-associer-focus]:not(:disabled), [data-trous-focus]:not(:disabled), [data-tortue-focus]:not(:disabled), [data-robot-focus]:not(:disabled), [data-labyrinthe-focus]:not(:disabled), [data-rayer-focus]:not(:disabled), [data-traverser-focus]:not(:disabled), math-field[data-yohaku-focus]:not([read-only]), input[data-tableur-focus]:not(:disabled), [data-echiquier-colonne="0"] button:not(:disabled), [data-calcul-focus]:not(:disabled), [data-graduer-focus]:not(:disabled), math-field[data-resolution-focus], math-field[data-parametrique-focus], [data-python-case] .cm-content, .partage-colorier [role="button"]:not([aria-disabled="true"]), .cubes-geste [role="button"]:not([aria-disabled="true"]), .motif-grille [role="button"]:not([aria-disabled="true"]), .cubes-saisie input:not(:disabled), .motif-piles input:not(:disabled), .patron-geste [role="button"]:not([aria-disabled="true"]), .solide-geste [role="button"]:not([aria-disabled="true"])'
 				)
 				?.focus();
 			return;
@@ -1578,6 +1580,36 @@
 					<div data-construire-case={caseIndex}>
 						{#key node.source}
 							<Rayer
+								{node}
+								expected={flashMode ? undefined : expected}
+								answer={{
+									value: state?.value ?? '',
+									isCorrect: flashMode ? null : (state?.isCorrect ?? null),
+									disabled: flashMode || effectiveDisabled,
+									onChange: (value) => handleInputChange(caseIndex, value)
+								}}
+							/>
+						{/key}
+					</div>
+				{/if}
+			{:else if node.type === 'traverser' && node.caseIndex !== undefined && node.spec !== null}
+				<!-- Grille à traverser : l'élève trace son chemin, en texte c'est la réponse -->
+				{@const caseIndex = node.caseIndex}
+				{@const state = inputStates[caseIndex]}
+				{@const expected = blanks[caseIndex]?.expectedAnswer}
+				{#if showCorrectAnswers}
+					<!-- Bonne réponse : le bon chemin et la valeur après chaque case -->
+					<BuildAnswer
+						kind="traverser"
+						source={node.source}
+						answer={null}
+						status="solution"
+						expected={expected === undefined ? undefined : [expected]}
+					/>
+				{:else}
+					<div data-construire-case={caseIndex}>
+						{#key node.source}
+							<Traverser
 								{node}
 								expected={flashMode ? undefined : expected}
 								answer={{

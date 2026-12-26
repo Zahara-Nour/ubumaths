@@ -182,6 +182,13 @@ export {
 
 // Bloc ```rayer
 export { parseRayer, parseRayerContent, findRayerBlocks, isRayerBlockStart } from './rayer-parser';
+// Bloc ```traverser
+export {
+	parseTraverser,
+	parseTraverserContent,
+	findTraverserBlocks,
+	isTraverserBlockStart
+} from './traverser-parser';
 
 // Bloc ```engrenages
 export {

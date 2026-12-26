@@ -242,6 +242,39 @@ describe('buildSerie — grille à rayer (chantier `comptes-mere-ubu`)', () => {
 	});
 });
 
+describe('buildSerie — grille à traverser (chantier `peages`)', () => {
+	it('énoncé : la grille sans case: ; corrigé : la même grille, le bon chemin', () => {
+		const modeles = new Map([
+			[
+				'traverser',
+				modele(
+					'traverser',
+					[
+						'Trouve le chemin.',
+						'',
+						'```traverser',
+						'grille: 3 x 3',
+						'contrôles: multiple',
+						'traverser: oui',
+						'solution: non',
+						'```'
+					].join('\n')
+				)
+			]
+		]);
+		const serie = buildSerie(modeles, [{ templateId: 'traverser', seed: 1 }]);
+		expect(serie.statement).toContain('```traverser');
+		expect(serie.statement).not.toMatch(/case\s*:/);
+		const graine = /graine: (\d+)/.exec(serie.statement)?.[1];
+		expect(graine).toBeDefined();
+		expect(serie.solution).toContain(`graine: ${graine}`);
+		// Une seule ligne solution: (celle de l'auteur, `non`, est retirée)
+		expect(serie.solution.match(/solution\s*:/g)).toEqual(['solution:']);
+		expect(serie.solution).toContain('solution: oui');
+		expect(serie.solution).not.toMatch(/traverser\s*:/);
+	});
+});
+
 describe('buildSerie — grille yohaku à remplir (chantier `outil-yohaku`)', () => {
 	const yohaku = new Map([
 		[
