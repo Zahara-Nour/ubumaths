@@ -22,6 +22,9 @@ and writes that table:
   Size4, become the vertical variants of ( [ { | ⟨ ⌈ ⌊ / √ ∑ ∏ ∐ ∫ ∬ ∭;
 - stacked pieces: the Size4 pieces (⎛ ⎜ ⎝…, ⎷ U+E000 U+E001) and the Size1
   bars become the glyph assemblies of the tallest delimiters and radical;
+- wide accents: the hats and tildes of Main, Size1-4 and AMS, and the \\vec arrow
+  with a longer and longer shaft, become the horizontal variants of U+0302, U+0303
+  and U+20D7 (\\widehat{FMT}, \\overrightarrow{AB});
 - global constants (axis height, rule thicknesses, gaps): those of the KaTeX
   font metrics, i.e. Computer Modern's, which these glyphs were fitted to.
 
@@ -170,6 +173,24 @@ ASSEMBLIES: List[Tuple[str, str, List[Tuple[int, bool]]]] = [
     ("‖", "S1", [(0x2225, True), (0x2225, True)]),
 ]
 
+# Accents larges : (accent, forme à chasse normale, polices de la plus étroite à la plus large).
+# Les accents U+0302 et U+0303 des polices KaTeX ont une chasse nulle et sont dessinés à
+# gauche de l'origine : Typst les posait une demi-largeur trop à gauche (écart V380)
+WIDE_ACCENTS = [
+    (0x0302, 0x02C6, ["Main", "S1", "S2", "S3", "S4", "AMS"]),
+    (0x0303, 0x02DC, ["Main", "S1", "S2", "S3", "S4", "AMS"]),
+]
+VECTOR_ARROW = 0x20D7
+# Flèche de vecteur : largeurs ajoutées à celle de \\vec, et part de droite (la pointe) qui
+# n'est pas étirée
+ARROW_STEP = 100
+ARROW_COUNT = 40
+ARROW_HEAD = 0.55
+# Typst accepte un accent plus court que sa base d'un demi-cadratin : la flèche de « AB »
+# s'arrêtait au milieu du B. La largeur annoncée est réduite d'autant, moins un léger retrait
+HAT_SHORTFALL = 200
+ARROW_SHORTFALL = 300
+
 # Recouvrement minimal entre deux morceaux d'un assemblage
 MIN_CONNECTOR_OVERLAP = 20
 
@@ -295,6 +316,40 @@ class FontBuilder:
         self.order.append(name)
         self.cmap[codepoint] = name
 
+    def stretched_arrow(self, extra: int) -> str:
+        """Flèche de \\vec posée à l'origine, à chasse normale, sa hampe allongée de `extra`."""
+        name = f"Main.vec{extra}"
+        font = self.sources["Main"]
+        source = outline(font.getGlyphSet(), font.getBestCmap()[VECTOR_ARROW])
+        left, width = source.xMin, source.xMax - source.xMin
+        shaft = width * (1 - ARROW_HEAD)
+        scale = (shaft + extra) / shaft
+        coordinates = source.coordinates
+        for index, (x, y) in enumerate(coordinates):
+            x -= left
+            coordinates[index] = (round(x * scale if x < shaft else x + extra), y)
+        source.recalcBounds(None)
+        self.glyphs[name] = source
+        self.metrics[name] = (width + extra, source.xMin)
+        self.order.append(name)
+        return name
+
+    def wide_accents(self) -> Dict[str, List[Tuple[str, int]]]:
+        """Accents à largeurs successives : variantes horizontales de la table MATH."""
+        variants = {}
+        for accent, spacing_form, sources in WIDE_ACCENTS:
+            names = [self.glyph(source, spacing_form) for source in sources]
+            self.cmap[accent] = names[0]
+            variants[names[0]] = [
+                (name, self.metrics[name][0] - HAT_SHORTFALL) for name in names
+            ]
+        arrows = [self.stretched_arrow(index * ARROW_STEP) for index in range(ARROW_COUNT)]
+        self.cmap[VECTOR_ARROW] = arrows[0]
+        variants[arrows[0]] = [
+            (name, self.metrics[name][0] - ARROW_SHORTFALL) for name in arrows
+        ]
+        return variants
+
     def height(self, name: str) -> int:
         pen = BoundsPen(None)
         self.glyphs[name].draw(pen, None)
@@ -316,6 +371,17 @@ class FontBuilder:
         for codepoint in self.sources["Bold"].getBestCmap():
             for target in math_bold_codepoints(chr(codepoint)):
                 self.map(target, "Bold", codepoint)
+        # Variantes grecques ϵ ϑ ϕ ϱ ϖ, et i, j sans point (\\vec{\\imath}), en italique mathématique
+        for target, source, codepoint in (
+            (0x1D716, "MathIt", 0x03F5),
+            (0x1D717, "MathIt", 0x03D1),
+            (0x1D719, "MathIt", 0x03D5),
+            (0x1D71A, "MathIt", 0x03F1),
+            (0x1D71B, "MathIt", 0x03D6),
+            (0x1D6A4, SHANTELL_SOURCE, 0x0131),
+            (0x1D6A5, SHANTELL_SOURCE, 0x0237),
+        ):
+            self.map(target, source, codepoint)
         for char, codepoint in (("N", 0x2115), ("Z", 0x2124), ("Q", 0x211A), ("R", 0x211D), ("C", 0x2102)):
             self.map(codepoint, "AMS", ord(char))
         for codepoint in (0x2A7D, 0x2A7E):
@@ -370,9 +436,9 @@ class FontBuilder:
             if base is not None:
                 assemblies[base] = [records, 0]
 
-        return self.assemble(variants, assemblies)
+        return self.assemble(variants, assemblies, self.wide_accents())
 
-    def assemble(self, variants, assemblies) -> TTFont:
+    def assemble(self, variants, assemblies, wide_accents) -> TTFont:
         font = self.base
         font.setGlyphOrder(self.order)
         font["glyf"].glyphs = dict(self.glyphs)
@@ -425,6 +491,7 @@ class FontBuilder:
             minConnectorOverlap=MIN_CONNECTOR_OVERLAP,
             vertGlyphVariants=variants,
             vertGlyphAssembly=assemblies,
+            horizGlyphVariants=wide_accents,
         )
         return font
 

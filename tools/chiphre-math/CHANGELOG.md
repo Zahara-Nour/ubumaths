@@ -2,6 +2,18 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier.
 
+## [1.24.0] - 2026-12-26
+
+### Corrigé
+
+- Police Typst : chapeau d'angle, tilde et flèche de vecteur aussi larges que leurs lettres (`\widehat{FMT}`, `\overrightarrow{AB}`, V380, V383, V407)
+  - U+0302 et U+0303 : formes à chasse normale de Main, Size1 à Size4 et AMS, en variantes horizontales de la table MATH ; les accents à chasse nulle des polices KaTeX se posaient une demi-largeur trop à gauche
+  - U+20D7 : la flèche de `\vec`, sa hampe allongée de 100 en 100 unités (40 largeurs), pointe intacte
+
+### Ajouté
+
+- Police Typst : ϵ ϑ ϕ ϱ ϖ en italique mathématique ; i et j sans point (U+1D6A4, U+1D6A5), ceux de Shantell
+
 ## [1.23.0] - 2026-12-25
 
 ### Ajouté

@@ -1,7 +1,7 @@
 ---
 title: Écarts, lot typst-formules-3 (V372 à V410)
 date: 2026-12-26
-status: phase 0 posée, attend David
+status: codé, revue puis PR
 ---
 
 # Lot `typst-formules-3` : formules justes à l'écran, fausses au PDF
@@ -10,13 +10,13 @@ status: phase 0 posée, attend David
 
 _Mis à jour le 2026-12-26._
 
-- **État** : les 20 écarts sont reproduits (compilateur de prod, polices d'énoncé et de corrigé). Rien de codé.
-- **Prochaine action** : après le go de David, tests rouges puis code, V374 en premier.
-- **En attente de David** : validation de la phase 0, dont la question des fractions à étages.
-- **Pièges** : `typst-authoring-defects.test.ts` attend `varphi (x)`, à changer avec V374. Polices du corrigé modifiées → changer leur `?v=` (`correction-fonts.ts`), la grasse comprise.
+- **État** : les 20 écarts sont corrigés et vérifiés au rendu (énoncé et corrigé), docs à jour.
+- **Prochaine action** : revue, PR, CI verte, merge, puis clôture du lot (registre, `ecarts-lots.md`, archive).
+- **En attente de David** : rien. Phase 0 validée le 2026-12-26 (« oui »), `\dfrac` imbriquées en taille normale comprises.
+- **Pièges** : polices du corrigé modifiées → changer leur `?v=` (`correction-fonts.ts`), la grasse comprise.
 - **Worktree** : `../ubumaths-wt-ecarts-typst-formules-3`, branche `fix/ecarts-typst-formules-3`.
 
-## Phase 0 : comportements attendus (posée le 2026-12-26)
+## Phase 0 : comportements attendus (validée par David le 2026-12-26)
 
 - **V374** : `\varphi`, `\varepsilon`, `\vartheta`, `\varpi`, `\varrho`, `\varsigma` s'impriment ; le PDF ne casse plus. `\phi` et `\epsilon` ne changent pas.
 - **V372, V396** : `v_nu_n` s'imprime vₙuₙ ; `n\dbinom{n}{n}` s'imprime n suivi du coefficient.
@@ -24,7 +24,7 @@ _Mis à jour le 2026-12-26._
 - **V386, V402** : `\lfloor`, `\rfloor` (et `\lceil`, `\rceil`) deviennent les crochets de partie entière ; `\vec{\imath}`, `\vec{\jmath}` un i et un j sans point sous la flèche.
 - **V403** : `x^23` s'imprime x²3, comme à l'écran ; `x^{23}` ne change pas.
 - **V406** : `\\\frac` dans une matrice : deux lignes, fraction entière.
-- **V404** : `\cfrac` : tous les étages en taille normale. **Question** : même règle pour une `\dfrac` dans une `\dfrac` ?
+- **V404** : `\cfrac` : tous les étages en taille normale. Même règle pour une `\dfrac` dans une `\dfrac`.
 - **V391, V394, V405** : dans un `align*`, binômes, intégrales et fractions en grand, quel que soit le signe de relation. `\dbinom` et `\displaystyle\int` en grand partout. `\binom` au fil du texte ou dans une fraction reste petit (comme à l'écran).
 - **V409** : étiquette de tableau en `\dfrac` : taille normale.
 - **V381** : deux égalités par ligne : deux colonnes séparées.
