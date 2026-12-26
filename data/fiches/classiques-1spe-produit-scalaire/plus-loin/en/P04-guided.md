@@ -1,5 +1,7 @@
 Three towns want to be linked by straight roads that all start from the same junction. Where should this junction be placed to build as little road as possible? In the 17th century, Pierre de Fermat put this problem to Evangelista Torricelli: find the point for which the sum of the distances to the three vertices of a triangle is as small as possible.
 
+Source: V. Viviani, De maximis et minimis, 1659, which publishes Torricelli's solution.
+
 **A new tool.** A **unit vector** is a vector of magnitude ~1~. If $\vec{d}$ is a non-zero vector, we obtain the unit vector $\vec{e}$ with the same direction by dividing $\vec{d}$ by its magnitude: $\vec{e}=\dfrac{1}{\|\vec{d}\|}\,\vec{d}$. A unit vector gives a lower bound for a length: for every vector $\vec{d}$ and every unit vector $\vec{e}$,
 
 $$\vec{d}\cdot\vec{e}\leq\|\vec{d}\|$$

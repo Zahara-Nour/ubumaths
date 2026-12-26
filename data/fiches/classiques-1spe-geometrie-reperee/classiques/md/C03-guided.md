@@ -54,3 +54,5 @@ texte(1.45, 0.7, "dₜ")
    b. Soit $(a\,;b\,;c)$ un triplet pythagoricien. Montrer que le nombre ~t~ associé au point $\left(\dfrac{a}{c}\,;\dfrac{b}{c}\right)$ est $t=\dfrac{b}{a+c}$, et que ~0<t<1~.
    c. En déduire que tout triplet pythagoricien est proportionnel à un triplet de la question 3) b).
    d. Trouver ~p~ et ~q~ pour le triplet $(21\,;20\,;29)$, puis pour le triplet $(119\,;120\,;169)$. Ce dernier correspond à la première ligne de la tablette babylonienne Plimpton 322, gravée vers 1800 avant notre ère.
+
+      Source : E. Robson, « Neither Sherlock Holmes nor Babylon: A Reassessment of Plimpton 322 », Historia Mathematica, 2001.

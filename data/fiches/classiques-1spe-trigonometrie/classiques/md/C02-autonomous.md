@@ -1,5 +1,7 @@
 Les diagonales d'un pentagone régulier forment une étoile à cinq branches, que la tradition associe aux pythagoriciens. Elles donnent aussi la valeur exacte de $\cos 36^\circ$. On considère un pentagone régulier ~ABCDE~ de côté ~1~. Ses diagonales ont toutes la même longueur : on pose ~x=AC=AD~.
 
+Source : Lucien de Samosate, Sur une faute commise en saluant.
+
 ```figure
 fenetre: -4 ; 4 ; -3.5 ; 4.1
 taille: moyenne

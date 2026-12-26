@@ -1,5 +1,7 @@
 Au IXe siècle, à Bagdad, le savant Al-Khwârizmî résout l'équation ~x^2+10x=39~ à l'aide d'une figure. Il part d'un carré de côté ~x~, avec ~x>0~, et lui accole deux rectangles de côtés ~x~ et ~5~. La figure n'est pas à l'échelle.
 
+Source : Al-Khwârizmî, Abrégé du calcul par la restauration et la comparaison, IXe siècle.
+
 ```figure
 fenetre: -0.8 ; 6.8 ; -0.8 ; 6.6
 taille: petite

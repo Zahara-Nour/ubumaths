@@ -1,5 +1,7 @@
 La **méthode de Héron**, du nom de Héron d'Alexandrie, donne des valeurs approchées de $\sqrt{2}$ avec de simples fractions. On part d'un rectangle d'aire ~2~ et on le remplace, étape après étape, par un rectangle de même aire qui ressemble davantage à un carré. Un carré d'aire ~2~ a pour côté $\sqrt{2}$.
 
+Source : Héron d'Alexandrie, Métriques, livre I.
+
 ```figure
 fenetre: -0.4 ; 2.3 ; -0.35 ; 1.65
 description: Un rectangle de côtés 2 et 1 et, en tirets, un carré de côté racine de 2, de même aire.

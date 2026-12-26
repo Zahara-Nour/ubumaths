@@ -1,5 +1,7 @@
 **Heron's method**, named after Heron of Alexandria, gives approximations of $\sqrt{2}$ using simple fractions. We start with a rectangle of area ~2~ and replace it, step after step, by a rectangle of the same area that looks more like a square. A square of area ~2~ has side $\sqrt{2}$.
 
+Source: Heron of Alexandria, Metrica, Book I.
+
 ```figure
 fenetre: -0.4 ; 2.3 ; -0.35 ; 1.65
 description: A rectangle with sides 2 and 1 and, dashed, a square with side root 2, of the same area.

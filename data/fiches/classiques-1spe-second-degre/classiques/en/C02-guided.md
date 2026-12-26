@@ -1,5 +1,7 @@
 In the 9th century, in Baghdad, the scholar Al-Khwarizmi solved the equation ~x^2+10x=39~ with the help of a diagram. He started from a square of side ~x~, with ~x>0~, and attached to it two rectangles with sides ~x~ and ~5~. The diagram is not to scale.
 
+Source: Al-Khwarizmi, The Compendious Book on Calculation by Completion and Balancing, 9th century.
+
 ```figure
 fenetre: -0.8 ; 6.8 ; -0.8 ; 6.6
 taille: petite

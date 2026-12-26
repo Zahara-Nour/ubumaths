@@ -1,5 +1,7 @@
 In the 12th century, the Indian mathematician Bhaskara set his problems as little stories. Here is the one about a swarm of bees.
 
+Source: Bhaskara, Lilavati, 1150; English translation by H. T. Colebrooke, 1817.
+
 A group of bees, whose number is the square root of half the swarm, flies off to a jasmine bush. $\dfrac{8}{9}$ of the swarm stays behind. The last ~2~ bees circle around a lotus flower.
 
 Let ~n~ be the number of bees in the swarm.
@@ -15,5 +17,8 @@ Let ~n~ be the number of bees in the swarm.
    c. Solve this quadratic equation.
    d. One of the solutions is not a solution of the equation of question 1) a). Explain where it comes from.
 3. Another of Bhaskara's problems: the square of one eighth of a troop of monkeys is playing in the forest, and the other ~12~ monkeys are on a hill. Let ~n~ be the number of monkeys.
+
+   Source: Bhaskara, Bijaganita, 1150; English translation by H. T. Colebrooke, 1817.
+
    a. Show that ~n^2-64n+768=0~.
    b. How many monkeys can there be in the troop?

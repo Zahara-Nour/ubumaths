@@ -2,6 +2,8 @@ Two players, A and B, each stake ~32~ pistoles (old gold coins). They play fair 
 
 In 1654, Blaise Pascal and Pierre de Fermat write to each other about this. Their idea: give each player the **expected value** of the amount he would receive if the game continued. Let ~S~ be the amount, in pistoles, that A would receive. A score of 2 to 1 means that A has won ~2~ rounds and B only one.
 
+Source: correspondence between Blaise Pascal and Pierre de Fermat, 1654.
+
 1. The game stops at 2 to 1.
    a. Represent the rest of the game with a tree diagram.
    b. Calculate the probability that A takes the ~64~ pistoles.

@@ -1,5 +1,7 @@
 A living organism constantly renews its carbon-14. When it dies, this supply stops and the carbon-14 gradually disappears. The proportion of carbon-14 left ~t~ years after death is modelled by $p(t)=e^{-\lambda t}$, where $\lambda$ is a strictly positive real number. The **half-life** of carbon-14 is ~5730~ years: after this time, half of it is left.
 
+Source: H. Godwin, "Half-life of Radiocarbon", Nature, 1962.
+
 1. The constant $\lambda$.
    a. Which equation does $\lambda$ satisfy?
    b. Check with a calculator that $\lambda=1.21\times10^{-4}$ works, to within ~0.001~.

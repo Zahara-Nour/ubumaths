@@ -1,5 +1,7 @@
 It is said that a Grand Duke of Tuscany asked Galileo this question. Three fair dice are rolled and ~S~ is the sum of the three numbers obtained. The numbers ~9~ and ~10~ can be written in equally many ways as a sum of three numbers from ~1~ to ~6~. Yet experienced gamblers notice that the sum ~10~ comes up slightly more often than the sum ~9~. Why?
 
+Source: Galileo, Sopra le scoperte dei dadi, in Le Opere di Galileo Galilei, vol. VIII, 1898.
+
 1. The decompositions, ignoring the order.
    a. Write all the ways of obtaining ~9~ as a sum of three numbers from ~1~ to ~6~. For example, ~1+2+6~ and ~6+2+1~ count as only one way.
    b. Do the same for ~10~.

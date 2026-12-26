@@ -1,5 +1,7 @@
 Trois villes veulent se relier par des routes droites qui partent toutes d'un même carrefour. Où placer ce carrefour pour construire le moins de route possible ? Au XVIIe siècle, Pierre de Fermat propose ce problème à Evangelista Torricelli : trouver le point dont la somme des distances aux trois sommets d'un triangle est la plus petite.
 
+Source : V. Viviani, De maximis et minimis, 1659, qui publie la solution de Torricelli.
+
 **Un outil nouveau.** Un vecteur **unitaire** est un vecteur de norme ~1~. Si $\vec{d}$ est un vecteur non nul, on obtient le vecteur unitaire $\vec{e}$ de même direction et de même sens en divisant $\vec{d}$ par sa norme : $\vec{e}=\dfrac{1}{\|\vec{d}\|}\,\vec{d}$. Un vecteur unitaire sert à minorer une longueur : pour tout vecteur $\vec{d}$ et tout vecteur unitaire $\vec{e}$,
 
 $$\vec{d}\cdot\vec{e}\leq\|\vec{d}\|$$
