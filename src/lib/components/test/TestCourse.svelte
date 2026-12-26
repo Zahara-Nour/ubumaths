@@ -43,6 +43,7 @@
 -->
 
 <script lang="ts">
+	import { onMount, untrack } from 'svelte';
 	import { SvelteSet } from 'svelte/reactivity';
 	import { computeTestScore } from '#lib/utils/test-score.ts';
 	import type { TestSession, TestResult, TestAnswerResult } from '#lib/types/test.ts';
@@ -77,6 +78,8 @@
 		onRestart?: () => void;
 		/** « C'est parti ! » cliqué sur la page d'attente */
 		onStart?: () => void;
+		/** « C'est parti ! » déjà cliqué sur l'écran de la page : pas de second écran de départ */
+		autoStart?: boolean;
 		sameQuestions?: boolean;
 		inEvaluation?: boolean;
 		collectOnly?: boolean;
@@ -97,6 +100,7 @@
 		onBack,
 		onRestart,
 		onStart,
+		autoStart = false,
 		sameQuestions = false,
 		inEvaluation = false,
 		collectOnly = false,
@@ -131,9 +135,9 @@
 	/** Racine de la course : son conteneur qui défile est cherché à partir d'elle */
 	let courseRoot = $state<HTMLElement>();
 	// « C'est parti ! » cliqué (entraînement libre) : la course démarre
-	let started = $state(false);
+	let started = $state(untrack(() => autoStart));
 	// Début de la course : au clic ; contrôle, sans page d'attente : celui de la session
-	let startedAt: number | null = null;
+	let startedAt: number | null = untrack(() => autoStart) ? Date.now() : null;
 
 	// Derived
 	let timeLimit = $derived(session.timeLimit || 300); // Default 5 minutes
@@ -154,6 +158,10 @@
 		started = true;
 		onStart?.();
 	}
+
+	onMount(() => {
+		if (autoStart) onStart?.();
+	});
 
 	/**
 	 * Handle answer submission for a specific question

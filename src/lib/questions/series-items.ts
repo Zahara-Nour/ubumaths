@@ -16,12 +16,8 @@ import { generateInstance } from '#lib/questions/generator/instance-generator.ts
 import { excludeCourseCards as withoutCourseCards } from '#lib/questions/course-card.ts';
 import { excludePythonCases as withoutPythonCases } from '#lib/questions/python/python-case.ts';
 import type { GenerationResult, QuestionInstance, QuestionTemplate } from '#lib/questions/types.ts';
-import {
-	drawLineQuestions,
-	emptySeen,
-	MAX_QUESTION_SEED,
-	type SeenQuestions
-} from '#lib/questions/series-draw.ts';
+import { drawLineQuestions, emptySeen, type SeenQuestions } from '#lib/questions/series-draw.ts';
+import { DEFAULT_QUESTION_DELAY_SECONDS, MAX_QUESTION_SEED } from '#lib/questions/series-limits.ts';
 import type { SeriesItem } from '#lib/validation/series.ts';
 import type { ClassroomItem } from '#lib/types/test.ts';
 import { drawOtherViews } from '#lib/questions/series-views.ts';
@@ -61,11 +57,7 @@ interface BuildOptions {
 // CONSTANTS
 // ============================================================================
 
-/** Durée d'une question quand la série n'en donne pas (panier : 20 s) */
-export const DEFAULT_QUESTION_DELAY_SECONDS = 20;
-
-/** Plus grande graine tirée (entier 32 bits positif, borne du schéma de sauvegarde) */
-export { MAX_QUESTION_SEED };
+export { DEFAULT_QUESTION_DELAY_SECONDS, MAX_QUESTION_SEED };
 
 // ============================================================================
 // FUNCTIONS

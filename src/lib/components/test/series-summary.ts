@@ -29,6 +29,16 @@ export function seriesSummary(
 	return `${questions} · ${approximate ? 'environ ' : ''}${duration}`;
 }
 
+/** Résumé d'une série « En classe » : les corrections réglées comptent dans la durée */
+export function classroomSummary(
+	count: number,
+	questionsSeconds: number,
+	settings: { correctionAfterEach: boolean; correctionSeconds: number }
+): string {
+	const correctionsSeconds = settings.correctionAfterEach ? count * settings.correctionSeconds : 0;
+	return seriesSummary(count, questionsSeconds + correctionsSeconds, { approximate: true });
+}
+
 /** Nom de la forme d'un contrôle assigné, tel que l'élève le lit */
 const EVALUATION_FORM_LABELS = {
 	interactive: 'Contrôle blanc',
