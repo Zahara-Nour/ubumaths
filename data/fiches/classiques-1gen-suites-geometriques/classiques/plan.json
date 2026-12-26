@@ -64,12 +64,10 @@
 				"1GEN-028",
 				"1GEN-029",
 				"1GEN-030",
-				"1GEN-031",
 				"1GEN-038",
 				"1GEN-039",
 				"1GEN-043",
 				"1GEN-056",
-				"1GEN-058",
 				"1GEN-061"
 			]
 		},
@@ -110,7 +108,8 @@
 				"terme",
 				"definition",
 				"seuil",
-				"pourcentage"
+				"pourcentage",
+				"croissance"
 			],
 			"themes": [
 				"Suites",
@@ -137,9 +136,11 @@
 			"noeuds": [
 				"croissance",
 				"terme",
-				"arithmetiques",
+				"definition",
 				"representation",
-				"seuil"
+				"seuil",
+				"definitionArith",
+				"termeArith"
 			],
 			"themes": [
 				"Suites",
@@ -171,7 +172,8 @@
 				"croissance",
 				"terme",
 				"variation",
-				"seuil"
+				"seuil",
+				"definition"
 			],
 			"themes": [
 				"Suites",
@@ -181,10 +183,8 @@
 				"1GEN-028",
 				"1GEN-029",
 				"1GEN-030",
-				"1GEN-031",
 				"1GEN-038",
 				"1GEN-039",
-				"1GEN-041",
 				"1GEN-043",
 				"1GEN-044",
 				"1GEN-056",
