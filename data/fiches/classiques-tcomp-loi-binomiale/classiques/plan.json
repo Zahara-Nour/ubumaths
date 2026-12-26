@@ -64,8 +64,7 @@
         "TCOMP-291",
         "TCOMP-363",
         "TCOMP-297",
-        "TCOMP-299",
-        "TCOMP-300"
+        "TCOMP-299"
       ]
     },
     {
@@ -76,6 +75,7 @@
       "category": "application",
       "noeuds": [
         "fluctuation",
+        "expression",
         "esperance",
         "conditionnelles",
         "totales",

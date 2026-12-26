@@ -1,0 +1,10 @@
+In Texas, a **grand jury** of citizens decides whether an accused person should stand trial. In Hidalgo County, ~79.1~% of the inhabitants are Mexican-American; yet, among the ~870~ people summoned for grand juries over ~11~ years, ~339~ were Mexican-American. A defendant, Rodrigo Partida, challenges the composition of the grand jury. In 1977, in the case of Castaneda v. Partida, the Supreme Court of the United States uses the binomial distribution.
+
+The people summoned were not drawn at random. We ask whether the result looks like that of a random draw.
+
+**Decision rule.** A random variable ~X~ follows a binomial distribution. Let ~a~ be the smallest integer such that $P(X\leqslant a)>0.025$ and ~b~ the smallest integer such that $P(X\leqslant b)\geqslant0.975$. Then $P(a\leqslant X\leqslant b)\geqslant0.95$. If the observed value is outside $[a\,;b]$, we reject the model, with a risk of at most about ~5~% of being wrong when it is true. If it is inside, we do not reject it, which does not prove that it is true.
+
+1. We choose ~870~ people at random among the inhabitants of the county, who are very numerous. Let ~X~ be the number of Mexican-American people among them. Justify the choice of a binomial distribution for ~X~. How many standard deviations away from $E(X)$ is the value ~339~? Apply the decision rule.
+2. We choose at random a single grand jury of ~12~ people. For which numbers of Mexican-American people in this jury do we reject the model of a random draw? Do we reject it if there are ~7~ out of ~12~, that is, about ~58~%? What can be said about a proportion of ~58~% among ~870~ people?
+3. To be a juror, a person had to meet conditions: citizenship, age, being able to read and write. The proportion ~p~ of Mexican-American people among the eligible people could therefore be less than ~79.1~%. We now assume that ~X~ follows the distribution $\mathcal{B}(870\,;p)$. With software, apply the rule for ~p=0.5~, ~p=0.43~ and ~p=0.42~. To the nearest hundredth, what is the largest value of ~p~ for which chance can explain the value ~339~?
+4. What do these calculations allow us to rule out? What do they not tell us?
