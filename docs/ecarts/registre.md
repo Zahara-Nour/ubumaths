@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V413 · L274 · M82 · C72 · D64 · T62 · E125
+Derniers numéros : V414 · L274 · M82 · C72 · D64 · T62 · E125
 
 ## Écarts
 
@@ -899,3 +899,4 @@ Derniers numéros : V413 · L274 · M82 · C72 · D64 · T62 · E125
 - L274 · bug latent · python · Exercices Python : dans une seule validation, un programme d'élève peut encore lire la valeur attendue d'un test caché, par deux voies prouvées. (1) Comparateur personnalisé (compareWithCustomScript, runners.ts), qui tourne après l'élève dans le même interpréteur : builtins.isinstance remplacé voit la portée du comparateur ; aucun exercice en prod n'en a un au 2026-12-26. (2) import js : JSON.stringify remplacé voit la valeur attendue d'un cas fixe caché de reference_solution, et sans doute de unit_test, avant redactIfHidden. Remède : fermer js, pyodide_js et run_js au code de l'élève et comparer hors de son worker, ou accepter la limite, comme pour L209 (la configuration part déjà dans la page). Relevé par la revue de sécurité de ecarts-python-3, 2026-12-26. · preuve : à la main · à faire (décision de David : corriger ou accepter la limite)
 - V412 · bug visible · typst · Fiches PDF : une borne d'intégrale nommée d s'imprime en romain, comme le d de dx : \int_c^d f(x)\,\mathrm{d}x montre un d droit en haut du signe, à côté d'un d italique dans le reste de la phrase. Vu dans la fiche « Pour aller plus loin » des lois à densité ; contourné par les bornes r et s. Écran non regardé. · preuve : à la main · à faire
 - V413 · bug visible · interface · Accents manquants : dialogue d'enregistrement d'un fichier Python (PythonSaveDialog.svelte, « Fichier mis a jour », « Fichier sauvegarde ») et aperçu d'une affectation de fiche (assignments/[assignmentId]/preview, « Selectionnez un eleve... ») ; e2e/verifs/fiches.spec.ts et fiches-paquet9.spec.ts attendent ce dernier texte, à changer avec. Vu dans le lot fiches-accent, 2026-12-26 · preuve : commande `! grep -rqE --include='*.svelte' 'Fichier mis a jour|Fichier sauvegarde|Selectionnez un eleve' src` · à faire
+- V414 · bug visible · typst · Fiches PDF : `\!` (espace négative) dans une formule fait échouer tout le PDF (« unknown variable: negthin ») : la conversion écrit `negthin`, un nom que Typst ne connaît pas ; `P\!\left(A\right)` suffit. Reproduit avec compile-prod.mjs le 2026-12-26 (lot typst-formules-3) ; aucune formule du dépôt ne l’utilise · preuve : à la main · à faire
