@@ -1,0 +1,69 @@
+{
+	"fiche": "Suites arithmétiques · Fonctions affines · Grands classiques",
+	"fiche_en": "Arithmetic sequences · Linear functions · Great classics",
+	"sections": [
+		{
+			"id": "S1",
+			"title": "Compter sans tout compter",
+			"position": 1,
+			"en": "Counting without counting everything"
+		},
+		{
+			"id": "S2",
+			"title": "Des droites pour comprendre l'impôt et les prix",
+			"position": 2,
+			"en": "Straight lines to understand taxes and prices"
+		}
+	],
+	"exercises": [
+		{
+			"key": "C01",
+			"section": "S1",
+			"title": "Gauss à l'école : 1 + 2 + … + 100",
+			"en_title": "Gauss at school: 1 + 2 + … + 100",
+			"category": "application",
+			"noeuds": ["somme", "terme", "definition", "seuil"],
+			"themes": ["Suites"],
+			"points": ["1GEN-013", "1GEN-014", "1GEN-017", "1GEN-018", "1GEN-021", "1GEN-048"]
+		},
+		{
+			"key": "C02",
+			"section": "S1",
+			"title": "Le carré bordé",
+			"en_title": "The bordered square",
+			"category": "application",
+			"noeuds": ["terme", "definition", "motifs", "reduction", "representation", "seuil"],
+			"themes": ["Suites", "Calcul littéral"],
+			"points": [
+				"1GEN-013",
+				"1GEN-014",
+				"1GEN-016",
+				"1GEN-017",
+				"1GEN-018",
+				"1GEN-019",
+				"1GEN-021",
+				"1GEN-048"
+			]
+		},
+		{
+			"key": "C03",
+			"section": "S2",
+			"title": "Gagner plus et perdre de l'argent ?",
+			"en_title": "Earn more and lose money?",
+			"category": "application",
+			"noeuds": ["droite", "coefficient", "variations", "pourcentages", "seuil"],
+			"themes": ["Fonctions affines", "Pourcentages et évolutions"],
+			"points": ["1GEN-020", "1GEN-051", "1GEN-021", "1GEN-048"]
+		},
+		{
+			"key": "C04",
+			"section": "S2",
+			"title": "L'offre et la demande",
+			"en_title": "Supply and demand",
+			"category": "application",
+			"noeuds": ["droite", "coefficient", "equations", "variations", "modeles"],
+			"themes": ["Fonctions affines", "Équations et inéquations"],
+			"points": ["1GEN-020", "1GEN-051", "1GEN-064", "1GEN-048"]
+		}
+	]
+}

@@ -323,9 +323,18 @@ Loi géométrique, Terminale complémentaires (2026-12-26, brouillons) : **« Lo
 Pour aller plus loin »** `b8fca7b4` (2 sections, 2 ex. : espérance 1/p démontrée, pile-face ou pile-pile) — sources dans
 `data/fiches/classiques-tcomp-loi-geometrique/`.
 
+Lois à densité, Terminale complémentaires (2026-12-26, brouillons) : **« Probabilités · Grands classiques »** `384b4345`
+(2 sections, 5 ex. : demi-vie, `random()`, paradoxe du bus, rendez-vous, bâton brisé) et **« Probabilités · Pour aller plus loin »** `9b18130e`
+(2 sections, 2 ex. : loi normale, paradoxe de la corde ; hors programme) — sources dans
+`data/fiches/classiques-tcomp-lois-densite/`.
+
 Primitives et équations différentielles, Terminale complémentaires (2026-12-26, brouillon) : **« Équations différentielles ·
 Grands classiques »** `1534a4bb` (1 section, 2 ex. : lumière sous l'eau, Galilée ; pas de « Pour aller plus loin » dans la
 liste) — sources dans `data/fiches/classiques-tcomp-primitives/`.
+
+Variation linéaire, 1re générale (2026-12-26, brouillon) : **« Suites arithmétiques · Fonctions affines · Grands classiques »**
+`f5bff102` (2 sections, 4 ex. : somme de Gauss, carré bordé, tranches d'impôt, offre et demande ; pas de « Pour aller plus loin »
+dans la liste) — sources dans `data/fiches/classiques-1gen-lineaire/`.
 
 Terminale spécialité : **« Continuité »** (2026-12-02, notion Continuité de la branche Fonctions) —
 technique `cfc5339b` (6 sections, 12 ex.) et applications `bdd6939a` (5 sections, 6 ex., dont 3

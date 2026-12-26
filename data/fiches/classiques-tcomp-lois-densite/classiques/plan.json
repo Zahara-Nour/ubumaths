@@ -1,0 +1,45 @@
+{
+  "fiche": "Probabilités · Grands classiques",
+  "fiche_en": "Probability · Great classics",
+  "sections": [
+    { "id": "S1", "title": "Attendre un évènement", "position": 1, "en": "Waiting for an event" },
+    { "id": "S2", "title": "Des points au hasard", "position": 2, "en": "Random points" }
+  ],
+  "exercises": [
+    {
+      "key": "C01", "section": "S1", "title": "La désintégration radioactive et la demi-vie", "en_title": "Radioactive decay and half-life",
+      "category": "application",
+      "noeuds": ["exponentielle", "memoire", "yay", "geometrique", "binomialeEsp", "simulation", "densite", "equationsLn"],
+      "themes": ["Loi exponentielle", "Loi binomiale", "Loi géométrique"],
+      "points": ["TCOMP-375", "TCOMP-376", "TCOMP-313", "TCOMP-315", "TCOMP-238", "TCOMP-367", "TCOMP-363", "TCOMP-368"]
+    },
+    {
+      "key": "C02", "section": "S1", "title": "Fabriquer une loi exponentielle avec random()", "en_title": "Making an exponential distribution with random()",
+      "category": "application",
+      "noeuds": ["exponentielle", "uniforme", "repartition", "simulation", "densite", "esperanceVar", "echantillons", "equationsExp"],
+      "themes": ["Loi exponentielle", "Loi uniforme continue"],
+      "points": ["TCOMP-317", "TCOMP-372", "TCOMP-375", "TCOMP-309", "TCOMP-314", "TCOMP-316", "TCOMP-318", "TCOMP-237"]
+    },
+    {
+      "key": "C03", "section": "S1", "title": "Le paradoxe du bus", "en_title": "The bus paradox",
+      "category": "application",
+      "noeuds": ["uniforme", "exponentielle", "memoire", "densite", "esperanceVar", "repartition"],
+      "themes": ["Loi uniforme continue", "Loi exponentielle"],
+      "points": ["TCOMP-372", "TCOMP-373", "TCOMP-309", "TCOMP-314", "TCOMP-316", "TCOMP-313", "TCOMP-376"]
+    },
+    {
+      "key": "C04", "section": "S2", "title": "Deux amis se donnent rendez-vous", "en_title": "Two friends arrange to meet",
+      "category": "application",
+      "noeuds": ["uniforme", "repartition", "esperanceVar", "triangleRectangle", "valeurMoyenne", "densite", "primitive"],
+      "themes": ["Loi uniforme continue", "Calcul intégral"],
+      "points": ["TCOMP-311", "TCOMP-372", "TCOMP-370", "TCOMP-309", "TCOMP-315", "TCOMP-316", "TCOMP-276"]
+    },
+    {
+      "key": "C05", "section": "S2", "title": "Le bâton brisé : peut-on faire un triangle ?", "en_title": "The broken stick: can we make a triangle?",
+      "category": "application",
+      "noeuds": ["uniforme", "densite", "triangles", "primitive", "simulation", "repartition"],
+      "themes": ["Loi uniforme continue", "Calcul intégral"],
+      "points": ["TCOMP-311", "TCOMP-372", "TCOMP-373", "TCOMP-370", "TCOMP-309", "TCOMP-315", "TCOMP-276"]
+    }
+  ]
+}

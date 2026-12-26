@@ -30,7 +30,7 @@
 			</CardHeader>
 			<CardContent class="space-y-6 text-center">
 				<p class="text-muted-foreground">
-					Merci ! Votre enfant peut maintenant utiliser toutes les fonctionnalités d'Chiphre.
+					Merci ! Votre enfant peut maintenant utiliser toutes les fonctionnalités de Chiphre.
 				</p>
 
 				<div class="rounded-lg bg-blue-50 p-4 text-left">
