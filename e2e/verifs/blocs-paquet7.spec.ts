@@ -1010,6 +1010,37 @@ test.describe('PDF de fiche', { tag: '@bureau' }, () => {
 	}
 
 	/**
+	 * Le contour blanc d'un nombre des axes interrompt la courbe qu'il croise (V379) : deux morceaux
+	 * séparés de moins de 12 points (la largeur d'un nombre) sont la même courbe ; deux figures de
+	 * l'exemple sont à 20 points l'une de l'autre.
+	 */
+	function courbesEntieres(morceaux: Region[]): Region[] {
+		const ECART = 12;
+		const courbes: Region[] = [];
+		for (const morceau of morceaux) {
+			let courbe = { ...morceau };
+			for (let i = courbes.length - 1; i >= 0; i--) {
+				const autre = courbes[i];
+				const proche =
+					courbe.left - autre.right < ECART &&
+					autre.left - courbe.right < ECART &&
+					courbe.top - autre.bottom < ECART &&
+					autre.top - courbe.bottom < ECART;
+				if (!proche) continue;
+				courbe = {
+					left: Math.min(courbe.left, autre.left),
+					right: Math.max(courbe.right, autre.right),
+					top: Math.min(courbe.top, autre.top),
+					bottom: Math.max(courbe.bottom, autre.bottom)
+				};
+				courbes.splice(i, 1);
+			}
+			courbes.push(courbe);
+		}
+		return courbes;
+	}
+
+	/**
 	 * La longueur de [AB] sur l'impression : la rangée de pixels noirs la plus longue de la région
 	 * (le trait, disques compris), moins un diamètre de disque, donne la distance des centres.
 	 */
@@ -1189,6 +1220,7 @@ test.describe('PDF de fiche', { tag: '@bureau' }, () => {
 		const pagesDesCourbes: number[] = [];
 		for (const size of pages) {
 			const raster = rasterPage(fiche, size.page, 100);
+			const morceaux: Region[] = [];
 			for (const composant of components(
 				raster,
 				(r, g, b) => b > 150 && b > r + 60 && b > g + 30
@@ -1198,8 +1230,9 @@ test.describe('PDF de fiche', { tag: '@bureau' }, () => {
 					exercice3 !== undefined &&
 					(size.page < exercice3.page ||
 						(size.page === exercice3.page && composant.box.bottom < exercice3.top));
-				if (avant) pagesDesCourbes.push(size.page);
+				if (avant) morceaux.push(composant.box);
 			}
+			pagesDesCourbes.push(...courbesEntieres(morceaux).map(() => size.page));
 		}
 		console.log(
 			`#2637 PDF : numéros 1., 2., 3. pages ${pagesDesNumeros.join(', ')} ; courbes pages ${pagesDesCourbes.join(', ')} ; exercice 3 page ${exercice3?.page}`

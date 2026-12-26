@@ -156,10 +156,10 @@ export function simplifiedKeepingDomain(node: MathNode): SimplifiedKeepingDomain
 	} catch {
 		return null;
 	}
-	if (full.steps.length === 0) return null;
 	// Le calcul entier va jusqu'au bout, sous condition (`finish.ts`) : la ligne
 	// s'arrête avant ce qui change le domaine, le bouton montre tout
 	full = finishedUnderCondition(full);
+	if (full.steps.length === 0) return null;
 	const domain = keepingDomain(node, full);
 	const answer =
 		domain.kept.steps.length > 0

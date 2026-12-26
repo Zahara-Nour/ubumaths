@@ -1126,7 +1126,7 @@ test('#1441 #1443 — dupliquer une fiche : la copie garde traductions, « indis
 		.getByRole('row', { name: /Verifs source à dupliquer/ })
 		.getByTitle('Dupliquer')
 		.click();
-	await expect(page.getByText('Feuille dupliquee')).toBeVisible();
+	await expect(page.getByText('Feuille dupliquée')).toBeVisible();
 	// La liste se recharge après l'annonce (refreshAll) : la quitter avant fait échouer
 	// `page.goto` plus bas sous WebKit (nuit du 2026-12-08)
 	await expect(

@@ -69,7 +69,7 @@ import {
 	withUnit,
 	sqrt as sqrtNode
 } from '../factory';
-import { isDelimiter, isEulerConstant, isFunction } from '../guards';
+import { isDelimiter, isDivision, isEulerConstant, isFunction } from '../guards';
 import { parse as parseUnit, parseUnitTerms } from '../units/parser';
 import { format as formatUnit } from '../units/formatter';
 import { exactConversion, dimensionKey } from '../units/exact';
@@ -93,8 +93,11 @@ import {
 	numberFirst,
 	orderUnderMinus,
 	isAlgebraicComplex,
+	isRationalTerm,
+	isSumOfNumbers,
 	sortFactors,
-	sortTerms
+	sortTerms,
+	withoutImaginaryUnitFirst
 } from './order';
 
 // =============================================================================
@@ -1811,6 +1814,53 @@ function sortKeepingCancelled(terms: readonly TidyTerm[]): TidyTerm[] {
 }
 
 /**
+ * Une fraction gardée pour son domaine (`keepsUnderBar`) de numérateur entier :
+ * `−3/(1/x)` → `−3` et `1/x`. `null` pour tout autre terme, infinis compris.
+ */
+function keptFraction(term: TidyTerm): { value: Rational; denominator: MathNode } | null {
+	if (!term.verbatim) return null;
+	const { base } = term.factors[0];
+	if (!isDivision(base) || containsOpaqueNode(base)) return null;
+	const numerator = extractRational(base.numerator);
+	if (numerator === null || !isIntegerRational(numerator)) return null;
+	return { value: mulRational(term.coefficient, numerator), denominator: base.denominator };
+}
+
+/**
+ * L67 — les fractions gardées de même dénominateur se regroupent, la barre
+ * reste : `1/(1/x) + 1/(1/x) → 2/(1/x)`, comme `1/x + 1/x → 2/x`. Une
+ * annulation reste écrite : l'effacer perdrait le domaine (S3).
+ */
+function mergeKeptFractions(terms: readonly TidyTerm[]): readonly TidyTerm[] {
+	const groups = new Map<string, { value: Rational; denominator: MathNode; indices: number[] }>();
+	terms.forEach((term, index) => {
+		const read = keptFraction(term);
+		if (read === null) return;
+		const key = hashMathNode(read.denominator);
+		const group = groups.get(key);
+		if (group === undefined) {
+			groups.set(key, { ...read, indices: [index] });
+			return;
+		}
+		group.value = addRational(group.value, read.value);
+		group.indices.push(index);
+	});
+
+	const result: (TidyTerm | null)[] = [...terms];
+	for (const { value, denominator, indices } of groups.values()) {
+		if (indices.length < 2 || isZeroRational(value)) continue;
+		const [first, ...others] = indices;
+		const numerator = number(absRational(value).n.toString());
+		result[first] = verbatimTerm(
+			divide(numerator, denominator, 'fraction'),
+			isNegativeRational(value)
+		);
+		for (const index of others) result[index] = null;
+	}
+	return result.filter((term) => term !== null);
+}
+
+/**
  * Étape 5 — termes semblables : même clé structurelle, coefficients repliés.
  *
  * Deux grandeurs de même **dimension** sont semblables même écrites dans des
@@ -1819,7 +1869,7 @@ function sortKeepingCancelled(terms: readonly TidyTerm[]): TidyTerm[] {
 function collectLikeTerms(terms: readonly TidyTerm[], settings: Settings): TidyTerm[] {
 	const groups = new Map<string, TermGroup>();
 
-	terms.forEach((term, index) => {
+	mergeKeptFractions(terms).forEach((term, index) => {
 		const key = likeKey(term, index);
 		const existing = groups.get(key);
 		if (existing === undefined) {
@@ -2336,8 +2386,18 @@ function narrateSum(
 	// pas un déplacement qui n'est pas « par degré décroissant ».
 	// L'ordre écrit (S2) : rien ne se range, donc rien à raconter
 	if (settings.order === 'kept') return step('tidy-terms', buildSum(unitedCollected));
-	step('tidy-number-first', buildSum(numberFirst(unitedCollected)));
-	return step('tidy-sort-terms', buildSum(sortKeepingCancelled(unitedCollected)));
+	// `i√2 + √5` → `√5 + i√2` : aucun entier ne passe en tête, l'étape parle de i
+	const led = numberFirst(unitedCollected);
+	const leading: TidyRule =
+		led.length > 0 && isRationalTerm(led[0]) ? 'tidy-number-first' : 'tidy-without-i-first';
+	step(leading, buildSum(led));
+	// `iy + x` → `x + iy` : sa propre phrase aussi (V34)
+	step('tidy-without-i-first', buildSum(withoutImaginaryUnitFirst(led)));
+	// Sans lettre, il n'y a pas de degré à dire (V87)
+	const sorting: TidyRule = isSumOfNumbers(unitedCollected)
+		? 'tidy-sort-numbers'
+		: 'tidy-sort-terms';
+	return step(sorting, buildSum(sortKeepingCancelled(unitedCollected)));
 }
 
 /**

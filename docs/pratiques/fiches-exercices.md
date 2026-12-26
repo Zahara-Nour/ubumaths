@@ -304,6 +304,14 @@ Convexité, Terminale complémentaires (2026-12-26, brouillon) : **« Convexité
 2 ex. : courbe de Lorenz, assurance ; pas de « Pour aller plus loin » dans la liste) — sources dans
 `data/fiches/classiques-tcomp-convexite/`.
 
+Logarithme, Terminale complémentaires (2026-12-26, brouillon) : **« Logarithmes · Grands classiques »** `27baf844` (2 sections,
+3 ex. : Neper, fusée de Tsiolkovski, Weber-Fechner ; pas de « Pour aller plus loin » dans la liste) — sources dans
+`data/fiches/classiques-tcomp-logarithme/`.
+
+Primitives et équations différentielles, Terminale complémentaires (2026-12-26, brouillon) : **« Équations différentielles ·
+Grands classiques »** `1534a4bb` (1 section, 2 ex. : lumière sous l'eau, Galilée ; pas de « Pour aller plus loin » dans la
+liste) — sources dans `data/fiches/classiques-tcomp-primitives/`.
+
 Terminale spécialité : **« Continuité »** (2026-12-02, notion Continuité de la branche Fonctions) —
 technique `cfc5339b` (6 sections, 12 ex.) et applications `bdd6939a` (5 sections, 6 ex., dont 3
 avec une variante `autonomous` ; courbes et tableaux en blocs natifs, sans image), brouillons —

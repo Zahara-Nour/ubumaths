@@ -47,6 +47,7 @@ import { findNodes, mapNode, mapNodeTopDown } from '../transforms';
 import { isFunction } from '../guards';
 import type { SchoolLevel } from '../common/step-renderer-base';
 import { getPedagogicalSimplifyRuleDescription } from './descriptions-fr';
+import { AFTER_TIDY_RULES } from './after-tidy-rules';
 import { commonContentFactorRules } from '../pattern/rule-sets/common-factor';
 import { TRIG_VALUE_RULE_NAMES } from '../pattern/rule-sets/trig';
 import { categorizeRule, selectRulesForIntent, TRIG_REDUCTION_RULES } from './intent-rules';
@@ -709,6 +710,21 @@ function runReduce(
 	}
 
 	if (options.toward === 'cleanest') {
+		// Ce que la mise au propre fait paraître : `−e x eˣ` de `x(−eˣ)e` (V83)
+		if (tidied.steps.length > 0) {
+			const revealed = runPatternLoop(
+				result,
+				AFTER_TIDY_RULES,
+				DEFAULT_MAX_ITERATIONS,
+				undefined,
+				makeStep
+			);
+			if (revealed.steps.length > 0) {
+				const tidiedAgain = tidyAsSteps(revealed.result, makeStep);
+				steps.push(...revealed.steps, ...tidiedAgain.steps);
+				result = tidiedAgain.result;
+			}
+		}
 		const develop = (node: MathNode) => rewrite(node, { ...options, toward: 'expanded' }).result;
 		// A/A dont A ne s'annule jamais : 1, sans condition (L3, `nonzero-quotient.ts`)
 		const quotients = cancelNonVanishingQuotients(result, makeStep);

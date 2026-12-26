@@ -84,8 +84,7 @@ l'**Atelier** suffit.
 
 ### Ce qu'on pourrait améliorer
 
-- **35 écarts du registre** concernent le moteur, dont 15 visibles. Exemples : `x + iy`
-  s'affiche `iy + x` ; `√x³·√x` s'affiche `(√x)⁴` au lieu de `x²` ; des limites de Terminale
+- **35 écarts du registre** concernent le moteur, dont 15 visibles. Exemples : des limites de Terminale
   (arctan en +∞, `x e^{1/x} − x`) restent sans réponse ; `∛(1/2)` et `1/∛2` ne sont pas jugés
   égaux, alors qu'un élève pourrait écrire l'une pour l'autre.
 - **Des questions laissées à David** : un `(eˣ)²` tapé doit-il rester tel quel, alors que
@@ -2329,10 +2328,12 @@ l'a corrigé.
   valeur fausse : `(x+1)/π → x/π + 1/π` et `(x+1)/√2 → ½√2x + √2/2`, deux écritures (le
   coefficient ne passe devant que pour un dénominateur entier) ; `√8(x+1) → 2√2x + 2√2` ;
   ordre d'une somme d'exponentielles (`.développer eˣ(e^{2x} + 1 + e^{3x})` → `e^{3x} + eˣ +
-e^{4x}`) ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le bouton « Simplifier pour x ≠ 0 »
-  donne `−x + 1`, sans étapes, chantier tidy-conditions). `√x√x` → rien à développer (produit
+e^{4x}`) ; `x(1/x − 1) → −x + x/x` (voulu, David, 2026-12-25, V78 : `x/x` ne devient
+  pas 1 sans condition ; dans l'atelier, le bouton « Simplifier pour x ≠ 0 » donne `−x + 1`). `√x√x` → rien à développer (produit
   sans parenthèse), mais `√x³√x → (√x)⁴` (une puissance de racine déjà écrite) et
-  `∛x∛x → (∛x)²` se regroupent encore.
+  `∛x∛x → (∛x)²` se regroupent encore ; `(√x)⁴`, `(√x)⁶` ont leur bouton `x²`, `x³` « pour x ⩾ 0 »,
+  comme `(√x)²` (règle `even-power-sqrt`, V79, David, 2026-12-25), réduite en dernier pour que la
+  ligne garde le reste du calcul (`withSqrtPowersReduced`, `finish.ts`).
 - Laissés par le § 4.2 de tidy-conditions (2026-10-26, `domainChanges` par ensembles), aucune
   valeur fausse : à plusieurs lettres, une réécriture qui rétrécit le domaine n'a ni bouton
   ni simplification quand une condition d'après porte sur deux lettres sans être affine, ou
@@ -2374,15 +2375,17 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le bouton « Simplifie
   - différences de ln (corrigées le 2026-11-29, V80, V81, V82) : `.factoriser ln(xy) − ln(xy)`
     (bouton « pour xy > 0 » → `0`, une étape) ; `.simplifier ln x + ln y − ln(xy)` (bouton
     « pour x > 0 et y > 0 » → `0`) ; `.simplifier ln(2x) − ln(2x)` (la ligne garde l'écriture) ;
-  - `tidy` : deux termes gardés sous une barre ne se regroupent pas (`1/(1/x) + 1/(1/x)` ;
-    `.simplifier` garde la ligne, le bouton « pour x ≠ 0 » rend `2x`) ;
+  - ~~`tidy` : deux termes gardés sous une barre ne se regroupent pas~~ : corrigé le 2026-12-26
+    (L67) pour des numérateurs entiers, `1/(1/x) + 1/(1/x)` → `2/(1/x)`, bouton « pour x ≠ 0 »
+    toujours `2x` ;
   - `normalize` : `e^{k ln a}` plafonné à |k| ≤ 1000 (`MAX_EXACT_LOG_COEFFICIENT`), mais
     `exp(10000000 ln 2)` n'a pas de plafond (`canonicalForm` écrit l'entier entier, antérieur) ;
     `e^{ln 1 + x}`, `e^{2 ln e}`, `e^{2 ln √2}` gardent leur écriture dans `canonicalForm`
     (`.simplifier` les réduit, en étapes : `eˣ`, `e²`, `2`). ~~`2^{1/3}` et `∛2` ont des formes
     normales différentes~~ : corrigé, même forme normale (hachage `1*R3:2`, mesuré le
     2026-12-08) ;
-  - Q14 : entre constantes, le rationnel d'abord, donc `√2 − √3 − 1` s'écrit `√2 − 1 − √3`.
+  - Q14 : entre constantes, le rationnel d'abord, donc `√2 − √3 − 1` s'écrit `√2 − 1 − √3`,
+    étape « On range les nombres » (V87, 2026-12-25).
 - Laissés par le chantier valeurs-remarquables (2026-10-27) :
   - ~~`.domaine 1/(x − cos(π/3))` gardait `cos(π/3)`~~ : corrigé le 2026-12-24 (D31), `ℝ \ {1/2}`,
     l'étape de valeur d'abord, dans l'Atelier (`domain-steps.ts`) et dans les corrections ;
@@ -2406,7 +2409,8 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le bouton « Simplifie
     la sortie texte mêle encore (`{1/2}e^0,5-1/2`) ; paramètre au dénominateur laissé en
     fraction (`0,5e^{ax}` de 0 à 1 → `(e^a − 1)/(2a)`, avec « (a ≠ 0) ») ; `0,5x²` de 0 à a →
     `\dfrac{1}{6}a³` ;
-  - `.simplifier` : `x(−eˣ)e` non regroupé (→ `−e x eˣ`) ; `\frac{e^{2x}x}{eˣx}` : `cleanest` rend
+  - `.simplifier` : ~~`x(−eˣ)e` non regroupé~~ : corrigé le 2026-12-25 (V83, `−x e^{x+1}`,
+    `after-tidy-rules.ts`) ; `\frac{e^{2x}x}{eˣx}` : `cleanest` rend
     `\frac{x eˣ}{x}` ; l'Atelier garde la ligne et propose `eˣ` « pour e ≠ 0 et x ≠ 0 » (une
     condition sur la constante e) ;
   - ~~`factored` sur `(a+b)(a−b)/((a−b)(a+b))` rend `(a+b)·1/(a+b)`~~ : l'intention rend `1`,
@@ -2416,7 +2420,9 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le bouton « Simplifie
     (L72, 2026-12-25, `pedagogical-simplify/rewrite-limit.ts`) ;
   - ~~`tidy` : `reduceFractionOfSums` ignore `domain`~~ : corrigé, avec un domaine acquis
     (`domain: [1/(x−1)]`) `(2x−2)/(x−1)` → `2` ; sans, il reste `2(x−1)/(x−1)` (S3, voulu) ;
-  - `toCustom` écrit `(1/2)^xe^x`, illisible en syntaxe maison.
+  - ~~`toCustom` écrit `(1/2)^xe^x`, illisible en syntaxe maison~~ : corrigé le 2026-12-26 (V97), une
+    espace sépare un exposant d'UNE lettre de la lettre qui suit (`(1/2)^x e^x`, `a^b c`) ; `x^2y` et
+    `2^xsin(x)`, qui se relisaient, ne changent pas (`gluesExponentToLetter`).
 - Solveur du second degré à paramètre (relevé le 2026-10-26, revue de #1797, visible aussi au
   degré 3 par `x(ax² + bx + c) = 0`) : `x² − ab = 0` rendait `±√a·√b` si `4ab ≥ 0` (faux pour
   a, b < 0) — corrigé (V92, 2026-11-24) : un discriminant monôme (coefficient positif, constantes
