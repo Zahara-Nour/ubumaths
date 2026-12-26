@@ -3,8 +3,8 @@
 --
 -- L'admin peut désormais supprimer définitivement un élève depuis la page Users
 -- (route /api/admin/users/[id]/delete). Le journal des suppressions doit dire que la
--- demande vient de lui et non de l'élève : null = l'élève lui-même (page Profil),
--- sinon l'identifiant de l'admin.
+-- demande vient de lui et non de l'élève : l'identifiant de l'admin, sinon null = l'élève
+-- lui-même (page Profil), la purge de conservation, ou un admin dont le compte a disparu.
 --
 -- Accès (tranché par David le 2026-11-25) : inchangé. account_deletion_audit a la RLS
 -- active et aucune policy : seul le client service la lit et l'écrit. Aucune donnée
@@ -22,4 +22,5 @@ alter table public.account_deletion_audit
 	add column requested_by uuid references public.profiles (id) on delete set null;
 
 comment on column public.account_deletion_audit.requested_by is
-	'Admin qui a demandé la suppression ; null = demandée par l''élève lui-même.';
+	'Admin qui a demandé la suppression ; null = l''élève lui-même, la purge de conservation, '
+	'ou un admin dont le compte a disparu depuis.';

@@ -60,8 +60,8 @@ export async function hashEmail(email: string): Promise<string> {
 
 /**
  * Supprime définitivement un compte élève. Lève une erreur SvelteKit 500 si la base
- * refuse le nettoyage ou la suppression du compte ; rien n'est alors perdu côté élève
- * (le nettoyage est atomique et précède la suppression du compte).
+ * refuse le nettoyage (atomique : rien n'est alors perdu) ou la suppression du compte
+ * (le compte reste, mais ses messages et exercices sont déjà effacés : relancer).
  */
 export async function deleteStudentAccount(
 	serviceClient: SupabaseClient<Database>,
@@ -86,7 +86,11 @@ export async function deleteStudentAccount(
 
 	if (auditError) {
 		logger.error('Failed to create audit entry', { userId, error: auditError });
-		// Un journal en échec ne bloque pas la suppression demandée
+		// Par l'élève lui-même : un journal en échec ne bloque pas son droit à l'effacement.
+		// Par l'admin : rien n'est supprimé sans trace de qui l'a demandé.
+		if (requestedBy !== null) {
+			throw error(500, 'La suppression n’a pas pu être enregistrée : rien n’a été supprimé');
+		}
 	}
 
 	const auditId = auditEntry?.id;

@@ -74,8 +74,26 @@ describe('GET /api/admin/search-users : statut', () => {
 			in: ReturnType<typeof vi.fn>;
 		};
 		expect(client.from).toHaveBeenCalledWith('profiles');
-		expect(chain.select).toHaveBeenCalledWith('id, status');
+		expect(chain.select).toHaveBeenCalledWith('id, status, full_name');
 		expect(chain.in).toHaveBeenCalledWith('id', [ELEVE_A, ELEVE_B]);
+	});
+
+	it('chaque utilisateur trouvé porte son nom complet (à retaper pour le supprimer)', async () => {
+		const { client } = createWriteVerdictSupabase(
+			{
+				profiles: {
+					awaited: {
+						data: [{ id: ELEVE_A, status: 'approved', full_name: 'Alice Exemple' }],
+						error: null
+					}
+				}
+			},
+			{ data: [trouve(ELEVE_A)], error: null }
+		);
+		const { GET } = await import('../+server');
+		const response = await GET(event(client) as never);
+		const { users } = (await response.json()) as { users: { full_name?: string | null }[] };
+		expect(users[0].full_name).toBe('Alice Exemple');
 	});
 
 	it('profil absent de la lecture des statuts → status null (pas de bouton)', async () => {
