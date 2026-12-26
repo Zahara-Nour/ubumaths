@@ -60,7 +60,10 @@ jobs:
             eslint-content-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'eslint.config.*') }}-
             eslint-content-${{ runner.os }}-
 
+      # Même tas que le job `Lint` de quality.yml : à froid, 4 Go ne suffisent plus.
       - name: Run ESLint
+        env:
+          NODE_OPTIONS: '--max-old-space-size=8192'
         run: pnpm eslint . --cache --cache-strategy content
 
       - name: Save ESLint cache
