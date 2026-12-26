@@ -44,7 +44,8 @@ describe('api/cron/deleted-account-files', () => {
 			cleared: 1,
 			failed: 0,
 			files: 2,
-			kept: 0
+			kept: 0,
+			interrupted: 1
 		});
 
 		for (const handler of [GET, POST]) {
@@ -56,6 +57,7 @@ describe('api/cron/deleted-account-files', () => {
 				failed: 0,
 				files: 2,
 				kept: 0,
+				interrupted: 1,
 				orphan_files: AUCUN_ORPHELIN
 			});
 		}
@@ -71,7 +73,8 @@ describe('api/cron/deleted-account-files', () => {
 			cleared: 1,
 			failed: 1,
 			files: 1,
-			kept: 0
+			kept: 0,
+			interrupted: 0
 		});
 
 		const response = await GET(event({ authorization: `Bearer ${SECRET}` }));
@@ -89,7 +92,8 @@ describe('api/cron/deleted-account-files', () => {
 			cleared: 0,
 			failed: 0,
 			files: 0,
-			kept: 0
+			kept: 0,
+			interrupted: 0
 		});
 		vi.mocked(sweepOrphanMessageAttachments).mockResolvedValue({
 			listed: 2,

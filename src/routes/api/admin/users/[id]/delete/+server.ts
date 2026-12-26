@@ -14,8 +14,9 @@
  * 5. le compte existe (404 « Élève introuvable ») et c'est un élève (403) ;
  * 6. le nom retapé est exactement celui de l'élève (400).
  *
- * Puis le déroulé commun avec la page Profil (`deleteStudentAccount`), l'admin étant
- * noté dans `account_deletion_audit.requested_by`.
+ * Puis le déroulé commun avec la page Profil (`deleteStudentAccount`). La personne qui a
+ * cliqué est notée dans `account_deletion_audit.requested_by` : son propre compte, même en
+ * mode administration (où `adminUserId` est le compte admin emprunté).
  */
 
 import { error } from '@sveltejs/kit';
@@ -48,6 +49,8 @@ const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
 export const DELETE: RequestHandler = async ({ request, locals, params, getClientAddress }) => {
 	// 1. Admin
 	const { adminUserId } = await requireAdmin(locals);
+	// `requireAdmin` a refusé une requête sans session : `locals.user` est là.
+	const requestedBy = locals.user?.id ?? adminUserId;
 
 	// 2. Entrées
 	const idCheck = uuidSchema.safeParse(params.id);
@@ -100,14 +103,14 @@ export const DELETE: RequestHandler = async ({ request, locals, params, getClien
 		throw error(400, 'Le nom saisi ne correspond pas à l’élève');
 	}
 
-	logger.info('Suppression d’un élève demandée par l’admin', { studentId, adminUserId });
+	logger.info('Suppression d’un élève demandée par l’admin', { studentId, requestedBy });
 
 	await deleteStudentAccount(serviceClient, {
 		userId: studentId,
 		email: profile.email,
 		ipAddress: getClientAddress(),
 		userAgent: request.headers.get('user-agent'),
-		requestedBy: adminUserId
+		requestedBy
 	});
 
 	return Response.json({ success: true });

@@ -120,7 +120,8 @@
 					Supprimer votre compte
 				</Dialog.Title>
 				<Dialog.Description>
-					Cette action est irréversible. Toutes vos données seront définitivement supprimées.
+					Cette action est irréversible. Votre compte et vos données seront définitivement
+					supprimés.
 				</Dialog.Description>
 			</Dialog.Header>
 
@@ -139,6 +140,13 @@
 				<p class="text-sm text-muted-foreground">
 					Conformément au RGPD (Article 17), vous avez le droit de demander la suppression de vos
 					données personnelles. Cette suppression sera effective immédiatement.
+				</p>
+				<p class="text-sm text-muted-foreground">
+					Restent un an, sans votre nom : une trace de la suppression et, s'il a été donné, la
+					preuve de l'accord de vos parents. Détails dans la
+					<a href={resolve('legal/confidentialite')} class="underline"
+						>politique de confidentialité</a
+					>.
 				</p>
 			</div>
 

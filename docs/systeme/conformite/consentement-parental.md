@@ -148,7 +148,8 @@ lui en donner à la main). Dès que le parent a donné son accord, tout se débl
 2. Le parent ouvre la page : le prénom et le niveau de l'enfant, le nom du prof, ce que l'accord
    permet. Il coche « Je suis le parent ou le responsable légal… » et clique « J'autorise
    l'accès ».
-3. Chiphre garde la preuve : la date, l'adresse internet et le navigateur du clic. Le parent voit
+3. Chiphre garde la preuve : la date, l'adresse internet et le navigateur du clic. Si le compte est
+   supprimé, il n'en reste qu'un an la date, celle de la suppression et l'empreinte de l'adresse du parent. Le parent voit
    une page de remerciement.
 
 <!-- capture: /consent/c0e5e000-0000-4000-8000-0000000000a1 format=telephone -->

@@ -273,6 +273,7 @@ export const JAMAIS: readonly string[] = [
 	'rate_limits',
 	'server_cache',
 	'account_deletion_audit',
+	'parental_consent_proofs',
 	'achievement_migrations',
 	'migration_images',
 	'orphaned_documents',

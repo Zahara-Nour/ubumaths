@@ -37,16 +37,15 @@ const TEST_USER = { id: 'user-123', email: 'test@example.com' };
 // MOCKS - Must be defined before imports
 // ============================================================================
 
-// Mock logger
-vi.mock('#lib/utils/logger.ts', () => ({
-	createServerLogger: () => ({
-		info: vi.fn(),
-		error: vi.fn(),
-		warn: vi.fn(),
-		debug: vi.fn(),
-		trace: vi.fn()
-	})
+// Mock logger : partagé, pour lire ce que le journal du serveur reçoit
+const mockLogger = vi.hoisted(() => ({
+	info: vi.fn(),
+	error: vi.fn(),
+	warn: vi.fn(),
+	debug: vi.fn(),
+	trace: vi.fn()
 }));
+vi.mock('#lib/utils/logger.ts', () => ({ createServerLogger: () => mockLogger }));
 
 // Mock auth middleware - returns a fixed user
 vi.mock('#lib/server/middleware/auth.ts', () => ({
@@ -127,7 +126,15 @@ function setupSuccessfulDeletion() {
 		update: vi.fn().mockReturnThis(),
 		eq: vi.fn().mockResolvedValue({ data: null, error: null })
 	};
-	client.from.mockReturnValue(mockAuditChain);
+	// Profil relu quand l'effacement répond en erreur : ici, le compte existe toujours
+	const profilesChain = {
+		select: vi.fn().mockReturnThis(),
+		eq: vi.fn().mockReturnThis(),
+		limit: vi.fn().mockResolvedValue({ data: [{ id: TEST_USER.id }], error: null })
+	};
+	client.from.mockImplementation((table: string) =>
+		table === 'profiles' ? profilesChain : mockAuditChain
+	);
 
 	// Mock RPC call
 	client.rpc.mockResolvedValue({
@@ -361,13 +368,79 @@ describe('DELETE /api/account/delete', () => {
 
 			await DELETE(event as never);
 
-			// Verify final audit update
-			expect(mockAuditChain.update).toHaveBeenCalledWith(
+			// Verify final audit update : rien qui désigne l'élève, noms de fichiers compris
+			expect(mockAuditChain.update).toHaveBeenLastCalledWith(
 				expect.objectContaining({
 					user_id: null, // Anonymized
-					status: 'completed'
+					ip_address: null,
+					user_agent: null,
+					status: 'completed',
+					cleanup_result: { messages_deleted: 10, storage_paths: {} }
 				})
 			);
+		});
+
+		test('note les fichiers à retirer avant d’effacer le compte', async () => {
+			const { client, mockAuditChain } = setupSuccessfulDeletion();
+
+			await DELETE(
+				createMockEvent({ confirmation: ACCOUNT_DELETION_CONFIRMATION_PHRASE }) as never
+			);
+
+			expect(mockAuditChain.update.mock.calls[0][0]).toEqual({
+				cleanup_result: {
+					messages_deleted: 10,
+					storage_paths: { 'chat-attachments': ['conv-1/msg-1/a.png'] }
+				}
+			});
+			expect(mockAuditChain.update.mock.invocationCallOrder[0]).toBeLessThan(
+				client.auth.admin.deleteUser.mock.invocationCallOrder[0]
+			);
+		});
+
+		// Sans la liste, le cron ne reprendrait jamais la trace : fichiers laissés pour toujours.
+		test('erreur imprévue : la trace en échec porte la liste des fichiers', async () => {
+			const { client, mockAuditChain } = setupSuccessfulDeletion();
+			mockAuditChain.eq.mockResolvedValueOnce({ data: null, error: { message: 'panne' } });
+			client.auth.admin.deleteUser.mockRejectedValueOnce(new Error('réseau coupé'));
+
+			await expect(
+				DELETE(createMockEvent({ confirmation: ACCOUNT_DELETION_CONFIRMATION_PHRASE }) as never)
+			).rejects.toMatchObject({ status: 500 });
+
+			expect(mockAuditChain.update).toHaveBeenLastCalledWith(
+				expect.objectContaining({
+					status: 'failed',
+					cleanup_result: {
+						messages_deleted: 10,
+						storage_paths: { 'chat-attachments': ['conv-1/msg-1/a.png'] }
+					}
+				})
+			);
+		});
+
+		test('compte effacé : le journal du serveur ne nomme plus l’élève', async () => {
+			const { client } = setupSuccessfulDeletion();
+			// Retrait des fichiers et second vidage en échec : leurs messages comptent aussi
+			client.storage.from.mockReturnValue({
+				remove: vi.fn().mockResolvedValue({ error: { message: 'panne' } })
+			});
+			client.rpc.mockImplementation(async (name: string) =>
+				name === 'minimize_account_audit_logs'
+					? { data: null, error: { message: 'panne' } }
+					: { data: { storage_paths: { 'chat-attachments': ['a.png'] } }, error: null }
+			);
+
+			await DELETE(
+				createMockEvent({ confirmation: ACCOUNT_DELETION_CONFIRMATION_PHRASE }) as never
+			);
+
+			const effacement = client.auth.admin.deleteUser.mock.invocationCallOrder[0];
+			const apres = [mockLogger.info, mockLogger.error].flatMap((log) =>
+				log.mock.calls.filter((_, i) => log.mock.invocationCallOrder[i] > effacement)
+			);
+			expect(apres.length).toBeGreaterThanOrEqual(3);
+			expect(JSON.stringify(apres)).not.toContain(TEST_USER.id);
 		});
 
 		test('updates audit entry to failed on RPC error', async () => {
