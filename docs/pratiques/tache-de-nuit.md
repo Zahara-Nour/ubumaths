@@ -202,7 +202,8 @@ détaché sur `origin/main` et remis à jour chaque nuit (créé à la première
   et mineures joue s'il est vert. Une PR rouge d'une cause corrigée depuis sur `main` ne reste donc
   plus bloquée. Le bilan nomme les PR de mise à jour ouvertes depuis plus de 7 jours (failles
   comprises), avec leur état. Une majeure reste à relire. `--essai` : dit lesquelles, n'écrit rien.
-  Relance refusée par GitHub : dite au bilan, pas une panne.
+  Relance refusée par GitHub : dite au bilan, pas une panne. 15 s entre deux relances : envoyées
+  à la même seconde, Dependabot n'en a lu qu'une sur quatre (2026-12-26).
 - Une étape qui échoue n'arrête pas les suivantes.
 
 ## Le bilan

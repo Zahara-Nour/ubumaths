@@ -187,6 +187,9 @@ const REVERIFY_SHOWN = 10;
 /** Le plus de temps que prend un audit ou une installation (réseau compris). */
 const FAILLES_MINUTES = 20;
 const FAILLES_BRANCH = 'chore/failles-';
+
+/** Entre deux `@dependabot rebase` : lus en ~6 s un par un, perdus s'ils arrivent ensemble. */
+const RELAUNCH_PAUSE_MS = 15_000;
 const USAGE = 'Usage : pnpm nuit [--lancer [--essai]]';
 
 // ============================================================================
@@ -865,7 +868,9 @@ async function relaunchDependencies(
 ): Promise<DependenciesData> {
 	const relaunched: number[] = [];
 	const refused: number[] = [];
-	for (const { number } of toRelaunch(prs)) {
+	for (const [index, { number }] of toRelaunch(prs).entries()) {
+		// Quatre commentaires à la même seconde : Dependabot n'en a lu qu'un (2026-12-26).
+		if (!trial && index > 0) await new Promise((done) => setTimeout(done, RELAUNCH_PAUSE_MS));
 		const sent = trial
 			? null
 			: await run(

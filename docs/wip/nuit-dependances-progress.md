@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-- **État** : code, tests et doc faits sur la branche ; revue faite (rien de bloquant, trois constats corrigés) ; PR à ouvrir.
-- **Prochaine action** : ouvrir la PR, `pnpm pr:merger`, puis lire le bilan de la nuit suivante (`pnpm nuit`, bloc « Mises à jour »).
+- **État** : code, tests et doc faits sur la branche ; revue faite (rien de bloquant, trois constats corrigés) ; PR #4660 ouverte, merge lancé.
+- **Prochaine action** : après le merge, lire le bilan de la nuit suivante (`pnpm nuit`, bloc « Mises à jour »).
 - **En attente de David** : rien.
-- **Pièges** : `@dependabot rebase` peut mettre plusieurs minutes à agir ; la PR des failles n'est pas à Dependabot, elle n'est que nommée au bilan.
+- **Pièges** : `@dependabot rebase` peut mettre plusieurs minutes à agir, et se perd si plusieurs partent à la même seconde ; la PR des failles n'est pas à Dependabot, elle n'est que nommée au bilan.
 - **Worktree** : `ubumaths-wt-nuit-dependances` / `fix/nuit-dependances`.
 
 ## But
