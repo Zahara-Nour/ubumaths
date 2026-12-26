@@ -220,3 +220,36 @@ describe('V378, V408 : pas de coupure de ligne', () => {
 		expect(escapeTypst('entrée/sortie')).toBe('entrée/sortie');
 	});
 });
+
+// Relecture du 2026-12-26 : cas voisins des précédents, trouvés en essayant
+describe('interactions entre les règles', () => {
+	it('fraction sans accolades : même taille que ses voisines', () => {
+		expect(align('A&=\\frac12+\\frac{1}{2}+\\binom nk')).toContain(
+			'[$display(frac(1, 2))+display(frac(1, 2))+display(binom(n, k))$]'
+		);
+	});
+
+	it('\\frac dans une matrice d’un align* : réduite, comme à l’écran', () => {
+		expect(align('u&=\\begin{pmatrix}\\frac{1}{2}\\\\3\\end{pmatrix}+\\frac{1}{3}')).toContain(
+			'display(mat(delim: "(", frac(1, 2); 3))+display(frac(1, 3))'
+		);
+	});
+
+	it('\\phantom d’un membre entier : pas dans la colonne des signes', () => {
+		expect(align('a&=c+d\\\\&\\phantom{=c+d}+e')).toContain('([], [], [$#hide[$=c+d$];+e$], [])');
+		expect(align('a&=c\\\\&\\phantom{={}}+2')).toContain('([], [$#hide[$=$];$], [$+2$], [])');
+	});
+
+	it('`a &=& b &=& c` : une seule chaîne d’égalités', () => {
+		expect(align('a &=& b &=& c')).toContain('#ubu-grille(4,');
+	});
+
+	it('une adresse reste intacte', () => {
+		const adresse = 'https://exemple.fr/?q=ab/cd';
+		expect(escapeTypst(`voir ${adresse} à 90km/h`)).toBe(`voir ${adresse} à 90km/\u2060h`);
+	});
+
+	it('\\big\\lfloor', () => {
+		expect(convertLatexToTypstMath('\\big\\lfloor x\\big\\rfloor')).toBe('floor.l x floor.r');
+	});
+});

@@ -1224,8 +1224,14 @@ function splitAlignCells(row: string): string[] {
 const ALIGNMENT_SYMBOL_PATTERN =
 	/^(\\(Rightarrow|Leftarrow|Leftrightarrow|Longrightarrow|Longleftarrow|Longleftrightarrow|iff|implies|impliedby|leq|geq|leqslant|geqslant|neq|ne|lt|gt|le|ge|approx|simeq|sim|equiv|in|notin|subseteq|subset|supseteq|supset|perp|parallel)(?![a-zA-Z])|[=<>])/;
 
-/** Signe laissé en blanc en tête de ligne (`&\\phantom{=}+2`) : il occupe la colonne des signes */
-const PHANTOM_SYMBOL_PATTERN = /^\\h?phantom\s*\{[^{}]*\}/;
+/**
+ * Signe SEUL laissé en blanc en tête de ligne (`&\phantom{=}+2`, `&\phantom{={}}+2`) : il
+ * occupe la colonne des signes. Un membre entier (`\phantom{=c+d}`) l'élargirait pour toutes
+ * les lignes : il reste dans le membre de droite.
+ */
+const PHANTOM_SYMBOL_PATTERN = new RegExp(
+	String.raw`^\\h?phantom\s*\{(?:\{\}|\s)*${ALIGNMENT_SYMBOL_PATTERN.source.slice(1)}(?:\{\}|\\[ ,:;]|\s)*\}`
+);
 
 /** Opérateurs dont la taille dépend du style (petits au fil du texte, grands en formule centrée) */
 const BIG_OPERATOR = /\\(?:i{0,2}int|oint|sum|prod|bigcup|bigcap|lim|max|min|sup|inf)(?![a-zA-Z])/;
@@ -1362,11 +1368,17 @@ function generateAlignedEquation(content: string, relationEnColonne = false): st
  * three columns per equality (left, relation, right), then one for the explanatory text.
  */
 function generateAlignedGrid(rows: string[], relationEnColonne = false): string {
-	// Deux égalités par ligne (`a &= 1 & b &= 2`, V381) : la 4e cellule commence par une
-	// relation. Sinon les `&` suivants (`a &\iff& b`) sont de simples points d'alignement.
+	// Deux égalités par ligne (`a &= 1 & b &= 2`, V381) : la 2e et la 4e cellule commencent
+	// par une relation, la 2e suivie de son membre. Sinon les `&` suivants (`a &\iff& b`,
+	// `a &=& b &=& c`) sont de simples points d'alignement.
 	const cellsByRow = rows.map(splitAlignCells);
 	const severalEqualities =
-		!relationEnColonne && cellsByRow.some((cells) => ALIGNMENT_SYMBOL_PATTERN.test(cells[3] ?? ''));
+		!relationEnColonne &&
+		cellsByRow.some(
+			(cells) =>
+				ALIGNMENT_SYMBOL_PATTERN.test(cells[3] ?? '') &&
+				trimLatex(cells[1].replace(ALIGNMENT_SYMBOL_PATTERN, '')) !== ''
+		);
 	const pairCount = severalEqualities
 		? Math.max(...cellsByRow.map((cells) => Math.ceil(cells.length / 2)))
 		: 1;
@@ -2299,6 +2311,7 @@ export function markDisplayFractions(
 	const stack: ('frac' | 'reduced' | 'script' | 'group')[] = [];
 	// Accolades qui ouvrent un argument de fraction ou de binôme
 	const fracBraces = new Map<number, 'frac' | 'reduced'>();
+	let matrixDepth = 0;
 	let out = '';
 	for (let i = 0; i < latex.length; i++) {
 		// `\{` `\}` (ensembles) : accolades échappées, pas des groupes ; `\\` : saut de ligne,
@@ -2311,26 +2324,21 @@ export function markDisplayFractions(
 		const prevChar = out.trimEnd().slice(-1);
 		const inScript = stack.includes('script') || prevChar === '^' || prevChar === '_';
 		const firstLevel = !inScript && !stack.includes('frac') && !stack.includes('reduced');
+		// Une matrice compose ses cellules en petit, même dans une formule centrée
+		const alignLevel = context === 'align' && firstLevel && matrixDepth === 0;
 		const frac = latex.slice(i).match(/^\\([dtc]?)(frac|binom)(?![a-zA-Z])\s*/);
 		if (frac) {
 			const [matched, style, name] = frac;
-			const open = i + matched.length;
-			const numEnd = latex[open] === '{' ? findMatchingBrace(latex, open) : -1;
-			let denStart = numEnd + 1;
-			while (numEnd !== -1 && /\s/.test(latex[denStart] ?? '')) denStart++;
-			const denEnd =
-				numEnd !== -1 && latex[denStart] === '{' ? findMatchingBrace(latex, denStart) : -1;
+			// Arguments avec ou sans accolades (`\frac12`), lus comme à la conversion
+			const num = readLatexArgument(latex, i + matched.length);
+			const den = num && readLatexArgument(latex, num.end);
 
 			let command = `${style}${name}`;
 			let level: 'frac' | 'reduced' = 'frac';
 			if (name === 'binom') {
-				if (context === 'align' && firstLevel && style === '') command = 'dbinom';
-			} else if (denEnd !== -1 && !inScript && !stack.includes('reduced')) {
-				const width = Math.max(
-					visibleWidth(latex.slice(open + 1, numEnd)),
-					visibleWidth(latex.slice(denStart + 1, denEnd))
-				);
-				const alignLevel = context === 'align' && firstLevel;
+				if (alignLevel && style === '') command = 'dbinom';
+			} else if (num && den && !inScript && !stack.includes('reduced')) {
+				const width = Math.max(visibleWidth(num.content), visibleWidth(den.content));
 				const display = style === 'd' || style === 'c' || (alignLevel && style === '');
 				if (context === 'block' && firstLevel) {
 					// Déjà en grand, quelle que soit sa largeur
@@ -2342,14 +2350,20 @@ export function markDisplayFractions(
 					level = 'reduced';
 				}
 			}
-			if (numEnd !== -1) fracBraces.set(open, level);
-			if (denEnd !== -1) fracBraces.set(denStart, level);
+			for (const argument of [num, den]) {
+				// Argument entre accolades : `{`, son contenu, `}`, puis `end`
+				const brace = argument ? argument.end - argument.content.length - 2 : -1;
+				if (latex[brace] === '{') fracBraces.set(brace, level);
+			}
 			out += '\\' + command + matched.slice(style.length + name.length + 1);
 			i += matched.length - 1;
 			continue;
 		}
 		if (/^\\begin\s*\{(?:[pbvV]?matrix|array)\}/.test(latex.slice(i))) {
 			if (firstLevel && context !== 'block') out += '\\ubudisplay';
+			matrixDepth++;
+		} else if (/^\\end\s*\{(?:[pbvV]?matrix|array)\}/.test(latex.slice(i))) {
+			matrixDepth--;
 		}
 		const c = latex[i];
 		if (c === '{') {
@@ -2994,7 +3008,8 @@ function convertDisplayStyle(latex: string): string {
 			if (['{', '\\begin', '\\left'].includes(token[0])) depth++;
 			else if (['}', '\\end', '\\right'].includes(token[0])) depth--;
 		}
-		const content = result.slice(start, end).trim();
+		// `trimLatex` : un `\ ` final garde son espace, sinon son antislash échapperait le `$` fermant
+		const content = trimLatex(result.slice(start, end));
 		const replacement = DISPLAY_SENSITIVE.test(content)
 			? ` <<<DISPLAY_L>>>${content}<<<DISPLAY_R>>>`
 			: content;
@@ -3178,6 +3193,8 @@ export function convertLatexToTypstMath(latex: string): string {
 	result = result.replace(/\\bigcap(?![a-zA-Z])/g, (m: string, offset: number, str: string) =>
 		padSymbol('sect.big', str, offset, m.length)
 	);
+	// Devant un nom Typst (`x\big\rfloor` → `floor.r`) : une espace l'empêche de se coller au `x`
+	result = result.replace(/\\[Bb]igg?[lrm]?(?![a-zA-Z])\s*(?=(?:floor|ceil|angle)\.)/g, ' ');
 	result = result.replace(/\\[Bb]igg?[lrm]?(?![a-zA-Z])\s*/g, '');
 
 	// Convert \dfrac{a}{b} and \frac{a}{b} to frac(a, b)
@@ -3987,9 +4004,11 @@ export const CASE_COCHEE_TYPST = `#box(${CASE_REGLAGES}, align(center + horizon,
 
 /**
  * Unité composée écrite dans le texte : `km/s`, `tr/min`, `€/kg`. Quatre lettres au plus de
- * chaque côté : un mot long (`entrée/sortie`) garde sa coupure ; ni une adresse, ni un chemin.
+ * chaque côté : un mot long (`entrée/sortie`) garde sa coupure. Une adresse entière est
+ * reconnue d'abord et laissée telle quelle : un caractère en plus casserait le lien.
  */
-const COMPOUND_UNIT = /(?<![\p{L}/.:@_-])([\p{L}€%°]{1,4}[²³]?)\/(?=\p{L}{1,4}(?![\p{L}/]))/gu;
+const COMPOUND_UNIT =
+	/https?:\/\/\S+|(?<![\p{L}/.:@_-])([\p{L}€%°]{1,4}[²³]?)\/(?=\p{L}{1,4}(?![\p{L}/]))/gu;
 
 /**
  * Escape special Typst characters
@@ -4020,7 +4039,9 @@ export function escapeTypst(text: string): string {
 			// Sauf après `:` : `https://…` est un lien pour Typst, pas un commentaire
 			.replace(/(?<!:)\/(?=[/*\\])/g, '\\/')
 			// Unité composée (« km/s ») : jamais coupée après la barre (V408)
-			.replace(COMPOUND_UNIT, `$1/${WORD_JOINER}`)
+			.replace(COMPOUND_UNIT, (match, unit: string | undefined) =>
+				unit === undefined ? match : `${unit}/${WORD_JOINER}`
+			)
 			.replace(/☐/g, CASE_VIDE_TYPST)
 			.replace(/☑/g, CASE_COCHEE_TYPST)
 	);

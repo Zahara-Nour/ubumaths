@@ -24,6 +24,11 @@ const FORMULES = [
 	'$$\\begin{align*}\\overrightarrow{IJ}&=\\overrightarrow{IB}+\\overrightarrow{BJ}\\\\&\\approx\\dfrac{1}{2}\\binom{5}{2}\\quad\\text{car } x>0\\\\&\\phantom{=}+\\int_0^1 f(x,y)\\,dx\\\\x\\end{align*}$$',
 	'$$\\begin{align*}a &= 1 & b &= 2\\\\ c&=3\\end{align*}$$',
 	'$$\\begin{align*}a & \\dfrac{1}{2}\\\\ b\\end{align*}$$',
+	// `\ ` en fin de groupe : son antislash seul échappait le `$` fermant
+	'$$\\begin{align*}\\int_0^1 x\\,dx\\ &= \\lim_{x\\to0} f(x)\\ \\\\ &= 2\\end{align*}$$',
+	'$f(x)=\\begin{cases}\\displaystyle\\frac{x}{2}\\ & \\text{si } x>0\\\\ 0 & \\text{sinon}\\end{cases}$',
+	'$\\left(\\displaystyle\\frac{1}{2}\\ \\right)$, ${\\displaystyle\\frac12\\ }x$',
+	'$\\begin{pmatrix}\\displaystyle\\frac{1}{2}\\ \\\\ 3\\end{pmatrix}$',
 	'The $y$-coordinate, 29,8 km/s.'
 ];
 
