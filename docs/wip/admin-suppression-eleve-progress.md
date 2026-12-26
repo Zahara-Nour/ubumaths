@@ -83,6 +83,17 @@ carnet, jeux, marché, fichiers des 3 buckets où un élève dépose) : OK. Ce q
 Revue de sécurité de la PR 1 : le prof élevé n'apparaît pas dans `requested_by` (c'est l'id du
 compte admin, pas `elevatedBy`).
 
+### Recontrôle dans le code de `main` (2026-12-26)
+
+- 1 (échanges) : **toujours vrai**, `execute_trade` n'a pas changé. `metadata.*_name` n'est lu
+  nulle part dans `src` ; `gidouilles_activity.reason` est servi par `/api/student/gidouilles-activity`.
+- 2 (journal des suppressions) : purge à 1 an **branchée** (D51, `cleanup_account_deletion_audit`),
+  empreinte effacée avec la ligne. Reste : IP et navigateur gardés jusqu'à 1 an au lieu d'être
+  effacés à la fin de la suppression.
+- 3 (`audit_logs`) : **fait** (D50, L218, `minimize_account_audit_logs`).
+- 4 (notifications) : toujours vrai, `delete_user_account` n'y touche pas (expiration à 30 jours).
+- 5 (consentement parental) : toujours vrai, aucune preuve gardée après la cascade.
+
 ### À trancher par David
 
 - A. Échanges (1) : remplacer le nom par « Élève supprimé » dans l'historique des partenaires à la
