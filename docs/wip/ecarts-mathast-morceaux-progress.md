@@ -1,7 +1,7 @@
 ---
 title: Lot d'écarts mathast-morceaux
 date: 2026-12-26
-status: phase 0 proposée, réponse de David attendue
+status: phase 0 validée, en cours de code
 ---
 
 # Lot d'écarts `mathast-morceaux`
@@ -10,9 +10,9 @@ status: phase 0 proposée, réponse de David attendue
 
 _Mis à jour le 2026-12-26._
 
-- **État** : V313 vérifié, vrai. Rien codé.
-- **Prochaine action** : réponse de David à la phase 0 ci-dessous, puis tests rouges et code.
-- **En attente de David** : la question du saut (phase 0, point 4) et l'accord sur les points 1 à 3, 5 et 6.
+- **État** : V313 vérifié. Phase 0 validée par David le 2026-12-26 (point 4 : A). Code en cours.
+- **Prochaine action** : tests rouges, code, revue Opus, PR.
+- **En attente de David** : rien.
 - **Pièges** : `restrictAnalysis` filtre après le cache ; ne pas remplacer par le balayage numérique (il invente un zéro et deux extremums au saut).
 - **Worktree** : `../ubumaths-wt-ecarts-mathast-morceaux`, branche `fix/ecarts-mathast-morceaux`.
 
@@ -30,7 +30,7 @@ Le balayage numérique (`findRoots`, `findExtrema`) ne peut pas servir de repli 
 | `−x` si x < 0, `x`     | 0                            | min en 0 manqué                |
 | `x+1` si x < 0, `x−3`  | −1, 3, et **0, faux** (saut) | max et min collés au saut      |
 
-## Phase 0 proposée à David (2026-12-26, réponse attendue)
+## Phase 0 proposée à David (2026-12-26)
 
 1. **Zéros** : ceux de chaque morceau, gardés seulement s'ils sont dans ce morceau, exacts.
 2. **Extremums à l'intérieur d'un morceau** : marqués, exacts.
@@ -43,3 +43,5 @@ Méthode envisagée : poser au registre la question de chaque morceau (sa formul
 `solveOnPieces` le fait déjà pour `.résoudre`, puis garder ce qui est dans le morceau. Le registre
 reste la source des réponses (ADR 0049) ; `.variations f` tapé dans l'Atelier reste refusé (Q3 du
 chantier `fonctions-par-morceaux`).
+
+**Réponse de David (2026-12-26)** : « je te suis » : saut = A (le rond plein est marqué), points 1 à 3, 5 et 6 validés.

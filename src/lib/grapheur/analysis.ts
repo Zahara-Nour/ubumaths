@@ -46,13 +46,12 @@ import {
 } from '#lib/mathAST/analysis/asymptotes-numeric.ts';
 import {
 	askRegistryAnswer,
-	extremaPoints,
 	integralLine,
 	registryAsymptotes,
-	solvedPoints,
 	tangentLine,
 	type RegistryAnswer
 } from './registry-questions';
+import { containsPiecewise, extremaOf, zerosOf, type PieceQuestions } from './piecewise-points';
 import { touchesZero } from '#lib/mathAST/analysis/near-zero.ts';
 import { restrictAnalysis, type Restriction } from './restriction';
 import { substitute } from '#lib/mathAST/eval/substitute.ts';
@@ -447,6 +446,19 @@ function hasUnwieldyNumber(expression: MathNode): boolean {
 	return unwieldy;
 }
 
+/** Les questions d'un morceau, posées au balayage : nombre trop long pour l'exact. */
+const SWEPT: PieceQuestions = {
+	exact: false,
+	zeros: (formula, viewport) =>
+		findRoots(cachedEvaluator(formula), viewport, '').map(({ x }) => ({ x, y: 0 })),
+	extrema: (formula, viewport) =>
+		findExtrema(cachedEvaluator(formula), viewport, '').map(({ x, y, type }) => ({
+			x,
+			y,
+			extremum: type
+		}))
+};
+
 /** Optional AST info for hybrid exact+numeric analysis. */
 export interface AnalysisASTInfo {
 	expression: MathNode;
@@ -470,7 +482,7 @@ export function analyzeFunction(
 	if (ast) {
 		// Les zéros, demandés au registre (PR C10b-1) : la même réponse que
 		// `.résoudre f(x) = 0 dans ]xMin ; xMax[` tapée par un élève
-		roots = solvedPoints(ast.expression, null, viewport).map((point) => ({
+		roots = zerosOf(ast.expression, viewport).map((point) => ({
 			x: point.x,
 			functionId,
 			confidence: point.exactX ? 1.0 : 0.9,
@@ -479,7 +491,7 @@ export function analyzeFunction(
 
 		// Les extremums aussi (PR C10b-2) : `.variations f dans ]xMin ; xMax[`,
 		// l'étude contrôlée par le balayage, repliée quand la dérivée manque
-		extrema = extremaPoints(ast.expression, viewport).flatMap((point) => {
+		extrema = extremaOf(ast.expression, viewport).flatMap((point) => {
 			const type = point.extremum;
 			if (type === undefined || point.y < viewport.yMin || point.y > viewport.yMax) return [];
 			return [
@@ -494,6 +506,20 @@ export function analyzeFunction(
 				}
 			];
 		});
+	} else if (analysisAst && containsPiecewise(analysisAst.expression)) {
+		// Le balayage, morceau par morceau : sur la courbe entière, un saut
+		// par-dessus l'axe passait pour un zéro (V313)
+		const { expression } = analysisAst;
+		roots = zerosOf(expression, viewport, SWEPT).map(({ x }) => ({
+			x,
+			functionId,
+			confidence: 0.9
+		}));
+		extrema = extremaOf(expression, viewport, SWEPT).flatMap(({ x, y, extremum: type }) =>
+			type === undefined || y < viewport.yMin || y > viewport.yMax
+				? []
+				: [{ x, y, type, functionId, confidence: 0.9 }]
+		);
 	} else {
 		roots = findRoots(evaluator, viewport, functionId);
 		extrema = findExtrema(evaluator, viewport, functionId);
