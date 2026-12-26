@@ -116,13 +116,13 @@ rejouables, même écrits avant le changement : ils passent par la même lecture
 - **Une fonction s'écrit avec ses parenthèses** (2026-10-14, étendu le 2026-11-23 au clavier
   mathématique) : `ln x` ou `sin 2x` se lisaient de travers (`sin 2x` comme sin(2) × x) ; la
   ligne est maintenant refusée en montrant `sin(2x)`.
+- **`.taylor` répond en valeur exacte, même longue** (David, 2026-12-26) : `.taylor e^x ordre 3 en 1`
+  donne e + e(x−1) + e/2 (x−1)² + e/6 (x−1)³, et `tan(x)` en 1 s'écrit avec cos(1) et sin(1).
 - **Le point, pas la virgule, à l'intérieur** (ADR 0046) : la virgule tapée est traduite en point à
   l'entrée ; l'élève ne voit jamais que la virgule.
 
 ### Ce qu'on pourrait améliorer
 
-- **`.taylor` répond en décimales** hors de 0 : `.taylor e^x ordre 3 en 1` donne 2,718281828 + …
-  au lieu d'écrire e (V325, relevé le 2026-12-19).
 - **`pnpm math` écrit certaines réponses autrement que l'Atelier** (« Taylor series of… »,
   « Primitive: {1/3}x^3 »), alors qu'il doit répondre mot pour mot pareil (V326, relevé le
   2026-12-19).

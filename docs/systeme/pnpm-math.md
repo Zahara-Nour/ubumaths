@@ -118,11 +118,6 @@ Pas d'image ici : `pnpm math` n'a pas d'écran.
 - **Quelques réponses sortent encore en anglais**, avec des accolades : développement limité
   (« Taylor series of… »), intégrale (« Primitive: … »), simplification (« Simplified: 2x+1 »).
   L'Atelier, lui, écrit la formule seule. Noté au registre des écarts.
-- **« d en m » ne convertit pas** : après `d = 5 km`, la ligne `d en m` répond « edmn » (« en » lu
-  comme e × n). Comme `pnpm math` passe par le même chemin que l'Atelier, l'élève y verrait la
-  même chose. Noté au registre.
-- **Un développement limité ailleurs qu'en 0** (`.taylor e^x ordre 3 en 1`) sort en décimales au
-  lieu de garder e, ici comme dans l'Atelier. Noté au registre.
 
 ## Principe
 

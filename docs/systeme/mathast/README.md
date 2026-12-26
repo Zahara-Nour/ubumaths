@@ -181,7 +181,7 @@ _Vérifié le 2026-12-08._
 
 _Vérifié le 2026-12-08 (puces jusqu'à « `taylor/` — développements de Taylor » exclue)._
 
-- `taylor/` — développements de Taylor
+- `taylor/` — développements de Taylor, coefficients exacts (V325, 2026-12-26) : `exactCoefficient` évalue en exact la dérivée RÉDUITE à chaque ordre (`reducedDerivative`, `finalDerivative` avec la dérivée précédente comme domaine acquis), vérifiée contre la valeur décimale ; la dérivée brute, qui grossit trop vite, est abandonnée au-delà de `MAX_RAW_NODES`. Repli décimal seulement si le calcul exact échoue
 - `analysis/` — continuité (`analyzeContinuity`), périodicité, symétrie (f(−x) comparé à ±f(x) par la forme d'équivalence, ADR 0006), classification, détecteurs d'identités (`structures.ts`, lus par `algebraicFactoringRules`) ; zéros hybrides exact + balayage (`roots.ts`, `critical-points.ts`), où un échantillon presque nul ne compte que si |f| y est un minimum local (`touchesZero`, `near-zero.ts`)
 - `piecewise/` — `extractPiecewiseBoundaries` : ruptures d'une fonction par morceaux. `cut-markers.ts` (2026-11-28) : `extractPiecewiseCuts` (abscisses de toutes les comparaisons de x, `=`/`≠`/« ou » compris), `exactPiecewiseCuts` (les mêmes avec leur borne écrite, `√2`, et `complete` : `false` quand une comparaison n'a pas été lue, `2x < 3`), `cutMarkers` (ronds d'une coupure d'après la VALEUR : f(a) comparée aux limites à gauche et à droite, trois sondes à 10⁻², 10⁻⁴, 10⁻⁶ × max(1, |a|) — limite si leur écart diminue en s'approchant, sinon côté infini écarté (`ln x`, `1/x`) ; bornes calculées par `compile`, `1/2`, `π`, `2k` compris), `avoidingCuts` — règle commune de `geometry-core` (`functionToSVG`) et du grapheur (`curveMarkers`). Le nœud `piecewise` se **calcule** dans `evaluate` (`eval/evaluate.ts`, `reducePiecewise`, avant les deux modes) : premier morceau dont la condition se tranche vraie (comme une comparaison tapée seule : égalité exacte, puis signe), seul ce morceau est calculé ; condition non tranchée avant → nœud gardé ; aucune vraie et pas de `sinon` → `unevaluable`, « Aucun morceau ne s’applique pour cette valeur » (`NO_PIECE_APPLIES`). Il se **relit** en LaTeX : `\begin{cases} v & c \\ … \end{cases}` (`parseCasesContent`, `parser/latex/parser-pratt.ts`), `\text{si}`/`\text{pour}` sautés devant la condition, dernière ligne `v & \text{sinon}` → `otherwise`, ligne sans condition refusée ; aller-retour avec `toLatex`. Le parseur maison ne relit PAS `{ v si c, … }` (seul `geometry-core/dsl/piecewise-parser.ts` le lit)
 - `matrix/` — opérations matricielles
@@ -1721,7 +1721,9 @@ _Vérifié le 2026-12-08 (puce « La résolution d'équation pédagogique », ju
   substituée (`finalDerivativeOf` : étapes pédagogiques, repli sur `differentiate`), même rendu
   que le bouton. Les sommes que la dérivée brute porte sans parenthèse écrite sont d'abord
   ouvertes (`1 − (eˣ + xeˣ)` → `1 − eˣ − xeˣ`, `withImpliedSumsOpened`) : `tidy` les garde depuis
-  Q40 (lot 5f-1), la forme finale réduit. Quotient → division par la puissance commune permise par le domaine de f,
+  Q40 (lot 5f-1), la forme finale réduit. Un logarithme n'est pas ouvert au prix du domaine
+  (`rewriteWithinDomain`, `pedagogical-simplify/within-domain.ts`, V399) : `(x ln(x²))′ = ln(x²) + 2`,
+  pas `2 ln(x) + 2`, sauf si f contient déjà `ln(x)` ; la forme factorisée de `.variations` suit la même règle. Quotient → division par la puissance commune permise par le domaine de f,
   cherchée sur le numérateur BRUT (`(2x − x²)/x⁴ → (2 − x)/x³`, `(1 − x)eˣ/(eˣ)² → (1 − x)/eˣ`,
   `(x²/(x−1)²)′ = −2x/(x−1)³`), puis numérateur `cleanest`, dénominateur gardé, et le quotient entier
   par `cleanest` s'il raccourcit (`((x²−1)/(x+1))′ = 1`, `−2/(4x²) → −1/(2x²)`), signe de la barre selon
