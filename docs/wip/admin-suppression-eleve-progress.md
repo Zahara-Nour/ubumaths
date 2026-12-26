@@ -2,9 +2,24 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15 : PR 1 à remettre à jour (conflits de doc, migration à re-horodater), réponses A-D notées (§ Audit)._
+_Mis à jour le 2026-12-26 : PR 1 remise à jour avec `main`, relue de nouveau, à merger (go de David du 2026-12-26)._
 
-- **État** : PR 1 (bouton admin « Supprimer définitivement ») ouverte, revues faites (aucun bloquant), essai de bout en bout fait sur le serveur de dev ; audit RGPD de la suppression fait (§ Audit) · **Prochaine action** : merger la PR 1 quand David le dit (déploiement en cours, rien sur `main`), puis `db:migrate` (colonne `requested_by`, additive) ; ensuite PR 2 = corrections RGPD selon ses réponses · **En attente de David** : fin du déploiement ; réponses aux questions de l'audit (§ Audit, « À trancher ») · **Pièges en cours** : migration de la branche déjà jouée sur la base LOCALE de dev (`db:a-jour`) · **Worktree / branche** : `ubumaths-wt-admin-suppression-eleve` / `feat/admin-suppression-eleve`
+- **État** : PR 1 (#3152, bouton admin « Supprimer définitivement ») : fusion de `main` et corrections des revues commitées sur la branche, **pas encore poussées** ; migration re-horodatée `20261226105420` ; revues code et sécurité refaites (aucun bloquant) ; essai à l'écran fait ; tests d'intégration rouges sans la migration, verts avec ; types à 0 erreur avant les dernières corrections (à rejouer).
+- **Prochaine action** : voir pourquoi `src/lib/server/__tests__/construction-correction-serveur.test.ts` (grading-budget) est rouge dans la suite (le rejouer seul ; hors du sujet de la PR a priori, non vérifié) → `check:incremental` → push → CI verte → `pnpm pr:merger 3152` → `db:migrate` **aussitôt, avant tout `deploy:prod`** (lister les migrations en attente avant ; sans la colonne, le journal ne s'écrit pas). David a donné son go pour tout cela le 2026-12-26. Puis phase 0 de la PR 2 (§ PR 2).
+- **En attente de David** : en phase 0 de la PR 2, reconfirmer A-D (§ Audit), surtout C et D.
+- **Pièges** : § Audit en partie périmé, `main` a depuis branché la purge à 1 an et vidé `audit_logs` (L217-L220).
+- **Worktree / branche** : `ubumaths-wt-admin-suppression-eleve` / `feat/admin-suppression-eleve`
+
+## PR 2 : à reprendre des revues du 2026-12-26
+
+- Ligne `failed` antérieure d'un élève supprimé ensuite : garde `user_id` jusqu'à 1 an. ⚠️ Ne pas
+  le vider partout : `sweepDeletedAccountFiles` s'en sert pour savoir si le compte a disparu
+  (sinon « unknown », fichiers jamais retirés). Seulement les lignes sans fichier à reprendre.
+- Suppression coupée en plein vol : ligne `requested` jamais reprise par le cron.
+- Noms de fichiers de l'élève gardés dans `cleanup_result` et dans le journal du serveur.
+- IP et navigateur de l'admin gardés (réponse B : effacés dès la fin).
+- Prof en mode administration : `requested_by` porte le compte admin, pas le sien.
+- Texte « toutes ses données » : inexact tant que la réponse A (nom chez les partenaires) n'est pas faite.
 
 ## But
 
