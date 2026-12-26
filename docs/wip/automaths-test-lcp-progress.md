@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26, avant l'ouverture de la PR 2._
+_Mis à jour le 2026-12-26, après le merge de la PR 2._
 
-- **État** : PR 1 (#4678, socle du site allégé) mergée ; PR 2 (écran de départ avant le moteur) prête sur `perf/automaths-test-ecran-de-depart`
-- **Prochaine action** : après la mise en prod, relire les vraies mesures (`/automaths/test`, LCP mobile) une à deux semaines plus tard
+- **État** : PR 1 (#4678, socle du site allégé) et PR 2 (#4681, écran de départ avant le moteur) mergées, pas encore en prod
+- **Prochaine action** : une à deux semaines après la mise en prod, relire les vraies mesures (`/automaths/test`, LCP mobile ; avant : p75 5,4 s)
 - **En attente de David** : `deploy:prod` ; décider s'il faut alléger le moteur lui-même (Saisie reste à 5,3 s en labo ; Flash-cards, même circuit, non mesurée)
-- **Pièges** : le relevé #4362 (28 j au 2026-12-20) date d'AVANT la régression du 2026-12-23 : elle n'explique pas ses chiffres, elle s'y ajoute
-- **Worktree / branche** : `../ubumaths-wt-automaths-test-ecran`, `perf/automaths-test-ecran-de-depart`
+- **Pièges** : le relevé #4362 (28 j au 2026-12-20) date d'AVANT la régression du 2026-12-23 : elle n'explique pas ses chiffres, elle s'y ajoute. `e2e/verifs` attend les titres d'écran de départ en niveau 2 : ne pas les changer sans David
+- **Worktree / branche** : aucun (retirés au merge)
 
 ## Constat (2026-12-26)
 
