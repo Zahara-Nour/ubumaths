@@ -9,7 +9,9 @@
     "expression": { "id": "45aaf8a1-2b9d-4d36-9024-632b682b2cdd", "nom": "expression de la loi" },
     "simulation": { "id": "cf1c1205-9b37-4732-b98e-bec326c137a3", "nom": "simulation" },
     "geoSomme": { "id": "2adca282-538d-4779-81aa-84b368d1765f", "nom": "somme des termes" },
-    "comparaison": { "id": "ba3205ae-97dc-4c6c-abef-189e283a124a", "nom": "comparaison et encadrement" }
+    "comparaison": { "id": "ba3205ae-97dc-4c6c-abef-189e283a124a", "nom": "comparaison et encadrement" },
+    "memoire": { "id": "e50f72be-53ba-4964-b05e-97e7bcb41f4b", "nom": "absence de mémoire" },
+    "seuil": { "id": "a751dbea-ec1a-4e53-b0fc-14299cf28f91", "nom": "seuil" }
   },
   "notions": ["geometrique"],
   "deja_en_base": []

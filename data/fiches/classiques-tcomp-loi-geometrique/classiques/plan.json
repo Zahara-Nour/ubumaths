@@ -9,7 +9,7 @@
     {
       "key": "C01", "section": "S1", "title": "Le collectionneur de vignettes", "en_title": "The sticker collector",
       "category": "application",
-      "noeuds": ["geometrique", "esperanceSomme", "simulation"],
+      "noeuds": ["geometrique", "memoire", "esperance", "esperanceSomme", "simulation"],
       "themes": ["Loi géométrique", "Variables aléatoires"],
       "points": ["TCOMP-368", "TCOMP-293", "TCOMP-364", "TCOMP-365", "TCOMP-298", "TCOMP-300", "TCOMP-301"]
     },
@@ -23,7 +23,7 @@
     {
       "key": "C03", "section": "S2", "title": "La crue centennale", "en_title": "The hundred-year flood",
       "category": "application",
-      "noeuds": ["geometrique", "expression", "epreuves"],
+      "noeuds": ["geometrique", "memoire", "expression", "seuil", "esperance", "epreuves"],
       "themes": ["Loi géométrique", "Loi binomiale", "Logarithme"],
       "points": ["TCOMP-368", "TCOMP-365", "TCOMP-298", "TCOMP-300", "TCOMP-301", "TCOMP-239", "TCOMP-297"]
     }
