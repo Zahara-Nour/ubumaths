@@ -84,17 +84,36 @@ export function extractPiecewiseCuts(
 	node: MathNode,
 	bindings: Record<string, number> = {}
 ): number[] {
-	if (!isPiecewise(node)) return [];
-	const cuts = new Map<string, number>();
+	return exactPiecewiseCuts(node, bindings).cuts.map((cut) => cut.value);
+}
+
+/** Une coupure : sa valeur, et la borne telle qu'écrite dans la condition (`√2`). */
+export interface ExactCut {
+	readonly value: number;
+	readonly bound: MathNode;
+}
+
+/**
+ * Les coupures de `extractPiecewiseCuts`, avec leur borne écrite. `complete` :
+ * chaque comparaison a été lue ; `false` quand l'une a été sautée (`2x < 3`,
+ * curseur sans valeur) — la formule peut alors changer ailleurs.
+ */
+export function exactPiecewiseCuts(
+	node: MathNode,
+	bindings: Record<string, number> = {}
+): { readonly cuts: readonly ExactCut[]; readonly complete: boolean } {
+	if (!isPiecewise(node)) return { cuts: [], complete: true };
+	const cuts = new Map<string, ExactCut>();
+	let complete = true;
 	const visit = (condition: MathNode): void => {
 		if (isRelation(condition)) {
 			const chain = flattenRelationChain(condition);
 			for (let i = 0; i + 1 < chain.operands.length; i++) {
 				const [left, right] = [chain.operands[i], chain.operands[i + 1]];
 				const bound = isXVariable(left) ? right : isXVariable(right) ? left : null;
-				if (bound === null || isXVariable(bound)) continue;
-				const value = numericBound(bound, bindings);
-				if (value !== null) cuts.set(value.toPrecision(12), value);
+				const value = bound === null || isXVariable(bound) ? null : numericBound(bound, bindings);
+				if (bound === null || value === null) complete = false;
+				else cuts.set(value.toPrecision(12), { value, bound });
 			}
 			return;
 		}
@@ -104,9 +123,10 @@ export function extractPiecewiseCuts(
 			return;
 		}
 		if (condition.type === 'logical-not') visit(condition.operand);
+		else complete = false;
 	};
 	for (const piece of node.pieces) visit(piece.condition);
-	return [...cuts.values()].sort((a, b) => a - b);
+	return { cuts: [...cuts.values()].sort((a, b) => a.value - b.value), complete };
 }
 
 /**

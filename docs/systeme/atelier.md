@@ -173,9 +173,7 @@ ordinateur, « Mes objets » se replie aussi en bande, par son bouton.
 
 Relevé dans le registre des écarts et les limites connues :
 
-- **Des réponses fausses ou mal dites** : une fonction par morceaux n'a ni zéro ni extremum
-  marqué sur le graphe (V313) ; la carte `f′` ne dit pas la
-  valeur exclue que « Dériver » annonce (D46, laissé pour l'instant).
+- **Des réponses fausses ou mal dites** : la carte `f′` ne dit pas la valeur exclue que « Dériver » annonce (D46, laissé pour l'instant).
 - **Le vocabulaire** : quelques abréviations au survol (« Inter », « Max », « Min »).
 - **Changer d'appareil** : l'atelier vit dans un navigateur ; sur un autre ordinateur, il faut un
   fichier ou un lien. Un lien a une taille limite (un gros atelier, de longues listes n'y tiennent
