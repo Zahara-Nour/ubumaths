@@ -2,19 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26 : corrections de l'audit faites sur la PR 3, PR à ouvrir._
+_Mis à jour le 2026-12-26 : PR 3 (#4687) mergée, migration appliquée en prod ; PR 3 bis ouverte._
 
-- **État** : PR 1, 2 et 2 bis en prod. PR 3 corrigée (I1 à M4), tests verts, relecture du diff de la
-  migration par `security-auditor`.
-- **Prochaine action** : PR 3 (CI, merge, `db:migrate`, additive), puis coder la PR 3 bis (migration
-  à part, accordée), puis demander à David le `deploy:prod` des deux ensemble.
-- **En attente de David** : rien. PR 3 bis **accordée le 2026-12-26** : effacer dans les traces déjà
-  en prod l'IP et le navigateur des `completed`, le `user_id` des `failed` de comptes disparus, les
-  noms de fichiers. À livrer dans le même `deploy:prod` que la PR 3.
-- **Pièges** : `db:migrate` AVANT `deploy:prod` ; migration retouchée → `pnpm db:test:reset` avant
-  les tests ; `registre.md` jamais dans une PR, `pnpm ecarts ajouter` puis commit sur `main`.
-- **Worktree / branche** : `../ubumaths-wt-admin-suppression-eleve`,
-  `feat/admin-suppression-eleve-trace-suppression`.
+- **État** : PR 1, 2 et 2 bis en prod. PR 3 mergée, `20261226134357` appliquée, code pas encore
+  déployé. PR 3 bis (`20261226164145`, destructive, accordée) ouverte, à NE PAS merger encore.
+- **Prochaine action** : après le `deploy:prod` de David, merger la PR 3 bis puis `db:migrate`
+  (relevé refait juste avant). Ensuite versement et archivage du journal.
+- **En attente de David** : le `deploy:prod`. L'accord pour l'effacement de la PR 3 bis est donné
+  (2026-12-26 ; relevé en prod : une seule ligne, une IP).
+- **Pièges** : la PR 3 bis reste ouverte jusqu'au `deploy:prod` : mergée avant, le `db:migrate`
+  d'une autre session la pousserait trop tôt. Revues faites, rien de bloquant ; refaire le relevé
+  par statut (`rate_limited` compris, hors accord) juste avant son `db:migrate`. `registre.md` jamais dans une PR.
+- **Worktree / branche** : `../ubumaths-wt-admin-suppression-eleve-bis`,
+  `fix/admin-suppression-eleve-traces-en-base`.
 
 ## PR 2 : à reprendre des revues du 2026-12-26
 

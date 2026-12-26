@@ -1655,7 +1655,8 @@ fichier à retirer (`account_deletion_files_pending`).
 `parental_consent_proofs` (RLS sans policy, le serveur lit et n'écrit pas) : preuve minimale d'un
 accord parental donné (date de suppression au jour près), écrite par `trg_keep_parental_consent_proof` à l'effacement du profil,
 purgée à 1 an par `cleanup_account_deletion_audit`.
-Preuve : `tests/integration/suppression-trace-preuve.test.ts`.
+Les traces de suppression d'avant sont réduites à la même forme par `20261226164145`.
+Preuve : `tests/integration/suppression-trace-preuve.test.ts`, `suppression-traces-en-base.test.ts`.
 Preuve : `tests/integration/suppression-traces-echanges.test.ts`, `echanges-anciens-noms.test.ts`.
 
 _Vérifié le 2026-12-08._

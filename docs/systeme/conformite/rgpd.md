@@ -852,6 +852,9 @@ Le déroulé (audit, RPC, compte, fichiers, audit final) vit dans `src/lib/serve
   dès que les fichiers sont retirés. Une suppression en échec garde IP et navigateur un an au
   plus ; son `user_id` part quand le compte est effacé pour de bon (déclencheur
   `trg_strip_deleted_profile_traces`), ou avec ses derniers fichiers.
+- **Traces d'avant** : ramenées à la même forme par `20261226164145` (destructive, accord de David du
+  2026-12-26), à appliquer après le `deploy:prod` de `20261226134357`.
+  Preuve : `tests/integration/suppression-traces-en-base.test.ts`.
 - **Suppression coupée en plein vol** : la liste des fichiers est notée avant d'effacer le
   compte ; une ligne `requested` de plus d'une heure est finie par le cron du dimanche. Compte
   disparu → `completed`, fichiers retirés ; compte présent → `failed`, rien d'autre supprimé. Même relecture
@@ -937,7 +940,7 @@ annulée — rien n'a été effacé à moitié, la route rend 500 et l'audit gar
 - les copies hors de portée : sauvegardes de la base, courriels déjà envoyés (dit dans la
   politique de confidentialité) ;
 - `account_deletion_audit` : hash SHA-256 **sans sel** de l'e-mail ; IP et navigateur seulement
-  si la suppression a échoué (les lignes d'avant `20261226134357` les gardent encore) ; purgée à
+  si la suppression a échoué (celles des réussies d'avant sont effacées par `20261226164145`) ; purgée à
   **1 an** par la purge du dimanche (écart D51), sauf les lignes dont les fichiers restent à
   retirer du stockage, qui perdent alors IP et navigateur (écart L217) ; l'empreinte de l'e-mail
   et la liste des fichiers restent.
