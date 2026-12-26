@@ -2374,8 +2374,9 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (voulu, David, 2026-12-25, V78 : `x/x` 
   - différences de ln (corrigées le 2026-11-29, V80, V81, V82) : `.factoriser ln(xy) − ln(xy)`
     (bouton « pour xy > 0 » → `0`, une étape) ; `.simplifier ln x + ln y − ln(xy)` (bouton
     « pour x > 0 et y > 0 » → `0`) ; `.simplifier ln(2x) − ln(2x)` (la ligne garde l'écriture) ;
-  - `tidy` : deux termes gardés sous une barre ne se regroupent pas (`1/(1/x) + 1/(1/x)` ;
-    `.simplifier` garde la ligne, le bouton « pour x ≠ 0 » rend `2x`) ;
+  - ~~`tidy` : deux termes gardés sous une barre ne se regroupent pas~~ : corrigé le 2026-12-26
+    (L67) pour des numérateurs entiers, `1/(1/x) + 1/(1/x)` → `2/(1/x)`, bouton « pour x ≠ 0 »
+    toujours `2x` ;
   - `normalize` : `e^{k ln a}` plafonné à |k| ≤ 1000 (`MAX_EXACT_LOG_COEFFICIENT`), mais
     `exp(10000000 ln 2)` n'a pas de plafond (`canonicalForm` écrit l'entier entier, antérieur) ;
     `e^{ln 1 + x}`, `e^{2 ln e}`, `e^{2 ln √2}` gardent leur écriture dans `canonicalForm`

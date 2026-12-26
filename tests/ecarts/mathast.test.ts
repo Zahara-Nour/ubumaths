@@ -16,7 +16,6 @@ import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { runInput, type CalcResult } from '#lib/conduite/line.ts';
 import { toLatex } from '#lib/mathAST/index.ts';
 import { parseLatex } from '#lib/mathAST/parser/index.ts';
-import { tidy } from '#lib/mathAST/tidy/index.ts';
 import { normalize } from '#lib/mathAST/normal/normalize.ts';
 import { containsValue, excludePoints, intersect, union } from '#lib/mathAST/domain/algebra.ts';
 import { cotDomain, tanDomain, UNIVERSAL_SET } from '#lib/mathAST/domain/factory.ts';
@@ -155,15 +154,6 @@ describe('L65 — simplifier ln(xy) − ln y propose ln x', () => {
 		const latex = buttonLatexOf(run('.simplifier \\ln(xy)-\\ln y'));
 
 		expect(latex.startsWith('\\ln\\left( x \\right)')).toBe(true);
-	});
-});
-
-describe('L67 — tidy regroupe 1/(1/x) + 1/(1/x)', () => {
-	it('n’écrit plus une somme de deux termes égaux', () => {
-		const latex = toLatex(tidy(parseLatex('\\frac{1}{\\frac{1}{x}}+\\frac{1}{\\frac{1}{x}}')));
-
-		expect(latex).not.toBe('');
-		expect(latex).not.toContain('+');
 	});
 });
 

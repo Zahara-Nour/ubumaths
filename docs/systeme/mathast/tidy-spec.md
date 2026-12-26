@@ -106,8 +106,9 @@ forme canonique du Compute Engine, qui est une expression).
   terme reste une fraction à barres empilées, son numérateur et chaque
   dénominateur mis au propre (`2·3/(1/x) → 6/(1/x)`, `1/x⁻¹ → 1/(1/x)` ;
   `keepsUnderBar`, `collect.ts` ; tidy-conditions § 4.3, Q4, David 2026-10-26 :
-  pas `x²/x`). Deux termes gardés ne se regroupent pas (`1/(1/x) + 1/(1/x)`
-  reste) ; `tidyWithConditions` rend `x`, pour x ≠ 0 (`2x` pour la somme). De même, des termes semblables de somme nulle ne disparaissent
+  pas `x²/x`). Deux termes gardés de même dénominateur et de numérateur entier
+  se regroupent, la barre reste (`1/(1/x) + 1/(1/x) → 2/(1/x)`, `mergeKeptFractions`, L67,
+  David 2026-12-26 ; une annulation reste écrite) ; `tidyWithConditions` rend `x`, pour x ≠ 0 (`2x` pour la somme). De même, des termes semblables de somme nulle ne disparaissent
   que s'ils sont définis partout (David, 2026-10-24 ; `definedEverywhere`,
   `tidy/sign.ts`) : `x − x`, `eˣ − eˣ`, `ln(x²+1) − ln(x²+1)` → `0`, mais
   `ln(x) − ln(x)`, `1/x − 1/x`, `√x − √x`, `tan(x) − tan(x)` restent écrits ;
