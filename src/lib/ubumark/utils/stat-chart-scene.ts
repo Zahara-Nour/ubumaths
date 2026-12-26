@@ -564,8 +564,7 @@ export interface LawScene extends SceneCommon {
 	 */
 	lineKey?: string;
 	/**
-	 * Lois binomiale et géométrique (chantier calculatrice, K12a), loi donnée par
-	 * un tableau (K12b) : pour chaque
+	 * Pour chaque
 	 * ligne de `indicators`, la valeur que la ligne arrondit, SANS arrondi —
 	 * fraction exacte (`3/125`) quand elle est rationnelle, et toujours son flottant ;
 	 * `null` : rien à rendre (ligne d'explication, seuil introuvable).

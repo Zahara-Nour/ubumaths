@@ -57,6 +57,9 @@ const INCLUSION_READABLE: ReadonlySet<Domain['kind']> = new Set([
 	'interval_set'
 ]);
 
+/** En dessous, la valeur décimale d'un nombre peut être un zéro mal arrondi. */
+const NONZERO_TOLERANCE = 1e-9;
+
 const SYMBOLS: Record<TidyCondition['relation'], { text: string; latex: string }> = {
 	nonzero: { text: '≠', latex: '\\neq' },
 	positive: { text: '>', latex: '>' },
@@ -84,6 +87,13 @@ export function conditionKey(condition: DomainCondition): string {
 	return `V${hashMathNode(canonical(condition.expression))}`;
 }
 
+/** Un nombre sans lettre (`e`, `√2`), non nul de façon certaine : le calcul décimal arrondit. */
+function isNonZeroConstant(node: MathNode): boolean {
+	if (getVariables(node).size > 0) return false;
+	const value = decimalValue(node);
+	return value !== null && Math.abs(value) > NONZERO_TOLERANCE;
+}
+
 /**
  * Les conditions sur les expressions qui comptent : `√u ≠ 0` et `uⁿ ≠ 0`
  * disent `u ≠ 0` (le domaine de `√u` dit déjà `u ≥ 0`), un produit non nul a
@@ -93,6 +103,8 @@ function essential<C extends DomainCondition>(condition: C): C[] {
 	const { expression, relation } = condition;
 	if (relation === 'positive' || relation === 'nonnegative') return signOfPower(condition);
 	if (relation !== 'nonzero') return [condition];
+	// V276 : un nombre non nul ne demande rien (`x·eˣ ≠ 0` disait « x ≠ 0 et e ≠ 0 »)
+	if (isNonZeroConstant(expression)) return [];
 	const inner = (node: MathNode) => essential({ ...condition, expression: node });
 	switch (expression.type) {
 		case 'number':
@@ -151,7 +163,7 @@ function strongest<R extends DomainCondition['relation']>(a: R, b: R): R {
 export function mergeConditions<C extends DomainCondition>(conditions: readonly C[]): C[] {
 	const merged = new Map<string, C>();
 	for (const condition of conditions.flatMap((c) => essential(c))) {
-		// « est définie » se compare à part : `tan(x) ≠ 0` ne dit pas que `tan(x)` existe
+		// « est définie » se compare à part : `sec(x) ≠ 0` ne dit pas que `sec(x)` existe
 		const key = conditionKey(condition);
 		const existing = merged.get(key);
 		merged.set(
@@ -176,7 +188,7 @@ const NOTHING_ACQUIRED: AcquiredDomain = { nonZero: new Set(), positive: new Set
  * Ce que `after` a perdu du domaine de `before` (chantier tidy-conditions) :
  * les conditions qui définissent `before` et que `after` ne dit plus. `[]` :
  * le domaine est gardé, la réécriture est permise sans rien dire ; `null` :
- * une condition de `before` ne s'écrit pas simplement (`tan`), on ne sait pas
+ * une condition de `before` ne s'écrit pas simplement (`sec`), on ne sait pas
  * le dire. La comparaison est STRUCTURELLE (une condition par expression,
  * écrite comme `tidy` l'écrit) : au pire elle redit une condition vraie.
  */
@@ -212,9 +224,34 @@ function notSaidBy<C extends DomainCondition>(
 	);
 }
 
+/** `n` est-il le cube d'un entier (8, 27, 1000) ? */
+function hasIntegerCubeRoot(n: bigint): boolean {
+	const root = evaluate(func('cbrt', [number(n.toString())]), { mode: 'exact' });
+	return root.status === 'value' && extractRational(root.node) !== null;
+}
+
+/**
+ * La racine EXACTE de `a·x³ + b` quand elle n'est pas rationnelle (V276) :
+ * `∛2` pour `x³ − 2`, `−∛2` pour `x³ + 2` — `computeDomain` n'en connaît que la
+ * valeur approchée, 1,2599… `null` : une autre forme, ou une racine rationnelle,
+ * que `computeDomain` dit déjà.
+ */
+function cubeRootOf(expression: MathNode, letter: string): MathNode | null {
+	const poly = toPolynomial(expression, letter);
+	if (poly === null || poly.length !== 4 || poly[1].n !== 0n || poly[2].n !== 0n) return null;
+	const cube = divRational(negRational(poly[0]), poly[3]);
+	if (cube.n === 0n) return null;
+	const negative = isNegative(cube);
+	const positive = negative ? negRational(cube) : cube;
+	// Numérateur et dénominateur à part : `evaluate` laisse `∛(1/8)` écrit
+	if (hasIntegerCubeRoot(positive.n) && hasIntegerCubeRoot(positive.d)) return null;
+	const root = func('cbrt', [rationalToNode(positive)]);
+	return negative ? opposite(root) : root;
+}
+
 /**
  * L'ensemble où une condition vaut, pour sa lettre : celui où `1/u`, `ln(u)`
- * ou `√u` est défini. `null` : plusieurs lettres, « est définie » (`tan`), ou
+ * ou `√u` est défini. `null` : plusieurs lettres, « est définie » (`sec`), ou
  * un domaine que l'inclusion ne lit pas.
  */
 export function conditionSet(
@@ -232,6 +269,8 @@ export function conditionSet(
 	if (point !== null && isExactPoint(point.point) && decimalValue(point.point) !== null) {
 		return { letter, domain: excludePoints({ kind: 'universal' }, [point.point]) };
 	}
+	const root = relation === 'nonzero' ? cubeRootOf(expression, letter) : null;
+	if (root !== null) return { letter, domain: excludePoints({ kind: 'universal' }, [root]) };
 	const witness: MathNode =
 		relation === 'nonzero'
 			? divide(number(1), expression, 'fraction')
@@ -410,7 +449,7 @@ function pruned(
  * gagnées (`ln(x²) → 2 ln x` : `x² > 0`, `x > 0`), chacune retirée si les
  * autres l'impliquent (« x > 0 ») ; plusieurs lettres, domaine élargi : tout
  * est dit, sans élagage ; rétréci : `narrowedByLetters` (§ 5, L5). Jamais une
- * condition fausse. `null` : une condition ne s'écrit pas (`tan`).
+ * condition fausse. `null` : une condition ne s'écrit pas (`sec`).
  */
 export function domainChanges(
 	before: MathNode,

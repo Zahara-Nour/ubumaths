@@ -497,10 +497,9 @@ l'Atelier). `evaluate` reste inchangé pour les calculs internes.
   entier s'écrit `n ln p` (`ln 8 → 3 ln 2`, `ln 1000 → 3 ln 10`, `ln(1/8) → −3 ln 2`, `ln 4 + ln 2 → 3 ln 2`) ;
   sinon il reste tel quel (`ln 6`, `ln 2 + ln 3`), aucune décomposition en facteurs premiers — avec
   une `source` : sans elle, la valeur d'`evaluate` est la seule candidate (`ln 6 → ln 2 + ln 3`,
-  `ln 1000 → 3 ln 2 + 3 ln 5`, mesuré le 2026-12-08). Un décimal écrit devait rester (`ln(0,1)`,
-  garde de `withLogarithmsOfPowers`) : la source décimale est écartée par la règle Q22 ci-dessus,
-  et `ln(0,1)` s'écrit `−ln 2 − ln 5` (`exactValueToShow` avec sa source, et la ligne `ln(0,1)` du
-  registre, mesuré le 2026-12-08). Un quotient de deux logarithmes — la borne d'un seuil — garde
+  `ln 1000 → 3 ln 2 + 3 ln 5`, mesuré le 2026-12-08). Un décimal tapé reste (L170, choix A de David,
+  2026-12-26) : `ln(0,1)`, `ln(1,5)`, alors que `ln(1/10) → −ln 10` ; la règle Q22 ne vaut que hors
+  d'un `ln` (`hasDecimalOutsideLogarithm`). Un quotient de deux logarithmes — la borne d'un seuil — garde
   l'écriture de l'énoncé (« b » : `n > ln 1000 / ln 2`).
 - **Dénominateur commun** (Q23) : une somme dont tous les termes sont des fractions de même
   dénominateur s'écrit en une seule (`1/2 + √5/2 → (1 + √5)/2`).
@@ -1893,7 +1892,12 @@ _Vérifié le 2026-12-08 (puce « ln|u| ou ln u »)._
   ≳ 0,85 (`singularityKind` : |f| multiplié par plus de 50 entre les distances h et h/100 ; un
   pôle simple donne 100, l'ordre 1/2 donne 10). Prolongeable, 1/∛x, 1/√(2 − x) en 2,
   x/√(1 − x²) en 1 : acceptés ; un côté où f n'est pas définie (1/x^0,4 pour x < 0) ne compte
-  pas si l'autre est mesuré. Repli numérique : une singularité de f d'ordre < 0,85
+  pas si l'autre est mesuré. Troisième filet (V271, 2026-12-26), `undefinedStretch`
+  (`integration/forbidden-value.ts`) : f qui n'existe pas sur toute une partie de [a ; b]
+  (1/x^0,4 sur [−1 ; 1]) est refusée, d'après son domaine exact ; x^{2/5} et ⁵√(x²), définis
+  sur ℝ, gardent leur valeur. Étapes à paramètre (∫₀² ax dx) : la valeur est réduite (`2a`,
+  `literalValue` de `pedagogical-integration/pipeline.ts`), et l'étape « Valeur » n'a pas lieu
+  quand elle recopierait F(b) − F(a). Repli numérique : une singularité de f d'ordre < 0,85
   (1/√|x³ − 2|) garde sa valeur approchée ; refus = `status: 'unsupported'`,
   `value: null`, `error` en français (∫₀¹ eˣ/(eˣ − 2) compris). Il accepte une intégrale impropre
   convergente (∫₀¹ 1/√x = 2) que la version pédagogique refuserait (borne interdite) si elle
@@ -2345,17 +2349,20 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (voulu, David, 2026-12-25, V78 : `x/x` 
   l'écriture, le bouton « pour x > 0 » rend `ln 3` en étapes, `finish.ts`) — corrigé en PR D : `ln(xy) − ln(xy)`, `ln(2x) − ln(2x)`, `ln(x(x+1)) − ln(x(x+1))`
   ont leur bouton `0` (parenthèses implicites écrites après la phase A, et dans `engineAlternative`
   la réponse de `tidy` seul quand elle est plus courte) ; une condition dont les points
-  exclus n'ont pas d'écriture exacte reste entière (`x³ − 2 ≠ 0`, mais la note propose
-  « dans ℝ \ {1,2599210498948732} », un décimal ; les irrationnels exacts
-  s'écrivent depuis le § 5, `x ≠ √2`) ; le bouton d'un calcul qui passe par
+  exclus n'ont pas d'écriture exacte reste entière (`x³ − x − 1 ≠ 0`, mais la note propose
+  « dans ℝ \ {1,3247179572447458} », un décimal ; les irrationnels exacts
+  s'écrivent depuis le § 5, `x ≠ √2`, et la racine de `a x³ + b` depuis V276, `x ≠ ∛2`,
+  `cubeRootOf` dans `tidy/conditions.ts`) ; le bouton d'un calcul qui passe par
   une étape plus étroite que sa condition n'a pas d'étapes (`e^{ln(x²)}` → `x²`, pour x ≠ 0, a
   depuis le 2026-11-29 l'étape `e^{ln a} = a`, L63 ; `ln(xy) − ln(xy)` celle de `tidy` seul, V80). Corrigé ensuite : `e^{k ln a + c}` (k et a > 0 rationnels)
   se réduit en `aᵏ e^{c}` dans `normalize` (`e^{2 ln 3}` → `9`, `e^{1 + ln 2}` → `2e`, § 5,
   L6 ; `e^{2 ln x}` garde son écriture) ; `e^{ln a}` pour un nombre `a ≤ 0`
   (`e^{ln(−3)}` donnait −3, `e^{ln(−1/2)}` était équivalent à −1/2) n'est plus réduit, ni par
-  `normalize` ni par le moteur pédagogique (`isNonPositiveConstant`). Reste (mesuré le
-  2026-12-08) : `.simplifier e^{\ln(-1/2)}` écrit `e^{ln(−1) − ln 2}`, par l'étape
-  « ln(a/b) = ln(a) − ln(b) » appliquée à a = −1.
+  `normalize` ni par le moteur pédagogique (`isNonPositiveConstant`). Depuis V275
+  (2026-12-26), `.simplifier` refuse un calcul sans valeur, avec la phrase du calcul tapé seul :
+  `ln(−1/2)`, `√(−4)`, `tan(π/2)` (`domainRefusalIn`), `2/0`, `x + 1/(3−3)`
+  (`zeroDivisionRefusalIn`, `cli/core/value-refusal.ts`) ; `arcsin(2)` et `(1,5)!` restent écrits,
+  avec la note de l'Atelier.
 - Laissés à la clôture de tidy-conditions (2026-10-26, journal archivé
   `docs/archive/wip/tidy-conditions-progress.md`), aucune valeur fausse :
   - conditions : `sec`, `csc`, `arccosh` n'ont pas de condition écrivable (la
@@ -2412,8 +2419,8 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (voulu, David, 2026-12-25, V78 : `x/x` 
     `\dfrac{1}{6}a³` ;
   - `.simplifier` : ~~`x(−eˣ)e` non regroupé~~ : corrigé le 2026-12-25 (V83, `−x e^{x+1}`,
     `after-tidy-rules.ts`) ; `\frac{e^{2x}x}{eˣx}` : `cleanest` rend
-    `\frac{x eˣ}{x}` ; l'Atelier garde la ligne et propose `eˣ` « pour e ≠ 0 et x ≠ 0 » (une
-    condition sur la constante e) ;
+    `\frac{x eˣ}{x}` ; l'Atelier garde la ligne et propose `eˣ` « pour x ≠ 0 » (V276 : un
+    nombre non nul ne demande aucune condition, `essential` dans `tidy/conditions.ts`) ;
   - ~~`factored` sur `(a+b)(a−b)/((a−b)(a+b))` rend `(a+b)·1/(a+b)`~~ : l'intention rend `1`,
     et `.factoriser` répond « n'est pas une somme » avec le bouton `1` « pour a−b ≠ 0 et
     a+b ≠ 0 » ; facteurs opposés non reconnus (`(x²−1)/(1−x)` → `(x−1)(x+1)/(1−x)`) ;

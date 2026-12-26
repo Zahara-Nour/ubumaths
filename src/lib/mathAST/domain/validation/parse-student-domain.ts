@@ -740,7 +740,7 @@ function parseSingleCondition(
  * - infinis ;
  * - LaTeX (`\\frac{3}{2}`, `1-\\sqrt2`, `\\frac{\\pi}{2}`) → parseur LaTeX de mathAST ;
  * - sinon syntaxe maison (`3/2`, `1-sqrt(2)`, `-1.5`) → parseur maison ;
- * - écritures Unicode historiques (`√2`, `π`) ramenées au LaTeX.
+ * - écritures Unicode historiques (`√2`, `∛2`, `π`) ramenées au LaTeX.
  *
  * Une borne qui n'est pas un nombre réel (variable, texte) → null.
  */
@@ -764,6 +764,9 @@ function parseEndpointValue(input: string, options: StudentDomainOptions = {}): 
 		.replace(/π|(?<!\\)\bpi\b/g, '\\pi ')
 		.replace(/√\s*\(([^()]*)\)/g, '\\sqrt{$1}')
 		.replace(/√\s*(\d+(?:[.,]\d+)?|[a-zA-Z])/g, '\\sqrt{$1}')
+		// ∛2, ∛(5/2) : l'écriture que propose `.simplifier` (V276)
+		.replace(/∛\s*\(([^()]*)\)/g, '\\sqrt[3]{$1}')
+		.replace(/∛\s*(\d+(?:[.,]\d+)?)/g, '\\sqrt[3]{$1}')
 		.replace(/(?<!\\)\bsqrt(\d+)/g, 'sqrt($1)')
 		// Virgule décimale (le séparateur de bornes est déjà retiré)
 		.replace(/(\d),(\d)/g, '$1.$2')
@@ -811,7 +814,7 @@ export function isBoundTooComplex(text: string): boolean {
 		else if (char === '}' || char === ')') depth--;
 	}
 	// Radicaux, fractions, puissances, factorielles : imbriqués même sans accolades (`\\sqrt\\sqrt2`)
-	const operators = text.match(/sqrt|√|frac|\^|!/g)?.length ?? 0;
+	const operators = text.match(/sqrt|√|∛|frac|\^|!/g)?.length ?? 0;
 	return maxDepth > MAX_BOUND_DEPTH || operators > MAX_BOUND_DEPTH;
 }
 

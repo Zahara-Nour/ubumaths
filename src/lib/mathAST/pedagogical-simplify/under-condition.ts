@@ -104,7 +104,7 @@ export function restrictionSuffix(conditions: readonly TidyCondition[]): string 
  * La restriction de f que l'écriture de f′ a EFFACÉE (`x/x` → `0` : x ≠ 0 ;
  * `ln(x)` → `1/x` : x > 0), à dire avec la dérivée (choix A, David,
  * 2026-11-29). `undefined` : rien de perdu, ou f′ la montre encore
- * (`√x` → `1/(2√x)`, le domaine rétrécit), ou elle ne s'écrit pas (`tan`).
+ * (`√x` → `1/(2√x)`, le domaine rétrécit), ou elle ne s'écrit pas (`sec`).
  */
 export function erasedRestriction(f: MathNode, derivative: MathNode): UnderCondition | undefined {
 	const change = domainChanges(f, derivative);

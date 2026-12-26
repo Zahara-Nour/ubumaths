@@ -233,6 +233,19 @@ describe('hors du champ : null', () => {
 // =============================================================================
 
 describe('garde-fous', () => {
+	it.each([
+		['10^{12}x^2-1', '10^{12}'],
+		['2^{20}x^2-1', '2^{20}'],
+		['10^{-12}x^2-1', '10^{-12}']
+	])('%s : la borne de degré ne vaut pas pour une puissance de nombre (L181)', (latex) => {
+		expect(factorPolynomial(parseLatex(latex), 'x')).not.toBeNull();
+	});
+
+	it('une puissance de nombre démesurée : null, sans calcul', () => {
+		expect(factorPolynomial(parseLatex('10^{100000}x^2-1'), 'x')).toBeNull();
+		expect(factorPolynomial(parseLatex('((10^{300})^{300})^{300}x^2-1'), 'x')).toBeNull();
+	});
+
 	it(`degré au-dessus de la borne (${MAX_FACTOR_DEGREE}) : null`, () => {
 		expect(factorPolynomial(parseLatex('x^9-x'), 'x')).toBeNull();
 		expect(factorPolynomial(parseLatex('(x+1)^{10}'), 'x')).toBeNull();

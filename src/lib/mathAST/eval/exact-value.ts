@@ -78,6 +78,7 @@ export interface ExactValueOptions {
  *   d'une somme (`(1+√2)^{100}` développée) —, puis la moins chère ;
  * - une somme de fractions de même dénominateur s'écrit en une seule (Q23 :
  *   `(1 + √5)/2`) ;
+ * - le logarithme d'un décimal tapé le garde (`ln(0,1)`, L170) ;
  * - le logarithme d'une puissance d'un seul entier s'écrit `n ln p` (`ln 8 →
  *   3 ln 2`, `ln(1/2) → −ln 2`) ; sinon il reste tel quel (`ln 6`), aucune
  *   décomposition en facteurs premiers (décision de David, 2026-10-24).
@@ -116,8 +117,9 @@ export function exactValueToShow(value: MathNode, options: ExactValueOptions = {
 	const tidied = candidates.map((candidate) =>
 		withCommonDenominator(tidySafe(withLogarithmsOfPowers(tidySafe(toEulerPowers(candidate)))))
 	);
-	// Un décimal n'est gardé que s'il écrit exactement la valeur (Q22)
-	const withoutDecimals = tidied.filter((candidate) => !hasDecimalLiteral(candidate));
+	// Un décimal n'est gardé que s'il écrit exactement la valeur (Q22), ou dans un
+	// logarithme : `ln(0,1)`, pas `−ln 2 − ln 5` (L170, David, 2026-12-26)
+	const withoutDecimals = tidied.filter((candidate) => !hasDecimalOutsideLogarithm(candidate));
 	const kept = withoutDecimals.length > 0 ? withoutDecimals : tidied;
 
 	let best = kept[0];
@@ -356,6 +358,15 @@ function withLogarithmsOfPowers(node: MathNode): MathNode {
 		const inverse = logarithmOfInteger(r.d);
 		return opposite(inverse ?? func('ln', [numericNode(r.d.toString())]));
 	});
+}
+
+/** Un décimal écrit ailleurs que dans l'argument d'un `ln` : `0,5√2`, pas `ln(0,1)`. */
+function hasDecimalOutsideLogarithm(node: MathNode): boolean {
+	return hasDecimalLiteral(
+		mapNode(node, (current) =>
+			isFunction(current) && current.name === 'ln' ? func('ln', [numericNode('2')]) : current
+		)
+	);
 }
 
 /** `ln a / ln b`, au signe près : la forme de la borne d'un seuil de suite. */

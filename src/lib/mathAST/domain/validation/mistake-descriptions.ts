@@ -62,7 +62,7 @@ export const MISTAKE_DESCRIPTIONS: Readonly<
 		correctionTemplate: 'Tu as écrit {incorrect}, mais la contrainte correcte est {correct}.'
 	},
 	wrong_bound_value: {
-		description: 'La valeur de la borne est incorrecte.',
+		description: "La valeur d'une borne est incorrecte.",
 		correctionTemplate:
 			'Tu as trouvé {incorrect} comme borne, mais la valeur correcte est {correct}.'
 	},

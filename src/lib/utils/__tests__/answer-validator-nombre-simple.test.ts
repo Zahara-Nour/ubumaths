@@ -105,6 +105,21 @@ describe('isSimpleNumberLatex — écriture d’un nombre', () => {
 		}
 	);
 
+	it.each(['6\\div2', '6/2', '6:2', '-6/2', '(-6)/2'])(
+		'%s : un calcul non effectué, pas une fraction (L171)',
+		(latex) => {
+			expect(isNumberOrNumberFractionLatex(latex)).toBe(false);
+			expect(isQuantityValueLatex(latex)).toBe(false);
+		}
+	);
+
+	it.each(['\\frac{6}{2}', '-\\frac{6}{2}', '\\frac{-6}{2}', '\\dfrac{3}{4}'])(
+		'%s : une fraction écrite est une écriture de nombre',
+		(latex) => {
+			expect(isNumberOrNumberFractionLatex(latex)).toBe(true);
+		}
+	);
+
 	it.each(['-(-3)', '(2+1)', '(3)(2)', '(x)', '(3,14)', '(-3,5)'])(
 		'%s reste refusé (calcul, lettre, couple)',
 		(latex) => {
