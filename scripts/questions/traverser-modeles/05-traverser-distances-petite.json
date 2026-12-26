@@ -1,4 +1,5 @@
 {
+	"id": "2eb98afd-51fe-4e39-88fb-60b5c0cba6ce",
 	"title": "Grille à traverser : la valeur absolue comme distance (petite grille)",
 	"description": "Trouver le chemin qui donne la valeur demandée en passant des contrôles comme |x − 2| < 5 (grilles 3 × 3, 4 × 3)",
 	"grades": ["2"],
