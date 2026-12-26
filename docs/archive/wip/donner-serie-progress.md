@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26, code en ligne._
+_Mis à jour le 2026-12-26, chantier clos._
 
-- **État** : PR 4593 mergée, migration `20261225104653` jouée en prod ; en ligne (la prod est en 0.180.0)
-- **Prochaine action** : vérifier en prod que « Donner » s'affiche dans « Mes séries », puis clore le chantier (doc système déjà à jour, archiver ce journal)
-- **En attente de David** : regarder « Mes séries » avec son compte prof (la session n'est pas connectée en prod)
-- **Pièges** : une notification = un seul élève (sa ligne lui est lisible en entier) ; même défaut pour les contrôles, L265 au registre
-- **Worktree / branche** : retirés au merge
+- **État** : chantier clos. PR 4593 en ligne, migration `20261225104653` jouée ; David a vu « Donner » dans « Mes séries » en prod
+- **Prochaine action** : aucune
+- **Reste ailleurs** : L265 au registre (notifications des contrôles : une notification = un seul élève)
 
 ## Demande et phase 0 (validées par David le 2026-12-25)
 
