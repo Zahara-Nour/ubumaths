@@ -5,9 +5,9 @@
 _Mis à jour le 2026-12-26 : chantier ouvert, relevé fait, phase 0 de l'étape 1 commencée._
 
 - **État** : étape 1 (le bloc), phase 0. Rien n'est codé.
-- **Prochaine action** : poser les questions Q6 à Q8 une par une (Q1 à Q5 tranchées), puis écrire les comportements (nominal, limite,
+- **Prochaine action** : poser les questions Q7 et Q8 une par une (Q1 à Q6 tranchées), puis écrire les comportements (nominal, limite,
   erreur) et attendre la validation de David avant tout code.
-- **En attente de David** : Q6, salle tirée par le bloc ou écrite par l'auteur.
+- **En attente de David** : Q7, le nom du bloc et l'énoncé.
 - **Maquette jouable** (page privée de David) : <https://claude.ai/artifact/XbpcLkrpgbyKQHQrq8Qxs8>.
 - **Pièges** : `pnpm test:verifs <sujet>` dans un worktree du même nom joue toute la suite : écrire
   `'verifs/<fichier>\.spec'`.
@@ -75,6 +75,8 @@ Questions à David, une par une :
   valeur obtenue à la sortie).
 - **Q5** : l'élève voit-il la valeur changer pendant qu'il avance ? → **Non, il calcule seul (David, 2026-12-26, après
   avoir reçu la maquette)**. Le corrigé montre la valeur case par case. À reposer pour la récréation.
-- **Q6** : salle tirée par le bloc, ou écrite par l'auteur (éditeur de salles) ?
+- **Q6** : salle tirée par le bloc, ou écrite par l'auteur ? → **Tirée par le bloc (David, 2026-12-26)**, d'après les
+  réglages de l'auteur ; chaque élève a la sienne. Pas d'éditeur de salles pour l'instant. Avant les modèles, regarder un
+  échantillon de salles pour écarter les réglages qui donnent des énigmes plates.
 - **Q7** : le nom du bloc ?
 - **Q8** : le découpage ?
