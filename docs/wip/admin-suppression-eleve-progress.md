@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26 : PR 3 (#4687) en CI, PR 3 bis codée._
+_Mis à jour le 2026-12-26 : PR 3 (#4687) mergée, migration appliquée en prod ; PR 3 bis ouverte._
 
-- **État** : PR 1, 2 et 2 bis en prod. PR 3 (#4687) : merge dès la CI verte, puis `db:migrate`
-  (additive). PR 3 bis (`20261226164145`, destructive, accordée) codée et testée.
-- **Prochaine action** : dans cet ordre, `db:migrate` de la PR 3 → `deploy:prod` (David) → merge de
-  la PR 3 bis → `db:migrate`. Puis versement et archivage du journal.
+- **État** : PR 1, 2 et 2 bis en prod. PR 3 mergée, `20261226134357` appliquée, code pas encore
+  déployé. PR 3 bis (`20261226164145`, destructive, accordée) ouverte, à NE PAS merger encore.
+- **Prochaine action** : après le `deploy:prod` de David, merger la PR 3 bis puis `db:migrate`
+  (relevé refait juste avant). Ensuite versement et archivage du journal.
 - **En attente de David** : le `deploy:prod`. L'accord pour l'effacement de la PR 3 bis est donné
   (2026-12-26 ; relevé en prod : une seule ligne, une IP).
 - **Pièges** : la PR 3 bis reste ouverte jusqu'au `deploy:prod` : mergée avant, le `db:migrate`
