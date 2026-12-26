@@ -93,6 +93,7 @@ import {
 	numberFirst,
 	orderUnderMinus,
 	isAlgebraicComplex,
+	isRationalTerm,
 	isSumOfNumbers,
 	sortFactors,
 	sortTerms,
@@ -2385,9 +2386,13 @@ function narrateSum(
 	// pas un déplacement qui n'est pas « par degré décroissant ».
 	// L'ordre écrit (S2) : rien ne se range, donc rien à raconter
 	if (settings.order === 'kept') return step('tidy-terms', buildSum(unitedCollected));
-	step('tidy-number-first', buildSum(numberFirst(unitedCollected)));
+	// `i√2 + √5` → `√5 + i√2` : aucun entier ne passe en tête, l'étape parle de i
+	const led = numberFirst(unitedCollected);
+	const leading: TidyRule =
+		led.length > 0 && isRationalTerm(led[0]) ? 'tidy-number-first' : 'tidy-without-i-first';
+	step(leading, buildSum(led));
 	// `iy + x` → `x + iy` : sa propre phrase aussi (V34)
-	step('tidy-without-i-first', buildSum(withoutImaginaryUnitFirst(numberFirst(unitedCollected))));
+	step('tidy-without-i-first', buildSum(withoutImaginaryUnitFirst(led)));
 	// Sans lettre, il n'y a pas de degré à dire (V87)
 	const sorting: TidyRule = isSumOfNumbers(unitedCollected)
 		? 'tidy-sort-numbers'

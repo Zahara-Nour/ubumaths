@@ -2332,7 +2332,8 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (voulu, David, 2026-12-25, V78 : `x/x` 
   pas 1 sans condition ; dans l'atelier, le bouton « Simplifier pour x ≠ 0 » donne `−x + 1`). `√x√x` → rien à développer (produit
   sans parenthèse), mais `√x³√x → (√x)⁴` (une puissance de racine déjà écrite) et
   `∛x∛x → (∛x)²` se regroupent encore ; `(√x)⁴`, `(√x)⁶` ont leur bouton `x²`, `x³` « pour x ⩾ 0 »,
-  comme `(√x)²` (règle `even-power-sqrt`, V79, David, 2026-12-25).
+  comme `(√x)²` (règle `even-power-sqrt`, V79, David, 2026-12-25), réduite en dernier pour que la
+  ligne garde le reste du calcul (`withSqrtPowersReduced`, `finish.ts`).
 - Laissés par le § 4.2 de tidy-conditions (2026-10-26, `domainChanges` par ensembles), aucune
   valeur fausse : à plusieurs lettres, une réécriture qui rétrécit le domaine n'a ni bouton
   ni simplification quand une condition d'après porte sur deux lettres sans être affine, ou

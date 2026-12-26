@@ -710,8 +710,7 @@ function runReduce(
 	}
 
 	if (options.toward === 'cleanest') {
-		// Ce que la mise au propre fait paraître : `(√x)⁴` de `√x³·√x` (V79, l'appelant
-		// dit la condition), `−e x eˣ` de `x(−eˣ)e` (V83)
+		// Ce que la mise au propre fait paraître : `−e x eˣ` de `x(−eˣ)e` (V83)
 		if (tidied.steps.length > 0) {
 			const revealed = runPatternLoop(
 				result,

@@ -321,7 +321,7 @@ export function isSumOfNumbers(terms: readonly TidyTerm[]): boolean {
 }
 
 /** Un terme qui n'est qu'un nombre rationnel (ni facteur, ni unité). */
-function isRationalTerm(term: TidyTerm): boolean {
+export function isRationalTerm(term: TidyTerm): boolean {
 	return term.factors.length === 0 && isPlainTerm(term);
 }
 
@@ -357,9 +357,9 @@ function rationalFirst(terms: readonly TidyTerm[]): TidyTerm[] {
 	return [rational, ...terms.filter((term) => term !== rational)];
 }
 
-/** La somme est-elle un complexe écrit a + ib (`−2 + 3i`) ? */
+/** La somme est-elle écrite a + ib, avec ou sans lettres (`−2 + 3i`, `−x + iy`) ? */
 export function isAlgebraicComplex(terms: readonly TidyTerm[]): boolean {
-	return algebraicParts(terms) !== null;
+	return splitByImaginaryUnit(terms) !== null;
 }
 
 /** Le nœud contient-il un nombre complexe (l'unité `i` comprise) ? */
@@ -482,7 +482,7 @@ export function withoutImaginaryUnitFirst(terms: readonly TidyTerm[]): TidyTerm[
  * les termes négatifs, l'ordre a + ib reste (`−(2 + i)`, `−(−2 − i)`).
  */
 export function orderUnderMinus(terms: readonly TidyTerm[]): TidyTerm[] | null {
-	if (algebraicParts(terms) === null) return null;
+	if (splitByImaginaryUnit(terms) === null) return null;
 	const algebraic = sortTerms(terms);
 	if (!isNegativeRational(algebraic[0].coefficient)) return null;
 	const previous = sortTerms(terms, false);

@@ -40,9 +40,11 @@ import { isMathNodeBinding } from '../types';
 /**
  * `(√a)⁴ = a²`, `(√a)⁶ = a³` : l'exposant pair au-delà de 2 (V79). Un nombre sous la
  * racine se calcule ailleurs (`(√2)⁴ = 4`). Le domaine a ⩾ 0 se perd, comme par
- * `square-sqrt` : l'appelant le garde (`keep-domain.ts`).
+ * `square-sqrt` : hors de `powerRules`, seul `.simplifier` la joue, en dernier
+ * (`pedagogical-simplify/finish.ts`) — sinon une dérivée ne regroupait plus ses
+ * termes (`2(√x)⁴ + x²`).
  */
-const evenPowerOfSqrt: Rule = createRule(
+export const evenPowerOfSqrt: Rule = createRule(
 	P.pow(P._('root', P.custom(isPlainSqrt, 'racine carrée')), P._('n', P.isEven())),
 	(bindings) => {
 		const root = getBindingNode(bindings, 'root');
@@ -392,8 +394,6 @@ export const powerRules: readonly Rule[] = [
 		},
 		{ name: 'square-sqrt' }
 	),
-
-	evenPowerOfSqrt,
 
 	// (a²)^{1/2} = √(a²) = |a| — la puissance 1/2 est la racine carrée, et
 	// `pow-of-pow` s'en garde sur une base de signe inconnu (chantier

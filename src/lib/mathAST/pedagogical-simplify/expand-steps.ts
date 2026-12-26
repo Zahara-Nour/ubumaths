@@ -498,6 +498,13 @@ const identity: Phase = (chunk) => {
 	return replaceSums(chunk, pair, 2, written, { kind: 'identity', identity: 'conjugate', a, b });
 };
 
+/** Une fraction dont le dénominateur contient une fraction : `1/(1/x)`. */
+function isStackedFraction(node: MathNode): boolean {
+	return (
+		node.type === 'division' && findNodes(node.denominator, (n) => n.type === 'division').length > 0
+	);
+}
+
 /**
  * Dans un produit, une parenthèse qu'on peut réduire l'est avant d'être
  * distribuée : `(x² + 2x + x + 2)(x + 3)` → `(x² + 3x + 2)(x + 3)`. Réduire,
@@ -511,6 +518,12 @@ const reduceInside: Phase = (chunk) => {
 	const sums: SumFactor[] = [];
 	let changed = false;
 	for (const sum of chunk.sums) {
+		// Une fraction gardée pour son domaine (`1/(1/x)`) : la distribution la rouvrirait
+		// (`x·2/(1/x)` → `x/(1/x) + x/(1/x)`), l'étape déferait la précédente
+		if (sum.terms.some(({ term }) => isStackedFraction(term))) {
+			sums.push(sum);
+			continue;
+		}
 		const reduced = orderExpanded(expandedForm(sumOf(sum.terms)));
 		if (isSum(reduced)) {
 			const terms = flattenSumShallow(reduced).map(withOwnSign);
