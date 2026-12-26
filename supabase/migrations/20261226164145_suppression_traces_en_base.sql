@@ -11,7 +11,8 @@
 --   2. l'identifiant du compte sur les suppressions en échec dont le compte a disparu ;
 --   3. les noms des fichiers déjà retirés du stockage.
 -- Restent : dates, statut, empreinte de l'adresse, demandeur, compteurs du nettoyage.
--- Relevé en prod le 2026-12-26 : une seule ligne concernée (point 1), aucune pour 2 et 3.
+-- Relevé en prod le 2026-12-26 : une seule ligne, « completed » : IP et navigateur perdus (1) ;
+-- ses listes de fichiers, déjà vides, sont mises en forme (3), aucun nom perdu. Aucune pour 2.
 --
 -- À appliquer APRÈS le deploy:prod qui livre la PR 3 (#4687) : avant, l'ancien code écrirait
 -- encore des traces « completed » avec IP et navigateur, qui échapperaient à cette passe.

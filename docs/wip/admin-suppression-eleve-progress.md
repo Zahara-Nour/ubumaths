@@ -11,7 +11,8 @@ _Mis à jour le 2026-12-26 : PR 3 (#4687) en CI, PR 3 bis codée._
 - **En attente de David** : le `deploy:prod`. L'accord pour l'effacement de la PR 3 bis est donné
   (2026-12-26 ; relevé en prod : une seule ligne, une IP).
 - **Pièges** : la PR 3 bis reste ouverte jusqu'au `deploy:prod` : mergée avant, le `db:migrate`
-  d'une autre session la pousserait trop tôt. `registre.md` jamais dans une PR.
+  d'une autre session la pousserait trop tôt. Revues faites, rien de bloquant ; refaire le relevé
+  par statut (`rate_limited` compris, hors accord) juste avant son `db:migrate`. `registre.md` jamais dans une PR.
 - **Worktree / branche** : `../ubumaths-wt-admin-suppression-eleve-bis`,
   `fix/admin-suppression-eleve-traces-en-base`.
 
