@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-26 : PR 1 mergée (#3152), migration `20261226105420` ap
 
 - **État** : PR 1 finie (bouton admin « Supprimer définitivement », page Users). Le code n'est **pas encore déployé** : il partira au prochain `deploy:prod`, sur demande de David ; la colonne `requested_by` est déjà en prod, l'ordre est donc bon.
 - **Prochaine action** : phase 0 de la PR 2 (ce qui reste d'un élève après sa suppression). D'abord recontrôler § Audit dans le code de `main`, puis poser les questions A-D à David, une par une, avec un exemple. Rien coder avant ses réponses.
-- **En attente de David** : A, B et C confirmées le 2026-12-26 ; reste D (§ Audit).
+- **En attente de David** : A-D confirmées le 2026-12-26 (§ Audit) ; reste à valider le sort des points § « PR 2 : à reprendre des revues ».
 - **Pièges** : § Audit en partie périmé, `main` a depuis branché la purge à 1 an et vidé `audit_logs` (L217-L220).
 - **Worktree / branche** : aucun (retirés au merge) ; en créer un pour la PR 2.
 
@@ -113,7 +113,10 @@ compte admin, pas `elevatedBy`).
   citent son nom (partenaires d'échange, profs, admins). Une notification à plusieurs destinataires
   qui ne le cite pas reste. Les nouvelles portent l'identifiant de l'élève cité (pas de recherche par
   nom : homonymes) ; celles d'avant la mise en service expirent seules (30 jours environ).
-- D : à poser.
+- D : **oui**. Pour un accord donné (`granted`) seulement : garder un an la date de l'accord, la date
+  de la suppression et l'empreinte de l'adresse du parent, rien d'autre ; lisible par le serveur
+  seul, purge automatique, à écrire dans la politique de confidentialité (durée : avis, pas avis
+  juridique).
 
 **Réponses (2026-12-15)** — recommandations de Claude, David : « je te suis ». À reconfirmer en
 phase 0 de la PR 2 (C et D : avis, pas avis juridique) :
