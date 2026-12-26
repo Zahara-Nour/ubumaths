@@ -1170,6 +1170,9 @@ U+1D7CE…, lettres grasses U+1D400… et grasses italiques U+1D468…, tous des
 pas et le PDF dessinait des **carrés vides**, sans erreur : Typst prend une autre police pour un
 glyphe absent, sauf ici. `chiphre-math-gras.test.ts` lit la `cmap`. Le chemin de `ChiphreMath.ttf`
 porte un `?v=` à changer à chaque reconstruction de la police (`/fonts/` est en cache 30 jours).
+**Accents larges** (V380, 2026-12-26) : chapeau, tilde et flèche de vecteur ont des largeurs
+successives (variantes horizontales de la table MATH, `wide_accents` dans
+`build_typst_math_font.py`) : `\widehat{FMT}` et `\overrightarrow{AB}` couvrent toutes leurs lettres.
 **Chiphre Math grasse** (`ChiphreMath-Bold.ttf`, graisse 700, V401, 2026-12-25) : pour une formule
 écrite dans du gras ([ubumark](ubumark.md)), signes compris. Construite depuis `ChiphreMath.ttf` par
 `tools/chiphre-math/src/build_typst_math_bold_font.py`, à relancer après chaque reconstruction de la

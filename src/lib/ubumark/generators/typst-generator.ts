@@ -278,12 +278,18 @@ export function generateTypst(ast: DocumentNode, options: TypstTranspilerOptions
  *    de la hauteur de page (paysage et grande taille compris). Plus haut, il pourrait ne
  *    tenir dans aucune colonne et déborderait : il se coupe. Mesuré à la largeur de la
  *    colonne quand un marqueur `<ubu-coupure>` la donne.
+ *  - `ubu-grille(n, ..lignes)` : lignes d'un calcul en `n` colonnes, posées sur leur ligne
+ *    de base (V410) : centrées en hauteur, le signe `=` montait dès que sa ligne portait une
+ *    flèche ou une fraction. La hauteur au-dessus de la ligne de base de chaque cellule est
+ *    mesurée (`leading` énorme : Typst rogne alors tout ce qui descend dessous), et la
+ *    cellule est descendue d'autant. Une ligne réduite à une cellule occupe toute la largeur ;
  *  - `ubu-code` : ligne de code trop large repliée en retrait (cf. code-typst.ts).
  */
 const PDF_READABILITY_HEADER = [
 	'#show math.equation.where(block: false): set text(top-edge: "bounds", bottom-edge: "bounds")',
 	'#let ubu-colle() = { let m = query(selector(<ubu-coupure>).before(here())); if m.len() == 0 { return true }; let d = m.last(); let w = if page.flipped { page.height } else { page.width }; type(w) != length or d.location().position().x + 2 * d.value > w }',
 	'#let ubu-calcul(it) = context { let m = query(selector(<ubu-coupure>).before(here())); let t = if m.len() == 0 { measure(it) } else { measure(width: m.last().value, it) }; let h = if page.flipped { page.width } else { page.height }; block(breakable: type(h) == length and t.height > 0.55 * h, it) }',
+	'#let ubu-grille(n, ..lignes) = context { let haut(it) = measure({ set par(leading: 100cm); show math.equation: set text(bottom-edge: "baseline"); it }).height; let suite = (); for ligne in lignes.pos() { let h = ligne.map(haut); let m = calc.max(..h); suite += ligne.zip(h).map(((c, x)) => grid.cell(colspan: if ligne.len() == 1 { n } else { 1 }, inset: (top: m - x), c)) }; grid(columns: (auto,) * n, column-gutter: 0.5em, row-gutter: 1em, align: (c, _) => top + if n == 2 { (right, left).at(c) } else if c == n - 1 { left } else { (right, center, left).at(calc.rem(c, 3)) }, ..suite) }',
 	'#let ubu-item(num, body, w: "a)", tete: none, avant: ()) = { block(sticky: true, above: 1.5em, below: 0pt); v(0pt, weak: true); context { let n = measure(w).width + 0.5em; let d = 0.5em; let devant = []; for (m, l) in avant.rev() { let r = d + measure(m).width; devant = [#h(-r)#m#h(d)] + devant; d += measure(l).width + 0.5em }; let ligne(x) = [#h(-n)#devant#box(width: n - 0.5em, align(end, num))#h(0.5em)#x]; pad(left: n, if tete == none { ligne(body) } else { block(sticky: ubu-colle(), ligne(tete)); body }) }; v(0pt, weak: true); block(above: 0pt, below: 1.5em) }',
 	'#let ubu-item-bloc(num, body, w: "a)") = { block(sticky: true, above: 1.5em, below: 0pt); v(0pt, weak: true); context { let n = measure(w).width + 0.5em; pad(left: n, { block(sticky: true, above: 0pt, below: 0pt, place(top + left, dx: -n, box(width: n - 0.5em, align(end, num)))); v(0pt, weak: true); body }) }; v(0pt, weak: true); block(above: 0pt, below: 1.5em) }',
 	...CODE_TYPST_DEFINITIONS,
@@ -649,8 +655,27 @@ function generateBlock(node: BlockNode, options: ResolvedTypstTranspilerOptions)
  * @returns Typst paragraph string
  */
 function generateParagraph(node: ParagraphNode, options: ResolvedTypstTranspilerOptions): string {
-	const content = node.children.map((child: InlineNode) => generateInline(child, options)).join('');
-	return content;
+	return generateInlines(node.children, options);
+}
+
+/** Espace nulle insécable (U+2060) : interdit à Typst de couper la ligne à cet endroit */
+const WORD_JOINER = '\u2060';
+
+/**
+ * Suite de nœuds en ligne. Un trait d'union collé après une formule (« $y$-coordinate »)
+ * ne passe jamais seul à la ligne suivante (V378).
+ */
+function generateInlines(nodes: InlineNode[], options: ResolvedTypstTranspilerOptions): string {
+	return nodes
+		.map((node, index) => {
+			const hyphenated =
+				node.type === 'text' &&
+				!node.code &&
+				nodes[index - 1]?.type === 'math-inline' &&
+				/^-\p{L}/u.test(node.content);
+			return (hyphenated ? WORD_JOINER : '') + generateInline(node, options);
+		})
+		.join('');
 }
 
 /**
@@ -762,7 +787,7 @@ function generateInline(node: InlineNode, options: ResolvedTypstTranspilerOption
  * @returns Typst heading
  */
 function generateHeading(node: HeadingNode, options: ResolvedTypstTranspilerOptions): string {
-	const content = node.children.map((child: InlineNode) => generateInline(child, options)).join('');
+	const content = generateInlines(node.children, options);
 
 	const prefix = '='.repeat(node.level);
 
@@ -1194,8 +1219,35 @@ function splitAlignCells(row: string): string[] {
  */
 // `(?![a-zA-Z])` : la commande doit finir là — sans quoi `\\left(` était lu `\\le` (≤)
 // suivi de « ft(… », et `\\leqslant` comme `\\leq` suivi de « slant ».
+// Les autres relations (`\\approx`, `\\in`…) : sans elles, la ligne passait par la grille à
+// deux colonnes (V405).
 const ALIGNMENT_SYMBOL_PATTERN =
-	/^(\\(Rightarrow|Leftarrow|Leftrightarrow|iff|implies|impliedby|leq|geq|leqslant|geqslant|neq|ne|lt|gt|le|ge)(?![a-zA-Z])|[=<>])/;
+	/^(\\(Rightarrow|Leftarrow|Leftrightarrow|Longrightarrow|Longleftarrow|Longleftrightarrow|iff|implies|impliedby|leq|geq|leqslant|geqslant|neq|ne|lt|gt|le|ge|approx|simeq|sim|equiv|in|notin|subseteq|subset|supseteq|supset|perp|parallel)(?![a-zA-Z])|[=<>])/;
+
+/**
+ * Signe SEUL laissé en blanc en tête de ligne (`&\phantom{=}+2`, `&\phantom{={}}+2`) : il
+ * occupe la colonne des signes. Un membre entier (`\phantom{=c+d}`) l'élargirait pour toutes
+ * les lignes : il reste dans le membre de droite.
+ */
+const PHANTOM_SYMBOL_PATTERN = new RegExp(
+	String.raw`^\\h?phantom\s*\{(?:\{\}|\s)*${ALIGNMENT_SYMBOL_PATTERN.source.slice(1)}(?:\{\}|\\[ ,:;]|\s)*\}`
+);
+
+/** Opérateurs dont la taille dépend du style (petits au fil du texte, grands en formule centrée) */
+const BIG_OPERATOR = /\\(?:i{0,2}int|oint|sum|prod|bigcup|bigcap|lim|max|min|sup|inf)(?![a-zA-Z])/;
+
+/**
+ * Contenu d'une cellule d'`align*`, composé comme une formule centrée (V391, V394, V405) :
+ * la cellule d'une grille est une formule du texte, où Typst réduit fractions, binômes et
+ * grands opérateurs. Vide → cellule vide.
+ */
+function alignCell(latex: string, before = ''): string {
+	if (!latex) return '[]';
+	const typstMath = convertLatexToTypstMath(
+		(BIG_OPERATOR.test(latex) ? '\\displaystyle ' : '') + markDisplayFractions(latex, 'align')
+	);
+	return `[${before}$${typstMath}$]`;
+}
 
 /**
  * Generate math block node
@@ -1242,7 +1294,7 @@ function generateMathBlock(node: MathBlockNode, options: ResolvedTypstTranspiler
 	}
 
 	// Convert LaTeX math to Typst math syntax
-	const typstMath = convertLatexToTypstMath(latex);
+	const typstMath = convertLatexToTypstMath(markDisplayFractions(latex, 'block'));
 	// DEBUG LOG: Keep for Typst debugging - logs each block math conversion
 	console.log('[typst-gen] math-block:', { latex, typstMath });
 
@@ -1312,113 +1364,110 @@ function generateAlignedEquation(content: string, relationEnColonne = false): st
 }
 
 /**
- * Generate 4-column grid for aligned equations (implications, equivalences, equations, inequations)
+ * Generate the grid of aligned equations (implications, equivalences, equations, inequations):
+ * three columns per equality (left, relation, right), then one for the explanatory text.
  */
 function generateAlignedGrid(rows: string[], relationEnColonne = false): string {
-	const gridRows: string[] = [];
+	// Deux égalités par ligne (`a &= 1 & b &= 2`, V381) : la 2e et la 4e cellule commencent
+	// par une relation, la 2e suivie de son membre. Sinon les `&` suivants (`a &\iff& b`,
+	// `a &=& b &=& c`) sont de simples points d'alignement.
+	const cellsByRow = rows.map(splitAlignCells);
+	const severalEqualities =
+		!relationEnColonne &&
+		cellsByRow.some(
+			(cells) =>
+				ALIGNMENT_SYMBOL_PATTERN.test(cells[3] ?? '') &&
+				trimLatex(cells[1].replace(ALIGNMENT_SYMBOL_PATTERN, '')) !== ''
+		);
+	const pairCount = severalEqualities
+		? Math.max(...cellsByRow.map((cells) => Math.ceil(cells.length / 2)))
+		: 1;
 
-	for (const row of rows) {
-		const parts = splitAlignCells(row);
-
-		// Column 1: membre de gauche de CHAQUE ligne (vide pour une continuation `&=`).
-		// Il n'était écrit que pour la première ligne : `3p&=0.45` sortait « = 0,45 ».
-		// Calcul centré : fractions de premier niveau en taille normale, comme dans le texte
-		const col1 = parts[0] ? `[$${convertLatexToTypstMath(markDisplayFractions(parts[0]))}$]` : '[]';
-
-		if (parts.length >= 2) {
-			// `&` suivants (`a &\iff& b`) : simples points d'alignement, pas de cellule en plus
-			const rightPart = trimLatex(parts.slice(1).join(' '));
-
-			// Extract alignment symbol (=, <, >, \Rightarrow, \leq, etc.)
-			const symbolMatch = rightPart.match(ALIGNMENT_SYMBOL_PATTERN);
-			let col2 = '[]';
-			let restOfRight = rightPart;
-
-			if (relationEnColonne && parts.length >= 3) {
-				// Calcul centré : la 2e cellule est la relation, telle quelle
-				if (parts[1]) col2 = `[$${convertLatexToTypstMath(parts[1])}$]`;
-				restOfRight = trimLatex(parts.slice(2).join(' '));
-			} else if (symbolMatch) {
-				const symbol = symbolMatch[0];
-				col2 = `[$${convertLatexToTypstMath(symbol)}$]`;
-				restOfRight = trimLatex(rightPart.slice(symbol.length));
-			}
-
-			// Extract explanatory text (after \quad or \qquad followed by \text)
-			// Pattern: expression \quad \text{...} or expression \quad "text" $math$ "text"
-			const textPattern = /\\q?quad\s*(\\text\s*\{[^}]*\}.*|.*)$/;
-			const textMatch = restOfRight.match(textPattern);
-
-			let col3Content = restOfRight;
-			let col4Content = '';
-
-			if (textMatch) {
-				// Find where the \quad starts
-				const quadIndex = restOfRight.search(/\\q?quad/);
-				if (quadIndex !== -1) {
-					col3Content = trimLatex(restOfRight.slice(0, quadIndex));
-					col4Content = trimLatex(restOfRight.slice(quadIndex));
-					// Remove the \quad/\qquad prefix from the text
-					col4Content = col4Content.replace(/^\\q?quad\s*/, '');
-				}
-			}
-
-			// Column 3: use inline math $...$ (no spaces) to avoid centering behavior
-			const col3 = col3Content
-				? `[$${convertLatexToTypstMath(markDisplayFractions(col3Content))}$]`
-				: '[]';
-			// Column 4: add left padding with #h(1em) for visual separation
-			const col4 = col4Content ? `[#h(1em)$${convertLatexToTypstMath(col4Content)}$]` : '[]';
-
-			gridRows.push(`  ${col1}, ${col2}, ${col3}, ${col4}`);
-		} else {
-			// No alignment point - put everything in column 3 (pas aussi en colonne 1 :
-			// l'expression était écrite deux fois sur une première ligne sans `&`)
-			const mathPart = parts[0] ? convertLatexToTypstMath(markDisplayFractions(parts[0])) : '';
-			gridRows.push(`  [], [], [$${mathPart}$], []`);
+	const gridRows = cellsByRow.map((cells) => {
+		const columns: string[] = [];
+		let explanation = '[]';
+		for (let pair = 0; pair < pairCount; pair++) {
+			const parts = severalEqualities ? cells.slice(2 * pair, 2 * pair + 2) : cells;
+			const row = alignedRow(parts, relationEnColonne, pair > 0 ? '#h(2em)' : '');
+			columns.push(...row.columns);
+			if (row.explanation !== '[]') explanation = row.explanation;
 		}
+		return `  (${[...columns, explanation].join(', ')})`;
+	});
+
+	return centeredCalculation(`#ubu-grille(${3 * pairCount + 1},\n${gridRows.join(',\n')}\n)`);
+}
+
+/**
+ * Une égalité d'une ligne d'alignement → ses trois cellules (gauche, relation, droite) et son
+ * texte d'explication (`\quad \text{car …}`).
+ *
+ * @param before - Typst écrit devant le membre de gauche (écart avec l'égalité précédente)
+ */
+function alignedRow(
+	parts: string[],
+	relationEnColonne: boolean,
+	before: string
+): { columns: string[]; explanation: string } {
+	// Calcul centré de l'éditeur (`array{rcl}`) : formules du texte, seules les `\dfrac` y
+	// sont en taille normale, comme à l'écran
+	const cell = (latex: string, prefix = ''): string => {
+		if (!relationEnColonne) return alignCell(latex, prefix);
+		return latex ? `[${prefix}$${convertLatexToTypstMath(markDisplayFractions(latex))}$]` : '[]';
+	};
+
+	// No alignment point - put everything in the right column (pas aussi à gauche :
+	// l'expression était écrite deux fois sur une première ligne sans `&`)
+	if (parts.length < 2) {
+		return { columns: ['[]', '[]', cell(parts[0] ?? '', before)], explanation: '[]' };
 	}
 
-	return centeredCalculation(
-		`#grid(
-  columns: (auto, auto, auto, auto),
-  column-gutter: 0.5em,
-  row-gutter: 1em,
-  align: (right + horizon, center + horizon, left + horizon, left + horizon),
-${gridRows.join(',\n')}
-)`
-	);
+	// `&` suivants (`a &\iff& b`) : simples points d'alignement, pas de cellule en plus
+	const rightPart = trimLatex(parts.slice(1).join(' '));
+	// Extract alignment symbol (=, <, >, \Rightarrow, \leq, etc.)
+	const symbolMatch =
+		rightPart.match(ALIGNMENT_SYMBOL_PATTERN) ?? rightPart.match(PHANTOM_SYMBOL_PATTERN);
+	let symbol = '';
+	let restOfRight = rightPart;
+	if (relationEnColonne && parts.length >= 3) {
+		// Calcul centré : la 2e cellule est la relation, telle quelle
+		symbol = parts[1];
+		restOfRight = trimLatex(parts.slice(2).join(' '));
+	} else if (symbolMatch) {
+		symbol = symbolMatch[0];
+		restOfRight = trimLatex(rightPart.slice(symbol.length));
+	}
+
+	// Explanatory text, after the first \quad or \qquad
+	const quadIndex = restOfRight.search(/\\q?quad/);
+	const right = quadIndex === -1 ? restOfRight : trimLatex(restOfRight.slice(0, quadIndex));
+	const text =
+		quadIndex === -1 ? '' : trimLatex(restOfRight.slice(quadIndex)).replace(/^\\q?quad\s*/, '');
+
+	return {
+		// Membre de gauche de CHAQUE ligne (vide pour une continuation `&=`)
+		columns: [
+			cell(parts[0], before),
+			symbol ? `[$${convertLatexToTypstMath(symbol)}$]` : '[]',
+			cell(right)
+		],
+		// Left padding with #h(1em) for visual separation
+		explanation: text ? `[#h(1em)$${convertLatexToTypstMath(text)}$]` : '[]'
+	};
 }
 
 /**
  * Generate simple 2-column grid for align environments without alignment symbols
  */
 function generateSimpleAlignGrid(rows: string[]): string {
-	const gridRows: string[] = [];
-
-	for (const row of rows) {
+	const gridRows = rows.map((row) => {
 		const parts = splitAlignCells(row);
-
-		if (parts.length >= 2) {
-			const leftPart = convertLatexToTypstMath(parts[0]);
-			const rightPart = convertLatexToTypstMath(parts.slice(1).join(' '));
-			// Use inline math $...$ (no spaces) to avoid centering
-			gridRows.push(`  [$${leftPart}$], [$${rightPart}$]`);
-		} else {
-			const mathPart = convertLatexToTypstMath(parts[0]);
-			gridRows.push(`  grid.cell(colspan: 2)[$${mathPart}$]`);
-		}
-	}
-
-	return centeredCalculation(
-		`#grid(
-  columns: (auto, auto),
-  column-gutter: 0.5em,
-  row-gutter: 1em,
-  align: (right + horizon, left + horizon),
-${gridRows.join(',\n')}
-)`
-	);
+		// Virgule finale : `(x)` est une parenthèse pour Typst, `(x,)` une liste d'un élément
+		return parts.length >= 2
+			? `  (${alignCell(parts[0])}, ${alignCell(parts.slice(1).join(' '))})`
+			: `  (${alignCell(parts[0])},)`;
+	});
+	return centeredCalculation(`#ubu-grille(2,\n${gridRows.join(',\n')}\n)`);
 }
 
 /**
@@ -1928,13 +1977,13 @@ function convertTextcolorCommand(str: string): string {
 }
 
 /**
- * `\boxed{…}` → `#box(stroke: 0.5pt, inset: 2pt)[$…$]`, formule encadrée. Comme pour
- * `\textcolor`, le contenu reste en place (converti par la suite de la conversion) entre
+ * `\boxed{…}` → `#box(stroke: 0.5pt, inset: 2pt)[$…$]`, formule encadrée ; `\phantom{…}` →
+ * `#hide[$…$]`. `typstCall` : l'appel Typst écrit devant le contenu. Comme pour `\textcolor`, le contenu reste en place (converti par la suite de la conversion) entre
  * deux marqueurs de crochets, restitués en fin de conversion.
  */
-function convertBoxedCommand(str: string): string {
+function convertContentCommand(str: string, latexCmd: string, typstCall: string): string {
 	let result = str;
-	const pattern = /\\boxed\s*\{/;
+	const pattern = new RegExp(`\\\\${latexCmd}\\s*\\{`);
 	let match;
 	while ((match = pattern.exec(result)) !== null) {
 		const openBrace = match.index + match[0].length - 1;
@@ -1942,7 +1991,7 @@ function convertBoxedCommand(str: string): string {
 		if (closeBrace === -1) break;
 		const content = result.slice(openBrace + 1, closeBrace);
 		const before = /[A-Za-z0-9]/.test(result[match.index - 1] ?? '') ? ' ' : '';
-		const replacement = `${before}#box(stroke: 0.5pt, inset: 2pt)<<<CONTENT_L>>>$${content}$<<<CONTENT_R>>>`;
+		const replacement = `${before}${typstCall}<<<CONTENT_L>>>$${content}$<<<CONTENT_R>>>`;
 		result = result.slice(0, match.index) + replacement + result.slice(closeBrace + 1);
 	}
 	return result;
@@ -2235,74 +2284,90 @@ function visibleWidth(latex: string): number {
 }
 
 /**
- * Marque `\dfrac` → `\ubudfrac` pour les fractions d'une formule du TEXTE qui
- * doivent garder leur taille normale : premier niveau seulement (pas dans une
- * autre fraction, ni en exposant/indice) et assez étroites pour la colonne. Typst
- * réduit sinon toute fraction d'une ligne de texte, alors que l'écran (KaTeX,
- * `\dfrac`) les affiche en taille normale. Un `\frac` écrit par l'auteur est respecté.
+ * Marque `\dfrac` et `\cfrac` → `\ubudfrac` pour les fractions qui doivent garder leur
+ * taille normale : à tous les étages (V404), sauf en exposant ou en indice, et assez
+ * étroites pour la colonne (dans une fraction trop large, donc réduite, celles du dedans
+ * le restent aussi). Typst réduit sinon toute fraction d'une ligne de texte, alors que
+ * l'écran (KaTeX, `\dfrac`) les affiche en taille normale. Un `\frac` écrit par l'auteur
+ * est respecté.
+ *
+ * `context` : où la formule est composée.
+ * - `text` : au fil du texte ;
+ * - `block` : formule centrée, où Typst compose déjà le premier étage en grand ; seuls les
+ *   étages suivants sont marqués ;
+ * - `align` : cellule d'un `align*`, à composer comme une formule centrée : `\frac` et
+ *   `\binom` de premier niveau sont en grand eux aussi, `\tfrac` reste petite.
  *
  * Même règle pour une matrice de premier niveau (coordonnées d'un vecteur en
  * colonne, `\vec{n}\begin{pmatrix}1\\-2\end{pmatrix}`) : marquée `\ubudisplay`,
  * elle sort en `display(mat(…))` ; sinon Typst l'écrivait en taille d'indice.
  */
-export function markDisplayFractions(latex: string): string {
-	// Contexte de chaque accolade ouverte : fraction, exposant/indice, ou groupe neutre
-	const stack: ('frac' | 'script' | 'group')[] = [];
-	// Index des accolades qui ouvrent un argument de fraction (numérateur ou dénominateur)
-	const fracBraces = new Set<number>();
+export function markDisplayFractions(
+	latex: string,
+	context: 'text' | 'block' | 'align' = 'text'
+): string {
+	// Contexte de chaque accolade ouverte : fraction (`reduced` : trop large, donc
+	// réduite), exposant/indice, ou groupe neutre
+	const stack: ('frac' | 'reduced' | 'script' | 'group')[] = [];
+	// Accolades qui ouvrent un argument de fraction ou de binôme
+	const fracBraces = new Map<number, 'frac' | 'reduced'>();
+	let matrixDepth = 0;
 	let out = '';
 	for (let i = 0; i < latex.length; i++) {
-		// `\{` `\}` (ensembles) : accolades échappées, pas des groupes
-		if (latex[i] === '\\' && (latex[i + 1] === '{' || latex[i + 1] === '}')) {
+		// `\{` `\}` (ensembles) : accolades échappées, pas des groupes ; `\\` : saut de ligne,
+		// dont le second antislash n'ouvre pas la commande qui suit
+		if (latex[i] === '\\' && ['{', '}', '\\'].includes(latex[i + 1])) {
 			out += latex.slice(i, i + 2);
 			i++;
 			continue;
 		}
-		const frac = latex.slice(i).match(/^\\([dt]?)frac(?![a-zA-Z])\s*/);
+		const prevChar = out.trimEnd().slice(-1);
+		const inScript = stack.includes('script') || prevChar === '^' || prevChar === '_';
+		const firstLevel = !inScript && !stack.includes('frac') && !stack.includes('reduced');
+		// Une matrice compose ses cellules en petit, même dans une formule centrée
+		const alignLevel = context === 'align' && firstLevel && matrixDepth === 0;
+		const frac = latex.slice(i).match(/^\\([dtc]?)(frac|binom)(?![a-zA-Z])\s*/);
 		if (frac) {
-			const open = i + frac[0].length;
-			const numEnd = latex[open] === '{' ? findMatchingBrace(latex, open) : -1;
-			let denStart = numEnd + 1;
-			while (numEnd !== -1 && /\s/.test(latex[denStart] ?? '')) denStart++;
-			const denEnd =
-				numEnd !== -1 && latex[denStart] === '{' ? findMatchingBrace(latex, denStart) : -1;
-			if (numEnd !== -1) fracBraces.add(open);
-			if (denEnd !== -1) fracBraces.add(denStart);
+			const [matched, style, name] = frac;
+			// Arguments avec ou sans accolades (`\frac12`), lus comme à la conversion
+			const num = readLatexArgument(latex, i + matched.length);
+			const den = num && readLatexArgument(latex, num.end);
 
-			const prevChar = out.replace(/\s+$/, '').slice(-1);
-			const topLevel =
-				!stack.includes('frac') &&
-				!stack.includes('script') &&
-				prevChar !== '^' &&
-				prevChar !== '_';
-			let replaced = frac[0];
-			if (frac[1] === 'd' && topLevel && denEnd !== -1) {
-				const width = Math.max(
-					visibleWidth(latex.slice(open + 1, numEnd)),
-					visibleWidth(latex.slice(denStart + 1, denEnd))
-				);
-				if (width <= DISPLAY_FRACTION_MAX_WIDTH) {
-					replaced = frac[0].replace('\\dfrac', '\\ubudfrac');
+			let command = `${style}${name}`;
+			let level: 'frac' | 'reduced' = 'frac';
+			if (name === 'binom') {
+				if (alignLevel && style === '') command = 'dbinom';
+			} else if (num && den && !inScript && !stack.includes('reduced')) {
+				const width = Math.max(visibleWidth(num.content), visibleWidth(den.content));
+				const display = style === 'd' || style === 'c' || (alignLevel && style === '');
+				if (context === 'block' && firstLevel) {
+					// Déjà en grand, quelle que soit sa largeur
+				} else if (display && width <= DISPLAY_FRACTION_MAX_WIDTH) {
+					command = 'ubudfrac';
+				} else if (display || (alignLevel && style === 't')) {
+					// Dans un `align*` composé en grand, il faut demander la petite taille
+					if (alignLevel) command = 'ubutfrac';
+					level = 'reduced';
 				}
 			}
-			out += replaced;
-			i += frac[0].length - 1;
+			for (const argument of [num, den]) {
+				// Argument entre accolades : `{`, son contenu, `}`, puis `end`
+				const brace = argument ? argument.end - argument.content.length - 2 : -1;
+				if (latex[brace] === '{') fracBraces.set(brace, level);
+			}
+			out += '\\' + command + matched.slice(style.length + name.length + 1);
+			i += matched.length - 1;
 			continue;
 		}
 		if (/^\\begin\s*\{(?:[pbvV]?matrix|array)\}/.test(latex.slice(i))) {
-			const prevChar = out.replace(/\s+$/, '').slice(-1);
-			const topLevel =
-				!stack.includes('frac') &&
-				!stack.includes('script') &&
-				prevChar !== '^' &&
-				prevChar !== '_';
-			if (topLevel) out += '\\ubudisplay';
+			if (firstLevel && context !== 'block') out += '\\ubudisplay';
+			matrixDepth++;
+		} else if (/^\\end\s*\{(?:[pbvV]?matrix|array)\}/.test(latex.slice(i))) {
+			matrixDepth--;
 		}
 		const c = latex[i];
 		if (c === '{') {
-			const prev = out.replace(/\s+$/, '').slice(-1);
-			if (fracBraces.has(i)) stack.push('frac');
-			else stack.push(prev === '^' || prev === '_' ? 'script' : 'group');
+			stack.push(fracBraces.get(i) ?? (prevChar === '^' || prevChar === '_' ? 'script' : 'group'));
 		} else if (c === '}') {
 			stack.pop();
 		}
@@ -2331,7 +2396,8 @@ function readLatexArgument(str: string, pos: number): { content: string; end: nu
 }
 
 /**
- * Convert LaTeX \frac{...}{...} and \dfrac{...}{...} to Typst frac(..., ...)
+ * Convert LaTeX \frac{...}{...} and \dfrac{...}{...} to Typst frac(..., ...), and
+ * \binom{...}{...} to binom(..., ...) (`\dbinom` : toujours en grand, V391)
  * Handles nested braces properly (e.g., \dfrac{(-1)^{n+1}}{u^2_n})
  *
  * Arguments sans accolades acceptés (`\frac56`, `\frac{1}2`, `\dfrac{\pi}2`) : ils
@@ -2344,7 +2410,9 @@ function readLatexArgument(str: string, pos: number): { content: string; end: nu
  */
 function convertLatexFractions(str: string): string {
 	let result = str;
-	const fracPattern = /\\(?:ubud|d|t)?frac(?![a-zA-Z])/g;
+	// Nombre PAIR d'antislashs devant : dans `\\\\frac(1, 2)` (saut de ligne puis fraction déjà
+	// convertie), le second antislash n'ouvre pas une commande `\\frac` (V406)
+	const fracPattern = /(?<=(?<!\\)(?:\\\\)*)\\(ubud|ubut|d|t|c)?(frac|binom)(?![a-zA-Z])/g;
 	let match;
 
 	// Keep converting until no more matches (handles nested fractions)
@@ -2365,16 +2433,21 @@ function convertLatexFractions(str: string): string {
 			// Example: \times\dfrac{...} should become "\times frac(...)" not "\timesfrac(...)"
 			// This allows the later \times conversion to match properly.
 			const needsSpace = startIndex > 0 && /[a-zA-Z]/.test(result[startIndex - 1]);
+			const [, style, name] = match;
 			const fraction =
-				'frac(' +
+				`${name}(` +
 				protectTopLevelCommas(numerator.content) +
 				', ' +
 				protectTopLevelCommas(denominator.content) +
 				')';
-			// `\ubudfrac` : fraction de premier niveau d'une formule du texte (markDisplayFractions)
-			const replacement =
-				(needsSpace ? ' ' : '') +
-				(match[0].startsWith('\\ubud') ? 'display(' + fraction + ')' : fraction);
+			// `\ubudfrac`, `\ubutfrac` : taille choisie par markDisplayFractions
+			const size =
+				style === 'ubud' || (name === 'binom' && style === 'd')
+					? 'display'
+					: style === 'ubut'
+						? 'inline'
+						: '';
+			const replacement = (needsSpace ? ' ' : '') + (size ? `${size}(${fraction})` : fraction);
 			result = result.slice(0, startIndex) + replacement + result.slice(denominator.end);
 
 			changed = true;
@@ -2477,12 +2550,6 @@ const KNOWN_TYPST_SYMBOLS = new Set([
 	'chi',
 	'psi',
 	'omega',
-	'varepsilon',
-	'vartheta',
-	'varpi',
-	'varrho',
-	'varsigma',
-	'varphi',
 	// Greek letters (uppercase — needed because regex also matches Uppercase+lowercase)
 	'Gamma',
 	'Delta',
@@ -2522,6 +2589,9 @@ const KNOWN_TYPST_SYMBOLS = new Set([
 	'angle',
 	'divides',
 	'bracket',
+	'floor',
+	'ceil',
+	'dotless',
 	// Dot variants
 	'thin',
 	'med',
@@ -2562,6 +2632,7 @@ const TYPST_FUNCTIONS = new Set([
 	'mat',
 	'attach',
 	'limits',
+	'inline',
 	'abs',
 	'norm',
 	'floor',
@@ -2772,7 +2843,7 @@ function padSymbol(typst: string, str: string, offset: number, length: number): 
 
 // `\left` ou `\right` suivi de son délimiteur (ceux que la conversion sait écrire)
 const LEFT_RIGHT =
-	/\\(left|right)\s*(\\\{|\\\}|\\lbrace|\\rbrace|\\langle(?![a-zA-Z])|\\rangle(?![a-zA-Z])|\\\||[()[\]|.])/g;
+	/\\(left|right)\s*(\\\{|\\\}|\\lbrace|\\rbrace|\\langle(?![a-zA-Z])|\\rangle(?![a-zA-Z])|\\[lr](?:floor|ceil)(?![a-zA-Z])|\\\||[()[\]|.])/g;
 
 /** Le délimiteur LaTeX, tel que la suite de la conversion l'attend */
 function delimiterToken(delimiter: string, insideLr: boolean): string {
@@ -2790,6 +2861,14 @@ function delimiterToken(delimiter: string, insideLr: boolean): string {
 			return ' angle.l ';
 		case '\\rangle':
 			return ' angle.r ';
+		case '\\lfloor':
+			return ' floor.l ';
+		case '\\rfloor':
+			return ' floor.r ';
+		case '\\lceil':
+			return ' ceil.l ';
+		case '\\rceil':
+			return ' ceil.r ';
 		case '.':
 			return '';
 		// Dans `lr(…)`, une parenthèse nue ouvrirait un groupe que Typst voudrait fermer
@@ -2901,6 +2980,44 @@ function protectLrArguments(text: string): string {
 	return out;
 }
 
+/** Ce que `\displaystyle` agrandit : sans l'un d'eux, la commande ne change rien */
+const DISPLAY_SENSITIVE =
+	/\\(?:[dtc]?frac|[dtc]?binom|ubu[dt]frac|i{0,2}int|oint|sum|prod|bigcup|bigcap|lim|max|min|sup|inf|under\w+|over\w+)(?![a-zA-Z])/;
+
+/**
+ * `\displaystyle` agrandit tout ce qui le suit, jusqu'à la fin de son groupe : accolade ou
+ * `\right` fermants, `&`, `\\` ou `\end` (V394 : il était effacé, l'intégrale restait
+ * petite au fil du texte). Rendu par `display(#$…$)` : dans sa propre formule, une virgule
+ * ou une parenthèse seule du contenu ne casse pas l'appel.
+ */
+function convertDisplayStyle(latex: string): string {
+	const command = /\\displaystyle(?![a-zA-Z])\s*/;
+	let result = latex;
+	let match;
+	while ((match = command.exec(result)) !== null) {
+		const start = match.index + match[0].length;
+		let end = result.length;
+		let depth = 0;
+		for (const token of result
+			.slice(start)
+			.matchAll(/\\(?:begin|end|left|right)(?![a-zA-Z])|\\[\s\S]|[{}&]/g)) {
+			if (depth === 0 && ['}', '&', '\\\\', '\\end', '\\right'].includes(token[0])) {
+				end = start + token.index;
+				break;
+			}
+			if (['{', '\\begin', '\\left'].includes(token[0])) depth++;
+			else if (['}', '\\end', '\\right'].includes(token[0])) depth--;
+		}
+		// `trimLatex` : un `\ ` final garde son espace, sinon son antislash échapperait le `$` fermant
+		const content = trimLatex(result.slice(start, end));
+		const replacement = DISPLAY_SENSITIVE.test(content)
+			? ` <<<DISPLAY_L>>>${content}<<<DISPLAY_R>>>`
+			: content;
+		result = result.slice(0, match.index) + replacement + result.slice(end);
+	}
+	return result;
+}
+
 /** Couleur hexadécimale de `\textcolor{#FF5722}{…}`, lue par convertTextcolorCommand */
 const TEXTCOLOR_HEX = /\\textcolor\s*\{\s*$/;
 const HEX_COLOR_END = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\s*\}\s*\{/;
@@ -2966,6 +3083,10 @@ export function convertLatexToTypstMath(latex: string): string {
 		return ` thin <<<UNIT${unitPlaceholders.length - 1}>>>`;
 	});
 
+	// Indice ou exposant sans accolades : LaTeX n'y prend qu'UN caractère. Typst lirait
+	// `v_nu_n` comme v indice ν (V372) et `x^23` comme x puissance 23 (V403).
+	result = result.replace(/([_^]\s*(?:[a-zA-Z](?=[a-zA-Z0-9])|[0-9](?=[0-9])))/g, '$1 ');
+
 	// ========================================================================
 	// DIÈSE (Étape 1 sur 2)
 	// ========================================================================
@@ -2975,6 +3096,9 @@ export function convertLatexToTypstMath(latex: string): string {
 	// (déjà en chaînes Typst) et AVANT les règles qui écrivent `#none`. Sauf la
 	// couleur hexadécimale de `\textcolor{#FF5722}`, que convertTextcolorCommand lit.
 	result = protectAuthorHashes(result);
+
+	// `\displaystyle` : AVANT les fractions, tant que les accolades des groupes sont là
+	result = convertDisplayStyle(result);
 
 	// Factorielle suivie d'un égal (`4!=24`) : Typst lit `!=` comme « différent de » et
 	// imprimait « 4 ≠ 24 ». AVANT la conversion de `\neq` en `!=`, seule source légitime.
@@ -3028,6 +3152,13 @@ export function convertLatexToTypstMath(latex: string): string {
 			padSymbol(`angle.${side}`, str, offset, m.length)
 	);
 
+	// Parties entières seules (V386) : même raison
+	result = result.replace(
+		/\\([lr])(floor|ceil)(?![a-zA-Z])/g,
+		(m: string, side: string, name: string, offset: number, str: string) =>
+			padSymbol(`${name}.${side}`, str, offset, m.length)
+	);
+
 	// Convert standalone \lbrace and \rbrace
 	result = result.replace(/\\lbrace/g, '<<<VISIBLE_LBRACE>>>');
 	result = result.replace(/\\rbrace/g, '<<<VISIBLE_RBRACE>>>');
@@ -3062,6 +3193,8 @@ export function convertLatexToTypstMath(latex: string): string {
 	result = result.replace(/\\bigcap(?![a-zA-Z])/g, (m: string, offset: number, str: string) =>
 		padSymbol('sect.big', str, offset, m.length)
 	);
+	// Devant un nom Typst (`x\big\rfloor` → `floor.r`) : une espace l'empêche de se coller au `x`
+	result = result.replace(/\\[Bb]igg?[lrm]?(?![a-zA-Z])\s*(?=(?:floor|ceil|angle)\.)/g, ' ');
 	result = result.replace(/\\[Bb]igg?[lrm]?(?![a-zA-Z])\s*/g, '');
 
 	// Convert \dfrac{a}{b} and \frac{a}{b} to frac(a, b)
@@ -3278,15 +3411,23 @@ export function convertLatexToTypstMath(latex: string): string {
 		'Upsilon',
 		'Phi',
 		'Psi',
-		'Omega',
-		'varepsilon',
-		'vartheta',
-		'varpi',
-		'varrho',
-		'varsigma',
-		'varphi'
+		'Omega'
 	];
-	for (const letter of greekLetters) {
+	// Variantes : Typst ne connaît pas `varphi` et ses pareilles, une seule faisait échouer
+	// tout le PDF (V374). Son `phi` est déjà φ, son `epsilon` déjà ε.
+	const greekVariants: [string, string][] = [
+		['varepsilon', 'epsilon'],
+		['vartheta', 'theta.alt'],
+		['varpi', 'pi.alt'],
+		['varrho', 'rho.alt'],
+		['varsigma', 'sigma.alt'],
+		['varphi', 'phi']
+	];
+	const greekNames: [string, string][] = [
+		...greekLetters.map((letter): [string, string] => [letter, letter]),
+		...greekVariants
+	];
+	for (const [letter, typstName] of greekNames) {
 		const regex = new RegExp(`\\\\${letter}(?![a-zA-Z])`, 'g');
 		// Collé à une lettre (`2k\pi`, `r\theta`), le nom grec formerait `kpi`, que le
 		// produit implicite découpe ensuite en `k p i` : une espace l'en sépare.
@@ -3301,7 +3442,7 @@ export function convertLatexToTypstMath(latex: string): string {
 			const before = glued ? ' ' : '';
 			const end = offset + match.length;
 			const after = str[end] === '(' || gluesAfter(str, end) ? ' ' : '';
-			return `${before}${letter}${after}`;
+			return `${before}${typstName}${after}`;
 		});
 	}
 
@@ -3419,6 +3560,9 @@ export function convertLatexToTypstMath(latex: string): string {
 	result = replaceLatexCmd(result, 'exists', 'exists');
 	result = replaceLatexCmd(result, 'partial', 'diff');
 	result = replaceLatexCmd(result, 'nabla', 'nabla');
+	// i et j sans point, sous une flèche (`\vec{\imath}`, V402)
+	result = replaceLatexCmd(result, 'imath', 'dotless.i');
+	result = replaceLatexCmd(result, 'jmath', 'dotless.j');
 	result = replaceLatexCmd(result, 'ell', 'ell'); // Script lowercase L (ℓ)
 	result = replaceLatexCmd(result, 'prime', 'prime'); // Prime symbol (′)
 	result = replaceLatexCmd(result, 'doubleprime', 'prime.double'); // Double prime (″)
@@ -3439,7 +3583,10 @@ export function convertLatexToTypstMath(latex: string): string {
 	// Convert \textcolor{color}{content} -> #text(fill: color)[content]
 	result = convertTextcolorCommand(result);
 	// \boxed{…} → formule encadrée, même mécanisme que \textcolor (sortait « "boxed" »)
-	result = convertBoxedCommand(result);
+	result = convertContentCommand(result, 'boxed', '#box(stroke: 0.5pt, inset: 2pt)');
+	// \phantom{…} → blanc de la largeur de son contenu (sortait « "phantom" », V373)
+	result = convertContentCommand(result, 'phantom', '#hide');
+	result = convertContentCommand(result, 'hphantom', '#hide');
 
 	// ========================================================================
 	// NEW CONVERSIONS - Must be BEFORE the catch-all
@@ -3471,10 +3618,7 @@ export function convertLatexToTypstMath(latex: string): string {
 		});
 	}
 
-	// 2. Binomial coefficients (2 arguments)
-	result = result.replace(/\\[dt]?binom\s*{([^{}]*)}\s*{([^{}]*)}/g, 'binom($1, $2)');
-
-	// 2b. Underbrace/Overbrace: \underbrace{content}_{label} -> underbrace(content, label)
+	// 2. Underbrace/Overbrace: \underbrace{content}_{label} -> underbrace(content, label)
 	// Must be BEFORE subscript/superscript conversion which would consume the _{label}
 	result = convertUnderbrace(result, 'underbrace', '_');
 	result = convertUnderbrace(result, 'overbrace', '^');
@@ -3568,7 +3712,6 @@ export function convertLatexToTypstMath(latex: string): string {
 
 	// Display style commands - remove (Typst handles display mode differently)
 	// IMPORTANT: Must be before other conversions to prevent \d being interpreted as escape
-	result = result.replace(/\\displaystyle/g, '');
 	result = result.replace(/\\textstyle/g, '');
 	result = result.replace(/\\scriptstyle/g, '');
 	result = result.replace(/\\scriptscriptstyle/g, '');
@@ -3812,6 +3955,10 @@ export function convertLatexToTypstMath(latex: string): string {
 	// Restore placeholder to Typst double prime symbol
 	result = result.replace(/<<<DOUBLE_PRIME>>>/g, 'prime.double');
 
+	// Marqueurs de `\displaystyle` (convertDisplayStyle)
+	result = result.replace(/<<<DISPLAY_L>>>/g, 'display(#$');
+	result = result.replace(/<<<DISPLAY_R>>>/g, '$)');
+
 	// Marqueurs de `lr(…)` (pairLeftRight, protectLrArguments)
 	result = result.replace(/<<<LR_SEMI>>>/g, 'semi');
 	result = result.replace(/<<<PAREN_L>>>/g, 'paren.l');
@@ -3856,6 +4003,14 @@ export const CASE_VIDE_TYPST = `#box(${CASE_REGLAGES})`;
 export const CASE_COCHEE_TYPST = `#box(${CASE_REGLAGES}, align(center + horizon, text(size: 0.8em, "✓")))`;
 
 /**
+ * Unité composée écrite dans le texte : `km/s`, `tr/min`, `€/kg`. Quatre lettres au plus de
+ * chaque côté : un mot long (`entrée/sortie`) garde sa coupure. Une adresse entière est
+ * reconnue d'abord et laissée telle quelle : un caractère en plus casserait le lien.
+ */
+const COMPOUND_UNIT =
+	/https?:\/\/\S+|(?<![\p{L}/.:@_-])([\p{L}€%°]{1,4}[²³]?)\/(?=\p{L}{1,4}(?![\p{L}/]))/gu;
+
+/**
  * Escape special Typst characters
  *
  * Characters to escape: # $ @ * _ ` [ ] < > \
@@ -3883,6 +4038,10 @@ export function escapeTypst(text: string): string {
 			// `//` et `/*` ouvrent un commentaire Typst : la fin de la ligne disparaissait (L85).
 			// Sauf après `:` : `https://…` est un lien pour Typst, pas un commentaire
 			.replace(/(?<!:)\/(?=[/*\\])/g, '\\/')
+			// Unité composée (« km/s ») : jamais coupée après la barre (V408)
+			.replace(COMPOUND_UNIT, (match, unit: string | undefined) =>
+				unit === undefined ? match : `${unit}/${WORD_JOINER}`
+			)
 			.replace(/☐/g, CASE_VIDE_TYPST)
 			.replace(/☑/g, CASE_COCHEE_TYPST)
 	);
@@ -4206,7 +4365,7 @@ function inlineUbumarkTypst(text: string, options: ResolvedTypstTranspilerOption
 	const blocks = parseMarkdown(text).children;
 	const paragraph = blocks[0];
 	if (paragraph?.type === 'paragraph' && blocks.length === 1) {
-		return paragraph.children.map((child) => generateInline(child, options)).join('');
+		return generateInlines(paragraph.children, options);
 	}
 	return `#"${text.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
 }
@@ -4348,9 +4507,7 @@ function generateRangerTypst(node: RangerNode, options: ResolvedTypstTranspilerO
 	const labels = displayedLabels(node).map((label) => {
 		const paragraph = parseMarkdown(label).children[0];
 		const body =
-			paragraph?.type === 'paragraph'
-				? paragraph.children.map((child) => generateInline(child, options)).join('')
-				: '';
+			paragraph?.type === 'paragraph' ? generateInlines(paragraph.children, options) : '';
 		return `ranger-etiquette[${body}]`;
 	});
 	if (node.sign === 'aucun') {

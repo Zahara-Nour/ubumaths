@@ -83,6 +83,7 @@ describe('2 — système \\left\\{\\begin{aligned}…\\end{aligned}\\right.', ()
 	it('en bloc : S = et l’accolade sont gardés (plus de grille sans eux)', async () => {
 		const out = await body(`$$${system}$$`);
 		expect(out).not.toContain('#grid');
+		expect(out).not.toContain('#ubu-grille(');
 		expect(out).toMatch(/\$ S = lr\(\s*brace\.l\s+vec\(delim: #none, /);
 	});
 
@@ -100,6 +101,6 @@ describe('2 — système \\left\\{\\begin{aligned}…\\end{aligned}\\right.', ()
 
 	it('aligned seul en bloc : toujours la grille alignée', async () => {
 		const out = await body('$$\\begin{aligned} x &= 1 \\\\ y &= 2 \\end{aligned}$$');
-		expect(out).toContain('#grid');
+		expect(out).toContain('#ubu-grille(');
 	});
 });

@@ -27,13 +27,14 @@
  * Les quatre fichiers, servis depuis `static/` : téléchargés pour un Corrigé seulement.
  * `/fonts/` est gardé 30 jours en cache (`vercel.json`) : changer une police =
  * changer son `?v=`, sinon un navigateur garde l'ancienne (2026-11-03 : gras
- * mathématique ajouté à Chiphre Math ; 2026-11-12 : z redessiné à coins).
+ * mathématique ajouté à Chiphre Math ; 2026-11-12 : z redessiné à coins ;
+ * 2026-12-26 : chapeaux et flèches aussi larges que leurs lettres, V380).
  */
 export const CORRECTION_FONT_FILES = [
 	'/fonts/chiphre-math-typst/ShantellSans-Light.ttf',
 	'/fonts/chiphre-math-typst/ShantellSans-Bold.ttf',
-	'/fonts/chiphre-math-typst/ChiphreMath.ttf?v=2026-11-12',
-	'/fonts/chiphre-math-typst/ChiphreMath-Bold.ttf?v=2026-12-25'
+	'/fonts/chiphre-math-typst/ChiphreMath.ttf?v=2026-12-26',
+	'/fonts/chiphre-math-typst/ChiphreMath-Bold.ttf?v=2026-12-26'
 ] as const;
 
 const START_MARK = '// <polices-du-corrige>';
