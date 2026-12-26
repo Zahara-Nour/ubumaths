@@ -100,6 +100,7 @@ export async function createSystemNotification(
 			target_roles: data.target_roles || null,
 			target_class_ids: data.target_class_ids || null,
 			target_user_ids: data.target_user_ids || null,
+			about_user_id: data.about_user_id || null,
 			expires_at: expiresAt,
 			system_event_type: data.system_event_type,
 			deleted_at: null
@@ -392,11 +393,13 @@ export async function markAllAsRead(
  *
  * Creates a system notification targeting admins only with type 'pending_user'
  *
+ * @param userId - Compte cité : la notification est effacée avec lui (RGPD)
  * @param email - Email of the pending user
  * @param fullName - Full name of the pending user (optional)
  * @returns { success: boolean, error?: string }
  */
 export async function notifyAdminsOfPendingUser(
+	userId: string,
 	email: string,
 	fullName: string | null
 ): Promise<{ success: boolean; error?: string }> {
@@ -411,6 +414,7 @@ export async function notifyAdminsOfPendingUser(
 		system_event_type: 'pending_user',
 		target_type: 'role',
 		target_roles: ['admin'],
+		about_user_id: userId,
 		action_label: 'Voir les utilisateurs',
 		action_url: '/dashboard/admin/users?status=pending'
 	});
@@ -424,6 +428,8 @@ export async function notifyAdminsOfPendingUser(
  */
 export async function notifyAdminsOfNewBugReport(data: {
 	reportId: string;
+	/** Auteur du signalement : son nom est dans le message. */
+	userId: string;
 	userName: string;
 	category: string;
 	severity: string;
@@ -457,6 +463,7 @@ export async function notifyAdminsOfNewBugReport(data: {
 		system_event_type: 'bug_reported',
 		target_type: 'role',
 		target_roles: ['admin'],
+		about_user_id: data.userId,
 		action_label: 'Voir le rapport',
 		action_url: `/dashboard/admin/bug-reports?id=${data.reportId}`
 	});
