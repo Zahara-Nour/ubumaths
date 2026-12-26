@@ -2,17 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26 : 6 brouillons en prod (0.183.0), migration de rangement en PR._
+_Mis à jour le 2026-12-26 : 6 brouillons rangés en prod, relecture de David attendue._
 
-- **État** : le nouveau tirage est en prod (0.183.0) ; David a créé les 6 brouillons ; migration
-  `20261226184357_questions_traverser_modeles_rangement_tags` (branche `feat/peages-rangement`).
-- **Prochaine action** : merger cette PR, `db:migrate` depuis le dépôt principal, vérifier en prod nœud, tag et statut.
-- **En attente de David** (après la migration) : jouer les 6 modèles dans `/dev/modeles`, puis les publier.
-- **Ensuite** : PR 3, la récréation, avec sa phase 0 (possible sans attendre la relecture).
+- **État** : nouveau tirage en prod (0.183.0) ; 6 brouillons créés, rangés et tagués (#4693, migration appliquée).
+- **En attente de David** : jouer les 6 modèles dans `/dev/modeles`, dire ce qui ne va pas, puis les publier.
+- **Prochaine action** (possible sans attendre la relecture) : phase 0 de la PR 3, la récréation, dans un worktree
+  neuf.
 - **Pièges** : une commande donnée à David avec `--dir` porte le **chemin absolu du worktree**, sinon les ids s'écrivent
   dans le dépôt principal et bloquent le `git pull` de tous (arrivé ici) ; `test:verifs` : écrire
   `'verifs/<fichier>\.spec'`, pas `peages`.
-- **Worktree** : `ubumaths-wt-peages`, branche `feat/peages-rangement` (retirés au merge).
+- **Worktree** : aucun (retiré au merge) ; en créer un neuf pour la suite.
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 2 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
