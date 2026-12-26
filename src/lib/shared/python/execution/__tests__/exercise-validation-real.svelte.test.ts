@@ -1574,6 +1574,29 @@ describe('Exercise validation strategies (real Pyodide)', () => {
 		);
 
 		it(
+			"L230 : la valeur de la dernière ligne de la solution n'est pas gardée",
+			async () => {
+				const fouille = [
+					'import gc',
+					'def f(n):',
+					'    return [o for o in gc.get_objects() if type(o) is list and o[:1] == ["DERNIERE" + "_LIGNE"]]',
+					''
+				].join('\n');
+				const result = await executor.validateExercise(fouille, {
+					behavior: {
+						kind: 'reference_solution',
+						function_name: 'f',
+						reference_code:
+							'def f(n):\n    return n * n\n["DERNIERE_LIGNE", [f(i) for i in range(5)]]\n',
+						generator: { code: '(5,)', count: 1, seed: 1 }
+					}
+				});
+				expect(result.test_results[0].actual).toBe('[]');
+			},
+			TEST_TIMEOUT_MS
+		);
+
+		it(
 			'générateur : la solution peut redéfinir str ou range, et importer pi',
 			async () => {
 				const code = 'from math import *\nstr = "abc"\nrange = 3\ndef f(x):\n    return cos(x)\n';

@@ -9,7 +9,7 @@ status: en cours
 ## Reprendre ici
 
 - **État** : L230 et L231 corrigés ; revue de code et audit de sécurité faits, remarques traitées ; les voies restantes sont inscrites (L274).
-- **Prochaine action** : contre-vérification de l'audit, PR, `pnpm pr:merger`, puis clore le lot.
+- **Prochaine action** : PR ouverte, `pnpm pr:merger`, puis clore le lot (registre, `ecarts-lots.md`, archiver ce journal).
 - **En attente de David** : rien (lot sans décision, même remède que L209).
 - **Pièges** : les tests `*-real.svelte.test.ts` ne tournent pas en CI ordinaire, les jouer en local ; `judge-python-case.ts` (case « programme Python ») passe aussi par `reference_solution`, un appel par essai.
 - **Worktree** : `../ubumaths-wt-ecarts-python-3`, branche `fix/ecarts-python-3`.
@@ -38,3 +38,5 @@ Remède : portée vidée dans le `finally`, et erreur de `compare` attrapée en 
   (qui peut redéfinir `str`), seuil relatif infini refusé. Accepté : un générateur qui cite
   une fonction ou une constante de la solution donne une erreur prof (aucun cas en prod).
 - `destroyIfProxy` ne libérait pas les fonctions Python (type JS `function`) : corrigé.
+- Contre-vérification : la valeur de la dernière ligne de la solution restait en mémoire → libérée,
+  test ajouté ; rien d'autre trouvé.

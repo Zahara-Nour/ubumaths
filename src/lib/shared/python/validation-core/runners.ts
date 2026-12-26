@@ -925,7 +925,8 @@ async function runReferenceSolutionBehavior(
 		// 2. Load reference_code into refNs. Errors here are teacher-side
 		//    bugs: surface a single global error and stop everything.
 		try {
-			await pyodide.runPythonAsync(behavior.reference_code, { globals: refNs });
+			// La valeur de la dernière ligne, si c'est une expression, est à libérer (L230)
+			destroyIfProxy(await pyodide.runPythonAsync(behavior.reference_code, { globals: refNs }));
 		} catch (error) {
 			return {
 				valid: false,
