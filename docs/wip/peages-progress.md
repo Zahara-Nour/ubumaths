@@ -5,9 +5,9 @@
 _Mis à jour le 2026-12-26 : chantier ouvert, relevé fait, phase 0 de l'étape 1 commencée._
 
 - **État** : étape 1 (le bloc), phase 0. Rien n'est codé.
-- **Prochaine action** : poser les questions Q3 à Q8 une par une (Q1 et Q2 tranchées), puis écrire les comportements (nominal, limite,
+- **Prochaine action** : poser les questions Q4 à Q8 une par une (Q1 à Q3 tranchées), puis écrire les comportements (nominal, limite,
   erreur) et attendre la validation de David avant tout code.
-- **En attente de David** : Q3, les filtres.
+- **En attente de David** : Q4, une seule solution ou tout chemin juste.
 - **Pièges** : `pnpm test:verifs <sujet>` dans un worktree du même nom joue toute la suite : écrire
   `'verifs/<fichier>\.spec'`.
 - **Worktree** : `../ubumaths-wt-peages`, branche `feat/peages`.
@@ -46,6 +46,17 @@ salles où au moins une valeur de sortie n'est atteinte que par un seul chemin, 
 Chercher toutes les solutions d'une salle prend moins de 0,1 ms en Python. Pas mesuré : si ces salles sont
 **intéressantes** (détour utile, filtre qui sert, valeurs calculables de tête).
 
+### Salles qui tiennent les règles de Q2 et Q3 (essai jetable, 2026-12-26)
+
+Relatifs entiers, un quart de filtres, au plus 100 sur le bon chemin, 1 200 à 3 000 salles par ligne. « Détour » : le bon
+chemin est plus long que le plus court.
+
+| Salle | Une seule solution | et un filtre utile | et un détour |
+| ----- | ------------------ | ------------------ | ------------ |
+| 3 × 3 | 65 à 72 %          | 25 à 27 %          | 6 à 7 %      |
+| 4 × 3 | 63 à 74 %          | 40 à 45 %          | 21 à 29 %    |
+| 4 × 4 | 63 à 74 %          | 52 à 62 %          | 40 à 51 %    |
+
 ## Phase 0 de l'étape 1 (le bloc)
 
 Questions à David, une par une :
@@ -55,7 +66,9 @@ Questions à David, une par une :
 - **Q2** : les nombres, les opérations et le niveau visé d'abord ? → **Relatifs entiers, + − × et carré (David,
   2026-12-26)**, dès la 4e ; la même salle sert en 2de par ses filtres. Aucune valeur au-delà de 100 (en distance à 0)
   sur le bon chemin. Fractions, racines et logarithmes : plus tard.
-- **Q3** : les filtres : lesquels, et dès le premier lot ?
+- **Q3** : les filtres du premier lot ? → **Comparaison, distance (`|x − 2| < 5`) et multiple (pair compris), au choix
+  de l'auteur (David, 2026-12-26)**. Au moins un filtre sert vraiment : sans les filtres, un autre chemin donnerait
+  aussi la bonne valeur.
 - **Q4** : une seule solution, ou tout chemin juste accepté ?
 - **Q5** : l'élève voit-il la valeur changer pendant qu'il avance, ou calcule-t-il seul ?
 - **Q6** : salle tirée par le bloc, ou écrite par l'auteur (éditeur de salles) ?
