@@ -771,6 +771,10 @@
 	onfocusin={keepFocusedAboveKeyboard}
 >
 	<div class="container mx-auto max-w-6xl px-4 py-8">
+		<!-- Écrans de départ : leur titre visible est de niveau 2, la série lancée porte son propre h1 -->
+		{#snippet pageTitle()}
+			<h1 class="sr-only">Série de questions</h1>
+		{/snippet}
 		{#if isLoading}
 			<!-- Loading state -->
 			<Card.Root>
@@ -822,6 +826,7 @@
 			{#snippet classroomPanel()}
 				<ClassroomSettingsPanel />
 			{/snippet}
+			{@render pageTitle()}
 			<SeriesStartScreen
 				title={START_SCREEN_TITLES[waiting.mode] ?? ''}
 				summary={waitingSummary}
@@ -853,6 +858,7 @@
 			</Card.Root>
 		{:else if evaluationOverview && !testSession}
 			<!-- Contrôle assigné : page d'attente, la tentative démarre au clic -->
+			{@render pageTitle()}
 			<SeriesStartScreen
 				title={evaluationOverview.evaluation.title}
 				summary={evaluationSummary(evaluationOverview)}

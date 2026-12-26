@@ -717,7 +717,7 @@
 		inset: 0;
 		z-index: 50;
 		height: 100dvh;
-		background: var(--background);
+		background: var(--color-background);
 	}
 
 	/* Le Deck reçoit le focus pour ses raccourcis : pas de cadre autour de la projection */
