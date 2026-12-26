@@ -5,9 +5,9 @@
 _Mis à jour le 2026-12-26 : chantier ouvert, relevé fait, phase 0 de l'étape 1 commencée._
 
 - **État** : étape 1 (le bloc), phase 0. Rien n'est codé.
-- **Prochaine action** : poser les questions Q1 à Q8 une par une, puis écrire les comportements (nominal, limite,
+- **Prochaine action** : poser les questions Q2 à Q8 une par une (Q1 tranchée), puis écrire les comportements (nominal, limite,
   erreur) et attendre la validation de David avant tout code.
-- **En attente de David** : Q1, la forme de la salle.
+- **En attente de David** : Q2, les nombres, les opérations et le niveau visé d'abord.
 - **Pièges** : `pnpm test:verifs <sujet>` dans un worktree du même nom joue toute la suite : écrire
   `'verifs/<fichier>\.spec'`.
 - **Worktree** : `../ubumaths-wt-peages`, branche `feat/peages`.
@@ -50,7 +50,8 @@ Chercher toutes les solutions d'une salle prend moins de 0,1 ms en Python. Pas m
 
 Questions à David, une par une :
 
-- **Q1** : la forme de la salle (quadrillage, rangées, ou guichets à ordonner) ?
+- **Q1** : la forme de la salle ? → **Un quadrillage (David, 2026-12-26)** : entrée en haut à gauche, sortie en bas à
+  droite, de case voisine en case voisine, chaque case une fois au plus.
 - **Q2** : les nombres et les opérations du premier lot, et le niveau visé d'abord ?
 - **Q3** : les filtres : lesquels, et dès le premier lot ?
 - **Q4** : une seule solution, ou tout chemin juste accepté ?
