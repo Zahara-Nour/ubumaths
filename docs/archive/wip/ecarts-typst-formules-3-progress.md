@@ -1,7 +1,7 @@
 ---
 title: Écarts, lot typst-formules-3 (V372 à V410)
 date: 2026-12-26
-status: codé, revue puis PR
+status: fini (#4671, 2026-12-26)
 ---
 
 # Lot `typst-formules-3` : formules justes à l'écran, fausses au PDF
@@ -10,9 +10,9 @@ status: codé, revue puis PR
 
 _Mis à jour le 2026-12-26._
 
-- **État** : les 20 écarts sont corrigés et vérifiés au rendu (énoncé et corrigé), docs à jour.
-- **Prochaine action** : revue, PR, CI verte, merge, puis clôture du lot (registre, `ecarts-lots.md`, archive).
-- **En attente de David** : rien. Phase 0 validée le 2026-12-26 (« oui »), `\dfrac` imbriquées en taille normale comprises.
+- **État** : fini, #4671 mergée. Les 20 écarts sont corrigés ; au registre, ils attendent le `deploy:prod`.
+- **Prochaine action** : aucune (`V414`, `\!`, est dans le lot `typst-formules-4`).
+- **En attente de David** : `deploy:prod`, puis barrer les 20 lignes.
 - **Pièges** : polices du corrigé modifiées → changer leur `?v=` (`correction-fonts.ts`), la grasse comprise.
 - **Worktree** : `../ubumaths-wt-ecarts-typst-formules-3`, branche `fix/ecarts-typst-formules-3`.
 
