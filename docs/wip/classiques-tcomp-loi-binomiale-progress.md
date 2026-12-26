@@ -1,18 +1,18 @@
 ---
 title: Chantier classiques-tcomp-loi-binomiale — grands classiques de « Loi binomiale » (Terminale complémentaires)
 date: 2026-12-26
-status: PR ouverte
+status: mergé, publication en attente
 ---
 
 # Chantier classiques-tcomp-loi-binomiale — grands classiques de « Loi binomiale » (Terminale complémentaires)
 
 ## Reprendre ici
 
-- **État** : 3 classiques et 1 « Vers le supérieur » rédigés, pages relues dans les deux langues, simulation et essai local réussis ; PR ouverte.
-- **Prochaine action** : PR mergée, `--publier` par David, puis contrôle en base, PDF, clôture.
-- **En attente de David** : rien.
+- **État** : #4656 mergée (contenu relu, simulation et essai local réussis) ; rien en prod.
+- **Prochaine action** : après `--publier`, contrôle en base, PDF par `scripts/fiches/regen-depuis-base.ts`, clôture.
+- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-tcomp-loi-binomiale --publier`, depuis le dépôt principal.
 - **Pièges** : ni factorielle, ni loi des grands nombres, ni Bienaymé-Tchebychev (Terminale spécialité) ; E et σ de la loi binomiale : admis, disponibles.
-- **Worktree** : `../ubumaths-wt-classiques-tcomp-loi-binomiale`, branche `feat/classiques-tcomp-loi-binomiale-sources` (#4656).
+- **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
