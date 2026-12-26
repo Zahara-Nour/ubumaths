@@ -1,7 +1,7 @@
 ---
 title: Écarts, lot typst-formules-4 (V412, V414)
 date: 2026-12-26
-status: corrigé, PR à merger
+status: fini (#4682, 2026-12-26)
 ---
 
 # Lot `typst-formules-4` : deux formules fausses au PDF
@@ -10,9 +10,9 @@ status: corrigé, PR à merger
 
 _Mis à jour le 2026-12-26._
 
-- **État** : V412 et V414 corrigés, tests et PDF vérifiés ; PR à merger.
-- **Prochaine action** : merger, puis clore le lot (registre, `ecarts-lots.md`, archive du journal).
-- **En attente de David** : `deploy:prod`, après le merge.
+- **État** : fini, #4682 mergée. Au registre, les deux écarts attendent le `deploy:prod`.
+- **Prochaine action** : aucune.
+- **En attente de David** : `deploy:prod`, puis barrer les deux lignes.
 - **Pièges** : aucun.
 - **Worktree** : `../ubumaths-wt-ecarts-typst-formules-4`, branche `fix/ecarts-typst-formules-4`.
 
