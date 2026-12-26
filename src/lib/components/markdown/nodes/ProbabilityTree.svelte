@@ -26,6 +26,11 @@
 	} from '#lib/ubumark/types/probability-tree.ts';
 	import { toLocaleDecimal } from '#lib/utils/french-math.ts';
 	import { probTreeLabelLatex } from '#lib/ubumark/utils/probtree-label.ts';
+	import {
+		branchLengthFor,
+		estimateProbabilityWidth,
+		probabilityOffset
+	} from '#lib/ubumark/utils/probtree-layout.ts';
 	import { readContentLocale } from '../content-locale';
 
 	interface Props {
@@ -42,12 +47,10 @@
 	// LAYOUT CONSTANTS
 	// =========================================================================
 
-	const BRANCH_LENGTH = 80; // Length of each branch (horizontal)
 	const MIN_NODE_SPACING = 50; // Minimum vertical spacing between sibling leaves
 	const CHAR_WIDTH = 8; // Estimated width per character for labels
 	const MIN_LABEL_WIDTH = 25; // Minimum width for event labels
 	const LABEL_PADDING = 16; // Extra padding around labels
-	const PROB_PERP_OFFSET = 14; // Perpendicular offset for probability label above line
 	const PROB_HORIZ_SHIFT = 12; // Horizontal shift along branch direction (towards child)
 	const ROOT_X = 20; // X position of root
 	const PADDING_TOP = 30;
@@ -105,8 +108,21 @@
 		return Math.max(MIN_LABEL_WIDTH, maxVisualLength * CHAR_WIDTH + LABEL_PADDING);
 	});
 
+	/**
+	 * Collect all displayed probabilities from the tree
+	 */
+	function collectAllProbabilities(treeNode: ProbTreeNode): string[] {
+		return treeNode.branches.flatMap((branch) => [
+			branch.probability.display,
+			...collectAllProbabilities(branch.child)
+		]);
+	}
+
+	// Branches allongées pour une probabilité longue (0,999999), sinon le trait la traverse
+	let branchLength = $derived(branchLengthFor(collectAllProbabilities(node.root)));
+
 	// Calculate level distance (branch + label width)
-	let levelDistance = $derived(BRANCH_LENGTH + nodeLabelWidth);
+	let levelDistance = $derived(branchLength + nodeLabelWidth);
 
 	// =========================================================================
 	// STATE
@@ -609,9 +625,9 @@
 			{@const midY = (branchStartY + branchEndY) / 2}
 			{@const dx = branchEndX - branchStartX}
 			{@const dy = branchEndY - branchStartY}
-			{@const branchLength = Math.sqrt(dx * dx + dy * dy)}
-			{@const normalX = dy / branchLength}
-			{@const normalY = -dx / branchLength}
+			{@const lineLength = Math.sqrt(dx * dx + dy * dy)}
+			{@const normalX = dy / lineLength}
+			{@const normalY = -dx / lineLength}
 			{@const isHorizontal = Math.abs(dy / dx) < 0.3}
 			{@const isDescending = dy > 10}
 			{@const tangentShift = isHorizontal
@@ -619,8 +635,13 @@
 				: isDescending
 					? PROB_HORIZ_SHIFT * 0.5
 					: 0}
-			{@const labelX = midX + normalX * PROB_PERP_OFFSET + (dx / branchLength) * tangentShift}
-			{@const labelY = midY + normalY * PROB_PERP_OFFSET + (dy / branchLength) * tangentShift}
+			{@const probOffset = probabilityOffset(branchData.branch.probability.display, dx, dy)}
+			{@const labelX = midX + normalX * probOffset + (dx / lineLength) * tangentShift}
+			{@const labelY = midY + normalY * probOffset + (dy / lineLength) * tangentShift}
+			{@const probBoxWidth = Math.max(
+				80,
+				estimateProbabilityWidth(branchData.branch.probability.display) + 16
+			)}
 			{@const branchKey = `${branchData.parentId}-${branchData.childId}`}
 			{@const showName = showProbName[branchKey] ?? false}
 			{@const probText = showName
@@ -669,9 +690,9 @@
 				<!-- Probability label (perpendicular to branch, above line) - clickable to toggle name/value -->
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
 				<foreignObject
-					x={labelX - 40}
+					x={labelX - probBoxWidth / 2}
 					y={labelY - 10}
-					width="80"
+					width={probBoxWidth}
 					height="20"
 					class="pt-prob-foreign"
 					onclick={(e) => handleProbLabelClick(e, branchKey)}

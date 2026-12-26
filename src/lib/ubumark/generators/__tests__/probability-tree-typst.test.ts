@@ -70,3 +70,25 @@ describe('arbre pondéré — PDF, mots (2026-11-05)', () => {
 		expect(code).toContain('"Malade"_1');
 	});
 });
+
+describe('arbre pondéré — PDF, place des étiquettes (V416)', () => {
+	const code = typst(`Gauche:0.5\n  Rouge:0.999999\n  Vert:0.000001\nDroite:0.5`);
+
+	it('largeur réservée mesurée sur toutes les étiquettes, 0,8 au moins', () => {
+		const nodes = code.split('\n').find((l) => l.startsWith('let events = '));
+		for (const label of ['Gauche', 'Droite', 'Rouge', 'Vert']) expect(nodes).toContain(label);
+		expect(code).toContain('let label-width = calc.max(0.8, widest(events) + 0.3)');
+	});
+
+	it('longueur des branches mesurée sur les probabilités, 2,2 au moins', () => {
+		const probabilities = code.split('\n').find((l) => l.startsWith('let probabilities = '));
+		expect(probabilities).toContain('0","999999');
+		expect(code).toContain('let branch-length = calc.max(2.2, 2 * widest(probabilities))');
+	});
+
+	it('une seule étiquette et une seule probabilité : listes Typst valides (virgule finale)', () => {
+		const single = typst('A:1');
+		expect(single).toContain('let events = ($A$,)');
+		expect(single).toMatch(/let probabilities = \(.*,\)/);
+	});
+});

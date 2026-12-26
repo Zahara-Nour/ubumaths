@@ -24,8 +24,6 @@ import { probTreeLabelLatex } from '../utils/probtree-label';
 // ============================================================================
 
 interface ProbTreeTypstOptions {
-	/** Horizontal spacing between levels (default: 3) */
-	levelSpacing?: number;
 	/** Vertical spacing between siblings (default: 1.5) */
 	siblingSpacing?: number;
 	/** Langue du document : `en` garde le point décimal, sinon virgule (défaut : fr) */
@@ -33,17 +31,26 @@ interface ProbTreeTypstOptions {
 }
 
 const DEFAULT_OPTIONS: Required<ProbTreeTypstOptions> = {
-	levelSpacing: 3,
 	siblingSpacing: 1.5,
 	language: 'fr'
 };
 
 // Layout constants for label positioning
 // These match the SVG component's layout logic
-const NODE_LABEL_WIDTH = 0.8; // Width reserved for event labels at each node
+// Largeur réservée aux étiquettes et longueur des branches : des MINIMUMS. Le document
+// les agrandit d'après la largeur réelle de ses textes (`measure`), dans la police du
+// moment (standard, corrigé, lecture facile) : fixes, les branches traversaient
+// « Gauche » et 0,999999 (V416). Mêmes règles à l'écran : `utils/probtree-layout.ts`.
+const MIN_NODE_LABEL_WIDTH = 0.8;
+const NODE_LABEL_AIR = 0.3; // Air autour de l'étiquette la plus large (0,15 de chaque côté)
+const MIN_BRANCH_LENGTH = 2.2;
 const LEAF_LABEL_GAP = 0.15; // Extra gap between branch end and leaf event label
 const OUTCOME_OFFSET_X = 0.5; // Horizontal offset for outcome labels after event label
-const PROBABILITY_LABEL_OFFSET_Y = 0.25; // Perpendicular offset for probability (above line)
+const MIN_PROBABILITY_OFFSET = 0.25; // Perpendicular offset for probability (above line)
+const PROBABILITY_AIR = 0.04; // Air entre une probabilité large et son trait
+// Demi-hauteur comptée au plus : un nombre. Une fraction garde l'écart minimal, sinon elle
+// s'éloignerait de sa branche pour mordre sur celle du dessus.
+const MAX_PROBABILITY_HALF_HEIGHT = 0.12;
 
 // ============================================================================
 // MAIN GENERATOR FUNCTION
@@ -85,6 +92,24 @@ export function generateProbabilityTreeTypst(
 		// réduit que s'il dépasse (jamais d'agrandissement). `reflow: true` : la mise
 		// en page suit la taille réduite, sans blanc sous l'arbre.
 		return `${importStatement}#layout(size => {
+let widest(items) = calc.max(0pt, ..items.map(item => measure(item).width)) / 1cm
+let events = ${typstArray(treeData.events)}
+let probabilities = ${typstArray(treeData.probabilities)}
+let label-width = calc.max(${MIN_NODE_LABEL_WIDTH}, widest(events) + ${NODE_LABEL_AIR})
+let branch-length = calc.max(${MIN_BRANCH_LENGTH}, 2 * widest(probabilities))
+let level-step = label-width + branch-length
+// Centre d'une probabilité, au-dessus de sa branche (de hauteur dy), sans la toucher
+let probability-at(level, y, dy, item) = {
+  let length = calc.sqrt(branch-length * branch-length + dy * dy)
+  let box = measure(item)
+  let half-height = calc.min(${MAX_PROBABILITY_HALF_HEIGHT}, box.height / 2cm)
+  let needed = (box.width / 2cm * calc.abs(dy) + half-height * branch-length) / length
+  let offset = calc.max(${MIN_PROBABILITY_OFFSET}, needed + ${PROBABILITY_AIR})
+  (
+    level * level-step + label-width + branch-length / 2 - dy / length * offset,
+    y + dy / 2 + branch-length / length * offset
+  )
+}
 let tree = cetz.canvas({
   import cetz.draw: *
 
@@ -94,7 +119,7 @@ let tree = cetz.canvas({
     stroke: black
   )
 
-${treeData}
+${treeData.drawing}
 })
 let k = calc.min(1, size.width / measure(tree).width) * 100%
 scale(x: k, y: k, origin: top + left, reflow: true, tree)
@@ -109,8 +134,23 @@ scale(x: k, y: k, origin: top + left, reflow: true, tree)
 // ============================================================================
 
 interface NodePosition {
-	x: number;
+	/** Étape de l'arbre (0 = racine) ; l'abscisse est `level * level-step`, connue du document seul */
+	level: number;
 	y: number;
+}
+
+interface TreeData {
+	/** Code CeTZ du dessin */
+	drawing: string;
+	/** Étiquettes d'évènements (contenus Typst), racine comprise */
+	events: Set<string>;
+	/** Probabilités (contenus Typst), à leur taille imprimée */
+	probabilities: Set<string>;
+}
+
+/** Tableau Typst ; virgule finale, sans quoi un seul élément n'est pas un tableau */
+function typstArray(items: Set<string>): string {
+	return items.size === 0 ? '()' : `(${[...items].join(', ')},)`;
 }
 
 /**
@@ -120,9 +160,11 @@ function generateTreeData(
 	root: ProbTreeNode,
 	showOutcomes: boolean,
 	opts: Required<ProbTreeTypstOptions>
-): string {
+): TreeData {
 	const positions = new Map<string, NodePosition>();
 	const lines: string[] = [];
+	const events = new Set<string>();
+	const probabilities = new Set<string>();
 
 	// Calculate positions (similar to SVG component)
 	calculatePositions(root, 0, 0, positions, opts);
@@ -134,17 +176,18 @@ function generateTreeData(
 			const label = formatTypstMath(root.label, opts.language);
 			// Only generate label if non-empty after processing
 			// Negate Y to match Typst canvas coordinate system
-			// Center the label in the NODE_LABEL_WIDTH space
+			// Center the label in the label-width space
 			if (label.trim()) {
-				lines.push(`  content((${rootPos.x + NODE_LABEL_WIDTH / 2}, ${-rootPos.y}), $${label}$)`);
+				events.add(`$${label}$`);
+				lines.push(`  content((label-width / 2, ${-rootPos.y}), $${label}$)`);
 			}
 		}
 	}
 
 	// Generate branches recursively
-	generateBranches(root, positions, showOutcomes, lines, opts);
+	generateBranches(root, positions, showOutcomes, { lines, events, probabilities }, opts);
 
-	return lines.join('\n');
+	return { drawing: lines.join('\n'), events, probabilities };
 }
 
 /**
@@ -152,7 +195,7 @@ function generateTreeData(
  */
 function calculatePositions(
 	node: ProbTreeNode,
-	x: number,
+	level: number,
 	yStart: number,
 	positions: Map<string, NodePosition>,
 	opts: Required<ProbTreeTypstOptions>
@@ -161,7 +204,7 @@ function calculatePositions(
 
 	if (node.isLeaf) {
 		const y = yStart + subtreeHeight / 2;
-		positions.set(node.id, { x, y });
+		positions.set(node.id, { level, y });
 		return subtreeHeight;
 	}
 
@@ -170,13 +213,7 @@ function calculatePositions(
 	let maxChildY = -Infinity;
 
 	for (const branch of node.branches) {
-		const childHeight = calculatePositions(
-			branch.child,
-			x + opts.levelSpacing,
-			currentY,
-			positions,
-			opts
-		);
+		const childHeight = calculatePositions(branch.child, level + 1, currentY, positions, opts);
 		const childPos = positions.get(branch.child.id);
 		if (childPos) {
 			minChildY = Math.min(minChildY, childPos.y);
@@ -187,7 +224,7 @@ function calculatePositions(
 
 	// Center parent between children
 	const y = (minChildY + maxChildY) / 2;
-	positions.set(node.id, { x, y });
+	positions.set(node.id, { level, y });
 
 	return subtreeHeight;
 }
@@ -210,9 +247,9 @@ function getSubtreeHeight(node: ProbTreeNode, siblingSpacing: number): number {
  * Generate branch lines and labels
  *
  * Layout follows the reference SVG component:
- * - Branch lines START after parent's event label space (parentPos.x + NODE_LABEL_WIDTH)
- * - Branch lines END at child position (childPos.x)
- * - Event labels are centered in the NODE_LABEL_WIDTH space at child position
+ * - Branch lines START after parent's event label space (label-width)
+ * - Branch lines END at child position (next level)
+ * - Event labels are centered in the label-width space at child position
  * - Probability labels ABOVE the branch line (perpendicular offset)
  * - Y axis is negated to match Typst canvas (Y up) vs SVG (Y down)
  */
@@ -220,7 +257,7 @@ function generateBranches(
 	node: ProbTreeNode,
 	positions: Map<string, NodePosition>,
 	showOutcomes: boolean,
-	lines: string[],
+	out: { lines: string[]; events: Set<string>; probabilities: Set<string> },
 	opts: Required<ProbTreeTypstOptions>
 ): void {
 	const parentPos = positions.get(node.id);
@@ -234,55 +271,41 @@ function generateBranches(
 		const parentY = -parentPos.y;
 		const childY = -childPos.y;
 
+		const parentX = `${parentPos.level} * level-step`;
+		const childX = `${childPos.level} * level-step`;
+
 		// Branch starts AFTER parent's event label, ends at child position
-		const branchStartX = parentPos.x + NODE_LABEL_WIDTH;
-		const branchEndX = childPos.x;
-
-		// Draw line (leaving space for event labels)
-		lines.push(`  line((${branchStartX}, ${parentY}), (${branchEndX}, ${childY}))`);
-
-		// Calculate mid-point for probability label (based on actual line, not node positions)
-		const midX = (branchStartX + branchEndX) / 2;
-		const midY = (parentY + childY) / 2;
-
-		// Calculate perpendicular offset for probability label (above line)
-		// Vector from branch start to end
-		const dx = branchEndX - branchStartX;
-		const dy = childY - parentY;
-		const length = Math.sqrt(dx * dx + dy * dy);
-		// Normal vector (perpendicular, pointing "above" the line)
-		// For a vector (dx, dy), the perpendicular is (-dy, dx) normalized
-		const normalX = -dy / length;
-		const normalY = dx / length;
-		// Position probability label above the line
-		const probX = midX + normalX * PROBABILITY_LABEL_OFFSET_Y;
-		const probY = midY + normalY * PROBABILITY_LABEL_OFFSET_Y;
+		out.lines.push(`  line((${parentX} + label-width, ${parentY}), (${childX}, ${childY}))`);
 
 		// Probability label (above line, perpendicular offset)
 		const probLabel = formatTypstMath(branch.probability.display, opts.language);
-		lines.push(
-			`  content((${probX.toFixed(2)}, ${probY.toFixed(2)}), text(size: 0.8em)[$${probLabel}$])`
+		const probability = `text(size: 0.8em)[$${probLabel}$]`;
+		out.probabilities.add(probability);
+		out.lines.push(
+			`  content(probability-at(${parentPos.level}, ${parentY}, ${childY - parentY}, ${probability}), ${probability})`
 		);
 
-		// Event label at child position (centered in NODE_LABEL_WIDTH space)
+		// Event label at child position (centered in label-width space)
 		// Add extra gap for leaf nodes to avoid labels being too close to branch ends
 		// Même lecture qu'à l'écran : `G_1` indicé, `Pile` en texte droit
 		const eventLabel = formatTypstMath(probTreeLabelLatex(branch.eventLabel), opts.language);
+		out.events.add(`$${eventLabel}$`);
 		const leafGap = branch.child.isLeaf ? LEAF_LABEL_GAP : 0;
-		const eventLabelX = childPos.x + leafGap + NODE_LABEL_WIDTH / 2;
-		lines.push(`  content((${eventLabelX}, ${childY}), $${eventLabel}$)`);
+		out.lines.push(
+			`  content((${childX} + ${leafGap} + label-width / 2, ${childY}), $${eventLabel}$)`
+		);
 
 		// Outcome at leaf (positioned to the right of event label space)
 		if (showOutcomes && branch.child.isLeaf && branch.child.outcome) {
 			const outcomeLabel = formatTypstMath(branch.child.outcome, opts.language);
-			lines.push(
+			out.lines.push(
 				// Ancrée à gauche : centrée, une issue longue débordait sur l'étiquette de l'évènement
-				`  content((${childPos.x + NODE_LABEL_WIDTH + OUTCOME_OFFSET_X}, ${childY}), text(size: 0.85em)[$${outcomeLabel}$], anchor: "west")`
+				`  content((${childX} + label-width + ${OUTCOME_OFFSET_X}, ${childY}), text(size: 0.85em)[$${outcomeLabel}$], anchor: "west")`
 			);
 		}
 
 		// Recurse for children
-		generateBranches(branch.child, positions, showOutcomes, lines, opts);
+		generateBranches(branch.child, positions, showOutcomes, out, opts);
 	}
 }
 
