@@ -1,0 +1,77 @@
+{
+	"fiche": "Équations différentielles · Grands classiques",
+	"fiche_en": "Differential equations · Great classics",
+	"sections": [
+		{
+			"id": "S1",
+			"title": "Retrouver une loi de la physique",
+			"position": 1,
+			"en": "Recovering a law of physics"
+		}
+	],
+	"exercises": [
+		{
+			"key": "C01",
+			"section": "S1",
+			"title": "La lumière sous l'eau",
+			"en_title": "Light under water",
+			"category": "application",
+			"noeuds": [
+				"ay",
+				"euler",
+				"decroissance",
+				"ln_equations",
+				"limites"
+			],
+			"themes": [
+				"Équations différentielles",
+				"Exponentielle",
+				"Logarithme"
+			],
+			"points": [
+				"TCOMP-253",
+				"TCOMP-258",
+				"TCOMP-345",
+				"TCOMP-238",
+				"TCOMP-337",
+				"TCOMP-379"
+			]
+		},
+		{
+			"key": "C02",
+			"section": "S1",
+			"title": "Galilée : de l'accélération à la distance",
+			"en_title": "Galileo: from acceleration to distance",
+			"category": "application",
+			"noeuds": [
+				"primitive",
+				"notion",
+				"reference",
+				"forme",
+				"ay",
+				"ayb",
+				"solution",
+				"composees",
+				"extremums"
+			],
+			"themes": [
+				"Primitives",
+				"Équations différentielles",
+				"Dérivation"
+			],
+			"points": [
+				"TCOMP-246",
+				"TCOMP-247",
+				"TCOMP-251",
+				"TCOMP-350",
+				"TCOMP-253",
+				"TCOMP-250",
+				"TCOMP-254",
+				"TCOMP-343",
+				"TCOMP-231",
+				"TCOMP-337",
+				"TCOMP-238"
+			]
+		}
+	]
+}

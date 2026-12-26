@@ -1,0 +1,72 @@
+{
+	"grade": "T_COMP",
+	"noeuds": {
+		"equadiff": {
+			"id": "aa4502ec-8825-4779-aaad-9911829c204f",
+			"nom": "Équations différentielles"
+		},
+		"primitive": {
+			"id": "d6f7ed4d-66c0-477e-9037-a1b0ca7a36ec",
+			"nom": "y′ = f"
+		},
+		"notion": {
+			"id": "b6a784a9-d16f-4c47-b4d8-7fe539da8a08",
+			"nom": "primitives : notion"
+		},
+		"reference": {
+			"id": "dbc9c8bb-ea8f-48ae-82ae-95d4729d059a",
+			"nom": "primitives des fonctions de référence"
+		},
+		"forme": {
+			"id": "0482ff25-66a4-4e74-a2fc-76c192b704c9",
+			"nom": "forme (v′∘u)×u′"
+		},
+		"ay": {
+			"id": "58838eda-abe1-4bc2-9dca-207f19d3e176",
+			"nom": "y′ = ay"
+		},
+		"ayb": {
+			"id": "1756e07f-a3e1-4474-8d40-26a90f4360f6",
+			"nom": "y′ = ay + b"
+		},
+		"solution": {
+			"id": "77e6b717-302d-4d25-9bbd-d7a8f37d080d",
+			"nom": "notion de solution"
+		},
+		"euler": {
+			"id": "82f5536e-0b7e-4a17-8fb6-d27df31a86a6",
+			"nom": "méthode d'Euler"
+		},
+		"ln_equations": {
+			"id": "ee6b005b-726d-4836-9a78-dc271e7259cf",
+			"nom": "équations et inéquations"
+		},
+		"decroissance": {
+			"id": "9e567f65-f137-4506-b044-d4fff7be5d9d",
+			"nom": "croissance et décroissance exponentielles"
+		},
+		"limites": {
+			"id": "d4b6eedb-c034-44f3-b37e-02f203fbb228",
+			"nom": "limites usuelles"
+		},
+		"composees": {
+			"id": "42dffc12-7fcf-47ff-9ddf-c027ecdcf6cb",
+			"nom": "fonctions composées"
+		},
+		"extremums": {
+			"id": "2e77d4d9-646d-495e-b379-b662f7947a4f",
+			"nom": "variations et extremums"
+		}
+	},
+	"notions": [
+		"primitive",
+		"ay",
+		"ayb"
+	],
+	"deja_en_base": [
+		{
+			"id": "02952476-c785-41cb-a4ab-33b6363b2d60",
+			"titre": "Charge d'un condensateur"
+		}
+	]
+}
