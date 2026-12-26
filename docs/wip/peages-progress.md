@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26 : Q13 et Q14 tranchées et appliquées, PR 2 ouverte puis mergée si la CI est verte._
+_Mis à jour le 2026-12-26 : Q13 et Q14 tranchées et appliquées, PR 2 mergée (#4688), mise en prod attendue._
 
-- **État** : bloc en prod (0.182.0) avec l'**ancien** tirage. PR 2 (`feat/peages-modeles`) : règles de tirage de plus
+- **État** : bloc en prod (0.182.0) avec l'**ancien** tirage. PR 2 mergée (#4688) : règles de tirage de plus
   et 6 modèles en fichiers (`scripts/questions/traverser-modeles/`), pas encore en base.
 - **En attente de David** : le `deploy:prod` qui livre la PR 2, **puis seulement** les brouillons :
   `pnpm tsx scripts/create-questions.ts --dir scripts/questions/traverser-modeles --publier`.
@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-26 : Q13 et Q14 tranchées et appliquées, PR 2 ouverte 
   Sans attendre : phase 0 de la PR 3, la récréation (nouveau worktree).
 - **Pièges** : pas de brouillons avant cette mise en prod (l'ancien tirage donne d'autres grilles que les
   `testSpecs`) ; `test:verifs` : écrire `'verifs/<fichier>\.spec'`, pas `peages`.
-- **Worktree** : `ubumaths-wt-peages`, branche `feat/peages-modeles` (retirés au merge).
+- **Worktree** : aucun (retiré au merge) ; en créer un neuf pour la suite.
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 2 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
