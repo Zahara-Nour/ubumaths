@@ -11,7 +11,7 @@ status: terminé — #4640 et #4653 mergées, lot clos le 2026-12-26
 _Mis à jour le 2026-12-26._
 
 - **État** : lot fini. #4640 (L15, L25, L66, L72, M39, M80) et #4653 (V34, V79, V83, V87, V97, L67) mergées ; V78 voulu ; V102 et L68 déjà clos. Pas encore en prod.
-- **Reste** : D64 au registre, l'ordre d'un développement avec i (`(x + iy)²`), à trancher par David.
+- **Reste** : rien. D64 tranché par David le 2026-12-26 (termes sans i d'abord, #4659) ; V411 au registre pour un prochain lot.
 
 ## Sonde du 2026-12-25 (avant tout code)
 
