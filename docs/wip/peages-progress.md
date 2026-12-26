@@ -7,7 +7,7 @@ _Mis à jour le 2026-12-26 : bloc en prod, échantillon de grilles prêt, phase 
 - **État** : étape 1 (le bloc ` ```traverser `, #4657) en prod depuis la 0.182.0. Aucun modèle ne s'en sert encore.
 - **Prochaine action** : finir la phase 0 de la PR 2 (§ « PR 2 : les modèles », questions Q9 et suivantes, une par
   une), puis tests, règles de tirage retenues, modèles.
-- **En attente de David** : **Q9**, un contrôle obligatoire sur le bon chemin ?
+- **En attente de David** : **Q10**, borner à 200 les nombres de tous les chemins ?
 - **Maquette jouable** (page privée de David) : <https://claude.ai/artifact/XbpcLkrpgbyKQHQrq8Qxs8>.
 - **Pièges** : `pnpm test:verifs <sujet>` dans un worktree du même nom joue toute la suite : écrire
   `'verifs/<fichier>\.spec'`.
@@ -165,8 +165,9 @@ Aucun modèle en prod ne contient ` ```traverser ` (compté le 2026-12-26) : le 
 
 **Questions à David, une par une**
 
-- **Q9** : le bon chemin doit-il passer par un contrôle au moins ? Reco : oui. → posée le 2026-12-26.
-- **Q10** (à poser) : borner aussi les nombres hors du bon chemin (200) ? Sinon, avec des carrés, ils dépassent
+- **Q9** : le bon chemin doit-il passer par un contrôle au moins ? → **Oui (David, 2026-12-26)**, dans toute grille
+  qui a des contrôles.
+- **Q10** (posée le 2026-12-26, reco : oui) : borner aussi les nombres hors du bon chemin (200) ? Sinon, avec des carrés, ils dépassent
   souvent 1 000.
 - **Q11** (à poser) : le lot, ses niveaux et ses points (5e sans contrôle, 4e avec × puis comparaisons, 2de avec
   distances ; avec ou sans carrés).
