@@ -18,7 +18,7 @@ export const MIN_PROB_OFFSET = 14;
 const DIGIT_WIDTH = 7.2;
 const SEPARATOR_WIDTH = 4;
 const HALF_HEIGHT = 5;
-const AIR = 2;
+const AIR = 3;
 
 /**
  * Largeur estimée d'une probabilité écrite (px). Une fraction LaTeX compte pour la plus
