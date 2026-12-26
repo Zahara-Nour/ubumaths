@@ -92,6 +92,8 @@ export interface DependenciesData {
 	relaunched: number[];
 	/** Relance refusée par GitHub. */
 	refused: number[];
+	/** Essai : rien n'a été écrit sur GitHub. */
+	trial?: boolean;
 }
 
 export interface FaillesData {
@@ -348,7 +350,8 @@ function isDependenciesData(data: unknown): boolean {
 				['green', 'red', 'pending', 'conflict'].includes(String(pr.state))
 		) &&
 		isNumbers(data.relaunched) &&
-		isNumbers(data.refused)
+		isNumbers(data.refused) &&
+		(data.trial === undefined || typeof data.trial === 'boolean')
 	);
 }
 
@@ -817,7 +820,7 @@ function faillesBlock(current: Night): string | null {
 function dependenciesBlock(current: Night): string | null {
 	const step = current.failles;
 	if (step === undefined || !step.ok || step.data.dependencies === undefined) return null;
-	const { waiting, relaunched, refused } = step.data.dependencies;
+	const { waiting, relaunched, refused, trial } = step.data.dependencies;
 	if (waiting.length + relaunched.length + refused.length === 0) return null;
 	const numbers = (list: number[]): string => list.map((n) => `#${n}`).join(', ');
 	const lines = [
@@ -826,7 +829,9 @@ function dependenciesBlock(current: Night): string | null {
 	for (const pr of waiting) {
 		lines.push(`  #${pr.number} ${pr.title} (${DEPENDENCY_STATES[pr.state]}, ${pr.days} jours)`);
 	}
-	if (relaunched.length > 0) lines.push(`  relancées : ${numbers(relaunched)}`);
+	if (relaunched.length > 0) {
+		lines.push(`  ${trial ? 'à relancer (essai)' : 'relancées'} : ${numbers(relaunched)}`);
+	}
 	if (refused.length > 0) lines.push(`  ⚠️ relance refusée : ${numbers(refused)}`);
 	return lines.join('\n');
 }

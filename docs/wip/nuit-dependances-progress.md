@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-- **État** : code, tests et doc faits sur la branche ; PR à ouvrir après la revue.
+- **État** : code, tests et doc faits sur la branche ; revue faite (rien de bloquant, trois constats corrigés) ; PR à ouvrir.
 - **Prochaine action** : ouvrir la PR, `pnpm pr:merger`, puis lire le bilan de la nuit suivante (`pnpm nuit`, bloc « Mises à jour »).
 - **En attente de David** : rien.
 - **Pièges** : `@dependabot rebase` peut mettre plusieurs minutes à agir ; la PR des failles n'est pas à Dependabot, elle n'est que nommée au bilan.

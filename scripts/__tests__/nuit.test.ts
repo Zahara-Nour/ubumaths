@@ -1321,6 +1321,11 @@ describe('failles : la 4e étape de la nuit', () => {
 			expect(text).toContain('  relancées : #4466');
 			expect(text).toContain('  ⚠️ relance refusée : #4201');
 		});
+		it('bilan d’un essai : « à relancer », rien n’a été écrit', () => {
+			const text = summary({ waiting: [], relaunched: [4466], refused: [], trial: true });
+			expect(text).toContain('  à relancer (essai) : #4466');
+			expect(text).not.toContain('relancées');
+		});
 		it('bilan : rien en attente ni relancé, ou bilan d’avant : pas de ligne', () => {
 			expect(summary({ waiting: [], relaunched: [], refused: [] })).not.toContain('Mises à jour');
 			expect(summary(undefined)).not.toContain('Mises à jour');

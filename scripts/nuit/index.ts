@@ -879,7 +879,7 @@ async function relaunchDependencies(
 	const waiting = prs
 		.filter((pr) => pr.days > DEPENDENCY_WAIT_DAYS)
 		.map(({ number, title, state, days }) => ({ number, title, state, days }));
-	return { waiting, relaunched, refused };
+	return { waiting, relaunched, refused, ...(trial ? { trial } : {}) };
 }
 
 /**
@@ -926,7 +926,10 @@ async function faillesStep(
 				'--limit',
 				'200',
 				'--json',
-				'number,title,url,headRefName,author,createdAt,mergeable,statusCheckRollup'
+				'number,title,url,headRefName,author,createdAt,mergeable,statusCheckRollup',
+				// 6 ko de contrôles par PR : sans ce tri, 30 PR dépassent `OUTPUT_KEPT`, JSON coupé.
+				'--jq',
+				`[.[] | select(.author.login == "app/dependabot" or (.headRefName | startswith("${FAILLES_BRANCH}")))]`
 			],
 			worktree,
 			2
@@ -934,14 +937,16 @@ async function faillesStep(
 		const prs: unknown = JSON.parse(listed.output);
 		const data: FaillesData = {
 			...countAlerts(alerts.output),
-			pr: parseFaillesPr(prs),
-			dependencies: await relaunchDependencies(parseDependencyPrs(prs, new Date()), worktree, trial)
+			pr: parseFaillesPr(prs)
 		};
 		const monday = isMonday(date) || process.env.NUIT_FAILLES_FORCER === '1';
 		if (monday && data.pr === null) {
 			branch = `${FAILLES_BRANCH}${date}`;
 			Object.assign(data, await proposeFailles(worktree, date, trial));
 		}
+		// En dernier : une panne plus haut perdrait la trace de relances déjà écrites sur GitHub.
+		const open = parseDependencyPrs(prs, new Date());
+		data.dependencies = await relaunchDependencies(open, worktree, trial);
 		result = { ok: true, data };
 	} catch (error) {
 		const detail = error instanceof Error ? error.message.split('\n')[0] : String(error);
