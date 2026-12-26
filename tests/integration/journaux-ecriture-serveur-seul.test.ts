@@ -7,11 +7,12 @@
  * `vip_cards_activity`. Avant elle, seule l'absence de policy d'écriture les arrêtait.
  *
  * Ce que le fichier prouve :
- *   1. `authenticated` n'a plus que SELECT, `anon` rien (ROUGE avant la migration) ;
+ *   1. `authenticated` n'a plus que SELECT (ROUGE avant la migration), par aucune voie
+ *      (rôle, PUBLIC, colonne) ; `anon` n'a toujours rien ;
  *   2. élève, prof et admin sont refusés par la base elle-même (42501), y compris en
  *      UPDATE et DELETE, qui rendaient zéro ligne sans erreur (ROUGE avant) ;
  *   3. la lecture ne change pas : l'élève lit les siennes, pas celles d'un camarade,
- *      l'admin les lit toutes ;
+ *      le prof et l'admin les lisent toutes ;
  *   4. le serveur écrit toujours : fonction SECURITY DEFINER, client service, et les
  *      triggers qui recopient dans `reward_events`.
  *
@@ -139,6 +140,22 @@ describe('journaux des gains : le serveur seul écrit', () => {
 			expect(rows.map((r) => r.droit)).toEqual(attendus);
 		});
 
+		it('aucun droit d’écriture effectif, ni par PUBLIC ni par colonne', async () => {
+			const pg = await getPostgresClient();
+			const { rows } = await pg.query<{ role: string; ecrit: boolean }>(
+				`select r as role,
+				        has_any_column_privilege(r, $1, 'INSERT, UPDATE')
+				        or has_table_privilege(r, $1, 'DELETE') as ecrit
+				 from unnest(array['anon', 'authenticated', 'service_role']) r order by 1`,
+				[`public.${journal}`]
+			);
+			expect(rows).toEqual([
+				{ role: 'anon', ecrit: false },
+				{ role: 'authenticated', ecrit: false },
+				{ role: 'service_role', ecrit: true }
+			]);
+		});
+
 		it.each(ROLES)('%s : ajouter, modifier et supprimer sont refusés', async (role) => {
 			const avant = await contenu(journal, eleveId);
 			expect(avant.length).toBeGreaterThan(0);
@@ -170,8 +187,17 @@ describe('journaux des gains : le serveur seul écrit', () => {
 				return [...new Set((data ?? []).map((r) => r.student_id))].sort();
 			};
 			expect(await lus('student')).toEqual([eleveId]);
+			expect(await lus('teacher')).toEqual([eleveId, camaradeId].sort());
 			expect(await lus('admin')).toEqual([eleveId, camaradeId].sort());
 		});
+	});
+
+	it('les triggers recopient les gidouilles et les cartes dans reward_events', async () => {
+		const rows = (await contenu('reward_events', eleveId)) as { source_table: string }[];
+		expect(rows.map((r) => r.source_table).sort()).toEqual([
+			'gidouilles_activity',
+			'vip_cards_activity'
+		]);
 	});
 
 	it('un gain donné depuis une session par une fonction du serveur est toujours noté', async () => {
