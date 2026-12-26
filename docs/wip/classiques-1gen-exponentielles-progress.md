@@ -8,11 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : 4 exercices (guidés et autonomes, français et anglais) rédigés, 32 pages relues, simulation et essai local réussis ; PR ouverte, merge dès que la CI est verte.
-- **Prochaine action** : après le merge, `--publier` par David, puis contrôle en base, PDF (`scripts/fiches/regen-depuis-base.ts`) et clôture du lot.
-- **En attente de David** : après le merge et `git pull`, depuis le dépôt principal : `! pnpm classiques:creer data/fiches/classiques-1gen-exponentielles --publier`.
+- **État** : #4669 mergée le 2026-12-26 (4 exercices, guidés et autonomes, français et anglais). Rien n'est encore écrit en prod.
+- **Prochaine action** : après `--publier`, contrôle en base (4 exercices, 2 sections, brouillon), PDF (`scripts/fiches/regen-depuis-base.ts`) et clôture du lot.
+- **En attente de David** : depuis le dépôt principal, `! pnpm classiques:creer data/fiches/classiques-1gen-exponentielles --publier`.
 - **Pièges** : ni logarithme ni nombre e en 1re générale ; seuils par essais à la calculatrice ; x ≥ 0.
-- **Worktree** : `../ubumaths-wt-classiques-1gen-exponentielles`, branche `feat/classiques-1gen-exponentielles`.
+- **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
