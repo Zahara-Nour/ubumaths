@@ -6,12 +6,13 @@ _Mis à jour le 2026-12-26, les 52 chapitres sont écrits, tout est en brouillon
 
 - **État** : les 52 lots de [classiques-lots.md](classiques-lots.md) sont faits. En base (relevé du 2026-12-26) : 91 fiches,
   52 « Grands classiques » et 39 « Pour aller plus loin », toutes en brouillon, dans aucun modèle de chapitre ni aucune classe.
-- **Prochaine action** : (a) sources de 1re spé mergées (#4677), **pas encore en base** : la simulation dit « 30 à écrire » tant
-  que David n'a pas lancé le report, « 30 déjà à jour » ensuite. (b) Après le report, refaire les
-  images de la page de relecture. (c) Lire ses réponses : artefact `745b0643-34c8-48b0-9f1d-73eec8e2e372`
-  (<https://claude.ai/artifact/FNME3eeVyjGm6B4FWMH5gm>), collection `avis` (`etat` ok ou revoir, `note`), corriger, niveau suivant.
-- **En attente de David** : (1) relire la page de 1re spé, un niveau à la fois ; (2) lancer le report des lignes « Source » de
-  1re spé en base (30 exercices, `scripts/classiques/corriger.ts`, commande au journal).
+- **Prochaine action** : quand David dit « j'ai relu », lire ses réponses : artefact `745b0643-34c8-48b0-9f1d-73eec8e2e372`
+  (<https://claude.ai/artifact/FNME3eeVyjGm6B4FWMH5gm>), collection `avis` (`etat` ok ou revoir, `note`) ; corriger en une seule
+  PR, report par `corriger.ts` (David), images de la page refaites, puis niveau suivant. Sources et carbone 14 de 1re spé : en
+  base le 2026-12-26 (relu : 30 déjà à jour), page à jour.
+- **En attente de David** : la fin de sa relecture de 1re spé. Première note : « Le plus grand cylindre dans une sphère »
+  (`32dc3389`), ajouter une figure en perspective. Le bloc `solide` ne dessine qu'un solide à la fois : essayer d'abord la
+  sphère et le cylindre dans un bloc `figure`, en gardant la coupe (proposé à David, rendu non essayé).
 - **Chercher un doublon** : dans `exercise_versions.variations` ; `exercises.search_text` ne contient que le titre et la source.
 - **Pièges** : la base refuse la case « Hors programme » et un point du programme ensemble : retirer les points d'abord.
   Défauts du PDF contournés dans les textes : V372 à V374 (`v_nu_n`, `\phantom`, `\varphi`). Un même titre de fiche
@@ -179,8 +180,7 @@ aucun en Tle expertes ni en techno (`/chapitres-niveau` d'abord).
 - Références confirmées en ligne en partie seulement. De mémoire, à vérifier : Kepler, L'Hôpital, Pappus, Robson, Delambre,
   Al-Khwârizmî, Cardan, Bombelli, Aristote, Archimède, Héron, Plofker.
 - Carbone 14, question 5 guidée : phrase fausse (« En réalité, la mesure indique… » ; la mesure publiée donne environ 57 %)
-  remplacée par une hypothèse, accord de David du 2026-12-26. La même commande de report la porte si elle n'a pas encore été
-  lancée ; sinon, la relancer sur `data/fiches/classiques-1spe-exponentielle` avec `--avant 50a40cef9b`.
+  remplacée par une hypothèse, accord de David du 2026-12-26. En base le 2026-12-26.
 - **Page de relecture, recette** : par exercice et variante, `WorksheetGenerator` (énoncé, corrigé), page Typst de 10,5 cm sans
   en-tête, `compile-prod.mjs`, `pdftoppm`, WebP, un JSON d'images par fiche (`w/<id>.json`) ; capacité `db`, accès propriétaire.
   Scripts hors du dépôt, dans le scratchpad de la session du 2026-12-26 (`gen/`), qui peut disparaître.
