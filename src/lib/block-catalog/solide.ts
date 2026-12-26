@@ -29,6 +29,13 @@ export const solideEntry: BlockCatalogEntry = {
 						'Le solide et ses dimensions (nombres positifs, 4 ou 2,5). Pavé : longueur (devant), largeur (en fuyante), hauteur. Prisme : la base est la face de devant, un triangle isocèle de base b et de hauteur h, ou un triangle rectangle en bas à gauche de côtés a et b ; L est la longueur en fuyante. Prisme et pyramide à base de 5 à 8 côtés : la base est un polygone régulier de côté a ; le prisme est debout (base posée, L sa hauteur), sauf avec pose: couche. Pyramide : base horizontale, sommet au-dessus de son centre. Cylindre et cône debout. Assemblage : des solides empilés sur une base régulière de côté a (celui du bas), décrits par etages:. Au plus 1000, 3 chiffres après la virgule, et au plus 10 fois plus grandes les unes que les autres ; la hauteur d’un cône dépasse la moitié de son rayon. Repère de l’espace sans solide (Terminale) : repere suivi du nombre de graduations des abscisses, des ordonnées et des cotes (entiers de 1 à 10) ; trois axes gradués de 1 en 1 partent de O, les abscisses en fuyante vers le bas à gauche, les ordonnées vers la droite, les cotes vers le haut, et la première graduation de chacun s’appelle I, J ou K. Les points se donnent par leurs coordonnées dans points: (positives ou nulles, au plus le nombre de graduations de l’axe) ; O, I, J, K servent comme des points déclarés. Droites et plans s’arrêtent à la boîte du repère ; rien n’est en tirets. Ni sommets:, ni repere:, ni marquer:, ni cotes:, ni section:, ni cachees:, ni graduer: ; tracer: se fait sur O, I, J, K et les points déclarés.'
 				},
 				{
+					key: 'dedans',
+					values: 'cylindre h | cone h | cube',
+					defaultValue: null,
+					description:
+						'Boule seulement (forme: boule R) : dessine dans la boule le solide dont le bord touche la sphère. On donne la hauteur du cylindre ou du cône, plus petite que le diamètre ; le rayon de la base et le côté du cube se calculent. La boule est en noir, son équateur en gris, le solide en bleu. sommets: nomme alors, pour un cylindre, O H A (le centre de la boule, le centre de la base du haut, un point de son bord) ; pour un cône, S O H A (le sommet, le centre de la boule, le centre de la base, un point de son bord) ; pour un cube, ses huit sommets, puis le centre de la boule si on veut. marquer: triangle OHA colorie ce triangle (cylindre, cône). Seulement avec sommets:, marquer: et cachees: ; pas de longueurs écrites, de section ni de figure à tourner. Le lecteur d’écran lit « solide dans une boule », jamais le nom du solide.'
+				},
+				{
 					key: 'pose',
 					values: 'debout | couche',
 					defaultValue: 'couche pour un prisme à base triangulaire, debout sinon',
@@ -48,7 +55,7 @@ export const solideEntry: BlockCatalogEntry = {
 					values: 'des noms séparés par des espaces : A B C D E F G H',
 					defaultValue: null,
 					description:
-						'Un nom par sommet (une majuscule, puis éventuellement ’ ou un nombre), - pour un sommet sans nom. Cube, pavé : ABCD la face du bas (A devant à gauche, B devant à droite, C au fond à droite, D au fond à gauche), EFGH au-dessus (E sur A). Prisme couché : ABC la face de devant (A en bas à gauche), DEF derrière (D derrière A) ; prisme debout : la base du bas (A devant à gauche, puis B devant à droite, en tournant vers le fond ; prisme triangulaire isocèle debout : A au fond à gauche, B devant, C au fond à droite), puis celle du haut (la première sur A). Une base de 5 à 8 côtés suit le même ordre (ABCDEF puis GHIJKL pour un hexagone). Pyramide : le sommet, puis la base comme celle du pavé (S A B C D). Assemblage : étage par étage, du bas vers le haut, chaque base dans le même ordre que celle d’un prisme debout, une pointe en un seul nom (S A B C D T pour deux pyramides accolées à base carrée). Cône : S puis O, le centre de la base ; cylindre : O (bas) puis O’ (haut) ; boule : O. Un centre nommé est marqué d’un point.'
+						'Un nom par sommet (une majuscule, puis éventuellement ’ ou un nombre), - pour un sommet sans nom. Cube, pavé : ABCD la face du bas (A devant à gauche, B devant à droite, C au fond à droite, D au fond à gauche), EFGH au-dessus (E sur A). Prisme couché : ABC la face de devant (A en bas à gauche), DEF derrière (D derrière A) ; prisme debout : la base du bas (A devant à gauche, puis B devant à droite, en tournant vers le fond ; prisme triangulaire isocèle debout : A au fond à gauche, B devant, C au fond à droite), puis celle du haut (la première sur A). Une base de 5 à 8 côtés suit le même ordre (ABCDEF puis GHIJKL pour un hexagone). Pyramide : le sommet, puis la base comme celle du pavé (S A B C D). Assemblage : étage par étage, du bas vers le haut, chaque base dans le même ordre que celle d’un prisme debout, une pointe en un seul nom (S A B C D T pour deux pyramides accolées à base carrée). Cône : S puis O, le centre de la base ; cylindre : O (bas) puis O’ (haut) ; boule : O ; solide dans une boule : voir dedans:. Un centre nommé est marqué d’un point.'
 				},
 				{
 					key: 'marquer',
@@ -224,6 +231,29 @@ export const solideEntry: BlockCatalogEntry = {
 			source: fence('solide', 'forme: assemblage carre 2', 'etages: tronc 1,5 3, tronc 1,5 2'),
 			explanation:
 				'Le côté passe de 2 à 3, puis revient à 2 : deux bases, huit faces latérales (10 faces).'
+		},
+		{
+			title: 'Un cylindre dans une boule',
+			source: fence(
+				'solide',
+				'forme: boule 6',
+				'dedans: cylindre 9',
+				'sommets: O H A',
+				'marquer: triangle OHA'
+			),
+			explanation:
+				'Les bords des deux bases sont sur la sphère. Dans le triangle OHA, rectangle en H : OA est le rayon de la boule, HA celui du cylindre, OH la moitié de sa hauteur.'
+		},
+		{
+			title: 'Un cône dans une boule',
+			source: fence('solide', 'forme: boule 6', 'dedans: cone 8', 'sommets: S O H A'),
+			explanation: 'Le sommet S et le bord de la base sont sur la sphère de centre O.'
+		},
+		{
+			title: 'Un cube dans une boule',
+			source: fence('solide', 'forme: boule 3', 'dedans: cube', 'sommets: A B C D E F G H'),
+			explanation:
+				'Ses huit sommets sont sur la sphère. Il est vu du même œil que la boule, pas en perspective cavalière.'
 		},
 		{
 			title: 'Un cylindre',
@@ -595,6 +625,12 @@ export const solideEntry: BlockCatalogEntry = {
 			message: 'n’est pas droit',
 			explanation:
 				'Dans le triangle AEG, l’angle droit est en E : la lettre du milieu est le sommet de l’angle (AEG).'
+		},
+		{
+			title: 'Un cylindre trop haut pour la boule',
+			source: fence('solide', 'forme: boule 6', 'dedans: cylindre 12'),
+			message: 'plus petite que le diamètre',
+			explanation: 'La boule a pour diamètre 12 : la hauteur du cylindre reste en dessous.'
 		},
 		{
 			title: 'Trois points alignés pour un plan',

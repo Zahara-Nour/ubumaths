@@ -94,7 +94,7 @@
 				const cardCounts = getStudentCardCounts(rewards.vip_cards);
 				return (cardCounts.get(selectedCardFilter) || 0) > 0;
 			} else {
-				// MODE AJOUTER : afficher tous les eleves
+				// MODE AJOUTER : afficher tous les élèves
 				return true;
 			}
 		})
@@ -129,7 +129,7 @@
 	 */
 	async function handleGrantVipCard(studentId: string) {
 		if (!selectedCardFilter) {
-			toaster.error('Aucune carte VIP selectionnee');
+			toaster.error('Aucune carte VIP sélectionnée');
 			return;
 		}
 
@@ -159,10 +159,10 @@
 				toaster.success(`Carte "${card?.name || selectedCardFilter}" offerte !`);
 			} else {
 				const errorData = await response.json();
-				toaster.error(errorData.message || "Echec de l'attribution de la carte");
+				toaster.error(errorData.message || "Échec de l'attribution de la carte");
 			}
 		} catch {
-			toaster.error('Erreur reseau');
+			toaster.error('Erreur réseau');
 		} finally {
 			grantingCard = null;
 		}
@@ -175,11 +175,11 @@
 		<div class="rounded-lg border border-border bg-card p-12 text-center">
 			<img src={gidouilleImg} alt="Gidouille" class="mx-auto mb-4 h-16 w-16 opacity-50" />
 			<h2 class="mb-2 text-xl font-semibold text-foreground">
-				Aucun {lore.entities.class} trouvee
+				Aucun {lore.entities.class} trouvé
 			</h2>
 			<p class="text-muted-foreground">
-				Vous devez d'abord creer des {lore.entities.class}s pour gerer les recompenses de vos
-				eleves.
+				Vous devez d'abord créer des {lore.entities.class}s pour gérer les récompenses de vos
+				élèves.
 			</p>
 		</div>
 	{:else}
@@ -244,7 +244,7 @@
 												size="sm"
 												disabled={!selectedCardFilter}
 												onclick={() => (filterMode = 'add')}
-												title={!selectedCardFilter ? "Selectionnez une carte VIP d'abord" : ''}
+												title={!selectedCardFilter ? "Sélectionnez une carte VIP d'abord" : ''}
 											>
 												Ajouter
 											</Button>
@@ -266,16 +266,16 @@
 								<!-- Contextual help message -->
 								{#if filterMode === 'filter'}
 									<p class="text-xs text-muted-foreground">
-										Affiche uniquement les eleves qui possedent deja cette carte
+										Affiche uniquement les élèves qui possèdent déjà cette carte
 									</p>
 								{:else if !selectedCardFilter}
 									<p class="text-xs text-amber-600 dark:text-amber-400">
-										Selectionnez une carte VIP pour activer le mode "Ajouter"
+										Sélectionnez une carte VIP pour activer le mode "Ajouter"
 									</p>
 								{:else}
 									{@const card = getTemplateById(selectedCardFilter, $vipCardTemplates)}
 									<p class="text-xs text-muted-foreground">
-										Affiche tous les eleves. Cliquez sur + pour offrir la carte "{card?.name ||
+										Affiche tous les élèves. Cliquez sur + pour offrir la carte "{card?.name ||
 											selectedCardFilter}"
 									</p>
 								{/if}
@@ -289,27 +289,27 @@
 							<!-- Loading spinner while students are being fetched -->
 							<div class="rounded-lg border border-border bg-card p-12 text-center">
 								<Loader2 class="mx-auto mb-4 h-8 w-8 animate-spin text-muted-foreground" />
-								<p class="text-muted-foreground">Chargement des eleves...</p>
+								<p class="text-muted-foreground">Chargement des élèves...</p>
 							</div>
 						{:else if currentStudents.length === 0}
 							<div class="rounded-lg border border-border bg-card p-12 text-center">
-								<p class="text-lg font-medium">Aucun eleve dans ce {lore.entities.class}</p>
+								<p class="text-lg font-medium">Aucun élève dans ce {lore.entities.class}</p>
 								<p class="mt-2 text-sm text-muted-foreground">
-									Ajoutez des eleves pour commencer a gerer leurs recompenses
+									Ajoutez des élèves pour commencer à gérer leurs récompenses
 								</p>
 							</div>
 						{:else if filteredStudents.length === 0}
 							<div class="rounded-lg border border-border bg-card p-12 text-center">
-								<p class="text-lg font-medium">Aucun eleve ne correspond au filtre</p>
+								<p class="text-lg font-medium">Aucun élève ne correspond au filtre</p>
 								<p class="mt-2 text-sm text-muted-foreground">
-									Aucun eleve ne possede cette carte VIP actuellement
+									Aucun élève ne possède cette carte VIP actuellement
 								</p>
 							</div>
 						{:else}
 							<div class="overflow-x-auto rounded-lg border border-border bg-card">
 								<div class="border-b border-border bg-muted/30 px-6 py-4">
 									<h3 class="text-lg font-semibold text-foreground">
-										Eleves ({filteredStudents.length})
+										Élèves ({filteredStudents.length})
 									</h3>
 								</div>
 

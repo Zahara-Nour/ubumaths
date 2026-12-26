@@ -16,7 +16,7 @@
 		},
 		{
 			href: '/dashboard/teacher/gamification/marketplace',
-			label: 'Marche',
+			label: 'Marché',
 			icon: ShoppingBag as unknown as Component
 		},
 		{
@@ -34,7 +34,7 @@
 
 <GroupedRouteLayout
 	title="Gamification"
-	description="Gerez les recompenses, cartes VIP et le marche pour vos eleves"
+	description="Gérez les récompenses, cartes VIP et le marché pour vos élèves"
 	{tabs}
 >
 	{@render children()}

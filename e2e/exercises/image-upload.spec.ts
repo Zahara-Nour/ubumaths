@@ -258,7 +258,7 @@ test.describe('Image Upload Flow', () => {
 		await expectUploaderError(page, /Type de fichier|non autorise/i);
 
 		// Verify retry button is visible
-		await expect(page.locator('button:has-text("Reessayer")')).toBeVisible();
+		await expect(page.locator('button:has-text("Réessayer")')).toBeVisible();
 	});
 
 	// ========================================================================
@@ -290,7 +290,7 @@ test.describe('Image Upload Flow', () => {
 		await expectUploaderError(page, /Erreur/i);
 
 		// Verify retry button is visible
-		await expect(page.locator('button:has-text("Reessayer")')).toBeVisible();
+		await expect(page.locator('button:has-text("Réessayer")')).toBeVisible();
 	});
 
 	// ========================================================================
@@ -324,7 +324,7 @@ test.describe('Image Upload Flow', () => {
 		await expectUploaderError(page);
 
 		// Click retry
-		await page.click('button:has-text("Reessayer")');
+		await page.click('button:has-text("Réessayer")');
 
 		// Verify back to idle state
 		await expectUploaderIdle(page);

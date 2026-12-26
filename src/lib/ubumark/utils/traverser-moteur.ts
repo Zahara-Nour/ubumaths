@@ -17,6 +17,7 @@ import { createRandomSource, randomIndex, randomInt, shuffled } from '#lib/utils
 import type { RandomSource } from '#lib/utils/random.ts';
 import {
 	TRAVERSER_CARRES_MAX,
+	TRAVERSER_EXPLORATION_MAX,
 	TRAVERSER_VALEUR_MAX,
 	type Case,
 	type CaseTraverser,
@@ -33,7 +34,7 @@ import {
 // ============================================================================
 
 /** Grilles tirées avant de renoncer (mesures : § Tirage du journal `peages`) */
-const ESSAIS = 3000;
+const ESSAIS = 20_000;
 
 /** Nombres ajoutés ou retirés : 1 à 9 ; départ : -9 à 9, jamais 0 */
 const AJOUT_MAX = 9;
@@ -151,6 +152,17 @@ export function suivre(
 	return pas;
 }
 
+/** Les cases voisines d'une case : droite, bas, gauche, haut */
+function voisines(ici: number, colonnes: number, total: number): number[] {
+	const col = ici % colonnes;
+	return [
+		...(col + 1 < colonnes ? [ici + 1] : []),
+		...(ici + colonnes < total ? [ici + colonnes] : []),
+		...(col > 0 ? [ici - 1] : []),
+		...(ici >= colonnes ? [ici - colonnes] : [])
+	];
+}
+
 const cheminsParTaille = new Map<string, readonly (readonly number[])[]>();
 
 /** Tous les chemins de l'entrée à la sortie, chaque case une fois au plus (184 en 4 x 4) */
@@ -169,14 +181,9 @@ export function cheminsDeLaGrille(
 			chemins.push(chemin);
 			return;
 		}
-		const col = ici % colonnes;
-		const voisines = [
-			...(col + 1 < colonnes ? [ici + 1] : []),
-			...(ici + colonnes <= sortie ? [ici + colonnes] : []),
-			...(col > 0 ? [ici - 1] : []),
-			...(ici >= colonnes ? [ici - colonnes] : [])
-		];
-		for (const v of voisines) if (!chemin.includes(v)) avancer([...chemin, v]);
+		for (const v of voisines(ici, colonnes, sortie + 1)) {
+			if (!chemin.includes(v)) avancer([...chemin, v]);
+		}
 	};
 	avancer([0]);
 	cheminsParTaille.set(cle, chemins);
@@ -251,6 +258,29 @@ function tirerCases(r: ReglagesTraverser, random: RandomSource): CaseTraverser[]
 	return cases;
 }
 
+/**
+ * Partout où l'élève peut aller, impasses comprises, aucun nombre au-delà de
+ * `TRAVERSER_EXPLORATION_MAX` : on avance jusqu'au contrôle qui bloque ou à la sortie.
+ */
+function explorationTenue(
+	cases: readonly CaseTraverser[],
+	depart: number,
+	colonnes: number
+): boolean {
+	const vues = new Set<number>();
+	const avancer = (ici: number, x: number): boolean => {
+		if (!passe(cases[ici], x)) return true;
+		const y = appliquer(cases[ici], x);
+		if (Math.abs(y) > TRAVERSER_EXPLORATION_MAX) return false;
+		if (ici === cases.length - 1) return true;
+		vues.add(ici);
+		const tenue = voisines(ici, colonnes, cases.length).every((v) => vues.has(v) || avancer(v, y));
+		vues.delete(ici);
+		return tenue;
+	};
+	return avancer(0, depart);
+}
+
 /** Un tirage : une grille qui tient toutes les règles, ou null */
 export function essayerTraverser(
 	r: ReglagesTraverser,
@@ -261,6 +291,7 @@ export function essayerTraverser(
 	const plusCourt = colonnes + lignes - 1;
 	const cases = tirerCases(r, random);
 	const depart = randomInt(1, AJOUT_MAX, random) * (random() < 0.5 ? -1 : 1);
+	if (!explorationTenue(cases, depart, colonnes)) return null;
 
 	/** Valeur de sortie → les chemins qui la donnent en passant tous les contrôles */
 	const parValeur = new Map<number, (readonly number[])[]>();
@@ -279,7 +310,10 @@ export function essayerTraverser(
 
 	const bonnes = [...parValeur].flatMap(([cible, trouves]) => {
 		if (trouves.length !== 1 || cible === depart) return [];
-		if (r.controles.length > 0 && !bloquees.has(cible)) return [];
+		if (r.controles.length > 0) {
+			if (!bloquees.has(cible)) return [];
+			if (!trouves[0].some((rang) => estControle(cases[rang]))) return [];
+		}
 		if (r.detour && trouves[0].length <= plusCourt) return [];
 		const valeurs = [depart, ...suivre(cases, depart, trouves[0]).map((p) => p.valeur)];
 		if (valeurs.some((v) => Math.abs(v) > TRAVERSER_VALEUR_MAX)) return [];
@@ -300,8 +334,10 @@ export function essayerTraverser(
 /**
  * La grille d'une graine : même graine, même grille ; null si aucune grille ne convient
  * (réglages refusés à l'écriture par le parseur). Ce qui est tenu : un seul chemin juste, aucune
- * valeur au-delà de `TRAVERSER_VALEUR_MAX` dessus, valeur demandée autre que le départ, un
- * contrôle qui sert (un chemin bloqué donnerait aussi la valeur demandée), détour si demandé.
+ * valeur au-delà de `TRAVERSER_VALEUR_MAX` dessus ni de `TRAVERSER_EXPLORATION_MAX` ailleurs,
+ * impasses comprises (jusqu'au contrôle qui bloque), valeur demandée autre que le départ, un
+ * contrôle qui sert (un chemin bloqué donnerait aussi la valeur demandée) et un contrôle sur le
+ * bon chemin, détour si demandé.
  *
  * ⚠️ Seule la graine est gardée dans l'énoncé d'une instance, alors que le juge lit la grille
  * écrite dans la réponse attendue : toute modification du tirage (ici, `utils/random.ts`)

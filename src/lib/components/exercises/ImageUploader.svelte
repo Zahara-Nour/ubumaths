@@ -70,7 +70,7 @@
 		// Check file type
 		const allowedTypes = accept.split(',').map((t) => t.trim());
 		if (!allowedTypes.includes(file.type)) {
-			return `Type de fichier non autorise. Types acceptes : JPEG, PNG, GIF, WebP, SVG`;
+			return `Type de fichier non autorisé. Types acceptés : JPEG, PNG, GIF, WebP, SVG`;
 		}
 
 		// Check file size
@@ -134,10 +134,10 @@
 				status = 'success';
 				uploadedData = result.data;
 				onUploadComplete?.(result.data);
-				toaster.success('Image telechargee avec succes');
+				toaster.success('Image téléchargée avec succès');
 			} else {
 				status = 'error';
-				errorMessage = result.error || "Erreur lors du telechargement de l'image";
+				errorMessage = result.error || "Erreur lors du téléchargement de l'image";
 				toaster.error(errorMessage);
 			}
 		} catch (err) {
@@ -231,7 +231,7 @@
 		bind:this={dropZoneEl}
 		role="button"
 		tabindex="0"
-		aria-label="Zone de telechargement pour images. Glissez-deposez ou appuyez sur Entree pour selectionner"
+		aria-label="Zone de téléchargement pour images. Glissez-déposez ou appuyez sur Entrée pour sélectionner"
 		aria-pressed={isDragging}
 		class="relative flex min-h-[200px] cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed p-6 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary {isDragging
 			? 'border-primary bg-primary/10'
@@ -257,15 +257,15 @@
 				class="flex flex-col items-center gap-4"
 				role="status"
 				aria-live="polite"
-				aria-label="Progression du telechargement"
+				aria-label="Progression du téléchargement"
 			>
 				<Loader2 class="h-12 w-12 animate-spin text-primary" aria-hidden="true" />
-				<p class="text-sm font-medium text-foreground">Telechargement en cours...</p>
+				<p class="text-sm font-medium text-foreground">Téléchargement en cours...</p>
 				<div class="w-48">
 					<Progress
 						value={progress}
 						max={100}
-						aria-label="Barre de progression du telechargement"
+						aria-label="Barre de progression du téléchargement"
 					/>
 				</div>
 				<p class="text-xs text-muted-foreground" aria-live="assertive" aria-atomic="true">
@@ -295,7 +295,7 @@
 				</div>
 				<div class="flex items-center gap-2 text-green-600 dark:text-green-400">
 					<CheckCircle class="h-4 w-4" />
-					<span class="text-sm font-medium">Image telechargee</span>
+					<span class="text-sm font-medium">Image téléchargée</span>
 				</div>
 				<div class="text-center text-xs text-muted-foreground">
 					<p class="font-medium">{uploadedData.filename}</p>
@@ -317,7 +317,7 @@
 						reset();
 					}}
 				>
-					Reessayer
+					Réessayer
 				</Button>
 			</div>
 		{:else}
@@ -325,12 +325,12 @@
 			<div class="flex flex-col items-center gap-4">
 				{#if isDragging}
 					<Upload class="h-12 w-12 text-primary" />
-					<p class="text-sm font-medium text-primary">Deposez l'image ici</p>
+					<p class="text-sm font-medium text-primary">Déposez l'image ici</p>
 				{:else}
 					<Image class="h-12 w-12 text-muted-foreground" />
 					<div class="text-center">
 						<p class="text-sm font-medium text-foreground">
-							Glissez-deposez une image ou cliquez pour selectionner
+							Glissez-déposez une image ou cliquez pour sélectionner
 						</p>
 						<p class="mt-1 text-xs text-muted-foreground">
 							JPEG, PNG, GIF, WebP, SVG - Max {maxSize} Mo
@@ -348,6 +348,6 @@
 		{accept}
 		onchange={handleFileSelect}
 		class="hidden"
-		aria-label="Selectionner une image pour telecharger"
+		aria-label="Sélectionner une image à télécharger"
 	/>
 </div>

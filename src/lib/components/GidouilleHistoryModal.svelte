@@ -146,7 +146,7 @@
 				<X class="h-8 w-8 text-red-600 dark:text-red-400" />
 			</div>
 			<p class="text-muted-foreground">{errorMessage}</p>
-			<Button variant="outline" class="mt-4" onclick={fetchHistory}>Reessayer</Button>
+			<Button variant="outline" class="mt-4" onclick={fetchHistory}>Réessayer</Button>
 		</div>
 	{:else if history.length === 0}
 		<!-- Empty State -->
@@ -156,7 +156,7 @@
 			</div>
 			<h3 class="mb-2 text-lg font-semibold text-foreground">Aucun historique</h3>
 			<p class="max-w-sm text-muted-foreground">
-				Tu n'as pas encore de gidouilles. Continue a bien travailler !
+				Tu n'as pas encore de gidouilles. Continue à bien travailler !
 			</p>
 		</div>
 	{:else}
@@ -203,7 +203,7 @@
 					<!-- Details -->
 					<div class="min-w-0 flex-1">
 						<p class="truncate text-sm font-medium text-foreground">
-							{entry.reason || 'Aucune raison specifiee'}
+							{entry.reason || 'Aucune raison spécifiée'}
 						</p>
 						<p class="text-xs text-muted-foreground">
 							{formatDate(entry.created_at)}
