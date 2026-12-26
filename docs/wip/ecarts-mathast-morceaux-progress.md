@@ -1,0 +1,45 @@
+---
+title: Lot d'écarts mathast-morceaux
+date: 2026-12-26
+status: phase 0 proposée, réponse de David attendue
+---
+
+# Lot d'écarts `mathast-morceaux`
+
+## Reprendre ici
+
+_Mis à jour le 2026-12-26._
+
+- **État** : V313 vérifié, vrai. Rien codé.
+- **Prochaine action** : réponse de David à la phase 0 ci-dessous, puis tests rouges et code.
+- **En attente de David** : la question du saut (phase 0, point 4) et l'accord sur les points 1 à 3, 5 et 6.
+- **Pièges** : `restrictAnalysis` filtre après le cache ; ne pas remplacer par le balayage numérique (il invente un zéro et deux extremums au saut).
+- **Worktree** : `../ubumaths-wt-ecarts-mathast-morceaux`, branche `fix/ecarts-mathast-morceaux`.
+
+## Vérification de V313 (2026-12-26)
+
+Vrai. La vue Graphe pose `.solve { x^2-1 si x<2, 5-x } = 0 dans ]-10.01 ; 10.01[` et la ligne
+`.variations` pareille : `PARSE_ERROR` (« Il manque « } » »), donc aucun point
+(`registry-questions.ts`, `askRegistry`). Les intersections passent par la même ligne (`registryLine`).
+
+Le balayage numérique (`findRoots`, `findExtrema`) ne peut pas servir de repli :
+
+| Fonction               | Zéros du balayage            | Extremums du balayage          |
+| ---------------------- | ---------------------------- | ------------------------------ |
+| `x²−1` si x < 2, `5−x` | −1, 1, 5 (justes)            | max en 2 ; min (0 ; −1) manqué |
+| `−x` si x < 0, `x`     | 0                            | min en 0 manqué                |
+| `x+1` si x < 0, `x−3`  | −1, 3, et **0, faux** (saut) | max et min collés au saut      |
+
+## Phase 0 proposée à David (2026-12-26, réponse attendue)
+
+1. **Zéros** : ceux de chaque morceau, gardés seulement s'ils sont dans ce morceau, exacts.
+2. **Extremums à l'intérieur d'un morceau** : marqués, exacts.
+3. **À une coupure sans saut** : marqué si la courbe y change de sens (`x²−1` puis `5−x` : maximum (2 ; 3)).
+4. **À une coupure avec saut** : question. A (recommandé) : marquer le rond plein s'il est plus haut ou plus bas que toute la courbe juste autour ; B : ne rien marquer à un saut.
+5. **Un saut par-dessus l'axe** n'est pas un zéro ; un morceau nul (`0 pour x < 0`) ne marque pas tous ses points.
+6. **Intersections** avec une autre courbe : marquées aussi (même cause, même correction).
+
+Méthode envisagée : poser au registre la question de chaque morceau (sa formule seule), comme
+`solveOnPieces` le fait déjà pour `.résoudre`, puis garder ce qui est dans le morceau. Le registre
+reste la source des réponses (ADR 0049) ; `.variations f` tapé dans l'Atelier reste refusé (Q3 du
+chantier `fonctions-par-morceaux`).
