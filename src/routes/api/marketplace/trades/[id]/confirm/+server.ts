@@ -223,8 +223,8 @@ export const POST: RequestHandler = async ({ params, locals }) => {
 		: 'Un eleve';
 
 	// Notify both participants
-	await notifyTradeCompleted(trade.initiator_id, partnerName, tradeId);
-	await notifyTradeCompleted(trade.partner_id, initiatorName, tradeId);
+	await notifyTradeCompleted(trade.initiator_id, trade.partner_id, partnerName, tradeId);
+	await notifyTradeCompleted(trade.partner_id, trade.initiator_id, initiatorName, tradeId);
 
 	// Get the updated trade to return
 	const { data: completedTrade, error: completedTradeError } = await supabase

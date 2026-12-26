@@ -51,6 +51,7 @@ export async function notifyNewProposal(
 
 		const { error: insertError } = await insertSystemNotification({
 			target_user_ids: [listingOwnerId],
+			about_user_id: proposerId,
 			target_type: 'users',
 			type: 'info',
 			system_event_type: 'marketplace_proposal',
@@ -133,12 +134,14 @@ export async function notifyProposalRejected(
  */
 export async function notifyTradeCompleted(
 	userId: string,
+	partnerId: string,
 	partnerName: string,
 	tradeId: string
 ): Promise<void> {
 	try {
 		const { error: insertError } = await insertSystemNotification({
 			target_user_ids: [userId],
+			about_user_id: partnerId,
 			target_type: 'users',
 			type: 'info',
 			system_event_type: 'marketplace_trade_completed',

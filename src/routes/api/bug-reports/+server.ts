@@ -186,6 +186,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		try {
 			await notifyAdminsOfNewBugReport({
 				reportId: report.id,
+				userId: user.id,
 				userName: profile.full_name || profile.email || 'Utilisateur',
 				category: data.category,
 				severity: data.severity,

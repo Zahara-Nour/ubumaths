@@ -128,6 +128,7 @@ describe('PATCH /api/admin/users/[id]/status — professeur prévenu', () => {
 		expect(teacherNotice).toMatchObject({
 			target_type: 'role',
 			target_roles: ['teacher'],
+			about_user_id: USER_ID,
 			message: expect.stringContaining('les classes 5e A, 5e B')
 		});
 		expect(teacherNotice.action_url).toBe(`/dashboard/teacher/welcome-email?student_id=${USER_ID}`);

@@ -16,9 +16,13 @@ vi.mock('#lib/server/serviceRoleClient.ts', () => ({
 	createServiceRoleClient: () => ({ from: serviceFrom })
 }));
 
-import { insertSystemNotification, createSystemNotification } from '../notifications';
+import {
+	insertSystemNotification,
+	createSystemNotification,
+	notifyAdminsOfNewBugReport
+} from '../notifications';
 import { createMarketplaceNotification } from '../marketplace/helpers';
-import { notifyTradeCompleted } from '../marketplace/notifications';
+import { notifyNewProposal, notifyTradeCompleted } from '../marketplace/notifications';
 
 beforeEach(() => {
 	insertMock.mockReset().mockResolvedValue({ error: null });
@@ -93,13 +97,40 @@ describe('les créateurs de notifications système passent par le client service
 	});
 
 	it('notifyTradeCompleted, avec une priorité acceptée par la base', async () => {
-		await notifyTradeCompleted('u3', 'Alice', 't1');
+		await notifyTradeCompleted('u3', 'u4', 'Alice', 't1');
 		// notifications_priority_check : 'normal' | 'important' | 'urgent' ('high' était refusé)
 		expect(ligneInseree()).toMatchObject({
 			is_system: true,
 			created_by: null,
 			priority: 'important',
-			target_user_ids: ['u3']
+			target_user_ids: ['u3'],
+			// Élève cité : la notification part avec son compte (RGPD)
+			about_user_id: 'u4'
 		});
+	});
+
+	it('notifyNewProposal désigne le proposant cité', async () => {
+		const single = vi.fn().mockResolvedValue({
+			data: { firstname: 'Zoé', lastname: 'Fictive' },
+			error: null
+		});
+		const client = { from: () => ({ select: () => ({ eq: () => ({ single }) }) }) };
+		await notifyNewProposal(client as never, 'proprio', 'proposant', 'Annonce', 'p1');
+		expect(ligneInseree()).toMatchObject({
+			target_user_ids: ['proprio'],
+			about_user_id: 'proposant'
+		});
+	});
+
+	it('notifyAdminsOfNewBugReport désigne l’auteur du signalement', async () => {
+		await notifyAdminsOfNewBugReport({
+			reportId: 'r1',
+			userId: 'auteur',
+			userName: 'Zoé Fictive',
+			category: 'bug',
+			severity: 'low',
+			title: 'Essai'
+		});
+		expect(ligneInseree()).toMatchObject({ target_roles: ['admin'], about_user_id: 'auteur' });
 	});
 });

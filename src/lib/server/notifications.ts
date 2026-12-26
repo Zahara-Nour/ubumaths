@@ -100,6 +100,7 @@ export async function createSystemNotification(
 			target_roles: data.target_roles || null,
 			target_class_ids: data.target_class_ids || null,
 			target_user_ids: data.target_user_ids || null,
+			about_user_id: data.about_user_id || null,
 			expires_at: expiresAt,
 			system_event_type: data.system_event_type,
 			deleted_at: null
@@ -424,6 +425,8 @@ export async function notifyAdminsOfPendingUser(
  */
 export async function notifyAdminsOfNewBugReport(data: {
 	reportId: string;
+	/** Auteur du signalement : son nom est dans le message. */
+	userId: string;
 	userName: string;
 	category: string;
 	severity: string;
@@ -457,6 +460,7 @@ export async function notifyAdminsOfNewBugReport(data: {
 		system_event_type: 'bug_reported',
 		target_type: 'role',
 		target_roles: ['admin'],
+		about_user_id: data.userId,
 		action_label: 'Voir le rapport',
 		action_url: `/dashboard/admin/bug-reports?id=${data.reportId}`
 	});
