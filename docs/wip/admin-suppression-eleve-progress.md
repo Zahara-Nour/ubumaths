@@ -9,8 +9,9 @@ _Mis à jour le 2026-12-26 : PR 3 codée et relue ; restent les corrections de l
 - **Prochaine action** : corriger la liste « PR 3 : reste de l'audit de sécurité » (en bas), rejouer
   les tests, faire relire le diff de la migration par `security-auditor`, puis PR, CI, merge,
   `db:migrate` (additive). Ensuite PR 3 bis.
-- **En attente de David** : son accord pour la PR 3 bis (effacement dans les traces déjà en base :
-  IP et navigateur des `completed`, `user_id` des `failed` de comptes disparus, noms de fichiers).
+- **En attente de David** : rien. PR 3 bis **accordée le 2026-12-26** : effacer dans les traces déjà
+  en prod l'IP et le navigateur des `completed`, le `user_id` des `failed` de comptes disparus, les
+  noms de fichiers. À livrer dans le même `deploy:prod` que la PR 3.
 - **Pièges** : `db:migrate` AVANT `deploy:prod` ; migration retouchée → `pnpm db:test:reset` avant
   les tests ; `registre.md` jamais dans une PR, `pnpm ecarts ajouter` puis commit sur `main`.
 - **Worktree / branche** : `../ubumaths-wt-admin-suppression-eleve`,
