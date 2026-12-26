@@ -1,7 +1,7 @@
 ---
 title: Lot d'écarts mathast-morceaux
 date: 2026-12-26
-status: corrigé et relu, PR à merger
+status: terminé — #4684 mergée, lot clos le 2026-12-26
 ---
 
 # Lot d'écarts `mathast-morceaux`
@@ -10,11 +10,8 @@ status: corrigé et relu, PR à merger
 
 _Mis à jour le 2026-12-26._
 
-- **État** : V313 corrigé, relu (Opus), vérifié à l'écran. PR ouverte depuis `fix/ecarts-mathast-morceaux`.
-- **Prochaine action** : merger la PR une fois la CI verte, puis clore le lot (registre, `ecarts-lots.md`, archivage de ce journal).
-- **En attente de David** : rien.
-- **Pièges** : `restrictAnalysis` filtre après le cache ; ne pas remplacer par le balayage numérique (il invente un zéro et deux extremums au saut).
-- **Worktree** : `../ubumaths-wt-ecarts-mathast-morceaux`, branche `fix/ecarts-mathast-morceaux`.
+- **État** : lot fini, #4684 mergée. Pas encore en prod.
+- **Reste** : rien.
 
 ## Vérification de V313 (2026-12-26)
 
