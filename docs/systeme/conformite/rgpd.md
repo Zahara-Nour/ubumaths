@@ -940,7 +940,7 @@ annulée — rien n'a été effacé à moitié, la route rend 500 et l'audit gar
 - les copies hors de portée : sauvegardes de la base, courriels déjà envoyés (dit dans la
   politique de confidentialité) ;
 - `account_deletion_audit` : hash SHA-256 **sans sel** de l'e-mail ; IP et navigateur seulement
-  si la suppression a échoué (les lignes d'avant `20261226134357` les gardent encore) ; purgée à
+  si la suppression a échoué (celles des réussies d'avant sont effacées par `20261226164145`) ; purgée à
   **1 an** par la purge du dimanche (écart D51), sauf les lignes dont les fichiers restent à
   retirer du stockage, qui perdent alors IP et navigateur (écart L217) ; l'empreinte de l'e-mail
   et la liste des fichiers restent.

@@ -19,6 +19,9 @@
 -- Une trace en échec qui nomme encore des fichiers à retirer n'est pas touchée : la tâche du
 -- dimanche s'en sert, puis la vide elle-même (src/lib/server/deleted-account-files.ts).
 --
+-- Les demandes refusées (« rate_limited ») ne sont pas touchées : hors de l'accord, aucune en prod
+-- au relevé, et strip_deleted_profile_traces les traite depuis 20261226134357.
+--
 -- Qui pourra lire quoi, qu'il ne pouvait pas lire avant : personne ne gagne d'accès.
 -- Qui ne pourra plus lire ce qu'il lisait : le serveur seul lisait cette table.
 --
