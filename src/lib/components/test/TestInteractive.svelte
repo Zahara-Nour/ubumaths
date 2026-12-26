@@ -46,6 +46,7 @@
 -->
 
 <script lang="ts">
+	import { onMount, untrack } from 'svelte';
 	import { computeTestScore } from '#lib/utils/test-score.ts';
 	import type { ClassroomItem, TestResult, TestAnswerResult } from '#lib/types/test.ts';
 	import type { AnswerData } from '#lib/types/question-display.ts';
@@ -80,6 +81,8 @@
 		onRestart: () => void;
 		/** « C'est parti ! » cliqué sur la page d'attente */
 		onStart?: () => void;
+		/** « C'est parti ! » déjà cliqué sur l'écran de la page : pas de second écran de départ */
+		autoStart?: boolean;
 		/** « Mêmes nombres pour tous » : Recommencer redonne les mêmes questions */
 		sameQuestions?: boolean;
 		onBack: () => void;
@@ -105,6 +108,7 @@
 		onComplete,
 		onRestart,
 		onStart,
+		autoStart = false,
 		sameQuestions = false,
 		onBack,
 		practice = CART_RETURN,
@@ -143,7 +147,7 @@
 	let destroyed = false;
 
 	// « C'est parti ! » cliqué (entraînement libre) : la série et son chrono démarrent
-	let started = $state(false);
+	let started = $state(untrack(() => autoStart));
 	let startTime = Date.now();
 	// Affichage de la question en cours : début de sa durée de réponse
 	let questionShownAt = Date.now();
@@ -167,6 +171,10 @@
 		started = true;
 		onStart?.();
 	}
+
+	onMount(() => {
+		if (autoStart) onStart?.();
+	});
 
 	/**
 	 * Passe à la question suivante depuis `fromIndex`. Ignoré si la question a

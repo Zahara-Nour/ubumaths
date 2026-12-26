@@ -6,9 +6,8 @@
  * with Google OAuth authentication.
  *
  * RETURNS:
- * - user: User object with metadata (including 'picture' and 'avatar_url' fields)
  * - profile: User profile from database (including saved avatar_url)
- * - userMetadata: Explicit copy of user metadata for easier inspection
+ * - userMetadata: User metadata (including 'picture' and 'avatar_url' fields)
  *
  * ACCESS CONTROL:
  * - Admin only
@@ -31,11 +30,6 @@ export const load: PageServerLoad = async ({ locals }) => {
 	}
 
 	return {
-		user: {
-			id: user.id,
-			email: user.email,
-			user_metadata: user.user_metadata
-		},
 		profile,
 		userMetadata: user.user_metadata
 	};

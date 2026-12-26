@@ -170,6 +170,9 @@ redirection, pour que le jeton ne parte pas ailleurs.
 - **Socle sans moteur de maths** (2026-12-26) : le bouton « Un souci ? », présent sur toutes les pages,
   tirait la correction des réponses et mathAST (542 Ko compressés sur 764) ; socle à 224 Ko, gardé par
   `src/lib/utils/__tests__/socle-sans-moteur-de-maths.test.ts`.
+- **`/automaths/test`, écran de départ avant le moteur** (2026-12-26) : rendu par le serveur, moteur et
+  forme en `import()` ; LCP du Contrôle blanc en labo 5,2 s → 0,4 s (cf.
+  [evaluations.md](../systeme/evaluations.md)).
 - **Fluid Compute** est actif (réglage Vercel, non vérifiable dans le dépôt) ; les fonctions tournent à Paris (`cdg1`, imposé par
   `vite.config.ts`, options de `sveltekit()` — le `iad1` des réglages du projet n'est qu'un défaut remplacé).
 - **Restent ouverts** : démarrages à froid de la connexion (plan Hobby, pas de préchauffage),

@@ -47,6 +47,20 @@ describe('SpecialPoints', () => {
 		expect(titles(container, 'path.extremum-marker')[0]).toContain('Min');
 	});
 
+	it('sur une coupure, pas de contour blanc : le rond plein reste plein (V313)', async () => {
+		grapheurStore.addFunction('\\begin{cases} x^2-1 & x<2 \\\\ 5-x & \\text{sinon} \\end{cases}');
+		const { container } = await renderPoints();
+
+		const strokes = [...container.querySelectorAll('path.extremum-marker')].map((marker) => [
+			marker.querySelector('title')?.textContent,
+			marker.getAttribute('stroke')
+		]);
+		expect(strokes).toEqual([
+			['Min : (0 ; -1)', 'white'],
+			['Max : (2 ; 3)', 'none']
+		]);
+	});
+
 	it('affiche les deux zéros de x²−2', async () => {
 		grapheurStore.addFunction('x^2-2');
 		const { container } = await renderPoints();

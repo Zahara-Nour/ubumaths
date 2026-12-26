@@ -22,7 +22,8 @@ function lexiconButtons(container: HTMLElement): string[] {
 describe('page de test des mots cliquables', () => {
 	it('souligne les mots de la question, de l’indice et des phrases d’essai', async () => {
 		const { container } = await render(Page);
-		await expect.poll(() => lexiconButtons(container)).toContain('aire');
+		// Premier rendu du fichier : le dictionnaire se charge, plus d'une seconde sur la CI chargée
+		await expect.poll(() => lexiconButtons(container), { timeout: 10_000 }).toContain('aire');
 		// L'énoncé de l'indice et les phrases d'essai
 		await expect.poll(() => lexiconButtons(container)).toContain('périmètre');
 		await expect.poll(() => lexiconButtons(container)).toContain('événement');

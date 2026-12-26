@@ -158,8 +158,8 @@ jobs:
     runs-on: ubuntu-latest
     # Un changement de eslint.config.* ou d'un paquet de la config (typescript-eslint,
     # eslint-plugin-svelte, globals) invalide tout le cache ESLint : relecture à froid
-    # ~18 min (#1871), mais coupée à 30 min sur #2537 et #2577. Marge large.
-    timeout-minutes: 60
+    # ~18 min (#1871), coupée à 30 min sur #2537 et #2577, 51 min sur #4670. Marge large.
+    timeout-minutes: 90
 
     steps:
       - name: Checkout code
@@ -294,9 +294,12 @@ jobs:
       # abandonner la mise en prod. Jamais `origin/production` : deploy:prod l'avance
       # avant cette CI (2026-12-24), le diff serait vide et rien ne serait relu.
       # Aucune version verte trouvée : base « introuvable », donc tout l'arbre.
+      # 8 Go de tas (4 par défaut) : à froid, quand typescript-eslint change, tout l'arbre
+      # a rempli les 4 Go et ESLint s'est arrêté après 43 min (#4670, 2026-12-26).
       - name: Run ESLint
         if: needs.version.outputs.contenu != 'true'
         env:
+          NODE_OPTIONS: '--max-old-space-size=8192'
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           CI_LINT_VERSION: "${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(release): ') && '1' || '' }}"
           GH_TOKEN: ${{ github.token }}

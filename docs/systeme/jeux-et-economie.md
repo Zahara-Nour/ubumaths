@@ -719,8 +719,9 @@ _Vérifié le 2026-12-08._
   gidouilles) désigne le compte. Les routes du journal et de l'historique mettent le nom à
   l'affichage (`withTradePartnerNames`, `src/lib/server/trade-partner-names.ts`) ; compte supprimé →
   clé vidée → « Élève supprimé ». L'export RGPD garde « un élève ». Un texte d'échange neuf se
-  déclare aussi dans `TRADE_TEXT` de ce fichier. Les lignes d'avant gardent le nom recopié jusqu'à
-  leur propre migration. Test : `tests/integration/suppression-traces-echanges.test.ts`.
+  déclare aussi dans `TRADE_TEXT` de ce fichier. Les lignes d'avant sont réécrites à la même forme
+  par `20261226125645_echanges_anciens_noms_retires.sql`. Tests :
+  `tests/integration/suppression-traces-echanges.test.ts`, `echanges-anciens-noms.test.ts`.
 - **Validation dans le navigateur** : le store (`src/lib/stores/marketplace.svelte.ts`) et
   `MarketplaceSettings.svelte` valident avec `src/lib/validation/marketplace.ts` et affichent
   `issues[0].message` dans une notification. Zod y parle anglais (`src/lib/zod-locale.ts` ne

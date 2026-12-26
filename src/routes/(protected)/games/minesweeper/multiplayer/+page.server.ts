@@ -23,23 +23,5 @@ export const load: PageServerLoad = async ({ locals }) => {
 		throw error(500, 'Impossible de charger le profil utilisateur');
 	}
 
-	// Get player's current ELO and stats for each difficulty
-	const currentMonth = new Date().toISOString().slice(0, 7); // YYYY-MM
-
-	const { data: stats, error: statsError } = await locals.supabase
-		.from('minesweeper_player_stats')
-		.select('difficulty, rank, games_played, games_won, win_rate')
-		.eq('student_id', authUser.id)
-		.eq('season', currentMonth);
-
-	if (statsError) {
-		logger.error('Failed to load player stats:', statsError);
-		// Don't throw - stats are optional for gameplay
-	}
-
-	return {
-		user: userProfile,
-		playerStats: stats || [],
-		currentSeason: currentMonth
-	};
+	return { player: userProfile };
 };

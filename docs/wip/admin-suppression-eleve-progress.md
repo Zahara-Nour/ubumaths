@@ -2,16 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26 : PR 1 mergée (#3152), migration `20261226105420` appliquée en prod._
+_Mis à jour le 2026-12-26 : PR 2 et 2 bis en ligne (v0.182.0), leurs migrations appliquées en prod._
 
-- **État** : PR 1 finie (bouton admin « Supprimer définitivement », page Users). Le code n'est **pas encore déployé** : il partira au prochain `deploy:prod`, sur demande de David ; la colonne `requested_by` est déjà en prod, l'ordre est donc bon.
-- **Prochaine action** : PR 2 = échanges (A) + notifications (C), codée et testée (migration `20261226115638`).
-  Puis PR 2 bis = noms déjà recopiés en base (efface des données : accord de David, après `deploy:prod`). Puis PR 3 = trace de suppression (B + les
-  cinq points ci-dessous) + preuve d'accord des parents (D). Tests d'abord, `security-auditor` pour chacune.
-- **En attente de David** : rien. Phase 0 validée en entier le 2026-12-26 (§ Audit, « Reconfirmé »).
-  Une migration qui efface des données déjà en base attend son accord, demandé à part, avant la prod.
-- **Pièges** : § Audit en partie périmé, `main` a depuis branché la purge à 1 an et vidé `audit_logs` (L217-L220).
-- **Worktree / branche** : `../ubumaths-wt-admin-suppression-eleve`, `feat/admin-suppression-eleve-traces` (PR 2).
+- **État** : PR 1 (#3152), PR 2 (#4676) et PR 2 bis (#4680) mergées et en prod. Réponses A et C faites :
+  plus de nom d'élève recopié dans les échanges (anciennes lignes comprises) ni dans les notifications.
+- **Prochaine action** : PR 3 = trace de suppression (B + les cinq points) + preuve d'accord des
+  parents (D). Phase 0 validée, rien à redemander : écrire les tests, puis coder. Y ajouter le
+  retrait de `traded_to` / `received_from` / `partner_id` des `metadata` à la suppression.
+- **En attente de David** : rien. L'effacement de données déjà en base (IP, `user_id`, noms de
+  fichiers) demandera son accord à part, avant la prod.
+- **Pièges** : `registre.md` jamais dans une PR (conflits), `pnpm ecarts ajouter` puis commit sur
+  `main` ; `code-reviewer` ET `security-auditor` AVANT le merge.
+- **Worktree / branche** : aucun (retirés au merge) ; en créer un pour la PR 3.
 
 ## PR 2 : à reprendre des revues du 2026-12-26
 
@@ -159,3 +161,7 @@ phase 0 de la PR 2 (C et D : avis, pas avis juridique) :
   `received_from`, puis retirer aussi ces identifiants pour un compte disparu.
 - Limite acceptée : un nom tapé en texte libre (message d'une erreur critique) échappe à
   `about_user_id` ; la notification expire en 30 jours.
+- PR 2 bis (#4680), audit du 2026-12-26 : forme oubliée « Échange avec <nom> » (6 lignes de janvier
+  2026 et leurs copies), ajoutée ; la migration s'annule s'il reste un nom sous une forme connue.
+- Pour la PR 3 : à la suppression d'un compte, retirer `traded_to` / `received_from` / `partner_id`
+  de `vip_cards_activity.metadata` et `reward_events.metadata` (identifiant orphelin, sans nom).

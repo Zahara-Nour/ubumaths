@@ -17,7 +17,7 @@
 	// svelte-ignore state_referenced_locally
 	const initialData = data;
 	const supabase = initialData.supabase;
-	const user = initialData.user;
+	const user = initialData.player;
 
 	// Loading state
 	let isInitialized = $state(false);

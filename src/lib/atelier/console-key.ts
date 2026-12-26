@@ -52,6 +52,12 @@ const UNDER_ESCAPE_OTHER = new Set(['Backquote']);
 /** Un champ où la touche sous Échap tape son caractère. */
 export const FIELD_SELECTOR = 'input, textarea, select, [contenteditable], math-field';
 
+/**
+ * Une vraie fenêtre. bits-ui (2.22) donne aussi `role="dialog"` à ses bulles
+ * (couleur, trait) : une bulle de réglage ne prend pas les raccourcis de l'atelier.
+ */
+export const WINDOW_SELECTOR = '[role="dialog"]:not([data-slot="popover-content"])';
+
 /** La touche ouvre-t-elle ou ferme-t-elle la console ? */
 export function consoleShortcut(event: ShortcutKey, context: ShortcutContext): boolean {
 	if (event.key === 'Enter') {

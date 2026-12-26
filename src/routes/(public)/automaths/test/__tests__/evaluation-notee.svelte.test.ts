@@ -9,7 +9,7 @@
  * - page d'attente (chantier `diaporama-reglages`, PR 2b) : lue AVANT le
  *   démarrage (lecture seule) ; la tentative ne démarre qu'au clic.
  */
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
 import type { PublicQuestion } from '#lib/questions/public-question.ts';
@@ -35,6 +35,9 @@ vi.mock('$app/navigation', async () =>
 );
 
 import Page from '../+page.svelte';
+import { preloadSeriesCode } from '#tests/helpers/preload-series-code.ts';
+
+beforeAll(() => preloadSeriesCode(['interactive', 'course']));
 import { goto, replaceState } from '$app/navigation';
 
 // Le dictionnaire arrive de /api/dictionnaire (ADR 0022) : ici, le jeu de référence figé
