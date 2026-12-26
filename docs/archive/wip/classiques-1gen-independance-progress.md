@@ -1,22 +1,23 @@
 ---
 title: Chantier classiques-1gen-independance — grands classiques de l'indépendance (1re générale)
 date: 2026-12-26
-status: en cours
+status: clos le 2026-12-26
 ---
 
 # Chantier classiques-1gen-independance — grands classiques de « Répéter une expérience : l'indépendance » (1re générale)
 
 ## Reprendre ici
 
-- **État** : #4673 mergée le 2026-12-26 ; rien n'est encore écrit en base.
-- **Prochaine action** : après `--publier`, contrôler la base (2 fiches, 3 sections, 5 exercices, brouillons), régénérer les PDF, clore le lot.
-- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-1gen-independance --publier` depuis le dépôt principal.
+- **État** : clos. #4673 mergée, fiches écrites en prod en brouillon le 2026-12-26 : « Probabilités conditionnelles · Grands classiques » `18f59b4e`
+  (2 sections, 4 exercices) et « Probabilités conditionnelles · Pour aller plus loin » `5304aa46` (1 section, 1 exercice). Base contrôlée, 12 PDF régénérés depuis la base, 0 débord.
+- **Prochaine action** : aucune.
+- **En attente de David** : relire et publier les deux brouillons.
 - **Pièges** : ni variable aléatoire, ni espérance, ni loi binomiale ; n ≤ 4 dans les arbres ; fonctions aˣ pas encore vues (chapitre 6).
 - **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
-- Contenu : [liste de la 1re générale](classiques-liste-1gen.md), en entier, sans ajout : quatre classiques, un sujet « Au-delà du programme ».
+- Contenu : [liste de la 1re générale](../../wip/classiques-liste-1gen.md), en entier, sans ajout : quatre classiques, un sujet « Au-delà du programme ».
   Sources et plan : `data/fiches/classiques-1gen-independance/`.
 - « Deux moteurs » : un drone de livraison imaginaire, pas un avion avec des passagers.
 - Théorie des jeux : un penalty (stratégie mixte) ; « Pierre-feuille-ciseaux » garde l'indépendance pour sujet.
@@ -31,7 +32,7 @@ status: en cours
 - [x] Rédaction (5 exercices, 5 variantes autonomes), pages relues
 - [x] Simulation, essai local
 - [x] PR
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] `--publier` par David, contrôle en base et PDF
 
 ## À regarder à la relecture
 
