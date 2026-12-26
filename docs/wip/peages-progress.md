@@ -5,9 +5,9 @@
 _Mis à jour le 2026-12-26 : bloc en prod, échantillon de grilles prêt, phase 0 des modèles ouverte._
 
 - **État** : étape 1 (le bloc ` ```traverser `, #4657) en prod depuis la 0.182.0. Aucun modèle ne s'en sert encore.
-- **Prochaine action** : finir la phase 0 de la PR 2 (§ « PR 2 : les modèles », questions Q9 et suivantes, une par
+- **Prochaine action** : finir la phase 0 de la PR 2 (§ « PR 2 : les modèles », questions Q11 et suivantes, une par
   une), puis tests, règles de tirage retenues, modèles.
-- **En attente de David** : **Q10**, borner à 200 les nombres de tous les chemins ?
+- **En attente de David** : **Q11**, le lot de 6 modèles (tableau proposé).
 - **Maquette jouable** (page privée de David) : <https://claude.ai/artifact/XbpcLkrpgbyKQHQrq8Qxs8>.
 - **Pièges** : `pnpm test:verifs <sujet>` dans un worktree du même nom joue toute la suite : écrire
   `'verifs/<fichier>\.spec'`.
@@ -167,8 +167,20 @@ Aucun modèle en prod ne contient ` ```traverser ` (compté le 2026-12-26) : le 
 
 - **Q9** : le bon chemin doit-il passer par un contrôle au moins ? → **Oui (David, 2026-12-26)**, dans toute grille
   qui a des contrôles.
-- **Q10** (posée le 2026-12-26, reco : oui) : borner aussi les nombres hors du bon chemin (200) ? Sinon, avec des carrés, ils dépassent
-  souvent 1 000.
-- **Q11** (à poser) : le lot, ses niveaux et ses points (5e sans contrôle, 4e avec × puis comparaisons, 2de avec
-  distances ; avec ou sans carrés).
+- **Q10** : borner aussi les nombres hors du bon chemin ? → **Oui, 200 sur tous les chemins (David, 2026-12-26)**.
+  Mesuré avec Q9 et Q10 (20 000 essais par ligne) : tous les réglages du lot ci-dessous gardent au moins 2 % des
+  essais, 1 ms par grille au plus ; 4 × 4 avec carrés compris (2,6 %). Le plus dur (3 × 3, + × carré, distance,
+  détour) tombe à 0,45 %, soit 2 échecs sur un million en 3 000 essais : refaire la mesure de tous les réglages,
+  puis refuser ou augmenter les essais.
+- **Q11** (posée le 2026-12-26) : le lot.
+
+  | Modèle                  | Niveau | Point | Variations   | Cases                  | Niv. | Durée |
+  | ----------------------- | ------ | ----- | ------------ | ---------------------- | ---- | ----- |
+  | Relatifs, petite grille | 5e     | 5-023 | 3 × 3, 4 × 3 | + −                    | 5    | 3 min |
+  | Relatifs, grande grille | 5e     | 5-023 | 4 × 3, 4 × 4 | + −, comparaisons      | 6    | 5 min |
+  | Produits, petite grille | 4e     | 4-003 | 3 × 3, 4 × 3 | + − ×                  | 5    | 3 min |
+  | Produits, grande grille | 4e     | 4-003 | 4 × 3, 4 × 4 | + − ×, comparaisons    | 6    | 5 min |
+  | Distances, petite       | 2de    | 2-246 | 3 × 3, 4 × 3 | + − ×, distances       | 3    | 3 min |
+  | Distances, grande       | 2de    | 2-246 | 4 × 3, 4 × 4 | + − × carré, distances | 4    | 5 min |
+
 - **Q12** (à poser) : énoncé, coups de pouce et corrigé.
