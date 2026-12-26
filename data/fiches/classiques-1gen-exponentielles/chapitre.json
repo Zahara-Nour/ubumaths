@@ -1,0 +1,21 @@
+{
+	"grade": "1_GEN",
+	"noeuds": {
+		"exponentielle": { "id": "ea762fa7-0f08-4ac2-a885-e328dd3d2da1", "nom": "Fonction exponentielle" },
+		"puissances": { "id": "c185c955-8e75-4c4b-b261-0e7915696cab", "nom": "fonctions x ↦ aˣ" },
+		"croissance": {
+			"id": "9e567f65-f137-4506-b044-d4fff7be5d9d",
+			"nom": "croissance et décroissance exponentielles"
+		},
+		"evolutions": { "id": "704c7760-9f25-4fa0-8e6b-9f2b1795c543", "nom": "Évolutions" },
+		"tauxMoyen": { "id": "2872ee83-b40c-429b-bd0e-af50bdfc9ed2", "nom": "taux d'évolution moyen" },
+		"successives": {
+			"id": "c47307d0-fbf8-4a46-8a13-0dea9356ed95",
+			"nom": "évolutions successives et réciproque"
+		},
+		"terme": { "id": "c89e6615-e4f2-447e-baba-ac49c14dee5a", "nom": "terme général" },
+		"seuil": { "id": "a751dbea-ec1a-4e53-b0fc-14299cf28f91", "nom": "seuil" }
+	},
+	"notions": ["exponentielle", "evolutions"],
+	"deja_en_base": []
+}
