@@ -5,10 +5,12 @@
 _Mis à jour le 2026-12-26 : PR 1 mergée (#3152), migration `20261226105420` appliquée en prod._
 
 - **État** : PR 1 finie (bouton admin « Supprimer définitivement », page Users). Le code n'est **pas encore déployé** : il partira au prochain `deploy:prod`, sur demande de David ; la colonne `requested_by` est déjà en prod, l'ordre est donc bon.
-- **Prochaine action** : phase 0 de la PR 2 (ce qui reste d'un élève après sa suppression). D'abord recontrôler § Audit dans le code de `main`, puis poser les questions A-D à David, une par une, avec un exemple. Rien coder avant ses réponses.
-- **En attente de David** : A-D confirmées le 2026-12-26 (§ Audit) ; reste à valider le sort des points § « PR 2 : à reprendre des revues ».
+- **Prochaine action** : PR 2 = échanges (A) + notifications (C). Puis PR 3 = trace de suppression (B + les
+  cinq points ci-dessous) + preuve d'accord des parents (D). Tests d'abord, `security-auditor` pour chacune.
+- **En attente de David** : rien. Phase 0 validée en entier le 2026-12-26 (§ Audit, « Reconfirmé »).
+  Une migration qui efface des données déjà en base attend son accord, demandé à part, avant la prod.
 - **Pièges** : § Audit en partie périmé, `main` a depuis branché la purge à 1 an et vidé `audit_logs` (L217-L220).
-- **Worktree / branche** : aucun (retirés au merge) ; en créer un pour la PR 2.
+- **Worktree / branche** : `../ubumaths-wt-admin-suppression-eleve`, `feat/admin-suppression-eleve-traces` (PR 2).
 
 ## PR 2 : à reprendre des revues du 2026-12-26
 
@@ -20,6 +22,18 @@ _Mis à jour le 2026-12-26 : PR 1 mergée (#3152), migration `20261226105420` ap
 - IP et navigateur de l'admin gardés (réponse B : effacés dès la fin).
 - Prof en mode administration : `requested_by` porte le compte admin, pas le sien.
 - Texte « toutes ses données » : inexact tant que la réponse A (nom chez les partenaires) n'est pas faite.
+
+**Sort de ces points, validé par David le 2026-12-26** (tous en PR 3) :
+
+1. Ligne `failed` antérieure : `user_id` effacé dès la suppression réussie, ou dès les derniers
+   fichiers retirés s'il en reste. Lignes déjà en base comprises.
+2. Ligne `requested` abandonnée : reprise par la tâche hebdomadaire. Compte disparu → fichiers
+   retirés ; compte présent → `failed`, rien d'autre supprimé.
+3. Noms de fichiers : liste vidée une fois les fichiers retirés (lignes déjà en base comprises),
+   plus écrits dans le journal du serveur.
+4. Prof en mode administration : la trace nomme la personne qui a cliqué, pas le compte admin.
+5. Texte « toutes ses données » précisé ; politique de confidentialité : trace et preuve gardées
+   un an, sauvegardes, courriels déjà envoyés.
 
 ## But
 
