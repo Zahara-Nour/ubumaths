@@ -14,3 +14,9 @@
 - Démineur multijoueur : la requête sur `minesweeper_player_stats` demandait des colonnes absentes (`difficulty`, `win_rate`), échouait à chaque visite et n'était lue nulle part : retirée.
 - `StatChart` (test) : Chromium 161 ne donne plus de boîte à un rectangle de hauteur nulle.
 - `CubesTourner` (test) : le bouton « Vue de départ » part au rendu suivant, le test l'attend.
+- Atelier : bits-ui 2.22 donne `role="dialog"` à toute bulle (`Popover.Content`) ; Ctrl+Z et Ctrl+Entrée ne marchaient plus depuis « Couleur et trait ». `WINDOW_SELECTOR` (`console-key.ts`) écarte les bulles.
+
+## À savoir
+
+- Svelte 5.62 et SvelteKit 3.7 déclarent dépassés `use:`, `class:`, `{@const}` et `use:enhance` : environ 1 900 avertissements au contrôle des types, et des messages dans la console de dev. Rien n'est cassé.
+- Après le merge : `pnpm install`, puis `pnpm exec playwright install chromium webkit` dans chaque worktree qui reprend `main` (une fois par machine suffit pour les navigateurs).
