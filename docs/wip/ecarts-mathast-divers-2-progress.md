@@ -32,3 +32,12 @@ _Mis à jour le 2026-12-26, avant la première PR._
 | C55   | Vrai, corrigé : l'exemple est `sec`, pas `tan`.                                                                                                    |
 | C60   | Vrai, corrigé.                                                                                                                                     |
 | C66   | Vrai, corrigé.                                                                                                                                     |
+
+## Phase 0 proposée à David (2026-12-26, réponse attendue)
+
+1. **V271** : la dernière étape d'une intégrale à paramètre rend la valeur de la ligne du résultat (∫₀² ax dx → `2a`, ∫₀ᵃ eˣ dx → `eᵃ − 1`) ; pas d'étape « Valeur » quand rien ne change (`b² − a²`). ∫₋₁¹ 1/x^0,4 : refus « n'est pas définie sur [−1 ; 1] », comme `x^0,4`.
+2. **V275** : ln(a/b) = ln a − ln b seulement si a et b ne sont pas des nombres négatifs ou nuls ; `e^{ln(−1/2)}` et `ln(−1/2)` restent écrits.
+3. **V276** : jamais de condition sur e (« pour x ≠ 0 » seul) ; un point connu seulement en décimal n'est plus proposé à recopier (« pour x³−2 ≠ 0. »).
+4. **V294** : ensembles de points, « Une valeur de l'ensemble est incorrecte. » au lieu de la borne.
+
+Question suivante, à part : **L170**, écriture de `ln(0,1)` (aujourd'hui `−ln 2 − ln 5`).
