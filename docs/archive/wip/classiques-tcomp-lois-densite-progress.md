@@ -1,23 +1,23 @@
 ---
 title: Chantier classiques-tcomp-lois-densite — grands classiques des lois à densité (Terminale complémentaires)
 date: 2026-12-26
-status: en cours — PR #4662 mergée le 2026-12-26 ; brouillons à publier par David
+status: clos le 2026-12-26
 ---
 
 # Chantier classiques-tcomp-lois-densite — grands classiques de « Modéliser une durée aléatoire » (Tle comp.)
 
 ## Reprendre ici
 
-- **État** : les deux fiches (7 exercices, 14 variantes, FR et EN) sont écrites et relues page par page ; simulation prod et essai local réussis ; PR #4662 mergée.
-- **Prochaine action** : après `--publier`, contrôle en base et PDF, puis clôture (ids dans `fiches-exercices.md` et `classiques-lots.md`).
-- **En attente de David** : lancer `pnpm classiques:creer data/fiches/classiques-tcomp-lois-densite --publier` depuis le dépôt principal.
-- **Pièges** : `fiche:verifier` depuis le worktree : `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais `git add -f` un
-  dossier entier (PDF et PNG).
-- **Worktree** : retiré après le merge ; la suite se fait depuis le dépôt principal.
+- **État** : clos. #4662 mergée, deux fiches écrites en prod en brouillon le 2026-12-26 : « Probabilités · Grands classiques »
+  `384b4345` (2 sections, 5 exercices) et « Probabilités · Pour aller plus loin » `9b18130e` (2 sections, 2 exercices). 8 PDF
+  régénérés depuis la base et regardés.
+- **Prochaine action** : aucune.
+- **En attente de David** : relire et publier les deux brouillons (voir « À regarder à la relecture »).
+- **Worktree** : retiré.
 
 ## Décisions
 
-- Contenu : [liste de la Terminale complémentaires](classiques-liste-tcomp.md), en entier, sans ajout : cinq classiques, un « Vers le supérieur », un
+- Contenu : [liste de la Terminale complémentaires](../../wip/classiques-liste-tcomp.md), en entier, sans ajout : cinq classiques, un « Vers le supérieur », un
   « Au-delà ». Sources et plan : `data/fiches/classiques-tcomp-lois-densite/`.
 - Fiches rangées sous « loi uniforme continue » et « loi exponentielle » : titre composé « Probabilités · … », les deux notions imprimées dessous.
 
@@ -32,7 +32,7 @@ status: en cours — PR #4662 mergée le 2026-12-26 ; brouillons à publier par 
 - [x] Rédaction « Pour aller plus loin » (2 exercices, 2 variantes autonomes), pages relues
 - [x] Simulation, essai local
 - [x] PR #4662
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] `--publier` par David, contrôle en base et PDF
 
 ## À regarder à la relecture
 
