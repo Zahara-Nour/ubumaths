@@ -1,18 +1,18 @@
 ---
 title: Chantier classiques-1gen-suites-geometriques — grands classiques des suites géométriques (1re générale)
 date: 2026-12-26
-status: en cours, PR
+status: en attente de --publier
 ---
 
 # Chantier classiques-1gen-suites-geometriques — grands classiques de « Évoluer au même taux : les suites géométriques » (1re générale)
 
 ## Reprendre ici
 
-- **État** : six exercices rédigés, pages relues (énoncés et corrigés, deux langues), simulation et essai local réussis ; PR ouverte.
-- **Prochaine action** : merger la PR, puis `--publier` par David, contrôle en base et PDF.
-- **En attente de David** : après le merge, `pnpm classiques:creer data/fiches/classiques-1gen-suites-geometriques --publier`.
+- **État** : #4668 mergée le 2026-12-26 ; six exercices rédigés et relus, rien n'est encore écrit en prod.
+- **Prochaine action** : après `--publier`, contrôler en base (6 exercices, 2 sections, brouillon), PDF par `regen-depuis-base.ts`, clore le lot.
+- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-1gen-suites-geometriques --publier`, depuis le dépôt principal.
 - **Pièges** : ni somme des termes, ni logarithme, ni exposant non entier à ce niveau ; notation `u(n)`.
-- **Worktree** : `../ubumaths-wt-classiques-1gen-suites-geometriques`, branche `feat/classiques-1gen-suites-geometriques`.
+- **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
