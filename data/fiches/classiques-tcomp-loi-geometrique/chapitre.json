@@ -1,0 +1,16 @@
+{
+  "grade": "T_COMP",
+  "noeuds": {
+    "geometrique": { "id": "ee1b508c-10fc-4bc1-aac3-ca62f9bdd855", "nom": "loi géométrique" },
+    "epreuves": { "id": "7f3ef718-852b-456a-bd02-ae574e6a69dc", "nom": "épreuves indépendantes successives" },
+    "loi": { "id": "4e871e12-4abf-4dd3-bea7-933b1d08877b", "nom": "loi d'une variable aléatoire" },
+    "esperance": { "id": "be72fee4-5d32-4494-b9b2-b63c3545e7f7", "nom": "espérance" },
+    "esperanceSomme": { "id": "8e93b86a-5aff-4b3b-bebc-e3a2beb97e5f", "nom": "espérance et variance d'une somme" },
+    "expression": { "id": "45aaf8a1-2b9d-4d36-9024-632b682b2cdd", "nom": "expression de la loi" },
+    "simulation": { "id": "cf1c1205-9b37-4732-b98e-bec326c137a3", "nom": "simulation" },
+    "geoSomme": { "id": "2adca282-538d-4779-81aa-84b368d1765f", "nom": "somme des termes" },
+    "comparaison": { "id": "ba3205ae-97dc-4c6c-abef-189e283a124a", "nom": "comparaison et encadrement" }
+  },
+  "notions": ["geometrique"],
+  "deja_en_base": []
+}
