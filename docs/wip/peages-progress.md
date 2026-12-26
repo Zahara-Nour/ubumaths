@@ -5,9 +5,8 @@
 _Mis à jour le 2026-12-26 : chantier ouvert, relevé fait, phase 0 de l'étape 1 commencée._
 
 - **État** : étape 1 (le bloc), phase 0. Rien n'est codé.
-- **Prochaine action** : poser les questions Q7 et Q8 une par une (Q1 à Q6 tranchées), puis écrire les comportements (nominal, limite,
-  erreur) et attendre la validation de David avant tout code.
-- **En attente de David** : Q7, le nom du bloc et l'énoncé.
+- **Prochaine action** : après la validation de David, tests d'abord (moteur, juge), puis le bloc. Rien avant.
+- **En attente de David** : validation des comportements et du découpage (§ Comportements proposés).
 - **Maquette jouable** (page privée de David) : <https://claude.ai/artifact/XbpcLkrpgbyKQHQrq8Qxs8>.
 - **Pièges** : `pnpm test:verifs <sujet>` dans un worktree du même nom joue toute la suite : écrire
   `'verifs/<fichier>\.spec'`.
@@ -78,5 +77,42 @@ Questions à David, une par une :
 - **Q6** : salle tirée par le bloc, ou écrite par l'auteur ? → **Tirée par le bloc (David, 2026-12-26)**, d'après les
   réglages de l'auteur ; chaque élève a la sienne. Pas d'éditeur de salles pour l'instant. Avant les modèles, regarder un
   échantillon de salles pour écarter les réglages qui donnent des énigmes plates.
-- **Q7** : le nom du bloc ?
-- **Q8** : le découpage ?
+- **Q7** : le nom du bloc ? → **` ```traverser `, « Grille à traverser » (David, 2026-12-26)**. Énoncé : « Trouve le
+  chemin qui transforme 5 en 16. Pars de la case en haut à gauche, passe d'une case à sa voisine et sors par la case en
+  bas à droite. Chaque case sert une fois au plus. » Les Péages : nom du jeu de récréation seulement.
+- **Q8** : le découpage ? → proposé ci-dessous, avec les comportements.
+
+## Comportements proposés (2026-12-26, à valider par David)
+
+**Nominal**
+
+1. L'élève voit la grille, la valeur de départ et la valeur demandée. Il touche la première case, puis une case
+   voisine, et ainsi de suite jusqu'à la sortie. Toucher la dernière case l'efface ; « Tout effacer ».
+2. Pendant la recherche, ni valeur en cours, ni réaction d'un contrôle.
+3. Juste si le chemin passe tous les contrôles et sort avec la valeur demandée. Le juge refait le calcul.
+4. Le corrigé montre le bon chemin et la valeur après chaque case, à l'écran et au PDF.
+5. L'auteur règle : la taille (de 2 × 2 à 4 × 4), les opérations (+, −, ×, carré), les contrôles (comparaison, distance,
+   multiple, ou aucun), et s'il veut un détour obligatoire.
+6. Chaque élève a sa grille ; elle reste la même s'il recharge la page.
+
+**Limite**
+
+7. Toute grille tirée a une seule solution. Avec des contrôles, au moins un sert vraiment.
+8. Sur le bon chemin, aucune valeur au-delà de 100 en distance à 0 ; deux cases « au carré » au plus par grille.
+9. Départ et valeur demandée toujours différents. Jamais « + 0 » ni « × 0 » ni « × 1 ».
+10. Grille trop large pour un petit téléphone : refusée à l'écriture (largeur à mesurer, surtout avec « |x − 2| < 5 »).
+11. Jamais tirée dans un jeu de classe ni dans la Descente.
+
+**Erreur**
+
+12. Contrôle non passé : « La case « passe si > 3 » bloque ton nombre : il vaut −1. »
+13. Mauvaise sortie : « Tu sors avec 11, il fallait 6. »
+14. Chemin qui n'arrive pas à la sortie : « Ton chemin n'arrive pas à la sortie. »
+15. Réponse illisible ou chemin impossible (case sautée, case prise deux fois) : fausse, jamais une panne.
+16. Réglages qui ne donnent aucune bonne grille : refusés à l'écriture, avec un message en français.
+
+**Découpage**
+
+- **PR 1** : le bloc (tirage, juge, écran, corrigé, PDF, catalogue, éditeur), et son retrait des jeux de classe.
+- **PR 2** : les modèles, avec leur propre phase 0 (niveaux, points du programme, échantillon de grilles à regarder).
+- **PR 3** : la récréation « Les Péages d'Empoche-les-Bains », avec sa propre phase 0.
