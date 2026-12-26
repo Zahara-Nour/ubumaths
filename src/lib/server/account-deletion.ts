@@ -29,6 +29,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database, Json } from '#lib/types/database.ts';
 import {
 	ANONYMIZED_TRACE,
+	accountState,
 	removeAccountFiles,
 	withoutFileNames
 } from '#lib/server/deleted-account-files.ts';
@@ -151,8 +152,13 @@ export async function deleteStudentAccount(
 		// 3. Le compte (cascade sur profiles)
 		const { error: authError } = await serviceClient.auth.admin.deleteUser(userId);
 
-		if (authError) {
-			logger.error('Auth user deletion failed', { userId, error: authError });
+		// Réponse perdue (504, coupure) : le compte a pu être effacé quand même. Profil disparu
+		// = réussite, sinon la trace garderait un an l'IP d'une suppression faite.
+		const accountGone =
+			authError !== null && (await accountState(serviceClient, userId)) === 'gone';
+
+		if (authError && !accountGone) {
+			logger.error('Auth user deletion failed', { auditId, error: authError });
 
 			if (auditId) {
 				await serviceClient

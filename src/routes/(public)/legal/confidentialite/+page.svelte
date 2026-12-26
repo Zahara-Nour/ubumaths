@@ -434,8 +434,9 @@
 							<td>
 								1 an : dates, empreinte de l'adresse e-mail (jamais l'adresse), personne qui l'a
 								demandée depuis l'administration. Adresse IP et navigateur effacés dès que la
-								suppression a réussi ; si elle a échoué, 1 an au plus. Trace gardée plus longtemps
-								seulement tant que des fichiers du compte restent à retirer
+								suppression a réussi ; si elle a échoué, 1 an au plus. Identifiant du compte et noms
+								de ses fichiers tant que la suppression n'est pas terminée. Trace gardée plus
+								longtemps seulement tant que des fichiers du compte restent à retirer
 							</td>
 						</tr>
 						<tr>

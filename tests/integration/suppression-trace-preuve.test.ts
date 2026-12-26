@@ -12,7 +12,8 @@
  *
  * @vitest-environment node
  */
-import { describe, it, expect, beforeAll, beforeEach, afterAll } from 'vitest';
+import { describe, it, expect, vi, beforeAll, beforeEach, afterAll } from 'vitest';
+import { AuthError } from '@supabase/supabase-js';
 import {
 	createServiceRoleClient,
 	cleanupAllTestData
@@ -140,6 +141,33 @@ describe('trace d’une suppression réussie', () => {
 		// toEqual : toMatchObject accepterait des noms restants dans un objet vide attendu
 		expect(trace.cleanup_result?.storage_paths).toEqual({});
 		expect(trace.storage_removed_at).not.toBeNull();
+	});
+
+	it('compte effacé mais réponse perdue : finie comme une réussite', async () => {
+		const eleve = await TestData.profile().create();
+		const effacer = service.auth.admin.deleteUser.bind(service.auth.admin);
+		const coupure = vi
+			.spyOn(service.auth.admin, 'deleteUser')
+			.mockImplementationOnce(async (id) => {
+				await effacer(id);
+				return { data: { user: null }, error: new AuthError('504') };
+			});
+		try {
+			await supprimer(eleve);
+		} finally {
+			coupure.mockRestore();
+		}
+
+		const [trace] = await sql<Trace>('select * from account_deletion_audit where email_hash = $1', [
+			await hashEmail(eleve.email)
+		]);
+		expect(trace).toMatchObject({
+			status: 'completed',
+			user_id: null,
+			ip_address: null,
+			user_agent: null
+		});
+		expect(trace.cleanup_result?.storage_paths).toEqual({});
 	});
 
 	it('les traces d’avant perdent l’identifiant, sauf s’il reste des fichiers', async () => {

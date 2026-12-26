@@ -854,7 +854,8 @@ Le déroulé (audit, RPC, compte, fichiers, audit final) vit dans `src/lib/serve
   `trg_strip_deleted_profile_traces`), ou avec ses derniers fichiers.
 - **Suppression coupée en plein vol** : la liste des fichiers est notée avant d'effacer le
   compte ; une ligne `requested` de plus d'une heure est finie par le cron du dimanche. Compte
-  disparu → `completed`, fichiers retirés ; compte présent → `failed`, rien d'autre supprimé.
+  disparu → `completed`, fichiers retirés ; compte présent → `failed`, rien d'autre supprimé. Même relecture
+  du profil quand l'effacement du compte répond en erreur (réponse perdue).
 - **Preuve de l'accord des parents** : pour un accord **donné**, `parental_consent_proofs` garde
   un an la date de l'accord, le jour de la suppression et l'empreinte de l'adresse du parent, ni
   nom ni identifiant de l'élève. Le jour seul : à l'instant près, la date rejoindrait la ligne

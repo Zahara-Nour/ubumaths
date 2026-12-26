@@ -133,10 +133,10 @@ export function withoutFileNames(cleanupResult: Json | null): Json | null {
 }
 
 /**
- * Le compte d'une suppression en échec existe-t-il encore ? Le profil part avec le compte
+ * Le compte d'une suppression (en échec, ou sans réponse) existe-t-il encore ? Le profil part avec le compte
  * (cascade de auth.users) ; le client service lit sans RLS : zéro ligne = compte disparu.
  */
-async function accountState(
+export async function accountState(
 	serviceClient: SupabaseClient<Database>,
 	userId: string | null
 ): Promise<AccountState | 'error'> {

@@ -126,7 +126,15 @@ function setupSuccessfulDeletion() {
 		update: vi.fn().mockReturnThis(),
 		eq: vi.fn().mockResolvedValue({ data: null, error: null })
 	};
-	client.from.mockReturnValue(mockAuditChain);
+	// Profil relu quand l'effacement répond en erreur : ici, le compte existe toujours
+	const profilesChain = {
+		select: vi.fn().mockReturnThis(),
+		eq: vi.fn().mockReturnThis(),
+		limit: vi.fn().mockResolvedValue({ data: [{ id: TEST_USER.id }], error: null })
+	};
+	client.from.mockImplementation((table: string) =>
+		table === 'profiles' ? profilesChain : mockAuditChain
+	);
 
 	// Mock RPC call
 	client.rpc.mockResolvedValue({

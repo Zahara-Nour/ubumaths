@@ -192,3 +192,5 @@ phase 0 de la PR 2 (C et D : avis, pas avis juridique) :
 - **M1** : `account_deleted_at` en `date`. **M2** : liste des fichiers notée dans le `catch`.
   **M3** : `auditId` au lieu de `userId` dans le journal du serveur une fois le compte effacé.
   **M4** : tests ajoutés (purge de conservation, trace `requested` posée avant l'effacement).
+- Relecture finale (`security-auditor`) : rien de bloquant. Corrigé : compte effacé mais réponse perdue
+  → finie comme une réussite (profil relu), sinon l'IP restait un an.
