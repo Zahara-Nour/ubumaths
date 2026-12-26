@@ -1,12 +1,10 @@
 # Mises à jour des outils de développement (suite de #4201)
 
-## Reprendre ici
+## Clôture (2026-12-26)
 
-- **État** (2026-12-26) : 25 paquets montés (SvelteKit 3.7, Svelte 5.63, Vite 8.4, Playwright 1.66…), types et tests corrigés ; PR à merger si la CI est verte.
-- **Prochaine action** : dans une PR à part, monter `prettier` 3.10 et `prettier-plugin-svelte` 4.2, qui reformatent environ 330 fichiers ; à faire quand peu de worktrees sont ouverts.
-- **En attente de David** : le moment du reformatage.
-- **Pièges** : Dependabot refera une PR avec les deux paquets `prettier`, rouge au lint tant que le reformatage n'est pas fait.
-- **Worktree** : `ubumaths-wt-maj-outils-dev`.
+#4670 mergée : 25 paquets montés. La suite (`prettier`, écritures Svelte dépassées) est dans
+`docs/wip/futurs-chantiers.md`, section « Sécurité et outillage ». Lint complet à froid : 8 Go de
+mémoire et 51 minutes ; limite portée à 90 minutes.
 
 ## Ce qui a changé dans le code
 

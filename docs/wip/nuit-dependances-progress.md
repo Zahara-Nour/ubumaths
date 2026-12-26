@@ -4,7 +4,7 @@
 
 - **État** (2026-12-26) : #4660 mergée (relance de nuit, bilan, fausse majeure). Mergées aussi : #3534 `chalk`, #4376 failles, #4466 `es-toolkit`, #3531 `@eslint/compat`, #3533 `dotenv`.
 - **Prochaine action** : lire le bilan de la nuit du 27 (`pnpm nuit`, bloc « Mises à jour ») ; s'il est bon, archiver ce journal.
-- **Hors de ce chantier** : #4201 (27 mises à jour groupées) a de vraies erreurs de types et un test de graphique rouge (`StatChart`), à traiter à part.
+- **Hors de ce chantier** : #4670 a repris 25 paquets de #4201. Il reste à celle-ci `prettier` et `prettier-plugin-svelte` : elle restera rouge au lint jusqu'au reformatage (`futurs-chantiers.md`), et la relève de nuit la nommera en attendant.
 - **En attente de David** : rien.
 - **Pièges** : `@dependabot rebase` se perd si plusieurs partent à la même seconde ; la PR des failles n'est pas à Dependabot, elle n'est que nommée au bilan ; intégration rouge sur « port 54322 déjà pris » = panne de GitHub, relancer le contrôle.
 - **Worktree** : retiré.
