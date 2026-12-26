@@ -23,6 +23,7 @@ function curve(latex: string): ExplicitFunction {
 		type: 'explicit',
 		latex,
 		ast: parsed.ast,
+		parseError: undefined,
 		variable: 'x',
 		showDerivative: false,
 		tangentAt: null,
