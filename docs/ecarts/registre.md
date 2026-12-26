@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V410 · L273 · M82 · C72 · D64 · T62 · E125
+Derniers numéros : V411 · L273 · M82 · C72 · D64 · T62 · E125
 
 ## Écarts
 
@@ -895,3 +895,4 @@ Derniers numéros : V410 · L273 · M82 · C72 · D64 · T62 · E125
 - V410 · bug visible · typst · PDF des fiches : dans un align*, le signe = est imprimé plus haut que le reste de la ligne quand elle porte des flèches de vecteur sans fraction (\overrightarrow{IJ} &= \overrightarrow{IB}+\overrightarrow{BJ}) ; les lignes avec fraction sont justes. Cause probable : cellules de la grille centrées en hauteur au lieu d'être posées sur la ligne de base. Vu dans le corrigé de data/fiches/classiques-2de-vecteurs/classiques (page 1, exercice 1, question 2 a), 2026-12-25 · preuve : à la main · à faire
 - L273 · bug latent · vérifications à l'écran · Course sur le décor de e2e/verifs/fiches.spec.ts : wipeFiches (helpers/fiches.ts) efface les fiches « Verifs % » et les exercices de source « verifs » de tous les navigateurs, au beforeAll et à l'afterAll ; joué sur Chrome, Firefox et Android en même temps, chaque navigateur efface le décor des autres (exercise_version_id null, énoncé ou onglet PDF introuvable), rouge à un test différent à chaque passage ; reproduit deux fois le 2026-12-26, vert un navigateur à la fois. Même cause que L263. Remède : préfixe et source propres au navigateur · preuve : à la main · à faire
 - D64 · décision produit · mathAST · développer (x + iy)² affiche x² + 2ixy − y², et i(x + iy) affiche ix − y : l'ordre par degré du développement ne suit pas la règle V34 (termes sans i d'abord : x² − y² + 2ixy, −y + ix). Garder l'ordre par degré, ou suivre V34 ? (revue de #4653) · preuve : à la main · en attente de David (choisir l'ordre)
+- V411 · bug visible · mathAST · développer (1/2 + (√3/2)i)² laisse i² dans une fraction : 1/4 + (√3/2)i + 3i²/4 au lieu de −1/2 + (√3/2)i ; de même (x + i/2)² donne x² + ix + i²/4 (relu avec D64) · preuve : à la main · à faire
