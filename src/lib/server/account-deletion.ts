@@ -19,12 +19,14 @@
  * preuve de l'accord des parents, identifiant retiré des traces en échec et des échanges
  * des partenaires (migration …_suppression_trace_et_preuve_accord).
  *
+ * Le compte effacé, le journal du serveur ne nomme plus l'élève : `auditId` seulement.
+ *
  * Les gardes (identité, rôle, confirmation, limite de débit) restent dans les routes.
  */
 
 import { error } from '@sveltejs/kit';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { Database } from '#lib/types/database.ts';
+import type { Database, Json } from '#lib/types/database.ts';
 import {
 	ANONYMIZED_TRACE,
 	removeAccountFiles,
@@ -103,13 +105,14 @@ export async function deleteStudentAccount(
 	}
 
 	const auditId = auditEntry?.id;
+	// Hors du `try` : une erreur imprévue doit encore noter les fichiers à retirer.
+	let cleanupResult: Json | null = null;
 
 	try {
 		// 2. Nettoyage en base (voir la migration 20261014100000_suppression_compte_art17)
-		const { data: cleanupResult, error: cleanupError } = await serviceClient.rpc(
-			'delete_user_account',
-			{ p_user_id: userId }
-		);
+		const { data, error: cleanupError } = await serviceClient.rpc('delete_user_account', {
+			p_user_id: userId
+		});
 
 		if (cleanupError) {
 			logger.error('Database cleanup failed', { userId, error: cleanupError });
@@ -127,6 +130,8 @@ export async function deleteStudentAccount(
 
 			throw error(500, 'Erreur lors du nettoyage des donnees');
 		}
+
+		cleanupResult = data;
 
 		// Jamais le résultat dans le journal du serveur : il porte les noms de fichiers.
 		logger.info('Database cleanup completed', { userId });
@@ -171,7 +176,7 @@ export async function deleteStudentAccount(
 			p_user_id: userId
 		});
 		if (minimizeError) {
-			logger.error('Second vidage du journal d’audit en échec', { userId, error: minimizeError });
+			logger.error('Second vidage du journal d’audit en échec', { auditId, error: minimizeError });
 		}
 
 		// 4. Fichiers retirés seulement une fois le compte supprimé : si deleteUser
@@ -180,7 +185,7 @@ export async function deleteStudentAccount(
 		// (`src/routes/api/cron/deleted-account-files`).
 		const removal = await removeAccountFiles(serviceClient, cleanupResult);
 		if (!removal.ok) {
-			logger.error('Fichiers du compte non tous retirés, repris par le cron', { userId });
+			logger.error('Fichiers du compte non tous retirés, repris par le cron', { auditId });
 		}
 
 		// 5. Journal : terminé. Une ligne restée sans `completed` ne serait jamais reprise
@@ -201,7 +206,7 @@ export async function deleteStudentAccount(
 			}
 		}
 
-		logger.info('Account deletion completed successfully', { userId, requestedBy });
+		logger.info('Account deletion completed successfully', { auditId, requestedBy });
 	} catch (err) {
 		// Erreur SvelteKit : statut conservé
 		if (err && typeof err === 'object' && 'status' in err) {
@@ -214,12 +219,14 @@ export async function deleteStudentAccount(
 				.update({
 					status: 'failed',
 					error_message: err instanceof Error ? err.message : 'Unknown error',
+					// Sans la liste, le cron ne reprendrait jamais cette trace
+					...(cleanupResult === null ? {} : { cleanup_result: cleanupResult }),
 					completed_at: new Date().toISOString()
 				})
 				.eq('id', auditId);
 		}
 
-		logger.error('Unexpected error during account deletion', { userId, error: err });
+		logger.error('Unexpected error during account deletion', { auditId, error: err });
 		throw error(500, 'Une erreur inattendue est survenue');
 	}
 }

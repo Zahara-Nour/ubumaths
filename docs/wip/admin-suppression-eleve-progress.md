@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26 : PR 3 codée et relue ; restent les corrections de l'audit de sécurité._
+_Mis à jour le 2026-12-26 : corrections de l'audit faites sur la PR 3, PR à ouvrir._
 
-- **État** : PR 1, 2 et 2 bis en prod. PR 3 commitée sur sa branche, ni poussée ni ouverte. Points de
-  `code-reviewer` corrigés, tests verts. `security-auditor` : rien de bloquant.
-- **Prochaine action** : corriger la liste « PR 3 : reste de l'audit de sécurité » (en bas), rejouer
-  les tests, faire relire le diff de la migration par `security-auditor`, puis PR, CI, merge,
-  `db:migrate` (additive). Ensuite PR 3 bis.
+- **État** : PR 1, 2 et 2 bis en prod. PR 3 corrigée (I1 à M4), tests verts, relecture du diff de la
+  migration par `security-auditor`.
+- **Prochaine action** : PR 3 (CI, merge, `db:migrate`, additive), puis coder la PR 3 bis (migration
+  à part, accordée), puis demander à David le `deploy:prod` des deux ensemble.
 - **En attente de David** : rien. PR 3 bis **accordée le 2026-12-26** : effacer dans les traces déjà
   en prod l'IP et le navigateur des `completed`, le `user_id` des `failed` de comptes disparus, les
   noms de fichiers. À livrer dans le même `deploy:prod` que la PR 3.
@@ -185,18 +184,11 @@ phase 0 de la PR 2 (C et D : avis, pas avis juridique) :
 - ⚠️ La politique v1.9 dit IP et navigateur effacés après une suppression réussie : vrai pour les
   traces d'avant seulement une fois la PR 3 bis appliquée, à livrer avec le même `deploy:prod`.
 
-## PR 3 : reste de l'audit de sécurité (2026-12-26, à corriger avant la PR)
+## PR 3 : reste de l'audit de sécurité (2026-12-26, corrigé)
 
-- **I1** : `strip_deleted_profile_traces` oublie `partner_id` dans `reward_events.metadata` (6 lignes
-  en prod, janvier 2026) ; l'ajouter, avec un test. Voisin : `metadata.removed_by` vise un autre
-  élève sur 11 lignes `removed` ; à retirer aussi ou à noter comme limite.
-- **I2** : politique de confidentialité, dire qu'une suppression en échec garde IP et navigateur 1 an
-  au plus, et remplacer « deux copies » par une liste non fermée (journaux techniques 30 jours,
-  `audit_logs` 60 jours sans valeurs, fichiers en attente du dimanche).
-- **M1** : `account_deleted_at` égale `audit_logs.created_at` à l'instant près, donc relie la preuve à
-  l'élève pendant 60 jours. La stocker en `date` ; sinon nuancer « aucun lien » (table et rgpd.md).
-- **M2** : remettre `cleanup_result` dans la mise à jour du `catch` de `account-deletion.ts` (sinon
-  trace `failed` jamais reprise, fichiers laissés).
-- **M3** : journal du serveur en fin de suppression : `auditId` au lieu de `userId`.
-- **M4** : tests manquants : `run_retention_c11` avec un accord donné ; trace `requested` posée AVANT
-  l'effacement du compte.
+- **I1** : `partner_id` et `removed_by` retirés aussi des `metadata` ; seule la clé qui porte
+  l'identifiant effacé part. **I2** : politique de confidentialité complétée (échec : 1 an au plus ;
+  liste non fermée de ce qui survit).
+- **M1** : `account_deleted_at` en `date`. **M2** : liste des fichiers notée dans le `catch`.
+  **M3** : `auditId` au lieu de `userId` dans le journal du serveur une fois le compte effacé.
+  **M4** : tests ajoutés (purge de conservation, trace `requested` posée avant l'effacement).

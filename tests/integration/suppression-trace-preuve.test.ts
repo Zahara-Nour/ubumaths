@@ -208,6 +208,25 @@ describe('suppression coupée en plein vol', () => {
 		expect(await sql('select 1 from profiles where id = $1', [eleve.id])).toHaveLength(1);
 	});
 
+	it('coupée après l’effacement du compte : la trace garde de quoi finir', async () => {
+		const eleve = await TestData.profile().create();
+		const id = await poserTrace(eleve.id, 'requested', FICHIERS);
+		const { error } = await service.auth.admin.deleteUser(eleve.id);
+		expect(error).toBeNull();
+
+		// Les déclencheurs de profiles ne touchent pas la ligne de la suppression en cours
+		expect(await lireTrace(id)).toMatchObject({
+			status: 'requested',
+			user_id: eleve.id,
+			cleanup_result: FICHIERS
+		});
+
+		await sweepDeletedAccountFiles(service);
+		const trace = await lireTrace(id);
+		expect(trace).toMatchObject({ status: 'completed', user_id: null, ip_address: null });
+		expect(trace.cleanup_result?.storage_paths).toEqual({});
+	});
+
 	it('demande récente (peut-être en cours) : laissée', async () => {
 		const eleve = await TestData.profile().create();
 		const id = await poserTrace(eleve.id, 'requested', null, '5 minutes');
@@ -234,6 +253,31 @@ describe('preuve de l’accord des parents', () => {
 			'2026-09-10T10:00:00.000Z'
 		);
 		expect(JSON.stringify(lignes)).not.toMatch(new RegExp(`@|${eleve.id}`));
+	});
+
+	// À l'instant près, la date rejoindrait la ligne d'audit_logs qui nomme l'élève (60 jours)
+	it('date de la suppression : le jour, sans l’heure', async () => {
+		const [colonne] = await sql<{ data_type: string }>(
+			`select data_type from information_schema.columns
+			 where table_schema = 'public' and table_name = 'parental_consent_proofs'
+			   and column_name = 'account_deleted_at'`
+		);
+		expect(colonne.data_type).toBe('date');
+	});
+
+	it('purge de conservation (5 ans sans connexion) : la preuve est gardée aussi', async () => {
+		const eleve = await TestData.profile().withRole('student').create();
+		await poserAccord(eleve.id, 'granted');
+		await sql(
+			`update auth.users set last_sign_in_at = now() - interval '6 years',
+			   created_at = now() - interval '6 years' where id = $1`,
+			[eleve.id]
+		);
+
+		await sql('select public.run_retention_c11()');
+
+		expect(await sql('select 1 from profiles where id = $1', [eleve.id])).toHaveLength(0);
+		expect(await preuves()).toHaveLength(1);
 	});
 
 	it('demande sans accord : aucune preuve', async () => {
@@ -287,7 +331,10 @@ describe('identifiant dans les échanges des partenaires', () => {
 		for (const [cle, qui] of [
 			['traded_to', parti.id],
 			['received_from', parti.id],
-			['traded_to', tiers.id]
+			['partner_id', parti.id],
+			['removed_by', parti.id],
+			['traded_to', tiers.id],
+			['removed_by', tiers.id]
 		]) {
 			await sql(
 				`insert into vip_cards_activity (student_id, action, card_instance_id, card_template_id, metadata)
@@ -303,10 +350,10 @@ describe('identifiant dans les échanges des partenaires', () => {
 				`select metadata from ${table} where student_id = $1 and metadata ->> 'trade_id' = 'zz-echange'`,
 				[reste.id]
 			);
-			expect(lignes, table).toHaveLength(3);
+			expect(lignes, table).toHaveLength(6);
 			const texte = JSON.stringify(lignes);
 			expect(texte, table).not.toContain(parti.id);
-			expect(texte, table).toContain(tiers.id);
+			expect(texte.split(tiers.id), table).toHaveLength(3);
 		}
 	});
 });

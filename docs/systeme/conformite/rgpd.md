@@ -856,8 +856,9 @@ Le déroulé (audit, RPC, compte, fichiers, audit final) vit dans `src/lib/serve
   compte ; une ligne `requested` de plus d'une heure est finie par le cron du dimanche. Compte
   disparu → `completed`, fichiers retirés ; compte présent → `failed`, rien d'autre supprimé.
 - **Preuve de l'accord des parents** : pour un accord **donné**, `parental_consent_proofs` garde
-  un an la date de l'accord, celle de la suppression et l'empreinte de l'adresse du parent, sans
-  lien avec l'élève (déclencheur `trg_keep_parental_consent_proof`, purge par
+  un an la date de l'accord, le jour de la suppression et l'empreinte de l'adresse du parent, ni
+  nom ni identifiant de l'élève. Le jour seul : à l'instant près, la date rejoindrait la ligne
+  d'`audit_logs` de l'élève, gardée 60 jours (déclencheur `trg_keep_parental_consent_proof`, purge par
   `cleanup_account_deletion_audit`, lecture par le serveur seul).
   Preuve : `tests/integration/suppression-trace-preuve.test.ts`.
 - **Navigateur** : après la suppression réussie, `AccountDeletionDialog` efface de l'appareil les

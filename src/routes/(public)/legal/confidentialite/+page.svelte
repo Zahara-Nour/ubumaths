@@ -434,8 +434,8 @@
 							<td>
 								1 an : dates, empreinte de l'adresse e-mail (jamais l'adresse), personne qui l'a
 								demandée depuis l'administration. Adresse IP et navigateur effacés dès que la
-								suppression a réussi. Gardée plus longtemps seulement tant que des fichiers du
-								compte restent à retirer
+								suppression a réussi ; si elle a échoué, 1 an au plus. Trace gardée plus longtemps
+								seulement tant que des fichiers du compte restent à retirer
 							</td>
 						</tr>
 						<tr>
@@ -453,9 +453,11 @@
 				</table>
 			</div>
 			<p>
-				La suppression d'un compte est immédiate sur le site. Deux copies lui échappent : les
-				sauvegardes de la base, jusqu'à leur remplacement par notre hébergeur, et les courriels déjà
-				envoyés, qui restent chez leurs destinataires.
+				La suppression d'un compte est immédiate sur le site. Certaines traces lui survivent un
+				temps, notamment : les logs techniques (30 jours), le journal des modifications, vidé de ses
+				valeurs (60 jours), les fichiers qui n'ont pas pu être retirés aussitôt (nouvel essai chaque
+				dimanche), les sauvegardes de la base, jusqu'à leur remplacement par notre hébergeur, et les
+				courriels déjà envoyés, qui restent chez leurs destinataires.
 			</p>
 		</section>
 

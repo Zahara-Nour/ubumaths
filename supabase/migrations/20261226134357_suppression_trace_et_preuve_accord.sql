@@ -8,7 +8,7 @@
 --        deleted-account-files.ts) ; ici, l'identifiant de l'élève sur ses traces en échec ;
 --   D  — un accord parental DONNÉ laisse une preuve d'un an : date de l'accord, date de la
 --        suppression, empreinte de l'adresse du parent, rien d'autre ;
---   et l'identifiant de l'élève quitte les metadata des échanges de ses partenaires.
+--   et l'identifiant de l'élève quitte les metadata des récompenses des autres (échanges, retraits).
 --
 -- Qui pourra lire quoi, qu'il ne pouvait pas lire avant : PERSONNE parmi les comptes.
 --   parental_consent_proofs : RLS active, aucune policy, lecture par le serveur seul.
@@ -43,14 +43,15 @@
 CREATE TABLE public.parental_consent_proofs (
 	id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
 	consent_given_at timestamptz NOT NULL,
-	account_deleted_at timestamptz NOT NULL DEFAULT now(),
+	-- Le jour seul : à l'instant près, la date désignerait la ligne d'audit_logs de l'élève.
+	account_deleted_at date NOT NULL DEFAULT current_date,
 	parent_email_hash text NOT NULL
 		CONSTRAINT parental_consent_proofs_hash CHECK (parent_email_hash ~ '^[0-9a-f]{64}$')
 );
 
 COMMENT ON TABLE public.parental_consent_proofs IS
 	'Preuve minimale de l''accord des parents d''un élève supprimé, gardée 1 an '
-	'(cleanup_account_deletion_audit). Aucun lien avec l''élève. Serveur seul.';
+	'(cleanup_account_deletion_audit). Ni nom ni identifiant de l''élève. Serveur seul.';
 COMMENT ON COLUMN public.parental_consent_proofs.parent_email_hash IS
 	'SHA-256 (hex) de l''adresse du parent, en minuscules et sans espaces autour.';
 
@@ -131,6 +132,8 @@ LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = public, pg_temp
 AS $$
+DECLARE
+	v_cles constant text[] := ARRAY['traded_to', 'received_from', 'partner_id', 'removed_by'];
 BEGIN
 	-- Une trace qui nomme encore des fichiers garde l'identifiant : la tâche hebdomadaire
 	-- s'en sert pour savoir que le compte a disparu, puis l'efface avec les fichiers.
@@ -145,15 +148,18 @@ BEGIN
 	  AND status IN ('failed', 'rate_limited')
 	  AND NOT account_deletion_files_pending(cleanup_result, storage_removed_at);
 
-	-- Échanges : l'identifiant du partenaire ne désigne plus personne.
+	-- Récompenses des autres : partenaire d'échange (partner_id dans les lignes d'avant février
+	-- 2026) ou auteur d'un retrait. Seules les clés qui portent CET identifiant partent.
 	UPDATE vip_cards_activity
-	SET metadata = metadata - 'traded_to' - 'received_from'
-	WHERE metadata ->> 'traded_to' = OLD.id::text
-	   OR metadata ->> 'received_from' = OLD.id::text;
+	SET metadata = metadata - ARRAY(
+		SELECT cle FROM unnest(v_cles) AS cle WHERE metadata ->> cle = OLD.id::text)
+	WHERE OLD.id::text IN (metadata ->> 'traded_to', metadata ->> 'received_from',
+		metadata ->> 'partner_id', metadata ->> 'removed_by');
 	UPDATE reward_events
-	SET metadata = metadata - 'traded_to' - 'received_from'
-	WHERE metadata ->> 'traded_to' = OLD.id::text
-	   OR metadata ->> 'received_from' = OLD.id::text;
+	SET metadata = metadata - ARRAY(
+		SELECT cle FROM unnest(v_cles) AS cle WHERE metadata ->> cle = OLD.id::text)
+	WHERE OLD.id::text IN (metadata ->> 'traded_to', metadata ->> 'received_from',
+		metadata ->> 'partner_id', metadata ->> 'removed_by');
 	RETURN NULL;
 END;
 $$;
@@ -162,7 +168,7 @@ REVOKE EXECUTE ON FUNCTION public.strip_deleted_profile_traces() FROM PUBLIC, an
 
 COMMENT ON FUNCTION public.strip_deleted_profile_traces() IS
 	'Retire l''identifiant d''un compte effacé de ses traces de suppression en échec et des '
-	'échanges de ses partenaires (RGPD art. 17).';
+	'récompenses des autres : échanges, retraits (RGPD art. 17).';
 
 CREATE TRIGGER trg_strip_deleted_profile_traces
 	AFTER DELETE ON public.profiles
@@ -197,7 +203,7 @@ BEGIN
 
 	-- D (David, 2026-12-26) : preuve de l'accord des parents, un an après la suppression.
 	DELETE FROM parental_consent_proofs
-	WHERE account_deleted_at < now() - interval '1 year';
+	WHERE account_deleted_at < current_date - interval '1 year';
 
 	RETURN v_effacees;
 END;

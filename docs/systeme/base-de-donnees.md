@@ -1650,10 +1650,10 @@ Ce qui nomme l'élève chez les autres (`20261226115638`) : `gidouilles_activity
 `trg_delete_own_notifications` de `profiles` pour les notifications adressées à lui seul.
 Les lignes d'avant sont réécrites par `20261226125645`. Le déclencheur
 `trg_strip_deleted_profile_traces` (`20261226134357`) retire l'identifiant du compte effacé des
-`metadata` d'échange (`traded_to`, `received_from`) et de ses traces de suppression en échec sans
+`metadata` des récompenses des autres (`traded_to`, `received_from`, `partner_id`, `removed_by`) et de ses traces de suppression en échec sans
 fichier à retirer (`account_deletion_files_pending`).
 `parental_consent_proofs` (RLS sans policy, le serveur lit et n'écrit pas) : preuve minimale d'un
-accord parental donné, écrite par `trg_keep_parental_consent_proof` à l'effacement du profil,
+accord parental donné (date de suppression au jour près), écrite par `trg_keep_parental_consent_proof` à l'effacement du profil,
 purgée à 1 an par `cleanup_account_deletion_audit`.
 Preuve : `tests/integration/suppression-trace-preuve.test.ts`.
 Preuve : `tests/integration/suppression-traces-echanges.test.ts`, `echanges-anciens-noms.test.ts`.
