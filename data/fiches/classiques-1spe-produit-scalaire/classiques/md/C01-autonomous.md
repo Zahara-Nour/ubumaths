@@ -1,5 +1,7 @@
 Au Ier siècle, Héron d'Alexandrie démontre une formule qui donne l'aire d'un triangle à partir de ses trois côtés, sans mesurer ni hauteur ni angle. Dans un triangle ~ABC~, on note ~a=BC~, ~b=CA~, ~c=AB~, ~S~ l'aire et $p=\dfrac{a+b+c}{2}$ le demi-périmètre.
 
+Source : Héron d'Alexandrie, Métriques, livre I.
+
 **Rappel** : $S=\dfrac{1}{2}ab\sin\gamma$, où $\gamma$ est l'angle de sommet ~C~.
 
 1. Dans cette question, ~a=13~, ~b=14~ et ~c=15~. Calculer $\cos\gamma$, puis la valeur exacte de ~S~.

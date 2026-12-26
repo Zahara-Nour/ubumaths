@@ -1,5 +1,7 @@
 On place ~1~ € pendant un an, au taux annuel de ~100~ %. Si la banque verse les intérêts en une fois, on possède ~2~ € à la fin de l'année. Jacques Bernoulli s'est demandé ce qui se passe quand les intérêts sont versés plus souvent : l'année est partagée en ~n~ périodes égales et, à la fin de chacune, le capital augmente de la fraction ~1/n~ de sa valeur. Devient-on riche si la banque verse les intérêts à chaque seconde ?
 
+Source : J. Bernoulli, « Quaestiones nonnullae de usuris », Acta Eruditorum, mai 1690.
+
 Pour tout entier ~n>=1~, on note ~u_n~ le capital, en euros, à la fin de l'année.
 
 1. Les premiers calculs.

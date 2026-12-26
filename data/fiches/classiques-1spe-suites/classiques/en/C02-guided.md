@@ -50,4 +50,7 @@ For every integer ~n>=1~, let ~h_n~ be the **minimum** number of moves needed to
    a. Show that the sequence ~(v_n)~ is geometric. Give its common ratio and ~v_1~.
    b. Express ~v_n~ in terms of ~n~, then show that ~h_n=2^n-1~.
 4. A legend goes with this game: monks are moving a stack of ~64~ discs, one disc per second, and the world will end when they have finished. How many years do they need? Take ~365~ days in a year.
+
+   Source: Journal des Débats, 27 December 1883, when the game invented by Édouard Lucas came out.
+
 5. One disc is moved per second, for one hour at most. What is the largest number of discs in a stack that can be completely transferred?

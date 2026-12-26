@@ -84,6 +84,10 @@ autres sessions s'en servent.
 5. « Bon moment pour `/clear`, puis `pnpm classiques lancer` pour le suivant. » La relecture et la publication des
    brouillons reviennent à David.
 
+**Corriger un texte déjà en base** : le changer dans `data/fiches/classiques-<lot>/` (énoncé et corrigé, chaque variante, deux
+langues), PR, puis `pnpm tsx scripts/classiques/corriger.ts --avant <commit d'avant la correction> <dossier>...` (simulation ;
+`--publier` : David seul). Le script refuse un exercice retouché dans l'application depuis sa création.
+
 ## 6. La liste d'un niveau (avant tout lot)
 
 Une page par niveau, `docs/wip/classiques-liste-<niveau>.md` : tous les chapitres, et pour chacun les classiques à écrire,

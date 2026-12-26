@@ -2,6 +2,8 @@
 
 $$u_{n+1}=\dfrac{1}{2}\left(u_n+\dfrac{2}{u_n}\right)$$
 
+Source: Heron of Alexandria, Metrica, Book I.
+
 All its terms are strictly positive.
 
 We **assume** the following theorem, proved in the final year: if a sequence is decreasing and all its terms stay greater than some fixed number, then it **converges**, meaning that its terms get as close as we like to a certain number, called its limit.

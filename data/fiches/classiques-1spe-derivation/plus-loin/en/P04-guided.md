@@ -1,5 +1,7 @@
 **L'Hôpital's rule** is named after the Marquis de L'Hôpital, author of the first textbook on differential calculus (1696), who owed it to Johann Bernoulli. It uses derivatives to study certain quotients.
 
+Sources: G. de L'Hôpital, Analyse des infiniment petits pour l'intelligence des lignes courbes, 1696; correspondence of Johann Bernoulli, published in 1955.
+
 **Limit at a number.** Let ~a~ be a number and ~q~ a function defined near ~a~, but not necessarily at ~a~. If $q(x)$ gets as close as we like to a number ~L~ as ~x~ gets close to ~a~ without being equal to ~a~, we say that ~L~ is the **limit** of ~q~ at ~a~, and we write:
 
 $$\lim_{x\to a}q(x)=L$$

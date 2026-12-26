@@ -1,5 +1,7 @@
 Un organisme vivant renouvelle sans cesse son carbone 14. À sa mort, cet apport s'arrête et le carbone 14 disparaît peu à peu. On modélise la proportion de carbone 14 qui reste ~t~ années après la mort par $p(t)=e^{-\lambda t}$, où $\lambda$ est un réel strictement positif. La **demi-vie** du carbone 14 est de ~5730~ ans : au bout de ce temps, il en reste la moitié.
 
+Source : H. Godwin, « Half-life of Radiocarbon », Nature, 1962.
+
 1. La constante $\lambda$.
    a. Quelle équation $\lambda$ vérifie-t-il ?
    b. Contrôler à la calculatrice que $\lambda=1.21\times10^{-4}$ convient, à ~0.001~ près.

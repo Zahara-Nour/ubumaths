@@ -1,5 +1,7 @@
 En 1615, dans un livre sur les tonneaux de vin, Kepler cherche le plus grand cylindre que l'on peut placer dans une sphère. On étudie d'abord une sphère de centre ~O~ et de rayon ~6~ cm. Les deux bases du cylindre ont leur bord sur la sphère. On note ~x~ sa hauteur et ~r~ le rayon de ses bases, en centimètres. La figure est une coupe par un plan contenant l'axe du cylindre.
 
+Source : J. Kepler, Nova stereometria doliorum vinariorum, 1615.
+
 ```figure
 fenetre: -8.8 ; 6.6 ; -6.4 ; 6.4
 taille: moyenne

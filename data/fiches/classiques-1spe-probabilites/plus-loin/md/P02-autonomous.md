@@ -1,5 +1,7 @@
 La variance mesure la dispersion d'une variable aléatoire autour de son espérance. Que dit-elle de la probabilité d'être loin de l'espérance ? Irénée-Jules Bienaymé et Pafnouti Tchebychev, deux mathématiciens du 19e siècle, ont donné une réponse valable pour toutes les variables aléatoires.
 
+Sources : I.-J. Bienaymé, Comptes rendus de l'Académie des sciences, 1853 ; P. Tchebychev, « Des valeurs moyennes », Journal de mathématiques pures et appliquées, 1867.
+
 Soit ~X~ une variable aléatoire qui prend un nombre fini de valeurs, d'espérance $\mu$ et de variance ~V(X)~. Soit $\delta$ un nombre strictement positif.
 
 **L'événement étudié.** On s'intéresse à l'événement « ~X~ est à une distance au moins $\delta$ de $\mu$ », c'est-à-dire « $X\leqslant\mu-\delta$ ou $X\geqslant\mu+\delta$ ». La distance entre les nombres ~X~ et $\mu$ est la valeur absolue de leur différence, $|X-\mu|$. L'événement s'écrit donc $|X-\mu|\geqslant\delta$.
