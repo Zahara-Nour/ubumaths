@@ -1,0 +1,102 @@
+{
+  "fiche": "Loi binomiale · Grands classiques",
+  "fiche_en": "Binomial distribution · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Le hasard au tribunal des nombres",
+      "position": 1,
+      "en": "Chance put on trial"
+    },
+    {
+      "id": "S2",
+      "title": "Un modèle à l'épreuve",
+      "position": 2,
+      "en": "Putting a model to the test"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "Arbuthnot et les naissances de garçons",
+      "en_title": "Arbuthnot and the births of boys",
+      "category": "application",
+      "noeuds": [
+        "fluctuation",
+        "bernoulli",
+        "expression",
+        "esperance",
+        "epreuves"
+      ],
+      "themes": [
+        "Loi binomiale",
+        "Échantillonnage"
+      ],
+      "points": [
+        "TCOMP-287",
+        "TCOMP-367",
+        "TCOMP-290",
+        "TCOMP-297",
+        "TCOMP-299",
+        "TCOMP-291",
+        "TCOMP-363",
+        "TCOMP-303"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S1",
+      "title": "Un jury tiré au hasard ? L'affaire Castaneda",
+      "en_title": "A jury drawn at random? The Castaneda case",
+      "category": "application",
+      "noeuds": [
+        "fluctuation",
+        "expression",
+        "esperance"
+      ],
+      "themes": [
+        "Loi binomiale",
+        "Échantillonnage"
+      ],
+      "points": [
+        "TCOMP-367",
+        "TCOMP-291",
+        "TCOMP-363",
+        "TCOMP-297",
+        "TCOMP-299",
+        "TCOMP-300"
+      ]
+    },
+    {
+      "key": "C03",
+      "section": "S2",
+      "title": "Mendel et ses petits pois",
+      "en_title": "Mendel and his peas",
+      "category": "application",
+      "noeuds": [
+        "fluctuation",
+        "esperance",
+        "conditionnelles",
+        "totales",
+        "epreuves",
+        "seuil"
+      ],
+      "themes": [
+        "Loi binomiale",
+        "Probabilités conditionnelles",
+        "Échantillonnage"
+      ],
+      "points": [
+        "TCOMP-302",
+        "TCOMP-303",
+        "TCOMP-367",
+        "TCOMP-291",
+        "TCOMP-363",
+        "TCOMP-297",
+        "TCOMP-299",
+        "TCOMP-239"
+      ]
+    }
+  ]
+}
