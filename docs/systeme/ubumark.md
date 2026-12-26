@@ -446,6 +446,26 @@ hauteur de page. Plus haute, elle pourrait ne tenir dans aucune colonne (paysage
 elle se coupe comme avant.
 La phrase qui l'annonce suit la règle ci-dessus. Tests : `generators/__tests__/coupures-colonnes.test.ts`.
 
+**Formules du PDF comme à l'écran** (lot `typst-formules-3`, décisions de David du 2026-12-26 ;
+`generators/__tests__/typst-formules-3.test.ts` et `typst-formules-3-compilation.test.ts`, qui compile) :
+
+- **Grille des calculs** (`ubu-grille`, en-tête de lisibilité) : trois colonnes par égalité (gauche,
+  relation, droite) puis le texte d'explication ; cellules posées sur la **ligne de base** de leur
+  ligne, mesurée (V410). Deux égalités par ligne (`a &= 1 & b &= 2`) : deux groupes séparés (V381).
+- **`align*` composé en grand** (`alignCell`) : `\frac`, `\binom`, intégrales et sommes comme dans une
+  formule centrée ; `\tfrac` reste petite. `array{rcl}` (calcul centré de l'éditeur) garde la règle
+  du texte : seules les `\dfrac` y sont grandes.
+- **Fractions à étages** (`markDisplayFractions`) : `\dfrac` et `\cfrac` en taille normale à tous les
+  étages, sauf en exposant ou en indice ; numérateur ou dénominateur de plus de 30 signes : toute la
+  fraction est réduite, étages compris. `\dbinom` toujours grand, `\binom` petit au fil du texte.
+- **`\displaystyle`** agrandit jusqu'à la fin de son groupe : `display(#$…$)`.
+- **Indice ou exposant sans accolades** : un seul caractère, comme LaTeX (`x^23` = x²3, `v_nu_n` = vₙuₙ).
+- **Lettres** : `\varphi` et ses pareilles traduites (`phi`, `theta.alt`…) ; un nom inconnu de Typst
+  fait échouer tout le PDF. `\phantom` → `#hide`, `\lfloor` → `floor.l`, `\imath` → `dotless.i`.
+- **Coupures de ligne** : espace nulle insécable (U+2060) entre une formule et le trait d'union qui la
+  suit (« $y$-coordinate »), et après la barre d'une unité (« km/s », quatre lettres au plus de
+  chaque côté, `escapeTypst`).
+
 **Formule dans du gras** (`**le volume est divisé par $27$**`, V401, 2026-12-25) : le parseur pose
 `bold` sur le nœud `math-inline`, la formule est en gras au PDF et à l'écran. PDF : `boldFormula`
 (`typst-generator.ts`) choisit la police mathématique grasse, signes compris, et `math.bold` en

@@ -38,7 +38,7 @@ describe('echiquier → Typst', () => {
 		const source = generateTypst(parseMarkdown(TABLEAU));
 		expect(cellules(source)).toBe(2);
 		expect(source).toContain('*prix unitaire*');
-		expect(source).toContain('[3 €/kg]');
+		expect(source).toContain('[3 €/\u2060kg]');
 		expect(source).not.toContain('Grandeurs');
 	});
 
@@ -49,7 +49,7 @@ describe('echiquier → Typst', () => {
 		expect(source).not.toContain('*prix unitaire*');
 		expect(source).toContain('*Grandeurs :* durée ; masse totale ; prix total ; prix unitaire');
 		expect(source).toContain('*Objets :* pommes ; total');
-		expect(source).toContain('*Données :* ? ; 3 €/kg ; 5 kg');
+		expect(source).toContain('*Données :* ? ; 3 €/\u2060kg ; 5 kg');
 	});
 
 	it('solution : le tableau de l’auteur', () => {

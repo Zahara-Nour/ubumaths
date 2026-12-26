@@ -129,7 +129,7 @@ describe('B4 — commandes courantes', () => {
 		['a\\simeq b', 'a tilde.eq b'],
 		['\\boxed{x=2}', '#box(stroke: 0.5pt, inset: 2pt)[$x=2$];'],
 		['\\tfrac{1}{2}', 'frac(1, 2)'],
-		['\\dbinom{n}{k}', 'binom(n, k)'],
+		['\\dbinom{n}{k}', 'display(binom(n, k))'],
 		['\\textrm{cm}', '"cm"'],
 		['\\nearrow \\searrow', 'arrow.tr arrow.br'],
 		['\\vert x\\vert', '|x|'],

@@ -89,7 +89,7 @@ describe('10. lettre grecque suivie d’une parenthèse (point Ω(1 ; 2))', () =
 	// `A(1 thin ;2)`, n'est pas concernée.
 	it('une espace sépare le nom grec de sa parenthèse', () => {
 		expect(convertLatexToTypstMath('\\Omega(1\\,;2)')).toBe('Omega (1 thin ;2)');
-		expect(convertLatexToTypstMath('\\varphi(x)')).toBe('varphi (x)');
+		expect(convertLatexToTypstMath('\\varphi(x)')).toBe('phi (x)');
 	});
 
 	it('sans parenthèse, rien ne change', () => {

@@ -21,7 +21,7 @@ import type {
 	DomainPoint,
 	LimitSide
 } from '../types/variation-table';
-import { convertLatexToTypstMath } from './typst-generator';
+import { convertLatexToTypstMath, markDisplayFractions } from './typst-generator';
 import { variationRowForDisplay, withImplicitEndpoints } from '../parser/variation-table-parser';
 import { toLocaleDecimal } from '#lib/utils/french-math.ts';
 
@@ -274,7 +274,10 @@ function generateLabels(rows: (SignRow | VariationRow)[], language: string): str
 		if (label.startsWith('$') && label.endsWith('$') && label.length > 1) {
 			label = label.slice(1, -1);
 		}
-		const converted = convertLatexToTypstMath(toLocaleDecimal(label, language));
+		// Étiquette en `\dfrac` : taille normale, comme dans le texte (V409)
+		const converted = convertLatexToTypstMath(
+			markDisplayFractions(toLocaleDecimal(label, language))
+		);
 		const rowType = row.type === 'sign' ? 's' : 'v';
 		// Use content blocks [...] for labels, with embedded math
 		// vartable 0.2.1 format: ([label], "type") - no height parameter in this version

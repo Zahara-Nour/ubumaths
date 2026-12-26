@@ -41,6 +41,7 @@ function codepoints(fichier: string): Set<number> {
 }
 
 const POLICE = 'static/fonts/chiphre-math-typst/ChiphreMath.ttf';
+const POLICE_GRASSE = 'static/fonts/chiphre-math-typst/ChiphreMath-Bold.ttf';
 const suite = (debut: number, n: number) => Array.from({ length: n }, (_, i) => debut + i);
 
 describe('Chiphre Math — gras mathématique', () => {
@@ -62,9 +63,42 @@ describe('Chiphre Math — gras mathématique', () => {
 	});
 });
 
+/** Nombre de largeurs de chaque accent extensible (table MATH, `HorizGlyphConstruction`) */
+function largeursDesAccents(fichier: string): number[] {
+	const octets = readFileSync(resolve(fichier));
+	const vue = new DataView(octets.buffer, octets.byteOffset, octets.byteLength);
+	let math = -1;
+	for (let i = 0; i < vue.getUint16(4); i++) {
+		const entree = 12 + 16 * i;
+		if (String.fromCharCode(...octets.subarray(entree, entree + 4)) === 'MATH')
+			math = vue.getUint32(entree + 8);
+	}
+	if (math < 0) throw new Error('pas de table MATH');
+	const variantes = math + vue.getUint16(math + 8);
+	const verticaux = vue.getUint16(variantes + 6);
+	return Array.from({ length: vue.getUint16(variantes + 8) }, (_, i) => {
+		const construction = variantes + vue.getUint16(variantes + 10 + 2 * (verticaux + i));
+		return vue.getUint16(construction + 2);
+	});
+}
+
+describe('Chiphre Math — accents larges et lettres variantes (V374, V380, V402)', () => {
+	it.each([POLICE, POLICE_GRASSE])('chapeau, tilde et flèche ont plusieurs largeurs : %s', (f) => {
+		const largeurs = largeursDesAccents(f);
+		expect(largeurs).toHaveLength(3);
+		expect(Math.min(...largeurs)).toBeGreaterThanOrEqual(6);
+	});
+
+	it('a ϑ ϖ ϱ ς italiques, et i, j sans point', () => {
+		const attendus = [0x1d717, 0x1d71b, 0x1d71a, 0x1d70d, 0x1d6a4, 0x1d6a5];
+		const cmap = codepoints(POLICE);
+		expect(attendus.filter((c) => !cmap.has(c))).toEqual([]);
+	});
+});
+
 describe('Chiphre Math grasse — formules écrites dans du gras (V401)', () => {
 	const maigre = codepoints(POLICE);
-	const grasse = codepoints('static/fonts/chiphre-math-typst/ChiphreMath-Bold.ttf');
+	const grasse = codepoints(POLICE_GRASSE);
 
 	it('a tous les caractères de la police maigre', () => {
 		expect([...maigre].filter((c) => !grasse.has(c))).toEqual([]);
