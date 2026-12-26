@@ -216,10 +216,6 @@ n'a rien demandé, il peut fermer la page.
 
 ### Ce qu'on pourrait améliorer
 
-- **Une faute à l'écran** : « fonctionnalités d'Chiphre » au lieu de « de Chiphre », dans le
-  bandeau rouge de l'élève et sur la page de remerciement du parent (V330).
-- **Un élève dispensé porte un état en anglais**, « not_required », sur la page du prof (par
-  exemple un élève de Seconde qui a répondu « 15 ans ou plus ») (V331).
 - **La dispense par le prof n'a pas de bouton** : la base sait qu'un prof peut dispenser un élève
   (un accord donné sur papier, par exemple), mais aucun écran ne le permet. À ajouter, ou à
   abandonner (D60).
@@ -504,6 +500,9 @@ _Vérifié le 2026-12-08._
    - Status badges with color coding
    - Inline parent email editing
    - Send/resend consent email buttons
+   - Élève dispensé (`not_required`, par exemple un élève de 2nde qui a répondu « 15 ans ou plus ») :
+     étiquette « Dispensé », pas de bouton « Envoyer » (il n'y a pas d'accord à demander) ;
+     l'adresse du parent reste modifiable
    - Email count tracking (n/5)
    - RGPD compliance help section
 
