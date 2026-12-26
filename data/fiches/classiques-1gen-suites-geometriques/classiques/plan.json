@@ -1,0 +1,195 @@
+{
+	"fiche": "Suites géométriques · Grands classiques",
+	"fiche_en": "Geometric sequences · Great classics",
+	"sections": [
+		{
+			"id": "S1",
+			"title": "Doubler, encore et encore",
+			"position": 1,
+			"en": "Doubling, again and again"
+		},
+		{
+			"id": "S2",
+			"title": "Quand la croissance s'emballe",
+			"position": 2,
+			"en": "When growth runs away"
+		}
+	],
+	"exercises": [
+		{
+			"key": "C01",
+			"section": "S1",
+			"title": "Plier une feuille jusqu'à la Lune",
+			"en_title": "Folding a sheet of paper to the Moon",
+			"category": "application",
+			"noeuds": [
+				"terme",
+				"definition",
+				"seuil",
+				"croissance"
+			],
+			"themes": [
+				"Suites"
+			],
+			"points": [
+				"1GEN-028",
+				"1GEN-029",
+				"1GEN-030",
+				"1GEN-038",
+				"1GEN-039",
+				"1GEN-043",
+				"1GEN-044",
+				"1GEN-056",
+				"1GEN-061"
+			]
+		},
+		{
+			"key": "C02",
+			"section": "S1",
+			"title": "Le nénuphar qui double chaque jour",
+			"en_title": "The water lily that doubles every day",
+			"category": "application",
+			"noeuds": [
+				"croissance",
+				"terme",
+				"definition",
+				"seuil",
+				"pourcentage"
+			],
+			"themes": [
+				"Suites",
+				"Pourcentages et évolutions"
+			],
+			"points": [
+				"1GEN-028",
+				"1GEN-029",
+				"1GEN-030",
+				"1GEN-038",
+				"1GEN-039",
+				"1GEN-043",
+				"1GEN-056",
+				"1GEN-061"
+			]
+		},
+		{
+			"key": "C03",
+			"section": "S1",
+			"title": "Combien d'ancêtres il y a mille ans ?",
+			"en_title": "How many ancestors a thousand years ago?",
+			"category": "application",
+			"noeuds": [
+				"terme",
+				"definition",
+				"seuil",
+				"croissance"
+			],
+			"themes": [
+				"Suites"
+			],
+			"points": [
+				"1GEN-028",
+				"1GEN-029",
+				"1GEN-030",
+				"1GEN-038",
+				"1GEN-039",
+				"1GEN-043",
+				"1GEN-044",
+				"1GEN-056",
+				"1GEN-061"
+			]
+		},
+		{
+			"key": "C04",
+			"section": "S2",
+			"title": "La pyramide de Ponzi",
+			"en_title": "The Ponzi scheme",
+			"category": "application",
+			"noeuds": [
+				"terme",
+				"definition",
+				"seuil",
+				"pourcentage",
+				"croissance"
+			],
+			"themes": [
+				"Suites",
+				"Pourcentages et évolutions"
+			],
+			"points": [
+				"1GEN-028",
+				"1GEN-029",
+				"1GEN-030",
+				"1GEN-038",
+				"1GEN-039",
+				"1GEN-044",
+				"1GEN-056",
+				"1GEN-057",
+				"1GEN-061"
+			]
+		},
+		{
+			"key": "C05",
+			"section": "S2",
+			"title": "Malthus : la population et les ressources",
+			"en_title": "Malthus: population and resources",
+			"category": "application",
+			"noeuds": [
+				"croissance",
+				"terme",
+				"definition",
+				"representation",
+				"seuil",
+				"definitionArith",
+				"termeArith"
+			],
+			"themes": [
+				"Suites",
+				"Pourcentages et évolutions"
+			],
+			"points": [
+				"1GEN-013",
+				"1GEN-014",
+				"1GEN-017",
+				"1GEN-028",
+				"1GEN-029",
+				"1GEN-030",
+				"1GEN-031",
+				"1GEN-038",
+				"1GEN-039",
+				"1GEN-041",
+				"1GEN-056",
+				"1GEN-058",
+				"1GEN-061"
+			]
+		},
+		{
+			"key": "C06",
+			"section": "S2",
+			"title": "Le R0 d'une épidémie",
+			"en_title": "The R0 of an epidemic",
+			"category": "application",
+			"noeuds": [
+				"croissance",
+				"terme",
+				"variation",
+				"seuil",
+				"definition"
+			],
+			"themes": [
+				"Suites",
+				"Pourcentages et évolutions"
+			],
+			"points": [
+				"1GEN-028",
+				"1GEN-029",
+				"1GEN-030",
+				"1GEN-038",
+				"1GEN-039",
+				"1GEN-043",
+				"1GEN-044",
+				"1GEN-056",
+				"1GEN-061"
+			]
+		}
+	]
+}
