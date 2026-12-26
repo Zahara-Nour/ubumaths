@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-26 : PR 1 mergée (#3152), migration `20261226105420` ap
 
 - **État** : PR 1 finie (bouton admin « Supprimer définitivement », page Users). Le code n'est **pas encore déployé** : il partira au prochain `deploy:prod`, sur demande de David ; la colonne `requested_by` est déjà en prod, l'ordre est donc bon.
 - **Prochaine action** : phase 0 de la PR 2 (ce qui reste d'un élève après sa suppression). D'abord recontrôler § Audit dans le code de `main`, puis poser les questions A-D à David, une par une, avec un exemple. Rien coder avant ses réponses.
-- **En attente de David** : A et B confirmées le 2026-12-26 ; reste C, D (§ Audit).
+- **En attente de David** : A, B et C confirmées le 2026-12-26 ; reste D (§ Audit).
 - **Pièges** : § Audit en partie périmé, `main` a depuis branché la purge à 1 an et vidé `audit_logs` (L217-L220).
 - **Worktree / branche** : aucun (retirés au merge) ; en créer un pour la PR 2.
 
@@ -109,7 +109,11 @@ compte admin, pas `elevatedBy`).
   l'affichage), anciennes lignes corrigées aussi.
 - B : **oui**. IP et navigateur effacés dès que la suppression a réussi, lignes `completed` déjà en
   base comprises ; gardés un an au plus si elle a échoué. Le reste de la ligne : un an (déjà en place).
-- C, D : à poser.
+- C : **oui**. À la suppression, effacer les notifications adressées à l'élève seul et celles qui
+  citent son nom (partenaires d'échange, profs, admins). Une notification à plusieurs destinataires
+  qui ne le cite pas reste. Les nouvelles portent l'identifiant de l'élève cité (pas de recherche par
+  nom : homonymes) ; celles d'avant la mise en service expirent seules (30 jours environ).
+- D : à poser.
 
 **Réponses (2026-12-15)** — recommandations de Claude, David : « je te suis ». À reconfirmer en
 phase 0 de la PR 2 (C et D : avis, pas avis juridique) :
