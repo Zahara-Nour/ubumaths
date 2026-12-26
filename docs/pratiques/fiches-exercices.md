@@ -308,6 +308,11 @@ Logarithme, Terminale complémentaires (2026-12-26, brouillon) : **« Logarithme
 3 ex. : Neper, fusée de Tsiolkovski, Weber-Fechner ; pas de « Pour aller plus loin » dans la liste) — sources dans
 `data/fiches/classiques-tcomp-logarithme/`.
 
+Loi géométrique, Terminale complémentaires (2026-12-26, brouillons) : **« Loi géométrique · Grands classiques »** `7261131a`
+(2 sections, 3 ex. : collectionneur de vignettes, naissances jusqu'à la première fille, crue centennale) et **« Loi géométrique ·
+Pour aller plus loin »** `b8fca7b4` (2 sections, 2 ex. : espérance 1/p démontrée, pile-face ou pile-pile) — sources dans
+`data/fiches/classiques-tcomp-loi-geometrique/`.
+
 Primitives et équations différentielles, Terminale complémentaires (2026-12-26, brouillon) : **« Équations différentielles ·
 Grands classiques »** `1534a4bb` (1 section, 2 ex. : lumière sous l'eau, Galilée ; pas de « Pour aller plus loin » dans la
 liste) — sources dans `data/fiches/classiques-tcomp-primitives/`.

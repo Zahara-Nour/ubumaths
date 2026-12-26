@@ -1,22 +1,24 @@
 ---
 title: Chantier classiques-tcomp-loi-geometrique — grands classiques de « Loi géométrique » (Terminale complémentaires)
 date: 2026-12-26
-status: en cours
+status: clos le 2026-12-26
 ---
 
 # Chantier classiques-tcomp-loi-geometrique — grands classiques de « Prévoir l'attente du premier succès » (Tle comp.)
 
 ## Reprendre ici
 
-- **État** : cinq exercices rédigés et relus (deux langues), PR #4654 mergée le 2026-12-26 ; rien en base.
-- **Prochaine action** : après `--publier` : contrôle en base (2 brouillons, 3 + 2 exercices) et PDF, puis clôture du lot.
-- **En attente de David** : depuis le dépôt principal, `! pnpm classiques:creer data/fiches/classiques-tcomp-loi-geometrique --publier`.
+- **État** : clos. #4654 mergée, deux fiches écrites en prod en brouillon le 2026-12-26 : « Loi géométrique · Grands classiques »
+  `7261131a` (2 sections, 3 exercices) et « Loi géométrique · Pour aller plus loin » `b8fca7b4` (2 sections, 2 exercices). 8 PDF
+  régénérés depuis la base, 0 débord.
+- **Prochaine action** : aucune.
+- **En attente de David** : relire et publier les deux brouillons.
 - **Pièges** : « La lampe de l'aquarium » (en base) a déjà p = 0.01 et le seuil de 69 jours ; espérance 1/p admise au programme.
-- **Worktree** : retiré après le merge ; la clôture se fait sur `main`.
+- **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
-- Contenu : [liste de la Terminale complémentaires](classiques-liste-tcomp.md), en entier, sans ajout : trois classiques, un « Vers le
+- Contenu : [liste de la Terminale complémentaires](../../wip/classiques-liste-tcomp.md), en entier, sans ajout : trois classiques, un « Vers le
   supérieur », un « Au-delà ». Sources et plan : `data/fiches/classiques-tcomp-loi-geometrique/`.
 
 ## Relevé en base (prod, 2026-12-26)
@@ -30,7 +32,7 @@ status: en cours
 - [x] Rédaction « Pour aller plus loin » (2 exercices, 2 variantes autonomes), pages relues
 - [x] Simulation, essai local
 - [x] PR #4654
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] `--publier` par David, contrôle en base et PDF
 
 ## À regarder à la relecture
 
