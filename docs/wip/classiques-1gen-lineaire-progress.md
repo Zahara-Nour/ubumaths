@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : conventions, plan et rangement écrits ; rédaction en cours.
-- **Prochaine action** : rédaction (agent `pedagogy-expert`), relecture des pages, simulation, essai local, PR.
-- **En attente de David** : rien.
+- **État** : fiche rédigée, 34 pages relues, simulation et essai local passés ; PR ouverte.
+- **Prochaine action** : merge, puis `--publier` par David, contrôle en base, PDF, clôture du lot.
+- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-1gen-lineaire --publier` depuis le dépôt principal.
 - **Pièges** : la somme des termes n'est pas au programme de 1re générale (l'énoncé fait trouver la méthode) ; notation `u(n)`.
 - **Worktree** : `../ubumaths-wt-classiques-1gen-lineaire`, branche `feat/classiques-1gen-lineaire`.
 
@@ -27,7 +27,13 @@ status: en cours
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction (4 exercices, 4 variantes autonomes), pages relues
-- [ ] Simulation, essai local
-- [ ] PR
+- [x] Rédaction (4 exercices, 4 variantes autonomes), pages relues
+- [x] Simulation, essai local
+- [x] PR
 - [ ] `--publier` par David, contrôle en base et PDF
+
+## À regarder à la relecture
+
+- **Durées (variantes guidées, estimées, sans essai en classe)** : « Gagner plus et perdre de l'argent ? », 60 à 75 min (6 questions) ; pour alléger, couper
+  d'abord 4) c) (tableau et courbe), puis 5) a). « Le carré bordé », environ 55 min.
+- **Le plus délicat** : l'offre avec taxe k(x) = g(x − 3), « L'offre et la demande », question 5) ; expliquée en trois phrases dans l'énoncé.
