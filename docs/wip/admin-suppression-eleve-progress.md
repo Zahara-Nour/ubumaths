@@ -2,16 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26 : PR 1 mergée (#3152), migration `20261226105420` appliquée en prod._
+_Mis à jour le 2026-12-26 : PR 2 mergée (#4676), migration `20261226115638` appliquée en prod, PR 2 bis écrite._
 
-- **État** : PR 1 finie (bouton admin « Supprimer définitivement », page Users). Le code n'est **pas encore déployé** : il partira au prochain `deploy:prod`, sur demande de David ; la colonne `requested_by` est déjà en prod, l'ordre est donc bon.
-- **Prochaine action** : PR 2 = échanges (A) + notifications (C), codée et testée (migration `20261226115638`).
-  Puis PR 2 bis = noms déjà recopiés en base (efface des données : accord de David, après `deploy:prod`). Puis PR 3 = trace de suppression (B + les
-  cinq points ci-dessous) + preuve d'accord des parents (D). Tests d'abord, `security-auditor` pour chacune.
-- **En attente de David** : rien. Phase 0 validée en entier le 2026-12-26 (§ Audit, « Reconfirmé »).
-  Une migration qui efface des données déjà en base attend son accord, demandé à part, avant la prod.
+- **État** : PR 1 (#3152) et PR 2 (#4676) sur `main`, leurs migrations sont en prod, le code **pas
+  encore déployé**. Affichage vérifié à l'écran (journal vu par le prof, base locale).
+- **Prochaine action** : après le `deploy:prod` de David et son accord, merger la PR 2 bis (branche
+  `fix/admin-suppression-eleve-anciens-noms`, migration DESTRUCTIVE `20261226125645`), puis
+  `db:migrate`. Ensuite PR 3 = trace de suppression (B + cinq points) + preuve d'accord des parents (D).
+- **En attente de David** : `deploy:prod`, puis accord pour effacer les noms déjà recopiés.
+- ⛔ Ne pas merger la PR 2 bis avant : `db:migrate` d'une autre session l'emporterait.
 - **Pièges** : § Audit en partie périmé, `main` a depuis branché la purge à 1 an et vidé `audit_logs` (L217-L220).
-- **Worktree / branche** : `../ubumaths-wt-admin-suppression-eleve`, `feat/admin-suppression-eleve-traces` (PR 2).
+- **Worktree / branche** : `../ubumaths-wt-admin-suppression-eleve`, `fix/admin-suppression-eleve-anciens-noms`.
 
 ## PR 2 : à reprendre des revues du 2026-12-26
 
