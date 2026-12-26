@@ -20,6 +20,11 @@
  *   sur une base régulière (`triangle`, `carre`, 5 à 8 côtés) de côté a, du bas
  *   vers le haut, 1 à 3 étages `prisme h`, `pyramide h` (premier ou dernier),
  *   `tronc h c` ; pas creux ; ni `cotes:`, ni `pose:`, ni `section:`.
+ * - `dedans:` (facultatif, `forme: boule R`, outil n° 128) : `cylindre h`, `cone h` ou
+ *   `cube`, le solide dont le bord touche la sphère. `sommets:` nomme alors O H A
+ *   (cylindre), S O H A (cône), les huit sommets puis le centre facultatif (cube) ;
+ *   `marquer: triangle OHA` (cylindre, cône). Avec `sommets:`, `marquer:`, `cachees:`
+ *   seulement.
  * - `forme: repere a b c` (outil n° 73) : repère de l'espace sans solide, a, b, c
  *   graduations (entiers de 1 à 10) ; O, I, J, K nommés d'office, points par
  *   coordonnées positives dans la boîte des axes, sans `repere:` ; ni `sommets:`,
@@ -108,6 +113,7 @@ import {
 	type SolideSection,
 	type SolideSegment,
 	type SolideGraduation,
+	type SolideInside,
 	type SolideSpec,
 	type SolideTask,
 	type SolideVector,
@@ -128,6 +134,7 @@ import {
 	type SolidePlace,
 	type SolideTopology
 } from '../utils/espace-solides';
+import { INSIDE_TRIANGLE, insideUnreadable } from '../utils/solide-inscrit';
 import { isNullCombination, solideVectorPairs } from '../utils/solide-gestes';
 
 // ============================================================================
@@ -289,6 +296,19 @@ const NOT_ON_REPERE = [
 	'cachees',
 	'graduer'
 ] as const;
+
+/** Les seules lignes qui vont avec `dedans:` (outil n° 128) */
+const WITH_INSIDE = ['forme', 'dedans', 'sommets', 'marquer', 'cachees'];
+
+const INSIDE_USAGE = 'dedans: cylindre 9, cone 8 ou cube';
+
+/** Ce que `sommets:` nomme pour un solide dans une boule, pour les messages */
+const INSIDE_NAMES = {
+	cylindre:
+		'3 noms attendus : O H A (centre de la boule, centre de la base du haut, un point de son bord)',
+	cone: '4 noms attendus : S O H A (sommet, centre de la boule, centre de la base, un point de son bord)',
+	cube: '8 noms attendus, ou 9 avec le centre de la boule à la fin'
+};
 
 /** Écriture d'un repère sans solide, pour les messages */
 const REPERE_FORM_USAGE = 'forme: repere 4 4 4';
@@ -506,9 +526,11 @@ function posedForm(form: SolideForm, value: string): { form: SolideForm } | stri
 	return { form: pose === 'couche' ? (`${form}-couche` as SolideForm) : form };
 }
 
+const nameItems = (value: string) => value.split(/[\s,]+/).filter((w) => w !== '');
+
 /** Les noms de `sommets:` ; une phrase d'erreur sinon */
 function readNames(value: string, topology: SolideTopology): (string | null)[] | string {
-	const items = value.split(/[\s,]+/).filter((w) => w !== '');
+	const items = nameItems(value);
 	const count = topology.vertexCount;
 	if (items.length !== count) {
 		const what = topology.curved
@@ -516,6 +538,11 @@ function readNames(value: string, topology: SolideTopology): (string | null)[] |
 			: `a ${count} sommets`;
 		return `${topology.indefinite} ${what} : ${count} nom${count > 1 ? 's' : ''} attendu${count > 1 ? 's' : ''} (- pour un sommet sans nom)`;
 	}
+	return checkNames(items);
+}
+
+/** Des noms de points écrits, `-` : sans nom ; une phrase d'erreur sinon */
+function checkNames(items: string[]): (string | null)[] | string {
 	const names: (string | null)[] = [];
 	for (const item of items) {
 		if (item === '-') {
@@ -1549,6 +1576,143 @@ function readTask(
 	return task;
 }
 
+/** Le solide de `dedans:` dans une boule de rayon `radius` ; une phrase d'erreur sinon */
+function readInside(value: string, radius: number): SolideInside | string {
+	const [word = '', ...rest] = value.split(/\s+/);
+	const solid = plain(word);
+	if (solid === 'cube') {
+		return rest.length === 0
+			? { solid }
+			: 'dedans: cube, sans nombre : le côté du cube se calcule pour qu’il touche la sphère';
+	}
+	if (solid !== 'cylindre' && solid !== 'cone') {
+		return `dedans « ${value} » : solides possibles ${INSIDE_USAGE}`;
+	}
+	if (rest.length !== 1) {
+		return `dedans: ${solid} : donne sa hauteur, et rien d’autre (ex. ${INSIDE_USAGE})`;
+	}
+	const read = readDimensions(rest);
+	if (typeof read === 'string') return read;
+	const [height] = read;
+	if (height >= 2 * radius) {
+		return `la hauteur doit être plus petite que le diamètre de la boule (${frenchNumber(2 * radius)})`;
+	}
+	const unreadable = insideUnreadable(solid, radius, height, SOLIDE_FLAT_CONE);
+	if (unreadable !== null) {
+		const name = solid === 'cone' ? 'cône' : 'cylindre';
+		return `${name} trop ${unreadable} pour se lire dans cette boule : ${unreadable === 'plat' ? 'augmente' : 'diminue'} sa hauteur`;
+	}
+	return { solid, height };
+}
+
+/**
+ * Le bloc d'un solide dans une boule (`dedans:`, outil n° 128) : ses propres noms
+ * et sa propre marque, rien des autres lignes. Pousse ses erreurs par `fail`
+ */
+function parseInside(
+	shape: { form: SolideForm; dims: number[] },
+	seen: Map<string, { line: number; value: string }>,
+	insideEntry: { line: number; value: string },
+	fail: (line: number, message: string) => void
+): SolideSpec | null {
+	if (shape.form !== 'boule') {
+		fail(insideEntry.line, 'dedans : seulement dans une boule (ex. forme: boule 6)');
+		return null;
+	}
+	for (const [key, entry] of seen) {
+		if (WITH_INSIDE.includes(key)) continue;
+		// Une ligne éteinte (`cotes: non`) ne demande rien
+		if ((key === 'cotes' || key === 'tourner') && plain(entry.value) === 'non') continue;
+		fail(entry.line, `${key}: ne va pas avec dedans:`);
+	}
+	const inside = readInside(insideEntry.value, shape.dims[0]);
+	if (typeof inside === 'string') {
+		fail(insideEntry.line, inside);
+		return null;
+	}
+
+	let names: (string | null)[] | null = null;
+	const namesEntry = seen.get('sommets');
+	if (namesEntry !== undefined) {
+		const items = nameItems(namesEntry.value);
+		const counts = { cylindre: [3], cone: [4], cube: [8, 9] }[inside.solid];
+		const read = counts.includes(items.length)
+			? checkNames(items)
+			: `${INSIDE_NAMES[inside.solid]} (- pour un point sans nom)`;
+		if (typeof read === 'string') fail(namesEntry.line, read);
+		else names = read;
+		if (names !== null && inside.solid === 'cone' && inside.height === shape.dims[0]) {
+			const [, o, h] = names;
+			if (o !== null && h !== null) {
+				fail(
+					namesEntry.line,
+					`la base du cône passe par le centre de la boule : ${o} et ${h} sont confondus, n’en nomme qu’un (- pour l’autre)`
+				);
+			}
+		}
+	}
+
+	let triangle: string | undefined;
+	const markEntry = seen.get('marquer');
+	// Des noms faux rendent la marque illisible : une seule erreur, celle des noms
+	if (markEntry !== undefined && (namesEntry === undefined || names !== null)) {
+		const read = readInsideTriangle(markEntry.value, inside, names);
+		if ('error' in read) fail(markEntry.line, read.error);
+		else triangle = read.triangle;
+	}
+
+	let hidden = true;
+	const hiddenEntry = seen.get('cachees');
+	if (hiddenEntry !== undefined) {
+		const value = plain(hiddenEntry.value);
+		if (value === 'non') hidden = false;
+		else if (value !== 'oui')
+			fail(hiddenEntry.line, `cachees « ${hiddenEntry.value} » : oui ou non`);
+	}
+
+	return {
+		kind: 'solide',
+		form: shape.form,
+		dims: shape.dims,
+		names,
+		marks: [],
+		cotes: null,
+		hidden,
+		section: null,
+		points: [],
+		vectors: [],
+		inside: inside.solid === 'cube' || triangle === undefined ? inside : { ...inside, triangle }
+	};
+}
+
+/** `marquer: triangle OHA` d'un solide dans une boule : ses trois noms, dans l'ordre écrit */
+function readInsideTriangle(
+	value: string,
+	inside: SolideInside,
+	names: (string | null)[] | null
+): { triangle: string } | { error: string } {
+	if (inside.solid === 'cube') {
+		return { error: 'marquer : avec dedans:, seulement un triangle, dans un cylindre ou un cône' };
+	}
+	const corners = INSIDE_TRIANGLE[inside.solid].map((i) => names?.[i] ?? null);
+	const usual = corners.includes(null) ? 'OHA' : corners.join('');
+	const text = /^triangle\s+(.+)$/i.exec(value)?.[1].replace(/\s/g, '');
+	if (text === undefined) {
+		return { error: `marquer : avec dedans:, seulement « triangle ${usual} »` };
+	}
+	if (corners.includes(null)) {
+		return { error: 'nomme les trois points (sommets:) pour marquer le triangle' };
+	}
+	const written: string[] = text.match(NAMES_IN_TEXT_REGEX) ?? [];
+	const same =
+		written.join('') === text &&
+		written.length === 3 &&
+		corners.every((name) => name !== null && written.includes(name));
+	return same
+		? { triangle: text }
+		: { error: `« ${value} » : le seul triangle possible est triangle ${usual}` };
+}
+
 /**
  * Analyser le texte d'un bloc ```solide (sans les clôtures).
  * Ligne 1 = première ligne après ```solide.
@@ -1596,6 +1760,11 @@ export function parseSolideContent(source: string): {
 	if (typeof formRead === 'string') {
 		fail(formEntry.line, formRead);
 		return { spec: null, errors };
+	}
+	const insideEntry = seen.get('dedans');
+	if (insideEntry !== undefined) {
+		const spec = parseInside(formRead, seen, insideEntry, fail);
+		return { spec: errors.length > 0 ? null : spec, errors };
 	}
 	let shape = formRead;
 	// Repère sans solide : ni sommets à nommer, ni faces, ni arêtes ; la ligne est

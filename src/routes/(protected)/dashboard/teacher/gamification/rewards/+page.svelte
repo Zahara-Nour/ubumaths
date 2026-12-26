@@ -135,11 +135,11 @@
 					);
 				} else {
 					teacherCache.updateGidouillesOptimistic(selectedClassId, studentId, -accumulatedDelta);
-					toaster.error('Echec de la mise a jour');
+					toaster.error('Échec de la mise à jour');
 				}
 			} catch {
 				teacherCache.updateGidouillesOptimistic(selectedClassId, studentId, -accumulatedDelta);
-				toaster.error('Erreur reseau');
+				toaster.error('Erreur réseau');
 			}
 		}, 500) as unknown as number;
 
@@ -186,11 +186,11 @@
 					);
 				} else {
 					teacherCache.updateBonusOptimistic(selectedClassId, studentId, -accumulatedDelta);
-					toaster.error('Echec de la mise a jour du bonus');
+					toaster.error('Échec de la mise à jour du bonus');
 				}
 			} catch {
 				teacherCache.updateBonusOptimistic(selectedClassId, studentId, -accumulatedDelta);
-				toaster.error('Erreur reseau');
+				toaster.error('Erreur réseau');
 			}
 		}, 500) as unknown as number;
 
@@ -240,14 +240,14 @@
 					students.forEach((student) => {
 						teacherCache.updateGidouillesOptimistic(classId, student.id, -accumulatedDelta);
 					});
-					toaster.error(`Echec de la mise a jour du ${lore.entities.class}`);
+					toaster.error(`Échec de la mise à jour du ${lore.entities.class}`);
 				}
 			} catch {
 				// Rollback all students
 				students.forEach((student) => {
 					teacherCache.updateGidouillesOptimistic(classId, student.id, -accumulatedDelta);
 				});
-				toaster.error('Erreur reseau');
+				toaster.error('Erreur réseau');
 			}
 		}, 500) as unknown as number;
 
@@ -276,7 +276,7 @@
 		const name = [firstname, lastname].filter(Boolean).join(' ');
 		if (name) return name;
 		if (fullname) return fullname;
-		return 'Eleve sans nom';
+		return 'Élève sans nom';
 	}
 
 	/**
@@ -304,7 +304,7 @@
 	function handleViewVipCards(student: Student) {
 		const periodId = getSelectedPeriodId();
 		if (!periodId) {
-			toaster.error('Aucune periode academique selectionnee');
+			toaster.error('Aucune période académique sélectionnée');
 			return;
 		}
 
@@ -337,7 +337,7 @@
 </script>
 
 <div class="container mx-auto py-8">
-	<h1 class="mb-6 text-3xl font-bold">Gestion des Recompenses</h1>
+	<h1 class="mb-6 text-3xl font-bold">Gestion des Récompenses</h1>
 
 	<Tabs.Root value={activeTab} onValueChange={changeTab}>
 		<Tabs.List class="mb-6">

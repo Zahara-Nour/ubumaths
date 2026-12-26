@@ -95,7 +95,9 @@ if [ -n "$prochain" ]; then
 	# Horodatages déjà pris : main et la branche (ses migrations neuves comprises).
 	pris="$( (printf '%s\n' "$sur_main"; liste HEAD) | cut -d_ -f1 | grep -E '^[0-9]{14}$' | sort -u)"
 	v="$(date -u +%Y%m%d%H%M%S)"
-	while [[ "$v" =~ ^[0-9]{14}$ ]] && printf '%s\n' "$pris" | grep -qx "$v"; do
+	# La liste se lit par <<<, pas par un tube : grep -q s'arrête au premier résultat, printf
+	# écrivait alors dans un tube fermé et, sous pipefail, l'horodatage pris passait pour libre.
+	while [[ "$v" =~ ^[0-9]{14}$ ]] && grep -qx "$v" <<<"$pris"; do
 		v="$(ajouter_secondes "$v" 1)"
 	done
 	# Une date illisible ne doit jamais devenir un nom de migration.

@@ -71,6 +71,7 @@ export const CUBES_KEYS = [
 /** Les clés du bloc ```solide */
 export const SOLIDE_KEYS = [
 	'forme',
+	'dedans',
 	'pose',
 	'etages',
 	'sommets',
@@ -350,6 +351,12 @@ export interface SolideSpec {
 	 * reste celle d'avant)
 	 */
 	repere?: SolideRepere;
+	/**
+	 * Boule seulement (`dedans:`, outil n° 128) : le solide dont le bord touche la
+	 * sphère ; `names` suit alors l'ordre de `InsideDrawing.vertices`. Absent : la
+	 * boule seule
+	 */
+	inside?: SolideInside;
 	/** Geste de l'élève (`tracer:`, chantier `solide-vecteur`, lot 2) ; absent : affichage seul */
 	task?: SolideTask;
 	/**
@@ -568,6 +575,15 @@ export interface SolidePlan {
 	/** `P = (BDE)` : P ; null : nommé par ses trois points */
 	name: string | null;
 }
+
+/**
+ * Un solide dans une boule (`dedans: cylindre 9`) : sa hauteur ; ses autres
+ * dimensions se calculent. `triangle` : les trois noms écrits dans
+ * `marquer: triangle OHA`
+ */
+export type SolideInside =
+	| { solid: 'cylindre' | 'cone'; height: number; triangle?: string }
+	| { solid: 'cube'; triangle?: undefined };
 
 /** Ce que `marquer:` désigne ; `label` : sa lecture (« face ABCD », « face du dessus ») */
 export type SolideMark =

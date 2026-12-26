@@ -75,7 +75,7 @@
 	<div>
 		<p class="text-sm font-medium text-destructive">Supprimer définitivement</p>
 		<p class="text-sm text-muted-foreground">
-			Efface le compte de l’élève et toutes ses données. Impossible à annuler.
+			Efface le compte de l’élève et ses données. Impossible à annuler.
 		</p>
 	</div>
 	<Button variant="destructive" size="sm" onclick={() => onOpenChange(true)}>
@@ -90,7 +90,8 @@
 			<Dialog.Title>Supprimer {expectedName} ?</Dialog.Title>
 			<Dialog.Description>
 				Son compte, sa progression, ses messages et ses fichiers seront effacés définitivement. Il
-				n’y a pas de retour possible.
+				n’y a pas de retour possible. Restent un an une trace de la suppression et, s’il a été
+				donné, la preuve de l’accord des parents, sans son nom.
 			</Dialog.Description>
 		</Dialog.Header>
 

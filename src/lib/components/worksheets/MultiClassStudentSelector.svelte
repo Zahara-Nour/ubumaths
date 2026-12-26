@@ -84,7 +84,7 @@
 		allTeacherClasses,
 		disabled = false,
 		openClasses = true,
-		label = 'Eleves individuels (optionnel)'
+		label = 'Élèves individuels (optionnel)'
 	}: Props = $props();
 
 	// ============================================================================
@@ -228,7 +228,7 @@
 		} catch (err) {
 			console.error('Error loading students:', err);
 			loadError = err instanceof Error ? err.message : 'Erreur lors du chargement';
-			toaster.error('Erreur lors du chargement des eleves');
+			toaster.error('Erreur lors du chargement des élèves');
 		} finally {
 			isLoading = false;
 		}
@@ -304,7 +304,7 @@
 		</div>
 		{#if totalSelectedCount > 0}
 			<span class="text-sm font-medium text-primary">
-				{totalSelectedCount} eleve(s) selectionne(s)
+				{totalSelectedCount} élève(s) sélectionné(s)
 			</span>
 		{/if}
 	</div>
@@ -314,7 +314,7 @@
 		<Search class="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
 		<Input
 			type="text"
-			placeholder="Rechercher un eleve..."
+			placeholder="Rechercher un élève..."
 			bind:value={searchQuery}
 			class="pl-10"
 			{disabled}
@@ -325,24 +325,24 @@
 	{#if isLoading}
 		<div class="flex items-center justify-center py-8">
 			<Loader2 class="h-6 w-6 animate-spin text-muted-foreground" />
-			<span class="ml-2 text-sm text-muted-foreground">Chargement des eleves...</span>
+			<span class="ml-2 text-sm text-muted-foreground">Chargement des élèves...</span>
 		</div>
 	{:else if loadError}
 		<div class="py-4 text-center">
 			<p class="text-sm text-destructive">{loadError}</p>
-			<Button variant="outline" size="sm" onclick={loadStudents} class="mt-2">Reessayer</Button>
+			<Button variant="outline" size="sm" onclick={loadStudents} class="mt-2">Réessayer</Button>
 		</div>
 	{:else if classIds.length === 0}
 		<div class="rounded-lg border border-dashed p-6 text-center text-muted-foreground">
 			<Users class="mx-auto h-8 w-8 opacity-50" />
 			<p class="mt-2 text-sm">
-				Selectionnez d'abord au moins un {lore.entities.class} pour voir les eleves.
+				Sélectionnez d'abord au moins un {lore.entities.class} pour voir les élèves.
 			</p>
 		</div>
 	{:else if filteredClasses.length === 0 && filteredOtherClasses.length === 0}
 		<div class="py-4 text-center text-muted-foreground">
 			<p class="text-sm">
-				{searchQuery ? 'Aucun eleve ne correspond a la recherche.' : 'Aucun eleve disponible.'}
+				{searchQuery ? 'Aucun élève ne correspond à la recherche.' : 'Aucun élève disponible.'}
 			</p>
 		</div>
 	{:else}
@@ -380,7 +380,7 @@
 										size="sm"
 										onclick={() => deselectAllInClass(cls)}
 										{disabled}
-										title="Tout deselectionner"
+										title="Tout désélectionner"
 									>
 										<Square class="h-4 w-4" />
 									</Button>
@@ -390,7 +390,7 @@
 										size="sm"
 										onclick={() => selectAllInClass(cls)}
 										{disabled}
-										title="Tout selectionner"
+										title="Tout sélectionner"
 									>
 										<CheckSquare class="h-4 w-4" />
 									</Button>
@@ -442,9 +442,9 @@
 								{/if}
 								<span class="font-medium text-muted-foreground">{cls.name}</span>
 								{#if selectedCount > 0}
-									<span class="text-xs text-primary">({selectedCount} selectionne(s))</span>
+									<span class="text-xs text-primary">({selectedCount} sélectionné(s))</span>
 								{:else}
-									<span class="text-xs text-muted-foreground">({cls.students.length} eleves)</span>
+									<span class="text-xs text-muted-foreground">({cls.students.length} élèves)</span>
 								{/if}
 							</Collapsible.Trigger>
 
@@ -455,7 +455,7 @@
 										size="sm"
 										onclick={() => deselectAllInClass(cls)}
 										{disabled}
-										title="Tout deselectionner"
+										title="Tout désélectionner"
 									>
 										<Square class="h-4 w-4" />
 									</Button>
@@ -465,7 +465,7 @@
 										size="sm"
 										onclick={() => selectAllInClass(cls)}
 										{disabled}
-										title="Tout selectionner"
+										title="Tout sélectionner"
 									>
 										<CheckSquare class="h-4 w-4" />
 									</Button>
@@ -498,7 +498,7 @@
 
 	<!-- Help text -->
 	<p class="text-xs text-muted-foreground">
-		Les eleves selectionnes individuellement recevront l'assignation en plus des {lore.entities
-			.class}s selectionnees.
+		Les élèves sélectionnés individuellement recevront l'assignation en plus des {lore.entities
+			.class}s sélectionnés.
 	</p>
 </div>

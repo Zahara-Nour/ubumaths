@@ -129,7 +129,7 @@
 	<!-- Card Selector -->
 	<div class="rounded-lg border bg-card p-2">
 		<h3 class="mb-2 text-xs font-medium text-muted-foreground">
-			{isMyPanel ? 'Selectionnez les cartes' : 'Cartes proposees'}
+			{isMyPanel ? 'Sélectionnez les cartes' : 'Cartes proposées'}
 		</h3>
 		<TradeCardSelector
 			{cards}
@@ -167,7 +167,7 @@
 	<!-- Summary -->
 	<div class="rounded-lg bg-muted p-2">
 		<p class="text-xs font-medium">
-			Resume : <span class="text-foreground">{summaryText}</span>
+			Résumé : <span class="text-foreground">{summaryText}</span>
 		</p>
 	</div>
 </div>

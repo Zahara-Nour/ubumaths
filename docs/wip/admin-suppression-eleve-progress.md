@@ -2,18 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26 : PR 2 et 2 bis en ligne (v0.182.0), leurs migrations appliquées en prod._
+_Mis à jour le 2026-12-26 : corrections de l'audit faites sur la PR 3, PR à ouvrir._
 
-- **État** : PR 1 (#3152), PR 2 (#4676) et PR 2 bis (#4680) mergées et en prod. Réponses A et C faites :
-  plus de nom d'élève recopié dans les échanges (anciennes lignes comprises) ni dans les notifications.
-- **Prochaine action** : PR 3 = trace de suppression (B + les cinq points) + preuve d'accord des
-  parents (D). Phase 0 validée, rien à redemander : écrire les tests, puis coder. Y ajouter le
-  retrait de `traded_to` / `received_from` / `partner_id` des `metadata` à la suppression.
-- **En attente de David** : rien. L'effacement de données déjà en base (IP, `user_id`, noms de
-  fichiers) demandera son accord à part, avant la prod.
-- **Pièges** : `registre.md` jamais dans une PR (conflits), `pnpm ecarts ajouter` puis commit sur
-  `main` ; `code-reviewer` ET `security-auditor` AVANT le merge.
-- **Worktree / branche** : aucun (retirés au merge) ; en créer un pour la PR 3.
+- **État** : PR 1, 2 et 2 bis en prod. PR 3 corrigée (I1 à M4), tests verts, relecture du diff de la
+  migration par `security-auditor`.
+- **Prochaine action** : PR 3 (CI, merge, `db:migrate`, additive), puis coder la PR 3 bis (migration
+  à part, accordée), puis demander à David le `deploy:prod` des deux ensemble.
+- **En attente de David** : rien. PR 3 bis **accordée le 2026-12-26** : effacer dans les traces déjà
+  en prod l'IP et le navigateur des `completed`, le `user_id` des `failed` de comptes disparus, les
+  noms de fichiers. À livrer dans le même `deploy:prod` que la PR 3.
+- **Pièges** : `db:migrate` AVANT `deploy:prod` ; migration retouchée → `pnpm db:test:reset` avant
+  les tests ; `registre.md` jamais dans une PR, `pnpm ecarts ajouter` puis commit sur `main`.
+- **Worktree / branche** : `../ubumaths-wt-admin-suppression-eleve`,
+  `feat/admin-suppression-eleve-trace-suppression`.
 
 ## PR 2 : à reprendre des revues du 2026-12-26
 
@@ -165,3 +166,31 @@ phase 0 de la PR 2 (C et D : avis, pas avis juridique) :
   2026 et leurs copies), ajoutée ; la migration s'annule s'il reste un nom sous une forme connue.
 - Pour la PR 3 : à la suppression d'un compte, retirer `traded_to` / `received_from` / `partner_id`
   de `vip_cards_activity.metadata` et `reward_events.metadata` (identifiant orphelin, sans nom).
+
+## PR 3 : conception (2026-12-26)
+
+- Déclencheurs sur `profiles` (toutes les portes, purge de conservation comprise) :
+  `trg_keep_parental_consent_proof` (avant la cascade) et `trg_strip_deleted_profile_traces`.
+- Trou comblé : la liste des fichiers n'était écrite qu'à la fin ; coupée après l'effacement du
+  compte, la suppression la perdait. Elle est notée avant `auth.admin.deleteUser`.
+- Une ligne `requested` n'est reprise qu'après une heure (elle peut être en cours).
+- Une suppression en échec garde son IP un an au plus (réponse B), même si l'élève réussit ensuite.
+- Preuve rouge sans la migration ni le code : 11 tests sur 12 (le 12e vérifie qu'on ne touche pas
+  une demande récente).
+- Lignes déjà en base : rien dans cette PR, tout dans la PR 3 bis (accord de David).
+- `code-reviewer` (2026-12-26) : rien de bloquant. Corrigé : traces en échec aux listes de fichiers
+  vides relues sans fin, assertions `toMatchObject` sans valeur, compteur `interrupted`, durée
+  exacte dans la politique de confidentialité.
+- ⚠️ La politique v1.9 dit IP et navigateur effacés après une suppression réussie : vrai pour les
+  traces d'avant seulement une fois la PR 3 bis appliquée, à livrer avec le même `deploy:prod`.
+
+## PR 3 : reste de l'audit de sécurité (2026-12-26, corrigé)
+
+- **I1** : `partner_id` et `removed_by` retirés aussi des `metadata` ; seule la clé qui porte
+  l'identifiant effacé part. **I2** : politique de confidentialité complétée (échec : 1 an au plus ;
+  liste non fermée de ce qui survit).
+- **M1** : `account_deleted_at` en `date`. **M2** : liste des fichiers notée dans le `catch`.
+  **M3** : `auditId` au lieu de `userId` dans le journal du serveur une fois le compte effacé.
+  **M4** : tests ajoutés (purge de conservation, trace `requested` posée avant l'effacement).
+- Relecture finale (`security-auditor`) : rien de bloquant. Corrigé : compte effacé mais réponse perdue
+  → finie comme une réussite (profil relu), sinon l'IP restait un an.

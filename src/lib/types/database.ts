@@ -9868,6 +9868,28 @@ export type Database = {
 					}
 				];
 			};
+			parental_consent_proofs: {
+				Row: {
+					account_deleted_at: string;
+					consent_given_at: string;
+					id: string;
+					parent_email_hash: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					account_deleted_at?: string;
+					consent_given_at: string;
+					id?: string;
+					parent_email_hash: string;
+				};
+				Update: {
+					account_deleted_at?: string;
+					consent_given_at?: string;
+					id?: string;
+					parent_email_hash?: string;
+				};
+				Relationships: [];
+			};
 			parental_consents: {
 				Row: {
 					consent_given_at: string | null;
@@ -17511,6 +17533,10 @@ export type Database = {
 			abandon_multiplayer_match: { Args: { p_match_id: string; p_reason?: string }; Returns: Json };
 			abandon_tournament_game: { Args: { p_game_id: string }; Returns: boolean };
 			accept_proposal_atomic: { Args: { p_proposal_id: string; p_user_id: string }; Returns: Json };
+			account_deletion_files_pending: {
+				Args: { p_cleanup_result: Json; p_storage_removed_at: string };
+				Returns: boolean;
+			};
 			active_student_ids: {
 				Args: Record<PropertyKey, never>;
 				Returns: {

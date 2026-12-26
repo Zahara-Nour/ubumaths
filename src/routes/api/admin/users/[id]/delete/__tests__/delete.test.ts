@@ -57,7 +57,7 @@ const STUDENT = {
 
 type Event = Parameters<typeof DELETE>[0];
 
-function call(id: string, body: unknown): Promise<Response> {
+function call(id: string, body: unknown, locals: unknown = {}): Promise<Response> {
 	const request = new Request(`http://localhost/api/admin/users/${id}/delete`, {
 		method: 'DELETE',
 		headers: { 'content-type': 'application/json', 'user-agent': 'vitest' },
@@ -66,7 +66,7 @@ function call(id: string, body: unknown): Promise<Response> {
 	return DELETE({
 		request,
 		params: { id },
-		locals: {},
+		locals,
 		getClientAddress: () => '127.0.0.1'
 	} as unknown as Event) as Promise<Response>;
 }
@@ -101,6 +101,15 @@ describe('DELETE /api/admin/users/[id]/delete', () => {
 		mocks.rateLimit.mockResolvedValue(undefined);
 		mocks.maybeSingle.mockResolvedValue({ data: STUDENT, error: null });
 		mocks.deleteStudentAccount.mockResolvedValue(undefined);
+	});
+
+	test('prof en mode administration : la trace nomme la personne qui a cliqué', async () => {
+		const profId = '33333333-3333-4333-8333-333333333333';
+		await call(STUDENT_ID, { confirmationName: 'Zoé Martin' }, { user: { id: profId } });
+		expect(mocks.deleteStudentAccount).toHaveBeenCalledWith(
+			expect.anything(),
+			expect.objectContaining({ requestedBy: profId })
+		);
 	});
 
 	test('nominal : supprime l’élève, l’admin noté comme demandeur', async () => {

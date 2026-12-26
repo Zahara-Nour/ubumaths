@@ -12,7 +12,7 @@
 	<article class="prose max-w-none prose-slate dark:prose-invert">
 		<h1>Politique de confidentialité</h1>
 
-		<p class="lead text-muted-foreground">Dernière mise à jour : 23 décembre 2026 | Version 1.8</p>
+		<p class="lead text-muted-foreground">Dernière mise à jour : 26 décembre 2026 | Version 1.9</p>
 
 		<hr />
 
@@ -430,12 +430,36 @@
 							<td>90 jours après leur traitement, 1 an au plus après leur envoi</td>
 						</tr>
 						<tr>
+							<td>Trace de la suppression d'un compte</td>
+							<td>
+								1 an : dates, empreinte de l'adresse e-mail (jamais l'adresse), personne qui l'a
+								demandée depuis l'administration. Adresse IP et navigateur effacés dès que la
+								suppression a réussi ; si elle a échoué, 1 an au plus. Identifiant du compte et noms
+								de ses fichiers tant que la suppression n'est pas terminée. Trace gardée plus
+								longtemps seulement tant que des fichiers du compte restent à retirer
+							</td>
+						</tr>
+						<tr>
+							<td>Preuve de l'accord des parents, après la suppression du compte</td>
+							<td>
+								1 an : date de l'accord, date de la suppression, empreinte de l'adresse e-mail du
+								parent
+							</td>
+						</tr>
+						<tr>
 							<td>Logs techniques</td>
 							<td>30 jours</td>
 						</tr>
 					</tbody>
 				</table>
 			</div>
+			<p>
+				La suppression d'un compte est immédiate sur le site. Certaines traces lui survivent un
+				temps, notamment : les logs techniques (30 jours), le journal des modifications, vidé de ses
+				valeurs (60 jours), les fichiers qui n'ont pas pu être retirés aussitôt (nouvel essai chaque
+				dimanche), les sauvegardes de la base, jusqu'à leur remplacement par notre hébergeur, et les
+				courriels déjà envoyés, qui restent chez leurs destinataires.
+			</p>
 		</section>
 
 		<section>
