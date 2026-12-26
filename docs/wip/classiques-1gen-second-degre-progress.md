@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : conventions, plan et rangement écrits ; rédaction en cours.
-- **Prochaine action** : relire la rédaction, `pnpm fiche:verifier`, simulation, essai local, PR.
-- **En attente de David** : rien.
+- **État** : rédaction faite et relue (énoncés et corrigés, français et anglais), simulation et essai local réussis ; PR ouverte.
+- **Prochaine action** : après le merge et `git pull`, David lance `pnpm classiques:creer data/fiches/classiques-1gen-second-degre --publier` ; puis contrôle en base, PDF, clôture.
+- **En attente de David** : `--publier` (après le merge).
 - **Pièges** : ni discriminant, ni forme canonique, ni −b/(2a) à ce niveau ; axe par f(x) = c ou milieu des racines.
 - **Worktree** : `../ubumaths-wt-classiques-1gen-second-degre`, branche `feat/classiques-1gen-second-degre`.
 
@@ -28,7 +28,12 @@ status: en cours
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction (4 exercices, 4 variantes autonomes), pages relues
-- [ ] Simulation, essai local
-- [ ] PR
+- [x] Rédaction (4 exercices, 4 variantes autonomes), pages relues
+- [x] Simulation, essai local
+- [x] PR
 - [ ] `--publier` par David, contrôle en base et PDF
+
+## À regarder à la relecture
+
+- **Durées (variantes guidées, estimées, sans essai en classe)** : 50 à 60 min chacune ; « La courbe de Laffer » est la plus longue (pour alléger : couper 3) c), faire 5) b) à l'oral).
+- **Les plus délicats** : le coût c quelconque (« Le prix qui rapporte le plus », dernière question) ; la racine 160 hors de l'intervalle (« La courbe de Laffer », version autonome, question 3) a)).
