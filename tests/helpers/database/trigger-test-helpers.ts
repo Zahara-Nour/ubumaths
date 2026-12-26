@@ -164,10 +164,28 @@ export async function cleanupAllTestData(): Promise<void> {
 	// unique_school (name, city, country) constraint makes leftover schools
 	// collide across tests, so purge them here. FK-safe: profiles.school_id is
 	// ON DELETE SET NULL and classes.school_id is ON DELETE CASCADE.
-	try {
-		await serviceClient.from('schools').delete().eq('city', 'Testville');
-	} catch (error) {
-		console.debug('Cleanup schools:', error);
+	// Marché, AVANT les écoles : `deleteTestAuthUsers` efface les profils sans cascade et peut
+	// laisser échanges et verrous orphelins. L'école emporte alors l'annonce, l'échange de marché
+	// perd son `listing_id`, et `valid_trade_relations` refuse la purge de TOUTES les écoles ; un
+	// verrou resté fait échouer le passage suivant sur un doublon.
+	for (const [table, cle] of [
+		['marketplace_trades', 'initiator_id'],
+		['marketplace_locked_cards', 'student_id']
+	] as const) {
+		const { error } = await serviceClient
+			.from(table as never)
+			.delete()
+			.not(cle, 'is', null);
+		if (error) {
+			console.error(`[cleanupAllTestData] Purge de "${table}" impossible :`, error.message);
+		}
+	}
+	{
+		// Bruyant : une école restée fait échouer un AUTRE test, sur un doublon (CI, 2026-12-26)
+		const { error } = await serviceClient.from('schools').delete().eq('city', 'Testville');
+		if (error) {
+			console.error('[cleanupAllTestData] Purge des écoles impossible :', error.message);
+		}
 	}
 
 	// Mono-teacher: classes/evaluation_tasks no longer FK to profiles via teacher_id,

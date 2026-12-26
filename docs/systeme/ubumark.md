@@ -2394,15 +2394,17 @@ le bon chemin est plus long que le plus court ; au moins 6 cases, et 3 x 3 avec 
 `graine: N` : posée par le générateur (`avecGrainesTraverser`, chaînée après celles du labyrinthe et de
 la grille à rayer : sans bloc à traverser, aucun tirage de plus) ; sans elle, tirée du texte du bloc
 (hors `case:`). Accents facultatifs dans les clés. Les tailles et opérations refusées sont celles où
-presque aucun tirage ne convient ; mesuré le 2026-12-26 sur les 1 212 autres réglages : au pire
-1 tirage sur 90 (3 x 3, + × carré, distance, détour), pour 3 000 essais.
+presque aucun tirage ne convient, `carré` sans contrôle dès 12 cases compris ; mesuré le 2026-12-26 sur
+les 1 176 autres réglages : au pire 1 tirage sur 830 (4 x 4, + × carré, comparaison, détour), pour 20 000
+essais.
 
 Moteur (`utils/traverser-moteur.ts`) : `tirerTraverser(réglages, graine)` tire les cases (+ et − de 1 à
 9 ; × par −3, −2, −1, 2 ou 3 ; un ou deux carrés ; jamais un contrôle à l'entrée, un quart des cases au
 plus), un départ de −9 à 9 sauf 0, puis suit **tous** les chemins (`cheminsDeLaGrille`, 184 en 4 x 4) et
 garde une valeur demandée : atteinte par un seul chemin, différente du départ, sans aucune valeur
-au-delà de 100 en distance à 0 sur ce chemin (`TRAVERSER_VALEUR_MAX`), et, s'il y a des contrôles,
-qu'un autre chemin donnerait si aucun contrôle ne le bloquait (un contrôle au moins sert). Test à
+au-delà de 100 en distance à 0 sur ce chemin (`TRAVERSER_VALEUR_MAX`) ni de 200 ailleurs, impasses
+comprises, jusqu'au contrôle qui bloque (`TRAVERSER_EXPLORATION_MAX`), et, s'il y a des contrôles, dont le chemin en traverse
+un au moins, et qu'un autre chemin donnerait si aucun contrôle ne le bloquait (un contrôle au moins sert). Test à
 graine figée : le tirage ne doit pas changer (l'énoncé ne garde que la graine).
 
 Réponse (`utils/traverser-answer.ts`) : le chemin en texte, écrit comme celui du labyrinthe
@@ -3122,6 +3124,18 @@ boule coupée : sans équateur. `cotes:` écrit la **distance du plan** (pavé :
 `SECTION_COTE`, dans la face avant pour dessus / dessous), jamais les dimensions de la section ; noms IJKL
 posés en tournant autour du point jusqu'à ne toucher aucune étiquette (`overlaps`). Nom accessible : « coupé
 par un plan », noms de la section et distance — **jamais la nature de la section** (réponse de 3e-020).
+
+**Solide dans une boule** (outil n° 128, `solide-inscrit.test.ts`) — `forme: boule R` + `dedans: cylindre h`, `cone h` ou
+`cube` (`SolideSpec.inside`, type `SolideInside`) : le solide dont le bord touche la sphère ; rayon de la base (`insideBaseRadius`)
+et côté du cube calculés. Lecture à part (`parseInside`) : seules `sommets:`, `marquer:`, `cachees:` vont avec (`cotes: non` et
+`tourner: non` tolérées). `sommets:` : cylindre O H A (H centre de la base du haut, A sur son bord) ; cône S O H A (H et A sur la
+base, en bas) ; cube, ses huit sommets puis le centre facultatif. `marquer: triangle OHA` (cylindre, cône ; ordre libre).
+Erreurs : hauteur ≥ diamètre, trop plat ou trop fin (`insideUnreadable`), O et H confondus (cône de hauteur R, les deux nommés).
+Géométrie pure dans `utils/solide-inscrit.ts`, mise en scène par `insideScene` (`espace-solides.ts`) : **aucune fuyante, hauteurs
+raccourcies** (œil incliné de asin 0,3, cube tourné comme dans la vue droite), sinon le solide sortirait du contour de la
+boule. `SolideLine.tone` : `equateur` (gris fin), `dedans` (bleu, `SOLIDE_INSIDE_STROKE`), `triangle` (orange ; l'intérieur
+passe par `SolideScene.section`). Nom accessible : « Solide dans une boule, en perspective », puis le triangle ; jamais le nom
+du solide.
 
 **Points déclarés et vecteurs donnés** (chantier [solide-vecteur](../archive/wip/solide-vecteur-progress.md), lot 1,
 `solide-vecteurs.test.ts`) — polyèdres seulement, sommets nommés (`sommets:`) exigés. `points: I milieu AE, O

@@ -240,7 +240,7 @@
 	// ================================================================
 	const undoTooltip = $derived.by(() => {
 		if (undoMaxed) return `Maximum atteint (${maxUndoPerGame} par partie)`;
-		if (!canUndo) return 'Aucun coup a annuler';
+		if (!canUndo) return 'Aucun coup à annuler';
 		if (hasUndoCards) return 'Annuler le dernier coup (carte VIP)';
 		return `Annuler le dernier coup (${undoCostGidouilles}g)`;
 	});
@@ -266,7 +266,7 @@
 	);
 	const freezeTooltip = $derived.by(() => {
 		if (freezeMaxed) return `Maximum atteint (${maxFreezePerGame} par partie)`;
-		if (freezeActive) return 'Deja actif pour le prochain coup';
+		if (freezeActive) return 'Déjà actif pour le prochain coup';
 		if (hasFreezeCards) return 'Prochain coup sans nouvelle tuile (carte VIP)';
 		return `Prochain coup sans nouvelle tuile (${freezeCostGidouilles}g)`;
 	});
@@ -280,14 +280,14 @@
 
 	const jokerTooltip = $derived.by(() => {
 		if (jokerMaxed) return `Maximum atteint (${maxJokerPerGame} par partie)`;
-		if (!hasJokerTargets) return 'Aucune tuile eligible';
+		if (!hasJokerTargets) return 'Aucune tuile éligible';
 		if (hasJokerCards) return 'Tuile prend la valeur du plus grand voisin (carte VIP)';
 		return `Tuile prend la valeur du plus grand voisin (${jokerCostGidouilles}g)`;
 	});
 
 	const visionTooltip = $derived.by(() => {
 		if (visionMaxed) return `Maximum atteint (${maxVisionPerGame} par partie)`;
-		if (visionActive) return 'Vision deja active';
+		if (visionActive) return 'Vision déjà active';
 		if (hasVisionCards) return 'Voir le prochain spawn pendant 3 coups (carte VIP)';
 		return `Voir le prochain spawn pendant 3 coups (${visionCostGidouilles}g)`;
 	});
@@ -606,7 +606,7 @@
 														? 'border-purple-500 bg-purple-50 hover:border-purple-400 dark:bg-purple-950/20'
 														: 'border-amber-500 bg-amber-50 hover:border-amber-400 dark:bg-amber-950/20'
 											)}
-											aria-label="Fusion Forcee"
+											aria-label="Fusion Forcée"
 										>
 											<img
 												src={powerImg('2048-merge')}
@@ -620,7 +620,7 @@
 						</Tooltip.Trigger>
 						<Tooltip.Content>
 							<p class="max-w-48 text-sm">
-								{fusionMode ? 'Selectionnez 2 tuiles identiques' : fusionTooltip}
+								{fusionMode ? 'Sélectionnez 2 tuiles identiques' : fusionTooltip}
 							</p>
 						</Tooltip.Content>
 					</Tooltip.Root>
@@ -673,7 +673,7 @@
 						</Tooltip.Trigger>
 						<Tooltip.Content>
 							<p class="max-w-48 text-sm">
-								{jokerMode ? 'Cliquez une tuile a transformer' : jokerTooltip}
+								{jokerMode ? 'Cliquez une tuile à transformer' : jokerTooltip}
 							</p>
 						</Tooltip.Content>
 					</Tooltip.Root>

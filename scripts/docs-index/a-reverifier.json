@@ -4,27 +4,32 @@
 		{
 			"doc": "systeme/questions.md",
 			"verifie": "2026-12-13",
-			"count": 252
-		},
-		{
-			"doc": "systeme/base-de-donnees.md",
-			"verifie": "2026-12-10",
-			"count": 247
+			"count": 258
 		},
 		{
 			"doc": "systeme/ubumark.md",
 			"verifie": "2026-12-08",
-			"count": 245
+			"count": 255
+		},
+		{
+			"doc": "systeme/base-de-donnees.md",
+			"verifie": "2026-12-10",
+			"count": 249
 		},
 		{
 			"doc": "systeme/mathast/README.md",
 			"verifie": "2026-12-08",
-			"count": 221
+			"count": 223
 		},
 		{
 			"doc": "systeme/fiches-et-pdf.md",
 			"verifie": "2026-12-08",
-			"count": 143
+			"count": 146
+		},
+		{
+			"doc": "systeme/jeux-et-economie.md",
+			"verifie": "2026-12-08",
+			"count": 134
 		},
 		{
 			"doc": "systeme/cours-et-chapitres.md",
@@ -32,14 +37,9 @@
 			"count": 131
 		},
 		{
-			"doc": "systeme/jeux-et-economie.md",
-			"verifie": "2026-12-08",
-			"count": 122
-		},
-		{
 			"doc": "systeme/atelier.md",
 			"verifie": "2026-12-08",
-			"count": 106
+			"count": 109
 		},
 		{
 			"doc": "systeme/geometrie/README.md",
@@ -49,12 +49,12 @@
 		{
 			"doc": "systeme/surveillance-des-erreurs.md",
 			"verifie": "2026-12-08",
-			"count": 84
+			"count": 86
 		},
 		{
 			"doc": "systeme/exercices.md",
 			"verifie": "2026-12-08",
-			"count": 71
+			"count": 72
 		},
 		{
 			"doc": "systeme/mathast/panel-simplifications.md",
@@ -62,12 +62,12 @@
 			"count": 66
 		},
 		{
-			"doc": "systeme/srs.md",
+			"doc": "systeme/utilitaires-et-demos.md",
 			"verifie": "2026-12-08",
-			"count": 58
+			"count": 59
 		},
 		{
-			"doc": "systeme/utilitaires-et-demos.md",
+			"doc": "systeme/srs.md",
 			"verifie": "2026-12-08",
 			"count": 58
 		},
@@ -89,7 +89,7 @@
 		{
 			"doc": "systeme/evaluations.md",
 			"verifie": "2026-12-13",
-			"count": 33
+			"count": 37
 		},
 		{
 			"doc": "systeme/statistiques.md",
@@ -107,18 +107,23 @@
 			"count": 27
 		},
 		{
-			"doc": "systeme/outils-prof.md",
-			"verifie": "2026-12-08",
-			"count": 25
-		},
-		{
 			"doc": "pratiques/environnement-de-dev.md",
 			"verifie": "2026-12-08",
-			"count": 24
+			"count": 26
+		},
+		{
+			"doc": "systeme/outils-prof.md",
+			"verifie": "2026-12-08",
+			"count": 26
 		},
 		{
 			"doc": "systeme/buddy-palotins.md",
 			"verifie": "2026-12-15",
+			"count": 20
+		},
+		{
+			"doc": "systeme/grapheur.md",
+			"verifie": "2026-12-08",
 			"count": 20
 		},
 		{
@@ -127,14 +132,14 @@
 			"count": 20
 		},
 		{
+			"doc": "pratiques/tests.md",
+			"verifie": "2026-12-08",
+			"count": 19
+		},
+		{
 			"doc": "systeme/calculatrice.md",
 			"verifie": "2026-12-08",
 			"count": 18
-		},
-		{
-			"doc": "pratiques/tests.md",
-			"verifie": "2026-12-08",
-			"count": 17
 		},
 		{
 			"doc": "systeme/conformite/rgpd.md",
@@ -155,11 +160,6 @@
 			"doc": "systeme/mathast/tidy-spec.md",
 			"verifie": "2026-12-08",
 			"count": 15
-		},
-		{
-			"doc": "systeme/grapheur.md",
-			"verifie": "2026-12-08",
-			"count": 14
 		},
 		{
 			"doc": "systeme/conformite/consentement-parental.md",
@@ -247,12 +247,22 @@
 			"count": 6
 		},
 		{
+			"doc": "systeme/editeur-riche.md",
+			"verifie": "2026-12-08",
+			"count": 5
+		},
+		{
 			"doc": "pratiques/composants-ui.md",
 			"verifie": "2026-12-08",
 			"count": 4
 		},
 		{
 			"doc": "pratiques/evaluations.md",
+			"verifie": "2026-12-08",
+			"count": 4
+		},
+		{
+			"doc": "pratiques/git-workflow.md",
 			"verifie": "2026-12-08",
 			"count": 4
 		},
@@ -282,11 +292,6 @@
 			"count": 4
 		},
 		{
-			"doc": "systeme/editeur-riche.md",
-			"verifie": "2026-12-08",
-			"count": 4
-		},
-		{
 			"doc": "systeme/export-competences.md",
 			"verifie": "2026-12-08",
 			"count": 4
@@ -312,11 +317,6 @@
 			"count": 3
 		},
 		{
-			"doc": "pratiques/git-workflow.md",
-			"verifie": "2026-12-08",
-			"count": 3
-		},
-		{
 			"doc": "pratiques/nouveau-defi.md",
 			"verifie": "2026-12-20",
 			"count": 3
@@ -328,6 +328,11 @@
 		},
 		{
 			"doc": "systeme/atelier-syntaxe.md",
+			"verifie": "2026-12-08",
+			"count": 3
+		},
+		{
+			"doc": "systeme/dictionnaire.md",
 			"verifie": "2026-12-08",
 			"count": 3
 		},
@@ -353,11 +358,6 @@
 		},
 		{
 			"doc": "systeme/conformite/registre-sous-traitants.md",
-			"verifie": "2026-12-08",
-			"count": 2
-		},
-		{
-			"doc": "systeme/dictionnaire.md",
 			"verifie": "2026-12-08",
 			"count": 2
 		},

@@ -199,7 +199,9 @@ _Vérifié le 2026-12-08._
 > `/api/cron/deleted-account-files` tant que `account_deletion_audit.storage_removed_at` est nul
 > (purge C11 comprise, 2026-10-13). Lignes d'`audit_logs` de l'élève vidées de leurs valeurs, IP et
 > navigateur (D50), une seconde fois après l'effacement du compte (L218) ; `account_deletion_audit`
-> purgée à 1 an, sauf fichiers encore à retirer (D51), qui perdent alors IP et navigateur (L217).
+> purgée à 1 an, sauf fichiers encore à retirer (D51), qui perdent alors IP et navigateur (L217). Une suppression
+> réussie n'y laisse ni IP, ni navigateur, ni nom de fichier, et un accord parental donné laisse une
+> preuve d'un an dans `parental_consent_proofs` (2026-12-26).
 
 _Vérifié le 2026-12-08._
 

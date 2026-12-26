@@ -59,7 +59,10 @@ describe('confidentialité : durées de conservation appliquées', () => {
 		[
 			"Signalements de bug (et leur capture d'écran)",
 			'90 jours après leur traitement, 1 an au plus après leur envoi'
-		]
+		],
+		// Réponses B et D de David (2026-12-26), chantier admin-suppression-eleve.
+		["Trace de la suppression d'un compte", '1 an'],
+		["Preuve de l'accord des parents, après la suppression du compte", '1 an']
 	])('%s : %s', async (type, duree) => {
 		const screen = await render(Confidentialite);
 		await expect

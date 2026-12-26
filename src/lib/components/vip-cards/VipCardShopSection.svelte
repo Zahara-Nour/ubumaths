@@ -48,7 +48,7 @@
 	const sortOptions = [
 		{ value: 'price', label: 'Prix croissant' },
 		{ value: 'name', label: 'Nom A-Z' },
-		{ value: 'rarity', label: 'Rarete' }
+		{ value: 'rarity', label: 'Rareté' }
 	];
 
 	// Fetch shop cards from API (balance comes from studentCache)
@@ -222,7 +222,7 @@
 				type="single"
 				bind:value={selectedRarity}
 				items={[...RARITY_FILTER_OPTIONS]}
-				placeholder="Rarete"
+				placeholder="Rareté"
 			/>
 		</div>
 
@@ -252,17 +252,17 @@
 	{:else if error}
 		<div class="rounded-lg border border-destructive/50 bg-destructive/10 p-6 text-center">
 			<p class="text-destructive">{error}</p>
-			<Button onclick={fetchShopData} variant="outline" class="mt-4">Reessayer</Button>
+			<Button onclick={fetchShopData} variant="outline" class="mt-4">Réessayer</Button>
 		</div>
 	{:else if filteredCards.length === 0}
 		<div class="rounded-lg border bg-card p-12 text-center">
 			<ShoppingCart class="mx-auto h-12 w-12 text-muted-foreground" />
-			<h3 class="mt-4 text-lg font-semibold">Aucune carte trouvee</h3>
+			<h3 class="mt-4 text-lg font-semibold">Aucune carte trouvée</h3>
 			<p class="mt-2 text-sm text-muted-foreground">
 				{#if searchValue || selectedRarity !== 'all'}
 					Essayez de modifier vos filtres de recherche
 				{:else}
-					Aucune carte VIP n'est disponible a l'achat
+					Aucune carte VIP n'est disponible à l'achat
 				{/if}
 			</p>
 		</div>

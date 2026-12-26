@@ -10,10 +10,11 @@ _Mis à jour le 2026-12-26, les 52 chapitres sont écrits, tout est en brouillon
   (<https://claude.ai/artifact/FNME3eeVyjGm6B4FWMH5gm>), collection `avis` (`etat` ok ou revoir, `note`) ; corriger en une seule
   PR, report par `corriger.ts` (David), images de la page refaites, puis niveau suivant. Sources et carbone 14 de 1re spé : en
   base le 2026-12-26 (relu : 30 déjà à jour), page à jour.
-- **En attente de David** : la fin de sa relecture de 1re spé. Première note : « Le plus grand cylindre dans une sphère »
-  (`32dc3389`), ajouter une figure en perspective. Le bloc `figure` refuse les courbes, donc
-  les ovales (essayé) : David choisit le 2026-12-26 d'étendre `solide` (cylindre, cône, cube dans une boule), outil n° 128
-  d'[outils-manquants.md](outils-manquants.md), à mettre en prod **avant** de corriger l'exercice. Phase 0 à faire valider.
+- **En attente de David** : (1) la fin de sa relecture de 1re spé ; (2) `deploy:prod`, qui met en ligne l'outil n° 128 (#4686).
+  Première note : « Le plus grand cylindre dans une sphère » (`32dc3389`), ajouter une vue en perspective **avant** la coupe,
+  dans les 4 textes C04 (fr, en ; guidé, autonome), et adapter la phrase « La figure est une coupe… » : bloc ` ```solide `
+  `forme: boule 6`, `dedans: cylindre 9`, `sommets: O H A`, `marquer: triangle OHA`. Report en base **après** ce `deploy:prod`.
+  Question posée, sans réponse : un exercice sans avis dans la page de relecture compte-t-il comme bon, ou pas encore relu ?
 - **Chercher un doublon** : dans `exercise_versions.variations` ; `exercises.search_text` ne contient que le titre et la source.
 - **Pièges** : la base refuse la case « Hors programme » et un point du programme ensemble : retirer les points d'abord.
   Défauts du PDF contournés dans les textes : V372 à V374 (`v_nu_n`, `\phantom`, `\varphi`). Un même titre de fiche

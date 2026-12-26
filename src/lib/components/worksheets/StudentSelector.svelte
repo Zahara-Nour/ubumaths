@@ -116,7 +116,7 @@
 		try {
 			const response = await fetch(`/api/classes/${classId}/students`);
 			if (!response.ok) {
-				throw new Error(`Impossible de charger les eleves du ${lore.entities.class}`);
+				throw new Error(`Impossible de charger les élèves du ${lore.entities.class}`);
 			}
 			const data = await response.json();
 			classStudents = data.students ?? [];
@@ -139,7 +139,7 @@
 				`/api/worksheets/${worksheetId}/assignments/${assignmentId}/students`
 			);
 			if (!response.ok) {
-				throw new Error('Impossible de charger les eleves assignes');
+				throw new Error('Impossible de charger les élèves assignés');
 			}
 			const data = await response.json();
 			assignedStudents = data.students ?? [];
@@ -256,7 +256,7 @@
 		{#snippet child({ props })}
 			<Button {...props} variant="outline" class="gap-2">
 				<UserPlus class="h-4 w-4" />
-				Gerer les eleves
+				Gérer les élèves
 			</Button>
 		{/snippet}
 	</Dialog.Trigger>
@@ -265,10 +265,10 @@
 		<Dialog.Header>
 			<Dialog.Title class="flex items-center gap-2">
 				<Users class="h-5 w-5" />
-				Selectionner les eleves
+				Sélectionner les élèves
 			</Dialog.Title>
 			<Dialog.Description>
-				Cochez les eleves a qui vous souhaitez assigner cette feuille individuellement.
+				Cochez les élèves à qui vous souhaitez assigner cette feuille individuellement.
 			</Dialog.Description>
 		</Dialog.Header>
 
@@ -278,7 +278,7 @@
 				<Search class="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
 				<Input
 					type="text"
-					placeholder="Rechercher un eleve..."
+					placeholder="Rechercher un élève..."
 					bind:value={searchQuery}
 					class="pl-10"
 				/>
@@ -296,17 +296,17 @@
 					<div class="py-8 text-center">
 						<p class="text-destructive">{loadError}</p>
 						<Button variant="outline" size="sm" onclick={fetchClassStudents} class="mt-4">
-							Reessayer
+							Réessayer
 						</Button>
 					</div>
 				{:else if classStudents.length === 0}
 					<div class="py-12 text-center text-muted-foreground">
 						<Users class="mx-auto h-12 w-12 opacity-50" />
-						<p class="mt-2">Aucun eleve dans ce {lore.entities.class}</p>
+						<p class="mt-2">Aucun élève dans ce {lore.entities.class}</p>
 					</div>
 				{:else if filteredStudents.length === 0}
 					<div class="py-8 text-center text-muted-foreground">
-						<p>Aucun eleve ne correspond a la recherche</p>
+						<p>Aucun élève ne correspond à la recherche</p>
 					</div>
 				{:else}
 					<div class="space-y-1">
@@ -335,7 +335,7 @@
 			<!-- Summary -->
 			{#if assignedStudents.length > 0}
 				<div class="border-t pt-3 text-sm text-muted-foreground">
-					{assignedStudents.length} eleve(s) assigne(s) individuellement
+					{assignedStudents.length} élève(s) assigné(s) individuellement
 				</div>
 			{/if}
 		</div>

@@ -2,16 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26 : chantier ouvert, relevé fait, PR 1 (le bloc) mergée._
+_Mis à jour le 2026-12-26 : Q13 et Q14 tranchées et appliquées, PR 2 mergée (#4688), mise en prod attendue._
 
-- **État** : étape 1 (le bloc ` ```traverser `) mergée le 2026-12-26 (#4657). Pas encore en prod.
-- **Prochaine action** : PR 2, les modèles, avec sa propre phase 0 (niveaux, points du programme, coups de pouce) ;
-  montrer d'abord un échantillon de grilles à David, avec les deux points « à regarder » de la fin du journal.
-- **En attente de David** : rien.
-- **Maquette jouable** (page privée de David) : <https://claude.ai/artifact/XbpcLkrpgbyKQHQrq8Qxs8>.
-- **Pièges** : `pnpm test:verifs <sujet>` dans un worktree du même nom joue toute la suite : écrire
-  `'verifs/<fichier>\.spec'`.
-- **Worktree** : aucun (retiré au merge) ; en ouvrir un pour la PR 2.
+- **État** : bloc en prod (0.182.0) avec l'**ancien** tirage. PR 2 mergée (#4688) : règles de tirage de plus
+  et 6 modèles en fichiers (`scripts/questions/traverser-modeles/`), pas encore en base.
+- **En attente de David** : le `deploy:prod` qui livre la PR 2, **puis seulement** les brouillons :
+  `pnpm tsx scripts/create-questions.ts --dir scripts/questions/traverser-modeles --publier`.
+- **Prochaine action** (après les brouillons) : migration de rangement, relecture dans `/dev/modeles`, publication.
+  Sans attendre : phase 0 de la PR 3, la récréation (nouveau worktree).
+- **Pièges** : pas de brouillons avant cette mise en prod (l'ancien tirage donne d'autres grilles que les
+  `testSpecs`) ; `test:verifs` : écrire `'verifs/<fichier>\.spec'`, pas `peages`.
+- **Worktree** : aucun (retiré au merge) ; en créer un neuf pour la suite.
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 2 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
@@ -134,3 +135,90 @@ Questions à David, une par une :
 - **À montrer à David avec l'échantillon (PR 2)** : dans la moitié des grilles à contrôles, le bon chemin ne traverse
   aucun contrôle (celui-ci sert parce qu'il ferme un autre chemin). C'est la règle validée, mais pour « comparer des
   relatifs » il vaudrait peut-être mieux en exiger un sur le bon chemin.
+
+## PR 2 : les modèles, phase 0 (ouverte le 2026-12-26)
+
+**Relevé des points (prod, lecture seule)** : tous ont déjà des modèles publiés, ces grilles sont des défis en plus.
+
+| Point | Libellé                                             | Modèles publiés (niveaux pris) |
+| ----- | --------------------------------------------------- | ------------------------------ |
+| 5-023 | Enchainer additions et soustractions de relatifs    | 4 (1, 4)                       |
+| 4-003 | Calculer un enchainement d'opérations avec relatifs | 7 (1, 3, 4)                    |
+| 4-060 | Appliquer un programme de calcul à un nombre donné  | 3 (1)                          |
+| 2-246 | Inéquation du type \|x − a\| ⩽ r                    | 3 (1, 2)                       |
+| 2-420 | Distance entre deux nombres réels                   | 3 (1, 2, 9)                    |
+
+**Mesures** (1 000 graines par ligne). « Exploration » : plus grande distance à 0 rencontrée en essayant tous les
+chemins, arrêtés au contrôle qui bloque. Dernière colonne : contrôle sur le bon chemin **et** exploration ⩽ 200.
+
+| Grille                               | Contrôle sur le bon chemin | Exploration ⩽ 200 | Les deux |
+| ------------------------------------ | -------------------------- | ----------------- | -------- |
+| 3 × 3, + −                           | sans objet                 | 100 %             |          |
+| 3 × 3, + − ×                         | sans objet                 | 80 %              |          |
+| 4 × 3, + − ×                         | sans objet                 | 50 %              |          |
+| 3 × 3, + − ×, comparaison            | 33 %                       | 96 %              | 32 %     |
+| 4 × 3, + − ×, comparaison            | 52 %                       | 83 %              | 43 %     |
+| 3 × 3, + − ×, distance               | 23 %                       | 98 %              | 22 %     |
+| 4 × 3, + − × carré, distance         | 41 %                       | 30 %              | 15 %     |
+| 4 × 4, + − × carré, distance, détour | 56 %                       | 9 %               | 7 %      |
+
+Aucun modèle en prod ne contient ` ```traverser ` (compté le 2026-12-26) : le tirage peut changer avant la PR 2.
+
+**Questions à David, une par une**
+
+- **Q9** : le bon chemin doit-il passer par un contrôle au moins ? → **Oui (David, 2026-12-26)**, dans toute grille
+  qui a des contrôles.
+- **Q10** : borner aussi les nombres hors du bon chemin ? → **Oui, 200 sur tous les chemins (David, 2026-12-26)**.
+  Mesuré avec Q9 et Q10 (20 000 essais par ligne) : tous les réglages du lot ci-dessous gardent au moins 2 % des
+  essais, 1 ms par grille au plus ; 4 × 4 avec carrés compris (2,6 %). Le plus dur (3 × 3, + × carré, distance,
+  détour) tombe à 0,45 %, soit 2 échecs sur un million en 3 000 essais : refaire la mesure de tous les réglages,
+  puis refuser ou augmenter les essais.
+- **Q11** : le lot. → **Ces 6 modèles (David, 2026-12-26)** ; « multiple » dans aucun, plus tard.
+
+  | Modèle                  | Niveau | Point | Variations   | Cases                  | Niv. | Durée |
+  | ----------------------- | ------ | ----- | ------------ | ---------------------- | ---- | ----- |
+  | Relatifs, petite grille | 5e     | 5-023 | 3 × 3, 4 × 3 | + −                    | 5    | 3 min |
+  | Relatifs, grande grille | 5e     | 5-023 | 4 × 3, 4 × 4 | + −, comparaisons      | 6    | 5 min |
+  | Produits, petite grille | 4e     | 4-003 | 3 × 3, 4 × 3 | + − ×                  | 5    | 3 min |
+  | Produits, grande grille | 4e     | 4-003 | 4 × 3, 4 × 4 | + − ×, comparaisons    | 6    | 5 min |
+  | Distances, petite       | 2de    | 2-246 | 3 × 3, 4 × 3 | + − ×, distances       | 3    | 3 min |
+  | Distances, grande       | 2de    | 2-246 | 4 × 3, 4 × 4 | + − × carré, distances | 4    | 5 min |
+
+- **Q12** : les textes. → **Validés (David, 2026-12-26)**.
+  - Énoncé (les 6) : « Trouve le chemin qui donne la valeur demandée à la sortie. Pars de la case en haut à gauche,
+    passe d'une case à sa voisine et sors par la case en bas à droite. Chaque case sert une fois au plus. » ; avec
+    contrôles, en plus : « Une case « passe si » ne change pas le nombre : elle le laisse passer ou le bloque. »
+  - Coup de pouce sans contrôle : partir de la sortie (« quel nombre doit arriver dans la dernière case ? »).
+  - Avec comparaisons : le même, plus calculer son nombre avant d'entrer dans une case « passe si ».
+  - Avec distances : « |x − 2| < 5 » se lit « x est à moins de 5 de 2 », donc entre −3 et 7.
+  - Corrigé : la méthode, un exemple fixe, puis la grille résolue, ajoutée par le bloc.
+
+## PR 2 : écriture (2026-12-26)
+
+- **Tirage** : Q9 et Q10 dans `essayerTraverser` ; « tous les chemins » = les chemins complets, jusqu'au contrôle qui
+  bloque (une impasse n'est pas comptée). Tests rouges d'abord (7), puis verts.
+- **Mesure des 1 212 réglages** : `carré` sans contrôle dès 12 cases ne convient presque jamais (moins de 0,1 %, zéro
+  en 4 × 4) → refusé à l'écriture (36 réglages). Les 1 176 autres : au pire 0,27 % (4 × 4, + × carré, comparaison) ;
+  essais portés de 3 000 à 10 000 (50 ms au plus pour ce réglage).
+- **Modèles** : `docs/wip/questions/lot-traverser.py` ; simulation de `create-questions` : 6 verts, 36 specs.
+- **Vu à l'écran** (iPhone SE, banc de la carte, trois modèles posés provisoirement) : 4 × 3 en saisie, corrigés juste,
+  faux et vide, textes de correction. Pas vus : les coups de pouce et les grilles 4 × 4 de ces modèles.
+- Cas `traverser` du banc recalé sur la nouvelle grille ; il reste « inventé » jusqu'à la publication d'un vrai modèle.
+
+## Revue de la PR 2 (Opus, 2026-12-26) : aucun bloquant
+
+- **Q13 → oui (David, 2026-12-26 : « je suis tes reco »)** : coup de pouce et corrigé des distances n'expliquent que `|x − 2|`, alors que 63 à 86 % des
+  grilles de 2de ont une case comme `|x + 3| < 5`. Reco : ajouter « `|x + 3| < 5` : x + 3 = x − (−3), donc x est à
+  moins de 5 de −3 : strictement entre −8 et 2 ». Textes validés en Q12, donc à David de trancher.
+- **Q14 → oui (David, 2026-12-26)** : la limite de 200 ne compte pas les impasses (tracés qui ne peuvent plus atteindre la sortie).
+  En comptant tout, elle est dépassée dans 63 grilles sur 300 (4 × 3) et 118 (4 × 4) du modèle 06, jusqu'à
+  57 millions ; modèle 04 : 9 et 21. David avait dit oui à « tous les chemins ». Reco : borner aussi les impasses, si
+  la mesure de tous les réglages le permet.
+- **Corrigé** : « strictement entre −3 et 7 » (coup de pouce, 3e exemple du catalogue) ; dire l'exception des
+  impasses dans le catalogue, `ubumark.md` et la JSDoc de `tirerTraverser` si elle reste ; pire réglage mal nommé : sur
+  300 000 tirages, 0,29 % pour 4 × 4, + × carré, comparaison et multiple, détour.
+- **Appliqué (2026-12-26)** : `explorationTenue` borne à 200 tout ce que l'élève peut parcourir, impasses comprises.
+  Remesuré sur les 1 176 réglages : au pire 0,12 % des tirages conviennent (4 × 4, + × carré, comparaison, détour ;
+  200 000 tirages) → 20 000 essais au lieu de 10 000 (environ 70 ms au pire). 0 grille au-delà de 200 sur les 1 800 tirées
+  des modèles 03, 04 et 06. Coup de pouce et corrigé des distances expliquent `|x + 3| < 5`. Les 6 modèles vus en
+  375 px (grande grille de chacun, coup de pouce ouvert, corrigé) : rien ne déborde, 0 erreur console.

@@ -125,14 +125,14 @@
 	 */
 	function validateTypst(typstContent: string): string | null {
 		if (!typstContent.trim()) {
-			return 'Le template ne peut pas etre vide';
+			return 'Le template ne peut pas être vide';
 		}
 
 		// Check for unclosed brackets
 		const openBrackets = (typstContent.match(/\[/g) || []).length;
 		const closeBrackets = (typstContent.match(/\]/g) || []).length;
 		if (openBrackets !== closeBrackets) {
-			return `Crochets non equilibres: ${openBrackets} ouverts, ${closeBrackets} fermes`;
+			return `Crochets non équilibrés: ${openBrackets} ouverts, ${closeBrackets} fermés`;
 		}
 
 		// Check for unclosed curly braces (excluding placeholders)
@@ -140,14 +140,14 @@
 		const openBraces = (contentWithoutPlaceholders.match(/\{/g) || []).length;
 		const closeBraces = (contentWithoutPlaceholders.match(/\}/g) || []).length;
 		if (openBraces !== closeBraces) {
-			return `Accolades non equilibrees: ${openBraces} ouvertes, ${closeBraces} fermees`;
+			return `Accolades non équilibrées: ${openBraces} ouvertes, ${closeBraces} fermées`;
 		}
 
 		// Check for unclosed parentheses
 		const openParens = (typstContent.match(/\(/g) || []).length;
 		const closeParens = (typstContent.match(/\)/g) || []).length;
 		if (openParens !== closeParens) {
-			return `Parentheses non equilibrees: ${openParens} ouvertes, ${closeParens} fermees`;
+			return `Parenthèses non équilibrées: ${openParens} ouvertes, ${closeParens} fermées`;
 		}
 
 		// Check for invalid placeholder syntax
@@ -285,9 +285,9 @@
 	<!-- Toolbar with placeholder buttons -->
 	<Card.Root>
 		<Card.Header class="pb-3">
-			<Card.Title class="text-sm font-medium">Inserer un placeholder</Card.Title>
+			<Card.Title class="text-sm font-medium">Insérer un placeholder</Card.Title>
 			<Card.Description>
-				Cliquez sur un placeholder pour l'inserer a la position du curseur
+				Cliquez sur un placeholder pour l'insérer à la position du curseur
 			</Card.Description>
 		</Card.Header>
 		<Card.Content>
@@ -360,7 +360,7 @@
 			{#if usedPlaceholders.length > 0}
 				<Separator class="my-3" />
 				<div class="flex items-center gap-2">
-					<span class="text-xs text-muted-foreground">Utilises:</span>
+					<span class="text-xs text-muted-foreground">Utilisés:</span>
 					<div class="flex flex-wrap gap-1">
 						{#each usedPlaceholders as key (key)}
 							<Badge variant="secondary" class="text-xs">
@@ -378,11 +378,11 @@
 		<Tabs.List class="grid w-full grid-cols-2">
 			<Tabs.Trigger value="editor" class="gap-2">
 				<Code2 class="h-4 w-4" />
-				Editeur
+				Éditeur
 			</Tabs.Trigger>
 			<Tabs.Trigger value="preview" class="gap-2">
 				<Eye class="h-4 w-4" />
-				Apercu
+				Aperçu
 			</Tabs.Trigger>
 		</Tabs.List>
 
@@ -433,7 +433,7 @@
 			<Card.Root>
 				<Card.Header class="pb-2">
 					<div class="flex items-center justify-between">
-						<Card.Title class="text-sm">Apercu avec donnees exemple</Card.Title>
+						<Card.Title class="text-sm">Aperçu avec données exemple</Card.Title>
 						<Button
 							variant="ghost"
 							size="sm"
@@ -459,7 +459,7 @@
 						<div class="flex items-center justify-center py-12">
 							<div class="space-y-3 text-center">
 								<Loader2 class="mx-auto h-8 w-8 animate-spin text-primary" />
-								<p class="text-sm text-muted-foreground">Chargement du generateur PDF...</p>
+								<p class="text-sm text-muted-foreground">Chargement du générateur PDF...</p>
 							</div>
 						</div>
 					{:else if typstError && !typst}
@@ -472,7 +472,7 @@
 									<p class="mt-1 text-sm text-muted-foreground">{typstError}</p>
 									<Button variant="outline" size="sm" class="mt-3" onclick={retryLoadTypst}>
 										<RefreshCw class="mr-2 h-4 w-4" />
-										Reessayer
+										Réessayer
 									</Button>
 								</div>
 							</div>
@@ -512,13 +512,13 @@
 						<div class="rounded-lg border bg-white p-4 dark:bg-zinc-950">
 							<pre
 								class="font-mono text-xs leading-relaxed whitespace-pre-wrap text-foreground">{renderedPreview ||
-									'Cliquez sur "Actualiser" pour generer l\'apercu'}</pre>
+									'Cliquez sur "Actualiser" pour générer l\'aperçu'}</pre>
 						</div>
 					{/if}
 
 					<!-- Sample data used -->
 					<div class="mt-4 space-y-2">
-						<Label class="text-xs text-muted-foreground">Donnees utilisees pour l'apercu:</Label>
+						<Label class="text-xs text-muted-foreground">Données utilisées pour l'aperçu:</Label>
 						<div class="grid gap-2 text-xs sm:grid-cols-2 md:grid-cols-3">
 							{#each Object.entries(previewData).slice(0, 9) as [key, value] (key)}
 								<div class="rounded border bg-muted/50 px-2 py-1">
