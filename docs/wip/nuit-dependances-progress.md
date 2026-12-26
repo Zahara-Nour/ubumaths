@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-- **État** (2026-12-26) : #4660 mergée (relance de nuit, bilan, fausse majeure). Mergées aussi : #3534 `chalk`, #4376 failles, #4466 `es-toolkit`, #3531 `@eslint/compat` ; #3533 `dotenv` : merge lancé, CI presque finie.
+- **État** (2026-12-26) : #4660 mergée (relance de nuit, bilan, fausse majeure). Mergées aussi : #3534 `chalk`, #4376 failles, #4466 `es-toolkit`, #3531 `@eslint/compat`, #3533 `dotenv`.
 - **Prochaine action** : lire le bilan de la nuit du 27 (`pnpm nuit`, bloc « Mises à jour ») ; s'il est bon, archiver ce journal.
 - **Hors de ce chantier** : #4201 (27 mises à jour groupées) a de vraies erreurs de types et un test de graphique rouge (`StatChart`), à traiter à part.
 - **En attente de David** : rien.
