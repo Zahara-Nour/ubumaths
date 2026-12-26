@@ -212,6 +212,9 @@ Trigger `trigger_log_gidouilles_to_events` → `log_gidouilles_activity_to_event
 | `> 0` | `earned`   |
 | `≤ 0` | `spent`    |
 
+Échange entre élèves : `counterpart_id` (partenaire) est recopié, jamais son nom
+(`20261226115638`).
+
 _Vérifié le 2026-12-08._
 
 ---
