@@ -1,0 +1,19 @@
+{
+	"fiche": "Probabilités conditionnelles · Pour aller plus loin",
+	"fiche_en": "Conditional probability · Going further",
+	"sections": [
+		{ "id": "S1", "title": "Au-delà du programme", "position": 1, "en": "Beyond the syllabus" }
+	],
+	"exercises": [
+		{
+			"key": "P01",
+			"section": "S1",
+			"title": "Jouer au hasard, la meilleure stratégie ?",
+			"en_title": "Playing at random: the best strategy?",
+			"category": "recherche",
+			"noeuds": ["independance", "arbres", "epreuves", "droite"],
+			"themes": ["Probabilités conditionnelles", "Fonctions affines", "Optimisation"],
+			"note": "Théorie des jeux (stratégie mixte, stratégie prudente, équilibre) : au programme d'aucune classe de lycée. L'énoncé définit chaque mot avant de s'en servir ; le reste se fait avec un arbre, l'indépendance et des fonctions affines, connus en 1re générale."
+		}
+	]
+}
