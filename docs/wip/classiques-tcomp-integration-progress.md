@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : conventions, plan et rangement écrits ; rédaction des deux fiches en cours.
-- **Prochaine action** : relire les pages, simuler (`pnpm classiques:creer`), essai local, PR.
-- **En attente de David** : rien.
+- **État** : les deux fiches sont écrites, relues page par page (deux langues) ; simulation prod et essai local passés.
+- **Prochaine action** : merger la PR, puis contrôle en base et PDF (`scripts/fiches/regen-depuis-base.ts`) après l'écriture.
+- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-tcomp-integration --publier`.
 - **Pièges** : ni intégration par parties, ni dérivée de √u, ni volume par intégrale sans l'expliquer ; `fiche:verifier` depuis le worktree :
   `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais `git add -f` un dossier entier (PDF et PNG).
 - **Worktree** : `../ubumaths-wt-classiques-tcomp-integration`, branche `feat/classiques-tcomp-integration`.
@@ -30,8 +30,23 @@ status: en cours
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction « Grands classiques » (4 exercices, 4 variantes autonomes), pages relues
-- [ ] Rédaction « Pour aller plus loin » (1 exercice, 1 variante autonome), pages relues
-- [ ] Simulation, essai local
+- [x] Rédaction « Grands classiques » (4 exercices, 4 variantes autonomes), pages relues
+- [x] Rédaction « Pour aller plus loin » (1 exercice, 1 variante autonome), pages relues
+- [x] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
+
+## À regarder à la relecture (David)
+
+- **Tonneaux de Kepler**, version guidée : 19 sous-questions. Pour alléger, couper d'abord 5) d).
+- **Approcher π**, version guidée : longue. À couper d'abord : la question 6 (cordes et tangentes), ou 4) c).
+- **Aire sous l'hyperbole**, version guidée : 2) c) est la question la plus abstraite de la fiche.
+- **Indice de Gini** : 15 sous-questions en version guidée ; la question 5 de la version autonome en réunit quatre.
+- Mise en page : le tableau de l'Insee est coupé entre deux colonnes du PDF, avec son en-tête répété.
+
+## Écarts au plan
+
+- Hyperbole : Brouncker absent de la version autonome ; borne basse 0,634 (arrondie par défaut).
+- Approcher π : on admet que l'arc est sous ses tangentes et que la fonction est continue ; environ 185 000 rectangles.
+- Gini : x e^(x−1) absent de la version autonome ; cas n = 20 ajouté pour interpréter la limite.
+- Surplus : la question « Compter » est absente de la version autonome.
