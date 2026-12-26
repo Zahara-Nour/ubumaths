@@ -345,11 +345,16 @@ async function episodes(contactId: string) {
 	}[];
 }
 
+/**
+ * Courriel parti `quand` ; `null` = maintenant, à l'heure de la BASE. Un jeton ne vaut que si son
+ * courriel suit le lien, daté par la base à la microseconde : l'heure de Node, tronquée à la
+ * milliseconde, peut tomber juste avant (rouge de CI du 2026-12-26).
+ */
 async function journal(
 	eleve: string,
 	contactId: string,
 	kind: string,
-	quand: string,
+	quand: string | null,
 	accessHash: string | null = null
 ) {
 	await insertId('parent_notifications', {
@@ -357,7 +362,7 @@ async function journal(
 		contact_id: contactId,
 		kind,
 		status: 'sent',
-		created_at: quand,
+		...(quand === null ? {} : { created_at: quand }),
 		access_token_hash: accessHash
 	});
 }
@@ -629,7 +634,7 @@ describe('carnet de liaison — courriels d’exception (base locale)', () => {
 			const eleve = await nouvelEleve('Sacha', classId);
 			const p = await parentConfirme(eleve.id, `p-sacha@${DOMAINE}`);
 			const jeton = nouveauJeton();
-			await journal(eleve.id, p.contactId, 'exception', ilYA(0), sha256(jeton));
+			await journal(eleve.id, p.contactId, 'exception', null, sha256(jeton));
 
 			const { data: carnet, error } = await service.rpc('get_carnet_by_token', {
 				p_token: jeton
@@ -670,7 +675,7 @@ describe('carnet de liaison — courriels d’exception (base locale)', () => {
 			const eleve = await nouvelEleve('Timéo', classId);
 			const p = await parentConfirme(eleve.id, `p-timeo@${DOMAINE}`);
 			const jeton = nouveauJeton();
-			await journal(eleve.id, p.contactId, 'exception', ilYA(0), sha256(jeton));
+			await journal(eleve.id, p.contactId, 'exception', null, sha256(jeton));
 			await couperPartage(eleve.id);
 			const { data } = await service.rpc('get_carnet_by_token', { p_token: jeton });
 			expect(data).toBeNull();
@@ -731,7 +736,7 @@ describe('carnet de liaison — courriels d’exception (base locale)', () => {
 		it('l’empreinte du jeton n’est lisible ni par le professeur ni par l’élève', async () => {
 			const eleve = await nouvelEleve('Ulysse', classId);
 			const p = await parentConfirme(eleve.id, `p-ulysse@${DOMAINE}`);
-			await journal(eleve.id, p.contactId, 'exception', ilYA(0), sha256(nouveauJeton()));
+			await journal(eleve.id, p.contactId, 'exception', null, sha256(nouveauJeton()));
 
 			const prof = await teacher
 				.from('parent_notifications')
