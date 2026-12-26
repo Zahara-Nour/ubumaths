@@ -359,6 +359,7 @@ const RULE_CATEGORY_MAP: ReadonlyMap<string, PedagogicalSimplifyCategory> = new 
 	// rule lives in `powers.ts`.
 	['sqrt-square', 'radicaux'],
 	['square-sqrt', 'radicaux'],
+	['even-power-sqrt', 'radicaux'],
 	['half-power-of-square', 'radicaux'],
 	// normalize-side radical steps
 	// √(AB²) = AB : une longueur est positive (lot Q-F, 2026-10-12)
@@ -409,7 +410,9 @@ const RULE_CATEGORY_MAP: ReadonlyMap<string, PedagogicalSimplifyCategory> = new 
 	['tidy-collect-like-terms', 'combinaison-termes-semblables'],
 	['tidy-simplify-signs', 'combinaison-termes-semblables'],
 	['tidy-sort-terms', 'combinaison-termes-semblables'],
+	['tidy-sort-numbers', 'combinaison-termes-semblables'],
 	['tidy-number-first', 'combinaison-termes-semblables'],
+	['tidy-without-i-first', 'combinaison-termes-semblables'],
 	['tidy-merge-factors', 'puissances'],
 	['tidy-extract-radicals', 'radicaux'],
 	['tidy-power-to-root', 'radicaux'],

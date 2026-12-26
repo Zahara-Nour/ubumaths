@@ -75,8 +75,8 @@ describe('tidy garde l’écriture d’un facteur sous deux barres', () => {
 		expect(toLatex(tidy(parseCustom(input)))).toBe(latex);
 	});
 
-	it('deux termes gardés ne se regroupent pas (ce serait simplifier)', () => {
-		expect(t('1/(1/x)+1/(1/x)')).toBe(kept('1/(1/x)+1/(1/x)'));
+	it('deux termes gardés se regroupent, la barre reste (L67, David 2026-12-26)', () => {
+		expect(t('1/(1/x)+1/(1/x)')).toBe(kept('2/(1/x)'));
 		expect(run('1/(1/x)+1/(1/x)')).toEqual({ result: '2x', conditions: ['x ≠ 0'] });
 	});
 

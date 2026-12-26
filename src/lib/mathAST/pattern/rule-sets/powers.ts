@@ -38,6 +38,45 @@ import type { Rule, MatchBindings, SumPatternElement } from '../types';
 import { isMathNodeBinding } from '../types';
 
 /**
+ * `(√a)⁴ = a²`, `(√a)⁶ = a³` : l'exposant pair au-delà de 2 (V79). Un nombre sous la
+ * racine se calcule ailleurs (`(√2)⁴ = 4`). Le domaine a ⩾ 0 se perd, comme par
+ * `square-sqrt` : hors de `powerRules`, seul `.simplifier` la joue, en dernier
+ * (`pedagogical-simplify/finish.ts`) — sinon une dérivée ne regroupait plus ses
+ * termes (`2(√x)⁴ + x²`).
+ */
+export const evenPowerOfSqrt: Rule = createRule(
+	P.pow(P._('root', P.custom(isPlainSqrt, 'racine carrée')), P._('n', P.isEven())),
+	(bindings) => {
+		const root = getBindingNode(bindings, 'root');
+		const half = halfAbove(getBindingNode(bindings, 'n'));
+		// Inatteignable : la contrainte et `condition` ont déjà exigé les deux.
+		if (root === null || !isFunction(root) || half === null) {
+			throw new Error('even-power-sqrt: racine ou exposant absent');
+		}
+		return superscript(root.args[0], number(half.toString()));
+	},
+	{
+		name: 'even-power-sqrt',
+		condition: (bindings) => {
+			const root = getBindingNode(bindings, 'root');
+			return (
+				root !== null &&
+				isFunction(root) &&
+				extractRational(root.args[0]) === null &&
+				halfAbove(getBindingNode(bindings, 'n')) !== null
+			);
+		}
+	}
+);
+
+/** La moitié d'un exposant entier pair supérieur à 2, `null` sinon. */
+function halfAbove(exponent: MathNode | null): bigint | null {
+	const value = exponent === null ? null : extractExactRational(exponent);
+	if (value === null || value.d !== 1n || value.n <= 2n || value.n % 2n !== 0n) return null;
+	return value.n / 2n;
+}
+
+/**
  * `(aᵐ)ⁿ` avec m entier pair, n non entier, et a de signe inconnu : aᵐ est
  * positif même pour a < 0, a^{mn} ne l'est pas — `(x²)^{1/2}` vaut |x|,
  * `(x²)^{3/2}` vaut |x|³. Une base positive connue (`e`, `2`) n'y perd rien.

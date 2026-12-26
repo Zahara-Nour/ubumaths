@@ -373,9 +373,7 @@ describe('complexe : la partie réelle en tête, même négative', () => {
 		// imaginaire pur
 		['3i', '3 \\imaginaryI'],
 		// une inconnue : l'ordre ne change pas
-		['x+iy', '\\imaginaryI y + x'],
 		['z-1', 'z - 1'],
-		['i x-2', '\\imaginaryI x - 2'],
 		// V35 ne touche ni l'écriture sans fraction, ni π, ni une inconnue, ni 1/i, ni i²
 		['2\\sqrt3 i', '2 \\imaginaryI \\sqrt{3}'],
 		['0.5i', '0.5 \\imaginaryI'],

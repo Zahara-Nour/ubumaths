@@ -84,7 +84,7 @@ describe('tidy raconte — les gestes', () => {
 		expect(resultat).toBe('3+sqrt(2)+sqrt(3)');
 		expect(etapes).toEqual([
 			{ regle: 'tidy-number-first', avant: 'sqrt(3)+3+sqrt(2)', apres: '3+sqrt(3)+sqrt(2)' },
-			{ regle: 'tidy-sort-terms', avant: '3+sqrt(3)+sqrt(2)', apres: '3+sqrt(2)+sqrt(3)' }
+			{ regle: 'tidy-sort-numbers', avant: '3+sqrt(3)+sqrt(2)', apres: '3+sqrt(2)+sqrt(3)' }
 		]);
 	});
 

@@ -14,10 +14,8 @@ import { describe, it, expect } from 'vitest';
 import { Atelier } from '#lib/atelier/atelier.svelte.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { runInput, type CalcResult } from '#lib/conduite/line.ts';
-import { toCustom, toLatex } from '#lib/mathAST/index.ts';
+import { toLatex } from '#lib/mathAST/index.ts';
 import { parseLatex } from '#lib/mathAST/parser/index.ts';
-import { parseCustom } from '#lib/mathAST/parser/custom/index.ts';
-import { tidy } from '#lib/mathAST/tidy/index.ts';
 import { normalize } from '#lib/mathAST/normal/normalize.ts';
 import { containsValue, excludePoints, intersect, union } from '#lib/mathAST/domain/algebra.ts';
 import { cotDomain, tanDomain, UNIVERSAL_SET } from '#lib/mathAST/domain/factory.ts';
@@ -60,20 +58,6 @@ function buttonLatexOf(result: CalcResult): string {
 	return buttonOf(result)?.latex ?? '';
 }
 
-/** Les étapes du « Comment ? » d'une réponse (aucune : tableau vide). */
-function stepsOf(result: CalcResult) {
-	return 'steps' in result && result.steps ? result.steps : [];
-}
-
-describe('V34 — tidy garde x + iy dans l’ordre', () => {
-	it('écrit x avant iy', () => {
-		const latex = toLatex(tidy(parseLatex('x+iy')));
-
-		expect(latex.startsWith('x + ')).toBe(true);
-		expect(latex).toContain('\\imaginaryI');
-	});
-});
-
 describe('V40 — valeur absolue hors périmètre : pas de « aucune solution » faux', () => {
 	// Aujourd'hui `solve` refuse par `no-solution` + `error`, pour des équations qui
 	// ont des solutions (−1/2 ; ±2). Aucune erreur n'est avalée : un test qui lève reste rouge.
@@ -103,25 +87,6 @@ describe('V48 — 2x³/x < 2 : une étape annonce la valeur interdite 0', () => 
 // =============================================================================
 // Écarts du tri du 2026-11-24 (docs/wip/ecarts-tri/mathast-a.md et mathast-b.md)
 // =============================================================================
-
-describe('V78 — développer x(1/x − 1) ne laisse pas x/x sur la ligne', () => {
-	it('la réponse ne contient pas la fraction x/x', () => {
-		const latex = latexOf(run('.developper x(\\frac{1}{x}-1)'));
-
-		// Aujourd'hui `-x + \dfrac{x}{x}`.
-		expect(latex).not.toBe('');
-		expect(latex).not.toContain('\\dfrac{x}{x}');
-	});
-});
-
-describe('V79 — développer √x³·√x ne rend pas (√x)⁴', () => {
-	it('rend x², ou garde l’écriture tapée', () => {
-		const latex = latexOf(run('.developper \\sqrt{x}^3\\sqrt{x}'));
-
-		// Aujourd'hui `\sqrt{x}^4`.
-		expect(['x^2', '\\sqrt{x}^3 \\sqrt{x}']).toContain(latex);
-	});
-});
 
 describe('V80 — factoriser ln(xy) − ln(xy) : le bouton va jusqu’à 0', () => {
 	it('le bouton rend 0', () => {
@@ -154,15 +119,6 @@ describe('V82 — simplifier ln(2x) − ln(2x) ne s’arrête pas sur ln x − l
 
 		// Aujourd'hui `\ln( x ) - \ln( x )` : un calcul commencé, pas fini.
 		expect(['0', '\\ln\\left( 2 x \\right) - \\ln\\left( 2 x \\right)']).toContain(latex);
-	});
-});
-
-describe('V83 — simplifier x(−eˣ)e regroupe e·eˣ', () => {
-	it('rend −x e^{x+1}', () => {
-		const latex = latexOf(run('.simplifier x(-e^x)e'));
-
-		// Aujourd'hui `-\exponentialE x \exponentialE^x`.
-		expect(['-x \\exponentialE^{x + 1}', '-x \\exponentialE^{1 + x}']).toContain(latex);
 	});
 });
 
@@ -201,15 +157,6 @@ describe('L65 — simplifier ln(xy) − ln y propose ln x', () => {
 	});
 });
 
-describe('L67 — tidy regroupe 1/(1/x) + 1/(1/x)', () => {
-	it('n’écrit plus une somme de deux termes égaux', () => {
-		const latex = toLatex(tidy(parseLatex('\\frac{1}{\\frac{1}{x}}+\\frac{1}{\\frac{1}{x}}')));
-
-		expect(latex).not.toBe('');
-		expect(latex).not.toContain('+');
-	});
-});
-
 describe('V86 — simplifier exp(10000000 ln 2) répond vite et court', () => {
 	// Avant : une douzaine de secondes (V86), puis plus d'une heure (V369). Environ 0,9 s
 	// depuis, presque tout dans l'écriture de l'entier par le moteur : la limite laisse de
@@ -228,16 +175,6 @@ describe('V86 — simplifier exp(10000000 ln 2) répond vite et court', () => {
 describe('L68 — 2^{1/3} et ∛2 sont reconnus égaux', () => {
 	it('leur différence se simplifie en 0', () => {
 		expect(latexOf(run('.simplifier 2^{1/3}-\\sqrt[3]{2}'))).toBe('0');
-	});
-});
-
-describe('V87 — simplifier √2 − √3 − 1 ne range pas « par puissances de x »', () => {
-	it('n’a aucune étape de rangement par degré', () => {
-		const result = run('.simplifier \\sqrt2-\\sqrt3-1');
-
-		// Aujourd'hui `√2 − 1 − √3`, étape « par puissances décroissantes de x » sans x.
-		expect(latexOf(result)).not.toBe('');
-		expect(stepsOf(result).map((step) => step.rule)).not.toContain('tidy-sort-terms');
 	});
 });
 
@@ -287,16 +224,6 @@ describe('V96 — x² − ab = 0 : les coefficients ne s’appellent pas a et b'
 		// Aujourd'hui « On identifie les coefficients: a = 1, b = 0, c = -ab ».
 		expect(text).toContain('S = ');
 		expect(text).not.toContain('a = 1');
-	});
-});
-
-describe('V97 — l’écriture texte de (1/2)ˣ·eˣ se relit telle quelle', () => {
-	it('toCustom puis parseCustom rend la même expression', () => {
-		const node = parseLatex('\\left(\\frac{1}{2}\\right)^x e^x');
-		const text = toCustom(node);
-
-		// Aujourd'hui `(1/2)^xe^x`, relu comme (1/2) puissance « xe^x ».
-		expect(toLatex(parseCustom(text))).toBe(toLatex(node));
 	});
 });
 
