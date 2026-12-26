@@ -67,7 +67,7 @@ describe('layout racine — données de travail', () => {
 	it('données d’un autre effacées : le chargement ne se termine pas (rechargement en cours)', async () => {
 		vi.mocked(enforceWorkDataOwner).mockReturnValue(true);
 		const settled = vi.fn();
-		void load(event({ id: 'eleve-b' })).then(settled);
+		void Promise.resolve(load(event({ id: 'eleve-b' }))).then(settled);
 		await new Promise((resolve) => setTimeout(resolve, 50));
 		expect(settled).not.toHaveBeenCalled();
 	});

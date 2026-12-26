@@ -37,7 +37,7 @@
 				</li>
 				<li>
 					<strong>user_metadata.picture:</strong>
-					<code class="break-all">{data.user?.user_metadata?.picture || '(null)'}</code>
+					<code class="break-all">{data.userMetadata?.picture || '(null)'}</code>
 				</li>
 				<li>
 					<strong>profile.role:</strong>

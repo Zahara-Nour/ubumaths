@@ -263,7 +263,9 @@ describe('StatChart — histogramme et polygone (lot 3)', () => {
 
 		expect(labels.length).toBe(2);
 		labels.forEach((label, i) => {
-			const top = rects[i].getBoundingClientRect().top;
+			// Haut lu dans `y` : depuis Chromium 161, un rectangle de hauteur nulle n'a plus de boîte
+			const rect = rects[i];
+			const top = new DOMPoint(0, rect.y.baseVal.value).matrixTransform(rect.getScreenCTM()!).y;
 			expect(label.getBoundingClientRect().bottom).toBeLessThanOrEqual(top + 1);
 		});
 	});
