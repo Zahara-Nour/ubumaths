@@ -930,6 +930,13 @@ et au PDF) — `src/lib/ubumark/utils/__tests__/probtree-label.test.ts`, `probab
 ou non (`Pile`, `Malade_1`), en texte droit, l'indice en maths ; une étiquette qui contient `\`
 (`\overline{G}`, `\mathrm{G}_1`) est laissée telle quelle.
 
+**Place des étiquettes et des probabilités** (V416) — `probability-tree-typst.test.ts`,
+`probtree-layout.test.ts`, `probability-tree-place.svelte.test.ts` : la largeur réservée aux
+évènements suit l'étiquette la plus large de l'arbre, les branches font au moins deux fois la
+probabilité la plus large, et une probabilité large s'écarte davantage d'une branche pentue. Un arbre
+court garde les minimums (PDF 0,8 et 2,2 ; écran 25 px et 80 px). Le PDF mesure les textes dans le
+document (`measure`, donc dans la police du moment) ; l'écran les estime (`utils/probtree-layout.ts`).
+
 **Segments, demi-droites, crochets** (chantier [demi-droite](../archive/wip/demi-droite-progress.md), 3-014,
 2-251) — `src/lib/ubumark/__tests__/number-line/number-line-demi-droite.test.ts`,
 `NumberLine-crochets.svelte.test.ts`, `number-line-typst.test.ts` : `segments: [-2, 1] vert, ]2, +inf[`.
