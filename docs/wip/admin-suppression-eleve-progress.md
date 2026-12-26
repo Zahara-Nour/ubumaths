@@ -160,3 +160,7 @@ phase 0 de la PR 2 (C et D : avis, pas avis juridique) :
   `received_from`, puis retirer aussi ces identifiants pour un compte disparu.
 - Limite acceptée : un nom tapé en texte libre (message d'une erreur critique) échappe à
   `about_user_id` ; la notification expire en 30 jours.
+- PR 2 bis (#4680), audit du 2026-12-26 : forme oubliée « Échange avec <nom> » (6 lignes de janvier
+  2026 et leurs copies), ajoutée ; la migration s'annule s'il reste un nom sous une forme connue.
+- Pour la PR 3 : à la suppression d'un compte, retirer `traded_to` / `received_from` / `partner_id`
+  de `vip_cards_activity.metadata` et `reward_events.metadata` (identifiant orphelin, sans nom).
