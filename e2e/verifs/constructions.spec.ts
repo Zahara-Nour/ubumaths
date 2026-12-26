@@ -1116,15 +1116,18 @@ test.describe('pages et droits', () => {
 		);
 		await expect(page.locator('[data-slot="card"]')).toHaveCount(Number(n));
 		for (const titre of [
-			"Construction d'un parallélogramme",
+			'Parallélogramme par ses diagonales',
 			'Symétrique d’un point au compas',
-			"Partage d'un segment en trois parts égales"
+			'Partager un segment en parts égales (Thalès)'
 		]) {
 			await expect(page.locator('[data-slot="card"]', { hasText: titre })).toBeVisible();
 		}
 		await expect(page.getByText('Exercice de repérage de points')).toHaveCount(0);
 		// Dépubliée le 2026-12-09 (299c82c055), remplacée par « Symétrique d’un point au compas »
 		await expect(page.getByText('Symétrie axiale au compas')).toHaveCount(0);
+		// Dépubliées le 2026-12-10 (cea038fd21), remplacées par les deux autres titres ci-dessus
+		await expect(page.getByText("Construction d'un parallélogramme")).toHaveCount(0);
+		await expect(page.getByText("Partage d'un segment en trois parts égales")).toHaveCount(0);
 		// « Auteur » seul : « Hauteur d’un triangle » (bibliothèque du 2026-12-09) n'en est pas une ligne
 		await expect(page.locator('main')).not.toContainText(/(^|[^\p{L}])auteur/iu);
 	});
@@ -1133,7 +1136,8 @@ test.describe('pages et droits', () => {
 		page
 	}) => {
 		test.setTimeout(150_000); // lecture continue : ~35 s de construction à vitesse normale
-		await login(page, STUDENT.email, STUDENT.password);
+		// Dépubliée le 2026-12-10 (cea038fd21) : seul le prof la lit encore
+		await login(page, TEACHER.email, TEACHER.password);
 		const [{ id }] = await sql<{ id: string }>(
 			`select id from constructions where title = 'Construction d''un parallélogramme'`
 		);
@@ -1161,7 +1165,8 @@ test.describe('pages et droits', () => {
 	test('#1659/#1662 (base locale) : partage en trois — I, J, K reportés, marques AM, MN, NB', async ({
 		page
 	}) => {
-		await login(page, STUDENT.email, STUDENT.password);
+		// Dépubliée le 2026-12-10 (cea038fd21) : seul le prof la lit encore
+		await login(page, TEACHER.email, TEACHER.password);
 		const lire = async (titre: string): Promise<State> => {
 			const [{ id }] = await sql<{ id: string }>('select id from constructions where title = $1', [
 				titre

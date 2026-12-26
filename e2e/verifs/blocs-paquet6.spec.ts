@@ -452,7 +452,7 @@ test('#2491 — courbe de données : ligne brisée bleue par les 8 points, un di
 				box: rect(e)
 			};
 		});
-		const ticks = [...root.querySelectorAll('.courbe-graduations text')].map((t) => {
+		const ticks = [...root.querySelectorAll('.courbe-nombres text')].map((t) => {
 			const e = t as SVGTextElement;
 			return {
 				text: (t.textContent ?? '').trim(),
@@ -509,6 +509,8 @@ test('#2491 — courbe de données : ligne brisée bleue par les 8 points, un di
 	const [axisX, axisY] = m.axes;
 	expect(Math.abs(axisY.a.x - xs[0]), 'axe des ordonnées au bord gauche').toBeLessThan(1);
 	expect(Math.abs(axisX.a.y - ys[0]), 'axe des abscisses au bord bas').toBeLessThan(1);
+	// 8 nombres sous l'axe des x (6 … 20), 6 à gauche de l'axe des y (0 … 25)
+	expect(m.ticks, 'nombres des axes').toHaveLength(14);
 	// 0 n'est pas dans la fenêtre en x : aucun « O » d'origine ni graduation 0 sur l'axe des x
 	expect(m.ticks.map((t) => t.text)).not.toContain('O');
 
