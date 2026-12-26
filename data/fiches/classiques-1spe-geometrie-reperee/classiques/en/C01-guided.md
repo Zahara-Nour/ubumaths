@@ -37,3 +37,5 @@ segment(B, M, couleur="bleu", epaisseur=2)
    d. Check that this gives the result of question 3) c) again.
 
 These circles are called **circles of Apollonius**, after a mathematician of Ancient Greece.
+
+Source: Pappus of Alexandria, Mathematical Collection, Book VII, which describes a lost treatise by Apollonius, Plane Loci.

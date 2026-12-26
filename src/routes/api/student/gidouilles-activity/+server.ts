@@ -25,6 +25,7 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireRole } from '#lib/server/middleware/auth.ts';
+import { withTradePartnerNames } from '#lib/server/trade-partner-names.ts';
 import { z } from 'zod';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
@@ -70,6 +71,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 				reason,
 				created_at,
 				created_by,
+				counterpart_id,
 				creator:profiles!gidouilles_history_created_by_fkey(full_name)
 			`
 			)
@@ -84,7 +86,8 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 
 		// Transform data to include creator name
 		// Note: Supabase returns the joined table as an array, take first element
-		const activity: GidouilleActivityEntry[] = (activityData || []).map((entry) => {
+		const namedActivity = await withTradePartnerNames(activityData ?? [], 'reason');
+		const activity: GidouilleActivityEntry[] = namedActivity.map((entry) => {
 			// Handle the joined creator data (Supabase returns array for joins)
 			const creator = Array.isArray(entry.creator) ? entry.creator[0] : entry.creator;
 			return {

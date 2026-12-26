@@ -211,6 +211,7 @@ export const PATCH: RequestHandler = async ({ request, locals, params }) => {
 					system_event_type: 'student_approved',
 					target_type: 'role',
 					target_roles: ['teacher'],
+					about_user_id: userId,
 					action_label: 'Envoyer email de bienvenue',
 					action_url: `/dashboard/teacher/welcome-email?student_id=${userId}`
 				});

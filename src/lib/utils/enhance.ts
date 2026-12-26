@@ -71,14 +71,19 @@ export function afterSubmit<Success extends Data, Failure extends Data>(
 /**
  * `use:enhance` de SvelteKit, qui garde la page quand la connexion est perdue.
  *
- * Typé `typeof kitEnhance` : exactement la signature de SvelteKit, pour que les
- * callbacks écrits en ligne (`({ result, update }) => …`) restent typés pareil.
+ * Reprend la signature `use:enhance` de SvelteKit, pour que les callbacks écrits
+ * en ligne (`({ result, update }) => …`) restent typés pareil. L'autre forme,
+ * `{@attach enhance(…)}` (SvelteKit 3.7), n'est pas couverte : TypeScript la refuse.
  */
-export const enhance: typeof kitEnhance = (form, submit) =>
-	kitEnhance(form, async (input) => {
+export function enhance<Success extends Data, Failure extends Data>(
+	form: HTMLFormElement,
+	submit?: SubmitFunction<Success, Failure>
+): { destroy(): void } {
+	return kitEnhance<Success, Failure>(form, async (input) => {
 		const callback = submit ? await submit(input) : undefined;
 		return afterSubmit(callback);
 	});
+}
 
 /**
  * `applyAction` de SvelteKit, sauf sur une coupure réseau : un toast au lieu de

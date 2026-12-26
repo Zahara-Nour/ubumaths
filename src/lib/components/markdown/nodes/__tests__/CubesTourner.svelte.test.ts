@@ -115,7 +115,8 @@ describe('Cubes — tourner: oui', () => {
 		expect(button).toBeDefined();
 		button!.click();
 		await expect.poll(() => faces(screen.container), { timeout: 2000 }).toBe(atRest);
-		expect(resetButton(screen.container)).toBeUndefined();
+		// Le bouton part au rendu suivant : attendre, sinon rouge sur une machine chargée
+		await expect.poll(() => resetButton(screen.container)).toBeUndefined();
 	});
 
 	it('un demi-tour : on voit l’arrière, plus le trou de devant (56)', async () => {

@@ -2,6 +2,8 @@ Deux joueurs, A et B, misent chacun ~32~ pistoles. Ils jouent des parties équit
 
 En 1654, Blaise Pascal et Pierre de Fermat s'écrivent à ce sujet. Leur idée : donner à chacun l'**espérance** de la somme qu'il recevrait si le jeu continuait. On note ~S~ la somme, en pistoles, que recevrait A. Un score de 2 à 1 signifie que A a gagné ~2~ parties et B une seule.
 
+Source : correspondance de Blaise Pascal et Pierre de Fermat, 1654.
+
 1. Le jeu s'arrête à 2 à 1.
    a. Représenter la suite du jeu par un arbre pondéré.
    b. Calculer la probabilité que A emporte les ~64~ pistoles.

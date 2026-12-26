@@ -24,3 +24,5 @@ texte(1.45, 0.7, "dₜ")
 4. Conversely, let $(a\,;b\,;c)$ be a Pythagorean triple. We associate with it the point $M\left(\dfrac{a}{c}\,;\dfrac{b}{c}\right)$.
    a. Show that ~M~ is a point ~M_t~ for a rational number ~t~ between ~0~ and ~1~. Deduce that every Pythagorean triple is proportional to a triple from question 2).
    b. Find ~p~ and ~q~ for the triple $(21\,;20\,;29)$, then for the triple $(119\,;120\,;169)$. The latter corresponds to the first row of the Babylonian tablet Plimpton 322, engraved around 1800 BC.
+
+      Source: E. Robson, "Neither Sherlock Holmes nor Babylon: A Reassessment of Plimpton 322", Historia Mathematica, 2001.

@@ -753,6 +753,12 @@ _Vérifié le 2026-12-13._
   (`20261225141639_notifications_ecriture_serveur_seul.sql`, L268). `insertSystemNotification`
   (client service) impose `is_system = true` et `created_by = null`. Test :
   `tests/integration/notifications-systeme-serveur.test.ts`.
+- **Une notification qui nomme un élève porte son identifiant** dans `about_user_id`
+  (`20261226115638_echanges_sans_copie_du_nom.sql`, David, 2026-12-26) : elle est effacée avec son
+  compte (cascade). Celles adressées à lui seul partent aussi (déclencheur
+  `trg_delete_own_notifications` sur `profiles`) ; à plusieurs destinataires, elles restent. Toute
+  notification neuve dont le message cite un élève doit le renseigner. Test :
+  `tests/integration/suppression-traces-echanges.test.ts`.
 - Seconde barrière, sans effet tant qu'aucun droit n'est rouvert : le trigger
   `guard_notification_authorship_trg` (`20261001220000_securite_points_mineurs.sql`, Q77).
 - **Élève archivé** : ne voit plus les notifications de la classe quittée

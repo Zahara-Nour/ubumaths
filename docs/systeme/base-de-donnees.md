@@ -1643,6 +1643,12 @@ efface `account_deletion_audit` à **1 an** (`cleanup_account_deletion_audit`), 
 `storage_removed_at` nul dont `cleanup_result.storage_paths` nomme encore des fichiers ; celles-ci
 perdent leur IP et leur navigateur (écart L217).
 Preuve : `tests/integration/purges-conformite.test.ts`, `purges-conformite-suite.test.ts`.
+Ce qui nomme l'élève chez les autres (`20261226115638`) : `gidouilles_activity.counterpart_id` et
+`reward_events.counterpart_id` (partenaire d'un échange, `ON DELETE SET NULL`),
+`notifications.about_user_id` (élève cité, `ON DELETE CASCADE`), et le déclencheur
+`trg_delete_own_notifications` de `profiles` pour les notifications adressées à lui seul.
+Les lignes d'avant sont réécrites par `20261226125645`.
+Preuve : `tests/integration/suppression-traces-echanges.test.ts`, `echanges-anciens-noms.test.ts`.
 
 _Vérifié le 2026-12-08._
 

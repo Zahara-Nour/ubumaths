@@ -24,3 +24,5 @@ texte(1.45, 0.7, "dₜ")
 4. Réciproquement, soit $(a\,;b\,;c)$ un triplet pythagoricien. On lui associe le point $M\left(\dfrac{a}{c}\,;\dfrac{b}{c}\right)$.
    a. Montrer que ~M~ est un point ~M_t~ pour un nombre rationnel ~t~ compris entre ~0~ et ~1~. En déduire que tout triplet pythagoricien est proportionnel à un triplet de la question 2).
    b. Trouver ~p~ et ~q~ pour le triplet $(21\,;20\,;29)$, puis pour le triplet $(119\,;120\,;169)$. Ce dernier correspond à la première ligne de la tablette babylonienne Plimpton 322, gravée vers 1800 avant notre ère.
+
+      Source : E. Robson, « Neither Sherlock Holmes nor Babylon: A Reassessment of Plimpton 322 », Historia Mathematica, 2001.

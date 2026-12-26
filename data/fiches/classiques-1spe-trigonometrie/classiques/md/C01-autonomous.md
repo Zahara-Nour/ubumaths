@@ -1,5 +1,7 @@
 Au IIIe siècle av. J.-C., Ératosthène calcule le tour de la Terre. À midi, le jour du solstice d'été, le Soleil est à la verticale de Syène. Au même moment, à Alexandrie, ses rayons font avec la verticale un angle $\alpha$ égal à $\dfrac{1}{50}$ de tour. On suppose que les rayons du Soleil sont parallèles, que la Terre est une sphère de centre ~O~ et de rayon ~R~, et que Syène ~S~ et Alexandrie ~A~ sont sur un même méridien, à ~5000~ stades l'une de l'autre. Sur la figure, l'angle $\alpha$ est exagéré.
 
+Source : Cléomède, Théorie élémentaire, livre I, qui rapporte la méthode d'Ératosthène.
+
 ```figure
 fenetre: -5.8 ; 4 ; -0.7 ; 6.8
 taille: moyenne
@@ -41,8 +43,13 @@ texte(-4.5, 5.2, "verticale en A")
 
 1. Déterminer, en stades, le rayon et le tour de la Terre.
 2. Les historiens discutent encore de la longueur du stade : les estimations vont de ~157.5~ m à ~185~ m. Comparer le résultat d'Ératosthène au tour de la Terre par les pôles, environ ~40008~ km.
+
+   Source : calcul à partir du système géodésique mondial WGS 84.
+
 3. À Alexandrie, ce jour-là à midi, quelle est la longueur de l'ombre d'un bâton vertical de ~1~ m sur un sol horizontal ?
 4. Vers l'an 1000, une autre méthode, attribuée à Al-Biruni, évite le voyage. Du sommet ~M~ d'une montagne de hauteur ~H~, on regarde l'horizon : le regard touche la Terre en ~T~ et fait un angle $\beta$ avec l'horizontale. La droite ~(MT)~ est tangente au cercle, donc perpendiculaire au rayon $[OT]$.
+
+   Source : Al-Biruni, Détermination des coordonnées des cités.
 
    ```figure
    fenetre: -2.9 ; 4.3 ; -0.7 ; 6

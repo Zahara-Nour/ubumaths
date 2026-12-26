@@ -1720,7 +1720,7 @@ describe('convertLatexToTypstMath - Math Spaces', () => {
 	});
 
 	it('should convert \\! to negative thin space with surrounding spaces', () => {
-		expect(convertLatexToTypstMath('a\\!b')).toBe('a negthin b');
+		expect(convertLatexToTypstMath('a\\!b')).toBe('a #h(-1em/6) b');
 	});
 
 	it('should convert \\quad to quad with surrounding spaces', () => {

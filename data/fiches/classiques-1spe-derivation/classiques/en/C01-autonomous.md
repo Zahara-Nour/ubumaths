@@ -1,5 +1,7 @@
 According to a Greek legend, an oracle asked for the volume of a cubic altar to be doubled. If the edge of the altar has length ~1~, the edge of the new altar is the positive number $\alpha$ such that $\alpha^3=2$: it is written $\sqrt[3]{2}$. To calculate it, we use the function ~f~ defined on $]0\,;+\infty[$ by ~f(x)=x^3-2~.
 
+Source: Theon of Smyrna, Mathematics Useful for Understanding Plato, quoting Eratosthenes.
+
 Newton's idea is to replace the curve with a tangent. We start from ~x_0=2~. The tangent to the curve of ~f~ at the point with ~x~-coordinate ~x_0~ crosses the ~x~-axis at the point with ~x~-coordinate ~x_1~; the tangent at the point with ~x~-coordinate ~x_1~ crosses it at the point with ~x~-coordinate ~x_2~, and so on. The first tangent is drawn as a dashed line.
 
 ```courbe

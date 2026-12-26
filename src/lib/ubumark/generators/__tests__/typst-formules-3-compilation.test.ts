@@ -1,6 +1,6 @@
 /**
- * Formules du lot « typst-formules-3 » : compilation RÉELLE par le compilateur de la
- * production (typst.ts), avec les polices de l'énoncé puis celles du corrigé. Une seule
+ * Formules des lots « typst-formules-3 » et « typst-formules-4 » : compilation RÉELLE
+ * par le compilateur de la production (typst.ts), avec les polices de l'énoncé puis celles du corrigé. Une seule
  * variable inconnue (`varphi`, V374) faisait échouer tout le PDF.
  *
  * Témoin : `$varphi$` est refusé, sinon ce test ne prouverait rien.
@@ -29,7 +29,11 @@ const FORMULES = [
 	'$f(x)=\\begin{cases}\\displaystyle\\frac{x}{2}\\ & \\text{si } x>0\\\\ 0 & \\text{sinon}\\end{cases}$',
 	'$\\left(\\displaystyle\\frac{1}{2}\\ \\right)$, ${\\displaystyle\\frac12\\ }x$',
 	'$\\begin{pmatrix}\\displaystyle\\frac{1}{2}\\ \\\\ 3\\end{pmatrix}$',
-	'The $y$-coordinate, 29,8 km/s.'
+	'The $y$-coordinate, 29,8 km/s.',
+	// V414 : `\!` seul, en indice, en argument, dans un align* et dans un tableau
+	'$P\\!\\left(A\\right)$, $x_{\\!A}$, $\\dfrac{a\\!b}{2}$, $\\begin{pmatrix}a\\!b\\\\2\\end{pmatrix}$',
+	'$$\\begin{align*}P\\!\\left(A\\right)&=\\int_c^d\\!f(x)\\,dx\\\\&=2\\end{align*}$$',
+	'| a | b |\n|---|---|\n| $P\\!(A)$ | $\\int_c^d x\\,dx$ |'
 ];
 
 const NOMS_POLICES = [

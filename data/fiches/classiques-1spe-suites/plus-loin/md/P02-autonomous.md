@@ -2,6 +2,8 @@ La **méthode de Héron**, du nom de Héron d'Alexandrie, donne des valeurs appr
 
 $$u_{n+1}=\dfrac{1}{2}\left(u_n+\dfrac{2}{u_n}\right)$$
 
+Source : Héron d'Alexandrie, Métriques, livre I.
+
 Tous ses termes sont strictement positifs.
 
 On **admet** le théorème suivant, démontré en Terminale : si une suite est décroissante et si tous ses termes restent supérieurs à un même nombre, alors elle **converge**, c'est-à-dire que ses termes se rapprochent autant qu'on veut d'un certain nombre, appelé sa limite.

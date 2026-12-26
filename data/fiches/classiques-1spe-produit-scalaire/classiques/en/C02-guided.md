@@ -1,5 +1,7 @@
 From 1792 to 1798, Delambre and Méchain measured the meridian between Dunkirk and Barcelona with a chain of triangles: very few lengths measured on the ground, and many angles. The **sine rule** then gives all the other lengths.
 
+Source: J.-B. Delambre and P. Méchain, Base du système métrique décimal, 1806-1810.
+
 In a triangle ~ABC~, let ~a=BC~, ~b=CA~, ~c=AB~, let ~S~ be the area, and let $\alpha$, $\beta$, $\gamma$ be the angles at the vertices ~A~, ~B~, ~C~. **Reminder**: $S=\dfrac{1}{2}ab\sin\gamma$.
 
 1. Proof of the sine rule.

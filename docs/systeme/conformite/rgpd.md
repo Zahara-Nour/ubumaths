@@ -45,7 +45,8 @@ point, est dans le sommaire de la conformité. Ce que l'appli fait aujourd'hui p
 
 - **Effacer son compte** : l'élève supprime lui-même son compte depuis sa page profil. Partent son
   profil, sa progression, ses messages (pour tout le monde), ses gidouilles, bonus et cartes VIP,
-  ses fichiers et pièces jointes, ses jeux. Restent, sans son nom : les lignes du journal des
+  ses fichiers et pièces jointes, ses jeux, et les notifications qui le citent chez les autres. Ses
+  anciens partenaires d'échange lisent « Élève supprimé ». Restent, sans son nom : les lignes du journal des
   erreurs (30 jours) et du journal des écritures (60 jours, vidées des valeurs copiées), et une
   trace de la suppression elle-même (adresse brouillée, gardée 1 an) pour pouvoir prouver qu'elle
   a eu lieu.
