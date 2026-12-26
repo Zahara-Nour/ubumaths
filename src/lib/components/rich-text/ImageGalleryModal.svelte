@@ -70,7 +70,7 @@
 				Images de la {lore.learning.exercise}
 			</Dialog.Title>
 			<Dialog.Description>
-				Selectionnez une image existante ou ajoutez-en une nouvelle.
+				Sélectionnez une image existante ou ajoutez-en une nouvelle.
 			</Dialog.Description>
 		</Dialog.Header>
 

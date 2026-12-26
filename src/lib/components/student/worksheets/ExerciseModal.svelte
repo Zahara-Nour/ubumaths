@@ -268,7 +268,7 @@
 							size="sm"
 							onclick={goPrev}
 							disabled={!canGoPrev}
-							aria-label="{lore.learning.exercise} precedente (fleche gauche)"
+							aria-label="{lore.learning.exercise} précédente (flèche gauche)"
 						>
 							<ChevronLeft class="h-4 w-4" />
 						</Button>
@@ -315,7 +315,7 @@
 									aria-pressed={masteryStatus === 'needs_review'}
 								>
 									<AlertCircle class="h-3.5 w-3.5" />
-									<span class="hidden sm:inline">A revoir</span>
+									<span class="hidden sm:inline">À revoir</span>
 								</ConsentButton>
 							</div>
 						{/if}
@@ -330,7 +330,7 @@
 								size="sm"
 								onclick={goNext}
 								disabled={!canGoNext}
-								aria-label="{lore.learning.exercise} suivante (fleche droite)"
+								aria-label="{lore.learning.exercise} suivante (flèche droite)"
 							>
 								<ChevronRight class="h-4 w-4" />
 							</Button>
@@ -351,7 +351,7 @@
 						{/key}
 					{:else if isDesktop}
 						<div class="flex h-full items-center justify-center text-muted-foreground">
-							<p>Selectionnez une {lore.learning.exercise} pour commencer</p>
+							<p>Sélectionnez une {lore.learning.exercise} pour commencer</p>
 						</div>
 					{/if}
 				</div>
@@ -537,7 +537,7 @@
 						{/key}
 					{:else}
 						<div class="flex h-full items-center justify-center text-muted-foreground">
-							<p>Selectionnez une {lore.learning.exercise} pour commencer</p>
+							<p>Sélectionnez une {lore.learning.exercise} pour commencer</p>
 						</div>
 					{/if}
 				</TutorDrawer>
