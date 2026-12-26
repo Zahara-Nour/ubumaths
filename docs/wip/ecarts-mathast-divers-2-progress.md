@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-26, avant la première PR._
 
-- **État** : écarts vérifiés ; L171, L181, C55, C60, C66 codés et testés.
-- **Prochaine action** : phase 0 des bugs visibles (V271, V275, V276, V294, L170), puis revue Opus et PR.
-- **En attente de David** : réponse à la phase 0.
+- **État** : L171, L181, C55, C60, C66, V275, V276 codés et testés ; V271, V294 et L170 pas commencés.
+- **Prochaine action** : coder V271 et V294 dès la réponse de David, poser L170, finir la doc (`docs:check-a-jour`), revue Opus, PR.
+- **En attente de David** : phase 0 de V271 et V294 (pas de réponse encore), puis L170.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-divers-2`, `fix/ecarts-mathast-divers-2`.
 
@@ -39,5 +39,15 @@ _Mis à jour le 2026-12-26, avant la première PR._
 2. **V275** : ln(a/b) = ln a − ln b seulement si a et b ne sont pas des nombres négatifs ou nuls ; `e^{ln(−1/2)}` et `ln(−1/2)` restent écrits.
 3. **V276** : jamais de condition sur e (« pour x ≠ 0 » seul) ; un point connu seulement en décimal n'est plus proposé à recopier (« pour x³−2 ≠ 0. »).
 4. **V294** : ensembles de points, « Une valeur de l'ensemble est incorrecte. » au lieu de la borne.
+
+### Réponses de David (2026-12-26)
+
+- **V275** : un message d'erreur, comme pour `2/0`. `.simplifier` refuse un calcul sans valeur avec la
+  phrase du calcul seul (`ln(-1/2)`, `√(-4)`, `tan(π/2)`, `2/0`, qui n'affichait rien ou « Je n'ai pas
+  su lire »). `arcsin(2)` et `(1,5)!` gardent leur note (outil 122).
+- **V276.1** : à corriger. Fait pour toute constante non nulle (`e`, `√2`).
+- **V276.2** : choix A, la racine exacte. Fait pour les racines cubiques (`∛2`, `∛(5/2)`), lues aussi
+  dans `avec` / `dans`. `x⁴ − 2` et `x³ − x − 1` gardent le décimal.
+- **V271, V294** : pas de réponse encore.
 
 Question suivante, à part : **L170**, écriture de `ln(0,1)` (aujourd'hui `−ln 2 − ln 5`).

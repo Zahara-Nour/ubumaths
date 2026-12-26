@@ -11,6 +11,7 @@ import type { MathNode } from '../../types';
 import { isComplex, isFunction } from '../../guards';
 import { findNodes, getChildren } from '../../transforms';
 import { getVariables } from '../../eval/substitute';
+import { extractRational } from '../../common/numeric';
 import { evaluate } from '../../eval/evaluate';
 
 // =============================================================================
@@ -21,6 +22,9 @@ export const LOG_DOMAIN_MESSAGE =
 	'Le logarithme n’est défini que pour un nombre strictement positif.';
 export const NOT_REAL_MESSAGE = 'Le résultat n’est pas un nombre réel.';
 export const DIVISION_BY_ZERO_MESSAGE = 'Division par zéro.';
+
+/** En dessous, un nombre en décimal est peut-être nul : le calcul exact tranche. */
+const ALMOST_ZERO = 1e-9;
 
 /** Les raisons du moteur, et la phrase de chacune (la première qui convient). */
 const REASONS: readonly (readonly [RegExp, (match: RegExpExecArray) => string])[] = [
@@ -96,6 +100,36 @@ export function domainRefusalIn(node: MathNode): string | null {
 		return refusal;
 	}
 	return null;
+}
+
+/**
+ * « Division par zéro. » si un dénominateur sans lettre vaut 0 (`2/0`,
+ * `x + 1/(3-3)`), ou si 0 a un exposant négatif (`0^{-1}`) ; `null` sinon (V275).
+ *
+ * @example
+ * zeroDivisionRefusalIn(parse('x+2/0'))   // 'Division par zéro.'
+ * zeroDivisionRefusalIn(parse('1/x'))     // null
+ */
+export function zeroDivisionRefusalIn(node: MathNode): string | null {
+	const dividesByZero = findNodes(node, (part): part is MathNode => {
+		if (part.type === 'division') return isExactlyZero(part.denominator);
+		if (part.type !== 'superscript' || getVariables(part.superscript).size > 0) return false;
+		const exponent = evaluate(part.superscript, { mode: 'decimal' });
+		const negative =
+			exponent.status === 'value' && typeof exponent.value === 'number' && exponent.value < 0;
+		return negative && isExactlyZero(part.base);
+	});
+	return dividesByZero.length > 0 ? DIVISION_BY_ZERO_MESSAGE : null;
+}
+
+/** Un nombre sans lettre qui vaut 0 : presque nul en décimal, puis nul en exact. */
+function isExactlyZero(node: MathNode): boolean {
+	if (getVariables(node).size > 0) return false;
+	const decimal = evaluate(node, { mode: 'decimal' });
+	if (decimal.status !== 'value' || typeof decimal.value !== 'number') return false;
+	if (!(Math.abs(decimal.value) < ALMOST_ZERO)) return false;
+	const exact = evaluate(node, { mode: 'exact' });
+	return exact.status === 'value' && extractRational(exact.node)?.n === 0n;
 }
 
 /** Le calcul exact de l'appel n'en vient pas à bout : l'appel reste, ou l'exact refuse aussi. */

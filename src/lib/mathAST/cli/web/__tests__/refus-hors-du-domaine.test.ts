@@ -210,3 +210,55 @@ describe('V246 : dans un calcul avec i, ln(√(-4)) est refusé pour son logarit
 		expect(messageOf('i*ln(1/0)')).toBe('Division par zéro.');
 	});
 });
+
+// V275 (David, 2026-12-26) : `.simplifier \ln(-1/2)` écrivait `ln(-1)-ln(2)`
+describe('V275 : `.simplifier` refuse aussi un calcul sans valeur', () => {
+	const ZERO = 'Division par zéro.';
+
+	/** La phrase d'une commande refusée : son `output` reste vide, l'erreur la porte. */
+	function commandRefusal(line: string): string | undefined {
+		const result = new WebReplEngine().executeTyped(line);
+		expect(result.success).toBe(false);
+		return result.error?.message;
+	}
+
+	it.each([
+		['\\ln(-1/2)', LOG],
+		['e^{\\ln(-1/2)}', LOG],
+		['\\ln(0)', LOG],
+		['x+\\ln(-2)', LOG],
+		['\\sqrt{-4}', NOT_REAL],
+		['2/0', ZERO],
+		['x+2/0', ZERO],
+		['2/(3-3)', ZERO],
+		['x/(\\sqrt{4}-2)', ZERO],
+		['0^{-1}', ZERO]
+	])('.simplify %s', (expression, phrase) => {
+		expect(commandRefusal(`.simplify ${expression}`)).toBe(phrase);
+	});
+
+	it.each(['\\ln(-1/2)', '2/0'])('l’Atelier dit la même phrase pour %s', (expression) => {
+		const outcome = runInput(
+			{ atelier: new Atelier(), engine: new WebReplEngine() },
+			`.simplifier ${expression}`
+		);
+		expect(outcome.kind).toBe('refus');
+		if (outcome.kind === 'refus')
+			expect(outcome.message).toBe(commandRefusal(`.simplify ${expression}`));
+	});
+
+	it.each([
+		'\\ln(1/2)',
+		'\\ln(-x/2)',
+		'\\sqrt{-x}',
+		'1/x-1/x',
+		'0/2',
+		'\\sqrt{-4}i',
+		'\\ln(x)/\\ln(x)',
+		// Ces deux-là restent écrits, une note de l'Atelier dit pourquoi (outil 122)
+		'\\arcsin(2)',
+		'(1,5)!'
+	])('.simplify %s répond toujours', (expression) => {
+		expect(new WebReplEngine().executeTyped(`.simplify ${expression}`).success).toBe(true);
+	});
+});

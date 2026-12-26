@@ -7,10 +7,12 @@
 
 import { colors } from '../core/terminal-colors';
 import { BaseCommand } from './base-command';
+import { domainRefusalIn, zeroDivisionRefusalIn } from '../core/value-refusal';
 import { withSessionValues } from '../core/session-values';
 import type { CommandContext, CommandResult } from '../types';
 import { toLatex, toCustom } from '../../index';
 import { simplifyWithCondition } from '../../pedagogical-simplify/under-condition';
+import { numberCalculationRemark } from '../../pedagogical-simplify/number-calculation';
 import { preprocess } from '../../normal/rules';
 import { normalize, hashNormalForm } from '../../normal';
 import { mapNode } from '../../transforms';
@@ -33,6 +35,15 @@ function typedSigns(node: MathNode): MathNode {
 			return { ...n, displayStyle: 'cross' };
 		return n;
 	});
+}
+
+/**
+ * La phrase d'une expression dont un morceau n'a pas de valeur, ou `null`.
+ * `arcsin(2)` et `(1,5)!` restent écrits : l'Atelier les note (outil 122).
+ */
+function noValueRefusalIn(node: MathNode): string | null {
+	if (numberCalculationRemark(node) !== null) return null;
+	return zeroDivisionRefusalIn(node) ?? domainRefusalIn(node);
 }
 
 // =============================================================================
@@ -89,9 +100,17 @@ export class SimplifyCommand extends BaseCommand {
 			// que `toLatex` écrirait `1 / 2`
 			// À côté, ce qu'on écrirait en changeant le domaine (`1`, pour x ≠ 0) :
 			// `avec` / `dans` le permettent, lus par le registre (`mathAST/hypotheses`)
-			const { shown: result, under: underCondition } = simplifyWithCondition(
-				typedSigns(withSessionValues(ctx.ast, ctx.evalState))
-			);
+			const typed = typedSigns(withSessionValues(ctx.ast, ctx.evalState));
+			// V275 : `ln(-1/2)`, `2/0` n'ont pas de valeur — la phrase du calcul seul
+			const refusal = noValueRefusalIn(typed);
+			if (refusal !== null) {
+				return {
+					success: false,
+					output: '',
+					error: { code: 'INPUT_REFUSED', message: refusal }
+				};
+			}
+			const { shown: result, under: underCondition } = simplifyWithCondition(typed);
 
 			// Generate hash from normal form (for structural comparison)
 			const normalForm = normalize(preprocess(result));

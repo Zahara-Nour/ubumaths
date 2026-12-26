@@ -2345,17 +2345,20 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (voulu, David, 2026-12-25, V78 : `x/x` 
   l'écriture, le bouton « pour x > 0 » rend `ln 3` en étapes, `finish.ts`) — corrigé en PR D : `ln(xy) − ln(xy)`, `ln(2x) − ln(2x)`, `ln(x(x+1)) − ln(x(x+1))`
   ont leur bouton `0` (parenthèses implicites écrites après la phase A, et dans `engineAlternative`
   la réponse de `tidy` seul quand elle est plus courte) ; une condition dont les points
-  exclus n'ont pas d'écriture exacte reste entière (`x³ − 2 ≠ 0`, mais la note propose
-  « dans ℝ \ {1,2599210498948732} », un décimal ; les irrationnels exacts
-  s'écrivent depuis le § 5, `x ≠ √2`) ; le bouton d'un calcul qui passe par
+  exclus n'ont pas d'écriture exacte reste entière (`x³ − x − 1 ≠ 0`, mais la note propose
+  « dans ℝ \ {1,3247179572447458} », un décimal ; les irrationnels exacts
+  s'écrivent depuis le § 5, `x ≠ √2`, et la racine de `a x³ + b` depuis V276, `x ≠ ∛2`,
+  `cubeRootOf` dans `tidy/conditions.ts`) ; le bouton d'un calcul qui passe par
   une étape plus étroite que sa condition n'a pas d'étapes (`e^{ln(x²)}` → `x²`, pour x ≠ 0, a
   depuis le 2026-11-29 l'étape `e^{ln a} = a`, L63 ; `ln(xy) − ln(xy)` celle de `tidy` seul, V80). Corrigé ensuite : `e^{k ln a + c}` (k et a > 0 rationnels)
   se réduit en `aᵏ e^{c}` dans `normalize` (`e^{2 ln 3}` → `9`, `e^{1 + ln 2}` → `2e`, § 5,
   L6 ; `e^{2 ln x}` garde son écriture) ; `e^{ln a}` pour un nombre `a ≤ 0`
   (`e^{ln(−3)}` donnait −3, `e^{ln(−1/2)}` était équivalent à −1/2) n'est plus réduit, ni par
-  `normalize` ni par le moteur pédagogique (`isNonPositiveConstant`). Reste (mesuré le
-  2026-12-08) : `.simplifier e^{\ln(-1/2)}` écrit `e^{ln(−1) − ln 2}`, par l'étape
-  « ln(a/b) = ln(a) − ln(b) » appliquée à a = −1.
+  `normalize` ni par le moteur pédagogique (`isNonPositiveConstant`). Depuis V275
+  (2026-12-26), `.simplifier` refuse un calcul sans valeur, avec la phrase du calcul tapé seul :
+  `ln(−1/2)`, `√(−4)`, `tan(π/2)` (`domainRefusalIn`), `2/0`, `x + 1/(3−3)`
+  (`zeroDivisionRefusalIn`, `cli/core/value-refusal.ts`) ; `arcsin(2)` et `(1,5)!` restent écrits,
+  avec la note de l'Atelier.
 - Laissés à la clôture de tidy-conditions (2026-10-26, journal archivé
   `docs/archive/wip/tidy-conditions-progress.md`), aucune valeur fausse :
   - conditions : `sec`, `csc`, `arccosh` n'ont pas de condition écrivable (la
@@ -2412,8 +2415,8 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (voulu, David, 2026-12-25, V78 : `x/x` 
     `\dfrac{1}{6}a³` ;
   - `.simplifier` : ~~`x(−eˣ)e` non regroupé~~ : corrigé le 2026-12-25 (V83, `−x e^{x+1}`,
     `after-tidy-rules.ts`) ; `\frac{e^{2x}x}{eˣx}` : `cleanest` rend
-    `\frac{x eˣ}{x}` ; l'Atelier garde la ligne et propose `eˣ` « pour e ≠ 0 et x ≠ 0 » (une
-    condition sur la constante e) ;
+    `\frac{x eˣ}{x}` ; l'Atelier garde la ligne et propose `eˣ` « pour x ≠ 0 » (V276 : un
+    nombre non nul ne demande aucune condition, `essential` dans `tidy/conditions.ts`) ;
   - ~~`factored` sur `(a+b)(a−b)/((a−b)(a+b))` rend `(a+b)·1/(a+b)`~~ : l'intention rend `1`,
     et `.factoriser` répond « n'est pas une somme » avec le bouton `1` « pour a−b ≠ 0 et
     a+b ≠ 0 » ; facteurs opposés non reconnus (`(x²−1)/(1−x)` → `(x−1)(x+1)/(1−x)`) ;

@@ -156,7 +156,10 @@ describe('console : .résoudre', () => {
 		['\\frac{3x}{3x}>0 dans [-1;1]', 'S = [-1 ; 0[ ∪ ]0 ; 1]'],
 		['\\frac{2x}{2x}\\geq 1 dans [0;1]', 'S = ]0 ; 1]'],
 		['\\frac{2x^2-2}{x+1}\\leq 0 dans [-3;3]', 'S = [-3 ; -1[ ∪ ]-1 ; 1]'],
-		['2\\ln x-2\\ln x\\geq 0 dans [-2;3]', 'S = ]0 ; 3]']
+		['2\\ln x-2\\ln x\\geq 0 dans [-2;3]', 'S = ]0 ; 3]'],
+		// L181 : sur un intervalle borné, les points exclus se comptent
+		['\\frac{3\\sin x}{3\\sin x}\\geq 1 dans [-1;3]', 'S = [-1 ; 0[ ∪ ]0 ; 3]'],
+		['\\frac{3\\sin x}{3\\sin x}\\geq 1 dans [-1;4]', 'S = [-1 ; 0[ ∪ ]0 ; π[ ∪ ]π ; 4]']
 	])('%s → %s', (command, expected) => {
 		const r = consoleOf(command);
 		expect(r.success).toBe(true);
@@ -166,8 +169,7 @@ describe('console : .résoudre', () => {
 	it.each([
 		'\\frac{x^5-x+1}{x^5-x+1}\\geq 1',
 		'\\frac{x^5-x+1}{x^5-x+1}\\geq 1 dans [-2;2]',
-		'\\frac{3\\sin x}{3\\sin x}\\geq 1',
-		'\\frac{3\\sin x}{3\\sin x}\\geq 1 dans [-1;3]'
+		'\\frac{3\\sin x}{3\\sin x}\\geq 1'
 	])('%s : refus honnête', (command) => {
 		const r = consoleOf(command);
 		expect(r.success).toBe(false);
