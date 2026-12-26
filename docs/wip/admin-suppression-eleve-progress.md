@@ -2,18 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26 : PR 2 mergée (#4676), migration `20261226115638` appliquée en prod, PR 2 bis écrite._
+_Mis à jour le 2026-12-26 : PR 2 et 2 bis en ligne (v0.182.0), leurs migrations appliquées en prod._
 
-- **État** : PR 1 (#3152) et PR 2 (#4676) sur `main`, leurs migrations sont en prod, le code **pas
-  encore déployé**. Affichage vérifié à l'écran (journal vu par le prof, base locale).
-- **Prochaine action** : après le `deploy:prod` de David, merger la PR 2 bis (#4680, en brouillon : `gh pr ready` d'abord) (branche
-  `fix/admin-suppression-eleve-anciens-noms`, migration DESTRUCTIVE `20261226125645`), puis
-  `db:migrate`. Ensuite PR 3 = trace de suppression (B + cinq points) + preuve d'accord des parents (D).
-- **En attente de David** : `deploy:prod` seulement. Accord donné le 2026-12-26 : une fois déployé et la CI
-  verte, merger #4680 et appliquer sa migration (noms recopiés effacés dans 412 lignes).
-- ⛔ Ne pas merger la PR 2 bis avant : `db:migrate` d'une autre session l'emporterait.
-- **Pièges** : § Audit en partie périmé, `main` a depuis branché la purge à 1 an et vidé `audit_logs` (L217-L220).
-- **Worktree / branche** : `../ubumaths-wt-admin-suppression-eleve`, `fix/admin-suppression-eleve-anciens-noms`.
+- **État** : PR 1 (#3152), PR 2 (#4676) et PR 2 bis (#4680) mergées et en prod. Réponses A et C faites :
+  plus de nom d'élève recopié dans les échanges (anciennes lignes comprises) ni dans les notifications.
+- **Prochaine action** : PR 3 = trace de suppression (B + les cinq points) + preuve d'accord des
+  parents (D). Phase 0 validée, rien à redemander : écrire les tests, puis coder. Y ajouter le
+  retrait de `traded_to` / `received_from` / `partner_id` des `metadata` à la suppression.
+- **En attente de David** : rien. L'effacement de données déjà en base (IP, `user_id`, noms de
+  fichiers) demandera son accord à part, avant la prod.
+- **Pièges** : `registre.md` jamais dans une PR (conflits), `pnpm ecarts ajouter` puis commit sur
+  `main` ; `code-reviewer` ET `security-auditor` AVANT le merge.
+- **Worktree / branche** : aucun (retirés au merge) ; en créer un pour la PR 3.
 
 ## PR 2 : à reprendre des revues du 2026-12-26
 
