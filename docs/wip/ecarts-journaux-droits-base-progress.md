@@ -1,7 +1,7 @@
 ---
 title: Écarts, lot journaux-droits-base
 date: 2026-12-26
-status: en cours, question d'accès posée à David
+status: en cours, question d’accès tranchée
 ---
 
 # Chantier `ecarts-journaux-droits-base`
@@ -10,9 +10,10 @@ status: en cours, question d'accès posée à David
 
 _Mis à jour le 2026-12-26._
 
-- **État** : D65 vérifié en prod (lecture seule), toujours vrai. Aucun code écrit
-- **Prochaine action** : après le oui de David, tests d'intégration rouges, puis migration
-- **En attente de David** : la question d'accès ci-dessous
+- **État** : tests rouges puis verts (19 du fichier neuf, 766 avec les suites voisines), migration
+  `20261226183612` et doc écrites sur la branche
+- **Prochaine action** : revues, PR, merge, `db:migrate`, relire les droits en prod, barrer D65
+- **En attente de David** : rien (question d’accès tranchée le 2026-12-26)
 - **Pièges** : `anon` n'a déjà plus aucun droit sur ces tables, ne pas lui rendre SELECT ;
   `service_role` garde tout
 - **Worktree / branche** : `../ubumaths-wt-ecarts-journaux-droits-base`, `fix/ecarts-journaux-droits-base`
@@ -31,7 +32,7 @@ _Mis à jour le 2026-12-26._
 ## Question d'accès
 
 Personne ne pourra lire plus ni moins qu'avant. Élèves, prof et admin perdent un droit d'écriture
-directe dont rien ne se sert. Réponse de David : _attendue_.
+directe dont rien ne se sert. Réponse de David, 2026-12-26 : « oui », avec application en prod après le merge si les tests et l’audit sont bons.
 
 ## Plan
 

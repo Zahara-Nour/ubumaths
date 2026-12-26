@@ -1258,6 +1258,9 @@ Jeux (démineur, 2048, Mathémo, Comptes de Mère Ubu, Épures d'Achras, combats
 VIP, récompenses hebdomadaires). Détail : [jeux-et-economie.md](jeux-et-economie.md),
 [buddy-palotins.md](buddy-palotins.md). Pivots : `minesweeper_games`, `riddles` → `riddle_attempts`,
 `achievements` → `student_achievements`, `student_buddies`, `reward_events`, `gidouilles_activity`.
+Les journaux des gains (`gidouilles_activity`, `reward_events`, `vip_cards_activity`) ne s'écrivent
+que par le serveur (fonctions et triggers SECURITY DEFINER, client service) : `authenticated` n'y a
+que SELECT (`20261226183612`, D65).
 `student_buddies` (le Palotin) et `srs_review_sessions` (séances de révision, qui portent le
 forfait du Palotin) ne s'écrivent que par le serveur (client service) : l'élève n'y a plus que la
 lecture (migration `20261017090100`, qui ajoute aussi les colonnes de la Constance Royale

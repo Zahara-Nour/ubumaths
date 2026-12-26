@@ -154,7 +154,10 @@ Read by `/api/rewards/journal`, `/api/rewards/journal/[studentId]`, the account 
 
 Lecture : l'élève ses lignes (`student_id = auth.uid()`), le prof celles de ses élèves
 (`is_my_student`), l'admin tout (`is_admin`) ; écriture directe : `service_role` seul (les triggers
-sont `SECURITY DEFINER`).
+sont `SECURITY DEFINER`). Depuis `20261226183612`, `authenticated` n'a que le droit SELECT sur
+`reward_events`, `gidouilles_activity` et `vip_cards_activity` : une écriture depuis une session est
+refusée par la base (42501), même si une policy trop large était ajoutée. Preuve :
+`tests/integration/journaux-ecriture-serveur-seul.test.ts`.
 
 #### Example Query
 
@@ -249,7 +252,8 @@ _Vérifié le 2026-12-08._
 
 Tracks VIP card lifecycle events (gained, used, removed, marketplace actions). Feeds
 `reward_events` through `trigger_log_vip_cards_to_events`. Direct INSERT : `service_role` only
-(policy « System can insert VIP cards activity », restricted by `20261003150000_vip_cartes_verrou.sql`).
+(policy « System can insert VIP cards activity », restricted by `20261003150000_vip_cartes_verrou.sql` ;
+`authenticated` has SELECT only since `20261226183612`).
 
 #### Columns
 
