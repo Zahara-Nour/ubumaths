@@ -361,12 +361,33 @@ describe('DELETE /api/account/delete', () => {
 
 			await DELETE(event as never);
 
-			// Verify final audit update
-			expect(mockAuditChain.update).toHaveBeenCalledWith(
+			// Verify final audit update : rien qui désigne l'élève, noms de fichiers compris
+			expect(mockAuditChain.update).toHaveBeenLastCalledWith(
 				expect.objectContaining({
 					user_id: null, // Anonymized
-					status: 'completed'
+					ip_address: null,
+					user_agent: null,
+					status: 'completed',
+					cleanup_result: { messages_deleted: 10, storage_paths: {} }
 				})
+			);
+		});
+
+		test('note les fichiers à retirer avant d’effacer le compte', async () => {
+			const { client, mockAuditChain } = setupSuccessfulDeletion();
+
+			await DELETE(
+				createMockEvent({ confirmation: ACCOUNT_DELETION_CONFIRMATION_PHRASE }) as never
+			);
+
+			expect(mockAuditChain.update.mock.calls[0][0]).toEqual({
+				cleanup_result: {
+					messages_deleted: 10,
+					storage_paths: { 'chat-attachments': ['conv-1/msg-1/a.png'] }
+				}
+			});
+			expect(mockAuditChain.update.mock.invocationCallOrder[0]).toBeLessThan(
+				client.auth.admin.deleteUser.mock.invocationCallOrder[0]
 			);
 		});
 

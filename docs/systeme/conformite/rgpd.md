@@ -837,7 +837,7 @@ Le déroulé (audit, RPC, compte, fichiers, audit final) vit dans `src/lib/serve
 
 - l'**élève lui-même**, page Profil (`/api/account/delete`) ; `requested_by` reste nul ;
 - l'**admin**, page Users (`/api/admin/users/[id]/delete`, 2026-11-25) : nom de l'élève retapé,
-  20 / h par admin, `requested_by` = l'admin
+  20 / h par admin, `requested_by` = la personne qui a cliqué (le prof, même en mode administration)
   ([comptes-classes-ecoles.md](../comptes-classes-ecoles.md#admin--comptes-et-élèves)). Preuve :
   `tests/integration/suppression-eleve-par-admin.test.ts`.
 
@@ -846,9 +846,20 @@ Le déroulé (audit, RPC, compte, fichiers, audit final) vit dans `src/lib/serve
   les élèves ; ces comptes se ferment à la main. La fonction refuse aussi tout rôle non élève.
 - **Confirmation** : saisie de `SUPPRIMER MON COMPTE` (`src/lib/server/validation/account.ts`).
 - **Limite** : 1 demande / 24 h (limiteur en base, partagé par toutes les instances).
-- **Audit** : `account_deletion_audit` (hash SHA-256 de l'e-mail, IP, navigateur, statut, admin
-  demandeur `requested_by`) ;
-  `user_id` passé à NULL une fois la suppression terminée.
+- **Audit** : `account_deletion_audit` (hash SHA-256 de l'e-mail, IP, navigateur, statut,
+  demandeur `requested_by`). Suppression réussie (`20261226134357`, décisions de David du
+  2026-12-26) : `user_id`, IP et navigateur passent à NULL, et les noms de fichiers sont vidés
+  dès que les fichiers sont retirés. Une suppression en échec garde IP et navigateur un an au
+  plus ; son `user_id` part quand le compte est effacé pour de bon (déclencheur
+  `trg_strip_deleted_profile_traces`), ou avec ses derniers fichiers.
+- **Suppression coupée en plein vol** : la liste des fichiers est notée avant d'effacer le
+  compte ; une ligne `requested` de plus d'une heure est finie par le cron du dimanche. Compte
+  disparu → `completed`, fichiers retirés ; compte présent → `failed`, rien d'autre supprimé.
+- **Preuve de l'accord des parents** : pour un accord **donné**, `parental_consent_proofs` garde
+  un an la date de l'accord, celle de la suppression et l'empreinte de l'adresse du parent, sans
+  lien avec l'élève (déclencheur `trg_keep_parental_consent_proof`, purge par
+  `cleanup_account_deletion_audit`, lecture par le serveur seul).
+  Preuve : `tests/integration/suppression-trace-preuve.test.ts`.
 - **Navigateur** : après la suppression réussie, `AccountDeletionDialog` efface de l'appareil les
   données de travail de l'élève (`clearWorkData`, voir ci-dessous).
 
@@ -921,7 +932,10 @@ annulée — rien n'a été effacé à moitié, la route rend 500 et l'audit gar
   modification par l'élève de sa maîtrise d'un exercice (`student_exercise_mastery`) entre les
   deux appels, que seul `record_id` rattache à lui, n'est pas vidée (la ligne part avec la
   cascade) ;
-- `account_deletion_audit` : hash SHA-256 **sans sel** de l'e-mail, IP, navigateur ; purgée à
+- les copies hors de portée : sauvegardes de la base, courriels déjà envoyés (dit dans la
+  politique de confidentialité) ;
+- `account_deletion_audit` : hash SHA-256 **sans sel** de l'e-mail ; IP et navigateur seulement
+  si la suppression a échoué (les lignes d'avant `20261226134357` les gardent encore) ; purgée à
   **1 an** par la purge du dimanche (écart D51), sauf les lignes dont les fichiers restent à
   retirer du stockage, qui perdent alors IP et navigateur (écart L217) ; l'empreinte de l'e-mail
   et la liste des fichiers restent.

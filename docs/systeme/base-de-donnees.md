@@ -1621,7 +1621,8 @@ et ne peut ni les dater ni les modifier ; **l'admin seul les lit** parmi les com
 (appelée par `run_cleanup_expired_data`, serveur seul) efface les lignes de plus de **90 jours**.
 Preuve : `tests/integration/mesures-web-vitals.test.ts`.
 `account_deletion_audit` (RLS sans policy : client service seul) trace chaque suppression de
-compte, par l'élève, par l'admin (`requested_by`, `20261226105420` ; nul = l'élève ou la purge)
+compte, par l'élève, depuis la page Users (`requested_by`, `20261226105420`, la personne qui a
+cliqué ; nul = l'élève ou la purge)
 ou par la purge de conservation ; `cleanup_result.storage_paths` liste ses
 fichiers, et `storage_removed_at` (`20261016101000`) dit s'ils ont été retirés du storage
 (nul = à retirer). `delete_user_account` ne rend, pour les pièces jointes de messages privés, que
@@ -1647,7 +1648,14 @@ Ce qui nomme l'élève chez les autres (`20261226115638`) : `gidouilles_activity
 `reward_events.counterpart_id` (partenaire d'un échange, `ON DELETE SET NULL`),
 `notifications.about_user_id` (élève cité, `ON DELETE CASCADE`), et le déclencheur
 `trg_delete_own_notifications` de `profiles` pour les notifications adressées à lui seul.
-Les lignes d'avant sont réécrites par `20261226125645`.
+Les lignes d'avant sont réécrites par `20261226125645`. Le déclencheur
+`trg_strip_deleted_profile_traces` (`20261226134357`) retire l'identifiant du compte effacé des
+`metadata` d'échange (`traded_to`, `received_from`) et de ses traces de suppression en échec sans
+fichier à retirer (`account_deletion_files_pending`).
+`parental_consent_proofs` (RLS sans policy, le serveur lit et n'écrit pas) : preuve minimale d'un
+accord parental donné, écrite par `trg_keep_parental_consent_proof` à l'effacement du profil,
+purgée à 1 an par `cleanup_account_deletion_audit`.
+Preuve : `tests/integration/suppression-trace-preuve.test.ts`.
 Preuve : `tests/integration/suppression-traces-echanges.test.ts`, `echanges-anciens-noms.test.ts`.
 
 _Vérifié le 2026-12-08._

@@ -8,11 +8,16 @@
  *
  * 1. ligne `requested` dans `account_deletion_audit` (adresse hachée, jamais en clair) ;
  * 2. `delete_user_account` : efface messages et références sans ON DELETE, échoue d'un
- *    bloc si une référence reste, rend les chemins exacts des fichiers à retirer ;
+ *    bloc si une référence reste, rend les chemins exacts des fichiers à retirer, notés
+ *    aussitôt dans le journal (suppression coupée ensuite : le cron finit) ;
  * 3. `auth.admin.deleteUser` : la cascade emporte le profil et le reste ;
  *    puis second vidage du journal d'audit (`minimize_account_audit_logs`) ;
  * 4. retrait des fichiers du storage, au mieux (le cron hebdomadaire reprend) ;
- * 5. ligne d'audit `completed`, `user_id` remis à null (anonymisée).
+ * 5. ligne d'audit `completed`, sans identifiant, IP, navigateur ni noms de fichiers retirés.
+ *
+ * Les déclencheurs de `profiles` font le reste dans la transaction qui efface le compte :
+ * preuve de l'accord des parents, identifiant retiré des traces en échec et des échanges
+ * des partenaires (migration …_suppression_trace_et_preuve_accord).
  *
  * Les gardes (identité, rôle, confirmation, limite de débit) restent dans les routes.
  */
@@ -20,7 +25,11 @@
 import { error } from '@sveltejs/kit';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
-import { removeAccountFiles } from '#lib/server/deleted-account-files.ts';
+import {
+	ANONYMIZED_TRACE,
+	removeAccountFiles,
+	withoutFileNames
+} from '#lib/server/deleted-account-files.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 // ============================================================================
@@ -33,7 +42,7 @@ export interface StudentAccountDeletion {
 	email: string;
 	ipAddress: string | null;
 	userAgent: string | null;
-	/** Admin qui demande la suppression ; null = l'élève lui-même. */
+	/** Personne qui la demande depuis la page Users ; null = l'élève lui-même. */
 	requestedBy: string | null;
 }
 
@@ -119,7 +128,20 @@ export async function deleteStudentAccount(
 			throw error(500, 'Erreur lors du nettoyage des donnees');
 		}
 
-		logger.info('Database cleanup completed', { userId, result: cleanupResult });
+		// Jamais le résultat dans le journal du serveur : il porte les noms de fichiers.
+		logger.info('Database cleanup completed', { userId });
+
+		// Noté AVANT d'effacer le compte : coupée ensuite, la suppression laisse au cron
+		// hebdomadaire la liste des fichiers à retirer. Jamais bloquant.
+		if (auditId) {
+			const { error: pathsError } = await serviceClient
+				.from('account_deletion_audit')
+				.update({ cleanup_result: cleanupResult })
+				.eq('id', auditId);
+			if (pathsError) {
+				logger.error('Fichiers à retirer non notés', { auditId, error: pathsError });
+			}
+		}
 
 		// 3. Le compte (cascade sur profiles)
 		const { error: authError } = await serviceClient.auth.admin.deleteUser(userId);
@@ -167,9 +189,9 @@ export async function deleteStudentAccount(
 			const { error: finalAuditError } = await serviceClient
 				.from('account_deletion_audit')
 				.update({
-					user_id: null, // Anonymisée : le compte n'existe plus
+					...ANONYMIZED_TRACE,
 					status: 'completed',
-					cleanup_result: cleanupResult,
+					cleanup_result: removal.ok ? withoutFileNames(cleanupResult) : cleanupResult,
 					completed_at: new Date().toISOString(),
 					...(removal.ok ? { storage_removed_at: new Date().toISOString() } : {})
 				})

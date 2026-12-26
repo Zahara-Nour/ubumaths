@@ -430,12 +430,32 @@
 							<td>90 jours après leur traitement, 1 an au plus après leur envoi</td>
 						</tr>
 						<tr>
+							<td>Trace de la suppression d'un compte</td>
+							<td>
+								1 an : dates, empreinte de l'adresse e-mail (jamais l'adresse), personne qui l'a
+								demandée depuis l'administration. Adresse IP et navigateur effacés dès que la
+								suppression a réussi
+							</td>
+						</tr>
+						<tr>
+							<td>Preuve de l'accord des parents, après la suppression du compte</td>
+							<td>
+								1 an : date de l'accord, date de la suppression, empreinte de l'adresse e-mail du
+								parent
+							</td>
+						</tr>
+						<tr>
 							<td>Logs techniques</td>
 							<td>30 jours</td>
 						</tr>
 					</tbody>
 				</table>
 			</div>
+			<p>
+				La suppression d'un compte est immédiate sur le site. Deux copies lui échappent : les
+				sauvegardes de la base, jusqu'à leur remplacement par notre hébergeur, et les courriels déjà
+				envoyés, qui restent chez leurs destinataires.
+			</p>
 		</section>
 
 		<section>

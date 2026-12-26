@@ -2,18 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26 : PR 2 et 2 bis en ligne (v0.182.0), leurs migrations appliquées en prod._
+_Mis à jour le 2026-12-26 : PR 3 codée, en revue._
 
-- **État** : PR 1 (#3152), PR 2 (#4676) et PR 2 bis (#4680) mergées et en prod. Réponses A et C faites :
-  plus de nom d'élève recopié dans les échanges (anciennes lignes comprises) ni dans les notifications.
-- **Prochaine action** : PR 3 = trace de suppression (B + les cinq points) + preuve d'accord des
-  parents (D). Phase 0 validée, rien à redemander : écrire les tests, puis coder. Y ajouter le
-  retrait de `traded_to` / `received_from` / `partner_id` des `metadata` à la suppression.
-- **En attente de David** : rien. L'effacement de données déjà en base (IP, `user_id`, noms de
-  fichiers) demandera son accord à part, avant la prod.
-- **Pièges** : `registre.md` jamais dans une PR (conflits), `pnpm ecarts ajouter` puis commit sur
-  `main` ; `code-reviewer` ET `security-auditor` AVANT le merge.
-- **Worktree / branche** : aucun (retirés au merge) ; en créer un pour la PR 3.
+- **État** : PR 1 (#3152), PR 2 (#4676), PR 2 bis (#4680) en prod. PR 3 (trace réduite, preuve
+  d'accord des parents, reprise des suppressions coupées) codée, tests verts.
+- **Prochaine action** : revues, PR, CI, merge, puis `db:migrate` (additive). Ensuite PR 3 bis.
+- **En attente de David** : son accord pour la PR 3 bis (effacement dans les traces déjà en base :
+  IP et navigateur des `completed`, `user_id` des `failed` de comptes disparus, noms de fichiers).
+- **Pièges** : `db:migrate` AVANT `deploy:prod` ; `registre.md` jamais dans une PR (conflits),
+  `pnpm ecarts ajouter` puis commit sur `main`.
+- **Worktree / branche** : `../ubumaths-wt-admin-suppression-eleve`,
+  `feat/admin-suppression-eleve-trace-suppression`.
 
 ## PR 2 : à reprendre des revues du 2026-12-26
 
@@ -165,3 +164,15 @@ phase 0 de la PR 2 (C et D : avis, pas avis juridique) :
   2026 et leurs copies), ajoutée ; la migration s'annule s'il reste un nom sous une forme connue.
 - Pour la PR 3 : à la suppression d'un compte, retirer `traded_to` / `received_from` / `partner_id`
   de `vip_cards_activity.metadata` et `reward_events.metadata` (identifiant orphelin, sans nom).
+
+## PR 3 : conception (2026-12-26)
+
+- Déclencheurs sur `profiles` (toutes les portes, purge de conservation comprise) :
+  `trg_keep_parental_consent_proof` (avant la cascade) et `trg_strip_deleted_profile_traces`.
+- Trou comblé : la liste des fichiers n'était écrite qu'à la fin ; coupée après l'effacement du
+  compte, la suppression la perdait. Elle est notée avant `auth.admin.deleteUser`.
+- Une ligne `requested` n'est reprise qu'après une heure (elle peut être en cours).
+- Une suppression en échec garde son IP un an au plus (réponse B), même si l'élève réussit ensuite.
+- Preuve rouge sans la migration ni le code : 11 tests sur 12 (le 12e vérifie qu'on ne touche pas
+  une demande récente).
+- Lignes déjà en base : rien dans cette PR, tout dans la PR 3 bis (accord de David).
