@@ -30,7 +30,8 @@ jobs:
   eslint:
     name: ESLint, tout l'arbre
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # À froid, 51 min mesurées sur #4670 (typescript-eslint changé)
+    timeout-minutes: 90
 
     steps:
       - name: Checkout code

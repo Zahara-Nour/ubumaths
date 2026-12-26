@@ -158,8 +158,8 @@ jobs:
     runs-on: ubuntu-latest
     # Un changement de eslint.config.* ou d'un paquet de la config (typescript-eslint,
     # eslint-plugin-svelte, globals) invalide tout le cache ESLint : relecture à froid
-    # ~18 min (#1871), mais coupée à 30 min sur #2537 et #2577. Marge large.
-    timeout-minutes: 60
+    # ~18 min (#1871), coupée à 30 min sur #2537 et #2577, 51 min sur #4670. Marge large.
+    timeout-minutes: 90
 
     steps:
       - name: Checkout code
