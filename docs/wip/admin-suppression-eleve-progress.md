@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-26 : PR 1 mergée (#3152), migration `20261226105420` ap
 
 - **État** : PR 1 finie (bouton admin « Supprimer définitivement », page Users). Le code n'est **pas encore déployé** : il partira au prochain `deploy:prod`, sur demande de David ; la colonne `requested_by` est déjà en prod, l'ordre est donc bon.
 - **Prochaine action** : phase 0 de la PR 2 (ce qui reste d'un élève après sa suppression). D'abord recontrôler § Audit dans le code de `main`, puis poser les questions A-D à David, une par une, avec un exemple. Rien coder avant ses réponses.
-- **En attente de David** : A confirmée le 2026-12-26 ; reste B, C, D (§ Audit).
+- **En attente de David** : A et B confirmées le 2026-12-26 ; reste C, D (§ Audit).
 - **Pièges** : § Audit en partie périmé, `main` a depuis branché la purge à 1 an et vidé `audit_logs` (L217-L220).
 - **Worktree / branche** : aucun (retirés au merge) ; en créer un pour la PR 2.
 
@@ -107,7 +107,9 @@ compte admin, pas `elevatedBy`).
 
 - A : **oui**. « Élève supprimé » chez les partenaires, plus aucune copie du nom (lu dans le profil à
   l'affichage), anciennes lignes corrigées aussi.
-- B, C, D : à poser.
+- B : **oui**. IP et navigateur effacés dès que la suppression a réussi, lignes `completed` déjà en
+  base comprises ; gardés un an au plus si elle a échoué. Le reste de la ligne : un an (déjà en place).
+- C, D : à poser.
 
 **Réponses (2026-12-15)** — recommandations de Claude, David : « je te suis ». À reconfirmer en
 phase 0 de la PR 2 (C et D : avis, pas avis juridique) :
