@@ -292,6 +292,10 @@ sources dans `data/fiches/classiques-2de-droites/`.
 Statistiques, Seconde (2026-12-25, brouillon) : **« Indicateurs · Grands classiques »** `4a203330` (2 sections, 5 ex. ; pas de
 « Pour aller plus loin » dans la liste) — sources dans `data/fiches/classiques-2de-statistiques/`.
 
+Suites, Terminale complémentaires (2026-12-26, brouillons) : **« Suites · Grands classiques »** `1c18297d` (2 sections,
+4 ex.) et **« Suites · Pour aller plus loin »** `80671619` (1 section, 1 ex. : chaînes de Markov, points de Terminale
+expertes) — sources dans `data/fiches/classiques-tcomp-suites/`.
+
 Continuité, Terminale complémentaires (2026-12-26, brouillons) : **« Continuité · Grands classiques »** `5c401528`
 (1 section, 2 ex.) et **« Continuité · Pour aller plus loin »** `9c7fcec4` (1 section, 1 ex., hors programme) — sources
 dans `data/fiches/classiques-tcomp-continuite/`.
@@ -299,6 +303,14 @@ dans `data/fiches/classiques-tcomp-continuite/`.
 Convexité, Terminale complémentaires (2026-12-26, brouillon) : **« Convexité · Grands classiques »** `c9ad664b` (1 section,
 2 ex. : courbe de Lorenz, assurance ; pas de « Pour aller plus loin » dans la liste) — sources dans
 `data/fiches/classiques-tcomp-convexite/`.
+
+Logarithme, Terminale complémentaires (2026-12-26, brouillon) : **« Logarithmes · Grands classiques »** `27baf844` (2 sections,
+3 ex. : Neper, fusée de Tsiolkovski, Weber-Fechner ; pas de « Pour aller plus loin » dans la liste) — sources dans
+`data/fiches/classiques-tcomp-logarithme/`.
+
+Primitives et équations différentielles, Terminale complémentaires (2026-12-26, brouillon) : **« Équations différentielles ·
+Grands classiques »** `1534a4bb` (1 section, 2 ex. : lumière sous l'eau, Galilée ; pas de « Pour aller plus loin » dans la
+liste) — sources dans `data/fiches/classiques-tcomp-primitives/`.
 
 Terminale spécialité : **« Continuité »** (2026-12-02, notion Continuité de la branche Fonctions) —
 technique `cfc5339b` (6 sections, 12 ex.) et applications `bdd6939a` (5 sections, 6 ex., dont 3

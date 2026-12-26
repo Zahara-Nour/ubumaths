@@ -1,0 +1,16 @@
+En 1903, le Russe Constantin Tsiolkovski publie la formule qui donne la vitesse gagnée par une fusée. On l'utilise ici avec des données simplifiées.
+
+Une fusée est au repos dans l'espace, loin de tout astre. Sa masse est $m_0$. Elle brûle un carburant, le **propergol**, et éjecte les gaz obtenus à la vitesse ~w~, mesurée par rapport à elle. Quand sa masse n'est plus que ~m~, elle a gagné la vitesse $v=w\ln\left(\dfrac{m_0}{m}\right)$. Les masses sont en tonnes et les vitesses en kilomètres par seconde (km/s). La pesanteur et le frottement de l'air sont négligés.
+
+On note $m_1$ la masse de la fusée à l'arrêt des moteurs, quand tout le propergol est brûlé, et $R=\dfrac{m_0}{m_1}$. La vitesse finale est donc $v=w\ln(R)$. On prend ~w=3~ km/s.
+
+La fusée comprend aussi des réservoirs et des moteurs : c'est la **structure**. On suppose qu'il faut ~1~ tonne de structure pour ~9~ tonnes de propergol. Enfin, elle emporte une **charge utile**, l'objet à mettre en orbite.
+
+Pour une orbite basse autour de la Terre, on compte que la fusée doit fournir ~9.4~ km/s. Ce nombre tient compte de la pesanteur et de l'air : on peut donc garder la formule.
+
+1. Calculer la vitesse finale, à ~0.01~ km/s près, pour ~R=2~, ~R=4~ et ~R=8~. Que gagne-t-on chaque fois que l'on double ~R~ ? Pour quelles valeurs de ~R~ la fusée va-t-elle plus vite que les gaz qu'elle éjecte ? On prend $m_0=100$ tonnes : en étudiant la vitesse gagnée comme fonction de la masse restante ~m~, dire si brûler une tonne de propergol est plus efficace au début ou à la fin.
+2. Un seul étage. Quel rapport ~R~ faut-il pour aller en orbite basse ? Quelle est alors la part du propergol dans la masse au départ ? On note ~c>0~ la masse de la charge utile et ~s>0~ celle de la structure. Exprimer ~R~ en fonction de ~c~ et ~s~, et montrer que ~R<10~. Peut-on aller en orbite avec un seul étage, en construisant une fusée très grosse ?
+3. Deux étages. Quand le premier étage a brûlé tout son propergol, on le largue ; le second s'allume alors. Les vitesses gagnées s'ajoutent. On note $R_1$ et $R_2$ les rapports des deux étages : pour chacun, c'est le quotient de la masse totale à l'allumage par la masse totale à l'arrêt de ses moteurs, juste avant le largage. Chaque étage a ~1~ tonne de structure pour ~9~ tonnes de propergol. La charge du premier étage est le second étage avec sa propre charge.
+   a. Montrer qu'un étage qui pousse une charge ~c~ avec un rapport ~R~, où ~1<R<10~, a pour masse à l'allumage $\dfrac{9R}{10-R}\times c$.
+   b. On choisit $R_1=R_2$. Quelle est la masse au départ, à la tonne près, pour mettre ~10~ tonnes en orbite ? Quelle part de cette masse la charge utile représente-t-elle ?
+4. Le meilleur partage. On garde deux étages et l'objectif de ~9.4~ km/s, mais $R_1$ et $R_2$ peuvent être différents. On pose $k=\dfrac{9.4}{3}$ et $R_1=\mathrm{e}^x$. Soit ~g~ la fonction définie sur $]-\infty\,;\ln(10)[$ par $g(x)=\ln\left(\dfrac{9\mathrm{e}^x}{10-\mathrm{e}^x}\right)$. Montrer que $g'(x)=\dfrac{10}{10-\mathrm{e}^x}$. Exprimer à l'aide de ~g~, ~k~ et ~x~ le logarithme népérien du nombre par lequel il faut multiplier la charge utile pour obtenir la masse au départ. En déduire que le partage égal est le meilleur, puis le comparer au cas $R_1=3$.

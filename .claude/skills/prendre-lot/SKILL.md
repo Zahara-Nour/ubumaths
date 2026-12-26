@@ -42,7 +42,7 @@ print('À ranger :',' '.join(i for i in ids if not seen(i)) or 'rien')
 Pour chaque écart à ranger, lire sa ligne au registre (`grep -E "^- (V198|E100) · " docs/ecarts/registre.md`), puis le mettre à **une** place :
 
 - **un lot existant non commencé** de la même zone de code (colonne « Écarts ») ;
-- sinon **un lot neuf**, placé dans l'ordre (un lot mathAST dans le tableau mathAST) ;
+- sinon **un lot neuf**, placé dans l'ordre (un lot mathAST dans le tableau mathAST) ; s'il doit attendre quelque chose, ses « Notes » commencent par « attend … » (c'est ce que lit `pnpm ecarts lancer`) ;
 - **« Portés par un chantier »** si un chantier en cours le dit à lui (greper son numéro dans `docs/wip/*-progress.md`) ;
 - **« Attend David »** si rien ne se code avant un geste de lui ;
 - **« Suspendus ou reportés »** si son état au registre le dit.
@@ -58,7 +58,7 @@ Compter les lots **en cours**. Puis, dans l'ordre :
 3. **Sinon, le premier lot libre de haut en bas** (tableau « Lots », puis tableau mathAST), en sautant :
    - un lot **mathAST** si un autre lot mathAST est en cours ;
    - **`formatdate`** tant qu'un autre lot est en cours ou libre ;
-   - un lot dont les « Notes » disent qu'il attend quelque chose.
+   - un lot dont les « Notes » **commencent** par « attend » (« attend David : … »).
 4. Aucun lot prenable → le dire à David (ce qui reste, pourquoi c'est bloqué) et s'arrêter.
 
 Ne pas demander confirmation du choix : la réservation est un commit de doc, David peut la défaire d'un mot.
