@@ -23,7 +23,7 @@ export interface Lot {
 	etat: Etat;
 	/** Dans le tableau mathAST, ou dont les « Notes » parlent de mathAST */
 	mathast: boolean;
-	/** Les « Notes » disent que le lot attend quelque chose */
+	/** Les « Notes » commencent par « attend » : le lot attend quelque chose */
 	attend: boolean;
 	/** Index de la ligne dans le fichier */
 	ligne: number;
@@ -51,6 +51,8 @@ const NOM_DE_LOT = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const PRIS_PAR = /^ecarts-[a-z0-9-]+ \(\d{4}-\d{2}-\d{2}\)$/;
 const TITRE_MATHAST = /^#{2,3}\s.*mathast/i;
 const TITRE = /^#{2,3}\s/;
+/** En tête de note seulement (gras permis) : « le test attend ce texte » ne retient pas le lot */
+const ATTEND = /^\**attend(re)?\b/i;
 
 export const USAGE = [
 	'Usage :',
@@ -108,7 +110,7 @@ export function lireLots(texte: string): Lot[] {
 			notes,
 			etat: etatDe(nom, prisPar),
 			mathast: sectionMathast || /mathast/i.test(notes),
-			attend: /\battend/i.test(notes),
+			attend: ATTEND.test(notes),
 			ligne: i
 		});
 	});
