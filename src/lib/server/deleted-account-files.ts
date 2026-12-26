@@ -42,6 +42,8 @@ export interface SweepResult {
 	files: number;
 	/** Suppressions en échec dont le compte existe encore (ou est inconnu) : laissées. */
 	kept: number;
+	/** Suppressions coupées en plein vol, finies (ou passées en échec) à ce passage. */
+	interrupted: number;
 }
 
 type AccountState = 'exists' | 'gone' | 'unknown';
@@ -231,13 +233,22 @@ async function settleInterrupted(
 export async function sweepDeletedAccountFiles(
 	serviceClient: SupabaseClient<Database>
 ): Promise<SweepResult> {
-	const result: SweepResult = { checked: 0, cleared: 0, failed: 0, files: 0, kept: 0 };
+	const result: SweepResult = {
+		checked: 0,
+		cleared: 0,
+		failed: 0,
+		files: 0,
+		kept: 0,
+		interrupted: 0
+	};
 
 	// D'abord les suppressions coupées : devenues `completed`, elles sont lues juste après.
 	for (const row of await readInterrupted(serviceClient)) {
 		if ((await settleInterrupted(serviceClient, row)) === 'error') {
 			result.checked += 1;
 			result.failed += 1;
+		} else {
+			result.interrupted += 1;
 		}
 	}
 

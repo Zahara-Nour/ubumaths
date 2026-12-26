@@ -434,7 +434,8 @@
 							<td>
 								1 an : dates, empreinte de l'adresse e-mail (jamais l'adresse), personne qui l'a
 								demandée depuis l'administration. Adresse IP et navigateur effacés dès que la
-								suppression a réussi
+								suppression a réussi. Gardée plus longtemps seulement tant que des fichiers du
+								compte restent à retirer
 							</td>
 						</tr>
 						<tr>

@@ -2,15 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26 : PR 3 codée, en revue._
+_Mis à jour le 2026-12-26 : PR 3 codée et relue ; restent les corrections de l'audit de sécurité._
 
-- **État** : PR 1 (#3152), PR 2 (#4676), PR 2 bis (#4680) en prod. PR 3 (trace réduite, preuve
-  d'accord des parents, reprise des suppressions coupées) codée, tests verts.
-- **Prochaine action** : revues, PR, CI, merge, puis `db:migrate` (additive). Ensuite PR 3 bis.
+- **État** : PR 1, 2 et 2 bis en prod. PR 3 commitée sur sa branche, ni poussée ni ouverte. Points de
+  `code-reviewer` corrigés, tests verts. `security-auditor` : rien de bloquant.
+- **Prochaine action** : corriger la liste « PR 3 : reste de l'audit de sécurité » (en bas), rejouer
+  les tests, faire relire le diff de la migration par `security-auditor`, puis PR, CI, merge,
+  `db:migrate` (additive). Ensuite PR 3 bis.
 - **En attente de David** : son accord pour la PR 3 bis (effacement dans les traces déjà en base :
   IP et navigateur des `completed`, `user_id` des `failed` de comptes disparus, noms de fichiers).
-- **Pièges** : `db:migrate` AVANT `deploy:prod` ; `registre.md` jamais dans une PR (conflits),
-  `pnpm ecarts ajouter` puis commit sur `main`.
+- **Pièges** : `db:migrate` AVANT `deploy:prod` ; migration retouchée → `pnpm db:test:reset` avant
+  les tests ; `registre.md` jamais dans une PR, `pnpm ecarts ajouter` puis commit sur `main`.
 - **Worktree / branche** : `../ubumaths-wt-admin-suppression-eleve`,
   `feat/admin-suppression-eleve-trace-suppression`.
 
@@ -176,3 +178,24 @@ phase 0 de la PR 2 (C et D : avis, pas avis juridique) :
 - Preuve rouge sans la migration ni le code : 11 tests sur 12 (le 12e vérifie qu'on ne touche pas
   une demande récente).
 - Lignes déjà en base : rien dans cette PR, tout dans la PR 3 bis (accord de David).
+- `code-reviewer` (2026-12-26) : rien de bloquant. Corrigé : traces en échec aux listes de fichiers
+  vides relues sans fin, assertions `toMatchObject` sans valeur, compteur `interrupted`, durée
+  exacte dans la politique de confidentialité.
+- ⚠️ La politique v1.9 dit IP et navigateur effacés après une suppression réussie : vrai pour les
+  traces d'avant seulement une fois la PR 3 bis appliquée, à livrer avec le même `deploy:prod`.
+
+## PR 3 : reste de l'audit de sécurité (2026-12-26, à corriger avant la PR)
+
+- **I1** : `strip_deleted_profile_traces` oublie `partner_id` dans `reward_events.metadata` (6 lignes
+  en prod, janvier 2026) ; l'ajouter, avec un test. Voisin : `metadata.removed_by` vise un autre
+  élève sur 11 lignes `removed` ; à retirer aussi ou à noter comme limite.
+- **I2** : politique de confidentialité, dire qu'une suppression en échec garde IP et navigateur 1 an
+  au plus, et remplacer « deux copies » par une liste non fermée (journaux techniques 30 jours,
+  `audit_logs` 60 jours sans valeurs, fichiers en attente du dimanche).
+- **M1** : `account_deleted_at` égale `audit_logs.created_at` à l'instant près, donc relie la preuve à
+  l'élève pendant 60 jours. La stocker en `date` ; sinon nuancer « aucun lien » (table et rgpd.md).
+- **M2** : remettre `cleanup_result` dans la mise à jour du `catch` de `account-deletion.ts` (sinon
+  trace `failed` jamais reprise, fichiers laissés).
+- **M3** : journal du serveur en fin de suppression : `auditId` au lieu de `userId`.
+- **M4** : tests manquants : `run_retention_c11` avec un accord donné ; trace `requested` posée AVANT
+  l'effacement du compte.

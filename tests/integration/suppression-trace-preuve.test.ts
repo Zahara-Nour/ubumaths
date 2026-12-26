@@ -135,9 +135,10 @@ describe('trace d’une suppression réussie', () => {
 			status: 'completed',
 			user_id: null,
 			ip_address: null,
-			user_agent: null,
-			cleanup_result: { storage_paths: {} }
+			user_agent: null
 		});
+		// toEqual : toMatchObject accepterait des noms restants dans un objet vide attendu
+		expect(trace.cleanup_result?.storage_paths).toEqual({});
 		expect(trace.storage_removed_at).not.toBeNull();
 	});
 
@@ -160,12 +161,14 @@ describe('trace d’une suppression réussie', () => {
 		// Une suppression en échec garde son IP (un an au plus)
 		expect((await lireTrace(echec)).ip_address).toBe(IP);
 
+		// Listes vides : datée, la tâche hebdomadaire ne la relira pas sans fin
+		expect((await lireTrace(vide)).storage_removed_at).not.toBeNull();
+
 		// La tâche hebdomadaire retire les derniers fichiers, puis l'identifiant et les noms
 		await sweepDeletedAccountFiles(service);
-		expect(await lireTrace(avecFichiers)).toMatchObject({
-			user_id: null,
-			cleanup_result: { storage_paths: {} }
-		});
+		const reprise = await lireTrace(avecFichiers);
+		expect(reprise.user_id).toBeNull();
+		expect(reprise.cleanup_result?.storage_paths).toEqual({});
 	});
 });
 
@@ -183,9 +186,10 @@ describe('suppression coupée en plein vol', () => {
 			status: 'completed',
 			user_id: null,
 			ip_address: null,
-			user_agent: null,
-			cleanup_result: { storage_paths: {} }
+			user_agent: null
 		});
+		// toEqual : toMatchObject accepterait des noms restants dans un objet vide attendu
+		expect(trace.cleanup_result?.storage_paths).toEqual({});
 		expect(trace.storage_removed_at).not.toBeNull();
 	});
 

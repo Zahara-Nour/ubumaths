@@ -135,8 +135,12 @@ BEGIN
 	-- Une trace qui nomme encore des fichiers garde l'identifiant : la tâche hebdomadaire
 	-- s'en sert pour savoir que le compte a disparu, puis l'efface avec les fichiers.
 	-- La ligne « requested » de la suppression en cours est finie par le serveur.
+	-- Datée aussi quand ses listes de fichiers sont vides : sans date ni identifiant, la
+	-- tâche hebdomadaire la relirait à chaque passage sans pouvoir conclure.
 	UPDATE account_deletion_audit
-	SET user_id = NULL
+	SET user_id = NULL,
+		storage_removed_at = CASE WHEN cleanup_result IS NULL
+			THEN storage_removed_at ELSE coalesce(storage_removed_at, now()) END
 	WHERE user_id = OLD.id
 	  AND status IN ('failed', 'rate_limited')
 	  AND NOT account_deletion_files_pending(cleanup_result, storage_removed_at);

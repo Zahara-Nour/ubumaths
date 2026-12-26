@@ -241,7 +241,14 @@ describe('sweepDeletedAccountFiles', () => {
 			const result = await sweepDeletedAccountFiles(serviceClient());
 
 			expect(calls).toContainEqual({ op: 'eq', args: ['profiles', 'id', 'zz-eleve'] });
-			expect(result).toEqual({ checked: 1, cleared: 1, failed: 0, files: 3, kept: 0 });
+			expect(result).toEqual({
+				checked: 1,
+				cleared: 1,
+				failed: 0,
+				files: 3,
+				kept: 0,
+				interrupted: 0
+			});
 			const [update] = opsNamed('update');
 			// Le compte n'existe plus : la trace perd son identifiant.
 			expect(update.args[0]).toEqual({
@@ -257,7 +264,14 @@ describe('sweepDeletedAccountFiles', () => {
 
 			const result = await sweepDeletedAccountFiles(serviceClient());
 
-			expect(result).toEqual({ checked: 1, cleared: 0, failed: 0, files: 0, kept: 1 });
+			expect(result).toEqual({
+				checked: 1,
+				cleared: 0,
+				failed: 0,
+				files: 0,
+				kept: 1,
+				interrupted: 0
+			});
 			expect(opsNamed('remove')).toEqual([]);
 			expect(opsNamed('update')).toEqual([]);
 		});
@@ -287,7 +301,8 @@ describe('sweepDeletedAccountFiles', () => {
 
 		it('compte disparu : terminée et anonymisée', async () => {
 			pendingRequested = { data: [COUPEE], error: null };
-			await sweepDeletedAccountFiles(serviceClient());
+			const result = await sweepDeletedAccountFiles(serviceClient());
+			expect(result).toMatchObject({ interrupted: 1, failed: 0 });
 			expect(opsNamed('update')[0].args[0]).toEqual({
 				status: 'completed',
 				completed_at: expect.any(String),
@@ -333,7 +348,14 @@ describe('sweepDeletedAccountFiles', () => {
 
 		const result = await sweepDeletedAccountFiles(serviceClient());
 
-		expect(result).toEqual({ checked: 1, cleared: 1, failed: 0, files: 3, kept: 0 });
+		expect(result).toEqual({
+			checked: 1,
+			cleared: 1,
+			failed: 0,
+			files: 3,
+			kept: 0,
+			interrupted: 0
+		});
 		const [update] = opsNamed('update');
 		expect(update.args[0]).toEqual({
 			storage_removed_at: expect.any(String),
