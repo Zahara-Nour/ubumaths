@@ -221,4 +221,19 @@ describe('garde-migrations-horodatage', () => {
 		expect(v).toMatch(/^\d{12}[0-5]\d$/);
 		expect(v > prises[0]).toBe(true);
 	});
+
+	it('--prochain : une seconde déjà prise est sautée même dans une très longue liste (L276)', () => {
+		// 6 000 horodatages après ceux qu'on cherche : la liste dépasse le tampon d'un tube (64 Ko).
+		// Par `printf | grep -q`, grep fermait le tube au premier résultat et, sous pipefail,
+		// l'horodatage pris passait pour libre.
+		const dossier = join(autre, 'supabase/migrations');
+		for (let i = 0; i < 6000; i++)
+			writeFileSync(join(dossier, `${29990101000000 + i}_futur.sql`), '');
+		const prises = Array.from({ length: 30 }, (_, i) => maintenantUtc(i * 1000));
+		for (const h of prises) writeFileSync(join(dossier, `${h}_pris.sql`), '');
+		git(autre, 'add', 'supabase/migrations');
+		git(autre, 'commit', '-q', '-m', 'longue liste');
+		git(autre, 'push', '-q', 'origin', 'main');
+		expect(prises).not.toContain(prochain(moi));
+	});
 });
