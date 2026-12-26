@@ -63,6 +63,13 @@ async function withTwoSteps() {
 	return { ...view, atelier };
 }
 
+async function withStyleBubble() {
+	const { container } = await withTwoSteps();
+	container.querySelector<HTMLElement>('button[aria-label="Couleur et trait de f"]')!.click();
+	await expect.poll(() => document.querySelector('[data-slot="popover-content"]')).not.toBeNull();
+	return { container, bubble: document.querySelector('[data-slot="popover-content"]')! };
+}
+
 // =============================================================================
 // Les boutons
 // =============================================================================
@@ -161,5 +168,26 @@ describe('Ctrl+Z, Ctrl+Y, Ctrl+Maj+Z', () => {
 		await settle();
 
 		expect(event.defaultPrevented).toBe(true);
+	});
+
+	// bits-ui 2.22 donne `role="dialog"` à toute bulle : un réglage n'est pas une fenêtre
+	it('depuis la bulle « Couleur et trait » : le raccourci annule toujours', async () => {
+		const { container, bubble } = await withStyleBubble();
+
+		press({ key: 'z', ctrlKey: true }, bubble.querySelector('button')!);
+		await settle();
+
+		expect(announced(container)).toMatch(/^Annulé : /);
+	});
+
+	it('la bulle « Couleur et trait » ouverte : Ctrl+Entrée ouvre toujours la console', async () => {
+		const { container, bubble } = await withStyleBubble();
+		const console = container.querySelector('[role="region"][aria-label="Console"]')!;
+		const wasClosed = console.hasAttribute('inert');
+
+		press({ key: 'Enter', ctrlKey: true }, bubble.querySelector('button')!);
+		await settle();
+
+		expect(console.hasAttribute('inert')).toBe(!wasClosed);
 	});
 });
