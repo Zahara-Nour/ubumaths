@@ -5,10 +5,10 @@
 _Mis à jour le 2026-12-26 : chantier ouvert, relevé fait, phase 0 de l'étape 1 commencée._
 
 - **État** : étape 1 (le bloc), phase 0. Rien n'est codé.
-- **Prochaine action** : poser les questions Q5 à Q8 une par une (Q1 à Q4 tranchées), puis écrire les comportements (nominal, limite,
+- **Prochaine action** : poser les questions Q6 à Q8 une par une (Q1 à Q5 tranchées), puis écrire les comportements (nominal, limite,
   erreur) et attendre la validation de David avant tout code.
-- **En attente de David** : Q5, la valeur affichée ou non pendant que l'élève avance (A, l'élève calcule ; B, l'écran affiche).
-  Maquette jouable faite pour lui montrer le jeu : <https://claude.ai/artifact/XbpcLkrpgbyKQHQrq8Qxs8> (page privée).
+- **En attente de David** : Q6, salle tirée par le bloc ou écrite par l'auteur.
+- **Maquette jouable** (page privée de David) : <https://claude.ai/artifact/XbpcLkrpgbyKQHQrq8Qxs8>.
 - **Pièges** : `pnpm test:verifs <sujet>` dans un worktree du même nom joue toute la suite : écrire
   `'verifs/<fichier>\.spec'`.
 - **Worktree** : `../ubumaths-wt-peages`, branche `feat/peages`.
@@ -73,7 +73,8 @@ Questions à David, une par une :
 - **Q4** : une seule solution, ou tout chemin juste accepté ? → **Une seule solution au tirage, et un juge qui refait
   le calcul (David, 2026-12-26)** : il suit le chemin de l'élève et dit où il casse (filtre qui bloque, avec la valeur ;
   valeur obtenue à la sortie).
-- **Q5** : l'élève voit-il la valeur changer pendant qu'il avance, ou calcule-t-il seul ?
+- **Q5** : l'élève voit-il la valeur changer pendant qu'il avance ? → **Non, il calcule seul (David, 2026-12-26, après
+  avoir reçu la maquette)**. Le corrigé montre la valeur case par case. À reposer pour la récréation.
 - **Q6** : salle tirée par le bloc, ou écrite par l'auteur (éditeur de salles) ?
 - **Q7** : le nom du bloc ?
 - **Q8** : le découpage ?
