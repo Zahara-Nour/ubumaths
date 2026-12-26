@@ -1,20 +1,20 @@
 ---
 title: Lot d'écarts « consentement »
 date: 2026-12-26
-status: en cours, PR à ouvrir
+status: fini le 2026-12-26 (#4666)
 ---
 
 # Lot d'écarts « consentement » (V330, V331, V356)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26, avant toute PR._
+_Mis à jour le 2026-12-26, après #4666._
 
-- **État** : corrections, tests et doc faits sur la branche.
-- **Prochaine action** : PR, CI, merge, puis clore V330, V331, V356 au registre.
-- **En attente de David** : rien.
+- **État** : lot fini, #4666 mergée. V356 barré (doublon de V331).
+- **Prochaine action** : après le prochain `deploy:prod`, barrer V330 et V331 au registre.
+- **En attente de David** : `deploy:prod`.
 - **Pièges en cours** : D60 (bouton de dispense) n'est pas dans ce lot, il attend David.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-consentement`, `fix/ecarts-consentement`.
+- **Worktree / branche** : retirés après le merge.
 
 ## Vérification des écarts (2026-12-26)
 
