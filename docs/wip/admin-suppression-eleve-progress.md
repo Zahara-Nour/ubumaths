@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26 : PR 1 remise à jour avec `main`, relue de nouveau, à merger (go de David du 2026-12-26)._
+_Mis à jour le 2026-12-26 : PR 1 mergée (#3152), migration `20261226105420` appliquée en prod._
 
-- **État** : PR 1 (#3152, bouton admin « Supprimer définitivement ») poussée, à jour avec `main`, CI à attendre ; migration `20261226105420` ; revues code et sécurité refaites (aucun bloquant) ; essai à l'écran fait ; types à 0 erreur, tests ciblés verts. `construction-correction-serveur.test.ts`, rouge une fois dans la suite entière, passe seul (3/3) : sans doute la charge, cause non prouvée.
-- **Prochaine action** : CI verte → `pnpm pr:merger 3152` → `db:migrate` **aussitôt, avant tout `deploy:prod`** (lister les migrations en attente avant ; sans la colonne, le journal ne s'écrit pas). David a donné son go pour tout cela le 2026-12-26. Puis phase 0 de la PR 2 (§ PR 2).
-- **En attente de David** : en phase 0 de la PR 2, reconfirmer A-D (§ Audit), surtout C et D.
+- **État** : PR 1 finie (bouton admin « Supprimer définitivement », page Users). Le code n'est **pas encore déployé** : il partira au prochain `deploy:prod`, sur demande de David ; la colonne `requested_by` est déjà en prod, l'ordre est donc bon.
+- **Prochaine action** : phase 0 de la PR 2 (ce qui reste d'un élève après sa suppression). D'abord recontrôler § Audit dans le code de `main`, puis poser les questions A-D à David, une par une, avec un exemple. Rien coder avant ses réponses.
+- **En attente de David** : reconfirmer A-D (§ Audit), surtout C et D.
 - **Pièges** : § Audit en partie périmé, `main` a depuis branché la purge à 1 an et vidé `audit_logs` (L217-L220).
-- **Worktree / branche** : `ubumaths-wt-admin-suppression-eleve` / `feat/admin-suppression-eleve`
+- **Worktree / branche** : aucun (retirés au merge) ; en créer un pour la PR 2.
 
 ## PR 2 : à reprendre des revues du 2026-12-26
 
