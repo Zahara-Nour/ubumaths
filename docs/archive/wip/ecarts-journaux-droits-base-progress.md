@@ -1,7 +1,7 @@
 ---
 title: Écarts, lot journaux-droits-base
 date: 2026-12-26
-status: en cours, question d’accès tranchée
+status: clos, #4692 mergée et migration appliquée le 2026-12-26
 ---
 
 # Chantier `ecarts-journaux-droits-base`
@@ -10,13 +10,11 @@ status: en cours, question d’accès tranchée
 
 _Mis à jour le 2026-12-26._
 
-- **État** : tests rouges puis verts (19 du fichier neuf, 766 avec les suites voisines), migration
-  `20261226183612` et doc écrites sur la branche
-- **Prochaine action** : revues, PR, merge, `db:migrate`, relire les droits en prod, barrer D65
-- **En attente de David** : rien (question d’accès tranchée le 2026-12-26)
-- **Pièges** : `anon` n'a déjà plus aucun droit sur ces tables, ne pas lui rendre SELECT ;
-  `service_role` garde tout
-- **Worktree / branche** : `../ubumaths-wt-ecarts-journaux-droits-base`, `fix/ecarts-journaux-droits-base`
+- **État** : lot fini. #4692 mergée, migration `20261226183612` appliquée en prod ; droits relus :
+  `authenticated` n'a plus que SELECT sur les trois tables, `anon` rien, `service_role` inchangé
+- **Prochaine action** : aucune. D65 clos ; relevé en passant : M83 (`checkCardsUnused`, code mort)
+- **En attente de David** : rien
+- **Worktree / branche** : retirés au merge
 
 ## Constats (2026-12-26)
 
