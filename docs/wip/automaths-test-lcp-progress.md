@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-26, avant l'ouverture de la PR 2._
 
 - **État** : PR 1 (#4678, socle du site allégé) mergée ; PR 2 (écran de départ avant le moteur) prête sur `perf/automaths-test-ecran-de-depart`
 - **Prochaine action** : après la mise en prod, relire les vraies mesures (`/automaths/test`, LCP mobile) une à deux semaines plus tard
-- **En attente de David** : `deploy:prod` ; décider s'il faut alléger le moteur lui-même (Saisie et Flash-cards restent à 5,3 s en labo)
+- **En attente de David** : `deploy:prod` ; décider s'il faut alléger le moteur lui-même (Saisie reste à 5,3 s en labo ; Flash-cards, même circuit, non mesurée)
 - **Pièges** : le relevé #4362 (28 j au 2026-12-20) date d'AVANT la régression du 2026-12-23 : elle n'explique pas ses chiffres, elle s'y ajoute
 - **Worktree / branche** : `../ubumaths-wt-automaths-test-ecran`, `perf/automaths-test-ecran-de-depart`
 
