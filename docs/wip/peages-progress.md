@@ -7,7 +7,8 @@ _Mis à jour le 2026-12-26 : chantier ouvert, relevé fait, phase 0 de l'étape 
 - **État** : étape 1 (le bloc), phase 0. Rien n'est codé.
 - **Prochaine action** : poser les questions Q5 à Q8 une par une (Q1 à Q4 tranchées), puis écrire les comportements (nominal, limite,
   erreur) et attendre la validation de David avant tout code.
-- **En attente de David** : Q5, la valeur affichée ou non pendant que l'élève avance.
+- **En attente de David** : Q5, la valeur affichée ou non pendant que l'élève avance (A, l'élève calcule ; B, l'écran affiche).
+  Maquette jouable faite pour lui montrer le jeu : <https://claude.ai/artifact/XbpcLkrpgbyKQHQrq8Qxs8> (page privée).
 - **Pièges** : `pnpm test:verifs <sujet>` dans un worktree du même nom joue toute la suite : écrire
   `'verifs/<fichier>\.spec'`.
 - **Worktree** : `../ubumaths-wt-peages`, branche `feat/peages`.
