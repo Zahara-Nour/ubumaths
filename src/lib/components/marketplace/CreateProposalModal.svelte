@@ -95,7 +95,7 @@
 			const success = await marketplaceStore.submitProposal(listing.id, data);
 
 			if (success) {
-				toaster.success('Proposition envoyee !');
+				toaster.success('Proposition envoyée !');
 				open = false;
 				resetForm();
 				onSuccess();
@@ -174,7 +174,7 @@
 							</div>
 						{/if}
 						{#if !wantedCardsForDisplay.length && !listing.wanted_gidouilles}
-							<span class="text-sm text-muted-foreground italic">Pas de demande specifique</span>
+							<span class="text-sm text-muted-foreground italic">Pas de demande spécifique</span>
 						{/if}
 					</div>
 				</div>
@@ -189,7 +189,7 @@
 			<div class="space-y-3 rounded-lg border p-4">
 				<h3 class="font-medium">Votre offre</h3>
 				<p class="text-sm text-muted-foreground">
-					Selectionnez les cartes et/ou gidouilles que vous proposez en echange
+					Sélectionnez les cartes et/ou gidouilles que vous proposez en échange
 				</p>
 
 				<!-- Card Selection -->
@@ -234,7 +234,7 @@
 					maxlength={500}
 				/>
 				<p class="text-xs text-muted-foreground">
-					{message.length}/500 caracteres
+					{message.length}/500 caractères
 				</p>
 			</div>
 
@@ -242,8 +242,8 @@
 			<div class="flex items-start gap-2 rounded-lg bg-blue-50 p-3 dark:bg-blue-950/30">
 				<Info class="mt-0.5 h-4 w-4 shrink-0 text-blue-500" />
 				<div class="text-xs text-blue-900 dark:text-blue-100">
-					<p>Votre proposition sera envoyee au createur de l'annonce.</p>
-					<p class="mt-1">Si elle est acceptee, l'echange sera effectue automatiquement.</p>
+					<p>Votre proposition sera envoyée au créateur de l'annonce.</p>
+					<p class="mt-1">Si elle est acceptée, l'échange sera effectué automatiquement.</p>
 				</div>
 			</div>
 		</form>

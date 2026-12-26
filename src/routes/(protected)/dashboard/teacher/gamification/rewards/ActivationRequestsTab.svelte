@@ -200,12 +200,12 @@
 
 			if (result.approved > 0) {
 				toaster.success(
-					`${result.approved} demande${result.approved > 1 ? 's' : ''} approuvee${result.approved > 1 ? 's' : ''}`
+					`${result.approved} demande${result.approved > 1 ? 's' : ''} approuvée${result.approved > 1 ? 's' : ''}`
 				);
 			}
 			if (result.failed > 0) {
 				toaster.error(
-					`${result.failed} demande${result.failed > 1 ? 's' : ''} echouee${result.failed > 1 ? 's' : ''}`
+					`${result.failed} demande${result.failed > 1 ? 's' : ''} échouée${result.failed > 1 ? 's' : ''}`
 				);
 			}
 		} catch (_error) {
@@ -250,12 +250,12 @@
 
 			if (result.rejected > 0) {
 				toaster.success(
-					`${result.rejected} demande${result.rejected > 1 ? 's' : ''} rejetee${result.rejected > 1 ? 's' : ''}`
+					`${result.rejected} demande${result.rejected > 1 ? 's' : ''} rejetée${result.rejected > 1 ? 's' : ''}`
 				);
 			}
 			if (result.failed > 0) {
 				toaster.error(
-					`${result.failed} demande${result.failed > 1 ? 's' : ''} echouee${result.failed > 1 ? 's' : ''}`
+					`${result.failed} demande${result.failed > 1 ? 's' : ''} échouée${result.failed > 1 ? 's' : ''}`
 				);
 			}
 		} catch (_error) {
@@ -294,7 +294,7 @@
 				throw new Error(result.message || "Erreur lors de l'approbation");
 			}
 
-			toaster.success(`Carte ${result.cardName} approuvee pour ${studentName}`);
+			toaster.success(`Carte ${result.cardName} approuvée pour ${studentName}`);
 
 			// Optimistic update
 			onRequestsChange(activationRequests.filter((req) => req.instanceId !== instanceId));
@@ -323,7 +323,7 @@
 
 			if (!response.ok) throw new Error('Erreur lors du rejet');
 
-			toaster.success(`Demande rejetee pour ${studentName}`);
+			toaster.success(`Demande rejetée pour ${studentName}`);
 
 			// Optimistic update
 			onRequestsChange(activationRequests.filter((req) => req.instanceId !== instanceId));
@@ -345,7 +345,7 @@
 				<Sparkles class="mx-auto mb-4 h-12 w-12 text-muted-foreground" />
 				<p class="text-lg text-muted-foreground">Aucune demande d'activation en attente</p>
 				<p class="mt-2 text-sm text-muted-foreground">
-					Les demandes de vos eleves apparaitront ici
+					Les demandes de vos élèves apparaîtront ici
 				</p>
 			</Card.Content>
 		</Card.Root>
@@ -361,7 +361,7 @@
 						/>
 						<Input
 							type="text"
-							placeholder="Rechercher un eleve..."
+							placeholder="Rechercher un élève..."
 							bind:value={requestSearchQuery}
 							class="pl-10"
 						/>
@@ -384,7 +384,7 @@
 							bind:value={requestSortOrder}
 							items={[
 								{ value: 'oldest', label: 'Plus anciennes' },
-								{ value: 'newest', label: 'Plus recentes' }
+								{ value: 'newest', label: 'Plus récentes' }
 							]}
 							placeholder="Trier par"
 						/>
@@ -400,7 +400,7 @@
 					<AlertCircle class="mx-auto mb-4 h-12 w-12 text-muted-foreground" />
 					<p class="text-lg text-muted-foreground">Aucune demande ne correspond aux filtres</p>
 					<p class="mt-2 text-sm text-muted-foreground">
-						Essayez de modifier vos criteres de recherche
+						Essayez de modifier vos critères de recherche
 					</p>
 				</Card.Content>
 			</Card.Root>
@@ -427,7 +427,7 @@
 									<Table.Head class="w-12">
 										<MyCheckbox checked={allVisibleSelected} onCheckedChange={toggleSelectAll} />
 									</Table.Head>
-									<Table.Head>Eleve</Table.Head>
+									<Table.Head>Élève</Table.Head>
 									<Table.Head>Carte</Table.Head>
 									<Table.Head class="hidden md:table-cell">Action</Table.Head>
 									<Table.Head class="hidden sm:table-cell">Demande</Table.Head>
@@ -537,10 +537,10 @@
 							<div class="flex items-center gap-2 text-sm font-medium">
 								<span>
 									{selectedRequests.size} demande{selectedRequests.size > 1 ? 's' : ''}
-									selectionnee{selectedRequests.size > 1 ? 's' : ''}
+									sélectionnée{selectedRequests.size > 1 ? 's' : ''}
 								</span>
 								<Button variant="ghost" size="sm" onclick={clearSelections}>
-									Deselectionner tout
+									Désélectionner tout
 								</Button>
 							</div>
 
@@ -556,7 +556,7 @@
 										En cours...
 									{:else}
 										<CheckCircle class="mr-2 h-4 w-4" />
-										Approuver selectionnees
+										Approuver sélectionnées
 									{/if}
 								</Button>
 
@@ -571,7 +571,7 @@
 										En cours...
 									{:else}
 										<XCircle class="mr-2 h-4 w-4" />
-										Rejeter selectionnees
+										Rejeter sélectionnées
 									{/if}
 								</Button>
 							</div>
@@ -586,8 +586,8 @@
 <!-- Bulk Approve Confirmation Dialog -->
 <ConfirmDialog
 	bind:open={showBulkApproveDialog}
-	title="Approuver les demandes selectionnees"
-	description={`Vous etes sur le point d'approuver ${selectedRequestDetails.length} demande${selectedRequestDetails.length > 1 ? 's' : ''} d'activation VIP :\n\n${selectedRequestDetails.map((r) => `- ${r.studentName} - ${r.cardName}`).join('\n')}\n\nApres approbation, les eleves pourront activer leurs cartes eux-memes.`}
+	title="Approuver les demandes sélectionnées"
+	description={`Vous êtes sur le point d'approuver ${selectedRequestDetails.length} demande${selectedRequestDetails.length > 1 ? 's' : ''} d'activation VIP :\n\n${selectedRequestDetails.map((r) => `- ${r.studentName} - ${r.cardName}`).join('\n')}\n\nAprès approbation, les élèves pourront activer leurs cartes eux-mêmes.`}
 	confirmLabel="Approuver tout"
 	cancelLabel={lore.actions.cancel}
 	variant="default"
@@ -597,8 +597,8 @@
 <!-- Bulk Reject Confirmation Dialog -->
 <ConfirmDialog
 	bind:open={showBulkRejectDialog}
-	title="Rejeter les demandes selectionnees"
-	description={`Vous etes sur le point de rejeter ${selectedRequestDetails.length} demande${selectedRequestDetails.length > 1 ? 's' : ''} d'activation VIP :\n\n${selectedRequestDetails.map((r) => `- ${r.studentName} - ${r.cardName}`).join('\n')}\n\nLes cartes retourneront dans la collection des eleves sans effet.`}
+	title="Rejeter les demandes sélectionnées"
+	description={`Vous êtes sur le point de rejeter ${selectedRequestDetails.length} demande${selectedRequestDetails.length > 1 ? 's' : ''} d'activation VIP :\n\n${selectedRequestDetails.map((r) => `- ${r.studentName} - ${r.cardName}`).join('\n')}\n\nLes cartes retourneront dans la collection des élèves sans effet.`}
 	confirmLabel="Rejeter tout"
 	cancelLabel={lore.actions.cancel}
 	variant="destructive"
