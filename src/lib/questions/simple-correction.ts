@@ -48,6 +48,7 @@ import { findCalculsToProgram } from '#lib/ubumark/parser/calcul-parser.ts';
 import { findRobotsToProduce, parseRobotContent } from '#lib/ubumark/parser/robot-parser.ts';
 import { findLabyrinthesAParcourir } from '#lib/ubumark/parser/labyrinthe-parser.ts';
 import { findGrillesARayer } from '#lib/ubumark/parser/rayer-parser.ts';
+import { findGrillesATraverser } from '#lib/ubumark/parser/traverser-parser.ts';
 import { findYohakusARemplir } from '#lib/ubumark/parser/yohaku-parser.ts';
 import { findTableursARemplir } from '#lib/ubumark/parser/tableur-parser.ts';
 import { TABLEUR_AUCUNE_FORMULE } from '#lib/ubumark/utils/tableur-answer.ts';
@@ -269,7 +270,7 @@ export const EMPTY_PROGRAM_TEXT = "Tu n'as écrit aucun programme.";
 export const EMPTY_CODE_TEXT = "Tu n'as écrit aucun code.";
 /** Robot à exécuter laissé vide (outil n° 104) */
 export const EMPTY_TOUCH_TEXT = "Tu n'as touché aucune case.";
-/** Labyrinthe à parcourir laissé vide (aucune case touchée) */
+/** Labyrinthe à parcourir ou grille à traverser laissés vides (aucune case touchée) */
 export const EMPTY_PATH_TEXT = "Tu n'as tracé aucun chemin.";
 /** Grille à rayer laissée telle quelle (aucune case rayée) */
 export const EMPTY_RAYER_TEXT = "Tu n'as rayé aucune case.";
@@ -286,7 +287,7 @@ function emptyBuildText(kind: BuildKind, source: string): string {
 	if (kind === 'robot') {
 		return parseRobotContent(source).spec?.executer ? EMPTY_TOUCH_TEXT : EMPTY_CODE_TEXT;
 	}
-	if (kind === 'labyrinthe') return EMPTY_PATH_TEXT;
+	if (kind === 'labyrinthe' || kind === 'traverser') return EMPTY_PATH_TEXT;
 	if (kind === 'rayer') return EMPTY_RAYER_TEXT;
 	if (kind === 'yohaku') return EMPTY_GRID_TEXT;
 	if (kind === 'tableur') return TABLEUR_AUCUNE_FORMULE;
@@ -434,6 +435,7 @@ function buildCaseBlocks(statement: string): Map<number, BuildCaseBlock> {
 		...findRobotsToProduce(statement).map((b) => ({ ...b, kind: 'robot' as const })),
 		...findLabyrinthesAParcourir(statement).map((b) => ({ ...b, kind: 'labyrinthe' as const })),
 		...findGrillesARayer(statement).map((b) => ({ ...b, kind: 'rayer' as const })),
+		...findGrillesATraverser(statement).map((b) => ({ ...b, kind: 'traverser' as const })),
 		...findYohakusARemplir(statement).map((b) => ({ ...b, kind: 'yohaku' as const })),
 		...findTableursARemplir(statement).map((b) => ({ ...b, kind: 'tableur' as const })),
 		...findEchiquiersAConstruire(statement).map((b) => ({ ...b, kind: 'echiquier' as const })),
@@ -1104,12 +1106,14 @@ function buildLines(
 		status: answered ? status : 'solution',
 		// Programme tortue ou de calcul : la réponse attendue porte le programme de référence (le
 		// bloc d'un énoncé masqué ne le dit plus, `attendu: ?`) ; robot : la scène et un code juste ;
-		// labyrinthe : la grille et le bon chemin ; grille à rayer : les nombres et la solution
+		// labyrinthe : la grille et le bon chemin ; grille à rayer : les nombres et la solution ;
+		// grille à traverser : la grille et le bon chemin
 		...((build.kind === 'tortue' ||
 			build.kind === 'calcul' ||
 			build.kind === 'robot' ||
 			build.kind === 'labyrinthe' ||
 			build.kind === 'rayer' ||
+			build.kind === 'traverser' ||
 			build.kind === 'yohaku' ||
 			build.kind === 'tableur' ||
 			build.kind === 'echiquier' ||

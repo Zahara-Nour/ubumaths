@@ -1,8 +1,8 @@
 /**
- * Réponses des specs d'un modèle à labyrinthe ou à grille à rayer (chantiers `labyrinthe`,
- * `comptes-mere-ubu`)
+ * Réponses des specs d'un modèle à labyrinthe, à grille à rayer ou à traverser (chantiers
+ * `labyrinthe`, `comptes-mere-ubu`, `peages`)
  *
- * Les blocs ```labyrinthe et ```rayer tirent leur grille d'une graine qu'ils posent dans
+ * Les blocs ```labyrinthe, ```rayer et ```traverser tirent leur grille d'une graine qu'ils posent dans
  * l'énoncé ; une spec tourne à graine fixe (`generateInstanceWithFixedVariables`), sa bonne
  * réponse (le chemin, ou les cases à rayer) est donc connue d'avance. Ce script la calcule pour
  * chaque spec dont la réponse vaut `A_CALCULER` (la bonne réponse), `A_CALCULER:sans-fin` (sans
@@ -34,6 +34,9 @@ interface SpecBrute {
 
 const MARQUE = 'A_CALCULER';
 
+/** Blocs qui tirent leur grille, donc leur bonne réponse */
+const BLOCS_TIRES: ReadonlySet<string> = new Set(['labyrinthe', 'rayer', 'traverser']);
+
 // ============================================================================
 // Functions
 // ============================================================================
@@ -53,8 +56,10 @@ function bonChemin(modele: QuestionTemplate, spec: SpecBrute): string {
 	if (!result.success) throw new Error(`${spec.description} : ${result.errors.join('; ')}`);
 	const blank = result.instance.blanks?.[0];
 	const construire = blank?.construire;
-	if ((construire !== 'labyrinthe' && construire !== 'rayer') || !blank?.expectedAnswerLatex) {
-		throw new Error(`${spec.description} : ni labyrinthe à parcourir, ni grille à rayer`);
+	if (!construire || !BLOCS_TIRES.has(construire) || !blank?.expectedAnswerLatex) {
+		throw new Error(
+			`${spec.description} : ni labyrinthe à parcourir, ni grille à rayer ou à traverser`
+		);
 	}
 	return blank.expectedAnswerLatex;
 }

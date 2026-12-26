@@ -134,6 +134,15 @@ C'est ce qui sert tout le reste : chaque élève a sa grille, le corrigé est s�
   que le bloc accepte, et mesurer sa largeur. Seuils repris du labyrinthe (cases d'au moins 34 px).
 - **Regarder ce qu'on dessine** : un trait horizontal sur une case rayée se lisait comme un signe
   moins (−9 rayé lu 9). Trait en diagonale, à l'écran et au PDF.
+- **Tous les réglages, pas seulement ceux des modèles** (vu avec `traverser`) : un réglage accepté à
+  l'écriture ne doit jamais échouer chez un élève. Mesurer la réussite d'un tirage pour chaque
+  combinaison, refuser celles où presque rien ne convient, avec un message qui dit quoi changer.
+- **Une règle difficile à dire en mots** (David n'avait pas compris la question sur l'aide pendant la
+  recherche) : une petite maquette jouable la règle en un message.
+- **Le défi reste hors des jeux de classe** : ajouter son genre à `CHALLENGE_KINDS`
+  (`src/lib/class-game/rules.ts`) dans la PR du bloc.
+- **Le voir dans une vraie carte avant qu'un modèle existe** : un modèle inventé dans
+  `/dev/carte-question` (`modeles-inventes/`), remplacé par un vrai à l'étape 2.
 - Le chemin d'un bloc neuf, fichier par fichier :
   [ubumark.md § Comment étendre](../systeme/ubumark.md#comment-étendre--nouveau-bloc-spécial).
   Le labyrinthe est le patron le plus proche d'un défi.

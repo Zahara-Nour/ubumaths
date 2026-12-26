@@ -87,6 +87,11 @@ import { robotExpectedText } from '#lib/ubumark/utils/robot-answer.ts';
 import { avecGraines, hasLabyrintheAParcourir } from '#lib/ubumark/parser/labyrinthe-parser.ts';
 import { avecGrainesRayer, hasGrilleARayer } from '#lib/ubumark/parser/rayer-parser.ts';
 import { rayerSolutionAnswer, readExpectedRayerAnswer } from '#lib/ubumark/utils/rayer-answer.ts';
+import { avecGrainesTraverser, hasGrilleATraverser } from '#lib/ubumark/parser/traverser-parser.ts';
+import {
+	traverserSolutionAnswer,
+	readExpectedTraverserAnswer
+} from '#lib/ubumark/utils/traverser-answer.ts';
 import {
 	ecrireChemin,
 	readExpectedLabyrintheAnswer
@@ -534,6 +539,7 @@ function blockAnswerName(kind: BuildKind): string {
 	if (kind === 'robot') return 'le code du robot ou sa case d’arrivée (calculés d’après la scène)';
 	if (kind === 'labyrinthe') return 'le chemin du labyrinthe (tiré avec la grille)';
 	if (kind === 'rayer') return 'les cases à rayer (tirées avec la grille)';
+	if (kind === 'traverser') return 'le chemin de la grille à traverser (tiré avec la grille)';
 	if (kind === 'yohaku') return 'les cases de la grille (la solution écrite dans le bloc)';
 	if (kind === 'tableur') return 'la formule de la cellule (attendu B2: du bloc)';
 	if (kind === 'echiquier') return 'le tableau de l’échiquier (écrit dans le bloc)';
@@ -1070,18 +1076,21 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 		}
 
 		// 6. Resolve statement markdown (with expression markers if present). Labyrinthe à
-		// parcourir et grille à rayer : leur graine posée dans le bloc, tirée de la source de
+		// parcourir, grille à rayer ou à traverser : leur graine posée dans le bloc, tirée de la source de
 		// l'instance (chaque instance a sa grille ; écran, corrigé et juge lisent la même)
 		const resolvedStatement: ResolvedMarkdown = resolvedMarkdown(
-			avecGrainesRayer(
-				avecGraines(
-					resolveMarkdownContent(
-						statementTemplate,
-						resolvedVariables,
-						random,
-						genericFunctions,
-						cleanCoefficients,
-						capitalPairs
+			avecGrainesTraverser(
+				avecGrainesRayer(
+					avecGraines(
+						resolveMarkdownContent(
+							statementTemplate,
+							resolvedVariables,
+							random,
+							genericFunctions,
+							cleanCoefficients,
+							capitalPairs
+						),
+						random
 					),
 					random
 				),
@@ -1113,6 +1122,7 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 				hasRobotToProduce(String(resolvedStatement)) ||
 				hasLabyrintheAParcourir(String(resolvedStatement)) ||
 				hasGrilleARayer(String(resolvedStatement)) ||
+				hasGrilleATraverser(String(resolvedStatement)) ||
 				hasYohakuARemplir(String(resolvedStatement)) ||
 				hasTableurARemplir(String(resolvedStatement)) ||
 				hasEchiquierAConstruire(String(resolvedStatement)) ||
@@ -1401,7 +1411,7 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 				// Le juge apparierait une construction avec une autre case (34 tapé ailleurs)
 				if (template.options?.orderIndependent) {
 					errors.push(
-						`${kind === 'cubes' || kind === 'patron' || kind === 'solide' || kind === 'courbe' || kind === 'trig' || kind === 'tortue' || kind === 'calcul' || kind === 'robot' || kind === 'labyrinthe' || kind === 'echiquier' || kind === 'python' || kind === 'motif' ? 'un' : 'une'} ${kind === 'partage' || kind === 'cubes' || kind === 'patron' || kind === 'solide' || kind === 'tortue' || kind === 'calcul' || kind === 'robot' || kind === 'labyrinthe' || kind === 'rayer' || kind === 'yohaku' || kind === 'tableur' || kind === 'echiquier' || kind === 'python' || kind === 'motif' ? buildKindName(kind) : isPlaceKind(kind) ? `${buildKindName(kind)} à placer` : 'case à construire'} ne se combine pas avec « ordre indifférent »`
+						`${kind === 'cubes' || kind === 'patron' || kind === 'solide' || kind === 'courbe' || kind === 'trig' || kind === 'tortue' || kind === 'calcul' || kind === 'robot' || kind === 'labyrinthe' || kind === 'echiquier' || kind === 'python' || kind === 'motif' ? 'un' : 'une'} ${kind === 'partage' || kind === 'cubes' || kind === 'patron' || kind === 'solide' || kind === 'tortue' || kind === 'calcul' || kind === 'robot' || kind === 'labyrinthe' || kind === 'rayer' || kind === 'traverser' || kind === 'yohaku' || kind === 'tableur' || kind === 'echiquier' || kind === 'python' || kind === 'motif' ? buildKindName(kind) : isPlaceKind(kind) ? `${buildKindName(kind)} à placer` : 'case à construire'} ne se combine pas avec « ordre indifférent »`
 					);
 				}
 				if (errors.length > 0 || !('answer' in read)) {
@@ -1535,6 +1545,11 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 						}
 						if (child.type === 'rayer') {
 							return child.spec?.rayer && child.caseIndex !== undefined ? [child.caseIndex] : [];
+						}
+						if (child.type === 'traverser') {
+							return child.spec?.traverser && child.caseIndex !== undefined
+								? [child.caseIndex]
+								: [];
 						}
 						if (child.type === 'schema-barres') {
 							// Schéma à compléter : une case par nombre caché
@@ -2034,22 +2049,27 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 													const attendu = readExpectedRayerAnswer(buildAnswer.answer);
 													return attendu ? rayerSolutionAnswer(attendu) : buildAnswer.answer;
 												})()
-											: buildAnswer.kind === 'tableur'
-												? (formuleAttendueTableur(buildAnswer.answer) ?? buildAnswer.answer)
-												: buildAnswer.kind === 'yohaku'
-													? (() => {
-															const attendu = readExpectedYohakuAnswer(buildAnswer.answer);
-															return attendu ? yohakuSolutionAnswer(attendu) : buildAnswer.answer;
-														})()
-													: buildAnswer.kind === 'tortue'
-														? (readExpectedTortueAnswer(buildAnswer.answer)?.attendu ??
-															buildAnswer.answer)
-														: buildAnswer.kind === 'calcul'
-															? (readExpectedCalculAnswer(buildAnswer.answer)?.attendu ??
+											: buildAnswer.kind === 'traverser'
+												? (() => {
+														const attendu = readExpectedTraverserAnswer(buildAnswer.answer);
+														return attendu ? traverserSolutionAnswer(attendu) : buildAnswer.answer;
+													})()
+												: buildAnswer.kind === 'tableur'
+													? (formuleAttendueTableur(buildAnswer.answer) ?? buildAnswer.answer)
+													: buildAnswer.kind === 'yohaku'
+														? (() => {
+																const attendu = readExpectedYohakuAnswer(buildAnswer.answer);
+																return attendu ? yohakuSolutionAnswer(attendu) : buildAnswer.answer;
+															})()
+														: buildAnswer.kind === 'tortue'
+															? (readExpectedTortueAnswer(buildAnswer.answer)?.attendu ??
 																buildAnswer.answer)
-															: buildAnswer.kind === 'robot'
-																? robotExpectedText(buildAnswer.answer)
-																: buildAnswer.answer;
+															: buildAnswer.kind === 'calcul'
+																? (readExpectedCalculAnswer(buildAnswer.answer)?.attendu ??
+																	buildAnswer.answer)
+																: buildAnswer.kind === 'robot'
+																	? robotExpectedText(buildAnswer.answer)
+																	: buildAnswer.answer;
 				}
 				// Erreurs prévues : réponses résolues comme l'attendu ; messages plus bas,
 				// une fois toutes les cases connues (`{{solution}}` permis)

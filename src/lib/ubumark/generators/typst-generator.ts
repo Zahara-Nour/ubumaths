@@ -78,6 +78,7 @@ import { generateTortueTypst } from './tortue-typst';
 import { generateRobotTypst } from './robot-typst';
 import { generateLabyrintheTypst } from './labyrinthe-typst';
 import { generateRayerTypst } from './rayer-typst';
+import { generateTraverserTypst } from './traverser-typst';
 import { generateYohakuTypst } from './yohaku-typst';
 import { generateTableurTypst } from './tableur-typst';
 import { generateEchiquierTypst } from './echiquier-typst';
@@ -615,6 +616,9 @@ function generateBlock(node: BlockNode, options: ResolvedTypstTranspilerOptions)
 		case 'rayer':
 			// Grille à rayer : les nombres et leurs totaux ; en solution, les cases rayées barrées
 			return generateRayerTypst(node);
+		case 'traverser':
+			// Grille à traverser : le départ, les cases, la valeur demandée ; en solution, le chemin teinté
+			return generateTraverserTypst(node);
 		case 'tableur':
 			// Feuille de tableur : cellules ? vides encadrées ; en solution, la formule de l'auteur
 			return generateTableurTypst(node);

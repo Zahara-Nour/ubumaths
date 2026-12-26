@@ -430,6 +430,16 @@ export const REAL_CASES: RealCase[] = [
 		wrongNote: 'oublie une case à rayer'
 	},
 	{
+		id: 'traverser',
+		group: 'Gestes',
+		kind: 'Grille à traverser',
+		seed: 51,
+		right: ['1,1 1,2 2,2 3,2 3,1 4,1 4,2 4,3 3,3 3,4 4,4'],
+		wrong: ['1,1 1,2 1,3 1,4 2,4 3,4 4,4'],
+		wrongNote: 'passe un contrôle qui bloque son nombre',
+		invented: true
+	},
+	{
 		id: 'a7dfe502',
 		group: 'Gestes',
 		kind: 'Figure de travail, puis choix',

@@ -89,13 +89,14 @@ function answersOf(template: QuestionTemplate): string[] {
 			const result = generateInstance(single, seed);
 			if (!result.success) continue;
 			for (const blank of result.instance.blanks ?? []) {
-				// Grille à rayer : l'attendu est le JSON de la grille (nombres, totaux, solution),
-				// que l'élève n'écrit jamais ; sa réponse (cases rayées) est mesurée par les specs
+				// Grille à rayer ou à traverser : l'attendu est le JSON de la grille (et sa solution),
+				// que l'élève n'écrit jamais ; sa réponse (cases rayées, chemin) est mesurée par les specs
 				if (
 					blank.answerKind !== 'intervalles' &&
 					!isProgramBlank(blank) &&
 					blank.construire !== 'motif' &&
-					blank.construire !== 'rayer'
+					blank.construire !== 'rayer' &&
+					blank.construire !== 'traverser'
 				) {
 					answers.push(blank.expectedAnswer);
 				}

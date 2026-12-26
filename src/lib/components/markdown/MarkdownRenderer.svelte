@@ -70,6 +70,7 @@
 	import RobotCode from './nodes/RobotCode.svelte';
 	import Labyrinthe from './nodes/Labyrinthe.svelte';
 	import Rayer from './nodes/Rayer.svelte';
+	import Traverser from './nodes/Traverser.svelte';
 	import Yohaku from './nodes/Yohaku.svelte';
 	import Tableur from './nodes/Tableur.svelte';
 	import Echiquier from './nodes/Echiquier.svelte';
@@ -450,6 +451,8 @@
 					<Labyrinthe {node} />
 				{:else if node.type === 'rayer'}
 					<Rayer {node} />
+				{:else if node.type === 'traverser'}
+					<Traverser {node} />
 				{:else if node.type === 'yohaku'}
 					<Yohaku {node} />
 				{:else if node.type === 'tableur'}

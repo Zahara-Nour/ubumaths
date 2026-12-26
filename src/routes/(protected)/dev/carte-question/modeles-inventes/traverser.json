@@ -1,0 +1,17 @@
+{
+	"id": "invente-traverser",
+	"title": "Modèle inventé : grille à traverser, relatifs et contrôles",
+	"description": "Banc de la carte seulement : aucun modèle publié n'a encore de grille à traverser. À remplacer par un vrai modèle dès qu'il y en a un (chantier `peages`, PR 2).",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {},
+	"options": {},
+	"variations": [
+		{
+			"statement": "Trouve le chemin qui donne la valeur demandée à la sortie. Pars de la case en haut à gauche, passe d'une case à sa voisine et sors par la case en bas à droite. Chaque case sert une fois au plus.\n\n```traverser\ngrille: 4 x 4\nopérations: +, −, ×, carré\ncontrôles: comparaison, distance, multiple\ntraverser: oui\n```",
+			"variables": []
+		}
+	]
+}

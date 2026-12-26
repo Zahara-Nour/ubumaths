@@ -111,6 +111,10 @@ import {
 	labyrintheAnswerVerdict
 } from '#lib/ubumark/utils/labyrinthe-answer.ts';
 import { isRayerAnswerCorrect, rayerAnswerVerdict } from '#lib/ubumark/utils/rayer-answer.ts';
+import {
+	isTraverserAnswerCorrect,
+	traverserAnswerVerdict
+} from '#lib/ubumark/utils/traverser-answer.ts';
 import { isYohakuAnswerCorrect, yohakuAnswerVerdict } from '#lib/ubumark/utils/yohaku-answer.ts';
 import { isTableurAnswerCorrect, tableurAnswerVerdict } from '#lib/ubumark/utils/tableur-answer.ts';
 import {
@@ -949,6 +953,9 @@ function validateBlankValue(
 		return isLabyrintheAnswerCorrect(userAnswer, blank.expectedAnswer);
 	// Grille à rayer : chaque ligne et chaque colonne, sans ses cases rayées, donne son total
 	if (blank.construire === 'rayer') return isRayerAnswerCorrect(userAnswer, blank.expectedAnswer);
+	// Grille à traverser : le calcul du chemin refait, contrôles passés, valeur demandée à la sortie
+	if (blank.construire === 'traverser')
+		return isTraverserAnswerCorrect(userAnswer, blank.expectedAnswer);
 	// Figure à colorier : le nombre de parts coloriées, quelles qu'elles soient
 	if (blank.construire === 'partage') return isColoringCorrect(userAnswer, blank.expectedAnswer);
 	// Assemblage de cubes : la vue à une translation près, ou les mêmes vues
@@ -1774,6 +1781,13 @@ function judgeSingleBlank(
 	// Grille à rayer : faux, le message dit quelles lignes ou colonnes ne donnent pas leur total
 	if (blank.construire === 'rayer') {
 		const verdict = rayerAnswerVerdict(userAnswer, blank.expectedAnswer);
+		if (verdict.juste) return { isCorrect: true, status: 'correct' };
+		return verdict.message ? { isCorrect: false, feedback: verdict.message } : { isCorrect: false };
+	}
+
+	// Grille à traverser : faux, le message dit où le chemin casse (contrôle, sortie, valeur)
+	if (blank.construire === 'traverser') {
+		const verdict = traverserAnswerVerdict(userAnswer, blank.expectedAnswer);
 		if (verdict.juste) return { isCorrect: true, status: 'correct' };
 		return verdict.message ? { isCorrect: false, feedback: verdict.message } : { isCorrect: false };
 	}
