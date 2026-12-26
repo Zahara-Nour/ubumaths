@@ -185,6 +185,13 @@ const SECTION_FILL = 'rgb(248, 200, 150)';
 /** Droite, segment, angle droit donnés : le bleu des figures (`--color-fig-bleu` à l'écran) */
 const DROITE_STROKE = 'rgb(37, 99, 235)';
 
+/** Traits d'un solide dans une boule (`dedans:`), les couleurs de l'écran ; sans ton : noir */
+const LINE_PAINTS = {
+	equateur: 'luma(150)',
+	dedans: DROITE_STROKE,
+	triangle: 'rgb(182, 90, 0)'
+};
+
 /** Flèche juste d'un corrigé (`solved`) : le vert des autres corrigés */
 const SOLUTION_STROKE = authorColorTypst(resolveAuthorColor('vert', 'vert'));
 
@@ -225,7 +232,7 @@ function solideTypst(spec: SolideSpec, solutionArrow?: number): string {
 		const thickness = cm(solideLineStroke(line));
 		const [first, ...rest] = line.points;
 		content.push(
-			`  #place(top + left, curve(stroke: (paint: black, thickness: ${thickness}, cap: "round", join: "round"${dash}), curve.move(${at(first)}), ${rest.map((p) => `curve.line(${at(p)})`).join(', ')}))`
+			`  #place(top + left, curve(stroke: (paint: ${line.tone === undefined ? 'black' : LINE_PAINTS[line.tone]}, thickness: ${thickness}, cap: "round", join: "round"${dash}), curve.move(${at(first)}), ${rest.map((p) => `curve.line(${at(p)})`).join(', ')}))`
 		);
 	}
 	// Bord des plans donnés : en couleur après les arêtes, un trait par morceau (caché ou non)

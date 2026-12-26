@@ -9,7 +9,8 @@
 	droites données en bleu (`droites:`, chantier `solides-3d`, lot 7a : en
 	tirets là où une face du solide passe devant), plans donnés teintés
 	(`plans:`, lot 7b : la partie du plan dans le solide, bord en tirets là où
-	une face passe devant).
+	une face passe devant), solide dans une boule (`dedans:`, outil n° 128 : la
+	boule en noir, son équateur en gris, le solide en bleu).
 	Affichage seul. Dessiné
 	depuis `buildSolideScene`, la même scène que le PDF.
 
@@ -166,6 +167,9 @@
 			<polyline
 				class="solide-trait"
 				class:solide-cache={line.dashed}
+				class:solide-equateur={line.tone === 'equateur'}
+				class:solide-dedans={line.tone === 'dedans'}
+				class:solide-triangle={line.tone === 'triangle'}
 				points={pointsOf(line.points)}
 				stroke-width={solideLineStroke(line)}
 				stroke-dasharray={line.dashed ? SOLIDE_DASH.join(' ') : undefined}
@@ -346,6 +350,19 @@
 
 	.solide-trait {
 		stroke: var(--color-foreground);
+	}
+
+	/* Solide dans une boule (`dedans:`) : l'équateur discret, le solide et le triangle en couleur */
+	.solide-trait.solide-equateur {
+		stroke: var(--color-muted-foreground);
+	}
+
+	.solide-trait.solide-dedans {
+		stroke: var(--color-fig-bleu);
+	}
+
+	.solide-trait.solide-triangle {
+		stroke: var(--color-fig-orange);
 	}
 
 	/* Face marquée : translucide, les arêtes cachées restent visibles à travers */
