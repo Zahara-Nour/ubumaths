@@ -8,11 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : deux fiches rédigées et relues page par page (FR, EN) ; simulation et essai local réussis ; PR ouverte.
-- **Prochaine action** : après le merge et `--publier`, contrôler la base (2 fiches, 3 sections, 5 exercices, brouillons), régénérer les PDF, clore le lot.
-- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-1gen-independance --publier` depuis le dépôt principal.
+- **État** : #4673 mergée le 2026-12-26 ; rien n'est encore écrit en base.
+- **Prochaine action** : après `--publier`, contrôler la base (2 fiches, 3 sections, 5 exercices, brouillons), régénérer les PDF, clore le lot.
+- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-1gen-independance --publier` depuis le dépôt principal.
 - **Pièges** : ni variable aléatoire, ni espérance, ni loi binomiale ; n ≤ 4 dans les arbres ; fonctions aˣ pas encore vues (chapitre 6).
-- **Worktree** : `ubumaths-wt-classiques-1gen-independance`, branche `feat/classiques-1gen-independance`.
+- **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
