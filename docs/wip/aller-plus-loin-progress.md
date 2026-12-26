@@ -6,8 +6,8 @@ _Mis à jour le 2026-12-26, les 52 chapitres sont écrits, tout est en brouillon
 
 - **État** : les 52 lots de [classiques-lots.md](classiques-lots.md) sont faits. En base (relevé du 2026-12-26) : 91 fiches,
   52 « Grands classiques » et 39 « Pour aller plus loin », toutes en brouillon, dans aucun modèle de chapitre ni aucune classe.
-- **Prochaine action** : (a) PR des sources de 1re spé (branche ci-dessous) : revue faite et corrigée ; une fois mergée, David lance
-  le report (journal, « Sources des énoncés »). (b) Après le report, refaire les
+- **Prochaine action** : (a) sources de 1re spé mergées (#4677), **pas encore en base** : la simulation dit « 30 à écrire » tant
+  que David n'a pas lancé le report, « 30 déjà à jour » ensuite. (b) Après le report, refaire les
   images de la page de relecture. (c) Lire ses réponses : artefact `745b0643-34c8-48b0-9f1d-73eec8e2e372`
   (<https://claude.ai/artifact/FNME3eeVyjGm6B4FWMH5gm>), collection `avis` (`etat` ok ou revoir, `note`), corriger, niveau suivant.
 - **En attente de David** : (1) relire la page de 1re spé, un niveau à la fois ; (2) lancer le report des lignes « Source » de
@@ -18,7 +18,7 @@ _Mis à jour le 2026-12-26, les 52 chapitres sont écrits, tout est en brouillon
 - **Pièges** : la base refuse la case « Hors programme » et un point du programme ensemble : retirer les points d'abord.
   Défauts du PDF contournés dans les textes : V372 à V374 (`v_nu_n`, `\phantom`, `\varphi`). Un même titre de fiche
   (« Suites · Grands classiques ») est permis à deux niveaux, pas deux fois au même niveau.
-- **Worktree / branche** : `../ubumaths-wt-aller-plus-loin-sources`, `fix/aller-plus-loin-sources-1spe`.
+- **Worktree / branche** : aucun (retirés après #4677).
 
 ## But
 
