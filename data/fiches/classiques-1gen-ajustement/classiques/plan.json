@@ -1,0 +1,101 @@
+{
+	"fiche": "Statistique à deux variables · Grands classiques",
+	"fiche_en": "Bivariate statistics · Great classics",
+	"sections": [
+		{
+			"id": "S1",
+			"title": "Regarder toutes les données",
+			"position": 1,
+			"en": "Looking at all the data"
+		},
+		{
+			"id": "S2",
+			"title": "Jusqu'où prolonger la droite ?",
+			"position": 2,
+			"en": "How far can the line be extended?"
+		}
+	],
+	"exercises": [
+		{
+			"key": "C01",
+			"section": "S1",
+			"title": "Challenger, 1986 : ne regarder qu'une partie des données",
+			"en_title": "Challenger, 1986: looking at only part of the data",
+			"category": "application",
+			"noeuds": [
+				"nuage",
+				"affine",
+				"moyen"
+			],
+			"themes": [
+				"Statistiques à deux variables",
+				"Logique et raisonnement"
+			],
+			"points": [
+				"1GEN-002",
+				"1GEN-003",
+				"1GEN-004",
+				"1GEN-005",
+				"1GEN-007",
+				"1GEN-008",
+				"1GEN-045"
+			]
+		},
+		{
+			"key": "C02",
+			"section": "S2",
+			"title": "Les records du 100 mètres",
+			"en_title": "The 100 metres world records",
+			"category": "application",
+			"noeuds": [
+				"affine",
+				"nuage",
+				"moyen",
+				"coefficient",
+				"equations"
+			],
+			"themes": [
+				"Statistiques à deux variables",
+				"Fonctions affines"
+			],
+			"points": [
+				"1GEN-002",
+				"1GEN-003",
+				"1GEN-004",
+				"1GEN-005",
+				"1GEN-007",
+				"1GEN-008",
+				"1GEN-021",
+				"1GEN-045",
+				"1GEN-051"
+			]
+		},
+		{
+			"key": "C03",
+			"section": "S2",
+			"title": "Le CO₂ à Mauna Loa et le niveau des océans",
+			"en_title": "CO₂ at Mauna Loa and sea level",
+			"category": "application",
+			"noeuds": [
+				"affine",
+				"nuage",
+				"moyen",
+				"coefficient"
+			],
+			"themes": [
+				"Statistiques à deux variables",
+				"Fonctions affines"
+			],
+			"points": [
+				"1GEN-002",
+				"1GEN-003",
+				"1GEN-004",
+				"1GEN-005",
+				"1GEN-007",
+				"1GEN-008",
+				"1GEN-021",
+				"1GEN-045"
+			]
+		}
+	]
+}
