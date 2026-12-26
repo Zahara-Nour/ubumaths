@@ -11,9 +11,7 @@ _Mis à jour le 2026-12-26, les 52 chapitres sont écrits, tout est en brouillon
   images de la page de relecture. (c) Lire ses réponses : artefact `745b0643-34c8-48b0-9f1d-73eec8e2e372`
   (<https://claude.ai/artifact/FNME3eeVyjGm6B4FWMH5gm>), collection `avis` (`etat` ok ou revoir, `note`), corriger, niveau suivant.
 - **En attente de David** : (1) relire la page de 1re spé, un niveau à la fois ; (2) lancer le report des lignes « Source » de
-  1re spé en base (30 exercices, `scripts/classiques/corriger.ts`, commande au journal) ; (3) « La datation au carbone 14 » :
-  la phrase « En réalité, la mesure indique une proportion comprise entre 52 % et 54 % » est fausse (mesure publiée : 4550 ans
-  BP, soit environ 57 % ; 53 % correspond à l'âge corrigé), reformulation proposée.
+  1re spé en base (30 exercices, `scripts/classiques/corriger.ts`, commande au journal).
 - **Chercher un doublon** : dans `exercise_versions.variations` ; `exercises.search_text` ne contient que le titre et la source.
 - **Pièges** : la base refuse la case « Hors programme » et un point du programme ensemble : retirer les points d'abord.
   Défauts du PDF contournés dans les textes : V372 à V374 (`v_nu_n`, `\phantom`, `\varphi`). Un même titre de fiche
@@ -180,8 +178,9 @@ aucun en Tle expertes ni en techno (`/chapitres-niveau` d'abord).
   faire à la relecture de chaque niveau.
 - Références confirmées en ligne en partie seulement. De mémoire, à vérifier : Kepler, L'Hôpital, Pappus, Robson, Delambre,
   Al-Khwârizmî, Cardan, Bombelli, Aristote, Archimède, Héron, Plofker.
-- Carbone 14, question 5 guidée, reformulation proposée à David (sans réponse) : « Une mesure n'est jamais exacte. On suppose
-  maintenant que la proportion est comprise entre 52 % et 54 %. » Calculs et corrigé inchangés ; français et anglais.
+- Carbone 14, question 5 guidée : phrase fausse (« En réalité, la mesure indique… » ; la mesure publiée donne environ 57 %)
+  remplacée par une hypothèse, accord de David du 2026-12-26. La même commande de report la porte si elle n'a pas encore été
+  lancée ; sinon, la relancer sur `data/fiches/classiques-1spe-exponentielle` avec `--avant 50a40cef9b`.
 - **Page de relecture, recette** : par exercice et variante, `WorksheetGenerator` (énoncé, corrigé), page Typst de 10,5 cm sans
   en-tête, `compile-prod.mjs`, `pdftoppm`, WebP, un JSON d'images par fiche (`w/<id>.json`) ; capacité `db`, accès propriétaire.
   Scripts hors du dépôt, dans le scratchpad de la session du 2026-12-26 (`gen/`), qui peut disparaître.
