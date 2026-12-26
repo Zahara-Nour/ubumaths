@@ -60,7 +60,7 @@ export function generateTraverserTypst(node: TraverserNode): string {
 				? ''
 				: `#place(top + left, dx: ${estControle(c) ? 7 : 3}pt, dy: 3pt, ${texte(valeur, 'size: 7pt, weight: "bold"').slice(1)})`,
 			// Un contrôle a deux lignes : elles descendent sous la valeur
-			`#pad(top: ${valeur !== undefined && estControle(c) ? 7 : 0}pt)[#align(center + horizon)[`,
+			`#align(center + horizon)[#pad(top: ${valeur !== undefined && estControle(c) ? 8 : 0}pt)[`,
 			avant === '' ? '' : `${texte(avant, 'size: 7.5pt')}#linebreak()`,
 			`${texte(principal, avant === '' ? 'size: 11pt' : 'size: 9pt')}]]`
 		].join('');
