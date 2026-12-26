@@ -393,11 +393,13 @@ export async function markAllAsRead(
  *
  * Creates a system notification targeting admins only with type 'pending_user'
  *
+ * @param userId - Compte cité : la notification est effacée avec lui (RGPD)
  * @param email - Email of the pending user
  * @param fullName - Full name of the pending user (optional)
  * @returns { success: boolean, error?: string }
  */
 export async function notifyAdminsOfPendingUser(
+	userId: string,
 	email: string,
 	fullName: string | null
 ): Promise<{ success: boolean; error?: string }> {
@@ -412,6 +414,7 @@ export async function notifyAdminsOfPendingUser(
 		system_event_type: 'pending_user',
 		target_type: 'role',
 		target_roles: ['admin'],
+		about_user_id: userId,
 		action_label: 'Voir les utilisateurs',
 		action_url: '/dashboard/admin/users?status=pending'
 	});

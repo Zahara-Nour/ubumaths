@@ -19,7 +19,8 @@ vi.mock('#lib/server/serviceRoleClient.ts', () => ({
 import {
 	insertSystemNotification,
 	createSystemNotification,
-	notifyAdminsOfNewBugReport
+	notifyAdminsOfNewBugReport,
+	notifyAdminsOfPendingUser
 } from '../notifications';
 import { createMarketplaceNotification } from '../marketplace/helpers';
 import { notifyNewProposal, notifyTradeCompleted } from '../marketplace/notifications';
@@ -120,6 +121,11 @@ describe('les créateurs de notifications système passent par le client service
 			target_user_ids: ['proprio'],
 			about_user_id: 'proposant'
 		});
+	});
+
+	it('notifyAdminsOfPendingUser désigne le compte en attente', async () => {
+		await notifyAdminsOfPendingUser('attente', 'zoe@example.com', null);
+		expect(ligneInseree()).toMatchObject({ target_roles: ['admin'], about_user_id: 'attente' });
 	});
 
 	it('notifyAdminsOfNewBugReport désigne l’auteur du signalement', async () => {

@@ -21,15 +21,17 @@
 -- déjà recopiés sont traités par une migration à part (accord de David demandé à part).
 --
 -- Définitions reprises de la dernière version de chacune :
---   execute_trade : 20261004190000 ; log_gidouilles_activity_to_events et
---   log_vip_cards_to_events : baseline 20260616220000, search_path de 20261003210000.
+--   execute_trade : 20261004190000 ; log_gidouilles_activity_to_events,
+--   log_vip_cards_to_events et create_error_report_notification : baseline 20260616220000,
+--   search_path de 20261003210000.
 --   CREATE OR REPLACE garde leurs droits.
 --
 -- Tests : tests/integration/suppression-traces-echanges.test.ts
 --
 -- ROLLBACK :
---   1. rejouer execute_trade de 20261004190000 et les deux fonctions log_* du baseline, puis
---      ALTER FUNCTION … SET search_path = public, pg_temp sur ces deux-là ;
+--   1. rejouer execute_trade de 20261004190000 et, du baseline, les deux fonctions log_*
+--      et create_error_report_notification, puis ALTER FUNCTION … SET search_path =
+--      public, pg_temp sur ces trois-là ;
 --   2. DROP TRIGGER trg_delete_own_notifications ON public.profiles;
 --      DROP FUNCTION public.delete_notifications_of_deleted_profile();
 --   3. ALTER TABLE … DROP COLUMN counterpart_id (gidouilles_activity, reward_events) et
@@ -628,6 +630,89 @@ BEGIN
         v_counterpart_id,
         NEW.student_id,
         NEW.created_at
+    );
+
+    RETURN NEW;
+END;
+$$;
+
+-- ----------------------------------------------------------------------------
+-- 5. Signalement d'erreur au prof : le message nomme l'élève, la ligne le désigne
+-- ----------------------------------------------------------------------------
+
+CREATE OR REPLACE FUNCTION "public"."create_error_report_notification"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO 'public', 'pg_temp'
+    AS $$
+DECLARE
+    v_worksheet_id UUID;
+    v_worksheet_title TEXT;
+    v_teacher_id UUID;
+    v_student_firstname TEXT;
+    v_student_lastname TEXT;
+    v_exercise_position INT;
+    v_student_display_name TEXT;
+BEGIN
+    -- Get worksheet info via assignment
+    SELECT w.id, w.title, w.created_by
+    INTO v_worksheet_id, v_worksheet_title, v_teacher_id
+    FROM worksheet_assignments wa
+    JOIN worksheets w ON w.id = wa.worksheet_id
+    WHERE wa.id = NEW.assignment_id;
+
+    -- Get exercise position
+    SELECT position INTO v_exercise_position
+    FROM worksheet_exercises
+    WHERE id = NEW.worksheet_exercise_id;
+
+    -- Get student name
+    SELECT firstname, lastname
+    INTO v_student_firstname, v_student_lastname
+    FROM profiles
+    WHERE id = NEW.student_id;
+
+    -- Build display name
+    IF v_student_firstname IS NOT NULL AND v_student_lastname IS NOT NULL THEN
+        v_student_display_name := v_student_firstname || ' ' || v_student_lastname;
+    ELSE
+        v_student_display_name := 'Un élève';
+    END IF;
+
+    -- Create the notification (bypasses RLS due to SECURITY DEFINER)
+    INSERT INTO notifications (
+        created_by,
+        title,
+        message,
+        type,
+        priority,
+        action_label,
+        action_url,
+        target_type,
+        target_user_ids,
+        about_user_id,
+        expires_at,
+        is_system,
+        system_event_type
+    ) VALUES (
+        NULL, -- System notification has no creator
+        'Signalement d''erreur',
+        format(
+            '<strong>%s</strong> a signalé une erreur dans l''exercice %s du devoir "%s".',
+            v_student_display_name,
+            v_exercise_position + 1,
+            v_worksheet_title
+        ),
+        'alert',
+        'normal',
+        'Voir les signalements',
+        format('/dashboard/teacher/worksheets/%s/assignments/%s/reports',
+               v_worksheet_id, NEW.assignment_id),
+        'users',
+        ARRAY[v_teacher_id],
+        NEW.student_id,
+        now() + interval '30 days',
+        true,
+        'error_reported'
     );
 
     RETURN NEW;

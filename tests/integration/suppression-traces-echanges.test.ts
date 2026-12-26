@@ -13,7 +13,8 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import {
 	createServiceRoleClient,
-	cleanupAllTestData
+	cleanupAllTestData,
+	latestTestVersionId
 } from '../helpers/database/trigger-test-helpers';
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
@@ -92,6 +93,16 @@ async function supprimer(eleve: { id: string; email: string }): Promise<void> {
 		userAgent: null,
 		requestedBy: null
 	});
+}
+
+async function inserer(table: string, row: Record<string, unknown>): Promise<string> {
+	const { data, error } = await service
+		.from(table as never)
+		.insert(row as never)
+		.select('id')
+		.single();
+	if (error) throw new Error(`${table} : ${error.message}`);
+	return (data as { id: string }).id;
 }
 
 async function notifier(row: Record<string, unknown>): Promise<string> {
@@ -194,5 +205,49 @@ describe('traces d’un élève chez les autres', () => {
 		expect((data ?? []).map((n) => n.id).sort()).toEqual([pourTom, pourLesDeux].sort());
 
 		await service.from('notifications').delete().in('id', [pourTom, pourLesDeux]);
+	});
+
+	it('signalement d’erreur : la notification du prof part avec l’élève qu’elle nomme', async () => {
+		const prof = await TestData.profile().withRole('teacher').create();
+		const lea = await TestData.profile().withFullName('Zoé Fictive').create();
+		const exercice = (await TestData.exercise(prof.id).create()) as { id: string };
+		const fiche = await inserer('worksheets', {
+			title: 'Fiche essai',
+			type: 'worksheet',
+			status: 'published',
+			created_by: prof.id
+		});
+		const exerciceDeFiche = await inserer('worksheet_exercises', {
+			worksheet_id: fiche,
+			exercise_id: exercice.id,
+			exercise_version_id: await latestTestVersionId(exercice.id),
+			position: 0
+		});
+		const devoir = await inserer('worksheet_assignments', {
+			worksheet_id: fiche,
+			status: 'active',
+			title: 'Devoir essai',
+			available_from: new Date(Date.now() - 86_400_000).toISOString(),
+			created_by: prof.id
+		});
+		await inserer('worksheet_error_reports', {
+			assignment_id: devoir,
+			worksheet_exercise_id: exerciceDeFiche,
+			student_id: lea.id,
+			description: 'Coquille dans la question 1'
+		});
+
+		const chezLeProf = async () => {
+			const { data, error } = await service
+				.from('notifications')
+				.select('message')
+				.contains('target_user_ids', [prof.id])
+				.eq('system_event_type', 'error_reported');
+			if (error) throw new Error(error.message);
+			return data;
+		};
+		expect(await chezLeProf()).toHaveLength(1);
+		await supprimer(lea);
+		expect(await chezLeProf()).toHaveLength(0);
 	});
 });
