@@ -1,4 +1,5 @@
 {
+	"id": "ec2ce455-092c-443a-ba41-f14bfdabcea4",
 	"title": "Grille à traverser : enchaîner des opérations avec des relatifs (petite grille)",
 	"description": "Trouver le chemin qui donne la valeur demandée avec des additions, des soustractions et des multiplications de relatifs (grilles 3 × 3, 4 × 3)",
 	"grades": ["4"],

@@ -1,0 +1,61 @@
+{
+	"migration": "supabase/migrations/20261226184357_questions_traverser_modeles_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "c2e161e2-ca4b-4cec-af73-59905aee051c",
+			"title": "Grille à traverser : additions et soustractions de relatifs (petite grille)",
+			"fichier": "01-traverser-sommes-petite.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "sommes algébriques",
+			"points": ["5-023"]
+		},
+		{
+			"id": "05d35423-e9ad-4d27-8c8f-e705e0c93f61",
+			"title": "Grille à traverser : additions, soustractions et comparaisons (grande grille)",
+			"fichier": "02-traverser-sommes-grande.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "sommes algébriques",
+			"points": ["5-023"]
+		},
+		{
+			"id": "ec2ce455-092c-443a-ba41-f14bfdabcea4",
+			"title": "Grille à traverser : enchaîner des opérations avec des relatifs (petite grille)",
+			"fichier": "03-traverser-produits-petite.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": null,
+			"points": ["4-003"]
+		},
+		{
+			"id": "89976d42-d276-4c0a-ad17-d51afc8b5d3f",
+			"title": "Grille à traverser : enchaîner des opérations et comparer (grande grille)",
+			"fichier": "04-traverser-produits-grande.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": null,
+			"points": ["4-003"]
+		},
+		{
+			"id": "2eb98afd-51fe-4e39-88fb-60b5c0cba6ce",
+			"title": "Grille à traverser : la valeur absolue comme distance (petite grille)",
+			"fichier": "05-traverser-distances-petite.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "équations et inéquations",
+			"points": ["2-246"]
+		},
+		{
+			"id": "65185b4f-4689-4d4a-9e13-d04bf8a91a02",
+			"title": "Grille à traverser : la valeur absolue comme distance, avec des carrés (grande grille)",
+			"fichier": "06-traverser-distances-grande.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "équations et inéquations",
+			"points": ["2-246"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

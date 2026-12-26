@@ -1,4 +1,5 @@
 {
+	"id": "89976d42-d276-4c0a-ad17-d51afc8b5d3f",
 	"title": "Grille à traverser : enchaîner des opérations et comparer (grande grille)",
 	"description": "Trouver le chemin qui donne la valeur demandée avec des opérations et des comparaisons de relatifs (grilles 4 × 3, 4 × 4)",
 	"grades": ["4"],

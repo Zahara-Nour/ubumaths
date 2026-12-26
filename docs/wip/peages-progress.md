@@ -2,17 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26 : Q13 et Q14 tranchées et appliquées, PR 2 mergée (#4688), mise en prod attendue._
+_Mis à jour le 2026-12-26 : 6 brouillons en prod (0.183.0), migration de rangement en PR._
 
-- **État** : bloc en prod (0.182.0) avec l'**ancien** tirage. PR 2 mergée (#4688) : règles de tirage de plus
-  et 6 modèles en fichiers (`scripts/questions/traverser-modeles/`), pas encore en base.
-- **En attente de David** : le `deploy:prod` qui livre la PR 2, **puis seulement** les brouillons :
-  `pnpm tsx scripts/create-questions.ts --dir scripts/questions/traverser-modeles --publier`.
-- **Prochaine action** (après les brouillons) : migration de rangement, relecture dans `/dev/modeles`, publication.
-  Sans attendre : phase 0 de la PR 3, la récréation (nouveau worktree).
-- **Pièges** : pas de brouillons avant cette mise en prod (l'ancien tirage donne d'autres grilles que les
-  `testSpecs`) ; `test:verifs` : écrire `'verifs/<fichier>\.spec'`, pas `peages`.
-- **Worktree** : aucun (retiré au merge) ; en créer un neuf pour la suite.
+- **État** : le nouveau tirage est en prod (0.183.0) ; David a créé les 6 brouillons ; migration
+  `20261226184357_questions_traverser_modeles_rangement_tags` (branche `feat/peages-rangement`).
+- **Prochaine action** : merger cette PR, `db:migrate` depuis le dépôt principal, vérifier en prod nœud, tag et statut.
+- **En attente de David** (après la migration) : jouer les 6 modèles dans `/dev/modeles`, puis les publier.
+- **Ensuite** : PR 3, la récréation, avec sa phase 0 (possible sans attendre la relecture).
+- **Pièges** : une commande donnée à David avec `--dir` porte le **chemin absolu du worktree**, sinon les ids s'écrivent
+  dans le dépôt principal et bloquent le `git pull` de tous (arrivé ici) ; `test:verifs` : écrire
+  `'verifs/<fichier>\.spec'`, pas `peages`.
+- **Worktree** : `ubumaths-wt-peages`, branche `feat/peages-rangement` (retirés au merge).
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 2 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
