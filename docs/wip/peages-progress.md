@@ -2,16 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26 : chantier ouvert, relevé fait, PR 1 (le bloc) mergée._
+_Mis à jour le 2026-12-26 : bloc en prod, échantillon de grilles prêt, phase 0 des modèles ouverte._
 
-- **État** : étape 1 (le bloc ` ```traverser `) mergée le 2026-12-26 (#4657). Pas encore en prod.
-- **Prochaine action** : PR 2, les modèles, avec sa propre phase 0 (niveaux, points du programme, coups de pouce) ;
-  montrer d'abord un échantillon de grilles à David, avec les deux points « à regarder » de la fin du journal.
-- **En attente de David** : rien.
+- **État** : étape 1 (le bloc ` ```traverser `, #4657) en prod depuis la 0.182.0. Aucun modèle ne s'en sert encore.
+- **Prochaine action** : finir la phase 0 de la PR 2 (§ « PR 2 : les modèles », questions Q9 et suivantes, une par
+  une), puis tests, règles de tirage retenues, modèles.
+- **En attente de David** : **Q9**, un contrôle obligatoire sur le bon chemin ?
 - **Maquette jouable** (page privée de David) : <https://claude.ai/artifact/XbpcLkrpgbyKQHQrq8Qxs8>.
 - **Pièges** : `pnpm test:verifs <sujet>` dans un worktree du même nom joue toute la suite : écrire
   `'verifs/<fichier>\.spec'`.
-- **Worktree** : aucun (retiré au merge) ; en ouvrir un pour la PR 2.
+- **Worktree** : `ubumaths-wt-peages`, branche `feat/peages-modeles`.
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 2 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
@@ -134,3 +134,40 @@ Questions à David, une par une :
 - **À montrer à David avec l'échantillon (PR 2)** : dans la moitié des grilles à contrôles, le bon chemin ne traverse
   aucun contrôle (celui-ci sert parce qu'il ferme un autre chemin). C'est la règle validée, mais pour « comparer des
   relatifs » il vaudrait peut-être mieux en exiger un sur le bon chemin.
+
+## PR 2 : les modèles, phase 0 (ouverte le 2026-12-26)
+
+**Relevé des points (prod, lecture seule)** : tous ont déjà des modèles publiés, ces grilles sont des défis en plus.
+
+| Point | Libellé                                             | Modèles publiés (niveaux pris) |
+| ----- | --------------------------------------------------- | ------------------------------ |
+| 5-023 | Enchainer additions et soustractions de relatifs    | 4 (1, 4)                       |
+| 4-003 | Calculer un enchainement d'opérations avec relatifs | 7 (1, 3, 4)                    |
+| 4-060 | Appliquer un programme de calcul à un nombre donné  | 3 (1)                          |
+| 2-246 | Inéquation du type \|x − a\| ⩽ r                    | 3 (1, 2)                       |
+| 2-420 | Distance entre deux nombres réels                   | 3 (1, 2, 9)                    |
+
+**Mesures** (1 000 graines par ligne). « Exploration » : plus grande distance à 0 rencontrée en essayant tous les
+chemins, arrêtés au contrôle qui bloque. Dernière colonne : contrôle sur le bon chemin **et** exploration ⩽ 200.
+
+| Grille                               | Contrôle sur le bon chemin | Exploration ⩽ 200 | Les deux |
+| ------------------------------------ | -------------------------- | ----------------- | -------- |
+| 3 × 3, + −                           | sans objet                 | 100 %             |          |
+| 3 × 3, + − ×                         | sans objet                 | 80 %              |          |
+| 4 × 3, + − ×                         | sans objet                 | 50 %              |          |
+| 3 × 3, + − ×, comparaison            | 33 %                       | 96 %              | 32 %     |
+| 4 × 3, + − ×, comparaison            | 52 %                       | 83 %              | 43 %     |
+| 3 × 3, + − ×, distance               | 23 %                       | 98 %              | 22 %     |
+| 4 × 3, + − × carré, distance         | 41 %                       | 30 %              | 15 %     |
+| 4 × 4, + − × carré, distance, détour | 56 %                       | 9 %               | 7 %      |
+
+Aucun modèle en prod ne contient ` ```traverser ` (compté le 2026-12-26) : le tirage peut changer avant la PR 2.
+
+**Questions à David, une par une**
+
+- **Q9** : le bon chemin doit-il passer par un contrôle au moins ? Reco : oui. → posée le 2026-12-26.
+- **Q10** (à poser) : borner aussi les nombres hors du bon chemin (200) ? Sinon, avec des carrés, ils dépassent
+  souvent 1 000.
+- **Q11** (à poser) : le lot, ses niveaux et ses points (5e sans contrôle, 4e avec × puis comparaisons, 2de avec
+  distances ; avec ou sans carrés).
+- **Q12** (à poser) : énoncé, coups de pouce et corrigé.
