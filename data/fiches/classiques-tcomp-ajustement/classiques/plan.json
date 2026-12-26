@@ -1,0 +1,196 @@
+{
+	"fiche": "Statistique à deux variables · Grands classiques",
+	"fiche_en": "Bivariate statistics · Great classics",
+	"sections": [
+		{
+			"id": "S1",
+			"title": "Chercher une loi dans un nuage",
+			"position": 1,
+			"en": "Finding a law in a scatter plot"
+		},
+		{
+			"id": "S2",
+			"title": "Se méfier d'une corrélation",
+			"position": 2,
+			"en": "Being wary of a correlation"
+		},
+		{
+			"id": "S3",
+			"title": "Démontrer",
+			"position": 3,
+			"en": "Proving"
+		}
+	],
+	"exercises": [
+		{
+			"key": "C01",
+			"section": "S1",
+			"title": "La loi de Moore",
+			"en_title": "Moore's law",
+			"category": "application",
+			"noeuds": [
+				"changement",
+				"nuage",
+				"moyen",
+				"affine",
+				"correlation",
+				"logequations",
+				"evolution"
+			],
+			"themes": [
+				"Statistiques à deux variables",
+				"Logarithme",
+				"Exponentielle"
+			],
+			"points": [
+				"TCOMP-319",
+				"TCOMP-320",
+				"TCOMP-321",
+				"TCOMP-322",
+				"TCOMP-323",
+				"TCOMP-324",
+				"TCOMP-325",
+				"TCOMP-326",
+				"TCOMP-327",
+				"TCOMP-328",
+				"TCOMP-238",
+				"TCOMP-239"
+			]
+		},
+		{
+			"key": "C02",
+			"section": "S1",
+			"title": "Hubble et l'expansion de l'Univers",
+			"en_title": "Hubble and the expanding Universe",
+			"category": "application",
+			"noeuds": [
+				"affine",
+				"nuage",
+				"moyen",
+				"correlation",
+				"trinome"
+			],
+			"themes": [
+				"Statistiques à deux variables",
+				"Optimisation",
+				"Second degré"
+			],
+			"points": [
+				"TCOMP-319",
+				"TCOMP-320",
+				"TCOMP-321",
+				"TCOMP-322",
+				"TCOMP-324",
+				"TCOMP-326",
+				"TCOMP-327",
+				"TCOMP-328"
+			]
+		},
+		{
+			"key": "C03",
+			"section": "S1",
+			"title": "La loi de Zipf : la fréquence des mots",
+			"en_title": "Zipf's law: how often words occur",
+			"category": "application",
+			"noeuds": [
+				"changement",
+				"nuage",
+				"affine",
+				"correlation",
+				"logequations"
+			],
+			"themes": [
+				"Statistiques à deux variables",
+				"Logarithme"
+			],
+			"points": [
+				"TCOMP-319",
+				"TCOMP-321",
+				"TCOMP-322",
+				"TCOMP-323",
+				"TCOMP-324",
+				"TCOMP-325",
+				"TCOMP-327",
+				"TCOMP-328",
+				"TCOMP-236",
+				"TCOMP-238"
+			]
+		},
+		{
+			"key": "C04",
+			"section": "S2",
+			"title": "Galton : les enfants des grands sont-ils grands ?",
+			"en_title": "Galton: do tall parents have tall children?",
+			"category": "application",
+			"noeuds": [
+				"affine",
+				"correlation",
+				"nuage",
+				"moyen"
+			],
+			"themes": [
+				"Statistiques à deux variables"
+			],
+			"points": [
+				"TCOMP-319",
+				"TCOMP-320",
+				"TCOMP-321",
+				"TCOMP-322",
+				"TCOMP-324",
+				"TCOMP-326",
+				"TCOMP-327",
+				"TCOMP-328"
+			]
+		},
+		{
+			"key": "C05",
+			"section": "S2",
+			"title": "Les cigognes et les bébés",
+			"en_title": "Storks and babies",
+			"category": "application",
+			"noeuds": [
+				"correlation",
+				"affine",
+				"nuage"
+			],
+			"themes": [
+				"Statistiques à deux variables",
+				"Logique et raisonnement"
+			],
+			"points": [
+				"TCOMP-319",
+				"TCOMP-321",
+				"TCOMP-322",
+				"TCOMP-324",
+				"TCOMP-327",
+				"TCOMP-328"
+			]
+		},
+		{
+			"key": "C06",
+			"section": "S3",
+			"title": "Pourquoi la droite des moindres carrés est la meilleure",
+			"en_title": "Why the least squares line is the best",
+			"category": "application",
+			"noeuds": [
+				"affine",
+				"moyen",
+				"correlation",
+				"trinome"
+			],
+			"themes": [
+				"Statistiques à deux variables",
+				"Second degré",
+				"Optimisation"
+			],
+			"points": [
+				"TCOMP-320",
+				"TCOMP-321",
+				"TCOMP-322",
+				"TCOMP-326",
+				"TCOMP-327",
+				"TCOMP-329"
+			]
+		}
+	]
+}
