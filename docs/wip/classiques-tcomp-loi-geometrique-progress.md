@@ -8,11 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : cinq exercices rédigés et relus (deux langues), simulation et essai local verts ; PR ouverte.
-- **Prochaine action** : merge, puis `--publier` par David, contrôle en base et PDF, clôture.
-- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-tcomp-loi-geometrique --publier`.
+- **État** : cinq exercices rédigés et relus (deux langues), PR #4654 mergée le 2026-12-26 ; rien en base.
+- **Prochaine action** : après `--publier` : contrôle en base (2 brouillons, 3 + 2 exercices) et PDF, puis clôture du lot.
+- **En attente de David** : depuis le dépôt principal, `! pnpm classiques:creer data/fiches/classiques-tcomp-loi-geometrique --publier`.
 - **Pièges** : « La lampe de l'aquarium » (en base) a déjà p = 0.01 et le seuil de 69 jours ; espérance 1/p admise au programme.
-- **Worktree** : `ubumaths-wt-classiques-tcomp-loi-geometrique`, branche `feat/classiques-tcomp-loi-geometrique`.
+- **Worktree** : retiré après le merge ; la clôture se fait sur `main`.
 
 ## Décisions
 
@@ -29,7 +29,7 @@ status: en cours
 - [x] Rédaction « Grands classiques » (3 exercices, 3 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (2 exercices, 2 variantes autonomes), pages relues
 - [x] Simulation, essai local
-- [ ] PR
+- [x] PR #4654
 - [ ] `--publier` par David, contrôle en base et PDF
 
 ## À regarder à la relecture
