@@ -1,0 +1,32 @@
+{
+  "fiche": "Loi binomiale · Pour aller plus loin",
+  "fiche_en": "Binomial distribution · Going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Vers le supérieur",
+      "position": 1,
+      "en": "Towards higher education"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "L'intervalle de confiance d'un sondage",
+      "en_title": "The confidence interval of an opinion poll",
+      "category": "recherche",
+      "noeuds": [
+        "estimation",
+        "fluctuation",
+        "esperance",
+        "simulation"
+      ],
+      "themes": [
+        "Échantillonnage",
+        "Loi binomiale"
+      ],
+      "note": "Intervalle de confiance : la « fourchette de sondage » est un problème possible du programme de Terminale complémentaires (thème « échantillonnage »), pas un attendu ; l'énoncé explique tout."
+    }
+  ]
+}
