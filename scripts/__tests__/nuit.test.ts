@@ -57,7 +57,9 @@ import {
 	lockMajorBumps,
 	auditFixFailed,
 	parseAudit,
+	parseDependencyPrs,
 	parseFaillesPr,
+	toRelaunch,
 	parseOverrides,
 	coveredOverrides,
 	overrideChanges,
@@ -935,6 +937,18 @@ describe('failles : la 4e étape de la nuit', () => {
 			expect(majorBumps({}, { tar: '>=8.0.0' }, installed)).toEqual(['tar 7 → 8']);
 			expect(majorBumps({}, { minimatch: '>=11.0.7' }, installed)).toEqual([]);
 		});
+		it('clé neuve à sélecteur : comparée aux seules versions qu’elle relève (semver, 2026-12-21)', () => {
+			const installed = { semver: ['7.8.5', '5.7.2'] };
+			const floors = { 'semver@<5.7.3': '^5.7.3', 'semver@>=7.0.0 <7.8.6': '^7.8.6' };
+			expect(majorBumps({}, floors, installed)).toEqual([]);
+			// Une vraie montée reste vue, même à côté d'une version déjà haute.
+			expect(majorBumps({}, { 'semver@<7.8.6': '^7.8.6' }, installed)).toEqual(['semver 5 → 7']);
+		});
+		it('clé neuve dont le sélecteur ne prend aucune version installée, ou illisible : la plus basse', () => {
+			const installed = { foo: ['5.0.0', '7.0.0'] };
+			expect(majorBumps({}, { 'foo@>=8.0.0 <8.1.0': '^8.1.0' }, installed)).toEqual(['foo 5 → 8']);
+			expect(majorBumps({}, { 'foo@5 || 7': '^7.0.1' }, installed)).toEqual(['foo 5 → 7']);
+		});
 		it('clé neuve, version installée inconnue : à relire', () => {
 			expect(majorBumps({}, { 'cookie@<0.7.0': '>=0.7.0' }, {})).toEqual(['cookie ? → 0']);
 		});
@@ -1221,6 +1235,112 @@ describe('failles : la 4e étape de la nuit', () => {
 			expect(parseFaillesPr(list)).toEqual({ number: 7, url: 'u7', state: 'green' });
 			expect(parseFaillesPr([])).toBeNull();
 			expect(() => parseFaillesPr({})).toThrow();
+		});
+	});
+
+	describe('mises à jour de dépendances ouvertes (David, 2026-12-26)', () => {
+		const now = new Date('2026-12-26T02:00:00Z');
+		const check = (conclusion: string, completedAt: string): unknown => ({
+			status: 'COMPLETED',
+			conclusion,
+			completedAt
+		});
+		const pr = (changes: Record<string, unknown>): Record<string, unknown> => ({
+			number: 1,
+			title: 'chore(deps): bump chalk',
+			headRefName: 'dependabot/npm_and_yarn/chalk-6.0.1',
+			author: { login: 'app/dependabot', is_bot: true },
+			createdAt: '2026-12-01T05:00:00Z',
+			mergeable: 'MERGEABLE',
+			statusCheckRollup: [check('SUCCESS', '2026-12-25T05:00:00Z')],
+			...changes
+		});
+		const relaunched = (changes: Record<string, unknown>): boolean =>
+			toRelaunch(parseDependencyPrs([pr(changes)], now)).length === 1;
+
+		it('garde celles de Dependabot et la PR des failles, avec leur âge', () => {
+			const list = [
+				pr({ number: 1 }),
+				pr({
+					number: 2,
+					headRefName: 'chore/failles-2026-12-21',
+					author: { login: 'quelquun' },
+					createdAt: '2026-12-21T02:00:00Z'
+				}),
+				pr({ number: 3, headRefName: 'feat/x', author: { login: 'quelquun' } })
+			];
+			const found = parseDependencyPrs(list, now);
+			expect(found.map((p) => [p.number, p.dependabot, p.days, p.state])).toEqual([
+				[1, true, 24, 'green'],
+				[2, false, 5, 'green']
+			]);
+			expect(() => parseDependencyPrs({}, now)).toThrow();
+		});
+		it('relancée : rouge, en conflit, ou verte sur une CI de plus de 7 jours', () => {
+			expect(relaunched({ statusCheckRollup: [check('FAILURE', '2026-12-25T05:00:00Z')] })).toBe(
+				true
+			);
+			expect(relaunched({ mergeable: 'CONFLICTING' })).toBe(true);
+			expect(relaunched({ statusCheckRollup: [check('SUCCESS', '2026-12-10T05:00:00Z')] })).toBe(
+				true
+			);
+		});
+		it('pas relancée : verte et récente, CI en cours, ou PR des failles (pas à Dependabot)', () => {
+			expect(relaunched({})).toBe(false);
+			expect(relaunched({ statusCheckRollup: [{ status: 'IN_PROGRESS', conclusion: '' }] })).toBe(
+				false
+			);
+			expect(
+				relaunched({
+					headRefName: 'chore/failles-2026-12-21',
+					author: { login: 'quelquun' },
+					mergeable: 'CONFLICTING'
+				})
+			).toBe(false);
+		});
+
+		const summary = (dependencies: FaillesData['dependencies']): string =>
+			formatSummary(
+				night({
+					failles: { ok: true, data: { open: 0, severe: 0, pr: null, dependencies } }
+				}),
+				[night()]
+			);
+		it('bilan : celles ouvertes depuis plus de 7 jours, et les relancées', () => {
+			const text = summary({
+				waiting: [
+					{ number: 3531, title: 'bump a', state: 'green', days: 25 },
+					{ number: 4376, title: 'failles', state: 'conflict', days: 8 }
+				],
+				relaunched: [4466],
+				refused: [4201]
+			});
+			expect(text).toContain('Mises à jour ouvertes depuis plus de 7 jours : 2');
+			expect(text).toContain('  #3531 bump a (verte, 25 jours)');
+			expect(text).toContain('  #4376 failles (en conflit, 8 jours)');
+			expect(text).toContain('  relancées : #4466');
+			expect(text).toContain('  ⚠️ relance refusée : #4201');
+		});
+		it('bilan : rien en attente ni relancé, ou bilan d’avant : pas de ligne', () => {
+			expect(summary({ waiting: [], relaunched: [], refused: [] })).not.toContain('Mises à jour');
+			expect(summary(undefined)).not.toContain('Mises à jour');
+		});
+		it('isNight : champ accepté, refusé s’il est mal formé ; aucune notification', () => {
+			const data = {
+				open: 0,
+				severe: 0,
+				pr: null,
+				dependencies: {
+					waiting: [{ number: 1, title: 't', state: 'red' as const, days: 9 }],
+					relaunched: [1],
+					refused: []
+				}
+			};
+			const good = night({ failles: { ok: true, data } });
+			expect(isNight(JSON.parse(JSON.stringify(good)))).toBe(true);
+			expect(newReds([night()], good)).toEqual([]);
+			const bad = { ...data, dependencies: { waiting: 'x' } };
+			expect(isNight({ ...good, failles: { ok: true, data: bad } })).toBe(false);
 		});
 	});
 

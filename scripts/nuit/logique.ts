@@ -73,6 +73,27 @@ export interface FaillesPr {
 	state: PrState;
 }
 
+/** Une PR de mise à jour ouverte : `conflict` l'emporte sur l'état de la CI. */
+export type DependencyState = PrState | 'conflict';
+
+/** Une PR de mise à jour ouverte depuis plus de `DEPENDENCY_WAIT_DAYS` jours. */
+export interface WaitingPr {
+	number: number;
+	title: string;
+	state: DependencyState;
+	/** Jours depuis son ouverture. */
+	days: number;
+}
+
+/** Les mises à jour de dépendances (David, 2026-12-26) : celles qui attendent, celles relancées. */
+export interface DependenciesData {
+	waiting: WaitingPr[];
+	/** Numéros des PR de Dependabot relancées cette nuit (essai : qui le seraient). */
+	relaunched: number[];
+	/** Relance refusée par GitHub. */
+	refused: number[];
+}
+
 export interface FaillesData {
 	/** Alertes Dependabot ouvertes du dépôt. */
 	open: number;
@@ -84,6 +105,8 @@ export interface FaillesData {
 	opened?: { number: number; url: string; review: string[] };
 	/** Essai : ce que `pnpm audit --fix` changerait (rien n'est commité). */
 	preview?: string[];
+	/** Absent des bilans d'avant le 2026-12-26. */
+	dependencies?: DependenciesData;
 }
 
 /** Une faille lue dans `pnpm audit --json`. */
@@ -310,6 +333,25 @@ function isVerifsData(data: unknown): boolean {
 	);
 }
 
+function isDependenciesData(data: unknown): boolean {
+	const isNumbers = (value: unknown): boolean =>
+		Array.isArray(value) && value.every((n) => typeof n === 'number');
+	return (
+		isRecord(data) &&
+		Array.isArray(data.waiting) &&
+		data.waiting.every(
+			(pr) =>
+				isRecord(pr) &&
+				typeof pr.number === 'number' &&
+				typeof pr.title === 'string' &&
+				typeof pr.days === 'number' &&
+				['green', 'red', 'pending', 'conflict'].includes(String(pr.state))
+		) &&
+		isNumbers(data.relaunched) &&
+		isNumbers(data.refused)
+	);
+}
+
 function isFaillesData(data: unknown): boolean {
 	if (!isRecord(data)) return false;
 	const pr = data.pr;
@@ -327,7 +369,8 @@ function isFaillesData(data: unknown): boolean {
 				typeof opened.number === 'number' &&
 				typeof opened.url === 'string' &&
 				isStringArray(opened.review))) &&
-		(data.preview === undefined || isStringArray(data.preview))
+		(data.preview === undefined || isStringArray(data.preview)) &&
+		(data.dependencies === undefined || isDependenciesData(data.dependencies))
 	);
 }
 
@@ -732,6 +775,13 @@ function guardsBlock(current: Night): string {
 	return lines.join('\n');
 }
 
+const DEPENDENCY_STATES: Record<DependencyState, string> = {
+	green: 'verte',
+	red: 'rouge',
+	pending: 'en cours',
+	conflict: 'en conflit'
+};
+
 /** La ligne « Failles » du bilan (sans le bloc d'essai). */
 export function faillesLine(data: FaillesData): string {
 	const { open, severe, pr, opened } = data;
@@ -742,8 +792,7 @@ export function faillesLine(data: FaillesData): string {
 			opened.review.length === 0 ? 'auto-merge' : `à relire : ${opened.review.join(', ')}`;
 		state = `#${opened.number} ouverte cette nuit (${how})`;
 	} else if (pr !== null) {
-		const names: Record<PrState, string> = { green: 'verte', red: 'rouge', pending: 'en cours' };
-		state = `#${pr.number} ${names[pr.state]}`;
+		state = `#${pr.number} ${DEPENDENCY_STATES[pr.state]}`;
 	}
 	return `Failles : ${counts} · PR des failles : ${state}`;
 }
@@ -761,6 +810,24 @@ function faillesBlock(current: Night): string | null {
 				: `  audit --fix changerait : ${preview.join(' · ')}`
 		);
 	}
+	return lines.join('\n');
+}
+
+/** Les mises à jour qui attendent et celles relancées ; `null` s'il n'y a rien à dire. */
+function dependenciesBlock(current: Night): string | null {
+	const step = current.failles;
+	if (step === undefined || !step.ok || step.data.dependencies === undefined) return null;
+	const { waiting, relaunched, refused } = step.data.dependencies;
+	if (waiting.length + relaunched.length + refused.length === 0) return null;
+	const numbers = (list: number[]): string => list.map((n) => `#${n}`).join(', ');
+	const lines = [
+		`Mises à jour ouvertes depuis plus de ${DEPENDENCY_WAIT_DAYS} jours : ${waiting.length}`
+	];
+	for (const pr of waiting) {
+		lines.push(`  #${pr.number} ${pr.title} (${DEPENDENCY_STATES[pr.state]}, ${pr.days} jours)`);
+	}
+	if (relaunched.length > 0) lines.push(`  relancées : ${numbers(relaunched)}`);
+	if (refused.length > 0) lines.push(`  ⚠️ relance refusée : ${numbers(refused)}`);
 	return lines.join('\n');
 }
 
@@ -799,6 +866,7 @@ export function formatSummary(current: Night, previous: Night[]): string {
 		verifsBlock(current),
 		guardsBlock(current),
 		faillesBlock(current),
+		dependenciesBlock(current),
 		reverifierBlock(current),
 		current.triage ?? null
 	]
@@ -971,6 +1039,60 @@ export function parseFaillesPr(list: unknown): FaillesPr | null {
 	return null;
 }
 
+/** Au-delà, une PR de mise à jour est nommée au bilan, et une CI verte est dite périmée. */
+export const DEPENDENCY_WAIT_DAYS = 7;
+
+export interface DependencyPr extends WaitingPr {
+	/** Ouverte par Dependabot : la seule sorte que `@dependabot rebase` relance. */
+	dependabot: boolean;
+	/** Jours depuis la fin du dernier contrôle ; `null` si aucun n'est daté. */
+	checkedDays: number | null;
+}
+
+/** Jours entiers entre une date ISO et `now` ; `null` si elle est illisible. */
+function daysSince(date: unknown, now: Date): number | null {
+	const time = typeof date === 'string' ? Date.parse(date) : NaN;
+	return Number.isNaN(time) ? null : Math.floor((now.getTime() - time) / 86_400_000);
+}
+
+/** Les PR de mise à jour (Dependabot, `chore/failles-*`) parmi celles de `gh pr list --json …`. */
+export function parseDependencyPrs(list: unknown, now: Date): DependencyPr[] {
+	if (!Array.isArray(list)) throw new Error('liste des PR illisible');
+	return list.flatMap((pr: unknown): DependencyPr[] => {
+		if (!isRecord(pr) || typeof pr.number !== 'number' || typeof pr.title !== 'string') return [];
+		const dependabot = isRecord(pr.author) && pr.author.login === 'app/dependabot';
+		const failles =
+			typeof pr.headRefName === 'string' && pr.headRefName.startsWith('chore/failles-');
+		if (!dependabot && !failles) return [];
+		const checks = Array.isArray(pr.statusCheckRollup) ? pr.statusCheckRollup : [];
+		const ages = checks.flatMap((c) => (isRecord(c) ? (daysSince(c.completedAt, now) ?? []) : []));
+		return [
+			{
+				number: pr.number,
+				title: pr.title,
+				dependabot,
+				state: pr.mergeable === 'CONFLICTING' ? 'conflict' : prState(checks),
+				days: daysSince(pr.createdAt, now) ?? 0,
+				checkedDays: ages.length === 0 ? null : Math.min(...ages)
+			}
+		];
+	});
+}
+
+/**
+ * Les PR de Dependabot à relancer : rouges ou en conflit (la cause est souvent sur `main`, corrigée
+ * depuis : #4466, rouge d'une faille d'un autre paquet), ou vertes sur une CI périmée.
+ */
+export function toRelaunch(prs: DependencyPr[]): DependencyPr[] {
+	return prs.filter(
+		(pr) =>
+			pr.dependabot &&
+			(pr.state === 'red' ||
+				pr.state === 'conflict' ||
+				(pr.state === 'green' && (pr.checkedDays ?? 0) > DEPENDENCY_WAIT_DAYS))
+	);
+}
+
 /** Les failles de `pnpm audit --json` ; `null` si la forme est inattendue. */
 export function parseAudit(value: unknown): Advisory[] | null {
 	if (!isRecord(value) || !isRecord(value.advisories)) return null;
@@ -1041,7 +1163,9 @@ function overridePackage(key: string): string {
 /**
  * Les planchers posés ou changés qui font passer à une majeure plus haute : ceux-là se relisent,
  * l'auto-merge est refusé. Une clé neuve se compare à la plus basse version installée (`installed`,
- * lue dans l'audit d'avant) ; version inconnue : `?`, donc à relire.
+ * lue dans l'audit d'avant) parmi celles que son sélecteur prend : `semver@>=7.0.0 <7.8.6` ne relève
+ * pas la 5.7.2 (fausse alerte « semver 5 → 7 », #4376). Aucune, ou sélecteur illisible : la plus
+ * basse de toutes ; version inconnue : `?`, donc à relire.
  */
 export function majorBumps(
 	before: Record<string, string>,
@@ -1057,7 +1181,14 @@ export function majorBumps(
 		if (before[key] !== undefined) {
 			previous = majorOf(before[key]);
 		} else {
-			const majors = (installed[name] ?? []).flatMap((v) => majorOf(v) ?? []);
+			const all = installed[name] ?? [];
+			const selector = selectorOf(key);
+			const selected = all.filter((v) => {
+				const version = parseVersion(v);
+				if (selector === null || version === null) return false;
+				return isSubset({ lo: version, loIncl: true, hi: version, hiIncl: true }, selector);
+			});
+			const majors = (selected.length > 0 ? selected : all).flatMap((v) => majorOf(v) ?? []);
 			previous = majors.length === 0 ? null : Math.min(...majors);
 		}
 		// Ni numéro ni version (`workspace:*`, `latest`) : on ne sait pas où ça mène, à relire.
