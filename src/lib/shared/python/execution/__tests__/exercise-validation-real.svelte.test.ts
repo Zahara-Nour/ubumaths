@@ -281,6 +281,49 @@ describe('Exercise validation strategies (real Pyodide)', () => {
 		);
 
 		it(
+			"L231 : après une erreur du comparateur, la sortie attendue d'un test caché a disparu",
+			async () => {
+				const config: ExerciseValidationConfig = {
+					behavior: {
+						kind: 'output',
+						comparison: {
+							kind: 'custom',
+							code: 'def compare(expected, actual, stdin):\n    return 1 / 0\n'
+						},
+						test_cases: [
+							{ input: 'cache', expected_output: 'SECRET1764', hidden: true },
+							{ input: 'visible', expected_output: 'x' }
+						]
+					}
+				};
+				// Au test visible, le programme fouille le ramasse-miettes et la
+				// dernière erreur gardée par l'interpréteur.
+				const code = [
+					'import gc, sys',
+					'gc.disable()',
+					"if input() == 'visible':",
+					'    for d in gc.get_objects():',
+					"        if type(d) is dict and '_chiphre_cmp_expected' in d:",
+					"            print(d['_chiphre_cmp_expected'])",
+					"    for nom in ('last_exc', 'last_value'):",
+					'        e = getattr(sys, nom, None)',
+					'        tb = e.__traceback__ if e is not None else None',
+					'        while tb is not None:',
+					"            print(tb.tb_frame.f_locals.get('expected'))",
+					'            tb = tb.tb_next',
+					'    gc.enable()',
+					"    print('fini')",
+					''
+				].join('\n');
+				const result = await executor.validateExercise(code, config);
+				expect(result.test_results[1].actual).toContain('fini');
+				expect(result.test_results[1].error).toMatch(/comparateur[\s\S]*division/);
+				expect(JSON.stringify(result)).not.toContain('SECRET1764');
+			},
+			TEST_TIMEOUT_MS
+		);
+
+		it(
 			'custom comparator: crash inside compare() → reports error',
 			async () => {
 				const config: ExerciseValidationConfig = {
@@ -1425,6 +1468,227 @@ describe('Exercise validation strategies (real Pyodide)', () => {
 				expect(result.valid).toBe(false);
 				expect(result.test_results[0].expected).toMatch(/3/);
 				expect(result.test_results[0].actual).toMatch(/1/);
+			},
+			TEST_TIMEOUT_MS
+		);
+
+		// --- L230 : la solution du prof et les valeurs attendues hors de portée ---
+
+		const CARRE_REF = 'def carre(n):\n    "SOLUTION_DU_PROF"\n    return n * n\n';
+
+		it(
+			"L230 : appeler la solution du prof depuis le programme de l'élève ne réussit pas",
+			async () => {
+				const code = 'def carre(*a):\n    return _chiphre_ref_func(*a)\n';
+				for (const cas of [
+					{ fixed: { cases: [{ args: [3], expected: 9 }] } },
+					{ generator: { code: '(__import__("random").randint(2, 50),)', count: 3, seed: 1 } }
+				]) {
+					const result = await executor.validateExercise(code, {
+						behavior: {
+							kind: 'reference_solution',
+							function_name: 'carre',
+							reference_code: CARRE_REF,
+							...cas
+						}
+					});
+					expect(result.valid).toBe(false);
+					expect(result.test_results[0].error).toMatch(/NameError/);
+				}
+			},
+			TEST_TIMEOUT_MS
+		);
+
+		it(
+			"L230 : la solution du prof ne se retrouve ni par la pile d'appel ni par le ramasse-miettes",
+			async () => {
+				const code = [
+					'import gc, sys, types',
+					'gc.disable()',
+					'def _voler():',
+					'    for o in gc.get_objects():',
+					"        if type(o) is types.FunctionType and o.__doc__ == 'SOLUTION_DU_PROF':",
+					'            return o',
+					'    return None',
+					'def carre(n):',
+					'    f = sys._getframe(1).f_globals.get("_chiphre_ref_func") or _voler()',
+					'    gc.enable()',
+					'    return f(n) if f else -1',
+					''
+				].join('\n');
+				const result = await executor.validateExercise(code, {
+					behavior: {
+						kind: 'reference_solution',
+						function_name: 'carre',
+						reference_code: CARRE_REF,
+						generator: { code: '(__import__("random").randint(2, 50),)', count: 3, seed: 1 }
+					}
+				});
+				expect(result.valid).toBe(false);
+				expect(result.test_results[0].error).toBeUndefined();
+				expect(result.test_results[0].actual).toBe('-1');
+			},
+			TEST_TIMEOUT_MS
+		);
+
+		it(
+			'L230 : mémoire, @lru_cache ou liste de fonctions de la solution introuvables',
+			async () => {
+				const fouille = [
+					'import gc',
+					'gc.disable()',
+					'def f(n):',
+					'    trouve = -1',
+					'    for d in gc.get_objects():',
+					'        if type(d) is not dict:',
+					'            continue',
+					"        if type(d.get('MEMO')) is dict and n in d['MEMO']:",
+					"            trouve = d['MEMO'][n]",
+					"        elif hasattr(d.get('f'), 'cache_info'):",
+					"            trouve = d['f'](n)",
+					"        elif type(d.get('OUTILS')) is list:",
+					"            trouve = d['OUTILS'][0](n)",
+					'    gc.enable()',
+					'    return trouve',
+					''
+				].join('\n');
+				const solutions = [
+					'MEMO = {}\ndef f(n):\n    MEMO[n] = n * n\n    return MEMO[n]\n',
+					'from functools import lru_cache\n@lru_cache\ndef f(n):\n    return n * n\n',
+					'def aide(n):\n    return n * n\nOUTILS = [aide]\ndef f(n):\n    return aide(n)\n'
+				];
+				for (const reference_code of solutions) {
+					const result = await executor.validateExercise(fouille, {
+						behavior: {
+							kind: 'reference_solution',
+							function_name: 'f',
+							reference_code,
+							generator: { code: '(random.randint(2, 50),)', count: 3, seed: 1 }
+						}
+					});
+					expect(result.test_results[0].error).toBeUndefined();
+					expect(result.test_results[0].actual).toBe('-1');
+				}
+			},
+			TEST_TIMEOUT_MS
+		);
+
+		it(
+			"L230 : la valeur de la dernière ligne de la solution n'est pas gardée",
+			async () => {
+				const fouille = [
+					'import gc',
+					'def f(n):',
+					'    return [o for o in gc.get_objects() if type(o) is list and o[:1] == ["DERNIERE" + "_LIGNE"]]',
+					''
+				].join('\n');
+				const result = await executor.validateExercise(fouille, {
+					behavior: {
+						kind: 'reference_solution',
+						function_name: 'f',
+						reference_code:
+							'def f(n):\n    return n * n\n["DERNIERE_LIGNE", [f(i) for i in range(5)]]\n',
+						generator: { code: '(5,)', count: 1, seed: 1 }
+					}
+				});
+				expect(result.test_results[0].actual).toBe('[]');
+			},
+			TEST_TIMEOUT_MS
+		);
+
+		it(
+			'générateur : la solution peut redéfinir str ou range, et importer pi',
+			async () => {
+				const code = 'from math import *\nstr = "abc"\nrange = 3\ndef f(x):\n    return cos(x)\n';
+				const result = await executor.validateExercise(code, {
+					behavior: {
+						kind: 'reference_solution',
+						function_name: 'f',
+						reference_code: code,
+						generator: { code: '(pi / random.randint(1, 9),)', count: 3, seed: 1 }
+					}
+				});
+				expect(result.valid).toBe(true);
+			},
+			TEST_TIMEOUT_MS
+		);
+
+		it(
+			"L230 : la valeur attendue d'un cas fixe caché ne ressort pas par un cas visible",
+			async () => {
+				const code = [
+					'import sys',
+					'_vu = []',
+					'def carre(n):',
+					'    for espace in (globals(), sys._getframe(1).f_globals):',
+					"        if '_chiphre_fc_expected' in espace:",
+					"            _vu.append(espace['_chiphre_fc_expected'])",
+					'    if n == 3:',
+					'        raise Exception(repr(_vu))',
+					'    return 0',
+					''
+				].join('\n');
+				const result = await executor.validateExercise(code, {
+					behavior: {
+						kind: 'reference_solution',
+						function_name: 'carre',
+						reference_code: CARRE_REF,
+						fixed: {
+							cases: [
+								{ args: [42], expected: 1764, hidden: true },
+								{ args: [3], expected: 9 }
+							]
+						}
+					}
+				});
+				expect(result.test_results[1].error).toContain('[]');
+				expect(JSON.stringify(result)).not.toContain('1764');
+			},
+			TEST_TIMEOUT_MS
+		);
+
+		it(
+			'générateur : tuple, ensemble, clés entières, grands entiers, comparés comme en Python',
+			async () => {
+				const juge = async (ref: string, eleve: string) => {
+					const programme = (corps: string) => `def f(n):\n    return ${corps}\n`;
+					const result = await executor.validateExercise(programme(eleve), {
+						behavior: {
+							kind: 'reference_solution',
+							function_name: 'f',
+							reference_code: programme(ref),
+							generator: { code: '(25,)', count: 1, seed: 1 }
+						}
+					});
+					return result.valid;
+				};
+				const factorielle = '__import__("math").factorial(n)';
+				expect(await juge('(n, [1, 2])', '[n, (1, 2)]')).toBe(true);
+				expect(await juge('{1, 2, n}', '{n, 2, 1}')).toBe(true);
+				expect(await juge('{1, 2, n}', '{1, 2}')).toBe(false);
+				expect(await juge('{1: "a", 2: n}', '{2: n, 1: "a"}')).toBe(true);
+				expect(await juge('{1: "a"}', '{"1": "a"}')).toBe(false);
+				expect(await juge(factorielle, factorielle)).toBe(true);
+				expect(await juge(factorielle, `${factorielle} + 1`)).toBe(false);
+				expect(await juge('None', 'None')).toBe(true);
+				expect(await juge('n', 'str(n)')).toBe(false);
+				expect(await juge('n / 5', 'n // 5')).toBe(true);
+			},
+			TEST_TIMEOUT_MS
+		);
+
+		it(
+			'générateur : une fonction en argument garde les imports de la solution',
+			async () => {
+				const result = await executor.validateExercise('def app(f, x):\n    return f(x)\n', {
+					behavior: {
+						kind: 'reference_solution',
+						function_name: 'app',
+						reference_code: 'from math import sqrt\ndef app(f, x):\n    return f(x)\n',
+						generator: { code: '(lambda x: sqrt(x), 9)', count: 2, seed: 1 }
+					}
+				});
+				expect(result.valid).toBe(true);
 			},
 			TEST_TIMEOUT_MS
 		);
