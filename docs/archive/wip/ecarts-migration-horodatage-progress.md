@@ -1,20 +1,20 @@
 ---
 title: Lot d'écarts migration-horodatage
 date: 2026-12-26
-status: en cours
+status: clos le 2026-12-26 (#4689)
 ---
 
 # Lot `migration-horodatage` (L276)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26, avant la PR._
+_Mis à jour le 2026-12-26, après #4689 : lot clos._
 
-- **État** : L276 corrigé et testé sur la branche.
-- **Prochaine action** : PR, CI, merge (`pnpm pr:merger`), puis clore le lot (barrer L276 au registre, `ecarts-lots.md`, archiver ce journal).
+- **État** : L276 corrigé, mergé (#4689) ; lot clos.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
 - **Pièges en cours** : aucun.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-migration-horodatage`, `fix/ecarts-migration-horodatage`.
+- **Worktree / branche** : retirés.
 
 ## Journal
 
