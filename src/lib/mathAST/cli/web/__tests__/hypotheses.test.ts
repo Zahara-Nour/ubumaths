@@ -323,6 +323,16 @@ describe('V276 : les conditions d’un nombre', () => {
 		expect(typed(`.simplify (${u})/(${u}) ${dans}`).output).toBe('1');
 	});
 
+	// Revue : `evaluate` laisse `∛(1/8)` écrit
+	it.each([
+		['8x^3-1', 'avec x ≠ 1/2'],
+		['27x^3+8', 'avec x ≠ −2/3'],
+		['x^3-0,001', 'avec x ≠ 1/10'],
+		['x^3-8', 'avec x ≠ 2']
+	])('(%s)/(%s) : une racine rationnelle s’écrit sans ∛', (u, avec) => {
+		expect(typed(`.simplify (${u})/(${u})`).note).toContain(`« ${avec} »`);
+	});
+
 	it.each(['dans ℝ \\ {\\sqrt[3]{2}}', 'dans ℝ \\ {cbrt(2)}', 'avec x > 2'])(
 		'(x³−2)/(x³−2) %s → 1',
 		(hypothesis) => {

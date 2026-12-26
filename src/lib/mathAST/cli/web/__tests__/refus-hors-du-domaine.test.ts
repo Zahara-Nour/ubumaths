@@ -232,7 +232,13 @@ describe('V275 : `.simplifier` refuse aussi un calcul sans valeur', () => {
 		['x+2/0', ZERO],
 		['2/(3-3)', ZERO],
 		['x/(\\sqrt{4}-2)', ZERO],
-		['0^{-1}', ZERO]
+		['0^{-1}', ZERO],
+		// Revue : ces écritures passaient encore
+		['1/(x-x)', ZERO],
+		['\\arcsin(2)+1/0', ZERO],
+		['(-9)^{1/2}', NOT_REAL],
+		['x+(-4)^{1,5}', NOT_REAL],
+		['\\arcsin(2)+x', 'arcsin n’est défini que pour un nombre entre -1 et 1.']
 	])('.simplify %s', (expression, phrase) => {
 		expect(commandRefusal(`.simplify ${expression}`)).toBe(phrase);
 	});
@@ -255,6 +261,11 @@ describe('V275 : `.simplifier` refuse aussi un calcul sans valeur', () => {
 		'0/2',
 		'\\sqrt{-4}i',
 		'\\ln(x)/\\ln(x)',
+		// Revue : l'argument est positif, mais vaut 0 en décimal
+		'\\ln(10^{-400})',
+		'\\ln(\\sqrt{10^{20}+1}-10^{10})',
+		'(-8)^{1/3}',
+		'(-4)^{1/2}i',
 		// Ces deux-là restent écrits, une note de l'Atelier dit pourquoi (outil 122)
 		'\\arcsin(2)',
 		'(1,5)!'

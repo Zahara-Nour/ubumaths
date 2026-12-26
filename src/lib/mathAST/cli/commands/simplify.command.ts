@@ -7,7 +7,13 @@
 
 import { colors } from '../core/terminal-colors';
 import { BaseCommand } from './base-command';
-import { domainRefusalIn, zeroDivisionRefusalIn } from '../core/value-refusal';
+import {
+	DIVISION_BY_ZERO_MESSAGE,
+	domainRefusalIn,
+	powerRefusalIn,
+	valueRefusalOf,
+	zeroDivisionRefusalIn
+} from '../core/value-refusal';
 import { withSessionValues } from '../core/session-values';
 import type { CommandContext, CommandResult } from '../types';
 import { toLatex, toCustom } from '../../index';
@@ -39,11 +45,14 @@ function typedSigns(node: MathNode): MathNode {
 
 /**
  * La phrase d'une expression dont un morceau n'a pas de valeur, ou `null`.
- * `arcsin(2)` et `(1,5)!` restent écrits : l'Atelier les note (outil 122).
+ * `arcsin(2)` et `(1,5)!`, sans lettre, restent écrits : l'Atelier les note
+ * (outil 122) ; `arcsin(2) + x`, qu'il ne note pas, est refusé.
  */
 function noValueRefusalIn(node: MathNode): string | null {
+	const zeroDivision = zeroDivisionRefusalIn(node);
+	if (zeroDivision !== null) return zeroDivision;
 	if (numberCalculationRemark(node) !== null) return null;
-	return zeroDivisionRefusalIn(node) ?? domainRefusalIn(node);
+	return domainRefusalIn(node) ?? powerRefusalIn(node);
 }
 
 // =============================================================================
@@ -138,6 +147,14 @@ export class SimplifyCommand extends BaseCommand {
 			};
 		} catch (err) {
 			const message = err instanceof Error ? err.message : 'Unknown error during simplification';
+			// `1/(x-x)` : nul pour tout x, le moteur le découvre en calculant
+			if (valueRefusalOf(message) === DIVISION_BY_ZERO_MESSAGE) {
+				return {
+					success: false,
+					output: '',
+					error: { code: 'INPUT_REFUSED', message: DIVISION_BY_ZERO_MESSAGE }
+				};
+			}
 			return {
 				success: false,
 				output: '',

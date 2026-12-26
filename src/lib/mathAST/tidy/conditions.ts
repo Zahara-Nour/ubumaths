@@ -224,6 +224,12 @@ function notSaidBy<C extends DomainCondition>(
 	);
 }
 
+/** `n` est-il le cube d'un entier (8, 27, 1000) ? */
+function hasIntegerCubeRoot(n: bigint): boolean {
+	const root = evaluate(func('cbrt', [number(n.toString())]), { mode: 'exact' });
+	return root.status === 'value' && extractRational(root.node) !== null;
+}
+
 /**
  * La racine EXACTE de `a·x³ + b` quand elle n'est pas rationnelle (V276) :
  * `∛2` pour `x³ − 2`, `−∛2` pour `x³ + 2` — `computeDomain` n'en connaît que la
@@ -236,11 +242,10 @@ function cubeRootOf(expression: MathNode, letter: string): MathNode | null {
 	const cube = divRational(negRational(poly[0]), poly[3]);
 	if (cube.n === 0n) return null;
 	const negative = isNegative(cube);
-	const root = func('cbrt', [rationalToNode(negative ? negRational(cube) : cube)]);
-	const exact = evaluate(root, { mode: 'exact' });
-	if (exact.status === 'value' && extractRational(exact.node) !== null) {
-		return null;
-	}
+	const positive = negative ? negRational(cube) : cube;
+	// Numérateur et dénominateur à part : `evaluate` laisse `∛(1/8)` écrit
+	if (hasIntegerCubeRoot(positive.n) && hasIntegerCubeRoot(positive.d)) return null;
+	const root = func('cbrt', [rationalToNode(positive)]);
 	return negative ? opposite(root) : root;
 }
 

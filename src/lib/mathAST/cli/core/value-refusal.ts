@@ -8,7 +8,7 @@
  */
 
 import type { MathNode } from '../../types';
-import { isComplex, isFunction } from '../../guards';
+import { isComplex, isFunction, isSuperscript } from '../../guards';
 import { findNodes, getChildren } from '../../transforms';
 import { getVariables } from '../../eval/substitute';
 import { extractRational } from '../../common/numeric';
@@ -90,6 +90,8 @@ export function domainRefusalIn(node: MathNode): string | null {
 		if (getVariables(call).size > 0) continue;
 		// V224 : dans un calcul de complexes, `sqrt(-4)` a une valeur, `ln(-1)` non
 		if (complexCalculation && !isLogCall(call)) continue;
+		// `ln(10^{-400})` existe : son argument vaut 0 en décimal, pas en exact
+		if (isLogCall(call) && isFunction(call) && call.args.some(isAlmostButNotZero)) continue;
 		const result = evaluate(call, { mode: 'decimal' });
 		if (result.status !== 'unevaluable') continue;
 		const refusal = valueRefusalOf(result.reason);
@@ -120,6 +122,33 @@ export function zeroDivisionRefusalIn(node: MathNode): string | null {
 		return negative && isExactlyZero(part.base);
 	});
 	return dividesByZero.length > 0 ? DIVISION_BY_ZERO_MESSAGE : null;
+}
+
+/**
+ * « Le résultat n'est pas un nombre réel. » pour une puissance non entière d'un
+ * nombre négatif (`(-9)^{1/2}`), que `domainRefusalIn` (les appels de fonctions)
+ * ne voit pas ; `null` pour `(-8)^{1/3}` ou un calcul de nombres complexes.
+ */
+export function powerRefusalIn(node: MathNode): string | null {
+	if (findNodes(node, isComplex).length > 0) return null;
+	for (const power of findNodes(node, isSuperscript)) {
+		if (getVariables(power).size > 0) continue;
+		const result = evaluate(power, { mode: 'decimal' });
+		if (result.status !== 'unevaluable') continue;
+		if (valueRefusalOf(result.reason) === NOT_REAL_MESSAGE) return NOT_REAL_MESSAGE;
+	}
+	return null;
+}
+
+/** Presque nul en décimal, sans être nul en exact : le décimal ne dit pas son signe. */
+function isAlmostButNotZero(node: MathNode): boolean {
+	const decimal = evaluate(node, { mode: 'decimal' });
+	return (
+		decimal.status === 'value' &&
+		typeof decimal.value === 'number' &&
+		Math.abs(decimal.value) < ALMOST_ZERO &&
+		!isExactlyZero(node)
+	);
 }
 
 /** Un nombre sans lettre qui vaut 0 : presque nul en décimal, puis nul en exact. */
