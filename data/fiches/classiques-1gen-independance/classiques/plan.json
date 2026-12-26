@@ -1,0 +1,72 @@
+{
+	"fiche": "Probabilités conditionnelles · Grands classiques",
+	"fiche_en": "Conditional probability · Great classics",
+	"sections": [
+		{ "id": "S1", "title": "Jouer et recommencer", "position": 1, "en": "Play and play again" },
+		{
+			"id": "S2",
+			"title": "Compter sur l'indépendance",
+			"position": 2,
+			"en": "Relying on independence"
+		}
+	],
+	"exercises": [
+		{
+			"key": "C01",
+			"section": "S1",
+			"title": "Le lièvre et la tortue",
+			"en_title": "The hare and the tortoise",
+			"category": "application",
+			"noeuds": ["epreuves", "arbres", "independance", "simulation"],
+			"themes": ["Probabilités conditionnelles"],
+			"points": ["1GEN-010", "1GEN-011", "1GEN-012", "1GEN-046", "1GEN-065", "1GEN-067"]
+		},
+		{
+			"key": "C02",
+			"section": "S1",
+			"title": "Pierre-feuille-ciseaux",
+			"en_title": "Rock-paper-scissors",
+			"category": "application",
+			"noeuds": ["independance", "epreuves", "arbres", "equiprobabilite"],
+			"themes": ["Probabilités conditionnelles", "Probabilités simples"],
+			"points": [
+				"1GEN-009",
+				"1GEN-010",
+				"1GEN-011",
+				"1GEN-012",
+				"1GEN-046",
+				"1GEN-047",
+				"1GEN-065",
+				"1GEN-067"
+			]
+		},
+		{
+			"key": "C03",
+			"section": "S2",
+			"title": "Le singe dactylographe",
+			"en_title": "The typing monkey",
+			"category": "application",
+			"noeuds": ["epreuves", "independance", "arbres", "equiprobabilite"],
+			"themes": ["Probabilités conditionnelles", "Suites"],
+			"points": ["1GEN-010", "1GEN-011", "1GEN-012", "1GEN-046"]
+		},
+		{
+			"key": "C04",
+			"section": "S2",
+			"title": "Deux moteurs valent-ils mieux qu'un ?",
+			"en_title": "Are two engines better than one?",
+			"category": "application",
+			"noeuds": ["independance", "epreuves", "arbres"],
+			"themes": ["Probabilités conditionnelles", "Second degré"],
+			"points": [
+				"1GEN-009",
+				"1GEN-010",
+				"1GEN-011",
+				"1GEN-012",
+				"1GEN-046",
+				"1GEN-047",
+				"1GEN-067"
+			]
+		}
+	]
+}

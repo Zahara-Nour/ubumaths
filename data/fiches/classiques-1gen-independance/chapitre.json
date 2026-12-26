@@ -1,0 +1,20 @@
+{
+	"grade": "1_GEN",
+	"noeuds": {
+		"conditionnelles": {
+			"id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
+			"nom": "Probabilités conditionnelles"
+		},
+		"independance": { "id": "96c1d264-f14d-4d20-b385-bfc5b4fc131b", "nom": "indépendance" },
+		"epreuves": {
+			"id": "7f3ef718-852b-456a-bd02-ae574e6a69dc",
+			"nom": "épreuves indépendantes successives"
+		},
+		"arbres": { "id": "fa23577f-a1a8-45da-bff7-c073fed2e3f3", "nom": "arbres pondérés" },
+		"equiprobabilite": { "id": "52f15108-5231-47e5-96c6-bd133a6617fe", "nom": "équiprobabilité" },
+		"simulation": { "id": "cf1c1205-9b37-4732-b98e-bec326c137a3", "nom": "simulation" },
+		"droite": { "id": "7e573da7-10dc-4ada-88bb-95d6efd9922b", "nom": "expression et droite" }
+	},
+	"notions": ["conditionnelles"],
+	"deja_en_base": []
+}
