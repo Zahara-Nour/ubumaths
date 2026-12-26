@@ -30,7 +30,9 @@ import ReportProblemButton from '../ReportProblemButton.svelte';
 import { openProblemReport, problemReport } from '../problem-report.svelte.ts';
 import { workListSchema } from '#lib/server/validation/bug-reports.ts';
 import { toDisplayInstance, type PublicQuestion } from '#lib/questions/public-question.ts';
-import { currentWork, MAX_WORK_ANSWER_CHARS, questionWork } from '../work-in-progress.svelte.ts';
+import { MAX_WORK_ANSWER_CHARS } from '#lib/types/bug-reports.ts';
+import { questionWork } from '../question-work.ts';
+import { currentWork } from '../work-in-progress.svelte.ts';
 
 function choiceQuestion(id: string, over: Partial<QuestionInstance> = {}): QuestionInstance {
 	return {

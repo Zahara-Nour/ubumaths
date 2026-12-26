@@ -3,6 +3,7 @@ rubrique: claude
 couvre:
   - scripts/releve-web-vitals.ts
   - src/lib/server/web-vitals/releve.ts
+  - 'scripts/mesurer-page/**'
 verifie: 2026-12-08
 ---
 
@@ -87,8 +88,6 @@ fait jamais.
   première visite après un temps calme est plus lente.
 - **La mise en page de base charge d'emblée** la barre latérale, les panneaux et les squelettes de
   chargement, même quand la page n'en montre pas.
-- **Les scripts de mesure en labo de #1073 n'ont pas été gardés** : il faudra les réécrire au
-  prochain diagnostic.
 
 ## Les vraies mesures : notre table
 
@@ -159,7 +158,8 @@ redirection, pour que le jeton ne parte pas ailleurs.
 4. **Mesurer avant/après en labo** : build de production servi localement derrière un proxy
    HTTP/2 + brotli (sans lui, HTTP/1.1 et 6 connexions faussent tout), réseau lent simulé
    (1,5 Mb/s, RTT 150 ms) et moyen (4 Mb/s, RTT 80 ms, CPU ×4), cache vide, 3 passes, médiane.
-   Les scripts de #1073 n'ont pas été conservés : les réécrire au besoin (Playwright/CDP).
+   Outils : `scripts/mesurer-page/index.mjs` (médiane de FCP, LCP, JS téléchargé ; utilisable sur la
+   prod, il n'envoie aucune mesure) et `relais.mjs` (HTTP/2 + brotli devant `vite preview`).
 5. **Confirmer en prod** : une à deux semaines de Speed Insights après le déploiement.
 
 ## Ce qui a déjà été fait
@@ -167,6 +167,9 @@ redirection, pour que le jeton ne parte pas ailleurs.
 - **#1073** : préchargement réservé au CSS, cache des fichiers de `static/`, CSS MathLive chargé
   par Vite dans les seuls composants de maths (cf.
   [architecture-generale.md](../systeme/architecture-generale.md#premier-affichage--préchargement-et-css)).
+- **Socle sans moteur de maths** (2026-12-26) : le bouton « Un souci ? », présent sur toutes les pages,
+  tirait la correction des réponses et mathAST (542 Ko compressés sur 764) ; socle à 224 Ko, gardé par
+  `src/lib/utils/__tests__/socle-sans-moteur-de-maths.test.ts`.
 - **Fluid Compute** est actif (réglage Vercel, non vérifiable dans le dépôt) ; les fonctions tournent à Paris (`cdg1`, imposé par
   `vite.config.ts`, options de `sveltekit()` — le `iad1` des réglages du projet n'est qu'un défaut remplacé).
 - **Restent ouverts** : démarrages à froid de la connexion (plan Hobby, pas de préchauffage),
