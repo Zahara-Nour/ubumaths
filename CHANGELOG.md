@@ -2,6 +2,85 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.183.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.182.1...v0.183.0) (2026-12-26)
+
+### ✨ Features
+
+- **questions:** grille à traverser, impasses bornées à 200 et |x + 3| expliqué ([b9ce6ef](https://github.com/Zahara-Nour/ubumaths/commit/b9ce6ef2c13df1306bf69ee8f7f3030d47f1d268))
+- **questions:** grille à traverser, tirage resserré et 6 modèles ([d554a8b](https://github.com/Zahara-Nour/ubumaths/commit/d554a8bf2ff758ef95ee1d1285ecf0b853500fd5))
+- **rgpd:** trace de suppression réduite, preuve d'accord des parents gardée un an ([b9305ca](https://github.com/Zahara-Nour/ubumaths/commit/b9305caeed0f90fd9cf9d90166d0a0a2ee6d35bf))
+- **solide:** cylindre, cône ou cube dans une boule (dedans:, outil 128) ([10f203c](https://github.com/Zahara-Nour/ubumaths/commit/10f203c30be476ed5a8e3a1a067f1f4a61594f6b))
+
+### 🐛 Bug Fixes
+
+- **interface:** accents des écrans élève et prof restants (V415) ([b884376](https://github.com/Zahara-Nour/ubumaths/commit/b8843765b992a62ce83d64df5a098b94f1119381))
+- **interface:** derniers accents du choix d'élèves et des récompenses (V415) ([9940db2](https://github.com/Zahara-Nour/ubumaths/commit/9940db223d3eed4667c4c83d1398dd648365c72f))
+- **migrations:** un horodatage déjà pris n'est plus jamais rendu (L276) ([014b857](https://github.com/Zahara-Nour/ubumaths/commit/014b8578e452dbf1eb97079dcffe57972b63da05))
+- **rgpd:** compte effacé mais réponse perdue, suppression finie comme une réussite ([aee3514](https://github.com/Zahara-Nour/ubumaths/commit/aee3514102dce62dcd14a2585314e400b977ef58))
+- **rgpd:** reste de l'audit, identifiant retiré partout, preuve datée au jour ([df10317](https://github.com/Zahara-Nour/ubumaths/commit/df10317430e535ec367a9601c29084d5076ffb04))
+- **rgpd:** traces sans fichier datées, compteur des suppressions coupées, journal à jour ([3c6f86d](https://github.com/Zahara-Nour/ubumaths/commit/3c6f86d3902516ffa473570bd9f7783785718efd))
+
+### 📚 Documentation
+
+- **jeux:** libellés du prof corrigés, l'onglet Marché et les récompenses ont leurs accents ([83234bf](https://github.com/Zahara-Nour/ubumaths/commit/83234bfd7df350ac8e96c216f98e8079b3c665c5))
+- **rgpd:** politique de confidentialité v1.9, ce qui reste après une suppression ([80685a2](https://github.com/Zahara-Nour/ubumaths/commit/80685a2d77b7e174d826f1d87ebe08e4f256ac27))
+- **wip:** admin-suppression-eleve, accord de David pour la PR 3 bis ([542a22f](https://github.com/Zahara-Nour/ubumaths/commit/542a22f1b25b18eb795b29665e09a421738d951e))
+- **wip:** automaths-test-lcp, PR 2 en prod (0.182.1), mesures à relire début janvier ([9373d30](https://github.com/Zahara-Nour/ubumaths/commit/9373d300cf5f4a2e6f048cdb3a986ee807c1d3c2))
+- **wip:** ecarts-accents-interface-2, vérifications ([a453bd0](https://github.com/Zahara-Nour/ubumaths/commit/a453bd03311d6853264c8fffb7e6db4c12aa697f))
+- **wip:** ecarts-lots, lot accents-interface-2 clos (V415, [#4690](https://github.com/Zahara-Nour/ubumaths/issues/4690)) ([b6b1d5b](https://github.com/Zahara-Nour/ubumaths/commit/b6b1d5bb0038c6ca265fbf59ad54abd97bd4c8e8))
+- **wip:** ecarts-lots, lot migration-horodatage clos (L276, [#4689](https://github.com/Zahara-Nour/ubumaths/issues/4689)) ([e9c6e32](https://github.com/Zahara-Nour/ubumaths/commit/e9c6e32a3887f29431834bf679ef633f9976fdf2))
+- **wip:** ecarts-lots, lot tests-instables-3 clos, L275 déjà corrigé par [#4607](https://github.com/Zahara-Nour/ubumaths/issues/4607) ([aebea81](https://github.com/Zahara-Nour/ubumaths/commit/aebea816a861a430868a55a27f11c1c7ee87dcec))
+- **wip:** lot 128 clos ([#4686](https://github.com/Zahara-Nour/ubumaths/issues/4686)), suite dans aller-plus-loin ([79871cd](https://github.com/Zahara-Nour/ubumaths/commit/79871cd9b2ddd067e1eede1f49d15695d4e5861c))
+- **wip:** outil 128, revue faite ([3f3c849](https://github.com/Zahara-Nour/ubumaths/commit/3f3c8491a49896e19f62431c280359ce9423bf9f))
+- **wip:** peages, contrôle obligatoire sur le bon chemin ([26a14a6](https://github.com/Zahara-Nour/ubumaths/commit/26a14a69329965c8758d52f7daf2318963fe1559))
+- **wip:** peages, lot de 6 modèles validé, textes proposés ([2761424](https://github.com/Zahara-Nour/ubumaths/commit/2761424b5bc6f18a4b4bde506a72c32423ab297a))
+- **wip:** peages, modèles écrits, revue et questions restantes ([94eb076](https://github.com/Zahara-Nour/ubumaths/commit/94eb076aafb285a30380f4bbb8ebec9e49e4b0bd))
+- **wip:** peages, nombres bornés partout et lot de modèles proposé ([195edd1](https://github.com/Zahara-Nour/ubumaths/commit/195edd130c9dc69a3f249eac5ff472cb3af016d4))
+- **wip:** peages, phase 0 des modèles et échantillon de grilles ([58df6da](https://github.com/Zahara-Nour/ubumaths/commit/58df6da6e492bdc3d327f05a4e8edf240c65456d))
+- **wip:** peages, PR 2 mergée ([#4688](https://github.com/Zahara-Nour/ubumaths/issues/4688)), mise en prod attendue ([bd9c7f6](https://github.com/Zahara-Nour/ubumaths/commit/bd9c7f6680c1351febf0f844cb67dd38dc9fd99c))
+
+## [0.182.1](https://github.com/Zahara-Nour/ubumaths/compare/v0.182.0...v0.182.1) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+- **atelier:** garder les raccourcis quand une bulle de réglage est ouverte ([06358d5](https://github.com/Zahara-Nour/ubumaths/commit/06358d5d10edde4bff89e5450b7e9105fecdedac))
+- **automaths:** projection en plein écran même après un appui précoce ([e4a5e5e](https://github.com/Zahara-Nour/ubumaths/commit/e4a5e5e8d18cbbccfd3bad858e588f2e1f5cacba))
+- **automaths:** titre principal de l'écran de départ, fond de la projection ([de9cd02](https://github.com/Zahara-Nour/ubumaths/commit/de9cd0275754abcefaa80d8b5d5c8ec93a6a8e8a))
+- **grapheur:** extremum à une coupure d'abscisse grande, une année par exemple (V313) ([bbb498d](https://github.com/Zahara-Nour/ubumaths/commit/bbb498de7d5989634d99073770f1f7634417f876))
+- **grapheur:** le rond plein d'une coupure reste plein sous sa marque (V313) ([cca878f](https://github.com/Zahara-Nour/ubumaths/commit/cca878f615c12424a655324004326deb3c6c5733))
+- **grapheur:** zéros, extremums et intersections d'une fonction par morceaux (V313) ([d6488df](https://github.com/Zahara-Nour/ubumaths/commit/d6488df368db75e0fbb412735b3d2cbe48182acd))
+- **rgpd:** anciens échanges « Échange avec … » compris, garde de fin de migration ([5599e5a](https://github.com/Zahara-Nour/ubumaths/commit/5599e5a312b49df27caf86302c7174df6d9b0c38))
+- **rgpd:** retirer les noms d'élèves déjà recopiés dans les anciens échanges ([eb5e52d](https://github.com/Zahara-Nour/ubumaths/commit/eb5e52d304e764739fba7b62c45dbae95cea5f9f))
+- **typst:** \! et borne d'intégrale nommée d dans les PDF (V412, V414) ([f473822](https://github.com/Zahara-Nour/ubumaths/commit/f47382298c01c7afcfde98682baa08ff8ac6d29e))
+
+### ⚡ Performance Improvements
+
+- **automaths:** écran de départ de la série affiché avant le moteur de maths ([f0c5670](https://github.com/Zahara-Nour/ubumaths/commit/f0c5670fa5e8997c9c138ea178fbd32b5cd0fcb9))
+
+### 📚 Documentation
+
+- **automaths:** écran de départ avant le moteur, mesures et journal ([c454c33](https://github.com/Zahara-Nour/ubumaths/commit/c454c335d3399b2d52abeffbc04a09863065c3bd))
+- **automaths:** plein écran du Deck, gain mesuré et journal ([cfdbf96](https://github.com/Zahara-Nour/ubumaths/commit/cfdbf96b722289803a955b83e474ea1dda406a56))
+- **ecarts:** checkCardsUnused, code mort relevé par journaux-droits-base ([df018f4](https://github.com/Zahara-Nour/ubumaths/commit/df018f44149944f7b4189904b36689e7ca7cfa93))
+- **ecarts:** lot mathast-morceaux clos (V313, [#4684](https://github.com/Zahara-Nour/ubumaths/issues/4684)) ([49ea009](https://github.com/Zahara-Nour/ubumaths/commit/49ea00909dec99915b15736ed8dc9bc371c1f8a4))
+- **ecarts:** lot typst-formules-4 clos ([#4682](https://github.com/Zahara-Nour/ubumaths/issues/4682)) ([d28d3e7](https://github.com/Zahara-Nour/ubumaths/commit/d28d3e7eb64a166b4cb918f009f827052c01e850))
+- **pratiques:** préciser la forme couverte par enhance ([740fd2b](https://github.com/Zahara-Nour/ubumaths/commit/740fd2bdfbf0e746eda0427c133b87e603236517))
+- **typst:** espace négative et borne d'intégrale nommée d au PDF ([b88d0c3](https://github.com/Zahara-Nour/ubumaths/commit/b88d0c3de97f2f60841647162391a5e6b079b350))
+- **wip:** admin-suppression-eleve, accord de David pour les anciens noms ([e6544dd](https://github.com/Zahara-Nour/ubumaths/commit/e6544ddb005caf8c1cdfd3fefbe685c32369ae00))
+- **wip:** admin-suppression-eleve, PR 2 et 2 bis en prod, PR 3 à coder ([62723be](https://github.com/Zahara-Nour/ubumaths/commit/62723be03e2e1fb800a9d21d50c750583f2d360e))
+- **wip:** aller-plus-loin, sources de 1re spé en base, page de relecture à jour ([cac31ce](https://github.com/Zahara-Nour/ubumaths/commit/cac31ce7bc1c8d7024d339b349b6230b35e33ef4))
+- **wip:** automaths-test-lcp, PR 1 en prod (0.182.0), PR 2 en attente ([4c01596](https://github.com/Zahara-Nour/ubumaths/commit/4c015964d1dc062490e8f582ca700139911d5b0f))
+- **wip:** automaths-test-lcp, PR 2 mergée, reste la mise en prod ([26bb4e2](https://github.com/Zahara-Nour/ubumaths/commit/26bb4e26e92ebb640f1604763e439b90c6178d78))
+- **wip:** ecarts-lots, 5 écarts rangés (V415, V416, L275, L276, D65) ([19b82ab](https://github.com/Zahara-Nour/ubumaths/commit/19b82ab5233f0839d529be16cc141359cf94ee0b))
+- **wip:** ecarts-lots, lots accents-interface-2, typst-arbres, tests-instables-3, migration-horodatage, journaux-droits-base, mathast-atelier-2 pris ([19ef7f7](https://github.com/Zahara-Nour/ubumaths/commit/19ef7f79d157e3a023bf4f457b9880efda0989c0))
+- **wip:** ecarts-mathast-morceaux, V313 vérifié et phase 0 ([682f807](https://github.com/Zahara-Nour/ubumaths/commit/682f807b206a8073662c07a3f75eaf6bc9951586))
+- **wip:** ecarts-typst-formules-4, phase 0 à valider ([a7743a4](https://github.com/Zahara-Nour/ubumaths/commit/a7743a47433e6604128be0b8d8a04cc82d847532))
+- **wip:** lot 128 pris ([76c844f](https://github.com/Zahara-Nour/ubumaths/commit/76c844f780d9a6a222a5e4258aaa2986d6cd84ec))
+- **wip:** maj-outils-dev clos ([#4670](https://github.com/Zahara-Nour/ubumaths/issues/4670)), nuit-dependances à jour ([d0943be](https://github.com/Zahara-Nour/ubumaths/commit/d0943be8b4ccc418f4cd3a76a51cd0c2f5300d7c))
+- **wip:** nuit-dependances, [#4201](https://github.com/Zahara-Nour/ubumaths/issues/4201) fermée par Dependabot ([8793388](https://github.com/Zahara-Nour/ubumaths/commit/879338888d0fc1dcd7fbc97d6981254c8a6fdc22))
+- **wip:** nuit-dependances, [#4685](https://github.com/Zahara-Nour/ubumaths/issues/4685) remplace [#4201](https://github.com/Zahara-Nour/ubumaths/issues/4201) ([9b8d2c7](https://github.com/Zahara-Nour/ubumaths/commit/9b8d2c79a1a313b629fa6226a28137a7d1a6e7c1))
+- **wip:** outil 128, solide inscrit dans une boule ([49e22cf](https://github.com/Zahara-Nour/ubumaths/commit/49e22cf4dbf1b5928563bc3a57f78bc0f6547baa))
+
 ## [0.182.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.181.0...v0.182.0) (2026-12-26)
 
 ### ✨ Features

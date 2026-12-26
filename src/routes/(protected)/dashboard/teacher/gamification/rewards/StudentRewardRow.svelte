@@ -77,7 +77,7 @@
 		const name = [firstname, lastname].filter(Boolean).join(' ');
 		if (name) return name;
 		if (fullname) return fullname;
-		return 'Eleve sans nom';
+		return 'Élève sans nom';
 	}
 
 	/**
@@ -129,7 +129,7 @@
 			min="1"
 			step="1"
 			bind:value={amountInput}
-			aria-label="Quantite de gidouilles a ajouter ou retirer"
+			aria-label="Quantité de gidouilles à ajouter ou retirer"
 			class="h-7 w-12 rounded-md border border-border bg-background px-1 text-center text-xs tabular-nums shadow-sm transition-all duration-200 outline-none [-moz-appearance:textfield] hover:border-ring/50 focus:border-ring focus:ring-2 focus:ring-ring/30 dark:bg-card [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
 		/>
 		<Button

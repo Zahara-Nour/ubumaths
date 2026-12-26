@@ -80,7 +80,7 @@
 				`/api/worksheets/${worksheetId}/assignments/${assignmentId}/students`
 			);
 			if (!response.ok) {
-				throw new Error('Impossible de charger les eleves assignes');
+				throw new Error('Impossible de charger les élèves assignés');
 			}
 			const data = await response.json();
 			assignedStudents = data.students ?? [];
@@ -157,7 +157,7 @@
 			<div class="flex items-center gap-2">
 				<Card.Title class="flex items-center gap-2">
 					<Users class="h-5 w-5" />
-					Eleves assignes individuellement
+					Élèves assignés individuellement
 				</Card.Title>
 				{#if assignedStudents.length > 0}
 					<Badge variant="secondary">{assignedStudents.length}</Badge>
@@ -178,8 +178,8 @@
 			</div>
 		</div>
 		<Card.Description>
-			Eleves assignes a cette feuille en plus de ceux de la classe. Ces assignations permettent
-			d'ajouter des eleves specifiques qui ne sont pas dans le {lore.entities.class} assignee.
+			Élèves assignés à cette feuille en plus de ceux de la classe. Ces assignations permettent
+			d'ajouter des élèves spécifiques qui ne sont pas dans le {lore.entities.class} assigné.
 		</Card.Description>
 	</Card.Header>
 	<Card.Content>
@@ -191,15 +191,15 @@
 			<div class="py-6 text-center">
 				<p class="text-sm text-destructive">{loadError}</p>
 				<Button variant="outline" size="sm" onclick={fetchAssignedStudents} class="mt-3">
-					Reessayer
+					Réessayer
 				</Button>
 			</div>
 		{:else if assignedStudents.length === 0}
 			<div class="py-8 text-center text-muted-foreground">
 				<Users class="mx-auto h-10 w-10 opacity-50" />
-				<p class="mt-2 text-sm">Aucun eleve assigne individuellement</p>
+				<p class="mt-2 text-sm">Aucun élève assigné individuellement</p>
 				<p class="mt-1 text-xs">
-					Utilisez le bouton "Gerer les eleves" pour ajouter des eleves specifiques.
+					Utilisez le bouton "Gérer les élèves" pour ajouter des élèves spécifiques.
 				</p>
 			</div>
 		{:else}
@@ -213,7 +213,7 @@
 						<div class="flex flex-col">
 							<span class="font-medium">{getStudentName(student)}</span>
 							<span class="text-xs text-muted-foreground">
-								Ajoute le {new Date(student.created_at).toLocaleDateString('fr-FR', {
+								Ajouté le {new Date(student.created_at).toLocaleDateString('fr-FR', {
 									day: 'numeric',
 									month: 'short',
 									year: 'numeric'

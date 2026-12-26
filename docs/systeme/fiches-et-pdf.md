@@ -158,7 +158,7 @@ du groupe n'est jamais montré aux élèves.
 
 **L'élève — sa fiche.** Il la trouve dans « Mon travail », ou sous « Toutes mes fiches ». Il ouvre
 chaque exercice à l'écran (énoncé, puis correction quand le prof l'a ouverte) et dit où il en est
-par trois boutons : « Non fait », « OK », « A revoir ». Le bouton de téléchargement (« Telecharger
+par trois boutons : « Non fait », « OK », « À revoir ». Le bouton de téléchargement (« Telecharger
 en PDF ») lui donne sa copie : « Sans corrections », « Avec réponses » ou « Avec corrigé », ces deux
 derniers pour les exercices dont la correction est ouverte. À côté, deux réglages valables pour
 toutes ses fiches : la **taille du texte** (Normale, Grande, Très grande ; « Fiche élève » passe

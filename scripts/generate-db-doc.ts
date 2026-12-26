@@ -89,6 +89,7 @@ export const DOMAINS: Domain[] = [
 			'student_carnet_opt_outs',
 			'terms_acceptances',
 			'account_deletion_audit',
+			'parental_consent_proofs',
 			'welcome_emails_sent'
 		]
 	},

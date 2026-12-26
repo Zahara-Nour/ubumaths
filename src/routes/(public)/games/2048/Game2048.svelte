@@ -279,7 +279,7 @@
 			}
 			return true;
 		} catch {
-			toaster.error('Erreur reseau');
+			toaster.error('Erreur réseau');
 			return false;
 		}
 	}
@@ -303,7 +303,7 @@
 			gidouilles = data.gidouilles_remaining ?? gidouilles;
 			return true;
 		} catch {
-			toaster.error('Erreur reseau');
+			toaster.error('Erreur réseau');
 			return false;
 		}
 	}
@@ -597,7 +597,7 @@
 			};
 			previousState = null;
 			cardUsage = { ...cardUsage, undo: cardUsage.undo + 1 };
-			toaster.success('Coup annule !');
+			toaster.success('Coup annulé !');
 		} finally {
 			isCardLoading = false;
 		}
@@ -607,7 +607,7 @@
 		if (cardUsage.bomb >= MAX_BOMB_PER_GAME || isCardLoading || gameState.gameOver) return;
 
 		if (getEligibleBombTargets(gameState.board, tier).length === 0) {
-			toaster.error('Aucune tuile eligible');
+			toaster.error('Aucune tuile éligible');
 			return;
 		}
 
@@ -695,7 +695,7 @@
 				if (savedBombCard && vipCards && vipCards[savedBombCard.instanceId]) {
 					vipCards[savedBombCard.instanceId].usedAt = null;
 				}
-				toaster.error('Echec du pouvoir, action annulee');
+				toaster.error('Échec du pouvoir, action annulée');
 			}
 		} catch {
 			// Rollback on network error
@@ -707,7 +707,7 @@
 			if (savedBombCard && vipCards && vipCards[savedBombCard.instanceId]) {
 				vipCards[savedBombCard.instanceId].usedAt = null;
 			}
-			toaster.error('Erreur reseau, action annulee');
+			toaster.error('Erreur réseau, action annulée');
 		}
 	}
 
@@ -747,7 +747,7 @@
 				if (instanceId && vipCards && vipCards[instanceId]) {
 					vipCards[instanceId].usedAt = null;
 				}
-				toaster.error('Echec du pouvoir, action annulee');
+				toaster.error('Échec du pouvoir, action annulée');
 			}
 		} catch {
 			skipNextSpawn = false;
@@ -757,7 +757,7 @@
 			if (instanceId && vipCards && vipCards[instanceId]) {
 				vipCards[instanceId].usedAt = null;
 			}
-			toaster.error('Erreur reseau, action annulee');
+			toaster.error('Erreur réseau, action annulée');
 		}
 	}
 
@@ -842,7 +842,7 @@
 				if (instanceId && vipCards && vipCards[instanceId]) {
 					vipCards[instanceId].usedAt = null;
 				}
-				toaster.error('Echec du pouvoir, action annulee');
+				toaster.error('Échec du pouvoir, action annulée');
 			}
 		} catch {
 			gameState = { ...savedState, board: clearAnimationFlags(savedState.board) };
@@ -853,7 +853,7 @@
 			if (instanceId && vipCards && vipCards[instanceId]) {
 				vipCards[instanceId].usedAt = null;
 			}
-			toaster.error('Erreur reseau, action annulee');
+			toaster.error('Erreur réseau, action annulée');
 		}
 	}
 
@@ -866,7 +866,7 @@
 		if (jokerMode || cardUsage.joker >= MAX_JOKER_PER_GAME || isCardLoading || gameState.gameOver)
 			return;
 		if (!hasJokerTargets) {
-			toaster.error('Aucune tuile eligible pour le Joker');
+			toaster.error('Aucune tuile éligible pour le Joker');
 			return;
 		}
 		// Must have a card or enough gidouilles
@@ -910,7 +910,7 @@
 				if (instanceId && vipCards && vipCards[instanceId]) {
 					vipCards[instanceId].usedAt = null;
 				}
-				toaster.error('Echec du pouvoir, action annulee');
+				toaster.error('Échec du pouvoir, action annulée');
 			}
 		} catch {
 			gameState = { ...savedState, board: clearAnimationFlags(savedState.board) };
@@ -921,7 +921,7 @@
 			if (instanceId && vipCards && vipCards[instanceId]) {
 				vipCards[instanceId].usedAt = null;
 			}
-			toaster.error('Erreur reseau, action annulee');
+			toaster.error('Erreur réseau, action annulée');
 		}
 	}
 
@@ -966,7 +966,7 @@
 				if (instanceId && vipCards && vipCards[instanceId]) {
 					vipCards[instanceId].usedAt = null;
 				}
-				toaster.error('Echec du pouvoir, action annulee');
+				toaster.error('Échec du pouvoir, action annulée');
 			}
 		} catch {
 			visionPreview = null;
@@ -976,7 +976,7 @@
 			if (instanceId && vipCards && vipCards[instanceId]) {
 				vipCards[instanceId].usedAt = null;
 			}
-			toaster.error('Erreur reseau, action annulee');
+			toaster.error('Erreur réseau, action annulée');
 		}
 	}
 
@@ -1034,7 +1034,7 @@
 				if (cardInstanceId && vipCards && vipCards[cardInstanceId]) {
 					vipCards[cardInstanceId].usedAt = null;
 				}
-				toaster.error('Echec du pouvoir, action annulee');
+				toaster.error('Échec du pouvoir, action annulée');
 			}
 		} catch {
 			scoreMultiplier = 1;
@@ -1044,7 +1044,7 @@
 			if (cardInstanceId && vipCards && vipCards[cardInstanceId]) {
 				vipCards[cardInstanceId].usedAt = null;
 			}
-			toaster.error('Erreur reseau, action annulee');
+			toaster.error('Erreur réseau, action annulée');
 		}
 	}
 

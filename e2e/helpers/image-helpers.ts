@@ -320,7 +320,7 @@ export async function mockImageUploadApiError(
  * Get the image uploader drop zone
  */
 export function getDropZone(page: Page) {
-	return page.locator('[aria-label*="telechargement"], [role="button"][tabindex="0"]').first();
+	return page.locator('[aria-label*="téléchargement"], [role="button"][tabindex="0"]').first();
 }
 
 /**
@@ -461,21 +461,21 @@ export async function simulateDragLeave(page: Page, dropZone: ReturnType<typeof 
 export async function expectUploaderIdle(page: Page) {
 	const dropZone = getDropZone(page);
 	await expect(dropZone).toBeVisible();
-	await expect(page.locator('text=/Glissez-deposez|selectionner/i')).toBeVisible();
+	await expect(page.locator('text=/Glissez-déposez|sélectionner/i')).toBeVisible();
 }
 
 /**
  * Assert that the uploader is showing uploading state
  */
 export async function expectUploaderUploading(page: Page) {
-	await expect(page.locator('text=/Telechargement en cours/i')).toBeVisible();
+	await expect(page.locator('text=/Téléchargement en cours/i')).toBeVisible();
 }
 
 /**
  * Assert that the uploader is showing success state
  */
 export async function expectUploaderSuccess(page: Page) {
-	await expect(page.locator('text=/Image telechargee/i')).toBeVisible();
+	await expect(page.locator('text=/Image téléchargée/i')).toBeVisible();
 }
 
 /**
