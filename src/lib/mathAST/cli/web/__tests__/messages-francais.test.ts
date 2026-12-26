@@ -62,8 +62,7 @@ describe('les erreurs de lecture courantes, en français', () => {
 		expect(`${line.output}\n${line.error?.message ?? ''}`).not.toMatch(ENGLISH);
 	});
 
-	it('un message inconnu de la table : une formule française, jamais l’anglais', () => {
-		// « Expected delimiter after \\left, got 2 » n'est pas dans la table
+	it('\\left sans parenthèse : une phrase française, jamais l’anglais', () => {
 		const line = run('\\left 2');
 
 		expect(line.success).toBe(false);

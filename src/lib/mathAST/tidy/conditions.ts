@@ -151,7 +151,7 @@ function strongest<R extends DomainCondition['relation']>(a: R, b: R): R {
 export function mergeConditions<C extends DomainCondition>(conditions: readonly C[]): C[] {
 	const merged = new Map<string, C>();
 	for (const condition of conditions.flatMap((c) => essential(c))) {
-		// « est définie » se compare à part : `tan(x) ≠ 0` ne dit pas que `tan(x)` existe
+		// « est définie » se compare à part : `sec(x) ≠ 0` ne dit pas que `sec(x)` existe
 		const key = conditionKey(condition);
 		const existing = merged.get(key);
 		merged.set(
@@ -176,7 +176,7 @@ const NOTHING_ACQUIRED: AcquiredDomain = { nonZero: new Set(), positive: new Set
  * Ce que `after` a perdu du domaine de `before` (chantier tidy-conditions) :
  * les conditions qui définissent `before` et que `after` ne dit plus. `[]` :
  * le domaine est gardé, la réécriture est permise sans rien dire ; `null` :
- * une condition de `before` ne s'écrit pas simplement (`tan`), on ne sait pas
+ * une condition de `before` ne s'écrit pas simplement (`sec`), on ne sait pas
  * le dire. La comparaison est STRUCTURELLE (une condition par expression,
  * écrite comme `tidy` l'écrit) : au pire elle redit une condition vraie.
  */
@@ -214,7 +214,7 @@ function notSaidBy<C extends DomainCondition>(
 
 /**
  * L'ensemble où une condition vaut, pour sa lettre : celui où `1/u`, `ln(u)`
- * ou `√u` est défini. `null` : plusieurs lettres, « est définie » (`tan`), ou
+ * ou `√u` est défini. `null` : plusieurs lettres, « est définie » (`sec`), ou
  * un domaine que l'inclusion ne lit pas.
  */
 export function conditionSet(
@@ -410,7 +410,7 @@ function pruned(
  * gagnées (`ln(x²) → 2 ln x` : `x² > 0`, `x > 0`), chacune retirée si les
  * autres l'impliquent (« x > 0 ») ; plusieurs lettres, domaine élargi : tout
  * est dit, sans élagage ; rétréci : `narrowedByLetters` (§ 5, L5). Jamais une
- * condition fausse. `null` : une condition ne s'écrit pas (`tan`).
+ * condition fausse. `null` : une condition ne s'écrit pas (`sec`).
  */
 export function domainChanges(
 	before: MathNode,

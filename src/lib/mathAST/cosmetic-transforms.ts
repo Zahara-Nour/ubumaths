@@ -1354,7 +1354,8 @@ export function isDecimalComplexLatex(latex: string): boolean {
  * `-\\frac{3}{4}`), signe compris — y compris sur le numérateur ou le
  * dénominateur (`\\frac{-3}{4}`) : c'est une écriture de nombre, que les
  * contraintes cosmétiques jugent ensuite (`reducedFractions`), comme en case
- * positionnelle. Un calcul non effectué (`1-1`, `\\frac{1}{2}+0`) est refusé.
+ * positionnelle. Un calcul non effectué (`1-1`, `\\frac{1}{2}+0`, `6\\div2`, `6/2`)
+ * est refusé, comme dans `isQuantityValueLatex`.
  * Sert aux cases « la règle suffit » (décision de David, 2026-10-03).
  */
 export function isNumberOrNumberFractionLatex(latex: string): boolean {
@@ -1365,6 +1366,7 @@ export function isNumberOrNumberFractionLatex(latex: string): boolean {
 	const node = withoutSign(parsed.ast);
 	return (
 		node.type === 'division' &&
+		node.displayStyle === 'fraction' &&
 		isWrittenNumber(withoutSign(node.numerator)) &&
 		isWrittenNumber(withoutSign(node.denominator))
 	);

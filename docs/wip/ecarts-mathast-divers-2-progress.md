@@ -1,0 +1,34 @@
+---
+title: Lot d'écarts mathast-divers-2
+date: 2026-12-26
+status: en cours
+---
+
+# Lot d'écarts `mathast-divers-2`
+
+## Reprendre ici
+
+_Mis à jour le 2026-12-26, avant la première PR._
+
+- **État** : écarts vérifiés ; L171, L181, C55, C60, C66 codés et testés.
+- **Prochaine action** : phase 0 des bugs visibles (V271, V275, V276, V294, L170), puis revue Opus et PR.
+- **En attente de David** : réponse à la phase 0.
+- **Pièges en cours** : aucun.
+- **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-divers-2`, `fix/ecarts-mathast-divers-2`.
+
+## Vérification des écarts (2026-12-26)
+
+| Écart | Constat rejoué                                                                                                                                     |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| V271  | Vrai : ∫₀² ax dx finit sur `a×2²/2 − a×0²/2`, étape avant = après. ∫₋₁¹ 1/x^0,4 rend `−5/3 ⁵√((−1)³) + 5/3`.                                       |
+| V275  | Vrai pour `e^{\ln(-1/2)}` (LaTeX) ; `e^{ln(-1/2)}` reste écrit.                                                                                    |
+| V276  | Deux points vrais (« e ≠ 0 », 1,2599… au lieu de ∛2). Le 3ᵉ (explication de l'inéquation rationnelle) est déjà corrigé (`71eeaee61e`).             |
+| V294  | Vrai, aussi pour `{1;2}` au lieu de `{1;3}`.                                                                                                       |
+| L170  | Vrai : `ln(0,1)` → `−ln 2 − ln 5`.                                                                                                                 |
+| L171  | Vrai pour `6\div2`, `6/2`, `6:2`. Corrigé : même exigence que `isQuantityValueLatex`.                                                              |
+| L176  | Périmé : `2^x y` et `(-1)^n u(n)` s'écrivent avec une espace et se relisent (V97, V161).                                                           |
+| L181  | Vrai. Corrigé : inéquation partielle sur ℝ → résolue sur l'intervalle seul ; puissance de nombre hors de la borne de degré (400 chiffres au plus). |
+| M74   | Périmé : `simplifyKeepingDomain` déjà supprimée (chantier fusion-moteurs) ; `simplifiedKeepingDomain`, elle, sert.                                 |
+| C55   | Vrai, corrigé : l'exemple est `sec`, pas `tan`.                                                                                                    |
+| C60   | Vrai, corrigé.                                                                                                                                     |
+| C66   | Vrai, corrigé.                                                                                                                                     |

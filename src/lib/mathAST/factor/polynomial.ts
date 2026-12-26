@@ -42,6 +42,9 @@ export interface RationalFunction {
  */
 export const MAX_POLYNOMIAL_DEGREE = 8;
 
+/** Chiffres au plus d'une puissance de nombre (`10^{12}`, `2^{20}`), que la borne de degré ne limite pas. */
+const MAX_CONSTANT_POWER_DIGITS = 400;
+
 // =============================================================================
 // Arithmétique
 // =============================================================================
@@ -185,6 +188,18 @@ export function toPolynomial(expr: MathNode, variable: string): Poly | null {
 	return trimPoly(rf.num.map((c) => divRational(c, den[0])));
 }
 
+/** `base^n` est un nombre, et son écriture reste courte (`10^{12}`) : aucun degré à borner. */
+function isShortConstantPower(base: RationalFunction, n: number): boolean {
+	const num = trimPoly(base.num);
+	const den = trimPoly(base.den);
+	if (num.length > 1 || den.length > 1) return false;
+	const digits = [...num, ...den].reduce(
+		(total, c) => total + (c.n < 0n ? -c.n : c.n).toString().length + c.d.toString().length,
+		0
+	);
+	return digits * Math.abs(n) <= MAX_CONSTANT_POWER_DIGITS;
+}
+
 function toRF(expr: MathNode, variable: string): RationalFunction | null {
 	switch (expr.type) {
 		case 'number': {
@@ -225,9 +240,9 @@ function toRF(expr: MathNode, variable: string): RationalFunction | null {
 			const exponent = extractRational(expr.superscript);
 			if (!exponent || !isInteger(exponent)) return null;
 			const n = Number(exponent.n);
-			if (Math.abs(n) > MAX_POLYNOMIAL_DEGREE) return null;
 			const base = toRF(expr.base, variable);
 			if (!base) return null;
+			if (Math.abs(n) > MAX_POLYNOMIAL_DEGREE && !isShortConstantPower(base, n)) return null;
 			let acc: RationalFunction = CONST_ONE;
 			for (let i = 0; i < Math.abs(n); i++) {
 				acc = rfMul(acc, base);

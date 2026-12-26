@@ -1536,8 +1536,9 @@ export class SolveCommand extends BaseCommand {
 
 	/**
 	 * `.résoudre 0,8^n < 0,1 dans [0 ; 100]` : l'ensemble de l'inéquation (celui
-	 * de `solveInequalityRelation`) intersecté avec l'intervalle. Une borne en
-	 * ln reçoit sa valeur approchée, comme un seuil (#980) :
+	 * de `solveInequalityRelation`) intersecté avec l'intervalle. Non résolue sur
+	 * ℝ (`tan x ⩾ 0`, `sin x > 0`, périodiques) : résolue sur l'intervalle seul
+	 * (L181). Une borne en ln reçoit sa valeur approchée, comme un seuil (#980) :
 	 * `S = ]\dfrac{\ln(0.1)}{\ln(0.8)} ; 100] \text{ avec } … \approx 10.32`.
 	 */
 	private solveInequalityInInterval(
@@ -1552,7 +1553,9 @@ export class SolveCommand extends BaseCommand {
 			error: { code: INEQUALITY_UNSOLVED, message: INEQUALITY_UNSOLVED_MESSAGE }
 		};
 		try {
-			const result = solveInequality(inequality, { variable });
+			const whole = solveInequality(inequality, { variable });
+			const result =
+				whole.status === 'partial' ? solveInequality(inequality, { variable, domain }) : whole;
 			if (result.status === 'partial') return unsolved;
 			const restricted = intersect(result.solution, domain);
 			// Une borne seulement approchée : en valeurs décimales (V190, revue de C10a)
