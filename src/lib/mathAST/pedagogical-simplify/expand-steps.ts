@@ -57,7 +57,7 @@ import { nodesEqual } from '../pattern/match';
 import { toLatex } from '../latex-generator';
 import { areEquivalent } from '../equivalence';
 import {
-	hasImaginaryUnit,
+	hasImaginaryFactor,
 	isMonomial,
 	magnitudeOfNegative,
 	orderExpanded,
@@ -896,7 +896,9 @@ function closingOf(
 	// Les mêmes termes, dans un autre ordre
 	if (sameTerms(previous, last)) {
 		if (!after.every(({ term }) => isMonomial(term))) return 'fold';
-		if (hasImaginaryUnit(last)) {
+		// Un terme avec i passe derrière un terme sans i ; sinon seul le degré a joué (`i(1 + x)`)
+		const withI = before.map(({ term }) => hasImaginaryFactor(term));
+		if (withI.includes(true) && withI.indexOf(true) < withI.lastIndexOf(false)) {
 			return { rule: 'expand-order-without-i', title: 'On écrit d’abord les termes sans i' };
 		}
 		const withX = findNodes(last, (n) => n.type === 'variable' && n.name === 'x').length > 0;

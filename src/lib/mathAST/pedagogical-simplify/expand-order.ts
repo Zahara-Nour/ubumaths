@@ -205,16 +205,22 @@ export function hasImaginaryUnit(node: MathNode): boolean {
 	return findNodes(node, isImaginaryUnit).length > 0;
 }
 
-/** `i` est-il un facteur du terme (`2ixy`, `\dfrac{ix}{2}`), pas ailleurs (`e^{ix}`) ? */
-function hasImaginaryFactor(term: MathNode): boolean {
+/**
+ * `i` est-il un facteur du terme (`2ixy`, `\dfrac{ix}{2}`), et nulle part ailleurs
+ * (`e^{ix}`, `ie^{ix}`) ? Comme `isImaginaryTerm` de `tidy/order.ts`.
+ */
+export function hasImaginaryFactor(term: MathNode): boolean {
 	switch (term.type) {
 		case 'opposite':
 		case 'positive':
 			return hasImaginaryFactor(term.operand);
 		case 'division':
-			return hasImaginaryFactor(term.numerator);
+			return hasImaginaryFactor(term.numerator) && !hasImaginaryUnit(term.denominator);
 		default:
-			return flattenProductShallow(term).some(({ factor }) => isImaginaryUnit(factor));
+			return (
+				flattenProductShallow(term).some(({ factor }) => isImaginaryUnit(factor)) &&
+				findNodes(term, isImaginaryUnit).length === 1
+			);
 	}
 }
 
