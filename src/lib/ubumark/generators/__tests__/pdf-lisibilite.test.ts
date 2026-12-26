@@ -35,10 +35,9 @@ describe('fractions dans le texte', () => {
 		expect(f).not.toContain('display');
 	});
 
-	it('fraction dans une fraction : seule l’extérieure est en taille normale', () => {
-		const f = formule('~{{a}/{b}}/{c}~');
-		expect(f.match(/display\(/g)).toHaveLength(1);
-		expect(f).toMatch(/^display\(frac\(frac\(a, b\), c\)\)$/);
+	// Décision de David, 2026-12-26 (V404) : tous les étages, comme à l'écran
+	it('fraction dans une fraction : les deux en taille normale', () => {
+		expect(formule('~{{a}/{b}}/{c}~')).toBe('display(frac(display(frac(a, b)), c))');
 	});
 
 	it('`\\frac` écrit par l’auteur en LaTeX : respecté (réduit)', () => {
@@ -62,15 +61,14 @@ describe('fractions dans le texte', () => {
 		expect(formule('$\\dfrac12 + x^{2} + \\dfrac{1}{3}$')).toContain('display(frac(1, 3))');
 	});
 
-	// Relecture 2026-09-25 : une fraction au DÉNOMINATEUR passait en taille normale
 	it.each([
-		['\\dfrac{x^{2}}{\\dfrac{1}{2}}'],
-		['\\dfrac{\\sqrt{2}}{\\dfrac{1}{3}}'],
-		['\\dfrac{1{,}5}{\\dfrac{1}{2}}'],
-		['\\dfrac{\\dfrac{1}{2}}{\\dfrac{3}{4}}']
-	])('%s : seule la fraction extérieure est en taille normale', (latex) => {
+		['\\dfrac{x^{2}}{\\dfrac{1}{2}}', 2],
+		['\\dfrac{\\sqrt{2}}{\\dfrac{1}{3}}', 2],
+		['\\dfrac{1{,}5}{\\dfrac{1}{2}}', 2],
+		['\\dfrac{\\dfrac{1}{2}}{\\dfrac{3}{4}}', 3]
+	])('%s : chaque étage est en taille normale', (latex, count) => {
 		const f = formule(`$${latex}$`);
-		expect(f.match(/display\(/g)).toHaveLength(1);
+		expect(f.match(/display\(/g)).toHaveLength(count);
 		expect(f.startsWith('display(frac(')).toBe(true);
 	});
 

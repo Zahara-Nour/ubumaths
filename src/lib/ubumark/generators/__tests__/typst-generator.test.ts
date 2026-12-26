@@ -2382,11 +2382,7 @@ x^2+x-2 > 0 &\\Rightarrow (x+2)(x-1) > 0 \\\\
 		const typst = generateTypst(ast, { includeSetup: false });
 
 		// Should use 4-column grid structure
-		expect(typst).toContain('#grid(');
-		expect(typst).toContain('columns: (auto, auto, auto, auto)');
-		expect(typst).toContain(
-			'align: (right + horizon, center + horizon, left + horizon, left + horizon)'
-		);
+		expect(typst).toContain('#ubu-grille(4,');
 		// First row should have the initial expression
 		expect(typst).toContain('x^2+x-2 > 0');
 		// Should have the implication symbol converted to Typst shorthand (inline math)
@@ -2411,7 +2407,7 @@ x^2+x-2 > 0 &\\Rightarrow (x+2)(x-1) > 0 \\\\
 		const typst = generateTypst(ast, { includeSetup: false });
 
 		// Should use grid structure
-		expect(typst).toContain('#grid(');
+		expect(typst).toContain('#ubu-grille(4,');
 		// Should have the equivalence symbol converted to Typst shorthand (inline math)
 		expect(typst).toContain('[$<=>$]');
 	});
@@ -2433,7 +2429,7 @@ x^2 > 0 &\\Rightarrow x \\neq 0 \\quad \\text{car } x \\in \\mathbb{R}
 		const typst = generateTypst(ast, { includeSetup: false });
 
 		// Should have 4 columns
-		expect(typst).toContain('columns: (auto, auto, auto, auto)');
+		expect(typst).toContain('#ubu-grille(4,');
 		// Should have the explanatory text in column 4
 		expect(typst).toContain('car');
 	});
@@ -2458,11 +2454,7 @@ x + y &= 5 \\\\
 		const typst = generateTypst(ast, { includeSetup: false });
 
 		// Should use 4-column grid structure with = as alignment symbol
-		expect(typst).toContain('#grid(');
-		expect(typst).toContain('columns: (auto, auto, auto, auto)');
-		expect(typst).toContain(
-			'align: (right + horizon, center + horizon, left + horizon, left + horizon)'
-		);
+		expect(typst).toContain('#ubu-grille(4,');
 		// The = symbol should be in column 2 (inline math)
 		expect(typst).toContain('[$=$]');
 	});
@@ -2485,8 +2477,7 @@ y &< 10
 		const typst = generateTypst(ast, { includeSetup: false });
 
 		// Should use 4-column grid with < as alignment symbol (inline math)
-		expect(typst).toContain('#grid(');
-		expect(typst).toContain('columns: (auto, auto, auto, auto)');
+		expect(typst).toContain('#ubu-grille(4,');
 		expect(typst).toContain('[$<$]');
 	});
 
@@ -2508,8 +2499,7 @@ y &\\geq 0
 		const typst = generateTypst(ast, { includeSetup: false });
 
 		// Should use 4-column grid with comparison symbols (inline math)
-		expect(typst).toContain('#grid(');
-		expect(typst).toContain('columns: (auto, auto, auto, auto)');
+		expect(typst).toContain('#ubu-grille(4,');
 		// \leq is converted to <= (Typst shorthand)
 		expect(typst).toContain('[$<=$]');
 		expect(typst).toContain('[$>=$]');
@@ -2532,7 +2522,7 @@ x^2 = 0 &\\Leftrightarrow \\begin{cases} x = 0 \\\\ \\text{ou} \\\\ x = 1 \\end{
 		const typst = generateTypst(ast, { includeSetup: false });
 
 		// Should have the grid structure
-		expect(typst).toContain('#grid(');
+		expect(typst).toContain('#ubu-grille(4,');
 		// Should have the cases() function (not literal begin{cases})
 		expect(typst).toContain('cases(');
 		// Should NOT have literal begin{cases} text
@@ -3479,8 +3469,7 @@ describe('align* : membre de gauche des lignes suivantes', () => {
 	// 2026-09-26 : seule la PREMIÈRE ligne d'un align* gardait son membre de gauche
 	// dans le PDF. `0.2+p+2p+0.35&=1\\ 3p&=0.45\\ p&=0.15` s'affichait
 	// « 0,2+p+2p+0,35 = 1 / = 0,45 / = 0,15 » : une chaîne d'égalités fausse.
-	const lignes = (typst: string) =>
-		typst.split('\n').filter((l) => l.trim().startsWith('[') && l.includes('[$'));
+	const lignes = (typst: string) => typst.split('\n').filter((l) => l.trim().startsWith('(['));
 
 	it('chaque ligne garde son membre de gauche', async () => {
 		const typst = await markdownToTypst('$$\\begin{align*}a+b&=1\\\\2x&=4\\\\y&=5\\end{align*}$$', {
@@ -3496,7 +3485,7 @@ describe('align* : membre de gauche des lignes suivantes', () => {
 		const typst = await markdownToTypst('$$\\begin{align*}x&=1+1\\\\&=2\\end{align*}$$', {
 			includeSetup: false
 		});
-		expect(lignes(typst)[1]).toMatch(/^\s*\[\], \[\$=\$\], \[\$2\$\]/);
+		expect(lignes(typst)[1]).toMatch(/^\s*\(\[\], \[\$=\$\], \[\$2\$\]/);
 	});
 
 	it('ligne sans & : l’expression n’est écrite qu’une fois', async () => {
