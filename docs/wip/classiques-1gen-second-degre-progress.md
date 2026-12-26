@@ -8,11 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : rédaction faite et relue (énoncés et corrigés, français et anglais), simulation et essai local réussis ; PR ouverte.
-- **Prochaine action** : après le merge et `git pull`, David lance `pnpm classiques:creer data/fiches/classiques-1gen-second-degre --publier` ; puis contrôle en base, PDF, clôture.
-- **En attente de David** : `--publier` (après le merge).
+- **État** : #4667 mergée le 2026-12-26 ; fiche relue, simulation et essai local réussis. Rien n'est encore écrit en prod.
+- **Prochaine action** : après `--publier`, contrôle en base, PDF par `scripts/fiches/regen-depuis-base.ts`, puis clôture (lot, journal archivé).
+- **En attente de David** : `pnpm classiques:creer data/fiches/classiques-1gen-second-degre --publier`, depuis le dépôt principal.
 - **Pièges** : ni discriminant, ni forme canonique, ni −b/(2a) à ce niveau ; axe par f(x) = c ou milieu des racines.
-- **Worktree** : `../ubumaths-wt-classiques-1gen-second-degre`, branche `feat/classiques-1gen-second-degre`.
+- **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
