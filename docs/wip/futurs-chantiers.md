@@ -212,3 +212,17 @@
   PR), puis à mesurer sur iPhone et à appliquer le critère chiffré du rapport (§ 7). Reprendre :
   `/reprendre etude-rust-wasm`. Journal : [etude-rust-wasm](etude-rust-wasm-progress.md) ; rapport :
   [etude-moteur-rust-wasm.md](etude-moteur-rust-wasm.md).
+- **`rsvelte`, outils Svelte en Rust : à réévaluer quand le projet aura mûri** (David, 2026-12-26 :
+  « on laisse le projet mûrir »). [Dépôt](https://github.com/baseballyama/rsvelte), « expérimental »,
+  presque un seul mainteneur. Essai de la 0.10.0 sur une copie de notre code :
+  - **types** (`rsvelte typecheck` + `tsrs`) : 9 s et 1,5 Go pour tout le projet, erreurs injectées
+    bien signalées ; pas comparé à `svelte-check` erreur par erreur. **Le premier à reprendre** :
+    un `pnpm check:rapide` au quotidien, `pnpm check` faisant foi en CI ;
+  - **lint** : 0,8 s, mais nos règles ESLint maison seraient à porter ; **format** : 546 fichiers
+    à reformater, sans bénéfice ;
+  - **compilateur** : 1 392 composants compilés, sorties identiques à 97 % (mode runes, hors mise en
+    forme), gain d'environ 4 s par build. Exige Node 26, une version exacte de Svelte (5.62.0) et
+    `vite-plugin-svelte` 7.4.
+
+  Reprendre quand : version stable annoncée, ou `pnpm check` devenu trop lent. Piège de l'essai :
+  copier `node_modules/$app` au lieu de le lier, sinon des milliers de fausses erreurs `./$types`.
