@@ -8,9 +8,12 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : conventions, plan et rangement écrits ; rédaction en cours.
-- **Prochaine action** : rédiger les deux exercices, relire les pages, simuler, essai local, PR.
-- **En attente de David** : rien.
+- **État** : fiche rédigée et relue page par page (français et anglais), simulation sur la prod et essai local réussis.
+  Pas encore écrite en prod.
+- **Prochaine action** : après la commande de David, contrôler en base et régénérer les PDF
+  (`scripts/fiches/regen-depuis-base.ts`), puis clore le lot dans [classiques-lots.md](classiques-lots.md).
+- **En attente de David** : après le merge, depuis le dépôt principal à jour,
+  `! pnpm classiques:creer data/fiches/classiques-tcomp-primitives --publier`.
 - **Pièges** : ni intégrale ni aire (chapitre suivant), ni y′ = ay + f ; `fiche:verifier` depuis le worktree :
   `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais `git add -f` un dossier entier (PDF et PNG).
 - **Worktree** : `../ubumaths-wt-classiques-tcomp-primitives`, branche `feat/classiques-tcomp-primitives`.
@@ -28,7 +31,14 @@ status: en cours
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction (2 exercices, 2 variantes autonomes), pages relues
-- [ ] Simulation, essai local
+- [x] Rédaction (2 exercices, 2 variantes autonomes), pages relues
+- [x] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
+
+## À regarder à la relecture (David)
+
+- « Galilée » guidé est le plus long (5 situations, 21 sous-questions, sans doute plus de 45 minutes). À couper d'abord : questions 4) c) et 4) d), ou 5) c).
+- « Galilée » autonome : les questions 4 et 5 posent beaucoup de demandes dans un seul paragraphe.
+- « La lumière sous l'eau » : coefficients simplifiés (dit dans l'énoncé) ; la règle k = 1.7/s du disque de Secchi est approchée. La
+  méthode d'Euler n'est que dans la version guidée.

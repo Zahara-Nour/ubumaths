@@ -21,7 +21,8 @@
 				"euler",
 				"decroissance",
 				"ln_equations",
-				"limites"
+				"limites",
+				"exp_algebre"
 			],
 			"themes": [
 				"Équations différentielles",
@@ -44,7 +45,6 @@
 			"en_title": "Galileo: from acceleration to distance",
 			"category": "application",
 			"noeuds": [
-				"primitive",
 				"notion",
 				"reference",
 				"forme",
@@ -68,9 +68,7 @@
 				"TCOMP-250",
 				"TCOMP-254",
 				"TCOMP-343",
-				"TCOMP-231",
-				"TCOMP-337",
-				"TCOMP-238"
+				"TCOMP-231"
 			]
 		}
 	]

@@ -56,6 +56,10 @@
 		"extremums": {
 			"id": "2e77d4d9-646d-495e-b379-b662f7947a4f",
 			"nom": "variations et extremums"
+		},
+		"exp_algebre": {
+			"id": "44206987-801c-459c-bae7-648c7b9a2d84",
+			"nom": "propriétés algébriques"
 		}
 	},
 	"notions": [
