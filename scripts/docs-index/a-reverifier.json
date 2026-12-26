@@ -4,27 +4,27 @@
 		{
 			"doc": "systeme/questions.md",
 			"verifie": "2026-12-13",
-			"count": 249
+			"count": 252
 		},
 		{
 			"doc": "systeme/base-de-donnees.md",
 			"verifie": "2026-12-10",
-			"count": 245
+			"count": 247
 		},
 		{
 			"doc": "systeme/ubumark.md",
 			"verifie": "2026-12-08",
-			"count": 238
+			"count": 245
 		},
 		{
 			"doc": "systeme/mathast/README.md",
 			"verifie": "2026-12-08",
-			"count": 201
+			"count": 221
 		},
 		{
 			"doc": "systeme/fiches-et-pdf.md",
 			"verifie": "2026-12-08",
-			"count": 141
+			"count": 143
 		},
 		{
 			"doc": "systeme/cours-et-chapitres.md",
@@ -34,12 +34,12 @@
 		{
 			"doc": "systeme/jeux-et-economie.md",
 			"verifie": "2026-12-08",
-			"count": 115
+			"count": 122
 		},
 		{
 			"doc": "systeme/atelier.md",
 			"verifie": "2026-12-08",
-			"count": 102
+			"count": 106
 		},
 		{
 			"doc": "systeme/geometrie/README.md",
@@ -49,7 +49,7 @@
 		{
 			"doc": "systeme/surveillance-des-erreurs.md",
 			"verifie": "2026-12-08",
-			"count": 83
+			"count": 84
 		},
 		{
 			"doc": "systeme/exercices.md",
@@ -74,17 +74,17 @@
 		{
 			"doc": "systeme/python/README.md",
 			"verifie": "2026-12-08",
-			"count": 48
+			"count": 53
+		},
+		{
+			"doc": "systeme/comptes-classes-ecoles.md",
+			"verifie": "2026-12-11",
+			"count": 43
 		},
 		{
 			"doc": "systeme/auth.md",
 			"verifie": "2026-12-09",
 			"count": 40
-		},
-		{
-			"doc": "systeme/comptes-classes-ecoles.md",
-			"verifie": "2026-12-11",
-			"count": 37
 		},
 		{
 			"doc": "systeme/evaluations.md",
@@ -137,6 +137,11 @@
 			"count": 17
 		},
 		{
+			"doc": "systeme/conformite/rgpd.md",
+			"verifie": "2026-12-08",
+			"count": 16
+		},
+		{
 			"doc": "pratiques/skills-claude.md",
 			"verifie": "2026-12-08",
 			"count": 15
@@ -147,14 +152,19 @@
 			"count": 15
 		},
 		{
-			"doc": "systeme/conformite/rgpd.md",
+			"doc": "systeme/mathast/tidy-spec.md",
 			"verifie": "2026-12-08",
-			"count": 14
+			"count": 15
 		},
 		{
 			"doc": "systeme/grapheur.md",
 			"verifie": "2026-12-08",
 			"count": 14
+		},
+		{
+			"doc": "systeme/conformite/consentement-parental.md",
+			"verifie": "2026-12-08",
+			"count": 13
 		},
 		{
 			"doc": "systeme/geometrie/constructions.md",
@@ -172,9 +182,9 @@
 			"count": 12
 		},
 		{
-			"doc": "systeme/mathast/tidy-spec.md",
+			"doc": "pratiques/fiches-exercices.md",
 			"verifie": "2026-12-08",
-			"count": 12
+			"count": 11
 		},
 		{
 			"doc": "systeme/mathast/pattern-matching.md",
@@ -182,14 +192,9 @@
 			"count": 11
 		},
 		{
-			"doc": "pratiques/fiches-exercices.md",
+			"doc": "systeme/python/components.md",
 			"verifie": "2026-12-08",
-			"count": 10
-		},
-		{
-			"doc": "systeme/conformite/consentement-parental.md",
-			"verifie": "2026-12-08",
-			"count": 10
+			"count": 11
 		},
 		{
 			"doc": "systeme/grand-prix.md",
@@ -198,11 +203,6 @@
 		},
 		{
 			"doc": "systeme/mathoux.md",
-			"verifie": "2026-12-08",
-			"count": 9
-		},
-		{
-			"doc": "systeme/python/components.md",
 			"verifie": "2026-12-08",
 			"count": 9
 		},
@@ -227,6 +227,11 @@
 			"count": 7
 		},
 		{
+			"doc": "systeme/python/worker.md",
+			"verifie": "2026-12-08",
+			"count": 7
+		},
+		{
 			"doc": "pratiques/couvrir-un-niveau.md",
 			"verifie": "2026-12-08",
 			"count": 6
@@ -240,11 +245,6 @@
 			"doc": "systeme/python/architecture.md",
 			"verifie": "2026-12-08",
 			"count": 6
-		},
-		{
-			"doc": "systeme/python/worker.md",
-			"verifie": "2026-12-08",
-			"count": 5
 		},
 		{
 			"doc": "pratiques/composants-ui.md",
@@ -302,6 +302,11 @@
 			"count": 4
 		},
 		{
+			"doc": "pratiques/core-web-vitals.md",
+			"verifie": "2026-12-08",
+			"count": 3
+		},
+		{
 			"doc": "pratiques/css-color-tokens.md",
 			"verifie": "2026-12-08",
 			"count": 3
@@ -323,6 +328,11 @@
 		},
 		{
 			"doc": "systeme/atelier-syntaxe.md",
+			"verifie": "2026-12-08",
+			"count": 3
+		},
+		{
+			"doc": "systeme/mathast/convention-equivalence.md",
 			"verifie": "2026-12-08",
 			"count": 3
 		},
@@ -362,17 +372,17 @@
 			"count": 2
 		},
 		{
+			"doc": "systeme/python/store.md",
+			"verifie": "2026-12-08",
+			"count": 2
+		},
+		{
 			"doc": "pratiques/base-de-donnees.md",
 			"verifie": "2026-12-08",
 			"count": 1
 		},
 		{
 			"doc": "pratiques/commandes.md",
-			"verifie": "2026-12-08",
-			"count": 1
-		},
-		{
-			"doc": "pratiques/core-web-vitals.md",
 			"verifie": "2026-12-08",
 			"count": 1
 		},
@@ -404,16 +414,6 @@
 		{
 			"doc": "systeme/ecriture-des-nombres.md",
 			"verifie": "2026-12-21",
-			"count": 1
-		},
-		{
-			"doc": "systeme/mathast/convention-equivalence.md",
-			"verifie": "2026-12-08",
-			"count": 1
-		},
-		{
-			"doc": "systeme/python/store.md",
-			"verifie": "2026-12-08",
 			"count": 1
 		}
 	]
