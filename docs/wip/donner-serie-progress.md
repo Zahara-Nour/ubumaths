@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-25, après le merge._
+_Mis à jour le 2026-12-26, code en ligne._
 
-- **État** : PR 4593 mergée, migration `20261225104653` jouée en prod ; pas encore en ligne
-- **Prochaine action** : après la mise en ligne, vérifier en prod que « Donner » s'affiche dans « Mes séries », puis clore le chantier (doc système déjà à jour, archiver ce journal)
-- **En attente de David** : la mise en ligne (`pnpm deploy:prod`), à sa demande
+- **État** : PR 4593 mergée, migration `20261225104653` jouée en prod ; en ligne (la prod est en 0.180.0)
+- **Prochaine action** : vérifier en prod que « Donner » s'affiche dans « Mes séries », puis clore le chantier (doc système déjà à jour, archiver ce journal)
+- **En attente de David** : regarder « Mes séries » avec son compte prof (la session n'est pas connectée en prod)
 - **Pièges** : une notification = un seul élève (sa ligne lui est lisible en entier) ; même défaut pour les contrôles, L265 au registre
 - **Worktree / branche** : retirés au merge
 
