@@ -462,6 +462,9 @@ La phrase qui l'annonce suit la règle ci-dessus. Tests : `generators/__tests__/
 - **Indice ou exposant sans accolades** : un seul caractère, comme LaTeX (`x^23` = x²3, `v_nu_n` = vₙuₙ).
 - **Lettres** : `\varphi` et ses pareilles traduites (`phi`, `theta.alt`…) ; un nom inconnu de Typst
   fait échouer tout le PDF. `\phantom` → `#hide`, `\lfloor` → `floor.l`, `\imath` → `dotless.i`.
+- **Espace négative** : `\!` → `#h(-1em/6)`, Typst n'a pas de nom pour elle (V414).
+- **d de dx** : droit (`dif x`) ; un d en exposant ou en indice (`\int_c^d f(x)`) reste une lettre
+  italique (V412). Tests : `typst-formules-4.test.ts`.
 - **Coupures de ligne** : espace nulle insécable (U+2060) entre une formule et le trait d'union qui la
   suit (« $y$-coordinate »), et après la barre d'une unité (« km/s », quatre lettres au plus de
   chaque côté, `escapeTypst`).

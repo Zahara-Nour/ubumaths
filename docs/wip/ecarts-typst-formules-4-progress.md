@@ -1,7 +1,7 @@
 ---
 title: Écarts, lot typst-formules-4 (V412, V414)
 date: 2026-12-26
-status: phase 0 écrite, en attente de validation
+status: corrigé, PR à merger
 ---
 
 # Lot `typst-formules-4` : deux formules fausses au PDF
@@ -10,13 +10,13 @@ status: phase 0 écrite, en attente de validation
 
 _Mis à jour le 2026-12-26._
 
-- **État** : les deux écarts sont reproduits, la cause et le remède sont connus ; rien codé.
-- **Prochaine action** : après le oui de David, tests rouges, puis correction (V414 d'abord).
-- **En attente de David** : validation de la phase 0 ci-dessous.
-- **Pièges** : le test « should convert \\! to negative thin space » (`typst-generator.test.ts`) asserte le bug (`a negthin b`) : le changer.
+- **État** : V412 et V414 corrigés, tests et PDF vérifiés ; PR à merger.
+- **Prochaine action** : merger, puis clore le lot (registre, `ecarts-lots.md`, archive du journal).
+- **En attente de David** : `deploy:prod`, après le merge.
+- **Pièges** : aucun.
 - **Worktree** : `../ubumaths-wt-ecarts-typst-formules-4`, branche `fix/ecarts-typst-formules-4`.
 
-## Phase 0 : comportements attendus (à valider)
+## Phase 0 : comportements attendus (validée par David le 2026-12-26)
 
 - **V414** : `P\!\left(A\right)` s'imprime P(A), la parenthèse un peu plus près du P, comme à l'écran ; le PDF ne casse plus.
 - **V412** : dans `\int_c^d f(x)\,dx`, le d en haut du signe s'imprime en italique, comme à l'écran. Vaut pour tout d écrit sans accolades en exposant ou en indice (`u_d x`). Le d de dx reste droit.
