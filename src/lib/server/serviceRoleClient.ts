@@ -95,6 +95,9 @@ const ALLOWED_SERVICE_ROLE_PATHS = [
 	'/api/blockly-exercises/[id]/verifier/+server',
 	// GDPR account deletion (requires auth.admin.deleteUser)
 	'/api/account/delete',
+	// Suppression d'un élève par l'admin : même déroulé, APRÈS `requireAdmin`, le rôle
+	// élève de la cible et le nom retapé vérifiés par la route
+	'/api/admin/users/[id]/delete',
 	// Export RGPD : jour du dernier passage (table sans policy) et messages de chat de la personne
 	// (conversations quittées, messages supprimés), filtrés sur l'identité de la session
 	'/api/account/export',

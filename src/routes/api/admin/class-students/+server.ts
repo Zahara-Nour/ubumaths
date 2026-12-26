@@ -69,6 +69,7 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 					id,
 					firstname,
 					lastname,
+					full_name,
 					email,
 					avatar_url,
 					role,
