@@ -1,22 +1,23 @@
 ---
 title: Chantier classiques-1gen-suites-geometriques — grands classiques des suites géométriques (1re générale)
 date: 2026-12-26
-status: en attente de --publier
+status: clos le 2026-12-26
 ---
 
 # Chantier classiques-1gen-suites-geometriques — grands classiques de « Évoluer au même taux : les suites géométriques » (1re générale)
 
 ## Reprendre ici
 
-- **État** : #4668 mergée le 2026-12-26 ; six exercices rédigés et relus, rien n'est encore écrit en prod.
-- **Prochaine action** : après `--publier`, contrôler en base (6 exercices, 2 sections, brouillon), PDF par `regen-depuis-base.ts`, clore le lot.
-- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-1gen-suites-geometriques --publier`, depuis le dépôt principal.
+- **État** : clos. #4668 mergée, fiche écrite en prod en brouillon le 2026-12-26 : « Suites géométriques · Grands classiques »
+  `05f8c86c` (2 sections, 6 exercices). 6 PDF régénérés depuis la base, 0 débord.
+- **Prochaine action** : aucune.
+- **En attente de David** : relire et publier le brouillon.
 - **Pièges** : ni somme des termes, ni logarithme, ni exposant non entier à ce niveau ; notation `u(n)`.
 - **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
-- Contenu : [liste de la 1re générale](classiques-liste-1gen.md), en entier, sans ajout : six classiques, une seule fiche (pas de sujet « Pour aller plus loin »).
+- Contenu : [liste de la 1re générale](../../wip/classiques-liste-1gen.md), en entier, sans ajout : six classiques, une seule fiche (pas de sujet « Pour aller plus loin »).
   Sources et plan : `data/fiches/classiques-1gen-suites-geometriques/`.
 - Pyramide de Ponzi, pays de Malthus (question 3) et maladie de R0 = 3 : données fictives, dites telles.
 
@@ -30,7 +31,7 @@ status: en attente de --publier
 - [x] Rédaction (6 exercices, 6 variantes autonomes), pages relues
 - [x] Simulation, essai local
 - [x] PR
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] `--publier` par David, contrôle en base et PDF
 
 ## À regarder à la relecture
 

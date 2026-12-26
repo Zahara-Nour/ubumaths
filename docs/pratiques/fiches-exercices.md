@@ -336,6 +336,10 @@ Variation linéaire, 1re générale (2026-12-26, brouillon) : **« Suites arithm
 `f5bff102` (2 sections, 4 ex. : somme de Gauss, carré bordé, tranches d'impôt, offre et demande ; pas de « Pour aller plus loin »
 dans la liste) — sources dans `data/fiches/classiques-1gen-lineaire/`.
 
+Suites géométriques, 1re générale (2026-12-26, brouillon) : **« Suites géométriques · Grands classiques »** `05f8c86c`
+(2 sections, 6 ex. : feuille pliée jusqu'à la Lune, nénuphar, ancêtres, Ponzi, Malthus, R0 ; pas de « Pour aller plus loin »
+dans la liste) — sources dans `data/fiches/classiques-1gen-suites-geometriques/`.
+
 Terminale spécialité : **« Continuité »** (2026-12-02, notion Continuité de la branche Fonctions) —
 technique `cfc5339b` (6 sections, 12 ex.) et applications `bdd6939a` (5 sections, 6 ex., dont 3
 avec une variante `autonomous` ; courbes et tableaux en blocs natifs, sans image), brouillons —
