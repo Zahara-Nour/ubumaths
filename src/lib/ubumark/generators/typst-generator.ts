@@ -2598,7 +2598,6 @@ const KNOWN_TYPST_SYMBOLS = new Set([
 	'thick',
 	'quad',
 	'wide',
-	'negthin',
 	// Symbol modifiers (used in constructs like lt.eq.slant)
 	'in',
 	'eq',
@@ -3738,7 +3737,9 @@ export function convertLatexToTypstMath(latex: string): string {
 	result = result.replace(/\\,/g, ' thin ');
 	result = result.replace(/\\:/g, ' med ');
 	result = result.replace(/\\;/g, ' thick ');
-	result = result.replace(/\\!/g, ' negthin ');
+	// Espace négative : Typst n'a pas de nom pour elle (V414). Marqueur, car `#h(-1em/6)`
+	// serait découpé ou échappé par les règles qui suivent
+	result = result.replace(/\\!/g, ' <<<NEGTHIN>>> ');
 	// LaTeX control space `\ ` (as in `400\ \text{m}^2`): in Typst math a
 	// backslash before a space is a LINE BREAK. `\\` pairs are matched first so
 	// the line break `x \\ y` is left for step 10.
@@ -3801,7 +3802,6 @@ export function convertLatexToTypstMath(latex: string): string {
 		'thick',
 		'quad',
 		'wide',
-		'negthin',
 		// Escape sequences that should remain
 		'n',
 		't',
@@ -3879,7 +3879,8 @@ export function convertLatexToTypstMath(latex: string): string {
 	// which is the standard typographic convention for differentials in integrals.
 	// Must be AFTER implicit multiplication which splits "dx" into "d x".
 	// See: https://github.com/typst/typst/discussions/4165
-	result = result.replace(/\bd ([a-zA-Z])\b/g, 'dif $1');
+	// Un d en exposant ou en indice (`\int_c^d f(x)`) est une lettre, pas une différentielle (V412)
+	result = result.replace(/(?<![\^_]\s*)\bd ([a-zA-Z])\b/g, 'dif $1');
 
 	// ========================================================================
 	// FRENCH INTERVAL NOTATION: Replace brackets with symbol names
@@ -3954,6 +3955,9 @@ export function convertLatexToTypstMath(latex: string): string {
 	// ========================================================================
 	// Restore placeholder to Typst double prime symbol
 	result = result.replace(/<<<DOUBLE_PRIME>>>/g, 'prime.double');
+
+	// Marqueur de `\!` : un sixième de cadratin en moins, la valeur de LaTeX
+	result = result.replace(/<<<NEGTHIN>>>/g, '#h(-1em/6)');
 
 	// Marqueurs de `\displaystyle` (convertDisplayStyle)
 	result = result.replace(/<<<DISPLAY_L>>>/g, 'display(#$');

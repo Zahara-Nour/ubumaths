@@ -2,16 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26 : PR 1 mergée (#3152), migration `20261226105420` appliquée en prod._
+_Mis à jour le 2026-12-26 : PR 2 mergée (#4676), migration `20261226115638` appliquée en prod, PR 2 bis écrite._
 
-- **État** : PR 1 finie (bouton admin « Supprimer définitivement », page Users). Le code n'est **pas encore déployé** : il partira au prochain `deploy:prod`, sur demande de David ; la colonne `requested_by` est déjà en prod, l'ordre est donc bon.
-- **Prochaine action** : PR 2 = échanges (A) + notifications (C), codée et testée (migration `20261226115638`).
-  Puis PR 2 bis = noms déjà recopiés en base (efface des données : accord de David, après `deploy:prod`). Puis PR 3 = trace de suppression (B + les
-  cinq points ci-dessous) + preuve d'accord des parents (D). Tests d'abord, `security-auditor` pour chacune.
-- **En attente de David** : rien. Phase 0 validée en entier le 2026-12-26 (§ Audit, « Reconfirmé »).
-  Une migration qui efface des données déjà en base attend son accord, demandé à part, avant la prod.
+- **État** : PR 1 (#3152) et PR 2 (#4676) sur `main`, leurs migrations sont en prod, le code **pas
+  encore déployé**. Affichage vérifié à l'écran (journal vu par le prof, base locale).
+- **Prochaine action** : après le `deploy:prod` de David, merger la PR 2 bis (#4680, en brouillon : `gh pr ready` d'abord) (branche
+  `fix/admin-suppression-eleve-anciens-noms`, migration DESTRUCTIVE `20261226125645`), puis
+  `db:migrate`. Ensuite PR 3 = trace de suppression (B + cinq points) + preuve d'accord des parents (D).
+- **En attente de David** : `deploy:prod` seulement. Accord donné le 2026-12-26 : une fois déployé et la CI
+  verte, merger #4680 et appliquer sa migration (noms recopiés effacés dans 412 lignes).
+- ⛔ Ne pas merger la PR 2 bis avant : `db:migrate` d'une autre session l'emporterait.
 - **Pièges** : § Audit en partie périmé, `main` a depuis branché la purge à 1 an et vidé `audit_logs` (L217-L220).
-- **Worktree / branche** : `../ubumaths-wt-admin-suppression-eleve`, `feat/admin-suppression-eleve-traces` (PR 2).
+- **Worktree / branche** : `../ubumaths-wt-admin-suppression-eleve`, `fix/admin-suppression-eleve-anciens-noms`.
 
 ## PR 2 : à reprendre des revues du 2026-12-26
 
@@ -159,3 +161,7 @@ phase 0 de la PR 2 (C et D : avis, pas avis juridique) :
   `received_from`, puis retirer aussi ces identifiants pour un compte disparu.
 - Limite acceptée : un nom tapé en texte libre (message d'une erreur critique) échappe à
   `about_user_id` ; la notification expire en 30 jours.
+- PR 2 bis (#4680), audit du 2026-12-26 : forme oubliée « Échange avec <nom> » (6 lignes de janvier
+  2026 et leurs copies), ajoutée ; la migration s'annule s'il reste un nom sous une forme connue.
+- Pour la PR 3 : à la suppression d'un compte, retirer `traded_to` / `received_from` / `partner_id`
+  de `vip_cards_activity.metadata` et `reward_events.metadata` (identifiant orphelin, sans nom).

@@ -66,7 +66,12 @@
 	} from '@lucide/svelte';
 	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.ts';
 	import ToolButton from './ToolButton.svelte';
-	import { FIELD_SELECTOR, consoleShortcut, isMacPlatform } from '#lib/atelier/console-key.ts';
+	import {
+		FIELD_SELECTOR,
+		WINDOW_SELECTOR,
+		consoleShortcut,
+		isMacPlatform
+	} from '#lib/atelier/console-key.ts';
 	import { downloadHistory, historyToUbumark } from '#lib/atelier/history-export.ts';
 	import { rovingToolbar } from './roving-toolbar';
 	import {
@@ -857,7 +862,7 @@
 		// Un menu ou une liste ouverts gardent leurs touches (revue de #1517)
 		if (
 			target?.closest(
-				`${FIELD_SELECTOR}, [role="dialog"], [role="alertdialog"], [role="menu"], [role="menubar"], [role="listbox"]`
+				`${FIELD_SELECTOR}, ${WINDOW_SELECTOR}, [role="alertdialog"], [role="menu"], [role="menubar"], [role="listbox"]`
 			)
 		) {
 			return;
@@ -1117,7 +1122,8 @@
 		const nav = navigator as Navigator & { userAgentData?: { platform?: string } };
 		if (!consoleShortcut(event, { isMac: isMacPlatform(nav), inField })) return;
 		// Une fenêtre de confirmation ouverte garde la main
-		if (document.querySelector('[role="alertdialog"], [role="dialog"][data-state="open"]')) return;
+		if (document.querySelector(`[role="alertdialog"], ${WINDOW_SELECTOR}[data-state="open"]`))
+			return;
 		event.preventDefault();
 		event.stopPropagation();
 		toggleConsole();
