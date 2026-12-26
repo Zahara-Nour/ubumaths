@@ -1,0 +1,8 @@
+A flood is called a "hundred-year flood" when its level has, each year, one chance in a hundred of being reached or exceeded. In Paris, the flood of the Seine in January 1910 is the reference.
+
+We study a model: each year, the hundred-year level is reached or exceeded with probability ~0.01~, independently of the other years. We then say that it is a "flood year". Round probabilities to $10^{-4}$.
+
+1. Let ~X~ be the number of years to wait until the first flood year, including that year. Give the distribution of ~X~ and its expected value, called the **return period**. Someone claims: "A hundred-year flood is a flood every hundred years." Discuss this sentence by calculating, for a duration of ~100~ years, the probability of having no flood year, of having exactly one, then of having at least two.
+2. From how many years onwards is the probability of having at least one flood year greater than ~0.9~? A town has not seen a single hundred-year flood for ~110~ years: what is the probability that it sees at least one in the next ~10~ years? What if the last one was only last year?
+3. A dyke must last ~50~ years. It protects up to the level of a flood with a return period of ~T~ years: each year, the probability that the water goes over it is $\dfrac{1}{T}$. We want the probability that this happens at least once in ~50~ years to be at most ~5~%. What is the smallest possible return period, as a whole number of years? Give two assumptions of the model that are open to question.
+4. We now look at the probability that a flood with a return period of ~T~ years happens at least once in ~T~ years. Express it in terms of ~T~, then calculate it for ~T=10~, ~T=50~, ~T=100~ and ~T=1000~. What can you conjecture?
