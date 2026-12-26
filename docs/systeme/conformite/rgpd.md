@@ -939,6 +939,11 @@ annulée — rien n'a été effacé à moitié, la route rend 500 et l'audit gar
   cascade) ;
 - les copies hors de portée : sauvegardes de la base, courriels déjà envoyés (dit dans la
   politique de confidentialité) ;
+- des identifiants orphelins, sans nom (audit du 2026-11-25, non recontrôlé depuis) :
+  `srs_deck_assignments.assigned_to`, `game_combats.*_player_ids`, `message_drafts.recipient_ids`,
+  `school_year_closures.class_member_ids` ;
+- non examiné : les textes libres du prof (`class_journal_entries`, `rag_*`) et les messages
+  d'autres élèves qui citeraient l'élève ;
 - `account_deletion_audit` : hash SHA-256 **sans sel** de l'e-mail ; IP et navigateur seulement
   si la suppression a échoué (celles des réussies d'avant sont effacées par `20261226164145`) ; purgée à
   **1 an** par la purge du dimanche (écart D51), sauf les lignes dont les fichiers restent à

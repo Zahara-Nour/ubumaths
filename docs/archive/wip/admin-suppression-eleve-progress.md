@@ -2,19 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26 : PR 3 (#4687) mergée, migration appliquée en prod ; PR 3 bis ouverte._
+_Mis à jour le 2026-12-26 : chantier clos, journal archivé._
 
-- **État** : PR 1, 2 et 2 bis en prod. PR 3 mergée, `20261226134357` appliquée, code pas encore
-  déployé. PR 3 bis (`20261226164145`, destructive, accordée) ouverte, à NE PAS merger encore.
-- **Prochaine action** : après le `deploy:prod` de David, merger la PR 3 bis puis `db:migrate`
-  (relevé refait juste avant). Ensuite versement et archivage du journal.
-- **En attente de David** : le `deploy:prod`. L'accord pour l'effacement de la PR 3 bis est donné
-  (2026-12-26 ; relevé en prod : une seule ligne, une IP).
-- **Pièges** : la PR 3 bis reste ouverte jusqu'au `deploy:prod` : mergée avant, le `db:migrate`
-  d'une autre session la pousserait trop tôt. Revues faites, rien de bloquant ; refaire le relevé
-  par statut (`rate_limited` compris, hors accord) juste avant son `db:migrate`. `registre.md` jamais dans une PR.
-- **Worktree / branche** : `../ubumaths-wt-admin-suppression-eleve-bis`,
-  `fix/admin-suppression-eleve-traces-en-base`.
+- **État** : clos. PR 1, 2, 2 bis, 3 (#4687) et 3 bis (#4691) mergées ; code en prod (0.183.0),
+  migrations `20261226134357` et `20261226164145` appliquées. Contrôle en prod : une seule trace de
+  suppression, sans IP, navigateur ni identifiant.
+- **Prochaine action** : aucune. Le durable est dans `docs/systeme/conformite/rgpd.md` § 7.2
+  et `docs/systeme/base-de-donnees.md`.
+- **En attente de David** : rien.
 
 ## PR 2 : à reprendre des revues du 2026-12-26
 
